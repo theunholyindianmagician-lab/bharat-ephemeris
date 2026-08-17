@@ -1,0 +1,65 @@
+# SANKALP.md — Bharat Ephemeris ka immutabook (append-only sealed decisions)
+> Pattern: Body-Mind MACHINE `Sankalp.py`. Sirf user-sealed faisle yahan aate hain;
+> koi AI/agent inhe badal nahin sakta — sirf user append/supersede kar sakta hai.
+> Seal legend: (KOSH) granth-proven · (SIDDHA) machine-verified · (SHASTRA-SMRIT)
+> textual-unverified · (MAAPIT) measured · (VYAKHYA) interpretive choice.
+
+---
+
+## BE-S01 · Honesty rule (सर्वोच्च व्रत)
+- **Decision:** Har displayed number runtime par really computed hoga ya explicitly
+  "illustrative" labelled. Koi fake verification stamp kabhi nahi.
+- **Sealed:** 2026-08-17 (is session ke fix-pass mein enforce; library ke 136
+  codeOutputs real-execution se regenerate) · **Seal:** SIDDHA
+
+## BE-S02 · Default sidereal frame
+- **Decision:** `effective_49` (Āryabhaṭa-zero 499 CE, effective 49.2001″/yr) —
+  engine ka nija frame. Multi-school (spica_lahiri / kp / raman_spica /
+  yukteshwar) = optional selector, error-fix NAHI.
+- **Why:** Grahas natively nirayana; ayanāṃśa sirf lagna/panchang ke
+  tropical↔sidereal bridge ke liye. π-rational parity ≠ sky-accuracy (owner
+  correction, 2026-08-17). · **Seal:** SIDDHA + VYAKHYA (default choice)
+
+## BE-S03 · Kernel tiers
+- **Decision:** Tier-Pūrṇa-Svatantra (classical Sū.Si.) = default & product
+  identity. Tier-Miśra-Kerala (Mādhava/Nīlakaṇṭha terms; Sun+Moon+bīja) =
+  opt-in "Drik overlay" — Kerala school Sū.Si. ki apni lineage hai, isliye ye
+  completion hai, contamination nahi. Planets ka Kerala tier PENDING declared.
+- **Measured boundary (2026-08-17):** classical vs Drik-anchor 1993: lagna exact,
+  Sun ≈4.8°, Moon ≈6.5° — envelope Sun<5° Moon<8° test-gated (triveni.test.js).
+  Kerala periodic terms arcminute-scale; mean-element frame offsets alag issue.
+- **Seal:** SIDDHA (terms) + KOSH (coefficients) + VYAKHYA (tier default)
+
+## BE-S04 · Dual day-path (PathBhang)
+- **Decision:** Sāvana (86,400s · 4.000s/श्वास) aur Nākṣatra (86,164.0905s ·
+  3.9890783s/श्वास ≡ 1.0000000 kalā) dono hamesha saath report honge; chunaav
+  likha jayega, chhupaya nahi. Sū.Si. apna paath 86,164.10120s bhi darj.
+- **Seal:** SHASTRA-SMRIT (Sū.Si. 1.11-12) + SIDDHA
+
+## BE-S05 · D=9 Natal-ID lattice
+- **Decision:** cell = 729·सूर्य + 27·चन्द्र + लग्न (0-based nakshatra), 27³ =
+  19,683; zones BINDU/FACE/EDGE/CORNER/DEEP by active axes; anchor (20,11,17)
+  → 14894 DEEP (live-API-verified, Body-Mind MACHINE 2026-08-10).
+- **Seal:** KOSH (kaal_complete / APEX v3 mirror)
+
+## BE-S06 · Daśā-श्वास lattice
+- **Decision:** 21,600 श्वास/दिन (15/min reference — BMM Sankalp S-02 se
+  inherited, CO₂-economics validated) · वर्ष = 7,776,000 = 972×8000 · har
+  Vimśottarī daśā ÷972 पूर्ण. 972-laya: 972|N·21600 ⟺ 9|N.
+- **Seal:** SIDDHA + SHASTRA-SMRIT (HYP 2.4-5 / GS 5.88-90 ajapa 21,600)
+
+## BE-S07 · Geodesy honesty
+- **Decision:** sacredGeospatialBerryPhase ab L'Huilier se live computed
+  (legacy 0.040479 rad = us triangle ka real excess tha — ab kabhi freeze
+  nahi hoga). Berry-analogue γ=Ω/2 explicitly analogy-labelled.
+- **Seal:** SIDDHA (Gauss-Bonnet holonomy)
+
+## BE-S08 · Canonical regression anchors
+- **Decision:** canonicalGrahaModel outputs frozen anchors se lock (kernel-
+  regression.test.js + triveni.test.js). Sealed engine mein har badlav
+  in anchors ko byte-identical chhodkar hi ho sakta hai.
+- **Seal:** SIDDHA
+
+---
+*Append-only. Supersede karne ke liye naya entry likho, purana kabhi mitao mat.*
+*ॐ कालाय नमः*
