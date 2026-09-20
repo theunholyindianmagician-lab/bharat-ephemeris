@@ -61,7 +61,7 @@ nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
 <div class="ch-en">Chandas Shastra Adhyaya 8 · 15 min study</div>
 </div>
 <p>Pingala (c. 3rd century BCE) developed a binary number system (Laghu/Guru) to compute all possible poetic meters. His algorithms (Prastara, Nashta, Uddishta) represent early combinatorics, Pascal's Triangle (Meru), and Fibonacci numbers.</p>
-<article class="verse"><div class="vnum">1.1</div><div class="sa">द्विरर्धे ।<br>रूपे शून्यम् ।<br>द्विः शून्ये ।<br>तावदर्धे तद्गुणितम् ॥</div><div class="iast">dvir ardhe |<br>rūpe śūnyam |<br>dviḥ śūnye |<br>tāvad ardhe tadguṇitam ||</div><div class="treatment"><p><span class="lbl">Anvaya</span></p><ul><li><strong>अर्धे</strong>: When halved</li><li><strong>शून्यम्</strong>: Write a Zero (Binary 0)</li><li><strong>रूपे</strong>: When subtracted by one (rupe)</li></ul><p><span class="lbl">English</span> Divide by two; if divisible, write zero. If not, subtract one and write two (binary 1). Proceed recursively.</p></div></article>
+<article class="verse"><div class="vnum">1.1</div><div class="sa">द्विरर्धे ।<br>रूपे शून्यम् ।<br>द्विः शून्ये ।<br>तावदर्धे तद्गुणितम् ॥</div><div class="iast">dvir ardhe |<br>rūpe śūnyam |<br>dviḥ śūnye |<br>tāvad ardhe tadguṇitam ||</div><div class="treatment"><p><span class="lbl">Anvaya</span></p><ul><li><strong>द्विः अर्धे</strong>: When (the count) can be halved: halve it and write two (dvi)</li><li><strong>रूपे शून्यम्</strong>: When one (rūpa) has to be subtracted (odd count): write zero (śūnya)</li><li><strong>द्विः शून्ये</strong>: Reading the marks back: at a zero, double</li><li><strong>तावदर्धे तद्गुणितम्</strong>: At a "half" mark, multiply by itself (square)</li></ul><p><span class="lbl">English</span> If the count is halvable, halve it and write "two"; if not, subtract one and write "zero". Reading the marks back, double at a zero and square at a two — Piṅgala's fast-exponentiation for 2ⁿ. The halve/subtract sequence is the binary expansion of n, which the snippet reproduces (modern reading: 0 ↔ halved, 1 ↔ one subtracted).</p></div></article>
 <article class="verse"><div class="treatment"><p><span class="lbl">Formula</span> <strong>Pingala's Binary Conversion Algorithm (Nashta)</strong></p><p style="text-align:center">2^n = \sum_{k=0}^{n} \binom{n}{k}, \quad F_n = F_{n-1} + F_{n-2} \text{ (Mātrāmeru)}</p><p>Combinatorics of Laghu (0/1) and Guru (1/2) beats forming the exact binary sequence and Fibonacci series.</p></div></article>
 <article class="verse"><div class="treatment"><p><span class="lbl">Verification</span></p><pre>def pingala_binary(n):
     # Converts decimal to binary string (Pingala's method reversed)
@@ -69,7 +69,8 @@ nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
     if n % 2 == 0:
         return pingala_binary(n // 2) + "0"
     else:
-        return pingala_binary((n - 1) // 2) + "1" </pre><p>pingala_binary(13) -&gt; '1101' (Binary equivalence proved ✓)</p></div></article>
+        return pingala_binary((n - 1) // 2) + "1" </pre><p>pingala_binary(13) → '1101'
+Computed by executing this snippet (Python 3).</p></div></article>
 </section>
 <footer class="colophon">
   <p><strong>Research Digest</strong> — not the full critical edition of the classical text.</p>

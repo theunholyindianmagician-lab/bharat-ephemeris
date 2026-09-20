@@ -62,14 +62,17 @@ nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
 </div>
 <p>Brahmagupta is the first mathematician to formally define the arithmetic rules of zero (Śūnya) and negative numbers (Ṛṇa). This chapter lays down the foundations of integer arithmetic over the entire number line.</p>
 <article class="verse"><div class="vnum">1.1</div><div class="sa">धनयोर्धनमृणमृणयोर्धनर्ष्णयोरन्तरं समैक्यं खम् ।<br>ऋणमृणधनयोर्घातो धनमृणयोर्धनवधो धनं भवति ॥<br>खगुणो धनमृणमथवा स्वं भवति खखण्डितं खं खम् ।</div><div class="iast">dhanayordhanamṛṇamṛṇayordhanarṣṇayorantaraṃ samaikyaṃ kham |<br>ṛṇamṛṇadhanayorghāto dhanamṛṇayordhanavadho dhanaṃ bhavati ||<br>khaguṇo dhanamṛṇamathavā svaṃ bhavati khakhaṇḍitaṃ khaṃ kham |</div><div class="treatment"><p><span class="lbl">Anvaya</span></p><ul><li><strong>सम-ऐक्यं खम्</strong>: The sum of equal positive and negative is zero (Kham)</li><li><strong>ख-गुणो धनम् ऋणम्</strong>: Zero times a positive or negative is zero</li><li><strong>ख-खण्डितं खं खम्</strong>: Zero divided by zero is zero (0/0 = 0)</li></ul><p><span class="lbl">English</span> The sum of positive and negative is their difference; if they are equal it is zero. The product of a positive and a negative is negative. A positive or negative multiplied by zero becomes zero. Zero divided by zero is zero.</p></div></article>
-<article class="verse"><div class="treatment"><p><span class="lbl">Formula</span> <strong>Brahmagupta's Laws of Zero</strong></p><p style="text-align:center">a + (-a) = 0, \quad a \times 0 = 0, \quad \frac{0}{0} = 0, \quad \frac{a}{0} = \text{Khahara (Infinity)}</p><p>While 0/0 is mathematically undefined today, Brahmagupta's formal codification established the structure of modern algebraic fields.</p></div></article>
+<article class="verse"><div class="treatment"><p><span class="lbl">Formula</span> <strong>Brahmagupta's Laws of Zero</strong></p><p style="text-align:center">a + (-a) = 0, \quad a \times 0 = 0, \quad \frac{0}{0} = 0, \quad \frac{a}{0} = \text{khaccheda (left as a quantity with zero divisor)}</p><p>Brāhmasphuṭasiddhānta 18.34–35 gives these rules and leaves a/0 as "khaccheda" — a quantity with zero as divisor — without evaluating it; the name khahara and its reading as an unbounded quantity are Bhāskara II's (Bījagaṇita, 12th c.), which the snippet's label follows. 0/0 = 0 is Brahmagupta's statement; modern algebra leaves 0/0 undefined.</p></div></article>
 <article class="verse"><div class="treatment"><p><span class="lbl">Verification</span></p><pre>class BrahmaguptaZero:
     @staticmethod
     def add(a, b): return a + b
     @staticmethod
     def mul(a, b): return a * 0 if b == 0 else a * b
     @staticmethod
-    def div(a, b): return "Khahara (Infinity)" if b == 0 and a != 0 else 0</pre><p>BrahmaguptaZero.div(5, 0) -&gt; Khahara (Infinity) | div(0, 0) -&gt; 0 ✓</p></div></article>
+    def div(a, b): return "Khahara (Infinity)" if b == 0 and a != 0 else 0</pre><p>BrahmaguptaZero.div(5, 0) → 'Khahara (Infinity)'
+BrahmaguptaZero.div(0, 0) → 0
+BrahmaguptaZero.mul(7, 0) → 0
+Computed by executing this snippet (Python 3).</p></div></article>
 </section>
 <section class="chapter" id="ch2">
 <div class="ch-open">
@@ -84,7 +87,9 @@ nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
 <article class="verse"><div class="treatment"><p><span class="lbl">Verification</span></p><pre>import math
 def brahmagupta_cyclic_area(a, b, c, d):
     s = (a + b + c + d) / 2
-    return math.sqrt((s - a) * (s - b) * (s - c) * (s - d))</pre><p>brahmagupta_cyclic_area(3, 4, 5, 6) -&gt; 14.696938... ✓</p></div></article>
+    return math.sqrt((s - a) * (s - b) * (s - c) * (s - d))</pre><p>Input: cyclic quadrilateral with sides 3, 4, 5, 6 (semiperimeter s = 9)
+brahmagupta_cyclic_area(3, 4, 5, 6) → 18.973666
+Computed by executing this snippet (Python 3).</p></div></article>
 </section>
 <footer class="colophon">
   <p><strong>Research Digest</strong> — not the full critical edition of the classical text.</p>

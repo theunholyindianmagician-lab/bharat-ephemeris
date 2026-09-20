@@ -71,7 +71,10 @@ nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
     new_k = (m * m - N) // k
     new_x = (m * x + y) // abs(k)
     new_y = (m * y + N * x) // abs(k)
-    return new_x, new_y, new_k</pre><p>Chakravala invariant maintained perfectly. Solves 61x^2 + 1 = y^2 in minimal steps. ✓</p></div></article>
+    return new_x, new_y, new_k</pre><p>Input: N = 61, seed (x, y, k) = (1, 8, 3), since 61·1² + 3 = 8²
+chakravala_step(61, 1, 8, 3) → (x, y, k) = (5, 39, -4)
+check: 61·5² + (-4) = 1521 = 39² is True
+Computed by executing this snippet (Python 3).</p></div></article>
 </section>
 <section class="chapter" id="ch2">
 <div class="ch-open">
@@ -88,7 +91,9 @@ def bhaskara_differential_sine(theta_deg, delta_theta_deg):
     R = 3438 # Standard radius in minutes
     # d(R sin(x)) = R cos(x) dx
     dx_rad = math.radians(delta_theta_deg)
-    return R * math.cos(math.radians(theta_deg)) * dx_rad</pre><p>Differential of Sin perfectly mirrors Koṭijyā (Cosine) ratio. ✓</p></div></article>
+    return R * math.cos(math.radians(theta_deg)) * dx_rad</pre><p>Input: θ = 60.0°, Δθ = 1.0°, R = 3438′
+bhaskara_differential_sine(60.0, 1.0) → 30.0022 arcminutes
+Computed by executing this snippet (Python 3).</p></div></article>
 </section>
 <footer class="colophon">
   <p><strong>Research Digest</strong> — not the full critical edition of the classical text.</p>
