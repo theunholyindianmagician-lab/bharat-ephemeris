@@ -90,17 +90,18 @@ nutation as vector rotations; every jyā by Mādhava's series) and the adapter `
 certification numbers embedded in the series (`SiddhantaTier.certification()`). The classical model and its
 19 proof gates are untouched; the tier is an addition, not a replacement.
 
-| graha | vs the N-body 1850–2150: λ max / rms | β max | vs Swiss/DE441 (80 epochs): λ max / rms |
-|---|---|---|---|
-| Sūrya (Sun) | 1.54″ / 0.44″ | 0.73″ | 1.34″ / 0.49″ |
-| Candra (Moon) | 1.64″ / 0.45″ | 1.52″ | 1.22″ / 0.44″ |
-| Budha (Mercury) | 3.26″ / 0.58″ | 1.16″ | 1.89″ / 0.59″ |
-| Śukra (Venus) | 4.85″ / 0.60″ | 4.49″ | 3.52″ / 0.65″ |
-| Maṅgala (Mars) | 6.36″ / 0.79″ | 2.91″ | 3.61″ / 0.78″ |
-| Guru (Jupiter) | 9.46″ / 1.14″ | 5.80″ | 2.44″ / 0.96″ |
-| Śani (Saturn) | 13.31″ / 0.98″ | 11.57″ | 3.04″ / 0.88″ |
+| graha | in-sample vs the N-body it was fitted to, 1850–2150, 15654 epochs: λ max / rms | β max / rms | vs Swiss Ephemeris (DE431-derived files), 1000 epochs: λ max / rms | withheld-interval fit, 1566 epochs inside 1865–1875, 1995–2015: λ max / rms |
+|---|---|---|---|---|
+| Sūrya (Sun) | 1.54″ / 0.44″ | 0.73″ / 0.19″ | 1.38″ / 0.44″ | **94″ / 37″** |
+| Candra (Moon) | 1.64″ / 0.45″ | 1.52″ / 0.43″ | 1.41″ / 0.45″ | **24″ / 9″** |
+| Budha (Mercury) | 3.26″ / 0.58″ | 1.16″ / 0.22″ | 3.13″ / 0.59″ | **119″ / 39″** |
+| Śukra (Venus) | 4.85″ / 0.60″ | 4.49″ / 0.59″ | 4.42″ / 0.58″ | **316″ / 48″** |
+| Maṅgala (Mars) | 6.36″ / 0.79″ | 2.91″ / 0.50″ | 4.27″ / 0.77″ | **754″ / 215″** |
+| Guru (Jupiter) | 9.46″ / 1.14″ | 5.80″ / 0.71″ | 6.89″ / 1.12″ | **1236″ / 491″** |
+| Śani (Saturn) | 13.31″ / 0.98″ | 11.57″ / 1.05″ | 3.67″ / 0.88″ | **2987″ / 1472″** |
 
-Apparent geocentric tropical longitudes of date, 15654 epochs per body (every 7th day of 1850–2150), from `test/certify-siddhanta.cjs` (`PASS` at limits λ ≤ 14″, β ≤ 12″). 16483 terms in all. Rāhu = mean pāta; the true node of the N-body differs from it by up to 7105″ (by design). Lunar month from the fitted mean motions 29.530588707 d · sidereal year 365.2563820 d · anomalistic month 27.5545501 d · draconic month 27.2122205 d.
+Apparent geocentric tropical longitudes of date, from `test/certify-siddhanta.cjs` (gates at λ ≤ 14″, β ≤ 12″: in-sample PASS · Swiss PASS · held-out FAIL). 16483 terms in all. **In-sample means in-sample**: the shipped series was fitted on every daily reference sample of 1800–2200 (`heldOut: 0`); the first two columns measure how well it reproduces the reference it was fitted to. Longitude RMS is below 1″ for Sūrya, Candra, Budha, Śukra, Maṅgala, Śani; not for Guru 1.14″. The Swiss column is an independent ephemeris at random (non-grid) epochs, so it also covers sub-daily interpolation. The last column is the genuine held-out test: a SEPARATE fit with the years 1865–1875, 1995–2015 withheld from every fit step, evaluated inside those years — it **fails** (errors of tens to hundreds of arcseconds): the basis is redundant enough that the fit is unconstrained where there is no data, so the series is an interpolating representation of the reference over its fitted span, not a predictive dynamical theory. It must not be used outside 1850–2150 (the evaluator refuses). Rāhu = mean pāta; the true node of the N-body differs from it by up to 7105″ (by design). Lunar month from the fitted mean motions (whole 1800–2200 fit span) 29.530588707 d · sidereal year 365.2563820 d · anomalistic month 27.5545501 d · draconic month 27.2122205 d.
+
 
 
 ## Maintained Files
