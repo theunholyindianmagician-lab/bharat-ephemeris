@@ -76,7 +76,7 @@ A full de-fabrication pass was applied to the whole site:
 - The home orrery now places grahas by the computed kaksha law a/a⊕ = (B☉/B)^(2/3) from the bhagana constants, with the √-compressed display radius disclosed in the caption as a projection, not a spatial map.
 - One latent `math-core.js` bug was fixed: `aryabhataRationalKernel` passed a graha key string instead of the `SS.mandaParidhi` paridhi pair to `ssRectifiedParidhi` (NaN, previously masked by a static table). Canonical model outputs are regression-proven byte-identical before/after the fix (file md5 chain: `b8f8a112468d262e6cadf6f3332990aa` → `5b70d7ad7572fda8688f1e1c19dac51a` → `4010d6e97e7fe77778fcae6ac5f99e7d` after a follow-up key-spelling/epoch correction in the same function); 65/65 + 22/22 + 6/6 node tests pass.
 
-## सिद्धान्त-दृक् tier (2026-09-22, engine v2.4.0)
+## सिद्धान्त-दृक् tier (2026-09-22, engine v2.4.1)
 
 The third tier on the ENGINE page. Sūrya-Siddhānta structure — bīja-corrected bhagaṇas, the madhyama carrying its
 own long-period inequalities (Jupiter–Saturn great inequality, Saturn's Jupiter terms, the Moon's planetary terms
@@ -90,17 +90,19 @@ IAU 2000B nutation as vector rotations; every jyā by Mādhava's series) and the
 side (`#siddhanta-drik-panel`), the fitted bhagaṇas against the text's, the lunar-month figures, and the certificate
 lines straight from the bundle's `certification` block. Outside the certified span (1850–2150) the tier refuses.
 
-| graha | in-sample vs the N-body it was fitted to, 1850–2150, 15654 epochs: λ max / rms | β max / rms | vs Swiss Ephemeris (DE431-derived files), 1000 random epochs: λ max / rms | β max | withheld-interval fit, 1566 epochs inside 1865–1875, 1995–2015: λ max / rms |
+| graha | in-sample vs the N-body it was fitted to, 1850–2150, 15654 epochs: λ max / rms | β max / rms | vs Swiss Ephemeris (DE431-derived files), 1000 random epochs: λ max | β max | withheld-interval fit inside 1865–1875, 1995–2015: λ max |
 |---|---|---|---|---|---|
-| Sūrya (Sun) | 0.164″ / 0.034″ | 0.083″ / 0.019″ | 0.139″ / 0.034″ | 0.073″ | **110″ / 52″** |
-| Candra (Moon) | 0.885″ / 0.214″ | 0.570″ / 0.073″ | 0.595″ / 0.205″ | 0.497″ | **13″ / 4″** |
-| Budha (Mercury) | 0.240″ / 0.043″ | 0.179″ / 0.025″ | 0.172″ / 0.042″ | 0.176″ | — |
-| Śukra (Venus) | 0.683″ / 0.069″ | 0.265″ / 0.043″ | 0.464″ / 0.065″ | 0.238″ | — |
-| Maṅgala (Mars) | 2.248″ / 0.376″ | 0.681″ / 0.054″ | 2.251″ / 0.380″ | 0.486″ | — |
-| Guru (Jupiter) | 5.245″ / 0.949″ | 0.719″ / 0.196″ | 5.239″ / 0.954″ | 0.716″ | — |
-| Śani (Saturn) | 0.802″ / 0.141″ | 0.214″ / 0.070″ | 0.581″ / 0.144″ | 0.200″ | — |
+| Sūrya (Sun) | 0.164″ / 0.034″ | 0.083″ / 0.019″ | 0.139″ | 0.073″ | **110″** |
+| Candra (Moon) | 0.885″ / 0.214″ | 0.570″ / 0.073″ | 0.595″ | 0.497″ | **13″** |
+| Budha (Mercury) | 0.240″ / 0.043″ | 0.179″ / 0.025″ | 0.172″ | 0.176″ | — |
+| Śukra (Venus) | 0.683″ / 0.069″ | 0.265″ / 0.043″ | 0.464″ | 0.238″ | — |
+| Maṅgala (Mars) | 2.248″ / 0.376″ | 0.681″ / 0.054″ | 2.251″ | 0.486″ | — |
+| Guru (Jupiter) | 0.780″ / 0.206″ | 0.707″ / 0.195″ | 0.731″ | 0.682″ | — |
+| Śani (Saturn) | 0.802″ / 0.141″ | 0.214″ / 0.070″ | 0.581″ | 0.200″ | — |
 
-Apparent geocentric tropical longitudes and latitudes of date, from `test/certify-siddhanta.cjs` (gates at λ ≤ 1″, β ≤ 1″ on the MAXIMUM error: in-sample FAIL · Swiss FAIL · held-out FAIL). 12942 terms in all; frame `ecliptic-of-date-sidereal`; 5 mean longitudes carry long-period corrections in every argument. Maximum longitude error ≤ 1″ against both the N-body and Swiss for Sūrya, Candra, Budha, Śukra, Śani; not for Maṅgala 2.25″, Guru 5.25″. **In-sample means in-sample**: the shipped series was fitted on every daily reference sample of 1800–2200 (`heldOut: 0`); the first columns measure how well it reproduces the reference it was fitted to. The Swiss columns are an independent ephemeris at random (non-grid) epochs, so they also cover sub-daily interpolation and the N-body's own error (≤ 0.06″). The last column is the genuine held-out test: a SEPARATE two-stage fit with the years 1865–1875, 1995–2015 withheld from every fit step, evaluated inside those years — it **fails** (errors of arcseconds to arcminutes): the basis is redundant enough that the fit is unconstrained where there is no data, so the series is an interpolating representation of the reference over its fitted span, not a predictive dynamical theory. It must not be used outside 1850–2150 (the evaluator refuses). Rāhu = mean pāta; the true node of the N-body differs from it by up to 7121″ (by design). Lunar month from the fitted mean motions (whole 1800–2200 fit span) 29.530588708 d · sidereal year 365.2563820 d · anomalistic month 27.5545501 d · draconic month 27.2122208 d.
+Apparent geocentric tropical longitudes and latitudes of date, from `test/certify-siddhanta.cjs` (gates at λ ≤ 1″, β ≤ 1″ on the MAXIMUM error). 12880 terms in all; frame `ecliptic-of-date-sidereal`. **6 of 7 grahas are ≤ 1″ in longitude and latitude against both the N-body and Swiss** (Sūrya, Candra, Budha, Śukra, Guru, Śani); the exception is Maṅgala 2.25″. Jupiter's distance is fitted without the mean-longitude correction (`linearAngles`): the great inequality belongs to the angular position, not the radial distance, and carrying it in the distance channel made that fit degenerate and concentrated a 24″-equivalent error at the 1976 Jupiter–Saturn conjunction — the exact geometry that converts a radial error into a longitude error (this alone was Jupiter's former 5.2″). Mars is distance-limited at perihelic opposition (1924, 2003, …): the Mars–Jupiter terms that would remove it are near-degenerate over a 400-year span and cannot be added without cancelling giants.
+
+**In-sample means in-sample**: the shipped series was fitted on every daily reference sample of 1800–2200 (`heldOut: 0`); the first columns measure how well it reproduces the reference it was fitted to. The Swiss columns are an independent ephemeris at random (non-grid) epochs. The withheld-interval column is a SEPARATE two-stage fit with the years 1865–1875, 1995–2015 withheld from every fit step, evaluated inside those years — it **fails** (Sun 110″, Moon 12″): the basis is redundant enough that the fit is unconstrained where there is no data, so the series is an interpolating representation of the reference over its fitted span, not a predictive dynamical theory; the evaluator refuses dates outside 1850–2150. Rāhu = mean pāta (differs from the true node by up to 7121″ by design). Lunar month 29.530588708 d · sidereal year 365.2563820 d · anomalistic month 27.5545501 d · draconic month 27.2122208 d.
 
 
 ## Maintained Files
