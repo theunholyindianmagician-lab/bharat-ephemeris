@@ -284,9 +284,9 @@ function evalRhs(y, gm, dydt, options = {}) {
 
       // 2PN
       const factor2pn = (3.0 * gmSun * gmSun) / (C4 * r2 * r2);
-      acc[i3]     += factor2pn * (rx / r);
-      acc[i3 + 1] += factor2pn * (ry / r);
-      acc[i3 + 2] += factor2pn * (rz / r);
+      acc[i3]     -= factor2pn * (rx / r);
+      acc[i3 + 1] -= factor2pn * (ry / r);
+      acc[i3 + 2] -= factor2pn * (rz / r);
 
       // Lense-Thirring
       const vx = vel[i][0] - vel[0][0];
