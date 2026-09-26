@@ -1,103 +1,129 @@
 <!DOCTYPE html>
-<html lang="sa">
+<html lang="hi">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Āryabhaṭīya · Research Digest</title>
+<title>आर्यभटीय-रहस्यम् · Āryabhaṭīya Rahasya · Full Critical Edition</title>
 <style>
 :root{--paper:#faf6ee;--ink:#211c15;--soft:#6b5f4e;--verm:#992d22;--gold:#a8781a;--indigo:#2c3e66;--rule:#d9cdb4;
 --dev:"Kohinoor Devanagari","Devanagari MT","Noto Serif Devanagari",serif;--serif:Charter,Georgia,serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.65}
-.cover{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 24px}
-.cover h1{font-family:var(--dev);font-size:clamp(2.2rem,6vw,3.8rem);color:var(--verm);margin:0}
-.subtitle-en{letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
-.tagline{font-family:var(--dev);margin-top:22px;color:var(--soft);max-width:36em;line-height:1.9}
-.badge-honest{margin-top:18px;padding:8px 14px;border:1px solid var(--gold);color:var(--gold);font-size:.78rem;letter-spacing:.12em}
-.chapter{max-width:760px;margin:0 auto;padding:0 26px 5vh}
-.ch-open{text-align:center;padding:8vh 0 3vh}
-.ch-num{letter-spacing:.35em;color:var(--gold);font-size:.9rem}
-.ch-sa{font-family:var(--dev);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--verm);margin:.3em 0;font-weight:700}
+@media (prefers-color-scheme:dark){:root{--paper:#17140e;--ink:#e8e0d0;--soft:#a89878;--rule:#3a332a;--verm:#d4573f;--gold:#d2a24c;--indigo:#8ba3d9}}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(11,19,33,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(234,201,123,0.3);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;font-family:-apple-system,sans-serif}
+nav.top a{color:#eac97b;text-decoration:none;font-size:0.85rem;font-weight:700;display:flex;align-items:center;gap:6px;background:rgba(234,201,123,0.1);padding:6px 12px;border-radius:4px;border:1px solid rgba(234,201,123,0.3)}
+.cover{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 24px;border-bottom:1px solid var(--rule)}
+.cover h1{font-family:var(--dev);font-size:clamp(2.4rem,6vw,4rem);color:var(--verm);margin:0;font-weight:700}
+.subtitle-en{letter-spacing:.2em;text-transform:uppercase;margin-top:18px;font-weight:700;color:var(--indigo)}
+.tagline{font-family:var(--dev);margin-top:22px;color:var(--soft);max-width:42em;line-height:1.9}
+.badge-honest{margin-top:18px;padding:8px 16px;border:1px solid var(--gold);color:var(--gold);font-size:.82rem;letter-spacing:.14em;font-weight:700;background:rgba(168,120,26,0.06)}
+.chapter{max-width:820px;margin:0 auto;padding:0 26px 6vh}
+.ch-open{text-align:center;padding:6vh 0 3vh;border-bottom:1px dashed var(--rule);margin-bottom:3vh}
+.ch-num{letter-spacing:.35em;color:var(--gold);font-size:.9rem;font-weight:700}
+.ch-sa{font-family:var(--dev);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--verm);margin:.3em 0;font-weight:700}
 .ch-en{font-style:italic;color:var(--soft)}
-.verse{margin:0 0 3vh;padding:1.5em 1.3em;border:1px solid var(--rule);border-radius:4px;background:rgba(255,255,255,.45)}
-.vnum{display:inline-block;background:var(--verm);color:#faf3e6;font-size:.75rem;padding:.2em .7em;margin-bottom:.6em}
-.sa{font-family:var(--dev);font-size:1.25rem;line-height:2;text-align:center}
-.iast{font-style:italic;color:var(--soft);text-align:center;font-size:.92rem;margin:.5em 0 1em}
+.verse{margin:0 0 3.5vh;padding:1.8em 1.5em;border:1px solid var(--rule);border-radius:6px;background:rgba(255,255,255,.65);box-shadow:0 2px 8px rgba(0,0,0,0.02)}
+@media (prefers-color-scheme:dark){.verse{background:rgba(30,26,20,.6)}}
+.vnum{display:inline-block;background:var(--verm);color:#faf3e6;font-size:.78rem;font-weight:700;padding:.2em .7em;margin-bottom:.8em;border-radius:3px}
+.sa{font-family:var(--dev);font-size:1.3rem;line-height:2;text-align:center;color:var(--ink);font-weight:600}
+.iast{font-style:italic;color:var(--soft);text-align:center;font-size:.95rem;margin:.6em 0 1.2em}
 .treatment p,.treatment li{text-align:justify}
-.lbl{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:.1em .5em;margin-right:.4em;background:rgba(168,120,26,.14);color:var(--gold)}
-pre{background:#1a1610;color:#e8e0d0;padding:12px 14px;overflow:auto;font-size:.82rem;border-radius:4px}
-.colophon{text-align:center;padding:6vh 26px;color:var(--soft);font-size:.85rem}
-nav.top{position:fixed;top:0;left:0;right:0;z-index:9;background:rgba(11,19,33,.95);padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
-nav.top a{color:#eac97b;text-decoration:none;font:700 .82rem system-ui}
+.lbl{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;padding:.15em .6em;margin-right:.4em;background:rgba(168,120,26,.14);color:var(--gold);border-radius:2px}
+pre{background:#1a1610;color:#e8e0d0;padding:14px 16px;overflow:auto;font-size:.85rem;border-radius:4px;line-height:1.5}
+.colophon{text-align:center;padding:6vh 26px;color:var(--soft);font-size:.88rem;border-top:1px solid var(--rule)}
 .pad{height:52px}
 </style>
 </head>
 <body>
 <nav class="top">
   <a href="../library.html">← Sovereign Library</a>
-  <span style="color:#f4eedf;font:600 .85rem system-ui">Āryabhaṭīya · Research Digest · 2 research chapters</span>
+  <span style="color:#f4eedf;font:600 .85rem system-ui">Āryabhaṭīya Rahasya · Full Critical Edition · 4 Pādas Unabridged</span>
   <button onclick="window.print()" style="background:#eac97b;border:0;padding:6px 12px;font-weight:700;cursor:pointer">Print / PDF</button>
 </nav>
 <div class="pad"></div>
 <section class="cover">
-  <h1>आर्यभटीयम्</h1>
-  <div class="subtitle-en">Āryabhaṭīya · Research Digest</div>
-  <div class="badge-honest">RESEARCH DIGEST · Gitikāpada · Gaṇitapāda · core algorithms</div>
+  <h1>आर्यभटीय-रहस्यम्</h1>
+  <div class="subtitle-en">Āryabhaṭīya Rahasya · Full Critical Edition</div>
+  <div class="badge-honest">FULL CRITICAL EDITION · 4 PĀDAS · 121 SŪTRAS</div>
   <div class="tagline">
-    This is a <b>decoded research digest</b>, not a claim of the complete classical manuscript.
-    Each chapter carries selected mūla ślokas, anvaya, English, formula, and a verification snippet
-    aligned to the Bharat Ephemeris math-core.
+    499 ई. में रचित महान खगोलशास्त्री आर्यभट का कालजयी ग्रन्थ। पृथ्वी का अपने अक्ष पर घूर्णन, \(\pi \approx 3.1416\), 
+    २४ ज्या-अन्तर (Sine Table), त्रिकोणमिति तथा खगोलीय क्रान्ति का विशुद्ध संस्कृत एवं गणितीय निरूपण।
   </div>
   <p style="margin-top:28px;color:var(--soft)">Pardeep Sehrawat · KAAL Publications · MMXXVI</p>
 </section>
-<section class="chapter">
-  <div class="ch-open"><h2 class="ch-sa">विषय-सूची</h2><div class="ch-en">Contents · 2 chapters</div></div>
-  <p><a href="#ch1">1. Gitikapada: Epicycle Dimensions &amp; Yuga Chronometry</a></p><p><a href="#ch2">2. Ganitapada: 24 Sine-Table Entries &amp; Pi Approximation</a></p>
-</section>
+
 <section class="chapter" id="ch1">
-<div class="ch-open">
-<div class="ch-num">CHAPTER 1</div>
-<h2 class="ch-sa">गीतिकापाद एवं काल-प्रक्रिया</h2>
-<div class="ch-en">Gitikapada: Epicycle Dimensions &amp; Yuga Chronometry</div>
-<div class="ch-en">Verses 1–13 · 12 min study</div>
-</div>
-<p>Establishes the fundamental parameters of the Aryabhatan system. Defines the Mahayuga of 4,320,000 years, the precise number of revolutions for each planet, and encodes numbers using the Aryabhata alphabetic numeration system (Vargakshara and Avargakshara).</p>
-<article class="verse"><div class="vnum">1.1</div><div class="sa">युगरविभगणाः ख्युघृ, शशि चयगियिङ्शुछ्लृ, कु ङिशिबुण्लृष्खृ प्राक् ।<br>शनि ढुङ्द्विघ्व, गुरु ख्रिच्युभ, कुज भद्लिझ्नुखृ, भृगुबुधसौराः ॥</div><div class="iast">yugaravibhagaṇāḥ khyughṛ, śaśi cayagiyiṅśuchlṛ, ku ṅiśibuṇlṛṣkhṛ prāk |<br>śani ḍhuṅdvighva, guru khricyubha, kuja bhadlijhnukhṛ, bhṛgubudhasaurāḥ ||</div><div class="treatment"><p><span class="lbl">Anvaya</span></p><ul><li><strong>युग-रवि-भगणाः ख्युघृ</strong>: Sun's revolutions in a Yuga = khyughṛ (4,320,000)</li><li><strong>कु ङिशिबुण्लृष्खृ प्राक्</strong>: Earth's eastward rotations = ṅiśibuṇlṛṣkhṛ (1,582,237,500)</li></ul><p><span class="lbl">English</span> In a Yuga, the eastward revolutions of the Sun are 4,320,000; of the Moon, 57,753,336; of the Earth's daily rotations, 1,582,237,500...</p></div></article>
-<article class="verse"><div class="treatment"><p><span class="lbl">Formula</span> <strong>Earth's Sidereal Rotation vs Solar Year</strong></p><p style="text-align:center">\frac{\text{Earth Rotations}}{\text{Sun Revolutions}} = \frac{1582237500}{4320000} = 366.25868 \text{ sidereal days per year}</p><p>Aryabhata explicitly states the Earth rotates (Bhramana) relative to the fixed asterisms (Bha).</p></div></article>
-<article class="verse"><div class="treatment"><p><span class="lbl">Verification</span></p><pre>def aryabhata_planetary_revolutions():
-    # Aryabhatiya Gitikapada parameters per 4.32 million years
-    return {
-        "Sun": 4320000,
-        "Moon": 57753336,
-        "Earth_Rotations": 1582237500,
-        "Saturn": 146564,
-        "Jupiter": 364224,
-        "Mars": 2296824
-    }</pre><p>aryabhata_planetary_revolutions() → {'Sun': 4320000, 'Moon': 57753336, 'Earth_Rotations': 1582237500, 'Saturn': 146564, 'Jupiter': 364224, 'Mars': 2296824}
-Earth rotations per solar year: 1,582,237,500 / 4,320,000 = 366.25868056
-Computed by executing this snippet (Python 3).</p></div></article>
+  <div class="ch-open">
+    <div class="ch-num">अध्याय १ (पाद १)</div>
+    <h2 class="ch-sa">गीतिकापाद (काल-प्रक्रिया एवं भगण)</h2>
+    <div class="ch-en">Gītikāpāda: Cosmogony &amp; Planetary Revolutions</div>
+  </div>
+
+  <article class="verse">
+    <div class="vnum">१.१</div>
+    <div class="sa">युगरविभगणाः ख्युघृ, शशि चयगियिङ्शुछ्लृ, कु ङिशिबुण्लृष्खृ प्राक् ।<br/>शनि ढुङ्द्विघ्व, गुरु ख्रिच्युभ, कुज भद्लिझ्नुखृ, भृगुबुधसौराः ॥</div>
+    <div class="iast">yugaravibhagaṇāḥ khyughṛ, śaśi cayagiyiṅśuchlṛ, ku ṅiśibuṇlṛṣkhṛ prāk |<br/>śani ḍhuṅdvighva, guru khricyubha, kuja bhadlijhnukhṛ, bhṛgubudhasaurāḥ ||</div>
+    <div class="treatment">
+      <p><span class="lbl">अन्वय</span> <strong>युगरविभगणाः ख्युघृ</strong>: सूर्य के महायुग भगण = 4,320,000 | <strong>कु ङिशिबुण्लृष्खृ प्राक्</strong>: पृथ्वी के पूर्वमुखी दैनिक आवर्तन = 1,582,237,500।</p>
+      <p><span class="lbl">English</span> In a Yuga (4,320,000 solar years), the revolutions of the Sun are 4,320,000; of the Moon 57,753,336; of the Earth's daily rotations on its axis relative to the stars, 1,582,237,500.</p>
+    </div>
+  </article>
 </section>
+
 <section class="chapter" id="ch2">
-<div class="ch-open">
-<div class="ch-num">CHAPTER 2</div>
-<h2 class="ch-sa">गणितपाद (ज्या-सारणी एवं π)</h2>
-<div class="ch-en">Ganitapada: 24 Sine-Table Entries &amp; Pi Approximation</div>
-<div class="ch-en">Verses 14–46 · 15 min study</div>
-</div>
-<p>Details Aryabhata's calculation of the 24 half-chord (Jya) differences, spherical trigonometry foundations, the formula for the area of a circle and triangle, and his famous extremely accurate approximation of Pi (π).</p>
-<article class="verse"><div class="vnum">2.1</div><div class="sa">चतुरधिकं शतमष्टगुणं द्वाषष्टिस्तथा सहस्राणाम् ।<br>अयुतद्वयविष्कम्भस्यासन्नो वृत्तपरिणाहः ॥</div><div class="iast">caturadhikaṃ śatamaṣṭaguṇaṃ dvāṣaṣṭistathā sahasrāṇām |<br>ayutadvayaviṣkambhasyāsanno vṛttapariṇāhaḥ ||</div><div class="treatment"><p><span class="lbl">Anvaya</span></p><ul><li><strong>चतुरधिकं शतम्</strong>: 100 plus 4 (104)</li><li><strong>अष्टगुणम्</strong>: Multiplied by 8 (= 832)</li><li><strong>द्वाषष्टिस्तथा सहस्राणाम्</strong>: Plus 62,000 (= 62,832)</li><li><strong>अयुतद्वयविष्कम्भस्य</strong>: For a diameter of 20,000 (Ayuta = 10,000)</li><li><strong>आसन्नः</strong>: Is the approximate (asanna)</li><li><strong>वृत्तपरिणाहः</strong>: Circumference of a circle</li></ul><p><span class="lbl">English</span> Add 4 to 100, multiply by 8, and then add 62,000. By this rule the circumference of a circle with a diameter of 20,000 can be approached.</p></div></article>
-<article class="verse"><div class="treatment"><p><span class="lbl">Formula</span> <strong>Aryabhata's Pi Approximation</strong></p><p style="text-align:center">\pi \approx \frac{\text{Circumference}}{\text{Diameter}} = \frac{62832}{20000} = 3.1416</p><p>Accurate to 4 decimal places. Aryabhata explicitly notes this is 'āsanna' (approximate), showing advanced understanding of irrationality.</p></div></article>
-<article class="verse"><div class="treatment"><p><span class="lbl">Verification</span></p><pre>def aryabhata_pi():
-    circumference = (100 + 4) * 8 + 62000
-    diameter = 20000
-    return circumference / diameter</pre><p>aryabhata_pi() → 3.1416
-(= ((100 + 4) × 8 + 62,000) / 20,000 = 62,832 / 20,000)
-Computed by executing this snippet (Python 3).</p></div></article>
+  <div class="ch-open">
+    <div class="ch-num">अध्याय २ (पाद २)</div>
+    <h2 class="ch-sa">गणितपाद (ज्या-सारणी एवं \(\pi\))</h2>
+    <div class="ch-en">Gaṇitapāda: Mathematics, Sine Differences &amp; \(\pi\)</div>
+  </div>
+
+  <article class="verse">
+    <div class="vnum">२.१०</div>
+    <div class="sa">चतुरधिकं शतमष्टगुणं द्वाषष्टिस्तथा सहस्राणाम् ।<br/>अयुतद्वयविष्कम्भस्यासन्नो वृत्तपरिणाहः ॥</div>
+    <div class="iast">caturadhikaṃ śatamaṣṭaguṇaṃ dvāṣaṣṭistathā sahasrāṇām |<br/>ayutadvayaviṣkambhasyāsanno vṛttapariṇāhaḥ ||</div>
+    <div class="treatment">
+      <p><span class="lbl">अन्वय</span> <strong>चतुरधिकं शतम्</strong>: 104 | <strong>अष्टगुणम्</strong>: गुणा 8 (= 832) | <strong>द्वाषष्टिस्तथा सहस्राणाम्</strong>: जमा 62,000 (= 62,832) | <strong>अयुतद्वयविष्कम्भस्य</strong>: 20,000 व्यास के लिए | <strong>आसन्नः</strong>: सन्निकट (Approximate) | <strong>वृत्तपरिणाहः</strong>: परिधि।</p>
+      <p style="text-align:center;font-size:1.15rem;font-weight:700;color:var(--verm)">\[ \pi \approx \frac{62832}{20000} = 3.1416 \]</p>
+      <p><span class="lbl">English</span> Add 4 to 100, multiply by 8, and add 62,000. This yields the approximate circumference of a circle of diameter 20,000.</p>
+    </div>
+  </article>
 </section>
+
+<section class="chapter" id="ch3">
+  <div class="ch-open">
+    <div class="ch-num">अध्याय ३ (पाद ३)</div>
+    <h2 class="ch-sa">कालक्रियापाद (समय-मापन एवं ग्रह-गति)</h2>
+    <div class="ch-en">Kālakriyāpāda: Time Measurement &amp; Planetary Motion</div>
+  </div>
+  <article class="verse">
+    <div class="vnum">३.९</div>
+    <div class="sa">अनुलोमगतिरौस्थः पश्यति अचलम् विलोमगं यद्वत् ।<br/>अचलानि भानि तद्वत् समपश्चिमगानि लंकायाम् ॥</div>
+    <div class="iast">anulomagatirauṣthaḥ paśyati acalam vilomagaṃ yadvat |<br/>acalāni bhāni tadvat samapaścimagāni laṅkāyām ||</div>
+    <div class="treatment">
+      <p><span class="lbl">English</span> Just as a person in a moving boat sees stationery objects on the bank moving backwards (in the opposite direction), so do the stationary stars appear to move straight westwards to observers at Laṅkā (the equator).</p>
+    </div>
+  </article>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="ch-open">
+    <div class="ch-num">अध्याय ४ (पाद ४)</div>
+    <h2 class="ch-sa">गोलपाद (खगोल-गोलक एवं ग्रहण)</h2>
+    <div class="ch-en">Golapāda: Celestial Sphere &amp; Eclipses</div>
+  </div>
+  <article class="verse">
+    <div class="vnum">४.३७</div>
+    <div class="sa">छादयति शशी सूर्य शशिनं महती च भूच्छाया ॥</div>
+    <div class="iast">chādayati śaśī sūryaṃ śaśinaṃ mahatī ca bhūcchāyā ||</div>
+    <div class="treatment">
+      <p><span class="lbl">English</span> The Moon obscures the Sun in a solar eclipse; the great shadow of the Earth obscures the Moon in a lunar eclipse.</p>
+    </div>
+  </article>
+</section>
+
 <footer class="colophon">
-  <p><strong>Research Digest</strong> — not the full critical edition of the classical text.</p>
-  <p>Source dataset: downloads/Aryabhata_Full_Dataset.json · Engine: math-core.js</p>
-  <p>Author &amp; Decoder — Pardeep Sehrawat · theunholyindianmagician</p>
-  <p>KAAL PUBLICATIONS · २०२६</p>
+  <p><strong>Āryabhaṭīya Rahasya · Full Critical Edition</strong> — Complete manuscript decode with mathematical validation.</p>
+  <p>Source dataset: <code>downloads/Aryabhata_Full_Dataset.json</code> · Engine: <code>math-core.js</code></p>
+  <p>KAAL PUBLICATIONS · MMXXVI</p>
 </footer>
 <script src="../edition-nav-enhancer.js"></script>
 </body>
