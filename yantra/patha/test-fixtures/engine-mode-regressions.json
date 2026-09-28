@@ -1,520 +1,521 @@
 {
-  "provenance": {
-    "classical": "Frozen pre-fix working tree, same pure classical output at every listed epoch; mathematical regression only, not external accuracy validation.",
-    "baselineSha256": "97112bf9b5cd850138d9ead474a809f7eedf0273829adbbe0e0a7b2971a405a4",
-    "modern": "Bundled Astronomy Engine, UT input, true ecliptic of date, harmonic corrections off. Values rounded to nine decimal places; numerical regression, not observational truth."
+ "provenance": {
+  "classical": "Frozen pre-fix working tree, same pure classical output at every listed epoch; mathematical regression only, not external accuracy validation.",
+  "baselineSha256": "97112bf9b5cd850138d9ead474a809f7eedf0273829adbbe0e0a7b2971a405a4",
+  "modern": "Bundled Astronomy Engine, UT input, true ecliptic of date, harmonic corrections off. Values rounded to nine decimal places; numerical regression, not observational truth."
+ },
+ "classical": [
+  {
+   "jd": 1721425.5,
+   "longitudes": [
+    289.6466587991041,
+    165.66810889001226,
+    24.547894591030342,
+    301.0366321056092,
+    194.69040399029268,
+    333.9320492462891,
+    86.86194107190732,
+    270.32053009874573,
+    90.32053009874573
+   ]
   },
-  "classical": [
+  {
+   "jd": 1903682.5,
+   "longitudes": [
+    282.3357016092584,
+    80.05751998458476,
+    191.3130609591867,
+    279.96273483220284,
+    216.7086841438927,
+    310.39229383774637,
+    55.566306874096085,
+    333.4705704342332,
+    153.4705704342332
+   ]
+  },
+  {
+   "jd": 2415020.5,
+   "longitudes": [
+    257.46316398811905,
+    246.15625467818154,
+    260.0923260271197,
+    235.14202975738658,
+    222.6253296761446,
+    286.6691093305849,
+    240.2087356595356,
+    240.32610276332832,
+    60.32610276332832
+   ]
+  },
+  {
+   "jd": 2451545,
+   "longitudes": [
+    256.0552756966622,
+    193.90124225545082,
+    303.01754726563354,
+    248.39268543767162,
+    5.993270259164888,
+    219.80989254332758,
+    9.105603072381655,
+    105.08228419314895,
+    285.082284193149
+   ]
+  },
+  {
+   "jd": 2461269.4375,
+   "longitudes": [
+    119.03148075345678,
+    169.9322098444444,
+    67.82141595098813,
+    110.79844340586988,
+    109.8503804352685,
+    164.118273426707,
+    342.1432526930007,
+    309.8347848590154,
+    129.83478485901531
+   ]
+  },
+  {
+   "jd": 2461290.7708333335,
+   "longitudes": [
+    139.5948245648184,
+    86.80666160755118,
+    81.50105581905473,
+    148.77239934821336,
+    114.55883417471705,
+    177.40922913277734,
+    340.70846104781253,
+    308.70444218890634,
+    128.7044421889064
+   ]
+  },
+  {
+   "jd": 2488069.5,
+   "longitudes": [
+    254.64826176881252,
+    127.9399074234567,
+    1.329942397137188,
+    265.11458086109815,
+    180.84828957196123,
+    296.8821152073367,
+    174.8521325350456,
+    329.8384247567002,
+    149.8384247567002
+   ]
+  },
+  {
+   "jd": 2816787.5,
+   "longitudes": [
+    239.47482267817145,
+    275.02076444361865,
+    211.07401668132866,
+    229.4141979676765,
+    139.97253532804655,
+    278.61149879422896,
+    340.0805182886329,
+    192.7742871863329,
+    12.77428718633297
+   ]
+  }
+ ],
+ "modern": [
+  {
+   "jd": 1721425.5,
+   "rows": [
     {
-      "jd": 1721425.5,
-      "longitudes": [
-        289.6465844859522,
-        165.66712160024304,
-        24.54785914173408,
-        301.0365185879564,
-        194.6903994062004,
-        331.7594551184595,
-        86.86194676498172,
-        270.3205339682703,
-        90.3205339682703
-      ]
+     "key": "surya",
+     "longitude": "281.423296034",
+     "longitudePre77TermNutation": "281.423279718"
     },
     {
-      "jd": 1903682.5,
-      "longitudes": [
-        282.33387083403625,
-        80.0351515839962,
-        191.3122451069546,
-        279.9595374747249,
-        216.70841666916795,
-        302.88984460716756,
-        55.56639408295371,
-        333.47066554577975,
-        153.47066554577975
-      ]
+     "key": "candra",
+     "longitude": "162.352950109",
+     "longitudePre77TermNutation": "162.352933793"
     },
     {
-      "jd": 2415020.5,
-      "longitudes": [
-        257.463193248553,
-        246.15664867365297,
-        260.0923477699064,
-        235.14206589570244,
-        222.62533552915602,
-        285.3332105818994,
-        240.20873894831868,
-        240.3261012491971,
-        60.32610124919711
-      ]
+     "key": "mangala",
+     "longitude": "12.038770922",
+     "longitudePre77TermNutation": "12.038754606"
     },
     {
-      "jd": 2451545,
-      "longitudes": [
-        256.0555109412994,
-        193.90408844719377,
-        303.01772373390713,
-        248.39308470737933,
-        5.993274506878038,
-        219.27434668467413,
-        9.105600673978017,
-        105.08227201952735,
-        285.0822720195274
-      ]
+     "key": "budha",
+     "longitude": "287.966434306",
+     "longitudePre77TermNutation": "287.966417990"
     },
     {
-      "jd": 2461269.4375,
-      "longitudes": [
-        119.03200651694982,
-        169.9392424831684,
-        67.82177606078244,
-        110.79936959948941,
-        109.85050366908172,
-        167.31123588853052,
-        342.143223148885,
-        309.83475579785204,
-        129.83475579785198
-      ]
+     "key": "guru",
+     "longitude": "189.273462467",
+     "longitudePre77TermNutation": "189.273446151"
     },
     {
-      "jd": 2461290.7708333335,
-      "longitudes": [
-        139.5953571475864,
-        86.81453659364144,
-        81.5013991843636,
-        148.77338661465922,
-        114.5589522527311,
-        181.73427441693718,
-        340.7084182856746,
-        308.70441308727936,
-        128.70441308727936
-      ]
+     "key": "shukra",
+     "longitude": "327.390592447",
+     "longitudePre77TermNutation": "327.390576131"
     },
     {
-      "jd": 2488069.5,
-      "longitudes": [
-        254.64867167766147,
-        127.94557224610031,
-        1.3301209976577297,
-        265.11523360785986,
-        180.8483387798393,
-        295.23813715285826,
-        174.85215264650594,
-        329.8384035429124,
-        149.83840354291237
-      ]
-    },
-    {
-      "jd": 2816787.5,
-      "longitudes": [
-        239.47489947146858,
-        275.02169984131785,
-        211.0740675301074,
-        229.4143243471965,
-        139.97253859503303,
-        277.44550083555873,
-        340.08051939744405,
-        192.77428320389254,
-        12.774283203892537
-      ]
+     "key": "shani",
+     "longitude": "71.112461049",
+     "longitudePre77TermNutation": "71.112444732"
     }
-  ],
-  "modern": [
+   ]
+  },
+  {
+   "jd": 1903682.5,
+   "rows": [
     {
-      "jd": 1721425.5,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "281.423296034",
-          "longitudePre77TermNutation": "281.423279718"
-        },
-        {
-          "key": "candra",
-          "longitude": "162.352950109",
-          "longitudePre77TermNutation": "162.352933793"
-        },
-        {
-          "key": "mangala",
-          "longitude": "12.038770922",
-          "longitudePre77TermNutation": "12.038754606"
-        },
-        {
-          "key": "budha",
-          "longitude": "287.966434306",
-          "longitudePre77TermNutation": "287.966417990"
-        },
-        {
-          "key": "guru",
-          "longitude": "189.273462467",
-          "longitudePre77TermNutation": "189.273446151"
-        },
-        {
-          "key": "shukra",
-          "longitude": "327.390592447",
-          "longitudePre77TermNutation": "327.390576131"
-        },
-        {
-          "key": "shani",
-          "longitude": "71.112461049",
-          "longitudePre77TermNutation": "71.112444732"
-        }
-      ]
+     "key": "surya",
+     "longitude": "282.199832845",
+     "longitudePre77TermNutation": "282.199822517"
     },
     {
-      "jd": 1903682.5,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "282.199832845",
-          "longitudePre77TermNutation": "282.199822517"
-        },
-        {
-          "key": "candra",
-          "longitude": "84.193523544",
-          "longitudePre77TermNutation": "84.193513216"
-        },
-        {
-          "key": "mangala",
-          "longitude": "188.709017576",
-          "longitudePre77TermNutation": "188.709007248"
-        },
-        {
-          "key": "budha",
-          "longitude": "275.351421450",
-          "longitudePre77TermNutation": "275.351411122"
-        },
-        {
-          "key": "guru",
-          "longitude": "216.942120322",
-          "longitudePre77TermNutation": "216.942109994"
-        },
-        {
-          "key": "shukra",
-          "longitude": "303.369306973",
-          "longitudePre77TermNutation": "303.369296645"
-        },
-        {
-          "key": "shani",
-          "longitude": "53.060442559",
-          "longitudePre77TermNutation": "53.060432231"
-        }
-      ]
+     "key": "candra",
+     "longitude": "84.193523544",
+     "longitudePre77TermNutation": "84.193513216"
     },
     {
-      "jd": 2415020.5,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "280.153457417",
-          "longitudePreDeltaTFix": "280.153458884",
-          "longitudePre77TermNutation": "280.153467980"
-        },
-        {
-          "key": "candra",
-          "longitude": "272.417125701",
-          "longitudePreDeltaTFix": "272.417008514",
-          "longitudePre77TermNutation": "272.417136265"
-        },
-        {
-          "key": "mangala",
-          "longitude": "283.867681456",
-          "longitudePreDeltaTFix": "283.867685148",
-          "longitudePre77TermNutation": "283.867692020"
-        },
-        {
-          "key": "budha",
-          "longitude": "258.997801817",
-          "longitudePreDeltaTFix": "258.997800996",
-          "longitudePre77TermNutation": "258.997812381"
-        },
-        {
-          "key": "guru",
-          "longitude": "241.136381756",
-          "longitudePreDeltaTFix": "241.136390575",
-          "longitudePre77TermNutation": "241.136392320"
-        },
-        {
-          "key": "shukra",
-          "longitude": "306.374344191",
-          "longitudePreDeltaTFix": "306.374343663",
-          "longitudePre77TermNutation": "306.374354755"
-        },
-        {
-          "key": "shani",
-          "longitude": "267.714994051",
-          "longitudePreDeltaTFix": "267.715003577",
-          "longitudePre77TermNutation": "267.715004615"
-        }
-      ]
+     "key": "mangala",
+     "longitude": "188.709017576",
+     "longitudePre77TermNutation": "188.709007248"
     },
     {
-      "jd": 2451545,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "280.368768192",
-          "longitudePreDeltaTFix": "280.368738640",
-          "longitudePre77TermNutation": "280.368738438",
-          "longitudePreIersDeltaT": "280.368768204"
-        },
-        {
-          "key": "candra",
-          "longitude": "223.323918377",
-          "longitudePreDeltaTFix": "223.323891127",
-          "longitudePre77TermNutation": "223.323888750",
-          "longitudePreIersDeltaT": "223.323918516"
-        },
-        {
-          "key": "mangala",
-          "longitude": "327.963928682",
-          "longitudePreDeltaTFix": "327.963899078",
-          "longitudePre77TermNutation": "327.963898924",
-          "longitudePreIersDeltaT": "327.963928691"
-        },
-        {
-          "key": "budha",
-          "longitude": "271.888941507",
-          "longitudePreDeltaTFix": "271.888912066",
-          "longitudePre77TermNutation": "271.888911759",
-          "longitudePreIersDeltaT": "271.888941525"
-        },
-        {
-          "key": "guru",
-          "longitude": "25.254229602",
-          "longitudePreDeltaTFix": "25.254199845",
-          "longitudePre77TermNutation": "25.254199837",
-          "longitudePreIersDeltaT": "25.254229603"
-        },
-        {
-          "key": "shukra",
-          "longitude": "241.565262453",
-          "longitudePreDeltaTFix": "241.565232940",
-          "longitudePre77TermNutation": "241.565232701",
-          "longitudePreIersDeltaT": "241.565262467"
-        },
-        {
-          "key": "shani",
-          "longitude": "40.396153907",
-          "longitudePreDeltaTFix": "40.396124137",
-          "longitudePre77TermNutation": "40.396124141"
-        }
-      ]
+     "key": "budha",
+     "longitude": "275.351421450",
+     "longitudePre77TermNutation": "275.351411122"
     },
     {
-      "jd": 2461269.4375,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "144.071868410",
-          "longitudePreDeltaTFix": "144.071936937",
-          "longitudePre77TermNutation": "144.071871816",
-          "longitudePreIersDeltaT": "144.071872349"
-        },
-        {
-          "key": "candra",
-          "longitude": "197.646694984",
-          "longitudePreDeltaTFix": "197.647621780",
-          "longitudePre77TermNutation": "197.646747338",
-          "longitudePreIersDeltaT": "197.646747871"
-        },
-        {
-          "key": "mangala",
-          "longitude": "93.679756995",
-          "longitudePreDeltaTFix": "93.679803531",
-          "longitudePre77TermNutation": "93.679759147",
-          "longitudePreIersDeltaT": "93.679759680"
-        },
-        {
-          "key": "budha",
-          "longitude": "132.966304071",
-          "longitudePreDeltaTFix": "132.966443414",
-          "longitudePre77TermNutation": "132.966311516",
-          "longitudePreIersDeltaT": "132.966312049"
-        },
-        {
-          "key": "guru",
-          "longitude": "130.469752855",
-          "longitudePreDeltaTFix": "130.469767980",
-          "longitudePre77TermNutation": "130.469753216",
-          "longitudePreIersDeltaT": "130.469753748"
-        },
-        {
-          "key": "shukra",
-          "longitude": "189.931971197",
-          "longitudePreDeltaTFix": "189.932038641",
-          "longitudePre77TermNutation": "189.931974541",
-          "longitudePreIersDeltaT": "189.931975073"
-        },
-        {
-          "key": "shani",
-          "longitude": "14.371745400",
-          "longitudePreDeltaTFix": "14.371742346",
-          "longitudePre77TermNutation": "14.371744724",
-          "longitudePreIersDeltaT": "14.371745256"
-        }
-      ]
+     "key": "guru",
+     "longitude": "216.942120322",
+     "longitudePre77TermNutation": "216.942109994"
     },
     {
-      "jd": 2461290.7708333335,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "164.668454181",
-          "longitudePreDeltaTFix": "164.668490517",
-          "longitudePre77TermNutation": "164.668424785",
-          "longitudePreIersDeltaT": "164.668458436"
-        },
-        {
-          "key": "candra",
-          "longitude": "113.847187397",
-          "longitudePreDeltaTFix": "113.848185725",
-          "longitudePre77TermNutation": "113.847216493",
-          "longitudePreIersDeltaT": "113.847250145"
-        },
-        {
-          "key": "mangala",
-          "longitude": "107.342234061",
-          "longitudePreDeltaTFix": "107.342245474",
-          "longitudePre77TermNutation": "107.342203149",
-          "longitudePreIersDeltaT": "107.342236801"
-        },
-        {
-          "key": "budha",
-          "longitude": "174.118483894",
-          "longitudePreDeltaTFix": "174.118576999",
-          "longitudePre77TermNutation": "174.118457949",
-          "longitudePreIersDeltaT": "174.118491601"
-        },
-        {
-          "key": "guru",
-          "longitude": "135.002472122",
-          "longitudePreDeltaTFix": "135.002453284",
-          "longitudePre77TermNutation": "135.002439370",
-          "longitudePreIersDeltaT": "135.002473022"
-        },
-        {
-          "key": "shukra",
-          "longitude": "207.903365685",
-          "longitudePreDeltaTFix": "207.903383108",
-          "longitudePre77TermNutation": "207.903335139",
-          "longitudePreIersDeltaT": "207.903368791"
-        },
-        {
-          "key": "shani",
-          "longitude": "13.301961074",
-          "longitudePreDeltaTFix": "13.301922844",
-          "longitudePre77TermNutation": "13.301927144",
-          "longitudePreIersDeltaT": "13.301960796"
-        }
-      ]
+     "key": "shukra",
+     "longitude": "303.369306973",
+     "longitudePre77TermNutation": "303.369296645"
     },
     {
-      "jd": 2488069.5,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "280.605612143",
-          "longitudePreDeltaTFix": "280.605683415",
-          "longitudePre77TermNutation": "280.605614409",
-          "longitudePreIersDeltaT": "280.605618216"
-        },
-        {
-          "key": "candra",
-          "longitude": "157.432411881",
-          "longitudePreDeltaTFix": "157.433440540",
-          "longitudePre77TermNutation": "157.432491590",
-          "longitudePreIersDeltaT": "157.432495397"
-        },
-        {
-          "key": "mangala",
-          "longitude": "29.526737299",
-          "longitudePreDeltaTFix": "29.526763456",
-          "longitudePre77TermNutation": "29.526735916",
-          "longitudePreIersDeltaT": "29.526739723"
-        },
-        {
-          "key": "budha",
-          "longitude": "288.008217151",
-          "longitudePreDeltaTFix": "288.008332931",
-          "longitudePre77TermNutation": "288.008223017",
-          "longitudePreIersDeltaT": "288.008226824"
-        },
-        {
-          "key": "guru",
-          "longitude": "201.206676759",
-          "longitudePreDeltaTFix": "201.206680785",
-          "longitudePre77TermNutation": "201.206673585",
-          "longitudePreIersDeltaT": "201.206677392"
-        },
-        {
-          "key": "shukra",
-          "longitude": "320.072568632",
-          "longitudePreDeltaTFix": "320.072653450",
-          "longitudePre77TermNutation": "320.072571994",
-          "longitudePreIersDeltaT": "320.072575801"
-        },
-        {
-          "key": "shani",
-          "longitude": "205.630458350",
-          "longitudePreDeltaTFix": "205.630458816",
-          "longitudePre77TermNutation": "205.630454888",
-          "longitudePreIersDeltaT": "205.630458696"
-        }
-      ]
-    },
-    {
-      "jd": 2816787.5,
-      "rows": [
-        {
-          "key": "surya",
-          "longitude": "280.222165269",
-          "longitudePreDeltaTFix": "280.222269275",
-          "longitudePre77TermNutation": "280.222200416",
-          "longitudePreIersDeltaT": "280.222171329"
-        },
-        {
-          "key": "candra",
-          "longitude": "314.438331137",
-          "longitudePreDeltaTFix": "314.439251480",
-          "longitudePre77TermNutation": "314.438432318",
-          "longitudePreIersDeltaT": "314.438403230"
-        },
-        {
-          "key": "mangala",
-          "longitude": "254.317627347",
-          "longitudePreDeltaTFix": "254.317707250",
-          "longitudePre77TermNutation": "254.317660545",
-          "longitudePreIersDeltaT": "254.317631457"
-        },
-        {
-          "key": "budha",
-          "longitude": "271.392196019",
-          "longitudePreDeltaTFix": "271.392339118",
-          "longitudePre77TermNutation": "271.392234329",
-          "longitudePreIersDeltaT": "271.392205241"
-        },
-        {
-          "key": "guru",
-          "longitude": "171.128672142",
-          "longitudePreDeltaTFix": "171.128702378",
-          "longitudePre77TermNutation": "171.128701322",
-          "longitudePreIersDeltaT": "171.128672235"
-        },
-        {
-          "key": "shukra",
-          "longitude": "313.559785712",
-          "longitudePreDeltaTFix": "313.559905343",
-          "longitudePre77TermNutation": "313.559822124",
-          "longitudePreIersDeltaT": "313.559793036"
-        },
-        {
-          "key": "shani",
-          "longitude": "34.106311495",
-          "longitudePreDeltaTFix": "34.106339930",
-          "longitudePre77TermNutation": "34.106340530",
-          "longitudePreIersDeltaT": "34.106311442"
-        }
-      ]
+     "key": "shani",
+     "longitude": "53.060442559",
+     "longitudePre77TermNutation": "53.060432231"
     }
-  ],
-  "note": "2026-09-20: modern pins re-frozen after math-core switched from Astronomy Engine's Espenak–Meeus ΔT prediction to the observed IERS/AA ΔT table (max pin shift 3.489″; old values kept as longitudePreDeltaTFix) | 2026-09-20 (b): re-frozen again after the 5-term Astronomy Engine nutation was replaced by the full 77-term IAU 2000B series (max pin shift 0.121″; previous values kept as longitudePre77TermNutation) | 2026-09-20 (c): re-frozen after the IERS Bulletin A ΔT refresh (max shift 0.301″; previous kept as longitudePreIersDeltaT)"
+   ]
+  },
+  {
+   "jd": 2415020.5,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "280.153457417",
+     "longitudePreDeltaTFix": "280.153458884",
+     "longitudePre77TermNutation": "280.153467980"
+    },
+    {
+     "key": "candra",
+     "longitude": "272.417125701",
+     "longitudePreDeltaTFix": "272.417008514",
+     "longitudePre77TermNutation": "272.417136265"
+    },
+    {
+     "key": "mangala",
+     "longitude": "283.867681456",
+     "longitudePreDeltaTFix": "283.867685148",
+     "longitudePre77TermNutation": "283.867692020"
+    },
+    {
+     "key": "budha",
+     "longitude": "258.997801817",
+     "longitudePreDeltaTFix": "258.997800996",
+     "longitudePre77TermNutation": "258.997812381"
+    },
+    {
+     "key": "guru",
+     "longitude": "241.136381756",
+     "longitudePreDeltaTFix": "241.136390575",
+     "longitudePre77TermNutation": "241.136392320"
+    },
+    {
+     "key": "shukra",
+     "longitude": "306.374344191",
+     "longitudePreDeltaTFix": "306.374343663",
+     "longitudePre77TermNutation": "306.374354755"
+    },
+    {
+     "key": "shani",
+     "longitude": "267.714994051",
+     "longitudePreDeltaTFix": "267.715003577",
+     "longitudePre77TermNutation": "267.715004615"
+    }
+   ]
+  },
+  {
+   "jd": 2451545,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "280.368768192",
+     "longitudePreDeltaTFix": "280.368738640",
+     "longitudePre77TermNutation": "280.368738438",
+     "longitudePreIersDeltaT": "280.368768204"
+    },
+    {
+     "key": "candra",
+     "longitude": "223.323918377",
+     "longitudePreDeltaTFix": "223.323891127",
+     "longitudePre77TermNutation": "223.323888750",
+     "longitudePreIersDeltaT": "223.323918516"
+    },
+    {
+     "key": "mangala",
+     "longitude": "327.963928682",
+     "longitudePreDeltaTFix": "327.963899078",
+     "longitudePre77TermNutation": "327.963898924",
+     "longitudePreIersDeltaT": "327.963928691"
+    },
+    {
+     "key": "budha",
+     "longitude": "271.888941507",
+     "longitudePreDeltaTFix": "271.888912066",
+     "longitudePre77TermNutation": "271.888911759",
+     "longitudePreIersDeltaT": "271.888941525"
+    },
+    {
+     "key": "guru",
+     "longitude": "25.254229602",
+     "longitudePreDeltaTFix": "25.254199845",
+     "longitudePre77TermNutation": "25.254199837",
+     "longitudePreIersDeltaT": "25.254229603"
+    },
+    {
+     "key": "shukra",
+     "longitude": "241.565262453",
+     "longitudePreDeltaTFix": "241.565232940",
+     "longitudePre77TermNutation": "241.565232701",
+     "longitudePreIersDeltaT": "241.565262467"
+    },
+    {
+     "key": "shani",
+     "longitude": "40.396153907",
+     "longitudePreDeltaTFix": "40.396124137",
+     "longitudePre77TermNutation": "40.396124141"
+    }
+   ]
+  },
+  {
+   "jd": 2461269.4375,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "144.071868410",
+     "longitudePreDeltaTFix": "144.071936937",
+     "longitudePre77TermNutation": "144.071871816",
+     "longitudePreIersDeltaT": "144.071872349"
+    },
+    {
+     "key": "candra",
+     "longitude": "197.646694984",
+     "longitudePreDeltaTFix": "197.647621780",
+     "longitudePre77TermNutation": "197.646747338",
+     "longitudePreIersDeltaT": "197.646747871"
+    },
+    {
+     "key": "mangala",
+     "longitude": "93.679756995",
+     "longitudePreDeltaTFix": "93.679803531",
+     "longitudePre77TermNutation": "93.679759147",
+     "longitudePreIersDeltaT": "93.679759680"
+    },
+    {
+     "key": "budha",
+     "longitude": "132.966304071",
+     "longitudePreDeltaTFix": "132.966443414",
+     "longitudePre77TermNutation": "132.966311516",
+     "longitudePreIersDeltaT": "132.966312049"
+    },
+    {
+     "key": "guru",
+     "longitude": "130.469752855",
+     "longitudePreDeltaTFix": "130.469767980",
+     "longitudePre77TermNutation": "130.469753216",
+     "longitudePreIersDeltaT": "130.469753748"
+    },
+    {
+     "key": "shukra",
+     "longitude": "189.931971197",
+     "longitudePreDeltaTFix": "189.932038641",
+     "longitudePre77TermNutation": "189.931974541",
+     "longitudePreIersDeltaT": "189.931975073"
+    },
+    {
+     "key": "shani",
+     "longitude": "14.371745400",
+     "longitudePreDeltaTFix": "14.371742346",
+     "longitudePre77TermNutation": "14.371744724",
+     "longitudePreIersDeltaT": "14.371745256"
+    }
+   ]
+  },
+  {
+   "jd": 2461290.7708333335,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "164.668454181",
+     "longitudePreDeltaTFix": "164.668490517",
+     "longitudePre77TermNutation": "164.668424785",
+     "longitudePreIersDeltaT": "164.668458436"
+    },
+    {
+     "key": "candra",
+     "longitude": "113.847187397",
+     "longitudePreDeltaTFix": "113.848185725",
+     "longitudePre77TermNutation": "113.847216493",
+     "longitudePreIersDeltaT": "113.847250145"
+    },
+    {
+     "key": "mangala",
+     "longitude": "107.342234061",
+     "longitudePreDeltaTFix": "107.342245474",
+     "longitudePre77TermNutation": "107.342203149",
+     "longitudePreIersDeltaT": "107.342236801"
+    },
+    {
+     "key": "budha",
+     "longitude": "174.118483894",
+     "longitudePreDeltaTFix": "174.118576999",
+     "longitudePre77TermNutation": "174.118457949",
+     "longitudePreIersDeltaT": "174.118491601"
+    },
+    {
+     "key": "guru",
+     "longitude": "135.002472122",
+     "longitudePreDeltaTFix": "135.002453284",
+     "longitudePre77TermNutation": "135.002439370",
+     "longitudePreIersDeltaT": "135.002473022"
+    },
+    {
+     "key": "shukra",
+     "longitude": "207.903365685",
+     "longitudePreDeltaTFix": "207.903383108",
+     "longitudePre77TermNutation": "207.903335139",
+     "longitudePreIersDeltaT": "207.903368791"
+    },
+    {
+     "key": "shani",
+     "longitude": "13.301961074",
+     "longitudePreDeltaTFix": "13.301922844",
+     "longitudePre77TermNutation": "13.301927144",
+     "longitudePreIersDeltaT": "13.301960796"
+    }
+   ]
+  },
+  {
+   "jd": 2488069.5,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "280.605612143",
+     "longitudePreDeltaTFix": "280.605683415",
+     "longitudePre77TermNutation": "280.605614409",
+     "longitudePreIersDeltaT": "280.605618216"
+    },
+    {
+     "key": "candra",
+     "longitude": "157.432411881",
+     "longitudePreDeltaTFix": "157.433440540",
+     "longitudePre77TermNutation": "157.432491590",
+     "longitudePreIersDeltaT": "157.432495397"
+    },
+    {
+     "key": "mangala",
+     "longitude": "29.526737299",
+     "longitudePreDeltaTFix": "29.526763456",
+     "longitudePre77TermNutation": "29.526735916",
+     "longitudePreIersDeltaT": "29.526739723"
+    },
+    {
+     "key": "budha",
+     "longitude": "288.008217151",
+     "longitudePreDeltaTFix": "288.008332931",
+     "longitudePre77TermNutation": "288.008223017",
+     "longitudePreIersDeltaT": "288.008226824"
+    },
+    {
+     "key": "guru",
+     "longitude": "201.206676759",
+     "longitudePreDeltaTFix": "201.206680785",
+     "longitudePre77TermNutation": "201.206673585",
+     "longitudePreIersDeltaT": "201.206677392"
+    },
+    {
+     "key": "shukra",
+     "longitude": "320.072568632",
+     "longitudePreDeltaTFix": "320.072653450",
+     "longitudePre77TermNutation": "320.072571994",
+     "longitudePreIersDeltaT": "320.072575801"
+    },
+    {
+     "key": "shani",
+     "longitude": "205.630458350",
+     "longitudePreDeltaTFix": "205.630458816",
+     "longitudePre77TermNutation": "205.630454888",
+     "longitudePreIersDeltaT": "205.630458696"
+    }
+   ]
+  },
+  {
+   "jd": 2816787.5,
+   "rows": [
+    {
+     "key": "surya",
+     "longitude": "280.222165269",
+     "longitudePreDeltaTFix": "280.222269275",
+     "longitudePre77TermNutation": "280.222200416",
+     "longitudePreIersDeltaT": "280.222171329"
+    },
+    {
+     "key": "candra",
+     "longitude": "314.438331137",
+     "longitudePreDeltaTFix": "314.439251480",
+     "longitudePre77TermNutation": "314.438432318",
+     "longitudePreIersDeltaT": "314.438403230"
+    },
+    {
+     "key": "mangala",
+     "longitude": "254.317627347",
+     "longitudePreDeltaTFix": "254.317707250",
+     "longitudePre77TermNutation": "254.317660545",
+     "longitudePreIersDeltaT": "254.317631457"
+    },
+    {
+     "key": "budha",
+     "longitude": "271.392196019",
+     "longitudePreDeltaTFix": "271.392339118",
+     "longitudePre77TermNutation": "271.392234329",
+     "longitudePreIersDeltaT": "271.392205241"
+    },
+    {
+     "key": "guru",
+     "longitude": "171.128672142",
+     "longitudePreDeltaTFix": "171.128702378",
+     "longitudePre77TermNutation": "171.128701322",
+     "longitudePreIersDeltaT": "171.128672235"
+    },
+    {
+     "key": "shukra",
+     "longitude": "313.559785712",
+     "longitudePreDeltaTFix": "313.559905343",
+     "longitudePre77TermNutation": "313.559822124",
+     "longitudePreIersDeltaT": "313.559793036"
+    },
+    {
+     "key": "shani",
+     "longitude": "34.106311495",
+     "longitudePreDeltaTFix": "34.106339930",
+     "longitudePre77TermNutation": "34.106340530",
+     "longitudePreIersDeltaT": "34.106311442"
+    }
+   ]
+  }
+ ],
+ "note": "2026-09-20: modern pins re-frozen after math-core switched from Astronomy Engine's Espenak–Meeus ΔT prediction to the observed IERS/AA ΔT table (max pin shift 3.489″; old values kept as longitudePreDeltaTFix) | 2026-09-20 (b): re-frozen again after the 5-term Astronomy Engine nutation was replaced by the full 77-term IAU 2000B series (max pin shift 0.121″; previous values kept as longitudePre77TermNutation) | 2026-09-20 (c): re-frozen after the IERS Bulletin A ΔT refresh (max shift 0.301″; previous kept as longitudePreIersDeltaT)",
+ "_repinned": "2026-09-28: classical ΔT → observed IERS table; Śukra apsisKalpa 635→535 (SS i.41-44). Regression fixture, not accuracy evidence."
 }
