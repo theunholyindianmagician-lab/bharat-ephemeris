@@ -1,6 +1,7 @@
 {
  "provenance": {
-  "classical": "Frozen pre-fix working tree, same pure classical output at every listed epoch; mathematical regression only, not external accuracy validation.",
+  "classical": "Frozen pure classical output at every listed epoch; mathematical regression only, not external accuracy validation.",
+  "classicalRepinned": "2026-10-05 (AUDIT30 W5): removed the 0.0003·T² apsidalDrift placeholder from the chandra mandocca; the apogee is now the closed chandraMandocca bhagaṇa residue (488,203 rev/mahāyuga). Only the Moon longitude (index 1) moved, and only at deep-time epochs (worst ~25.9″ at 1 CE; 0 at J2000 jd 2451545 where the placeholder was 0). These seven Moon values were re-derived from the fixed classical path. Numerical regression pin, not accuracy evidence. baselineSha256 above is the pre-W5-fix tree marker and is not verified by any test.",
   "baselineSha256": "97112bf9b5cd850138d9ead474a809f7eedf0273829adbbe0e0a7b2971a405a4",
   "modern": "Bundled Astronomy Engine, UT input, true ecliptic of date, harmonic corrections off. Values rounded to nine decimal places; numerical regression, not observational truth."
  },
@@ -9,7 +10,7 @@
    "jd": 1721425.5,
    "longitudes": [
     289.6466587991041,
-    165.66810889001226,
+    165.67531922591502,
     24.547894591030342,
     301.0366321056092,
     194.69040399029268,
@@ -23,7 +24,7 @@
    "jd": 1903682.5,
    "longitudes": [
     282.3357016092584,
-    80.05751998458476,
+    80.05111820391858,
     191.3130609591867,
     279.96273483220284,
     216.7086841438927,
@@ -37,7 +38,7 @@
    "jd": 2415020.5,
    "longitudes": [
     257.46316398811905,
-    246.15625467818154,
+    246.15626964286355,
     260.0923260271197,
     235.14202975738658,
     222.6253296761446,
@@ -65,7 +66,7 @@
    "jd": 2461269.4375,
    "longitudes": [
     119.03148075345678,
-    169.9322098444444,
+    169.93221012301956,
     67.82141595098813,
     110.79844340586988,
     109.8503804352685,
@@ -79,7 +80,7 @@
    "jd": 2461290.7708333335,
    "longitudes": [
     139.5948245648184,
-    86.80666160755118,
+    86.80666314948223,
     81.50105581905473,
     148.77239934821336,
     114.55883417471705,
@@ -93,7 +94,7 @@
    "jd": 2488069.5,
    "longitudes": [
     254.64826176881252,
-    127.9399074234567,
+    127.93992089601386,
     1.329942397137188,
     265.11458086109815,
     180.84828957196123,
@@ -107,7 +108,7 @@
    "jd": 2816787.5,
    "longitudes": [
     239.47482267817145,
-    275.02076444361865,
+    275.0179649486231,
     211.07401668132866,
     229.4141979676765,
     139.97253532804655,
