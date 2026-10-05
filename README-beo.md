@@ -39,21 +39,22 @@ Serving over HTTP is preferred to opening files directly because browser securit
 
 ## Offline / PWA
 
-`sw.js` (cache name `bharat-ephemeris-s8-v1`) is registered on all six pages. On install it precaches the six pages plus the shared JS/CSS, `icon.svg` and `manifest.webmanifest`; after activation it lazily warms the ten library editions in the background (deliberately outside `waitUntil`, so page fetches are never blocked behind that download). HTML/JS/CSS/manifest requests are network-first with cache fallback; other assets are cache-first. After one online visit the entire site, editions included, works with no network at all. `manifest.webmanifest` is linked from every page; `icon.svg` is referenced by the manifest (and precached by the service worker), not linked directly from the pages.
+`sw.js` (cache name `bharat-ephemeris-s9-v15-siddhanta242`; bump it in `sw.js` on every shipped change) is registered on all six pages. On install it precaches the six pages plus the shared JS/CSS, `icon.svg` and `manifest.webmanifest`; after activation it lazily warms the ten library editions in the background (deliberately outside `waitUntil`, so page fetches are never blocked behind that download). HTML/JS/CSS/manifest requests are network-first with cache fallback; other assets are cache-first. After one online visit the entire site, editions included, works with no network at all. `manifest.webmanifest` is linked from every page; `icon.svg` is referenced by the manifest (and precached by the service worker), not linked directly from the pages.
 
 ## Test
 
 No package installation or build step is required.
 
 ```bash
-node math-core.test.js         # 65/65 mathematical checks
+npm test                       # scripts/test-all.cjs: all 19 suites, in order (exit 1 on the first failure)
+node math-core.test.js         # 68/68 mathematical checks
 node sprint-upgrades.test.js   # 22 sprint tests
 node --check math-core.js
 node --check shunyabheda-app.js
 for f in live-board.js page-live.js field-gl.js global-ui.js access-enhance.js sw.js; do node --check "$f"; done
 ```
 
-The test suites provide reproducible checks for the current implementation. Passing tests do not establish universal astronomical accuracy.
+The pure-node suites need nothing installed. The last suite of `npm test` (`scripts/engine-mode-ui.test.cjs`) and the release gate (`npm run verify:release`, see `RELEASE-VERIFICATION.md`) drive the pages in headless Chromium through Playwright: run `npm ci` and `npx playwright install chromium` once, or point `PLAYWRIGHT_CHROMIUM_EXECUTABLE` at an existing Chromium binary. No test file may hard-code a machine path (the suite is expected to pass on a fresh checkout). Passing tests do not establish universal astronomical accuracy.
 
 ## Computational Boundary
 
@@ -116,7 +117,7 @@ Apparent geocentric tropical longitudes and latitudes of date, from `test/certif
 - `global-ui.js` - shared UI behaviors (library, panchang, engine, dashboard).
 - `access-enhance.js` - accessibility enhancements.
 - `siddhanta-drik.js` (generated, do not hand-edit), `siddhanta-tier.js` - the सिद्धान्त-दृक् tier and its adapter.
-- `sw.js` - service worker (offline cache `bharat-ephemeris-s9-v9-siddhanta`).
+- `sw.js` - service worker (offline cache `bharat-ephemeris-s9-v15-siddhanta242`).
 - `manifest.webmanifest`, `icon.svg` - PWA manifest (linked from every page) and its icon (referenced by the manifest).
 - `serve.py` - preferred local server (127.0.0.1:8877, UTF-8 content types).
 - `math-core.test.js`, `sprint-upgrades.test.js` - executable regression checks (node).
