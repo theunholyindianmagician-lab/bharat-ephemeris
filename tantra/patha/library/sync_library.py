@@ -263,5 +263,5 @@ def main():
         r = subprocess.run([sys.executable, os.path.join(ROOT, 'expand_stub_editions.py')], capture_output=True, text=True); print(r.stdout.strip() or r.stderr.strip())
     else:
         print('editions/*-full-edition.html left untouched (pass --regenerate-digests to rebuild the six digest editions from the corpus)')
-    print('written: library.html corpus literal, %d datasets, %d notebooks, %d dossiers, 4 bundles, 6 digests' % (len(ALL), len(ALL), len(ALL)))
+    print('written: library.html corpus literal, %d datasets, %d notebooks, %d dossiers, 4 bundles%s' % (len(ALL), len(ALL), len(ALL), ', 6 digests' if '--regenerate-digests' in sys.argv else ''))
 if __name__ == '__main__': main()
