@@ -8,7 +8,7 @@ Source of truth
 
 What it does, in order
   1. loads the corpus and applies the pinned content corrections listed in CORRECTIONS (idempotent)
-  2. executes every codeSnippet with Python 3.12 and re-checks every "call → result" line of its codeOutput
+  2. executes every codeSnippet with the Python found (PYVER, stamped into every output) and re-checks every "call → result" line of its codeOutput
      against the live result — the build FAILS on any mismatch, so a shipped output is always an executed one;
      annex outputs are regenerated from execution outright
   3. writes the literal back into library.html
@@ -16,7 +16,9 @@ What it does, in order
   5. writes the four collector bundles with a real SHA-256 and true chapter totals
   6. writes the twelve *_Complete_Suite.ipynb notebooks with cells executed by Python 3.12
   7. writes the twelve *_Sovereign_Dossier.md files
-  8. regenerates the six research-digest editions (expand_stub_editions.py)
+  8. ONLY with --regenerate-digests: rebuilds the six research-digest editions (expand_stub_editions.py).
+     Off by default since 2026-10-06: the editions were hand-expanded into critical editions (751c126) and the
+     generator would overwrite them with stubs.
 
   python3 scripts/library/sync_library.py            # full sync
   python3 scripts/library/sync_library.py --check    # verify only (exit 1 on any mismatch), no files written
@@ -27,6 +29,7 @@ LIB = os.path.join(ROOT, 'library.html'); DL = os.path.join(ROOT, 'downloads')
 PY = os.path.expanduser('~/.local/bin/python3.12')
 if not os.path.exists(PY): PY = sys.executable
 DATE = datetime.date.today().isoformat()
+PYVER = subprocess.run([PY, '-c', 'import platform; print(platform.python_version())'], capture_output=True, text=True).stdout.strip() or 'unknown'  # the interpreter that actually executed the snippets
 CHECK = '--check' in sys.argv
 FILES = {'surya': 'Surya_Siddhanta_Rahasya', 'parashara': 'Parashara_Rahasya', 'grantha': 'Paramanu_Bija_Ganita', 'panini': 'Panini_Rahasya',
          'aryabhata': 'Aryabhata', 'brahmagupta': 'Brahmagupta', 'bhaskara': 'Bhaskara', 'madhava': 'Madhava', 'pingala': 'Pingala', 'sulba': 'Sulba',
@@ -68,6 +71,29 @@ def corrections(C):
     for sl in p6['slokas']:
         sl['translation'] = sl['translation'].replace("decodes directly to 31415926535897932384626433832795 (π accurate to 32 digits!)",
                                                       "decodes to 31415926535897932384626433832792 — 32 digits of which the first 31 agree with π (π × 10³¹ = 31415926535897932384626433832795.03…); the verse's attribution is traditional, not Mādhava's")
+    # 2026-10-06 (APEX / vedha-yantra): the chapter-6 "rule verse" carried an unattested half-verse
+    # (kṣaḥ śūnyaṃ svarahīne tu saṃkhyānyatra na yujyate — contradicts the conjunct rule: kṣa → ṣa = 6)
+    # and a wrong anvaya (ṇa = 0; it is 5, na = 0). Replaced by the attested Sadratnamālā verse
+    # (Śaṅkaravarman, 1819) and the provenance of the π-verse stated (Bhāratī Kṛṣṇa Tīrtha, 1965).
+    p6['overview'] = ('The crowning alphanumeric cipher of Indian mathematics (कटपयादि). Four series — ka, ṭa, pa, ya — carry the digits 1–9 '
+                      '(ञ, न and a standalone vowel = 0); in a conjunct only the last consonant counts; numbers are read right to left. '
+                      'Attested from Haridatta\'s Parahita (683 CE); defined in the Sadratnamālā (1819). The famous π-verse decodes to 32 digits of which the first 31 '
+                      'agree with π; its earliest attested source is Bhāratī Kṛṣṇa Tīrtha\'s Vedic Mathematics (1965), not Mādhava and not an ancient text.')
+    sl6 = p6['slokas'][0]
+    sl6['deva'] = 'नञावचश्च शून्यानि संख्याः कटपयादयः ।\nमिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥\nगोपीभाग्यमधुव्रातः शृङ्गशोदधिसन्धिगः ।\nखलजीवितखाताव गलहालारसंधरः ॥'
+    sl6['translit'] = 'nañāvacaśca śūnyāni saṃkhyāḥ kaṭapayādayaḥ |\nmiśre tūpāntyahal saṃkhyā na ca cintyo halasvaraḥ ||\ngopībhāgyamadhuvrātaḥ śṛṅgaśodadhisandhigaḥ |\nkhalajīvitakhātāva galahālārasaṃdharaḥ ||'
+    sl6['meter'] = 'अनुष्टुभ् छन्दः (Sadratnamālā का नियम-श्लोक, शङ्करवर्मन् 1819 · गोपीभाग्य π-श्लोक, भारती कृष्ण तीर्थ 1965)'
+    sl6['anvaya'] = [
+        {'sa': 'नञावचश्च शून्यानि', 'en': 'na, ña and a standalone vowel count 0'},
+        {'sa': 'संख्याः कटपयादयः', 'en': 'the digits are the series beginning ka, ṭa, pa, ya: क–झ = 1–9 (ञ = 0); ट–ध = 1–9 (ण = 5, न = 0); प–म = 1–5; य–ह = 1–8 (ळ = 9 in Kerala usage)'},
+        {'sa': 'मिश्रे तूपान्त्यहल् संख्या', 'en': 'in a conjunct only the last consonant — the one carrying the vowel — counts: क्ष → ष = 6, ग्य → य = 1'},
+        {'sa': 'न च चिन्त्यो हलस्वरः', 'en': 'a consonant without a vowel is not counted; vowel signs, anusvāra and visarga carry no value'},
+        {'sa': 'अङ्कानां वामतो गतिः', 'en': 'digits are read right to left (units first); the π-verse below is the modern exception, read left to right'},
+    ]
+    sl6['translation'] = ('na, ña and vowels are zero; the numerals are the ka-, ṭa-, pa- and ya-series; in a conjunct the last consonant counts; a vowel-less consonant '
+                          'is ignored (Sadratnamālā). The verse \'Gopībhāgya…\' decodes to 31415926535897932384626433832792 — 32 digits of which the first 31 agree with π '
+                          '(π × 10³¹ = 31415926535897932384626433832795.03…); it is read left to right, and its earliest attested source is Bhāratī Kṛṣṇa Tīrtha\'s '
+                          'Vedic Mathematics (1965) — the SYSTEM is ancient (Haridatta 683 CE), this verse is not.')
     p1 = C['panini']['chapters'][0]
     if 'panini_grammar_state() →' not in p1['codeOutput']:
         p1['codeOutput'] = "panini_grammar_state() → {'terminals': 9, 'it_markers': 8, 'status': 'Type-0 Compliant ✓'}\n(len(sigma) = 9 terminals; len(it_markers) = 8 IT-markers — the 'status' field is a hardcoded label, not a computed result)\nComputed by executing this snippet (Python 3)."
@@ -155,13 +181,13 @@ def regen_annex(book, ch):
     ns = run_snippet(ch['codeSnippet']); lines = []
     for c in calls: lines.append('%s → %r' % (c, eval(c, ns)))
     if note: lines.append('(%s)' % note)
-    lines.append('Computed by executing this snippet (Python 3.12, %s).' % DATE)
+    lines.append(('Computed by executing this snippet (Python ' + PYVER + ', %s).') % DATE)
     ch['codeOutput'] = '\n'.join(lines)
 
 def notebook(book, D):
     cells = []; n = 0
     def md(t): cells.append({'cell_type': 'markdown', 'metadata': {}, 'source': t})
-    md('# %s\n## %s\n**Format:** decoded chapter suite · **Scope:** %s\n**Execution:** every code cell below was executed with Python 3.12 on %s by scripts/library/sync_library.py; the outputs are the real stdout of that run.\n\n---' % (D['title'], D['subtitlePrefix'], D['badge'], DATE))
+    md(('# %s\n## %s\n**Format:** decoded chapter suite · **Scope:** %s\n**Execution:** every code cell below was executed with Python ' + PYVER + ' on %s by scripts/library/sync_library.py; the outputs are the real stdout of that run.\n\n---') % (D['title'], D['subtitlePrefix'], D['badge'], DATE))
     for ch in D['chapters']:
         sl = '\n\n'.join('> **%s**\n>\n> *%s*\n>\n> **Meter:** %s\n\n%s\n\n%s' % (s.get('deva', '').replace('\n', '  \n> '), s.get('translit', '').replace('\n', '  \n> '), s.get('meter', ''),
                           '\n'.join('- **%s**: %s' % (a.get('sa', ''), a.get('en', '')) for a in s.get('anvaya') or []), s.get('translation', '')) for s in ch.get('slokas') or [])
@@ -193,7 +219,7 @@ def notebook(book, D):
 
 def dossier(D):
     L = ['# %s' % D['title'], '## %s' % D['subtitlePrefix'], '**Format:** Sovereign Research Dossier', '**Scope:** %s' % D['badge'],
-         '**Verification:** every Python snippet was executed with Python 3.12 on %s (scripts/library/sync_library.py); the recorded outputs below are checked against that run.' % DATE, '', '---', '']
+         ('**Verification:** every Python snippet was executed with Python ' + PYVER + ' on %s (scripts/library/sync_library.py); the recorded outputs below are checked against that run.') % DATE, '', '---', '']
     for ch in D['chapters']:
         L += ['## Chapter %s: %s (%s)' % (ch['num'], ch.get('nameSa', ''), ch.get('nameEn', '')), '**Scope:** `%s` | **Study Time:** `%s`' % (ch.get('verseRange', ''), ch.get('readingTime', '')), '', '### Chapter Overview', ch.get('overview', ''), '', '### Sanskrit Slokas & Anvaya', '']
         for s in ch.get('slokas') or []:
@@ -201,7 +227,7 @@ def dossier(D):
             L += ['- **%s**: %s' % (a.get('sa', ''), a.get('en', '')) for a in s.get('anvaya') or []]
             L += ['', '**Translation:** %s' % s.get('translation', ''), '']
         f = ch.get('formula') or {}
-        L += ['### Mathematical Formulation', '**%s**' % f.get('title', ''), '', '$$', f.get('latex', ''), '$$', '', '*%s*' % f.get('notes', ''), '', '### Python 3 Verification Suite', '```python', ch.get('codeSnippet', ''), '```', '', '**Execution Result (Python 3.12, %s):**' % DATE, '```', ch.get('codeOutput', ''), '```', '', '---', '']
+        L += ['### Mathematical Formulation', '**%s**' % f.get('title', ''), '', '$$', f.get('latex', ''), '$$', '', '*%s*' % f.get('notes', ''), '', '### Python 3 Verification Suite', '```python', ch.get('codeSnippet', ''), '```', '', ('**Execution Result (Python ' + PYVER + ', %s):**') % DATE, '```', ch.get('codeOutput', ''), '```', '', '---', '']
     return '\n'.join(L)
 
 def main():
@@ -229,10 +255,13 @@ def main():
         corpora = {k: ALL[k] for k in keys}
         body = json.dumps(corpora, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
         meta = {'totalChapters': sum(len(v['chapters']) for v in corpora.values()), 'totalGranthas': len(corpora),
-                'verificationEngine': 'scripts/library/sync_library.py — every codeSnippet executed with Python 3.12 on %s' % DATE,
+                'verificationEngine': ('scripts/library/sync_library.py — every codeSnippet executed with Python ' + PYVER + ' on %s') % DATE,
                 'checksum': {'algorithm': 'sha256', 'of': 'corpora as JSON (sorted keys, compact separators, UTF-8)', 'value': hashlib.sha256(body).hexdigest()}}
         t, d = BUNDLE_TITLES[name]
         json.dump({'title': t, 'description': d, 'corpora': corpora, 'metadata': meta}, open(os.path.join(DL, 'Complete_%s_Grantha_Collector_Bundle.json' % name), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'expand_stub_editions.py')], capture_output=True, text=True); print(r.stdout.strip() or r.stderr.strip())
+    if '--regenerate-digests' in sys.argv:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'expand_stub_editions.py')], capture_output=True, text=True); print(r.stdout.strip() or r.stderr.strip())
+    else:
+        print('editions/*-full-edition.html left untouched (pass --regenerate-digests to rebuild the six digest editions from the corpus)')
     print('written: library.html corpus literal, %d datasets, %d notebooks, %d dossiers, 4 bundles, 6 digests' % (len(ALL), len(ALL), len(ALL)))
 if __name__ == '__main__': main()
