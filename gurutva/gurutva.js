@@ -1,7 +1,11 @@
 /* gurutva.js — गुरुत्व: the Moon by gravitation, with every number taken from the Sūrya-Siddhānta.
  *
- * The law: the owner's n-body derivation (Bhārat Sovereign Engine), reduced to what a geocentric observer needs —
- * the Earth's pull on the Moon and the Sun's tidal pull, integrated by the owner's Gauss–Radau method (radau.js).
+ * The law: the LEADING TERM ONLY of the owner's n-body force law (block 1 of the Bhārat Sovereign Engine's
+ * dop853-nbody.js), in its tidal limit — the Earth's pull on the Moon and the Sun's tide — integrated by the owner's
+ * Gauss–Radau method (radau.js). This is the text-only tier: nothing but the text enters. The owner's COMPLETE law
+ * (all eight blocks: full n-body with the planets, EIH, J2, the lunar figure, the tidal acceleration T = −ṅa/3) runs
+ * in gurutva-purna.js with the law's own borrowed constants; against this file it moves the apogee and node by about
+ * 5″ a year and adds the parallactic term (−2.1′), see corpus/gurutva/purna.json.
  * The numbers: nothing but the text. In the tidal limit the Sun acts on the Moon only through n′² (a′/R)³, and by
  * Kepler's third law n′² a′³ is the Sun's gravitational parameter — so the Sun's mass and distance are not needed,
  * only its mean motion and the shape of its orbit, both of which the text gives:
@@ -129,18 +133,19 @@
     }
     return { ...analyse(t, unwrap(lon), lat, unwrap(peri), unwrap(node), epoch), steps: out.steps, evaluations: out.evaluations, meanInc: inc.reduce((a, b) => a + b) / inc.length, meanEcc: ecc.reduce((a, b) => a + b) / ecc.length };
   }
-  function analyse(t, lon, lat, peri, node, epoch) {
+  function analyse(t, lon, lat, peri, node, epoch, aopts = {}) {
+    const Q = aopts.quadratic ? 1 : 0;                        // fit a quadratic in the mean longitude (a secular acceleration)
     const m0 = madh(epoch), Ls0 = m0.sun * D2R, perS = (m0.sunApogee + 180) * D2R;
     const P = linfit(t, peri), Nd = linfit(t, node);
-    let L = linfit(t, lon), dPeri = 0, dNode = 0, lonC = null, latC = null;
+    let L = linfit(t, lon), dPeri = 0, dNode = 0, lonC = null, latC = null, ndot = 0;
     const T = t[t.length - 1] || 1;
     for (let pass = 0; pass < 4; pass++) {
-      const args = t.map((x) => { const lm = L.at0 + L.rate * x, ls = Ls0 + N_SUN * x;
+      const args = t.map((x) => { const lm = L.at0 + L.rate * x + 0.5 * ndot * x * x, ls = Ls0 + N_SUN * x;
         return [lm - ls, lm - (P.at0 + dPeri + P.rate * x), ls - perS, lm - (Nd.at0 + dNode + Nd.rate * x)]; });
-      const rowsL = t.map((x, i) => { const r = [1, x / T]; for (const m of LON_ARGS) { const a = m[0] * args[i][0] + m[1] * args[i][1] + m[2] * args[i][2] + m[3] * args[i][3]; r.push(Math.sin(a), Math.cos(a)); } return r; });
+      const rowsL = t.map((x, i) => { const r = Q ? [1, x / T, (x / T) * (x / T)] : [1, x / T]; for (const m of LON_ARGS) { const a = m[0] * args[i][0] + m[1] * args[i][1] + m[2] * args[i][2] + m[3] * args[i][3]; r.push(Math.sin(a), Math.cos(a)); } return r; });
       const cL = lsq(rowsL, lon);
-      L = { at0: cL[0], rate: cL[1] / T };
-      lonC = LON_ARGS.map((m, k) => ({ arg: m, name: NAME(m), sin: cL[2 + 2 * k] * R2D, cos: cL[3 + 2 * k] * R2D }));
+      L = { at0: cL[0], rate: cL[1] / T }; if (Q) ndot = 2 * cL[2] / (T * T);
+      lonC = LON_ARGS.map((m, k) => ({ arg: m, name: NAME(m), sin: cL[2 + Q + 2 * k] * R2D, cos: cL[3 + Q + 2 * k] * R2D }));
       const rowsB = t.map((x, i) => { const r = []; for (const m of LAT_ARGS) { const a = m[0] * args[i][0] + m[1] * args[i][1] + m[2] * args[i][2] + m[3] * args[i][3]; r.push(Math.sin(a), Math.cos(a)); } return r; });
       const cB = lsq(rowsB, lat);
       latC = LAT_ARGS.map((m, k) => ({ arg: m, name: NAME(m), sin: cB[2 * k] * R2D, cos: cB[2 * k + 1] * R2D }));
@@ -149,7 +154,7 @@
     }
     const term = (list, m) => list.find((x) => x.arg.every((v, i) => v === m[i]));
     return {
-      mean: { lambda0: L.at0, n: L.rate, perigee0: P.at0 + dPeri, perigeeRate: P.rate, node0: Nd.at0 + dNode, nodeRate: Nd.rate },
+      mean: { lambda0: L.at0, n: L.rate, ndot, perigee0: P.at0 + dPeri, perigeeRate: P.rate, node0: Nd.at0 + dNode, nodeRate: Nd.rate },
       lon: lonC, lat: latC,
       syzygyEquation: term(lonC, [0, 1, 0, 0]).sin - term(lonC, [2, -1, 0, 0]).sin,
       syzygyLatitude: term(latC, [0, 0, 0, 1]).sin - term(latC, [2, 0, 0, -1]).sin,
