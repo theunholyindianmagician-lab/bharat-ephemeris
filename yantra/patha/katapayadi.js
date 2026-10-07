@@ -1,6 +1,7 @@
 /* katapayadi.js — the Kaṭapayādi (कटपयादि) number cipher, dependency-free, exact (BigInt).
  *
- * Rules (Sadratnamālā: नञावचश्च शून्यानि संख्याः कटपयादयः । मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥):
+ * Rules (the rule verse commonly attributed to the Sadratnamālā [unverified: no printed witness in this repository; the
+ *   Pāṇini edition gives only the opening words]: नञावचश्च शून्यानि संख्याः कटपयादयः । मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥):
  *   • क-वर्ग from क=1 … झ=9, ञ=0;  ट-वर्ग ट=1 … ध=9, न=0;  प-वर्ग प=1 … म=5;
  *     य=1 र=2 ल=3 व=4 श=5 ष=6 स=7 ह=8 (ळ=9 in the southern lists).
  *   • न, ञ and a standalone vowel count 0.  A vowel sign, anusvāra, visarga, candrabindu carry no value.
