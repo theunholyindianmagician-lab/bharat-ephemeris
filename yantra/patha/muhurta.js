@@ -33,6 +33,7 @@
   else root.Muhurta = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K) {
   "use strict";
+  function build(P) {
   const mod = (a, m) => ((a % m) + m) % m;
   const wrap180 = (a) => mod(a + 180, 360) - 180;
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -183,5 +184,7 @@
     return { index: i, name: TARA[i - 1], adverse: [3, 5, 7].includes(i), source: "BPHS 44.17 (vipat, pratyari, vadha)" };
   }
 
-  return Object.freeze({ muhurtas, varjya, patas, lagnas, tara, TARA, limbWindows, NADI_DAYS });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), muhurtas, varjya, patas, lagnas, tara, TARA, limbWindows, NADI_DAYS });
+  }
+  return build(P);
 });

@@ -23,6 +23,7 @@
   else root.Utsava = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K) {
   "use strict";
+  function build(P) {
   const mod = (a, m) => ((a % m) + m) % m;
   const wrap180 = (a) => mod(a + 180, 360) - 180;
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -237,6 +238,8 @@
     return out.sort((a, b) => a.N - b.N);
   }
 
-  return Object.freeze({ DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
     shadashitimukhas, pitrDays, cardinalInSky, kalaWindows, moonrise, tithiSpan, dayOfRule, festivals });
+  }
+  return build(P);
 });

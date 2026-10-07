@@ -20,6 +20,7 @@
   else root.Dasha = factory(root.Panchanga, root.KalaDvara);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (P, K) {
   "use strict";
+  function build(P) {
   const SPD = 328050000000n;
   const LORDS = Object.freeze(["Sūrya", "Candra", "Maṅgala", "Rāhu", "Guru", "Śani", "Budha", "Ketu", "Śukra"]);
   const YEARS = Object.freeze([6n, 10n, 7n, 18n, 16n, 19n, 17n, 7n, 20n]);
@@ -127,5 +128,7 @@
     return { ...K.civilFromKaliDay(Number(day), calendar), time: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` };
   }
 
-  return Object.freeze({ LORDS, YEARS, TOTAL, LEVELS, YEAR, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), LORDS, YEARS, TOTAL, LEVELS, YEAR, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp });
+  }
+  return build(P);
 });

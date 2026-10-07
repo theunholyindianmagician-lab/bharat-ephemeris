@@ -24,6 +24,7 @@
   else root.Panchanga = factory(root.Sphuta, root.Dhruva, root.KalaDvara);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S, D, K) {
   "use strict";
+  function build(placesFn, model) {
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
   const mod = (a, m) => ((a % m) + m) % m;
   const wrap180 = (a) => mod(a + 180, 360) - 180;
@@ -57,7 +58,7 @@
   const NADI_DAYS = (() => { const m = K.mana("surya"); return Number(m.savana) / (60 * Number(m.nakshatra)); })();
 
   // ── places ──────────────────────────────────────────────────────────────────────────────────────
-  function placesAt(t) { return S.sphutaAtDays(t); }
+  function placesAt(t) { return placesFn(t); }
   function ayanamshaAt(t, opts) { return opts && typeof opts.ayanamsha === "number" ? opts.ayanamsha : S.ayanamshaSS(S.spandasOfDays(t)); }
   const epsOf = (opts) => (opts && typeof opts.epsilon === "number" ? opts.epsilon : D.SS_EPSILON_DEG);
 
@@ -231,6 +232,8 @@
     if (!site || typeof site.latitude !== "number" || typeof site.deshantara !== "number") throw new TypeError("panchanga: site needs { latitude, deshantara } in degrees");
   }
 
-  return Object.freeze({ NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
+  return Object.freeze({ moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
     placesAt, sunHourAngle, sunEvent, sunrise, sunset, limbsAt, tithiName, karanaName, nextChange, prevChange, syzygyNear, sankrantisBetween, lunarMonth, lagnaAt, panchanga });
+  }
+  return build(S.sphutaAtDays, "sūrya-siddhānta");
 });
