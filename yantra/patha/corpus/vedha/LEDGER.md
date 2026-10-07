@@ -134,6 +134,31 @@ lies.
 
 An observation with `ganita` must come after that prediction in the ledger, and be of the kind it is `for`.
 
+### `yantra` — a reading of one of the owner's instruments (`yantra.js`)
+
+The śaṅku's readings are the shadow kinds above, the bowl's are `kapala`, and a star read on the meridian wall or the
+altitude ring is a `yamyottara` with its `unnata` and `disha`. Every other instrument reading is a `yantra` record, written
+in the instrument's own graduation, never as a modern coordinate.
+
+| field | | meaning |
+|---|---|---|
+| `day` | required | the civil day (of the sunrise before, for a night reading) |
+| `yantra` | required | the instrument: `samrat`, `nadivalaya`, `jaya-prakasha`, `kapala-yantra`, `rama`, `digamsha`, `shashthamsha`, `dakshinottara-bhitti`, `rashivalaya`, `unnatamsha` |
+| `body` | required | `"surya"`, or a junction star's name (it then gets the text's place from the catalogue) |
+| `reading` | required | what the graduation showed (below) |
+| `kapala` | optional | the bowl's count from sunrise at the reading: the instant the text is compared at |
+| `calibration` | optional | as above |
+
+The `reading` holds only these, each instrument the ones it reads (yantra.js `READING`):
+`nata` (`{ ghati, vinadi, prana }` from the meridian) with `side` (`"purva"` east of the meridian, `"pashcima"` west);
+`kranti` (`{ amsha, kala, vikala }`) with `gola` (`"uttara"` north, `"dakshina"` south); `gola` alone for the
+nāḍīvalaya (the face that is lit); `unnata` (the altitude); `digamsha` (the azimuth from the north point through the
+east, below 360°); `natamsha` (the zenith distance) with `disha` (`"N"` or `"S"`, the horizon it is read from); `rashi`
+(0 Meṣa … 11 Mīna) with `sphuta` (the Sun's sāyana longitude off that sign's quadrant). Without a bowl count the instant
+is the meridian (the wall, the ṣaṣṭhāṃśa, a ring read with a `disha`), the sign's culmination (the rāśivalaya), or the
+reading's own nata, altitude and side, or azimuth; the quantity that fixes the instant then has no antara of its own.
+`reduce` gives each reading's quantities, the text's beside them at that instant, and the antara (asus; kalā).
+
 ## What the certifier refuses
 
 `certify(ledger or file, { allowSynthetic })` returns `{ ok, reasons, records }`, the records only when nothing is
@@ -170,6 +195,7 @@ is `[measured]`, with the text's prediction beside it and the antara (observed �
 | a lunar eclipse, both contacts | the deśāntara that puts the text's middle where it was seen (SS 1.60-1.65) | `site.deshantara` | degrees (the text's own lunar error is inside it) |
 | `candra-darshana` | seen or not | the kālāṃśa at the text's sunset (or sunrise) and its verdict at twelve | agree or not; the kālāṃśa the sky's limit lies between |
 | `candra-yoga` | asus of the turn from sunrise | the instant the text's Moon reaches the dhruvaka | asus, vināḍī, and the Moon's place in kalā by Jyotirmīmāṃsā §14 (prāṇas × the Moon's motion in a turn ÷ 21,600) |
+| `yantra` | the reading's nata, declination, altitude, azimuth, zenith distance or longitude | the text's Sun (or star) at the instant the bowl or the reading fixes (`yantra.js`) | asus; kalā; the gola and disha agree or not |
 | `ganita` | — | the sealed values, with the entries that cite them | written first or not |
 
 Two things the reduction reports and does not remove:
