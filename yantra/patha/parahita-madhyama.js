@@ -16,6 +16,12 @@
  *     multiply by 9 / 65 / 13 (dhana / śata / laya), divide by 85 / 134 / 32 (manda / vailakṣya / rāga): minutes,
  *     SUBTRACTED from the Moon, its apogee and its node. Every number is a Kaṭapayādi word of that verse; the test decodes them.
  *   • Parameśvara (JM p.35): the Moon's minutes diminished by one fifth, the node's by one twelfth, the apogee's whole.
+ *   • Mean motions are counted by the CIVIL day (SS 14.19), so the wheel here is ℤ / (1,577,917,500 civil days × 328,050,000,000
+ *     spandas): every mean place is an exact residue and returns to itself after one yuga. The civil day itself is derived from the
+ *     turns of the star-wheel (kala-dvara.js, SS 1.34/1.39).
+ *   • A Śakābda rate of r minutes a year is 200·r revolutions a yuga (4,320,000 years × r ÷ 21,600). Parameśvara's rates are
+ *     16.94 (Moon), 97.01 (apogee) and 74.48 (node) revolutions a yuga — not whole numbers, so the tradition's own bīja opened the
+ *     wheel; a whole-number bīja keeps it closed. sakabdaRevPerYuga() gives the exact rational.
  * Planets other than Sun and Moon are not here: their integers are not attested in any local source.
  * Browser: window.ParahitaMadhyama; node: module.exports.
  */
@@ -63,6 +69,13 @@
     const f = parameshvara ? r.fraction : [1n, 1n];
     return { num: n.num * r.mul * f[0], den: n.den * r.div * f[1] };
   }
+  /** The Śakābda rate of a body as revolutions per yuga (exact rational): 200 × mul / div, times Parameśvara's fraction. */
+  function sakabdaRevPerYuga(body, { parameshvara = true } = {}) {
+    bodyOf(body);
+    if (!SAKABDA[body]) return { num: 0n, den: 1n };
+    const r = SAKABDA[body], f = parameshvara ? r.fraction : [1n, 1n];
+    return { num: r.mul * f[0] * REV.sun, den: r.div * f[1] * 21600n };
+  }
   /** The Parahita place after the Śakābda-saṃskāra: exact rational arcseconds in [0, 1,296,000). */
   function parahitaArcsec(body, spandas, opts) {
     const m = meanArcsec(body, spandas), c = sakabdaMinutes(body, spandas, opts);
@@ -89,5 +102,5 @@
     return Number((d * 1000000n * YUGA_DAYS) / (den * rate)) / 1e6;   // × synodic month (YUGA_DAYS/rate)
   }
 
-  return Object.freeze({ YUGA_DAYS, SPD, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, meanArcsec, sakabdaYears, sakabdaMinutes, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
+  return Object.freeze({ YUGA_DAYS, SPD, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, meanArcsec, sakabdaYears, sakabdaMinutes, sakabdaRevPerYuga, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
 });

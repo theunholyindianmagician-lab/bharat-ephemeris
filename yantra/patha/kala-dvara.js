@@ -1,18 +1,29 @@
 /* kala-dvara.js — काल-द्वार, the time door of the sovereign (vedha-yantra) engine.
  *
- * What it does: converts between a civil date (Julian or Gregorian, proleptic, whole days) and the
- * KALI-AHARGAṆA — the count of civil days elapsed since the Kali epoch (Friday, 18 Feb 3102 BCE Julian
- * = astronomical −3101-02-18, JD 588465.5 at 0h) — and between a time within the day and the lattice
- * of spandas (328,050,000,000 per ahorātra) through the Sūrya-Siddhānta chain
- *   6 prāṇa = 1 vināḍī,  60 vināḍī = 1 ghaṭī (nāḍikā),  60 ghaṭī = 1 ahorātra   (SS 1.11–12).
+ * THE CHAIN OF TIME, as the Sūrya-Siddhānta states it:
+ *   1.11  6 prāṇa = 1 vināḍī;  60 vināḍī = 1 nāḍikā (ghaṭī).
+ *   1.12  60 nāḍī = the NĀKṢATRA ahorātra — one turn of the star-wheel (bhacakra).
+ *         So 21,600 prāṇa = 21,600 kalā = 360°: a prāṇa is the time of one arc-minute of that turn.
+ *         TIME IS THE ANGLE THE WHEEL HAS TURNED. On the spanda lattice (328,050,000,000 per turn)
+ *         1″ of the turn = 253,125 spandas, 1 prāṇa = 1′ = 15,187,500, 1 nāḍī = 6°.
+ *   1.34  In a yuga the stars rise 1,582,237,828 times; a body's own risings are that count less its
+ *         own revolutions.
+ *   1.39  So the Sun's own risings — the civil (sāvana) days, sunrise to sunrise (1.36, 14.18) — are the
+ *         star-risings less the Sun's 4,320,000 revolutions: 1,577,917,828.
+ *   1.35  Lunar months = Moon revolutions − Sun revolutions; adhimāsa = lunar months − solar months.
+ *   14.14 30 tithis a lunar month;  1.36  tithikṣaya = tithis − civil days.
+ *   14.19 Mean daily motions are counted by the civil day.
+ * Every count of every kind of day, month and year therefore follows exactly from three integers: the turns
+ * of the wheel, and the Sun's and the Moon's revolutions. This module carries both canons that the Kerala
+ * records need: the Sūrya-Siddhānta's, and Āryabhaṭa's (rotations 1,582,237,500, Gītikāpāda 3).
  *
- * What it refuses to do: it has NO imports, NO floating point on the date path, and no correction
- * for Earth-rotation drift. The only clock it knows is the day count and the kapāla/ghaṭī reading
- * of the observer. Whatever the drift between the old records and today is, it stays in the
- * observer's own dhruva (Parameśvara's method), never imported.
+ * The kapāla bowl sinks 60 times in an ahorātra (SS 13.23), and the ahorātra of 60 nāḍī is the nākṣatra one
+ * (1.12): a bowl is calibrated on two transits of the same star, and its readings are nāḍīs of the TURN.
+ * They become civil time only through the identity above, never by assuming the two days are equal.
  *
- * Calendar facts used (pure arithmetic): JDN (noon-based day number) of Kali day n = 588466 + n;
- * weekday (Sunday = 0) = (JDN + 1) mod 7;  Julian 1582-10-05 = Gregorian 1582-10-15.
+ * Also: civil date (Julian or Gregorian, proleptic) ↔ Kali-ahargaṇa (civil days since Friday 18 Feb 3102
+ * BCE Julian, JD 588465.5 at 0h); vāra. No imports, no floating point, no Earth-rotation correction: the
+ * clock IS the rotation, so nothing has to be converted to or from it.
  * Browser: window.KalaDvara; node: module.exports.
  */
 (function (root, factory) {
@@ -22,15 +33,78 @@
   "use strict";
 
   const KALI_JDN = 588466;                         // JDN of Kali day 0 (civil day beginning at JD 588465.5)
-  const SPANDAS_PER_DAY = 328050000000n;           // 2⁷·3⁸·5⁸
+  const SPANDAS_PER_DAY = 328050000000n;           // 2⁷·3⁸·5⁸ in one ahorātra (one turn, or one civil day — the caller says which)
   const PRANA_PER_VINADI = 6n, VINADI_PER_GHATI = 60n, GHATI_PER_DAY = 60n;
-  const SPANDAS_PER_GHATI = SPANDAS_PER_DAY / GHATI_PER_DAY;               // 5,467,500,000
-  const SPANDAS_PER_VINADI = SPANDAS_PER_GHATI / VINADI_PER_GHATI;         //    91,125,000
-  const SPANDAS_PER_PRANA = SPANDAS_PER_VINADI / PRANA_PER_VINADI;         //    15,187,500
+  const SPANDAS_PER_GHATI = SPANDAS_PER_DAY / GHATI_PER_DAY;               // 5,467,500,000  = 6° of the turn
+  const SPANDAS_PER_VINADI = SPANDAS_PER_GHATI / VINADI_PER_GHATI;         //    91,125,000  = 6′
+  const SPANDAS_PER_PRANA = SPANDAS_PER_VINADI / PRANA_PER_VINADI;         //    15,187,500  = 1′
+  const ARCSEC_PER_TURN = 1296000n;
+  const SPANDAS_PER_ARCSEC = SPANDAS_PER_DAY / ARCSEC_PER_TURN;            //       253,125  = 1″
   const VARA = Object.freeze(["ravivāra", "somavāra", "maṅgalavāra", "budhavāra", "guruvāra", "śukravāra", "śanivāra"]);
 
+  // ── the three integers of each canon ────────────────────────────────────────────────────────────
+  const CANON = Object.freeze({
+    surya: Object.freeze({ risings: 1582237828n, sun: 4320000n, moon: 57753336n, source: "Sūrya-Siddhānta 1.29, 1.30, 1.34" }),
+    aryabhata: Object.freeze({ risings: 1582237500n, sun: 4320000n, moon: 57753336n, source: "Āryabhaṭīya, Gītikāpāda 3 (editions/aryabhata-full-edition.html:67)" }),
+  });
+  const canonOf = (name) => { const c = CANON[name]; if (!c) throw new RangeError(`kala-dvara: unknown canon "${name}"`); return c; };
+
+  /** Every time-count of a yuga, derived from the canon's three integers by the text's own rules. */
+  function mana(canonName = "surya") {
+    const c = canonOf(canonName);
+    const nakshatra = c.risings;                    // star-risings = turns of the wheel           (1.34)
+    const savana = c.risings - c.sun;               // the Sun's own risings = civil days           (1.34, 1.39)
+    const sauraMasa = 12n * c.sun;                  // twelve saṅkrāntis in a revolution            (1.13)
+    const candraMasa = c.moon - c.sun;              // lunar months                                 (1.35)
+    const adhimasa = candraMasa - sauraMasa;        // intercalary months                           (1.35)
+    const tithi = 30n * candraMasa;                 // lunar days                                   (14.14)
+    const tithiksaya = tithi - savana;              // omitted tithis                               (1.36)
+    return Object.freeze({ nakshatra, savana, sauraMasa, candraMasa, adhimasa, tithi, tithiksaya, sun: c.sun, moon: c.moon });
+  }
+  /** A body's own risings in a yuga: the star-risings less its own revolutions (SS 1.34). */
+  function udayaCount(canonName, revolutions) { return canonOf(canonName).risings - big(revolutions, "revolutions"); }
+
+  // ── clocks: the turn of the wheel and the civil day ─────────────────────────────────────────────
+  /** Spandas of the turn → spandas of the civil day (exact rational): × savana / nakshatra. */
+  function savanaFromNakshatra(spandas, canonName = "surya") {
+    const m = mana(canonName);
+    return { num: big(spandas, "spandas") * m.savana, den: m.nakshatra };
+  }
+  /** Spandas of the civil day → spandas of the turn (exact rational): × nakshatra / savana. */
+  function nakshatraFromSavana(spandas, canonName = "surya") {
+    const m = mana(canonName);
+    return { num: big(spandas, "spandas") * m.nakshatra, den: m.savana };
+  }
+  /** Time is angle: spandas of the turn → arcseconds the wheel has turned (exact rational, not reduced mod a turn). */
+  function arcsecOfTurn(spandas) { return { num: big(spandas, "spandas"), den: SPANDAS_PER_ARCSEC }; }
+  /** Angle → spandas of the turn (deśāntara, hour angle, rising times in prāṇa): 1″ = 253,125 spandas. */
+  function turnSpandasFromArcsec(arcsec) { return big(arcsec, "arcsec") * SPANDAS_PER_ARCSEC; }
+  /** Jyotirmīmāṃsā §14 (p.36): elapsed prāṇas × a body's own daily motion ÷ 21,600 = the arc it moved in that time.
+   *  Exact, because a prāṇa is one kalā of the turn. Arguments are integers (prāṇas, arc-minutes); result is a rational in arc-minutes. */
+  function arcFromPranas(pranas, dailyMotionArcmin) {
+    return { num: big(pranas, "prāṇas") * big(dailyMotionArcmin, "daily motion"), den: 21600n };
+  }
+
+  /** Civil spandas since the Kali epoch for a kapāla reading taken on Kali day `kaliDay`, counted from that day's origin.
+   *  `calibration`: "nakshatra" (the bowl sinks 60 times per turn — SS 1.12 with 13.23; the default) or "savana". Exact rational. */
+  function savanaSpandasAt(kaliDay, reading, { calibration = "nakshatra", canon = "surya" } = {}) {
+    if (!isInt(kaliDay)) throw new TypeError("kala-dvara: Kali day must be an integer");
+    const day = BigInt(kaliDay) * SPANDAS_PER_DAY;
+    const r = kapalaToSpandas(reading);
+    if (calibration === "savana") return { num: day + r, den: 1n };
+    if (calibration !== "nakshatra") throw new RangeError(`kala-dvara: calibration must be "nakshatra" or "savana"`);
+    const m = mana(canon);
+    return { num: day * m.nakshatra + r * m.savana, den: m.nakshatra };
+  }
+
+  // ── calendar ────────────────────────────────────────────────────────────────────────────────────
   const fl = Math.floor;
   const isInt = (x) => Number.isInteger(x);
+  function big(x, what) {
+    if (typeof x === "bigint") return x;
+    if (!isInt(x)) throw new TypeError(`kala-dvara: ${what} must be an integer`);
+    return BigInt(x);
+  }
 
   function jdnFromCivil(calendar, y, m, d) {
     for (const [k, v] of Object.entries({ year: y, month: m, day: d })) {
@@ -59,7 +133,7 @@
     return { year, month, day };
   }
 
-  /** Whole days elapsed from the Kali epoch to the civil day `year-month-day` (0 = Friday 18 Feb 3102 BCE Julian). */
+  /** Whole civil days elapsed from the Kali epoch to the civil day `year-month-day` (0 = Friday 18 Feb 3102 BCE Julian). */
   function kaliDayFromCivil({ calendar, year, month, day }) { return jdnFromCivil(calendar, year, month, day) - KALI_JDN; }
   /** Civil date of a Kali day, in the requested calendar (astronomical years: 1 BCE = 0, 3102 BCE = −3101). */
   function civilFromKaliDay(n, calendar) {
@@ -73,17 +147,12 @@
     return { index: i, name: VARA[i] };
   }
 
-  const big = (x, what) => {
-    if (typeof x === "bigint") return x;
-    if (!isInt(x)) throw new TypeError(`kala-dvara: ${what} must be an integer`);
-    return BigInt(x);
-  };
-  /** {ghaṭī, vināḍī, prāṇa, spanda} read off the observer's kapāla/ghaṭī count → spandas since the day's origin. */
+  /** {ghaṭī, vināḍī, prāṇa, spanda} → spandas of whichever ahorātra the reading is counted in. */
   function kapalaToSpandas({ ghati = 0, vinadi = 0, prana = 0, spanda = 0 } = {}) {
     return big(ghati, "ghaṭī") * SPANDAS_PER_GHATI + big(vinadi, "vināḍī") * SPANDAS_PER_VINADI
       + big(prana, "prāṇa") * SPANDAS_PER_PRANA + big(spanda, "spanda");
   }
-  /** Spandas since the day's origin (0 ≤ s < one ahorātra) → {ghaṭī, vināḍī, prāṇa, spanda}. */
+  /** Spandas within one ahorātra (0 ≤ s < 328,050,000,000) → {ghaṭī, vināḍī, prāṇa, spanda}. */
   function spandasToKapala(s) {
     const x = big(s, "spandas");
     if (x < 0n || x >= SPANDAS_PER_DAY) throw new RangeError("kala-dvara: a kapāla reading lies within one ahorātra");
@@ -94,11 +163,10 @@
       spanda: x % SPANDAS_PER_PRANA,
     };
   }
-  /** Absolute count in spandas: Kali day + time of day from the day's origin (sunrise or the observed noon — the caller says which). */
-  function kaliSpandas(kaliDay, kapala) { return BigInt(kaliDay) * SPANDAS_PER_DAY + kapalaToSpandas(kapala); }
 
   return Object.freeze({
-    KALI_JDN, SPANDAS_PER_DAY, SPANDAS_PER_GHATI, SPANDAS_PER_VINADI, SPANDAS_PER_PRANA, VARA,
-    kaliDayFromCivil, civilFromKaliDay, varaOfKaliDay, kapalaToSpandas, spandasToKapala, kaliSpandas,
+    KALI_JDN, SPANDAS_PER_DAY, SPANDAS_PER_GHATI, SPANDAS_PER_VINADI, SPANDAS_PER_PRANA, SPANDAS_PER_ARCSEC, ARCSEC_PER_TURN, VARA, CANON,
+    mana, udayaCount, savanaFromNakshatra, nakshatraFromSavana, arcsecOfTurn, turnSpandasFromArcsec, arcFromPranas, savanaSpandasAt,
+    kaliDayFromCivil, civilFromKaliDay, varaOfKaliDay, kapalaToSpandas, spandasToKapala,
   });
 });

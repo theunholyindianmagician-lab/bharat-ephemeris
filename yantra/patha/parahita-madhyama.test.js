@@ -41,6 +41,34 @@ test('[AB] at the Kali start the Sun and Moon are at 0°, the apogee at Karkaṭ
   assert.equal((3n * P.REV.moon) % 4n, 0n);
 });
 
+test('[WHEEL] mean places are exact residues on the civil-day wheel and return to themselves after one yuga', () => {
+  const Y = P.YUGA_DAYS * P.SPD;
+  for (const b of ['sun', 'moon', 'apogee', 'node']) {
+    for (const S of [0n, 1n, 1651700n * P.SPD + 123456789n, 999999999999999n]) {
+      const a = P.meanArcsec(b, S), z = P.meanArcsec(b, S + Y), w = P.meanArcsec(b, S - 7n * Y);
+      assert.equal(a.den, z.den); assert.equal(a.num, z.num, `${b}: +1 yuga`);
+      assert.equal(a.num, w.num, `${b}: −7 yugas`);
+    }
+  }
+  // the Sun and Moon also meet their Kali-start places every half yuga (even revolutions); the apogee (odd) only every yuga
+  const half = P.YUGA_DAYS / 2n * P.SPD;
+  assert.equal(P.meanArcsec('sun', half).num, P.meanArcsec('sun', 0n).num);
+  assert.equal(P.meanArcsec('moon', half).num, P.meanArcsec('moon', 0n).num);
+  assert.notEqual(P.meanArcsec('apogee', half).num, P.meanArcsec('apogee', 0n).num);
+});
+
+test('[RELATION] a Śakābda rate of r′ a year is 200·r revolutions a yuga; Parameśvara\'s three are not whole numbers — his bīja opens the wheel', () => {
+  const f = (x) => Number(x.num * 1000000n / x.den) / 1e6;
+  assert.equal(f(P.sakabdaRevPerYuga('moon')).toFixed(3), '16.941');      // 200 × 9/85 × 4/5
+  assert.equal(f(P.sakabdaRevPerYuga('apogee')).toFixed(3), '97.015');    // 200 × 65/134
+  assert.equal(f(P.sakabdaRevPerYuga('node')).toFixed(3), '74.479');      // 200 × 13/32 × 11/12
+  assert.equal(f(P.sakabdaRevPerYuga('moon', { parameshvara: false })).toFixed(3), '21.176');
+  assert.equal(P.sakabdaRevPerYuga('sun').num, 0n);
+  for (const b of ['moon', 'apogee', 'node']) { const x = P.sakabdaRevPerYuga(b); assert.notEqual(x.num % x.den, 0n, `${b}: not a whole number of revolutions`); }
+  // one revolution a yuga is 0.005′ = 0.3″ a year
+  assert.equal(21600n * 60n * 10n / P.REV.sun, 3n);                        // ×10: 3 tenths of an arcsecond
+});
+
 test('[JM] every number of the Śakābda-saṃskāra verse is a Kaṭapayādi word, and the module holds exactly what the words decode to', () => {
   assert.equal(v('vāgbhāva'), 444);
   assert.equal(BigInt(v('vāgbhāva')), P.SAKA_ZERO);

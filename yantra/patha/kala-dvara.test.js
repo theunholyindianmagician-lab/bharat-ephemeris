@@ -5,8 +5,12 @@
  * No modern ephemeris, no ΔT, no Swiss, no JPL.
  *
  * Sources:
- *   [SS]  Sūrya-Siddhānta 1.11–12: 6 prāṇa = 1 vināḍī, 60 vināḍī = 1 nāḍikā, 60 nāḍikā = 1 ahorātra
- *         (editions/surya-siddhanta-full-edition.html:365-378). The lattice 328,050,000,000 spandas per ahorātra is lattice-invariants.test.js.
+ *   [SS]  Sūrya-Siddhānta (editions/surya-siddhanta-full-edition.html): 1.11 (:363) 6 prāṇa = 1 vināḍī, 60 vināḍī = 1 nāḍikā;
+ *         1.12 (:375) 60 nāḍī = the NĀKṢATRA ahorātra, one turn of the star-wheel; 1.29-1.30 (:596-) Sun and Moon revolutions;
+ *         1.34 (:670) star-risings, and a body's own risings = star-risings − its revolutions; 1.35-1.39 (:682-:741) lunar months,
+ *         adhimāsa, civil days, tithis, tithikṣaya, solar months; 13.23 (:6044) the kapāla sinks 60 times in an ahorātra; 14.19 (:6312)
+ *         mean motions by the civil day. The lattice 328,050,000,000 spandas per ahorātra is lattice-invariants.test.js.
+ *   [JM]  p.36: Parameśvara's village has deśāntara 'nakha' = 20 vināḍī; the time→arc rule (prāṇas × own motion ÷ 21,600).
  *   [CAL] Kali epoch = Friday 18 Feb 3102 BCE Julian = proleptic Gregorian 23 Jan 3101 BCE (lattice-invariants.test.js:160);
  *         Julian 1582-10-05 = Gregorian 1582-10-15; 1 Jan 2025 is a Wednesday.
  *   [JM]  corpus/jyotirmimamsa/eclipses.json — Nīlakaṇṭha's Jyotirmīmāṃsā (ed. K. V. Sarma, 1977) quoting Parameśvara's eclipse list.
@@ -19,6 +23,7 @@ const K = require('./kala-dvara.js');
 const KP = require('./katapayadi.js');
 const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'jyotirmimamsa', 'eclipses.json'), 'utf8'));
 
+const bhuta = (values) => Number([...values.map((v) => String(v).split('').reverse().join(''))].join('').split('').reverse().join(''));   // bhūtasaṅkhyā, first word = units
 const jul = (y, m, d) => K.kaliDayFromCivil({ calendar: 'julian', year: y, month: m, day: d });
 const gre = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 
@@ -90,7 +95,88 @@ test('[SS] kapāla reading round-trips for every spanda class, and one ahorātra
   }
   assert.throws(() => K.spandasToKapala(K.SPANDAS_PER_DAY), RangeError);
   assert.throws(() => K.spandasToKapala(-1n), RangeError);
-  assert.equal(K.kaliSpandas(1, { ghati: 30 }), 328050000000n + 164025000000n);
+});
+
+// ── the chain of time: one turn of the wheel, and everything derived from it ───────────────────────
+test('[SS 1.11-1.12] time is the angle of the turn: a prāṇa is one kalā, a vināḍī six, a nāḍī six degrees, the ahorātra 360°', () => {
+  assert.equal(K.SPANDAS_PER_ARCSEC, 253125n);                              // 3⁴·5⁵
+  assert.equal(K.SPANDAS_PER_ARCSEC * K.ARCSEC_PER_TURN, K.SPANDAS_PER_DAY);
+  assert.equal(K.SPANDAS_PER_PRANA, 60n * K.SPANDAS_PER_ARCSEC);            // 1 prāṇa = 1′
+  assert.equal(K.SPANDAS_PER_VINADI, 360n * K.SPANDAS_PER_ARCSEC);          // 1 vināḍī = 6′
+  assert.equal(K.SPANDAS_PER_GHATI, 21600n * K.SPANDAS_PER_ARCSEC);         // 1 nāḍī = 6°
+  assert.equal(21600n * K.SPANDAS_PER_PRANA, K.SPANDAS_PER_DAY);            // 21,600 prāṇa = 21,600 kalā = one turn
+  const a = K.arcsecOfTurn(K.kapalaToSpandas({ ghati: 1 }));
+  assert.equal(a.num / a.den, 21600n);
+  assert.equal(K.turnSpandasFromArcsec(1), 253125n);
+});
+
+test('[SS 1.29-1.39] every printed count of the yuga is decoded from the verse\'s own words — and every one follows from three integers', () => {
+  // each printed number from its numeral words (bhūtasaṅkhyā; 'khacatuṣka' = four khas, rada = 32, tithi = 15)
+  const printed = {
+    sun:        bhuta([0, 0, 0, 0, 32, 4]),                  // 1.29 kha-catuṣka-rada-arṇava
+    moon:       bhuta([6, 3, 3, 3, 5, 7, 7, 5]),             // 1.30 rasa-agni-tri-tri-iṣu-sapta-bhūdhara-mārgaṇa
+    risings:    bhuta([8, 2, 8, 7, 3, 2, 2, 8, 5, 1]),       // 1.34 aṣṭa-akṣi-vasu-adri-tri-dvi-dvi-aṣṭa-śara-indu
+    savana:     bhuta([8, 2, 8, 7, 1, 9, 7, 7, 15]),         // 1.37 vasu-dvi-aṣṭa-adri-rūpa-aṅka-sapta-adri-tithi
+    tithi:      bhuta([0, 8, 0, 0, 0, 0, 3, 0, 6, 1]),       // 1.37 kha-aṣṭa-kha-kha-vyoma-kha-agni-kha-ṛtu-niśākara
+    adhimasa:   bhuta([6, 3, 3, 3, 9, 15]),                  // 1.38 ṣaṭ-vahni-tri-hutāśa-aṅka-tithi
+    tithiksaya: bhuta([2, 5, 2, 2, 8, 0, 5, 2]),             // 1.38 yama-artha-aśvi-dvi-aṣṭa-vyoma-śara-aśvin
+    sauraMasa:  bhuta([0, 0, 0, 0, 4, 8, 1, 5]),             // 1.39 kha-catuṣka-samudra-aṣṭa-ku-pañca
+  };
+  assert.deepEqual(printed, { sun: 4320000, moon: 57753336, risings: 1582237828, savana: 1577917828, tithi: 1603000080, adhimasa: 1593336, tithiksaya: 25082252, sauraMasa: 51840000 });
+  const m = K.mana('surya');                                   // derived only from risings, Sun and Moon
+  assert.equal(Number(m.nakshatra), printed.risings);
+  assert.equal(Number(m.savana), printed.savana, '1.39: civil days = star-risings − Sun revolutions');
+  assert.equal(Number(m.sauraMasa), printed.sauraMasa);
+  assert.equal(Number(m.candraMasa), 53433336, '1.35: lunar months = Moon − Sun revolutions');
+  assert.equal(Number(m.adhimasa), printed.adhimasa, '1.35: adhimāsa = lunar − solar months');
+  assert.equal(Number(m.tithi), printed.tithi, '14.14: thirty tithis a lunar month');
+  assert.equal(Number(m.tithiksaya), printed.tithiksaya, '1.36: tithikṣaya = tithis − civil days');
+});
+
+test('[SS 1.34] a body\'s own risings are the star-risings less its revolutions: the Sun\'s are the civil days; the Moon rises 1,524,484,492 times', () => {
+  const m = K.mana('surya');
+  assert.equal(K.udayaCount('surya', m.sun), m.savana);
+  assert.equal(K.udayaCount('surya', 57753336n), 1524484492n);
+  assert.equal(m.nakshatra - m.savana, m.sun, 'in a year the wheel turns exactly once more than the Sun rises');
+});
+
+test('[THEOREM] the year in civil days, sexagesimal: SS 365 d 15 gh 31 vi 31 pala 24; Āryabhaṭa 365 d 15 gh 31 vi 15 pala', () => {
+  const sexa = (num, den, places) => { const out = [num / den]; let r = num % den; for (let i = 0; i < places; i++) { r *= 60n; out.push(r / den); r %= den; } return out.map(Number); };
+  const ss = K.mana('surya'), ab = K.mana('aryabhata');
+  assert.deepEqual(sexa(ss.savana, ss.sun, 4), [365, 15, 31, 31, 24]);
+  assert.deepEqual(sexa(ab.savana, ab.sun, 4), [365, 15, 31, 15, 0]);
+  assert.equal(ab.savana, 1577917500n);
+  assert.equal(ab.tithiksaya, 25082580n);
+});
+
+test('[SS 1.12 + 13.23] the kapāla counts nāḍīs of the TURN; read as civil nāḍīs it is wrong by about 4.9 vināḍī at 30 ghaṭī', () => {
+  const m = K.mana('surya');
+  const full = K.savanaSpandasAt(0, { ghati: 60 });                 // one turn, in civil spandas
+  assert.equal(full.num, K.SPANDAS_PER_DAY * m.savana);
+  assert.equal(full.den, m.nakshatra);
+  assert.ok(full.num < K.SPANDAS_PER_DAY * full.den, 'one turn is shorter than one civil day');
+  const asCivil = K.savanaSpandasAt(0, { ghati: 30 }, { calibration: 'savana' });
+  const asTurn = K.savanaSpandasAt(0, { ghati: 30 });
+  const deficitVinadi = Number((asCivil.num * asTurn.den - asTurn.num) * 1000n / (asTurn.den * K.SPANDAS_PER_VINADI)) / 1000;
+  assert.equal(deficitVinadi.toFixed(2), '4.91');                   // 30 ghaṭī × 4,320,000 / 1,582,237,828, in vināḍī
+  const yugaOfTurns = K.savanaFromNakshatra(m.nakshatra * K.SPANDAS_PER_DAY);   // a yuga of turns is exactly a yuga of civil days
+  assert.equal(yugaOfTurns.num % yugaOfTurns.den, 0n);
+  assert.equal(yugaOfTurns.num / yugaOfTurns.den, m.savana * K.SPANDAS_PER_DAY);
+  const yugaOfDays = K.nakshatraFromSavana(m.savana * K.SPANDAS_PER_DAY);
+  assert.equal(yugaOfDays.num / yugaOfDays.den, m.nakshatra * K.SPANDAS_PER_DAY);
+  assert.equal(K.savanaSpandasAt(1, { ghati: 30 }, { calibration: 'savana' }).num, 328050000000n + 164025000000n);
+  assert.throws(() => K.savanaSpandasAt(0, {}, { calibration: 'utc' }), RangeError);
+});
+
+test('[JM p.36] deśāntara is a rotation: Parameśvara\'s "nakha" = 20 vināḍī = 2° of the turn; the time→arc rule is exact', () => {
+  assert.equal(KP.decodeWord('nakha').value, 20n);
+  const a = K.arcsecOfTurn(K.kapalaToSpandas({ vinadi: 20 }));
+  assert.equal(a.num % a.den, 0n);
+  assert.equal(a.num / a.den, 7200n);                                // 2° = 7,200″
+  const oneTurn = K.arcFromPranas(21600, 790);                       // a whole turn of prāṇas moves a body by its own daily motion
+  assert.equal(oneTurn.num / oneTurn.den, 790n);
+  const r = K.arcFromPranas(540, 790);                               // 540 prāṇas (= 1½ nāḍī) at 790′ a day
+  assert.equal(r.num * 40n, 790n * r.den);                           // = 790/40 = 19.75′
 });
 
 test('[CROSS-CHECK] this module agrees with the repository\'s existing civil door, day for day (the only place math-core is loaded)', () => {
@@ -102,7 +188,6 @@ test('[CROSS-CHECK] this module agrees with the repository\'s existing civil doo
 });
 
 // ── the class-(ii) referee corpus ───────────────────────────────────────────────────────────────
-const bhuta = (values) => Number([...values.map((v) => String(v).split('').reverse().join(''))].join('').split('').reverse().join(''));
 
 test('[JM] every ahargaṇa Sarma prints is re-derived from the verse\'s own numeral words (units first)', () => {
   let checked = 0, unchecked = 0;
