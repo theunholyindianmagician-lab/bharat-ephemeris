@@ -62,6 +62,15 @@ def corrections(C):
     p6 = C['panini']['chapters'][5]
     p6['nameEn'] = 'The Codecs: Kaṭapayādi Alphanumeric Cipher & the π-verse'
     p6['verseRange'] = 'Kaṭapayādi matrix · the π-verse (31 digits agree with π)'
+    # the π-verse (गोपीभाग्यमधुव्रात…): its attribution to Mādhava is traditional (no text here documents it), and its 32 decoded digits
+    # agree with π in the first 31 only: the 32nd is 2 where π has 5 (π/10 − Σ dᵢ·10⁻ⁱ ≈ 3.03 × 10⁻³²)
+    p6['overview'] = ("The crowning alphanumeric cipher of Indian mathematics (कटपयादि संवैया). Maps consonants (क, ट, प, य = 1) to digits 0–9. "
+                      "Demonstrates the π-verse गोपीभाग्यमधुव्रात…, whose 32 decoded digits agree with π in the first 31 "
+                      "(attribution traditional, origin unverified), and Aryabhata's place-value alphabet system.")
+    for sl in p6['slokas']:
+        sl['meter'] = sl['meter'].replace("Madhava's Pi Shloka", 'the traditional π-verse')
+    p6['formula']['latex'] = ('\\sum_{i=1}^{32} d_i \\cdot 10^{-i} = 0.31415926535897932384626433832792, '
+                              '\\quad \\frac{\\pi}{10} - \\sum_{i=1}^{32} d_i \\cdot 10^{-i} \\approx 3.03 \\times 10^{-32}')
     p6['codeOutput'] = p6['codeOutput'].replace("'dh','v','t']) → '31415946'", "'dh','r','t']) → '31415926'")
     if 'व्रा → r' not in p6['codeOutput']:
         p6['codeOutput'] = p6['codeOutput'].replace('\nComputed by executing', '\n(गोपीभाग्यमधुव्रात: in a conjunct only the last consonant counts, so व्रा → r = 2; the full verse gives 32 digits of which the first 31 agree with π)\nComputed by executing')
