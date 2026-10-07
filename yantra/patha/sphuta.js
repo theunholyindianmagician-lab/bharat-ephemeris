@@ -16,8 +16,11 @@
  *   3.9-3.10   ayanāṃśa: 600 librations a yuga; three-tenths of the bhuja of that arc, in degrees.
  * Only this tier's arithmetic is reproduced here; the Moon has the text's single equation and no second one. That is the
  * text's Moon, not the sky's: its distance from the sky is what the owner's vedha will measure. No imports.
- * withSine("madhava") gives the same module with Mādhava's sine carried to R = 3438 in place of the table (the default
- * stays the text's table); `sineSlope` is 2.48's tabular difference ÷ 225, or the polynomial's derivative.
+ * The sine (owner's decision, 2026-10-07, "use everything that aligns with 100% accuracy"): by default Mādhava's sine,
+ * carried to R = 3438, which is the sine to 6e-5 of an R-unit; the text's 24-entry table with linear interpolation, as
+ * written, is withSine("table") — the 24 numbers themselves (JYA) are the same in both. Against the ancestors' 15 recorded
+ * eclipses the two give the same verdict on every one (ss-madhava.test.js). `sineSlope` is 2.48's tabular difference ÷ 225
+ * with the table, the polynomial's derivative with Mādhava's.
  * Browser: window.Sphuta; node: module.exports.
  */
 (function (root, factory) {
@@ -25,7 +28,7 @@
   else root.Sphuta = factory();
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  return build("table");
+  return build("madhava");
   function build(SINE_NAME) {
   const SPD = 328050000000n;                     // spandas per civil day
   const YUGA_DAYS = 1577917828n;                 // SS 1.37

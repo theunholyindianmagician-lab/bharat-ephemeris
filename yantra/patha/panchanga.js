@@ -28,7 +28,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"), require("./ss-udaya.js"));
   else root.Panchanga = factory(root.Sphuta, root.Dhruva, root.KalaDvara, root.SSUdaya);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, D, K, U) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function panchangaOf(S, D, K, U) {
   "use strict";
   function build(placesFn, model) {
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -122,7 +122,7 @@
     const v0 = limbsAt(t0)[key];
     let a = t0, b = t0, step = 1 / 24;
     for (;;) { b = a + step; if (limbsAt(b)[key] !== v0) break; a = b; if (b - t0 > maxDays) return null; }
-    while (b - a > 1e-7) { const m = (a + b) / 2; if (limbsAt(m)[key] === v0) a = m; else b = m; }
+    while (b - a > 1e-9) { const m = (a + b) / 2; if (limbsAt(m)[key] === v0) a = m; else b = m; }
     return b;
   }
   /** Previous instant before t0 at which limb `key` changed. */
@@ -130,7 +130,7 @@
     const v0 = limbsAt(t0)[key];
     let a = t0, b = t0, step = 1 / 24;
     for (;;) { a = b - step; if (limbsAt(a)[key] !== v0) break; b = a; if (t0 - a > maxDays) return null; }
-    while (b - a > 1e-7) { const m = (a + b) / 2; if (limbsAt(m)[key] === v0) b = m; else a = m; }
+    while (b - a > 1e-9) { const m = (a + b) / 2; if (limbsAt(m)[key] === v0) b = m; else a = m; }
     return b;
   }
 
@@ -143,7 +143,7 @@
       const b = a + step, fb = f(b);
       if (direction > 0 ? (fa < 0 && fb >= 0) : (fa >= 0 && fb < 0)) {
         let lo = Math.min(a, b), hi = Math.max(a, b);
-        while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; }
+        while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; }
         return hi;
       }
       a = b; fa = fb;
@@ -159,7 +159,7 @@
       const b = Math.min(a + 1, t2), sb = sign(b);
       if (sb !== s) {
         let lo = a, hi = b;
-        while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (sign(m) === s) lo = m; else hi = m; }
+        while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (sign(m) === s) lo = m; else hi = m; }
         out.push({ at: hi, rashi: RASHI[sb], index: sb });
         s = sb;
       }
@@ -190,8 +190,9 @@
   }
 
   const LAGNAS = Object.freeze(["madhava", "text", "text-linear", "sphere"]);
-  let UMcache = null;
+  let UMcache = null, UTcache = null;
   const UM = () => UMcache || (UMcache = U.withSine("madhava"));
+  const UT = () => UTcache || (UTcache = U.withSine("table"));          // "text" and "text-linear": the text as written, its table
   /** Sidereal rising sign (lagna) at t: the ecliptic point on the eastern horizon, found on the turn about the dhruva —
    *  by SS 3.42 at the point with 2.61-2.63 (Mādhava's sine by default, the table with "text"), by 3.42-3.48 as worded
    *  ("text-linear"), or by the sphere ("sphere", or any opts.epsilon); site.palabha if the owner measured it, else from
@@ -206,9 +207,9 @@
     if (!LAGNAS.includes(how)) throw new RangeError("panchanga: lagna is one of " + LAGNAS.join(", "));
     if (how !== "sphere") {
       if (!U) throw new Error("panchanga: the text's lagna needs ss-udaya.js");
-      const UU = how === "madhava" ? UM() : U;
+      const UU = how === "madhava" ? UM() : UT();
       const pb = typeof site.palabha === "number" ? site.palabha : UU.palabhaOf(site.latitude);
-      asc = how === "text-linear" ? U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts) : UU.lagnaOwn(ramcDeg * 60, pb);
+      asc = how === "text-linear" ? UU.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts) : UU.lagnaOwn(ramcDeg * 60, pb);
     } else asc = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e))) * R2D;
     const sid = mod(asc - A, 360);
     const method = { madhava: "SS 3.42 at the point with 2.61-2.63, Mādhava's sine", text: "SS 3.42 at the point with 2.61-2.63", "text-linear": "SS 3.42-3.48", sphere: "sphere" }[how];
@@ -253,7 +254,8 @@
     if (!site || typeof site.latitude !== "number" || typeof site.deshantara !== "number") throw new TypeError("panchanga: site needs { latitude, deshantara } in degrees");
   }
 
-  return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
+  return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"),
+    sine: S.sine || "table", withSine: (name) => panchangaOf(S.withSine(name), D, K, U && U.withSine(name)), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
     placesAt, sunHourAngle, sunEvent, sunrise, sunset, limbsAt, tithiName, karanaName, nextChange, prevChange, syzygyNear, sankrantisBetween, lunarMonth, lagnaAt, panchanga });
   }
   return build(S.sphutaAtDays, "sūrya-siddhānta");

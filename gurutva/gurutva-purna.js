@@ -21,7 +21,7 @@
  */
 'use strict';
 const NB = require('./dop853-nbody.js');
-const S = require('./sphuta.js');
+const S = require('./sphuta.js').withSine('table');                       // seeded from the text as written (its sine table)
 const Rd = require('./radau.js');
 const G = require('./gurutva.js');
 

@@ -63,7 +63,9 @@
  * Tags: a result is "[synthetic]" whenever any record says synthetic (and every synthetic record must name its generator);
  * "[measured]" only when every record is the owner's. The model fitted is the text's, not the sky's: the corrections
  * describe how the owner's sky differs from the text within the text's own form of motion.
- * THE DEFAULT PATH (design §4.5, "no least squares in the default path"): `correct(observations)` runs `dhruvaMedian` —
+ * THE DEFAULT PATH (owner, 2026-10-07: "use everything that aligns with 100% accuracy"): `correct(observations)` runs
+ * `robust` — the least-squares fit, with any record beyond 4σ set aside one at a time and named — which uses every record
+ * as the fit does and, like the median, is not moved by one wild record. `method: "median"` runs `dhruvaMedian` —
  * the median residual of each body at a declared epoch, in whole kalā, as Parameśvara corrected his dhruvas; and a rate
  * only from two epochs at least ten years apart, as a whole-number Δbhagaṇa or a Śakābda rate from a zero year. The
  * least-squares fit above is `correct(observations, { method: "lsq" })` (or `samskara`). A median does not move for one
@@ -78,7 +80,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./parahita-madhyama.js"), require("./katapayadi.js"), require("./kala-dvara.js"), require("./ss-udaya.js"), require("./ss-chaya.js"), require("./ss-graha.js"), require("./ss-grahana.js"), require("./ss-drishya.js"), require("./vedha-lekha.js"));
   else root.Samskara = factory(root.Sphuta, root.ParahitaMadhyama, root.Katapayadi, root.KalaDvara, root.SSUdaya, root.SSChaya, root.SSGraha, root.SSGrahana, root.SSDrishya, root.VedhaLekha);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, PM, KP, K, U, C, GR, GH, D, V) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function samskaraOf(S, PM, KP, K, U, C, GR, GH, D, V) {
   "use strict";
   const SPD = S.SPD, R = S.R, SPD_N = Number(S.SPD);
   const VINADI_PER_DAY = 3600;                                          // 60 nāḍī × 60 vināḍī (SS 1.11)
@@ -679,9 +681,15 @@
     return rat(bmod(m.num * k.den - k.num * 60n * m.den, 1296000n * m.den * k.den), m.den * k.den);
   }
   /** The chain of SS 1.34-1.39 from the corrected integers, on the canon's civil days: every count stays an integer. */
-  function chainOf(canon, sunRev, moonRev) {
-    const Y = canon.Y, risings = Y + sunRev, lunar = moonRev - sunRev, adhimasa = lunar - 12n * sunRev, tithi = 30n * lunar;
-    return { civilDays: Y, risings, sun: sunRev, moon: moonRev, lunarMonths: lunar, adhimasa, tithi, tithiksaya: tithi - Y };
+  /** SS 1.34-1.39's chain for corrected Sun and Moon revolutions. keep "risings" (default, owner 2026-10-07): the turn is the
+   *  clock, so the star-risings of the yuga stay the text's and a Sun bīja changes the civil days (risings − Sun); keep
+   *  "civil": the civil days stay and the risings change. With the text's own revolutions both are the text's chain. */
+  function chainOf(canon, sunRev, moonRev, keep = "risings") {
+    if (keep !== "risings" && keep !== "civil") throw new RangeError('samskara: the chain keeps "risings" or "civil"');
+    const sun = big(sunRev), moon = big(moonRev);
+    const risings = keep === "civil" ? canon.Y + sun : canon.Y + canon.rev.sun, Y = risings - sun;
+    const lunar = moon - sun, adhimasa = lunar - 12n * sun, tithi = 30n * lunar;
+    return Object.defineProperty({ civilDays: Y, risings, sun, moon, lunarMonths: lunar, adhimasa, tithi, tithiksaya: tithi - Y }, "keep", { value: keep });
   }
   /** A non-negative integer as a Kaṭapayādi word (first syllable the units, katapayadi.js), with its decoding checked. */
   function katapayadiOf(n) {
@@ -738,7 +746,7 @@
         epochDelta: de, dhruvaArcsec: Darcsec, memory: { revolutions: katapayadiOf(text + dR), dhruvaVikala: katapayadiOf(Darcsec) } };
     }
     const R2 = (b) => (bodies[b] ? bodies[b].corrected : canon.rev[b]);
-    out.whole = { canon: canon.name, epoch, bodies, chain: chainOf(canon, R2("sun"), R2("moon")), refit: { chi2: refit.chi2, dof: refit.dof, chi2PerDof: refit.chi2PerDof, residuals: refit.residuals.after.rms, inequalities: refit.residuals.after.inequalities, deltas: refit.deltas },
+    out.whole = { canon: canon.name, epoch, bodies, chain: chainOf(canon, R2("sun"), R2("moon"), opts.keep || "risings"), refit: { chi2: refit.chi2, dof: refit.dof, chi2PerDof: refit.chi2PerDof, residuals: refit.residuals.after.rms, inequalities: refit.residuals.after.inequalities, deltas: refit.deltas },
       closed: true, rule: "corrected mean = frac(R′·(Q + days ÷ Y)) + D: R′ an integer, D whole vikalās — wholeMeanArcsec() gives it exactly; after Y·SPD spandas it returns to itself" };
     // (b) the Śakābda form from the free fit: Δλ = Δε + r·(years − years at the epoch), r = ±δn·21600/Rsun minutes a year
     const yEpoch = epoch * rsun / Yn - SAKA_KALI;
@@ -917,12 +925,35 @@
     return { method: "median", tag: observations.some((o) => o.synthetic) ? "[synthetic]" : "[measured]", canon: canon.name, epoch, bodies, unused,
       note: "the dhruva is the median residual in whole kalā (sky − text) at the epoch; the true-place residual is applied to the mean place [reading]" };
   }
-  /** The correction loop's step 4 (design §4.5): method "median" (default) or "lsq" (the least-squares fit, `samskara`). */
+  /** The robust fit: the least-squares fit, then the one record whose residual is worst beyond opts.reject σ (4) is set
+   *  aside and the fit run again, until no record is beyond it; every record set aside is reported with its residual and
+   *  round. One at a time, worst first, because a gross error can drag good records out with it. The bīja forms are
+   *  made from the final fit. */
+  function robust(observations, opts = {}) {
+    const k = opts.reject ?? 4, rejected = [];
+    let kept = observations.slice(), fit = null;
+    for (let round = 1; round <= (opts.maxRejectRounds ?? 20); round++) {
+      fit = samskara(kept, { ...opts, bija: false });
+      const worst = new Map();
+      for (const r of fit.residuals.after.rows) if (!r.inequality) worst.set(r.id, Math.max(worst.get(r.id) || 0, Math.abs(r.normalized)));
+      const beyond = [...worst].filter(([, v]) => v > k).sort((x, y) => y[1] - x[1]);
+      if (!beyond.length) break;
+      rejected.push({ id: beyond[0][0], normalized: beyond[0][1], round });
+      kept = kept.filter((o) => o.id !== beyond[0][0]);
+      fit = null;
+    }
+    if (!fit || opts.bija !== false) fit = samskara(kept, opts);
+    return { ...fit, method: "robust", rejected, kept: kept.length,
+      rule: `least squares; a record beyond ${k}σ after the fit is set aside, one at a time, worst first, and the fit run again` };
+  }
+  /** The correction loop's step 4 (design §4.5). method "robust" (default, owner 2026-10-07: every record used, a wild one
+   *  set aside and named), "median" (the median dhruva and the ten-year rate, §4.5's first form) or "lsq" (the fit alone). */
   function correct(observations, opts = {}) {
-    const m = opts.method || "median";
+    const m = opts.method || "robust";
+    if (m === "robust") return robust(observations, opts);
     if (m === "median") return dhruvaMedian(observations, opts);
     if (m === "lsq") return samskara(observations, opts);
-    throw new RangeError('samskara: method is "median" or "lsq"');
+    throw new RangeError('samskara: method is "robust", "median" or "lsq"');
   }
 
   // ── the owner's shadow file, and synthetic records for rehearsing the loop ───────────────────────────
@@ -1033,11 +1064,12 @@
   }
 
   return Object.freeze({
+    sine: S.sine || "table", withSine: (name) => samskaraOf(S.withSine(name), PM, KP, K, U.withSine(name), C.withSine(name), GR.withSine(name), GH.withSine(name), D.withSine(name), V.withSine(name)),
     CANONS, PARAMS, DEFAULT_PARAMS, KINDS: Object.freeze(Object.keys(FIELDS)), BODIES,
     model, contextOf, buildModel, lunarEclipse, syzygy, moonAt, kalamsaWest, sunsetOf,
     equationsOf, jacobiEigen, samskara, feasibleIntervals,
     wholeMeanArcsec, sakabdaMinutes, sakabdaArcsec, chainOf, simplestBetween, ratEq,
     katapayadiOf, lexiconFromVerses, bhutasankhya,
-    fromVedha, synthesize, prng, daysOf, fromLedger, dhruvaMedian, correct,
+    fromVedha, synthesize, prng, daysOf, fromLedger, dhruvaMedian, robust, correct,
   });
 });

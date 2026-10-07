@@ -23,7 +23,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"), require("./ss-udaya.js"));
   else root.Utsava = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara, root.SSUdaya);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K, U) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function utsavaOf(P, S, D, K, U) {
   "use strict";
   function build(P) {
   const mod = (a, m) => ((a % m) + m) % m;
@@ -66,7 +66,7 @@
     let a = t1, fa = f(a);
     for (let b = t1 + 1; a < t2; b += 1) {
       const fb = f(b);
-      if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push(hi); }
+      if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push(hi); }
       a = b; fa = fb;
     }
     return out;
@@ -91,7 +91,7 @@
     for (const [L, kind] of [[270, "uttarāyaṇa begins (shortest noon shadow turns)"], [90, "dakṣiṇāyana begins"], [0, "vasanta viṣuva"], [180, "śarad viṣuva"]]) {
       const f = (t) => wrap180(P.placesAt(t).sun + A(t) - L);
       let a = t1, fa = f(a);
-      for (let b = t1 + 1; a < t2; b += 1) { const fb = f(b); if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push({ at: hi, sayana: L, kind, source: "SS 3.9-3.12 (ayanāṃśa), dhruva frame" }); } a = b; fa = fb; }
+      for (let b = t1 + 1; a < t2; b += 1) { const fb = f(b); if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push({ at: hi, sayana: L, kind, source: "SS 3.9-3.12 (ayanāṃśa), dhruva frame" }); } a = b; fa = fb; }
     }
     return out.sort((a, b) => a.at - b.at);
   }
@@ -124,7 +124,7 @@
     let a = rise, fa = alt(a);
     for (let b = rise + 1 / 96; b < rise + 1.1; b += 1 / 96) {
       const fb = alt(b);
-      if (fa < 0 && fb >= 0) { let lo = a, hi = b; while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (alt(m) < 0) lo = m; else hi = m; } return hi; }
+      if (fa < 0 && fb >= 0) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (alt(m) < 0) lo = m; else hi = m; } return hi; }
       a = b; fa = fb;
     }
     return null;
@@ -267,7 +267,7 @@
     return out.sort((a, b) => a.N - b.N);
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => utsavaOf(P.withSine(name), S.withSine(name), D, K, U && U.withSine(name)), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
     shadashitimukhas, pitrDays, cardinalInSky, kalaWindows, moonrise, tithiSpan, dayOfRule, festivals, candraDarshana });
   }
   return build(P);

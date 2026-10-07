@@ -59,7 +59,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./ss-udaya.js"), require("./panchanga.js"), require("./utsava.js"), require("./kala-dvara.js"));
   else root.SSDrishya = factory(root.Sphuta, root.SSUdaya, root.Panchanga, root.Utsava, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, U, P0, Ut0, K) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssDrishyaOf(S, U, P0, Ut0, K) {
   "use strict";
   const R = S.R, TURN = U.TURN, HALF_TURN = TURN / 2, GHATI = U.GHATI;
   const SIXTY = U.KALAMSA;                     // 9.5 ṣaṣṭi-bhājitāḥ
@@ -467,6 +467,7 @@
   }
 
   return Object.freeze({ panchanga: P, withPanchanga: (p, ut) => build(p, ut || Ut0.withPanchanga(p)),
+    sine: S.sine || "table", withSine: (name) => ssDrishyaOf(S.withSine(name), U.withSine(name), P0.withSine(name), Ut0.withSine(name), K),
     R, SIXTY, SIGN_ARC, NAVASHATA, GNOMON, MOON_KALAMSA, PLANET_KALAMSA, NAKSHATRA_28, STAR_GROUPS, STAR_KALAMSA, NEVER_LOST, PHENOMENON,
     planetLimit, dhruvakaOf, starsOf, signOf, kalamsa, bodyKalamsa, starKalamsa, kalagati, daysToLimit, kshetramsa, starDrk, pending, aksha, shanku, madhyahnaKarna,
     shringonnati, illumination, sunEvent, solarDay, solarDays, planetPhenomena, starPhenomena, starsPhenomena, luni, moonriseAfterSunset,

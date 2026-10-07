@@ -60,7 +60,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./kala-dvara.js"), require("./sphuta.js"), require("./dhruva.js"), require("./ss-udaya.js"), require("./ss-chaya.js"), require("./ss-grahana.js"), require("./ss-drishya.js"));
   else root.VedhaLekha = factory(root.KalaDvara, root.Sphuta, root.Dhruva, root.SSUdaya, root.SSChaya, root.SSGrahana, root.SSDrishya);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (K, S, Dh, U, C, G, D) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function vedhaLekhaOf(K, S, Dh, U, C, G, D) {
   "use strict";
   const FORMAT = "vedha-lekha/1";
   const TURN = 21600, HALF = 10800, ASU_PER_VINADI = 6, ASU_PER_GHATI = 360;      // 1.11-1.12
@@ -839,6 +839,7 @@
   }
 
   return Object.freeze({
+    sine: S.sine || "table", withSine: (name) => vedhaLekhaOf(K, S.withSine(name), Dh, U.withSine(name), C.withSine(name), G.withSine(name), D.withSine(name)),
     FORMAT, KINDS, CHAYA_KINDS, OBSERVATION_KINDS, COMMON, CONTACTS, TOP, SITE, ENTRY, SEAL, ASUS_PER_DAY,
     GATE_FORBIDDEN, MODERN_ACRONYMS, MODERN_PRODUCTS, MODERN_FIELDS,
     sha256, canonical, utf8,

@@ -50,7 +50,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./ss-udaya.js"), require("./kala-dvara.js"));
   else root.SSChaya = factory(root.Sphuta, root.SSUdaya, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, U, K) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssChayaOf(S, U, K) {
   "use strict";
   const R = S.R, PARAMA = U.PARAMA, SHANKU = 12, QUARTER = 5400, TURN = 21600, HALF = 10800;      // 3.2: twelve aṅgulas
   const ASU_PER_GHATI = 360, ASU_PER_VINADI = 6;                                                 // 1.11
@@ -535,6 +535,7 @@
   }
 
   return Object.freeze({
+    sine: S.sine || "table", withSine: (name) => ssChayaOf(S.withSine(name), U.withSine(name), K),
     R, PARAMA, SHANKU, FORMAT, KINDS,
     utkramajya, arcOfUtkramajya, karna, chayaOfKarna, shankuOfKarna, akshaOfPalabha, palabhaOfLatitude,
     nataOfNoonShadow, latitudeFromNoon, krantiFromNoon, bhujaOfKrantijya, quadrantOf, sunFromKrantijya, chayarka, meanFromTrue,

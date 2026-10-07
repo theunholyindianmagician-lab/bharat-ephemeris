@@ -31,7 +31,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"));
   else root.Muhurta = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function muhurtaOf(P, S, D, K) {
   "use strict";
   function build(P) {
   const mod = (a, m) => ((a % m) + m) % m;
@@ -58,7 +58,7 @@
     let a = t - span, fa = f(a);
     for (let x = a + step; x <= t + span; x += step) {
       const fx = f(x);
-      if (fa < 0 && fx >= 0 && fx - fa < 90) { let lo = x - step, hi = x; while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } return hi; }
+      if (fa < 0 && fx >= 0 && fx - fa < 90) { let lo = x - step, hi = x; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } return hi; }
       a = x; fa = fx;
     }
     return null;
@@ -134,7 +134,7 @@
       let y0 = t1 - 3, f0 = wrap180(decl(y0).sum - target);
       for (let y = y0 + 0.25; y <= t2 + 3 + 1e-9; y += 0.25) {
         const fy = wrap180(decl(y).sum - target);
-        if (f0 < 0 && fy >= 0 && fy - f0 < 90) { let lo = y - 0.25, hi = y; while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (wrap180(decl(m).sum - target) < 0) lo = m; else hi = m; } conditions.push(hi); }
+        if (f0 < 0 && fy >= 0 && fy - f0 < 90) { let lo = y - 0.25, hi = y; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (wrap180(decl(m).sum - target) < 0) lo = m; else hi = m; } conditions.push(hi); }
         f0 = fy;
       }
       for (const tSum of conditions) {
@@ -144,7 +144,7 @@
           const gx = g(decl(x));
           if (Math.sign(gx) !== Math.sign(g0)) {
             let lo = x - 0.02, hi = x; const s0 = Math.sign(g0);
-            while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (Math.sign(g(decl(m))) === s0) lo = m; else hi = m; }
+            while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (Math.sign(g(decl(m))) === s0) lo = m; else hi = m; }
             roots.push(hi);
           }
           g0 = gx;
@@ -169,7 +169,7 @@
       let b = x + 1 / 96; while (b < next && P.lagnaAt(b, site, opts).index === cur) b += 1 / 96;
       if (b >= next) { out.push({ index: cur, rashi: P.RASHI[cur], start: x, end: next }); break; }
       let lo = b - 1 / 96, hi = b;
-      while (hi - lo > 1e-7) { const m = (lo + hi) / 2; if (P.lagnaAt(m, site, opts).index === cur) lo = m; else hi = m; }
+      while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (P.lagnaAt(m, site, opts).index === cur) lo = m; else hi = m; }
       out.push({ index: cur, rashi: P.RASHI[cur], start: x, end: hi });
       x = hi; cur = P.lagnaAt(x + 1e-6, site, opts).index;
     }
@@ -184,7 +184,7 @@
     return { index: i, name: TARA[i - 1], adverse: [3, 5, 7].includes(i), source: "BPHS 44.17 (vipat, pratyari, vadha)" };
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), muhurtas, varjya, patas, lagnas, tara, TARA, limbWindows, NADI_DAYS });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => muhurtaOf(P.withSine(name), S.withSine(name), D, K), muhurtas, varjya, patas, lagnas, tara, TARA, limbWindows, NADI_DAYS });
   }
   return build(P);
 });

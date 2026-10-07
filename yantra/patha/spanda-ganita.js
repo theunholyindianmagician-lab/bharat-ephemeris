@@ -20,13 +20,14 @@
  * so on"; 4.8 reaches it by repeated correction, which `parvaByIteration` also does and which lands on the same spanda.
  * This is the text's own model computed without error; how close the model is to the sky is a separate question.
  *
- * Two sines (withSine): "table" (default) is the SS table above. "madhava" is Mādhava's sine (Kerala, 14th c.), as
+ * Two sines (withSine): "madhava" (the default since 2026-10-07) is Mādhava's sine (Kerala, 14th c.), as
  * Nīlakaṇṭha's school records it in Kaṭapayādi words (katapayadi.test.js decodes and checks every one): radius
  * 3437′44″48‴, and Rsin x = x − (x/q)³[c₁ − (x/q)²[c₂ − (x/q)²[c₃ − (x/q)²[c₄ − (x/q)² c₅]]]] with q = 5400′ and
  * c₁ … c₅ = nirviddhāṅganarendraruṅ 2220′39″40‴, sarvārthaśīlasthira 273′57″47‴, kavīśanicaya 16′05″41‴,
  * tunnabala 33″06‴, vidvān 44‴. It is a polynomial with rational coefficients, so it stays exact. Its arc (the inverse)
  * is not a Mādhava rule: here it is the first arc-spanda whose Mādhava sine reaches the value, by integer bisection.
- * The epicycles, the paridhi rule 2.38 and the sign rule 2.45 are the text's in both.
+ * "table" is the SS table above, the text as written. The epicycles, the paridhi rule 2.38 and the sign rule 2.45 are
+ * the text's in both.
  *
  * True daily motion (SS 2.47-2.49): the motion of the kendra × the tabular sine-difference ÷ 225 × the epicycle ÷ 360,
  * added from Karka, subtracted from Makara. Within a 225′ step the tabular difference ÷ 225 IS the derivative of the
@@ -106,12 +107,16 @@
     return [X * 3600n * Bp * B2 * B - X2 * X * n * m[1], den];          // x − (X/B)³·N₁/(3600·B⁸)
   }
   const madhavaJya = (m) => Q(...madhavaRaw(m));
-  /** The arc (arcminutes, on the arc-spanda lattice) of a Mādhava sine y: the first arc-spanda whose sine reaches y. */
+  /** The arc (arcminutes) of a Mādhava sine y: the first point of a lattice 10,000 times finer than the arc-spanda's whose
+   *  sine reaches y. An arc-spanda (1/15,187,500 of a minute) is what the Moon moves in about 27 spandas of time, so on it
+   *  the equation stepped and the elongation stood still for tens of spandas; at 1/10,000 of it every spanda of time moves
+   *  the Moon by hundreds of steps and the Sun by tens, and the first spanda past an edge is one spanda, however reached. */
+  const ARC_FINE = SP_PER_ARCMIN * 10000n;
   function madhavaArc(y) {
-    let lo = 0n, hi = 5400n * SP_PER_ARCMIN;
+    let lo = 0n, hi = 5400n * ARC_FINE;
     if (cmp(madhavaRaw(Q(0n)), y) >= 0) return Q(0n);
-    while (hi - lo > 1n) { const mid = (lo + hi) / 2n; if (cmp(madhavaRaw(Q(mid, SP_PER_ARCMIN)), y) >= 0) hi = mid; else lo = mid; }
-    return Q(hi, SP_PER_ARCMIN);
+    while (hi - lo > 1n) { const mid = (lo + hi) / 2n; if (cmp(madhavaRaw(Q(mid, ARC_FINE)), y) >= 0) hi = mid; else lo = mid; }
+    return Q(hi, ARC_FINE);
   }
   const SINE = tier === "madhava" ? { jya: madhavaJya, arc: madhavaArc, R: MADHAVA_R } : { jya: jyaQ, arc: arcQ, R: Q(R) };
 
@@ -240,5 +245,5 @@
     limbs, past, firstAtEdge, tauOfDays, daysOfTau, turnClock, tithiEnd, amavasya, purnima, parvaByIteration, gati,
     sine: tier, MADHAVA_R, MADHAVA_C, madhavaJya, madhavaArc, withSine: build });
   }
-  return build("table");
+  return build("madhava");                                            // the default sine: Mādhava's (owner, 2026-10-07)
 });

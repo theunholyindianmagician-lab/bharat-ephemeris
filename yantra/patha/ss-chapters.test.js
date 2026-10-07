@@ -9,7 +9,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
-const S = require('./sphuta.js');
+// This suite checks the text as written: its 24-entry sine table (withSine('table')). The engine's default sine is
+// Mādhava's (owner, 2026-10-07); ss-madhava.test.js measures what that changes.
+const S = require('./sphuta.js').withSine('table');
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'surya-siddhanta', 'numbers.json'), 'utf8'));
 const item = (v, i) => reg.verses.find((x) => x.v === v).items[i].n;
 const R = S.R, EPS_JYA = item('2.28', 0);                                  // 3438, 1397

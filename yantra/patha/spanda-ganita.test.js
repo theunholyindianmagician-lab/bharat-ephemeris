@@ -59,7 +59,7 @@ test('every amāvāsyā and pūrṇimā of 2026, to the spanda, with its certifi
     t = fl + 20;
   }
   assert.ok(n >= 24);
-  assert.ok(maxMs < 5, `the float pañcāṅga is within ${maxMs.toFixed(3)} ms of the exact spanda`);
+  assert.ok(maxMs < 0.2, `the float pañcāṅga is within ${maxMs.toFixed(3)} ms of the exact spanda`);
 });
 
 test('the turn\'s own clock: 108 pādas of the turn, 60 ghaṭīs, and the spanda', () => {
@@ -87,16 +87,16 @@ test('Mādhava\'s sine: the five Kaṭapayādi coefficients give the quadrant\'s
 });
 
 test('2026 with Mādhava\'s sine: exact to the spanda, within half a minute of the table, and 2.47-2.49\'s rate converges faster', () => {
-  const M = SG.withSine('madhava');
+  const M = SG.withSine('madhava'), T = SG.withSine('table');                  // the engine's sine and the text's table, by name
   const t0 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
   const secPerTau = SG.toNum(SG.daysOfTau(1000000000000n)) / 1e12 * 86400;
   let t = t0, n = 0, maxSec = 0;
   while (t < t0 + 365) {
     const fl = P.syzygyNear(t, 0, +1);
-    const a = SG.tithiEnd(30, fl), b = M.tithiEnd(30, fl);
+    const a = T.tithiEnd(30, fl), b = M.tithiEnd(30, fl);
     assert.equal(M.limbs(b - 1n).tithi, 30); assert.equal(M.limbs(b).tithi, 1);
     maxSec = Math.max(maxSec, Math.abs(Number(b - a)) * secPerTau);
-    const d = SG.parvaByIteration(30, fl - 0.4), x = SG.parvaByIteration(30, fl - 0.4, { rate: 'text' });
+    const d = T.parvaByIteration(30, fl - 0.4), x = T.parvaByIteration(30, fl - 0.4, { rate: 'text' });
     assert.equal(x.tau, a, 'the text\'s rate lands on the same spanda');
     assert.ok(x.steps <= d.steps && x.steps <= 4, `steps: text ${x.steps}, difference ${d.steps}`);
     assert.equal(M.parvaByIteration(30, fl - 0.4, { rate: 'text' }).tau, b);

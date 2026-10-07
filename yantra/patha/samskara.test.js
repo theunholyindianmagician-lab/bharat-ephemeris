@@ -379,14 +379,15 @@ test('[measured §4.5] the default path: the median residual of each body, in wh
     shadows: { site: UJJ, days: Array.from({ length: 60 }, (_, i) => T0 - 400 + i * 13), sigmaVyangula: 0.5, round: true },
     moonStars: { from: T0 - 2 * 365, to: T0 + 2 * 365, stars: FOUR, sigmaVinadi: 2 },
     eclipses: { from: T0 - 6 * 365, to: T0 + 6 * 365, sigmaVinadi: 1, site: UJJ, nightOnly: true } });
-  const r = SK.correct(obs, { epoch: T0 });
+  const r = SK.correct(obs, { method: 'median', epoch: T0 });
   assert.equal(r.method, 'median'); assert.equal(r.tag, '[synthetic]');
-  assert.equal(r.bodies.moon.dhruvaKala, -12); assert.equal(r.bodies.sun.dhruvaKala, 4);
+  assert.equal(r.bodies.moon.dhruvaKala, -12);
+  assert.ok(Math.abs(r.bodies.sun.medianArcmin - 4) < 3 * r.bodies.sun.sigmaArcmin, `Sun ${r.bodies.sun.medianArcmin} ± ${r.bodies.sun.sigmaArcmin}: noon shadows read to the vyaṅgula`);
   assert.ok(r.unused.every((u) => /solstice|inequality|one contact/.test(u.why)));
   assert.equal(r.bodies.moon.rate.determined, false, 'four years: no rate (§4.5 wants ten)');
   // one record 300′ off
   const wild = obs.map((o) => (o.kind === 'candra' && o.id === obs.find((x) => x.kind === 'candra').id ? { ...o, lambda: o.lambda + 5 } : o));
-  const a = SK.correct(wild, { epoch: T0 }).bodies.moon.medianArcmin, b = r.bodies.moon.medianArcmin;
+  const a = SK.correct(wild, { method: 'median', epoch: T0 }).bodies.moon.medianArcmin, b = r.bodies.moon.medianArcmin;
   const p = ['sun.epoch', 'moon.epoch'], f0 = SK.correct(obs, { method: 'lsq', epoch: T0, params: p, bija: false }), f1 = SK.correct(wild, { method: 'lsq', epoch: T0, params: p, bija: false });
   const d = (f) => f.params['moon.epoch'].delta;
   assert.ok(Math.abs(a - b) < 0.05, `median moved ${a - b}′`);
@@ -432,6 +433,36 @@ test('[the owner\'s ledger] fromLedger: a certified vedha-lekha/1 file becomes s
   assert.deepEqual([by.darshana.N, by.darshana.seen], [NL + 16, true]);
   assert.deepEqual(r.skipped.map((x) => x.id), ['star']);
   // the median path reads the late bowl as a Moon behind the text's: 2 vināḍī × its motion, about 0.4′
-  const m = SK.correct(r.observations, { epoch: NL });
+  const m = SK.correct(r.observations, { method: 'median', epoch: NL });
   assert.ok(m.bodies.moon.medianArcmin < -0.25 && m.bodies.moon.medianArcmin > -0.6, `${m.bodies.moon.medianArcmin}`);
+});
+
+test('[decision 37] the corrected chain keeps the star-risings (the turn is the clock): a Sun bīja changes the civil days; "civil" keeps the days and moves the risings; with the text\'s revolutions both are the text\'s chain', () => {
+  const m = K.mana('surya'), C = SK.CANONS.surya;
+  for (const keep of ['risings', 'civil']) {
+    const c0 = SK.chainOf(C, S.REV.sun, S.REV.moon, keep);
+    assert.deepEqual([c0.civilDays, c0.risings, c0.tithiksaya], [m.savana, m.nakshatra, m.tithiksaya], keep);
+  }
+  const r = SK.chainOf(C, S.REV.sun + 7n, S.REV.moon), c = SK.chainOf(C, S.REV.sun + 7n, S.REV.moon, 'civil');
+  assert.equal(r.keep, 'risings'); assert.equal(r.risings, m.nakshatra); assert.equal(r.civilDays, m.savana - 7n);
+  assert.equal(c.civilDays, m.savana); assert.equal(c.risings, m.nakshatra + 7n);
+  for (const x of [r, c]) { assert.equal(x.risings - x.sun, x.civilDays); assert.equal(x.tithi - x.civilDays, x.tithiksaya); }
+  assert.throws(() => SK.chainOf(C, S.REV.sun, S.REV.moon, 'both'), RangeError);
+});
+
+test('[decision 36] the default correction is robust: every record used as the fit uses it, and one wild record set aside and named — the clean fit comes back', () => {
+  const obs = SK.synthesize({ epoch: T0, deltas: { 'sun.epoch': 4, 'moon.epoch': -12 }, seed: 7,
+    moonStars: { from: T0 - 2 * 365, to: T0 + 2 * 365, stars: FOUR, sigmaVinadi: 2 },
+    eclipses: { from: T0 - 6 * 365, to: T0 + 6 * 365, sigmaVinadi: 1, site: UJJ, nightOnly: true } });
+  const id = obs.find((x) => x.kind === 'candra').id, wild = obs.map((o) => (o.id === id ? { ...o, lambda: o.lambda + 5 } : o));
+  const p = ['sun.epoch', 'moon.epoch'];
+  const clean = SK.correct(obs.filter((o) => o.id !== id), { method: 'lsq', epoch: T0, params: p, bija: false });   // the same records, the wild one left out
+  const r = SK.correct(wild, { epoch: T0, params: p, bija: false });
+  assert.equal(r.method, 'robust');
+  assert.deepEqual(r.rejected.map((x) => x.id), [id], 'the wild record, and only it');
+  assert.ok(r.rejected[0].normalized > 50);
+  const d = r.params['moon.epoch'].delta - clean.params['moon.epoch'].delta;
+  assert.ok(Math.abs(d) < 1e-9, `the clean fit comes back (${d})`);
+  assert.ok(Math.abs(r.params['moon.epoch'].delta + 12) < 3 * r.params['moon.epoch'].sigma);
+  assert.equal(SK.correct(obs, { epoch: T0, params: p, bija: false }).rejected.length, 0, 'nothing set aside from clean records');
 });

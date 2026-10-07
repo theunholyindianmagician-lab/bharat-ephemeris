@@ -62,6 +62,33 @@
   /** The same from Kali years gone (years since the Kali epoch). */
   const aharganaFromKali = (o) => ahargana({ ...o, yearsSinceCreation: YEARS_TO_KALI + big(o.kaliYearsGone) });
 
+  /** The exact civil day (Kali day number) of a lunisolar date, by the true calendar `P` (panchanga.js, passed in): the day
+   *  at whose start (midnight at Laṅkā, as 1.50 counts) the given true month (name, adhika or not) and tithi are current,
+   *  in the year whose nija Caitra began `kaliYearsGone` years after the Kali epoch. The text's count (1.48-1.50) is the
+   *  first guess; its own offsets (0, ±1, a month either way) are tried first, then ±40 days. Owner, 2026-10-07: the
+   *  default way to date a lunisolar date; `ahargana` stays the text's rule as written. Returns { kaliDay, textCount,
+   *  offset, candidates } — candidates has two days when one tithi spans two midnights, none when the tithi is skipped. */
+  function exactDay(date, P) {
+    if (!P || typeof P.lunarMonth !== "function" || typeof P.limbsAt !== "function") throw new TypeError("ss-ahargana: exactDay needs the calendar (panchanga.js)");
+    const mIdx = typeof date.month === "string" ? P.MONTH.indexOf(date.month) : date.monthsSinceCaitra;
+    if (!(mIdx >= 0 && mIdx < 12)) throw new RangeError("ss-ahargana: month is a name of P.MONTH or monthsSinceCaitra 0-11");
+    const tithi = date.tithi !== undefined ? date.tithi : date.tithisGone + 1, adhika = !!date.adhika;
+    const text = aharganaFromKali({ kaliYearsGone: date.kaliYearsGone, monthsSinceCaitra: mIdx, tithisGone: tithi - 1 });
+    const N0 = Number(text.kaliDay), revs = (x) => 4320000 * x / Number(YUGA_DAYS);
+    const caitraOf = (m) => { let mm = m; for (let g = 0; g < 14 && !(mm.name === "Caitra" && !mm.adhika); g++) mm = P.lunarMonth(mm.start - 1); return mm; };
+    const fits = (N) => {
+      const t = N + 1e-4, m = P.lunarMonth(t);
+      if (m.name !== P.MONTH[mIdx] || !!m.adhika !== adhika || P.limbsAt(t).tithi !== tithi) return false;
+      return Math.round(revs(caitraOf(m).start)) === Number(date.kaliYearsGone);
+    };
+    const order = [0, 1, -1, 2, -2, 29, 30, -29, -30, 31, -31, 28, -28, 32, -32];
+    let found = order.map((k) => N0 + k).filter(fits);
+    if (!found.length) for (let k = -40; k <= 40; k++) if (!order.includes(k) && fits(N0 + k)) found.push(N0 + k);
+    found = [...new Set(found)].sort((x, y) => x - y);
+    const kaliDay = found.length ? found[0] : null;
+    return { kaliDay, textCount: N0, offset: kaliDay === null ? null : kaliDay - N0, candidates: found };
+  }
+
   /** 1.51-1.52: the lords from a day-count since creation (BigInt or number). */
   function lords(daysSinceCreation) {
     const d = big(daysSinceCreation);
@@ -95,5 +122,5 @@
   }
 
   return Object.freeze({ SOLAR_MONTHS, ADHIMASA, LUNAR_DAYS, KSHAYA, YUGA_DAYS, YEARS_TO_KALI, DAYS_TO_KALI, WEEKDAY, ORBIT_DOWN,
-    ahargana, aharganaFromKali, byWeekday, lords, lordsOfKaliDay, nextDayLord, nextYearLord, nextMonthLord, horaLord, horaAt });
+    ahargana, aharganaFromKali, exactDay, byWeekday, lords, lordsOfKaliDay, nextDayLord, nextYearLord, nextMonthLord, horaLord, horaAt });
 });

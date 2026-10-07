@@ -39,7 +39,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 const C = require('./candravakya.js');
 const KP = require('./katapayadi.js');
-const S = require('./sphuta.js');
+const S = require('./sphuta.js').withSine('table');                   // the SS canon here uses the SS table, as sphuta.js's table tier
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const R = 31.5 / 360, G = R / Math.sqrt(1 - R * R);          // the [unverified] Āryabhaṭa ratio, and the steepest slope of arcsin(R sin x)
 const wrapArcmin = (x) => ((x + 10800) % 21600 + 21600) % 21600 - 10800;

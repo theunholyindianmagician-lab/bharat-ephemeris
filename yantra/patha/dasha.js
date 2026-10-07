@@ -18,7 +18,7 @@
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./kala-dvara.js"));
   else root.Dasha = factory(root.Panchanga, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (P, K) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function dashaOf(P, K) {
   "use strict";
   function build(P) {
   const SPD = 328050000000n;
@@ -128,7 +128,7 @@
     return { ...K.civilFromKaliDay(Number(day), calendar), time: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` };
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), LORDS, YEARS, TOTAL, LEVELS, YEAR, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => dashaOf(P.withSine(name), K), LORDS, YEARS, TOTAL, LEVELS, YEAR, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp });
   }
   return build(P);
 });

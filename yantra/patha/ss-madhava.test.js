@@ -6,11 +6,11 @@
  */
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const S = require('./sphuta.js');
+const S = require('./sphuta.js').withSine('table');                   // the text's table; SM below is the engine's
 const G = require('./spanda-ganita.js');
-const U = require('./ss-udaya.js');
-const Gh = require('./ss-graha.js');
-const Gr = require('./ss-grahana.js');
+const U = require('./ss-udaya.js').withSine('table');
+const Gh = require('./ss-graha.js').withSine('table');
+const Gr = require('./ss-grahana.js').withSine('table');
 const K = require('./kala-dvara.js');
 
 const SM = S.withSine('madhava'), UM = U.withSine('madhava'), GhM = Gh.withSine('madhava'), GrM = Gr.withSine('madhava');
@@ -32,7 +32,8 @@ test('[text, theorem] the coefficients are the Kaṭapayādi words spanda-ganita
   assert.ok(tbl > 1.6 && tbl < 1.75, `the table's own kinks: ${tbl}`);
   for (let x = 0; x <= 3438; x += 1.3) assert.ok(Math.abs(SM.jyaOfArcmin(SM.arcminOfJya(x)) - x) < 1e-9);
   for (let m = 0; m < 5400; m += 7) assert.ok(Math.abs(S.sineSlope(m) * 225 - (S.JYA[Math.min(Math.floor(m / 225), 23) + 1] - S.JYA[Math.min(Math.floor(m / 225), 23)])) < 1e-12, '2.48 unchanged');
-  assert.equal(S.sine, 'table'); assert.equal(SM.sine, 'madhava'); assert.throws(() => S.withSine('aryabhata'), RangeError);
+  assert.equal(S.sine, 'table'); assert.equal(SM.sine, 'madhava'); assert.equal(require('./sphuta.js').sine, 'madhava', 'the engine\'s default');
+  assert.throws(() => S.withSine('aryabhata'), RangeError);
 });
 
 test('[THEOREM] the radius cancels: the true Sun and Moon by Mādhava\'s sine on R = 3438 are spanda-ganita\'s exact Mādhava places on 3437′44″48‴', () => {
@@ -92,4 +93,37 @@ test('[MEASURED] the pañcāṅga\'s lagna by default is the text\'s own rule wi
   assert.ok(e * 3600 < 0.1, `${e * 3600}″`);
   assert.equal(P.lagnaAt(t0, site, { epsilon: 23.5 }).method, 'sphere', 'another obliquity asks for the sphere');
   assert.throws(() => P.lagnaAt(t0, site, { lagna: 'chalit' }), RangeError);
+});
+
+test('[MEASURED] SS 3.44\'s stated risings 1670, 1795, 1935 lie nearer what the TABLE gives from 1397 (within 1.2 asus) than the exact sine (up to 2.3 off)', () => {
+  const t = U.lankaRisings(), m = UM.lankaRisings(), stated = [1670, 1795, 1935];
+  const dt = stated.map((v, i) => Math.abs(t[i] - v)), dm = stated.map((v, i) => Math.abs(m[i] - v));
+  assert.ok(Math.max(...dt) < 1.2, `table ${t.map((x) => x.toFixed(2))}`);
+  assert.ok(Math.max(...dm) > 2 && dm.reduce((a, c) => a + c) > dt.reduce((a, c) => a + c), `Mādhava ${m.map((x) => x.toFixed(2))}`);
+  assert.ok(Math.abs(m[0] + m[1] + m[2] - 5400) < 1e-6 && Math.abs(t[0] + t[1] + t[2] - 5400) < 1e-6, 'a quadrant either way');
+});
+
+test('[MEASURED] the planets\' stations: the table\'s kinks make Mars\'s place stand and turn more than once at some stations; with Mādhava\'s sine never', () => {
+  const T = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
+  const a = Gh.stations('mars', T - 365.25 * 60, T + 365.25 * 60, { by: 'place' }), b = GhM.stations('mars', T - 365.25 * 60, T + 365.25 * 60, { by: 'place' });
+  assert.ok(a.merged > 5, `table: ${a.merged} stations merged`);
+  assert.equal(b.merged, 0, 'Mādhava: every station a single turn');
+  assert.equal(a.length, b.length);
+});
+
+test('[MEASURED] the ancestors\' 15 recorded eclipses (JM): the same verdict by both sines — eclipse or none, seen or not — and middles within a minute', () => {
+  const fs = require('node:fs'), path = require('node:path'), KP = require('./katapayadi.js');
+  const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'jyotirmimamsa', 'eclipses.json'), 'utf8'));
+  const pb = Number(KP.decodeWord('duṣkarā').value), palabha = Math.floor(pb / 100) + (pb % 100) / 60;
+  const V = { latitude: S.arcminOfJya(S.R * palabha / Math.sqrt(144 + palabha * palabha)) / 60, deshantara: -Number(KP.decodeWord('nakha').value) * 6 / 60, palabha };
+  let worst = 0;
+  for (const r of corpus.records) {
+    const run = (G) => (r.kind === 'lunar' ? G.lunarEclipse(r.printed_number + 0.5, V) : G.solarEclipse(r.printed_number + 0.5, V));
+    const a = run(Gr), b = run(GrM);
+    assert.equal(a.possible, b.possible, r.id);
+    if (!a.possible) continue;
+    assert.equal(a.total, b.total, r.id); assert.equal(a.seenAtSite, b.seenAtSite, r.id);
+    worst = Math.max(worst, Math.abs(a.middle - b.middle) * 86400);
+  }
+  assert.ok(worst < 60, `${worst} s`);
 });

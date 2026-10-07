@@ -6,7 +6,9 @@
  */
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const U = require('./ss-udaya.js');
+// This suite checks the text as written: its 24-entry sine table (withSine('table')). The engine's default sine is
+// Mādhava's (owner, 2026-10-07); ss-madhava.test.js measures what that changes.
+const U = require('./ss-udaya.js').withSine('table');
 const P = require('./panchanga.js');
 const Ut = require('./utsava.js');
 const K = require('./kala-dvara.js');

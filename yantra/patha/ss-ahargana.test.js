@@ -63,3 +63,20 @@ test('[READING 12.79] the horā at a moment: equal horās of the day from sunris
   const u = A.horaAt(set + 1e-6, N, rise, next, { unequal: true, sunset: set });
   assert.equal(u.hora, 13);
 });
+
+test('[decision 31] exactDay: the true civil day of a lunisolar date by the true calendar — every sampled day of 2024-2026 recovered, the adhika Jyeṣṭha of 2026 included, where 1.49\'s mean count runs a month ahead', () => {
+  const revs = (x) => 4320000 * x / 1577917828;
+  const t0 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2024, month: 1, day: 1 });
+  const caitraOf = (m) => { let mm = m; while (!(mm.name === 'Caitra' && !mm.adhika)) mm = P.lunarMonth(mm.start - 1); return mm; };
+  let n = 0, monthOff = 0;
+  for (let N = t0; N < t0 + 3 * 365; N += 5) {
+    const t = N + 1e-4, m = P.lunarMonth(t);
+    const date = { kaliYearsGone: Math.round(revs(caitraOf(m).start)), month: m.name, adhika: !!m.adhika, tithi: P.limbsAt(t).tithi };
+    const r = A.exactDay(date, P);
+    assert.ok(r.candidates.includes(N), `${N}: ${JSON.stringify(r)}`);
+    if (Math.abs(r.textCount - N) > 1) monthOff++;
+    n++;
+  }
+  assert.ok(n > 200 && monthOff > 5, `${monthOff} of ${n} where the text's count is a month off`);
+  assert.throws(() => A.exactDay({ kaliYearsGone: 5127, month: 'Caitra', tithi: 1 }), TypeError);
+});
