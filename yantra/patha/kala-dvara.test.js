@@ -264,3 +264,20 @@ test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT ta
     for (const r of reqs) assert.ok(allowed.has(r), `${f} requires ${r}, which is not a sovereign file`);
   }
 });
+
+test('the trigonometry left in the sovereign files is pinned, and no module reaches outside by a dynamic require, import() or fetch (council G-4, G-5)', () => {
+  // Design §18.2: these are the only paths that still use the library's trigonometry; the effect on sunrise is ≤ 0.001 s.
+  const PINNED = { 'dhruva.js': 39, 'panchanga.js': 12, 'muhurta.js': 3, 'utsava.js': 5, 'gurutva.js': 40, 'gurutva-candra.js': 2 };
+  const files = fs.readdirSync(__dirname).filter((f) => /\.js$/.test(f) && !/\.test\.js$/.test(f));
+  const sovereign = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js', 'radau.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js',
+    'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-ahargana.js', 'ss-parilekha.js',
+    'candravakya.js', 'vedha-lekha.js', 'samskara.js', 'yantra.js'].filter((f) => files.includes(f));
+  for (const f of sovereign) {
+    const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
+    const n = (text.match(/Math\.(?:sin|cos|tan|asin|acos|atan2|atan)\b/g) || []).length;
+    assert.equal(n, PINNED[f] || 0, `${f}: ${n} trigonometric calls (pinned ${PINNED[f] || 0}); use the sine tier (sphuta.js) instead`);
+    assert.equal(/\brequire\s*\(\s*[^"'\s)]/.test(text), false, `${f}: a require of a computed name`);
+    assert.equal(/\bimport\s*\(|\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b/.test(text), false, `${f}: reaches outside`);
+    assert.equal(/\b(?:vsop\d*|elp\d*|swisseph|de4\d\d)\b/i.test(text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), false, `${f}: names a modern ephemeris in code`);
+  }
+});

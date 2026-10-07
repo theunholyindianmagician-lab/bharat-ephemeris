@@ -373,3 +373,27 @@ test('every contact of an eclipse carries its horizon state, and an eclipsed Moo
   }
   assert.ok(checked > 0, 'some lunar contacts fall in daylight');
 });
+
+test('a grazing eclipse is reported, not thrown: the 400-day tables of Khartoum, Accra and Lagos and the 1928-1941 lunar cases (council G-1)', () => {
+  const GD = require('./ss-grahana.js');
+  const N0 = kali(2026, 10, 7);
+  for (const [lat, lon] of [[15.6, 32.5], [5.6, -0.19], [6.5, 3.4]]) {
+    const site = { latitude: lat, deshantara: +(lon - 75.77).toFixed(2) };
+    assert.doesNotThrow(() => GD.eclipsesBetween(N0, N0 + 400, site));
+  }
+  for (const [y, m, d] of [[1928, 6, 18], [1934, 8, 10], [1941, 3, 28]]) {
+    const list = GD.eclipsesBetween(kali(y, m, d) - 3, kali(y, m, d) + 3, UJJAIN, { all: true });
+    for (const E of list) if (E.grazing) { assert.equal(E.possible, false); assert.match(E.note, /4\.16-4\.17/); }
+  }
+});
+
+test('the float screen drops no eclipse: the screened list equals the exact one over four years at two sites (council G-2)', () => {
+  const GD = require('./ss-grahana.js');
+  for (const site of [UJJAIN, { latitude: 51.5, deshantara: -75.8 }]) {
+    const a = kali(2026, 1, 1), b = kali(2030, 1, 1);
+    const fast = GD.eclipsesBetween(a, b, site).map((e) => e.kind + e.middle.toFixed(6));
+    const exact = GD.eclipsesBetween(a, b, site, { all: true }).filter((e) => e.possible).map((e) => e.kind + e.middle.toFixed(6));
+    assert.deepEqual(fast, exact);
+    assert.ok(fast.length >= 8);
+  }
+});

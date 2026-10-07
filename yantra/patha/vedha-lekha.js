@@ -522,6 +522,22 @@
     }
     return t;
   }
+  /** Sunset of day N by the same rule as sunriseAt: the instant the Sun's own time since rising equals its whole day,
+   *  twice the half-day of 2.61-2.63 (council G-3: one rule for both ends of the day). */
+  function sunsetAt(N, site, opts) {
+    const o = opts || {};
+    if (o.sunrise === "text") return D.sunEvent(N, site, "set", {});
+    const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude);
+    const uo = o.ascension === undefined ? undefined : { ascension: o.ascension };
+    let t = N + 0.75 - site.deshantara / 360;
+    for (let i = 0; i < 16; i++) {
+      const A = ayanamsha(t), sun = mod(S.sphutaAtDays(t).sun + A, 360);
+      const step = -wrapAsus(U.sinceSunrise(sun, G.meridianAsus(t, site, A), pb, uo) - 2 * U.halfDay(sun, pb)) / TURN;
+      t += step;
+      if (Math.abs(step) < 1e-11) break;
+    }
+    return t;
+  }
   /** Asus of the turn between two instants (civil days): 1.34-1.37. */
   const turnAsusBetween = (t0, t1) => (t1 - t0) * ASUS_PER_DAY;
   /** The instant `asus` of the turn after t0. */
@@ -844,7 +860,7 @@
     GATE_FORBIDDEN, MODERN_ACRONYMS, MODERN_PRODUCTS, MODERN_FIELDS,
     sha256, canonical, utf8,
     create, append, verify, seal, toJSON, fromJSON, certify, reduce,
-    arcOf, arcOfDegrees, kapalaOfAsus, asusOfKapala, placeOf, sunriseAt, turnAsusBetween, afterTurnAsus,
+    arcOf, arcOfDegrees, kapalaOfAsus, asusOfKapala, placeOf, sunriseAt, sunsetAt, turnAsusBetween, afterTurnAsus,
     predictTransit, eclipseFor, predictContact, shadowAtTurnAsus, turnAsusFromShadow, predictCrescent, moonPolarAt, predictYuti,
   });
 });

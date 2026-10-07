@@ -504,3 +504,13 @@ test('[FRAME] vedha-lekha.js is sovereign: the gate\'s own names, only sovereign
     assert.equal(L.certify(rechain(x), { allowSynthetic: true }).ok, false, word);
   }
 });
+
+test('sunrise and sunset by one rule: the day they bound is the pañcāṅga\'s to a second (council G-3)', () => {
+  const P = require('./panchanga.js'), Kd = require('./kala-dvara.js');
+  const site = { latitude: 23.18, deshantara: 0 };
+  const N0 = Kd.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
+  for (let N = N0; N < N0 + 365; N += 7) {
+    const d = (L.sunsetAt(N, site) - L.sunriseAt(N, site)) - (P.sunset(N, site) - P.sunrise(N, site));
+    assert.ok(Math.abs(d) * 86400 < 1, `day ${N}: ${d * 86400} s`);
+  }
+});

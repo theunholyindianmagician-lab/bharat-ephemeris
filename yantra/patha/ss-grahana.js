@@ -312,6 +312,14 @@
     E.clock = { madhya: clock(k.tm, k.siteInput) };
     if (!E.possible) return E;
     const sp = contactSide("sthiti", -1, k), mo = contactSide("sthiti", +1, k);
+    if (!sp || !mo) {
+      // a grazing eclipse: at the contact's own latitude (4.16-4.17, recomputed) the half-sum no longer exceeds it, and the
+      // text's eclipse vanishes on iteration. Reported as not possible, with the reason (council G-1).
+      E.possible = false; E.grazing = true;
+      E.contacts = { sparsha: null, madhya: k.tm, moksha: null, nimilana: null, unmilana: null };
+      E.note = "4.16-4.17: at the contact's own latitude the half-sum no longer exceeds it; the text's eclipse vanishes on iteration";
+      return E;
+    }
     E.sthityardha = { sparsha: sp, moksha: mo };
     E.contacts = { sparsha: sp ? sp.at : null, madhya: k.tm, moksha: mo ? mo.at : null, nimilana: null, unmilana: null };
     if (E.total) {
@@ -321,9 +329,10 @@
     } else E.vimardardha = null;
     // 6.13: the perceptible part
     const thr = E.kind === "lunar" ? E.grahyaDisc / TEXT.moonSeenPart : TEXT.sunUnseenArcmin;
-    const seen = E.channa > thr;
+    const pf = E.channa > thr ? timeForGrasa(E, thr, "sparsha") : null, pm = E.channa > thr ? timeForGrasa(E, thr, "moksha") : null;
+    const seen = pf !== null && pm !== null;            // the threshold must be reached on both sides at its own latitude
     E.perceptible = { threshold: thr, rule: E.kind === "lunar" ? "6.13: a twelfth of the Moon is seen" : "6.13: three minutes of the Sun are not seen",
-      seen, from: seen ? timeForGrasa(E, thr, "sparsha").at : null, to: seen ? timeForGrasa(E, thr, "moksha").at : null };
+      seen, from: seen ? pf.at : null, to: seen ? pm.at : null };
     for (const [name, t] of Object.entries(E.contacts)) if (t !== null) E.clock[name] = clock(t, k.siteInput);
     if (k.siteGiven) {
       const at = (t) => (t === null ? null : bodyState(E, t));
@@ -396,6 +405,7 @@
   function grasaAt(E, t) {
     if (!E.possible) return null;
     const k = E._k, before = t <= E.middle, side = before ? E.sthityardha.sparsha : E.sthityardha.moksha;
+    if (!side) return null;
     const ishta = before ? (t - E.contacts.sparsha) * 60 : (E.contacts.moksha - t) * 60;    // nāḍīs after sparśa / before mokṣa
     let koti = (side.sphuta - ishta) * k.rate / TEXT.sashti;                          // 4.18, 4.21
     if (E.kind === "solar") koti = koti * side.madhya / side.sphuta;                  // 4.19
@@ -448,12 +458,14 @@
     const u = b.unnataAsus / b.halfDayAsus;
     const phala = reading === "adhyardha" ? 1.5 + u : reading === "dinamadhyardha" ? 0.5 + u : 1 + u;
     const g = grasaAt(E, t), a = (x) => x / phala;
+    if (!g) return null;
     return { reading, phala, unnataGhati: b.unnataAsus / U.GHATI, grahya: a(E.grahyaDisc), grahaka: a(E.grahakaDisc), kshepa: a(g.kshepa), grasa: a(g.grasa) };
   }
 
   // ── every eclipse in an interval ──────────────────────────────────────────────────────────────────
   /** Every lunar and solar eclipse the text gives in [t1, t2) for the site, in order. A solar parva is tried when the
    *  Moon's latitude is within the half-sum and the greatest nati (R ÷ 70); opts.all keeps the parvas with no eclipse. */
+  const SCREEN_ARCMIN = 150;
   function eclipsesBetween(t1, t2, site, opts) {
     siteOf(site);
     const out = [];
@@ -461,6 +473,15 @@
     for (let guard = 0; guard < 10000 && t < t2; guard++) {
       const p = S.sphutaAtDays(t), e = mod(p.moon - p.sun, 360);
       const target = e < 180 ? 180 : 360;
+      // screen with the float places first (council G-2): a syzygy whose Moon is more than SCREEN_ARCMIN from the node's
+      // circle can be no eclipse of either kind (the widest test below is the half-sum + R/70, about 81′), so the exact
+      // parva (a BigInt solve, ~50 ms) is spent only on the few that can be
+      if (!(opts && opts.all)) {
+        let tf = t + (target - e) / MEAN_ELONG_DEG;
+        for (let i = 0; i < 4; i++) { const q = S.sphutaAtDays(tf); tf -= wrap180(q.moon - q.sun - (target % 360)) / MEAN_ELONG_DEG; }
+        if (tf >= t2) break;
+        if (Math.abs(S.sphutaAtDays(tf).moonLatitude * 60) > SCREEN_ARCMIN) { t = tf + 1; continue; }
+      }
       const parva = parvaNear(t + (target - e) / MEAN_ELONG_DEG, target === 180 ? "purnima" : "amavasya");
       if (parva.days >= t2) break;
       if (parva.days >= t1) {
