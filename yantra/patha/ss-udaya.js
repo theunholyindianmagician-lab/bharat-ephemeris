@@ -45,11 +45,13 @@
   const dyujya = (kj) => S.jyaOfArcmin(QUARTER - arcOf(kj));
   /** The palabhā (equinoctial noon shadow of the 12-aṅgula gnomon) of a latitude in degrees, by the table (3.13-3.14 reversed). */
   const palabhaOf = (lat) => 12 * S.jya(lat) / S.jya(90 - lat);
-  /** 2.61-2.62: the cara of a tropical longitude in asus; positive when the day is longer than 30 ghaṭīs at a northern place. */
-  function caraAsus(lam, palabha) {
-    const kj = krantiJya(lam), cj = (kj * palabha / 12) * R / dyujya(kj);
+  /** 2.61-2.62: the cara in asus of a declination given by its signed R-sine. */
+  function caraOfKrantiJya(kj, palabha) {
+    const cj = (kj * palabha / 12) * R / dyujya(kj);
     return Math.sign(cj) * arcOf(cj);
   }
+  /** 2.61-2.62: the cara of a tropical longitude in asus; positive when the day is longer than 30 ghaṭīs at a northern place. */
+  const caraAsus = (lam, palabha) => caraOfKrantiJya(krantiJya(lam), palabha);
   /** 2.62-2.63: half-day and half-night of a body at a tropical longitude, in asus. */
   const halfDay = (lam, palabha) => QUARTER + caraAsus(lam, palabha);
 
@@ -104,6 +106,42 @@
   /** 3.49: the madhya-lagna (tropical) from the meridian's asus. */
   const madhyaLagna = (meridianAsus, opts) => longitudeOfAscension(meridianAsus, risings(0, opts));
 
+  // ── a body's own horizon, from its own declination (2.58, 2.61-2.63; 2.63: "bhānām api svake") ──────────
+  /** 3.42's rule taken at the point itself, not interpolated within a sign: the right ascension (asus from Meṣa 0°) of a
+   *  tropical longitude — the arc of jyā(bhuja) × dyujyā(90°) ÷ dyujyā(bhuja), placed by quadrant [reading: 3.42 applies
+   *  it at the sign ends; nothing in the rule is particular to them]. */
+  function rightAscension(lam) {
+    const l = mod(lam, 360), b = S.bhuja(l).bhuja;
+    const a = arcOf(S.jya(b) * dyujya(PARAMA) / dyujya(krantiJya(b)));
+    return l < 90 ? a : l < 180 ? 10800 - a : l < 270 ? 10800 + a : TURN - a;
+  }
+  /** Asus of the turn at which a body rises (east) or sets (west), on the frame where the meridian of Meṣa 0° is 0: its
+   *  right ascension ∓ its own half-day, 15 ghaṭīs + the cara of its OWN declination (2.62-2.63). `polarLam`: the
+   *  tropical foot of its hour circle on the ecliptic;
+   *  `declDeg`: its declination in degrees, north +. The text gives a star its own day by its declination with its
+   *  latitude (2.63) — this is that, used for the horizon instead of the linear ākṣa dṛkkarma of 7.8. */
+  function horizonAsus(polarLam, declDeg, palabha, side) {
+    const kj = Math.sign(declDeg) * S.jyaOfArcmin(Math.min(QUARTER, Math.abs(declDeg) * 60));
+    const c = caraOfKrantiJya(kj, palabha);
+    return mod(rightAscension(polarLam) + (side === "west" ? QUARTER + c : -(QUARTER + c)), TURN);
+  }
+  /** A body with ecliptic latitude: the foot of its hour circle by 7.10's āyana part, its true declination by 2.58 (the
+   *  ecliptic declination with the latitude: summed when alike, the difference otherwise). */
+  function bodyHorizonAsus(lam, latArcmin, palabha, side) {
+    const polar = mod(lam - latArcmin * kranti(lam + 90) / 3600, 360);           // 7.10, in degrees
+    return horizonAsus(polar, kranti(lam) + latArcmin / 60, palabha, side);      // 2.58
+  }
+  /** A junction star by its polar coordinates (ch.8): the dhruvaka is already the foot of its hour circle, and its
+   *  declination is the dhruvaka's with the polar latitude (2.58, 2.63). */
+  const starHorizonAsus = (dhruvakaTrop, vikDeg, palabha, side) => horizonAsus(dhruvakaTrop, kranti(dhruvakaTrop) + vikDeg, palabha, side);
+  /** 9.5 by the bodies' own horizons: signed kālāṃśa of a body from the Sun (east: + when it rises first; west: + when it
+   *  sets after). */
+  function kalamsaOwn(bodyAsus, sunTrop, palabha, side) {
+    const sunAsus = horizonAsus(sunTrop, kranti(sunTrop), palabha, side);
+    const d = mod(side === "east" ? sunAsus - bodyAsus : bodyAsus - sunAsus, TURN);
+    return (d > TURN / 2 ? d - TURN : d) / KALAMSA;
+  }
+
   /** 7.8-7.10 at the horizon: the longitude (tropical, degrees) of the ecliptic point that rises or sets with a body of
    *  latitude `latArcmin` (north +) at λ. Returns the corrected longitude and both parts in arcminutes. */
   function drkkarma(lam, latArcmin, palabha, side) {
@@ -118,21 +156,28 @@
    *  the Moon is seen (≥ 12 kālāṃśa). */
   function moonAfterSunset(st, opts) {
     const { sun, moon, moonLatArcmin, sunBhukti, moonBhukti, palabha } = st;
+    const own = !(opts && opts.drk === "aksa");                                   // default: each body's own horizon
     const rs = risings(palabha, opts);
-    const first = intervalAsus(sun + 180, drkkarma(moon, moonLatArcmin, palabha, "west").lambda + 180, rs);
+    // signed: a Moon setting before the Sun (south of it, just after the conjunction) is a negative gap, not most of a turn
+    const gap = (s, m) => {
+      const x = own ? mod(bodyHorizonAsus(m, moonLatArcmin, palabha, "west") - horizonAsus(s, kranti(s), palabha, "west"), TURN)
+        : intervalAsus(s + 180, drkkarma(m, moonLatArcmin, palabha, "west").lambda + 180, rs);
+      return mod(m - s, 360) < 90 && x > TURN / 2 ? x - TURN : x;                 // only near the conjunction can it be "before"
+    };
+    const first = gap(sun, moon);
     let asus = first, steps = 0;
     for (; steps < 30; steps++) {                                                  // 10.3-10.4
       const nadika = asus / GHATI;
       const s = sun + sunBhukti * nadika / 60 / 60, m = moon + moonBhukti * nadika / 60 / 60;
-      const next = intervalAsus(s + 180, drkkarma(m, moonLatArcmin, palabha, "west").lambda + 180, rs);
+      const next = gap(s, m);
       if (Math.abs(next - asus) < 1e-9) { asus = next; break; }
       asus = next;
     }
     const k = first / KALAMSA;
-    return { kalamsa: k, visible: k >= DARSHANA_KALAMSA, moonsetAfterSunsetAsus: asus, moonsetAfterSunsetGhati: asus / GHATI, steps };
+    return { kalamsa: k, visible: k >= DARSHANA_KALAMSA, moonsetAfterSunsetAsus: asus, moonsetAfterSunsetGhati: asus / GHATI, steps, drk: own ? "own" : "aksa" };
   }
 
   return Object.freeze({ R, PARAMA, TURN, QUARTER, GHATI, KALAMSA, DARSHANA_KALAMSA, krantiJya, kranti, dyujya, palabhaOf, caraAsus, halfDay,
     lankaRisings, risings, ascension, longitudeOfAscension, intervalAsus, kalamsa, lagna, sinceSunrise, lagnaFromMeridian, madhyaLagna,
-    drkkarma, moonAfterSunset });
+    drkkarma, moonAfterSunset, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn });
 });

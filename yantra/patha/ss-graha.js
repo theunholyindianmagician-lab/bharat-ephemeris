@@ -211,12 +211,13 @@
   /** 2.55: the sign counted from the śīghrocca in which a planet of śīghra-kendra κ stands: (360° − κ) ÷ 30, + 1. */
   const houseFromSighrocca = (kappa) => Math.floor(mod(360 - kappa, 360) / 30) + 1;
   /** Stations between t1 and t2 (days): { t, kind: "vakra" (turns retrograde) | "margi" (turns direct), kendra (2.53's
-   *  "caturtheṣu kendrāṃśaiḥ": the fourth operation's śīghra kendra), house (2.55), longitude }. `by`: "text" (the
-   *  motion of 2.47-2.51, default) or "place" (the four-step place's own motion). The table's piecewise-linear sine puts
+   *  "caturtheṣu kendrāṃśaiḥ": the fourth operation's śīghra kendra), house (2.55), longitude }. `by`: "place" (the
+   *  four-step place's own motion, default: its turning points fall in 2.55's signs for all five) or "text" (the motion
+   *  rule of 2.47-2.51, whose zero comes several degrees earlier and which does not sum to the mean motion). The table's piecewise-linear sine puts
    *  small jumps in either motion, so near a station it can cross zero three times within a day or two: crossings closer
    *  than `merge` days (default 5) are dropped in pairs, keeping the last; `merged` counts the pairs dropped. */
   function stations(name, t1, t2, opts) {
-    const by = (opts && opts.by) || "text", step = (opts && opts.step) || 1, merge = opts && opts.merge !== undefined ? opts.merge : 5;
+    const by = (opts && opts.by) || "place", step = (opts && opts.step) || 1, merge = opts && opts.merge !== undefined ? opts.merge : 5;
     let raw = [];
     let a = t1, va = speedOf(a, name, by);
     for (let b = t1 + step; b <= t2 + 1e-9; b += step) {
@@ -244,7 +245,7 @@
    *  marked open. */
   function retrogradeSpans(name, t1, t2, opts) {
     const st = stations(name, t1, t2, opts), out = [];
-    const startsRetro = st.length ? st[0].kind === "margi" : speedOf(t1, name, (opts && opts.by) || "text") < 0;
+    const startsRetro = st.length ? st[0].kind === "margi" : speedOf(t1, name, (opts && opts.by) || "place") < 0;
     let open = startsRetro ? { t: t1, kendra: truePlace(t1, name).sighraKendra, longitude: truePlace(t1, name).longitude, open: true } : null;
     for (const s of st) {
       if (s.kind === "vakra") open = s;

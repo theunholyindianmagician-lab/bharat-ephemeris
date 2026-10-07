@@ -370,3 +370,11 @@ test('[FRAME] ss-graha.js requires only sovereign files, names no modern source,
   assert.equal(/\bimport\s/.test(src), false);
   assert.equal(/Math\.(?:sin|cos|tan|asin|acos|atan2?|hypot|PI)\b/.test(src), false, 'only the table, and 2.41\'s square root');
 });
+
+test('the owner\'s choice (2026-10-07): stations by the place\'s own turning points by default; the 2.50-2.51 rule by name', () => {
+  const t1 = 1872855, t2 = t1 + 800;
+  const d = G.stations('mars', t1, t2), p = G.stations('mars', t1, t2, { by: 'place' }), r = G.stations('mars', t1, t2, { by: 'text' });
+  assert.deepEqual(d.map((x) => x.t), p.map((x) => x.t));
+  assert.ok(r.length === p.length && r.every((x, i) => Math.abs(x.t - p[i].t) > 0.5), 'the rule turns on other days');
+  for (const s of p.filter((x) => x.kind === 'vakra')) assert.equal(G.houseFromSighrocca(s.kendra), 7, '2.55: Mars turns retrograde in the seventh');
+});

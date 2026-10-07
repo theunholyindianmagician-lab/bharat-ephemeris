@@ -262,7 +262,8 @@
   const moonAt = (B, t) => B.moon + B.bhukti.moon * (t - B.t0) / 60;
   const nodeAt = (B, t) => B.node - B.bhukti.node * (t - B.t0) / 60;
   function latFnOf(B, opts) {
-    if (opts && opts.places === "recompute") return (t) => S.sphutaAtDays(t).moonLatitude * 60;   // the text's planet at that moment
+    // default: the text's planets recomputed at the moment; "motion" = 4.14 as worded (carried by the daily motions) — 0.5 s apart
+    if (!(opts && opts.places === "motion")) return (t) => S.sphutaAtDays(t).moonLatitude * 60;
     return (t) => moonLatitude(moonAt(B, t), nodeAt(B, t));
   }
 

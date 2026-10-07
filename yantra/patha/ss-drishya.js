@@ -161,6 +161,27 @@
     if (opts && opts.starAyana) return U.drkkarma(lamTrop, vikDeg * 60, pb, side).lambda;
     return mod(lamTrop + (side === "west" ? 1 : -1) * vikDeg * 60 * pb / 12 / 60, 360);
   }
+  /** The default horizon rule (opts.drk): "own" — each body's own declination and cara, its right ascension by 3.42's
+   *  rule at the point (2.58, 2.61-2.63; 2.63 gives the stars their own day) — or "aksa", 9.5 with 7.8-7.10 as the
+   *  chapters word it (linear dṛkkarma, risings proportional within a sign). Against the sphere the first is within 0.53
+   *  kālāṃśa at |β| = 5° and 0.37 for every junction star at Ujjayinī; the second 1.8 and 16.8 (Agastya). */
+  const ownDrk = (opts) => !(opts && (opts.drk === "aksa" || opts.starAyana));
+  function bodyKalamsa(lam, latArcmin, sun, pb, rs, side, opts) {
+    if (ownDrk(opts)) return U.kalamsaOwn(U.bodyHorizonAsus(lam, latArcmin, pb, side), sun, pb, side);
+    return kalamsa(U.drkkarma(lam, latArcmin, pb, side).lambda, sun, rs, side);
+  }
+  /** 9.11 in the own-horizon rule: a daily motion × the rate at which the body's horizon time moves with its longitude
+   *  (asus per minute of arc, taken over ±1′) — the same quantity 9.11's "rising asus of the sign ÷ 1800" approximates. */
+  function kalagatiOwn(bhuktiArcmin, horizonOf) {
+    let d = horizonOf(1 / 60) - horizonOf(-1 / 60); if (d > TURN / 2) d -= TURN; if (d < -TURN / 2) d += TURN;
+    return bhuktiArcmin * d / 2;
+  }
+  const sunHorizon = (sun, pb, side) => (dl) => U.horizonAsus(sun + dl, U.kranti(sun + dl), pb, side);
+  function starKalamsa(dhTrop, vikDeg, sun, pb, rs, side, opts) {
+    if (ownDrk(opts)) return U.kalamsaOwn(U.starHorizonAsus(dhTrop, vikDeg, pb, side), sun, pb, side);
+    return kalamsa(starDrk(dhTrop, vikDeg, pb, side, opts), sun, rs, side);
+  }
+
   /** 9.2-9.3: the phenomenon a body is heading for. Slow (Jupiter, Mars, Saturn; Venus and Mercury retrograde; stars, 9.17):
    *  greater than the Sun → setting in the west, less → rising in the east. Fast (Moon; Venus and Mercury direct): less →
    *  setting in the east, greater → rising in the west. `motion: "relative"` calls slow whatever moves slower than the Sun
@@ -210,7 +231,9 @@
     const dRef = U.kranti(ref), dMoon = U.kranti(moon) + moonLatArcmin / 60;                       // 2.28; 2.58
     const diff = dMoon - dRef;                                                                     // 10.6: alike → difference, else sum
     const jya = signedJya(diff);                                                                   // north + : the Moon north of the Sun
-    const rule = opts.karna === "tatkala" ? "tatkala" : "madhyahna";
+    // default: the hypotenuse of the moment (the figure's geometry; never the wrong horn in 2026) — "madhyahna" is the
+    // words of 10.7; without an hour angle the midday one is the only one there is
+    const rule = opts.karna === "madhyahna" || typeof st.moonNataAsus !== "number" ? "madhyahna" : "tatkala";
     const karna = rule === "tatkala" ? karnaOfShanku(shanku(dMoon, st.moonNataAsus, palabha)) : madhyahnaKarna(dMoon, palabha);
     if (karna === null) return null;
     const { akshajya, lambajya } = aksha(palabha);
@@ -285,9 +308,11 @@
       for (const side of ["east", "west"]) {
         const s = sd[side], g = bodyAt(s.t), lam = mod(g.lambda + s.A, 360), lat = g.latArcmin || 0;
         const retro = typeof g.retrograde === "boolean" ? g.retrograde : g.bhukti < 0;
-        const drk = U.drkkarma(lam, lat, pb, side).lambda;                                       // 9.4, 7.8-7.10
-        const k = kalamsa(drk, s.sun, rs, side), limit = planetLimit(planet, retro, opts.limits);
-        const kgSun = kalagati(s.sunBhukti, s.sun, rs, side), kgBody = kalagati(g.bhukti, drk, rs, side);
+        const drk = U.drkkarma(lam, lat, pb, side).lambda;                                       // 9.4, 7.8-7.10 (for 9.10-9.11)
+        const k = bodyKalamsa(lam, lat, s.sun, pb, rs, side, opts), limit = planetLimit(planet, retro, opts.limits);
+        const own = ownDrk(opts);
+        const kgSun = own ? kalagatiOwn(s.sunBhukti, sunHorizon(s.sun, pb, side)) : kalagati(s.sunBhukti, s.sun, rs, side);
+        const kgBody = own ? kalagatiOwn(g.bhukti, (dl) => U.bodyHorizonAsus(lam + dl, lat, pb, side)) : kalagati(g.bhukti, drk, rs, side);
         const greater = wrap180(lam - s.sun) > 0;
         day[side] = { t: s.t, lambda: lam, drk, kalamsa: k, limit, visible: k >= limit, retrograde: retro, greater,
           pending: pending(planet, retro, greater, g.bhukti < s.sunBhukti, opts), kalagati: { sun: kgSun, body: kgBody }, ...daysToLimit(k, limit, kgSun, kgBody, side) };
@@ -304,7 +329,7 @@
         foretold: seen.pending.side === side && seen.pending.kind === kind, rule: seen.pending.verse });
     }
     events.sort((x, y) => x.at - y.at);
-    return { planet, events, days, source: "SS 9.2-9.11, 7.8-7.10 at the horizon, 3.42-3.45" };
+    return { planet, events, days, drk: ownDrk(opts) ? "own" : "aksa", source: "SS 9.2-9.11; horizon " + (ownDrk(opts) ? "by each body's own declination and cara (2.58, 2.61-2.63, 3.42)" : "by 7.8-7.10 and 3.42-3.45") };
   }
 
   /** A junction star (9.12-9.18): { name, dhruvaka (sidereal degrees), vikshepa (degrees, north +), kalamsa? }. Each
@@ -319,8 +344,9 @@
     const days = solar.filter((d) => d.N >= Math.floor(t1) && d.N < t2).map((sd) => {
       const day = { N: sd.N };
       for (const side of ["east", "west"]) {
-        const s = sd[side], drk = starDrk(mod(star.dhruvaka + s.A, 360), star.vikshepa, pb, side, opts);
-        const k = kalamsa(drk, s.sun, rs, side), kgSun = kalagati(s.sunBhukti, s.sun, rs, side);
+        const s = sd[side], dh = mod(star.dhruvaka + s.A, 360), drk = starDrk(dh, star.vikshepa, pb, side, opts);
+        const k = starKalamsa(dh, star.vikshepa, s.sun, pb, rs, side, opts);
+        const kgSun = ownDrk(opts) ? kalagatiOwn(s.sunBhukti, sunHorizon(s.sun, pb, side)) : kalagati(s.sunBhukti, s.sun, rs, side);
         day[side] = { t: s.t, drk, kalamsa: k, visible: k >= L, kshetramsa: kshetramsa(L, drk, rs, side), ...daysToLimit(k, L, kgSun, 0, side) };
       }
       // lost (9.9): short of the limit on both horizons while near the Sun; far from it a star is up at night either way
@@ -339,7 +365,8 @@
     events.sort((x, y) => x.at - y.at);
     return { name: star.name, limit: L, dhruvaka: star.dhruvaka, vikshepa: star.vikshepa, events,
       setting: events.find((e) => e.side === "west" && e.kind === "asta") || null, rising: events.find((e) => e.side === "east" && e.kind === "udaya") || null,
-      neverLost: days.every((d) => !d.lost), lostDays: days.filter((d) => d.lost).length, days: opts.keepDays ? days : undefined, source: "SS 9.12-9.17, 7.8-7.9 at the horizon (ākṣa)" + (opts.starAyana ? " and 7.10" : "") };
+      neverLost: days.every((d) => !d.lost), lostDays: days.filter((d) => d.lost).length, days: opts.keepDays ? days : undefined, drk: ownDrk(opts) ? "own" : "aksa",
+      source: "SS 9.12-9.17; horizon " + (ownDrk(opts) ? "by the star's own declination and cara (ch.8 polar place, 2.58, 2.61-2.63)" : "by 7.8-7.9 (ākṣa)" + (opts.starAyana ? " and 7.10" : "")) };
   }
   /** Every star of a list over [t1, t2) with one table of sunrises and sunsets. */
   function starsPhenomena(stars, t1, t2, site, opts = {}) {
@@ -360,7 +387,12 @@
   function moonriseAfterSunset(st, opts) {
     const { sun, moon, moonLatArcmin, sunBhukti, moonBhukti, palabha } = st, rs = U.risings(palabha, opts);
     const nearOpposition = mod(moon - sun, 360) < 270;          // then more than half a turn means "behind", not "next morning"
-    const at = (s, m) => { const x = U.intervalAsus(s + 180, U.drkkarma(m, moonLatArcmin, palabha, "east").lambda, rs); return nearOpposition && x > HALF_TURN ? x - TURN : x; };
+    const own = ownDrk(opts);
+    const at = (s, m) => {
+      const x = own ? mod(U.bodyHorizonAsus(m, moonLatArcmin, palabha, "east") - U.horizonAsus(s, U.kranti(s), palabha, "west"), TURN)
+        : U.intervalAsus(s + 180, U.drkkarma(m, moonLatArcmin, palabha, "east").lambda, rs);
+      return nearOpposition && x > HALF_TURN ? x - TURN : x;
+    };
     const first = at(sun, moon);
     let asus = first, steps = 0;
     for (; steps < 30; steps++) {
@@ -390,7 +422,7 @@
       const mornings = [];
       for (let N = Math.floor(conj + site.deshantara / 360) + 1; N >= Math.floor(conj) - 6 && mornings.length < 5; N--) {
         const rise = sunEvent(N, site, "rise", opts); if (rise >= conj) continue;
-        const st = luni(rise, opts), drk = U.drkkarma(st.moon, st.moonLatArcmin, pb, "east").lambda, k = kalamsa(drk, st.sun, rs, "east");
+        const st = luni(rise, opts), k = bodyKalamsa(st.moon, st.moonLatArcmin, st.sun, pb, rs, "east", opts);
         mornings.push({ N, sunrise: rise, hoursBeforeConjunction: (conj - rise) * 24, kalamsa: k, visible: k >= MOON_KALAMSA });
         if (k >= MOON_KALAMSA) break;
       }
@@ -424,16 +456,19 @@
     const dMoon = U.kranti(st.moon) + st.moonLatArcmin / 60;
     const sunNata = (dark ? -1 : 1) * U.halfDay(st.sun, pb);                                     // asus, west +
     const polar = st.moon + U.drkkarma(st.moon, st.moonLatArcmin, pb, "west").ayanaArcmin / 60;
-    const moonNataAsus = sunNata - signedAsus(U.ascension(polar, lanka) - U.ascension(st.sun, lanka));
+    const moonNataAsus = opts.ascension === "risings" ? sunNata - signedAsus(U.ascension(polar, lanka) - U.ascension(st.sun, lanka))
+      : sunNata - signedAsus(U.rightAscension(polar) - U.rightAscension(st.sun));             // 3.42 at the point
+    const horns = opts.karna === "madhyahna" ? "madhyahna" : "tatkala";
     const base = { ...st, palabha: pb, moonNataAsus, half: dark ? "krishna" : "shukla" };
     return { N, civil: civil(N), at: t, moment: dark ? "sunrise" : "sunset", elongation: mod(st.moon - st.sun, 360), moonNataAsus,
       moonShanku: shanku(dMoon, moonNataAsus, pb), madhyahna: shringonnati(base, { karna: "madhyahna" }), tatkala: shringonnati(base, { karna: "tatkala" }),
+      horns: shringonnati(base, { karna: horns }),
       illumination: illumination(st.sun, st.moon, opts) };
   }
 
   return Object.freeze({ panchanga: P, withPanchanga: (p, ut) => build(p, ut || Ut0.withPanchanga(p)),
     R, SIXTY, SIGN_ARC, NAVASHATA, GNOMON, MOON_KALAMSA, PLANET_KALAMSA, NAKSHATRA_28, STAR_GROUPS, STAR_KALAMSA, NEVER_LOST, PHENOMENON,
-    planetLimit, dhruvakaOf, starsOf, signOf, kalamsa, kalagati, daysToLimit, kshetramsa, starDrk, pending, aksha, shanku, madhyahnaKarna,
+    planetLimit, dhruvakaOf, starsOf, signOf, kalamsa, bodyKalamsa, starKalamsa, kalagati, daysToLimit, kshetramsa, starDrk, pending, aksha, shanku, madhyahnaKarna,
     shringonnati, illumination, sunEvent, solarDay, solarDays, planetPhenomena, starPhenomena, starsPhenomena, luni, moonriseAfterSunset,
     moonAtSunset, lastMorningCrescent, lunarVisibility, hornsOn });
   }

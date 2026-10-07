@@ -199,11 +199,11 @@ test('[MEASURED] the text\'s kālāṃśa (risings + 7.8-7.10) against the spher
   assert.ok(r.lanka0 < 0.4 && r.lanka5 < 0.6 && r.uj0 < 0.7 && r.uj2 < 0.9 && r.uj5 < 1.5, JSON.stringify(r));
 });
 
-test('[SYNTHETIC CALLBACK 9.2-9.11] five planets through planetPhenomena at Ujjayinī: every change foretold by 9.2-9.3, at 9.6-9.8\'s limits, and 9.10\'s estimate inside the day', (t) => {
+test('[SYNTHETIC CALLBACK 9.2-9.11, drk "aksa"] five planets by the chapter\'s literal horizon rule at Ujjayinī: every change foretold by 9.2-9.3, at 9.6-9.8\'s limits, and 9.10\'s estimate inside the day', (t) => {
   const t1 = T2026 - 200, t2 = T2027 + 200, solar = Dr.solarDays(t1, t2, UJJAIN);
   const lines = [];
   for (const pl of ['mars', 'jupiter', 'saturn', 'venus', 'mercury']) {
-    const r = Dr.planetPhenomena(syntheticBody(pl), t1, t2, UJJAIN, { planet: pl, solar });
+    const r = Dr.planetPhenomena(syntheticBody(pl), t1, t2, UJJAIN, { planet: pl, solar, drk: 'aksa' });
     assert.ok(r.events.length >= 2, `${pl}: ${r.events.length}`);
     for (const e of r.events) {
       assert.ok(e.foretold, `${pl} ${e.side} ${e.kind} ${ymd(e.N)} foretold by ${e.rule}`);
@@ -219,8 +219,26 @@ test('[SYNTHETIC CALLBACK 9.2-9.11] five planets through planetPhenomena at Ujja
   }
   t.diagnostic('SYNTHETIC planets (mean motion + śīghra only), Ujjayinī 2026 — exercise of the API, not the sky:\n' + lines.join('\n'));
   // "relative" motion (slow = slower than the Sun) [reading] agrees here as well
-  const m = Dr.planetPhenomena(syntheticBody('mercury'), t1, t2, UJJAIN, { planet: 'mercury', solar, motion: 'relative' });
+  const m = Dr.planetPhenomena(syntheticBody('mercury'), t1, t2, UJJAIN, { planet: 'mercury', solar, motion: 'relative', drk: 'aksa' });
   assert.ok(m.events.every((e) => e.foretold));
+});
+
+test('[SYNTHETIC CALLBACK, default drk "own"] by each body\'s own declination and cara: the limits hold, 9.10\'s estimate (own kālagati) lands within the day, and 9.2-9.3 foretell nearly every change — the exceptions are a planet far off the ecliptic near the Sun, seen on the side its longitude alone would not give', (t) => {
+  const t1 = T2026 - 200, t2 = T2027 + 200, solar = Dr.solarDays(t1, t2, UJJAIN);
+  let all = 0, foretold = 0; const odd = [];
+  for (const pl of ['mars', 'jupiter', 'saturn', 'venus', 'mercury']) {
+    const r = Dr.planetPhenomena(syntheticBody(pl), t1, t2, UJJAIN, { planet: pl, solar });
+    assert.equal(r.drk, 'own');
+    for (const e of r.events) {
+      all++; if (e.foretold) foretold++; else odd.push(`${pl} ${e.side} ${e.kind} ${ymd(e.N)}`);
+      if (e.kind === 'udaya') assert.ok(e.kalamsa >= e.limit && e.before.kalamsa < e.limit);
+      else assert.ok(e.kalamsa < e.limit && e.before.kalamsa >= e.limit);
+      if (e.foretold) assert.ok(e.estimateDays > 0 && e.estimateDays <= 1.1, `${pl} ${ymd(e.N)}: 9.10 says ${e.estimateDays.toFixed(3)} days`);
+    }
+    if (['mars', 'jupiter', 'saturn'].includes(pl)) r.events.forEach((e, i) => i && assert.notEqual(e.side, r.events[i - 1].side));
+  }
+  assert.ok(foretold / all > 0.9, `${foretold}/${all}`);
+  t.diagnostic(`own horizon: ${foretold} of ${all} changes foretold by 9.2-9.3; the rest: ${odd.join('; ') || 'none'}`);
 });
 
 /** The 2026 table of the junction stars at a site by the text, with the sphere's dates beside it (same limits). */
@@ -249,8 +267,8 @@ function starTable(site, opts = {}) {
   });
 }
 
-test('[TEXT 9.12-9.17, MEASURED] the junction stars at Ujjayinī in 2026: they set in the west and rise in the east, never the reverse; dates and the sphere beside them', (t) => {
-  const rows = starTable(UJJAIN);
+test('[TEXT 9.12-9.17, drk "aksa", MEASURED] the junction stars at Ujjayinī in 2026 by the chapter\'s literal ākṣa rule: they set in the west and rise in the east, never the reverse; dates and the sphere beside them', (t) => {
+  const rows = starTable(UJJAIN, { drk: 'aksa' });
   assert.equal(rows.length, 31, '28 junction stars + Agastya, Mṛgavyādha, Brahmahṛdaya');
   const lines = [];
   for (const x of rows) {
@@ -276,8 +294,21 @@ test('[TEXT 9.12-9.17, MEASURED] the junction stars at Ujjayinī in 2026: they s
   assert.ok(by.Agastya.maxDk > 10 && by['Brahmahṛdaya'].maxDk > 10);
 });
 
+test('[TEXT 2.58, 2.61-2.63, ch.8, MEASURED; default] the junction stars by their own declination and cara: every star within 0.5 kālāṃśa of the sphere, every date within 2 days of it — Agastya included', (t) => {
+  const rows = starTable(UJJAIN);
+  const lines = [];
+  for (const x of rows) {
+    assert.equal(x.r.drk, 'own');
+    assert.ok(x.maxDk < 0.5, `${x.name}: |text − sphere| ${x.maxDk.toFixed(2)} kālāṃśa`);
+    for (const e of x.r.events) assert.ok(e.foretold && e.estimateDays > 0 && e.estimateDays <= 1.1, `${x.name} ${e.side} ${e.kind}: ${e.estimateDays}`);
+    for (const [a, b] of [[x.setting && x.setting.N, x.sphereSetting], [x.rising && x.rising.N, x.sphereRising]]) if (a != null && b !== null) assert.ok(Math.abs(a - b) <= 2, `${x.name}: ${ymd(a)} vs sphere ${ymd(b)}`);
+    lines.push(`${x.name.padEnd(17)} ${String(x.limit).padStart(2)}  sets(W) ${x.setting ? ymd(x.setting.N) : '—'}  rises(E) ${x.rising ? ymd(x.rising.N) : '—'}  ${x.neverLost ? 'never lost' : 'lost ' + String(x.lost).padStart(3) + ' d'}  max |Δk| ${x.maxDk.toFixed(2)}`);
+  }
+  t.diagnostic('Junction stars, Ujjayinī 2026, by their own declination and cara:\n' + lines.join('\n'));
+});
+
 test('[READING 7.10-7.11, 9.17] the dhruvaka already carries the āyana part: adding it again (literal "pūrvavat") moves high-latitude stars away from the sphere', () => {
-  const a = Object.fromEntries(starTable(UJJAIN).map((x) => [x.name, x.maxDk]));
+  const a = Object.fromEntries(starTable(UJJAIN, { drk: 'aksa' }).map((x) => [x.name, x.maxDk]));
   const b = Object.fromEntries(starTable(UJJAIN, { starAyana: true }).map((x) => [x.name, x.maxDk]));
   for (const n of ['Svātī', 'Abhijit', 'Dhaniṣṭhā', 'Pūrvabhādrapadā', 'Uttarabhādrapadā', 'Śravaṇa']) assert.ok(b[n] > a[n] + 2, `${n}: ākṣa only ${a[n].toFixed(2)}, with āyana ${b[n].toFixed(2)}`);
   for (const n of ['Puṣya', 'Maghā', 'Revatī']) assert.ok(Math.abs(a[n] - b[n]) < 1e-9, `${n}: zero vikṣepa, no dṛkkarma either way`);
@@ -286,7 +317,7 @@ test('[READING 7.10-7.11, 9.17] the dhruvaka already carries the āyana part: ad
 test('[TEXT 9.18, MEASURED] the six northern stars at Ujjayinī by the text: Abhijit, Brahmahṛdaya, Svātī, Dhaniṣṭhā never lost; Śravaṇa lost one morning, Uttarabhādrapadā sixteen', (t) => {
   const six = STARS.filter((s) => Dr.NEVER_LOST.includes(s.name));
   assert.equal(six.length, 6);
-  const at = (site) => Object.fromEntries(Dr.starsPhenomena(six, T2026, T2027, site).map((r) => [r.name, r]));
+  const at = (site, o = { drk: 'aksa' }) => Object.fromEntries(Dr.starsPhenomena(six, T2026, T2027, site, o).map((r) => [r.name, r]));
   const u = at(UJJAIN);
   for (const n of ['Abhijit', 'Brahmahṛdaya', 'Svātī', 'Dhaniṣṭhā']) assert.ok(u[n].neverLost, n);
   assert.equal(u['Śravaṇa'].lostDays, 1);
@@ -295,7 +326,10 @@ test('[TEXT 9.18, MEASURED] the six northern stars at Ujjayinī by the text: Abh
   const from = {};
   for (let lat = 10; lat <= 45; lat++) { const r = at({ latitude: lat, deshantara: 0 }); for (const n of Dr.NEVER_LOST) if (!(n in from) && r[n].neverLost) from[n] = lat; }
   assert.deepEqual(from, { Abhijit: 12, 'Svātī': 20, 'Dhaniṣṭhā': 22, 'Brahmahṛdaya': 22, 'Śravaṇa': 25, 'Uttarabhādrapadā': 40 });
-  t.diagnostic('9.18 holds by the text from latitude: ' + JSON.stringify(from));
+  t.diagnostic('9.18 holds by the ākṣa rule from latitude: ' + JSON.stringify(from));
+  const own = at(UJJAIN, {});
+  t.diagnostic('by their own declination and cara at Ujjayinī: ' + Object.values(own).map((r) => `${r.name} ${r.neverLost ? 'never lost' : 'lost ' + r.lostDays}`).join(', '));
+  for (const n of ['Abhijit', 'Brahmahṛdaya']) assert.ok(own[n].neverLost, n);
 });
 
 test('[TEXT 10.1] both horizons in 2026 at Ujjayinī: the last morning (east) and the first evening (west), on the text\'s sunrise and sunset', (t) => {
@@ -329,7 +363,7 @@ test('[TEXT 10.5, MEASURED] the dark half: moonrise after sunset by the Sun + ha
   let worst = 0, worstAsc = 0, n = 0;
   for (let N = T2026; N < T2027; N++) {
     const m = Dr.moonAtSunset(N, UJJAIN);
-    if (m.half === 'shukla') { assert.ok(m.moonset > m.sunset); continue; }
+    if (m.half === 'shukla') { assert.ok(m.moonset > m.sunset || (m.elongation < 15 && m.kalamsa < 0), `${ymd(N)} E ${m.elongation}`); continue; }   // just after the conjunction a southern Moon can set first
     assert.ok(m.steps < 30 && (m.moonrise >= m.sunset || (m.beforeSunset && m.elongation < 182)), `${ymd(N)} E ${m.elongation}`);
     if (m.elongation < 185 || m.elongation > 300) continue;             // rises well within the night
     const g = Ut.moonrise(N, UJJAIN); if (g === null) continue;

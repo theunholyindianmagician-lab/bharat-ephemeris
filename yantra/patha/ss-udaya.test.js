@@ -102,5 +102,35 @@ test('10.1-10.4: candra-darśana in 2026 at Ujjayinī — after each amāvāsyā
     assert.ok(c.first.moonset > c.first.sunset && c.first.moonsetAfterSunsetGhati * 6 >= c.first.kalamsa);
   }
   const hours = all.map((c) => c.first.hoursAfterConjunction);
-  assert.ok(Math.min(...hours) > 20 && Math.max(...hours) < 60, `first sighting ${Math.min(...hours).toFixed(1)}–${Math.max(...hours).toFixed(1)} h after the conjunction`);
+  assert.ok(Math.min(...hours) > 15 && Math.max(...hours) < 60, `first sighting ${Math.min(...hours).toFixed(1)}–${Math.max(...hours).toFixed(1)} h after the conjunction`);
+});
+
+test('each body\'s own horizon (2.58, 2.61-2.63, 3.42 at the point): within 0.55 kālāṃśa of the sphere at any latitude of the body up to 5°, where 7.8-7.10\'s linear dṛkkarma reaches 1.8', () => {
+  // 3.42 at the point agrees with the stated sign-end risings, and the right ascension runs the full turn
+  const l = U.lankaRisings();
+  assert.ok(Math.abs(U.rightAscension(30) - l[0]) < 1e-9 && Math.abs(U.rightAscension(60) - l[0] - l[1]) < 1e-9 && U.rightAscension(90) === 5400);
+  for (let lam = 0; lam < 360; lam += 1) assert.ok(U.rightAscension(lam + 1) > U.rightAscension(lam) || lam === 359);
+  // rising and setting are a half-day either side of the meridian: their difference is twice the half-day
+  const pb = U.palabhaOf(23.18);
+  assert.ok(Math.abs(mod(U.horizonAsus(90, U.kranti(90), pb, 'west') - U.horizonAsus(90, U.kranti(90), pb, 'east'), 21600) - 2 * U.halfDay(90, pb)) < 1e-6);
+  const H0 = (phi, d) => Math.acos(Math.max(-1, Math.min(1, -Math.tan(phi) * Math.tan(d)))) * R2D;
+  const eq = (lam, beta) => {                                               // the sphere, for measurement only
+    const l = lam * D2R, b = beta * D2R;
+    return { a: mod(Math.atan2(Math.sin(l) * Math.cos(EPS) - Math.tan(b) * Math.sin(EPS), Math.cos(l)) * R2D, 360), d: Math.asin(Math.sin(b) * Math.cos(EPS) + Math.cos(b) * Math.sin(EPS) * Math.sin(l)) };
+  };
+  for (const lat of [0, 23.18, 28.6]) {
+    const p = U.palabhaOf(lat), phi = lat * D2R, rs = U.risings(p); let own = 0, aksa = 0;
+    for (const beta of [0, 2, -5, 5]) for (let sun = 0; sun < 360; sun += 3) for (const off of [8, 12, 16, 20]) for (const side of ['east', 'west']) {
+      const lam = mod(sun + (side === 'east' ? -off : off), 360), s = eq(sun, 0), b = eq(lam, beta);
+      const sph = side === 'east' ? (((s.a - H0(phi, s.d)) - (b.a - H0(phi, b.d)) + 540) % 360) - 180 : (((b.a + H0(phi, b.d)) - (s.a + H0(phi, s.d)) + 540) % 360) - 180;
+      own = Math.max(own, Math.abs(U.kalamsaOwn(U.bodyHorizonAsus(lam, beta * 60, p, side), sun, p, side) - sph));
+      const dk = U.drkkarma(lam, beta * 60, p, side).lambda, a = side === 'east' ? U.ascension(sun, rs) - U.ascension(dk, rs) : U.ascension(dk + 180, rs) - U.ascension(sun + 180, rs);
+      aksa = Math.max(aksa, Math.abs((((a % 21600) + 32400) % 21600 - 10800) / 60 - sph));
+    }
+    assert.ok(own < 0.55, `φ ${lat}: own ${own.toFixed(2)}`);
+    if (lat > 20) assert.ok(aksa > own + 0.5, `φ ${lat}: ākṣa ${aksa.toFixed(2)} vs own ${own.toFixed(2)}`);
+  }
+  // the old rule is still there, by name
+  const st = { sun: 230, moon: 245, moonLatArcmin: 200, sunBhukti: 60, moonBhukti: 790, palabha: pb };
+  assert.equal(U.moonAfterSunset(st).drk, 'own'); assert.equal(U.moonAfterSunset(st, { drk: 'aksa' }).drk, 'aksa');
 });
