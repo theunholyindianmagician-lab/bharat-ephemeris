@@ -115,5 +115,34 @@
     return syl[1].digit * 10 + syl[0].digit;
   }
 
-  return Object.freeze({ DEVA, IAST, CANON_DEVA, CANON_IAST, syllables, syllablesDevanagari, syllablesIAST, decodeWord, encodeInteger, melakartaNumber, isDevanagari });
+  // ── Āryabhaṭa's letter-numerals (Āryabhaṭīya, Gītikā 2), a different codec from Kaṭapayādi ─────────────────────
+  // Varga consonants k…m are 1…25, avarga y…h are 30…100; the vowel of the syllable multiplies every consonant of it by
+  // a power of 100: a 1, i 100, u 100², ṛ 100³, ḷ 100⁴, e 100⁵, ai 100⁶, o 100⁷, au 100⁸ (long = short). The rule as
+  // this library states it: editions/panini-rahasya-full-edition.html (आर्यभट-सङ्केत).
+  const AB_CONS = Object.freeze({ k: 1, kh: 2, g: 3, gh: 4, "ṅ": 5, c: 6, ch: 7, j: 8, jh: 9, "ñ": 10, "ṭ": 11, "ṭh": 12, "ḍ": 13, "ḍh": 14, "ṇ": 15,
+    t: 16, th: 17, d: 18, dh: 19, n: 20, p: 21, ph: 22, b: 23, bh: 24, m: 25, y: 30, r: 40, l: 50, v: 60, "ś": 70, "ṣ": 80, s: 90, h: 100 });
+  const AB_VOW = Object.freeze({ a: 0, "ā": 0, i: 1, "ī": 1, u: 2, "ū": 2, "ṛ": 3, "ṝ": 3, "ḷ": 4, "ḹ": 4, e: 5, ai: 6, o: 7, au: 8 });
+  /** Decode one word of Āryabhaṭa's letter-numerals written in IAST (BigInt). Throws on a letter outside the code. */
+  function decodeAryabhata(word) {
+    const w = nfc(word).toLowerCase().replace(/[\s,|.\-]/g, "");
+    let i = 0, total = 0n, cluster = [];
+    const take = (list) => { for (const x of list) if (w.startsWith(x, i)) { i += x.length; return x; } return null; };
+    const consKeys = Object.keys(AB_CONS).sort((a, b) => b.length - a.length), vowKeys = Object.keys(AB_VOW).sort((a, b) => b.length - a.length);
+    while (i < w.length) {
+      const v = take(vowKeys);
+      if (v !== null) {
+        if (!cluster.length) throw new RangeError(`aryabhata: a vowel without a consonant in "${word}"`);
+        const place = 100n ** BigInt(AB_VOW[v]);
+        for (const c of cluster) total += BigInt(AB_CONS[c]) * place;
+        cluster = []; continue;
+      }
+      const c = take(consKeys);
+      if (c === null) throw new RangeError(`aryabhata: "${w[i]}" is not in the code ("${word}")`);
+      cluster.push(c);
+    }
+    if (cluster.length) throw new RangeError(`aryabhata: consonants without a vowel at the end of "${word}"`);
+    return total;
+  }
+
+  return Object.freeze({ DEVA, IAST, CANON_DEVA, CANON_IAST, syllables, syllablesDevanagari, syllablesIAST, decodeWord, encodeInteger, melakartaNumber, isDevanagari, decodeAryabhata });
 });

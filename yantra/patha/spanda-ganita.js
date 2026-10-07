@@ -19,6 +19,21 @@
  * exact, with nothing rounded. SS 4.7 defines the end of amāvāsyā as Sun and Moon equal "in sign, degree, minute and
  * so on"; 4.8 reaches it by repeated correction, which `parvaByIteration` also does and which lands on the same spanda.
  * This is the text's own model computed without error; how close the model is to the sky is a separate question.
+ *
+ * Two sines (withSine): "table" (default) is the SS table above. "madhava" is Mādhava's sine (Kerala, 14th c.), as
+ * Nīlakaṇṭha's school records it in Kaṭapayādi words (katapayadi.test.js decodes and checks every one): radius
+ * 3437′44″48‴, and Rsin x = x − (x/q)³[c₁ − (x/q)²[c₂ − (x/q)²[c₃ − (x/q)²[c₄ − (x/q)² c₅]]]] with q = 5400′ and
+ * c₁ … c₅ = nirviddhāṅganarendraruṅ 2220′39″40‴, sarvārthaśīlasthira 273′57″47‴, kavīśanicaya 16′05″41‴,
+ * tunnabala 33″06‴, vidvān 44‴. It is a polynomial with rational coefficients, so it stays exact. Its arc (the inverse)
+ * is not a Mādhava rule: here it is the first arc-spanda whose Mādhava sine reaches the value, by integer bisection.
+ * The epicycles, the paridhi rule 2.38 and the sign rule 2.45 are the text's in both.
+ *
+ * True daily motion (SS 2.47-2.49): the motion of the kendra × the tabular sine-difference ÷ 225 × the epicycle ÷ 360,
+ * added from Karka, subtracted from Makara. Within a 225′ step the tabular difference ÷ 225 IS the derivative of the
+ * table's interpolated sine [theorem]; the rule leaves out only the epicycle's own variation (2.38) and the slope of the
+ * arc (2.33), so the 4.8 iteration with it is nearly Newton's method on the text's own model. `gati` computes it;
+ * parvaByIteration uses it when asked ({ rate: "text" }). Mādhava's quadrant is exact to the third: 5400′ − c₁ + c₂ −
+ * c₃ + c₄ − c₅ = 12,375,888‴ = 3437′44″48‴, his radius [theorem; tested].
  * Browser: window.SpandaGanita (needs Sphuta); node: module.exports.
  */
 (function (root, factory) {
@@ -26,6 +41,7 @@
   else root.SpandaGanita = factory(root.Sphuta);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S) {
   "use strict";
+  function build(tier) {
   const SPT = 328050000000n;                      // spandas in one turn (time) — and arc-spandas in the circle (space)
   const N = SPT;
   const RISINGS = 1582237828n, YUGA = S.YUGA_DAYS, SUN_REVS = 4320000n;
@@ -64,6 +80,7 @@
   }
 
   // ── the text's sine table, exact ─────────────────────────────────────────────────────────────
+  if (tier !== "table" && tier !== "madhava") throw new RangeError('spanda-ganita: the sine is "table" or "madhava"');
   /** 2.31-2.32: R-sine of an arc of 0…5400′. */
   function jyaQ(m) {
     let i = floor(div(m, Q(225n))); if (i > 23n) i = 23n;
@@ -75,15 +92,41 @@
     let k = 0; while (k < 23 && cmp(Q(JYA[k + 1]), y) <= 0) k++;
     return add(Q(225n * BigInt(k)), div(mul(sub(y, Q(JYA[k])), Q(225n)), Q(JYA[k + 1] - JYA[k])));
   }
+
+  // ── Mādhava's sine, exact ────────────────────────────────────────────────────────────────────
+  const MADHAVA_R = Q(3437n * 3600n + 44n * 60n + 48n, 3600n);         // 3437′44″48‴, in arcminutes
+  const MADHAVA_C = [[2220n, 39n, 40n], [273n, 57n, 47n], [16n, 5n, 41n], [0n, 33n, 6n], [0n, 0n, 44n]]
+    .map(([m, s2, t]) => m * 3600n + s2 * 60n + t);                    // c₁ … c₅ in thirds (‴) of arc
+  /** Rsin of an arc m (arcminutes, rational, 0…5400) by Mādhava's polynomial; returned unreduced (num, den > 0). */
+  function madhavaRaw(m) {
+    const X = m[0], B = m[1] * 5400n, X2 = X * X, B2 = B * B;           // x/q = X/B
+    let n = MADHAVA_C[4], Bp = 1n;                                      // S₅ = c₅/3600
+    for (let k = 3; k >= 0; k--) { Bp *= B2; n = MADHAVA_C[k] * Bp - X2 * n; }   // S_k = (c_k·B^(2(5−k)) − X²·N_{k+1}) / (3600·B^(2(5−k)))
+    const den = 3600n * Bp * B2 * B * m[1];                             // 3600·B¹¹·b, with Bp = B⁸
+    return [X * 3600n * Bp * B2 * B - X2 * X * n * m[1], den];          // x − (X/B)³·N₁/(3600·B⁸)
+  }
+  const madhavaJya = (m) => Q(...madhavaRaw(m));
+  /** The arc (arcminutes, on the arc-spanda lattice) of a Mādhava sine y: the first arc-spanda whose sine reaches y. */
+  function madhavaArc(y) {
+    let lo = 0n, hi = 5400n * SP_PER_ARCMIN;
+    if (cmp(madhavaRaw(Q(0n)), y) >= 0) return Q(0n);
+    while (hi - lo > 1n) { const mid = (lo + hi) / 2n; if (cmp(madhavaRaw(Q(mid, SP_PER_ARCMIN)), y) >= 0) hi = mid; else lo = mid; }
+    return Q(hi, SP_PER_ARCMIN);
+  }
+  const SINE = tier === "madhava" ? { jya: madhavaJya, arc: madhavaArc, R: MADHAVA_R } : { jya: jyaQ, arc: arcQ, R: Q(R) };
+
+  /** The bhuja (0…5400′) of an arc in arcminutes, 2.29-2.30. */
+  function bhujaQ(kendra) {
+    const k = floor(kendra);
+    return k < 5400n ? kendra : k < 10800n ? sub(Q(10800n), kendra) : k < 16200n ? sub(kendra, Q(10800n)) : sub(Q(21600n), kendra);
+  }
   /** 2.29-2.45 for the Sun or Moon: the manda equation in arcminutes, signed. */
   function mandaQ(mean, mandocca, pair) {
     const kendra = modQ(sub(mandocca, mean), ARCMIN);                    // 2.29
-    const k = floor(kendra);
-    const b = k < 5400n ? kendra : k < 10800n ? sub(Q(10800n), kendra) : k < 16200n ? sub(kendra, Q(10800n)) : sub(Q(21600n), kendra);
-    const bj = jyaQ(b);                                                 // |sine of the kendra|
-    const p = sub(Q(...pair[0]), div(mul(sub(Q(...pair[0]), Q(...pair[1])), bj), Q(R)));   // 2.38
-    const phala = arcQ(div(mul(bj, p), Q(360n)));                       // 2.39, 2.33
-    return k < 10800n ? phala : sub(Q(0n), phala);                      // 2.45
+    const bj = SINE.jya(bhujaQ(kendra));                                // |sine of the kendra|
+    const p = sub(Q(...pair[0]), div(mul(sub(Q(...pair[0]), Q(...pair[1])), bj), SINE.R));   // 2.38
+    const phala = SINE.arc(div(mul(bj, p), Q(360n)));                   // 2.39, 2.33
+    return floor(kendra) < 10800n ? phala : sub(Q(0n), phala);          // 2.45
   }
   /** True Sun and Moon (arcminutes, exact) at τ spandas of the turn. */
   function places(tau) {
@@ -145,14 +188,45 @@
   const amavasya = (nearDays) => tithiEnd(30, nearDays);
   const purnima = (nearDays) => tithiEnd(15, nearDays);
 
+  /** SS 2.47-2.49: true motions of the Sun and Moon, in arcminutes per turn of the star-wheel. The kendra's motion
+   *  × the tabular sine-difference of its step (bhogya-khaṇḍa) ÷ 225 × the epicycle ÷ 360, added from Karka (kendra
+   *  90°…270°), subtracted from Makara. With the Mādhava sine the slope is the polynomial's own derivative. */
+  function gati(tau) {
+    const perTurn = (rev) => Q(rev * ARCMIN, RISINGS);                 // mean motion: R·21600′ in a yuga of RISINGS turns
+    const apSun = Q(SUN_APOGEE_KALPA * SUN_REVS * ARCMIN, KALPA_YEARS * RISINGS);
+    const one = (rev, apRate, mean, ucca, pair) => {
+      const kendra = modQ(sub(ucca, mean), ARCMIN), bh = bhujaQ(kendra), kRate = sub(apRate, perTurn(rev));
+      let slope;                                                        // d(jyā)/d(arc) at the bhuja
+      if (tier === "madhava") {
+        const h = Q(1n, SP_PER_ARCMIN);                                 // one arc-spanda: a chord slope, exact
+        slope = div(sub(SINE.jya(add(bh, h)), SINE.jya(bh)), h);
+      } else {
+        let i = floor(div(bh, Q(225n))); if (i > 23n) i = 23n;
+        slope = Q(JYA[Number(i) + 1] - JYA[Number(i)], 225n);           // 2.48: dorjyāntara ÷ 225
+      }
+      const bj = SINE.jya(bh), p = sub(Q(...pair[0]), div(mul(sub(Q(...pair[0]), Q(...pair[1])), bj), SINE.R));
+      const mag = mul(mul(slope, p), div(kRate[0] < 0n ? sub(Q(0n), kRate) : kRate, Q(360n)));   // 2.49: × paridhi ÷ 360
+      const k = floor(kendra), fromKarka = k >= 5400n && k < 16200n;
+      return add(perTurn(rev), fromKarka ? mag : sub(Q(0n), mag));
+    };
+    const sunM = meanArcmin(REV.sun, tau), moonM = meanArcmin(REV.moon, tau);
+    return {
+      sun: one(REV.sun, apSun, sunM, sunApogeeArcmin(tau), PAIR.sun),
+      moon: one(REV.moon, perTurn(REV.moonApogee), moonM, meanArcmin(REV.moonApogee, tau), PAIR.moon),
+    };
+  }
+
   /** SS 4.8: from a first estimate, correct the time by the remaining elongation over the rate of elongation, again and
-   *  again, until the correction is under a spanda; then the integer spanda reached. */
-  function parvaByIteration(index, startDays) {
-    const edge = Q(BigInt(index % 30) * 720n);
+   *  again, until the correction is under a spanda; then the integer spanda reached. The rate is the elongation gained
+   *  over the next turn (default) or the text's true motions of 2.47-2.49 ({ rate: "text" }). */
+  function parvaByIteration(index, startDays, opts) {
+    const edge = Q(BigInt(index % 30) * 720n), textRate = opts && opts.rate === "text";
     let tau = tauOfDays(startDays), steps = 0;
     for (; steps < 20; steps++) {
-      const d0 = past("tithi", tau, edge), d1 = past("tithi", tau + SPT, edge);
-      const rate = sub(d1, d0);                                           // arcminutes of elongation in one turn
+      const d0 = past("tithi", tau, edge);
+      let rate;                                                           // arcminutes of elongation in one turn
+      if (textRate) { const g = gati(tau); rate = sub(g.moon, g.sun); }
+      else rate = sub(past("tithi", tau + SPT, edge), d0);
       const dt = floor(div(mul(sub(Q(0n), d0), Q(SPT)), rate));
       tau += dt;
       if (dt >= -1n && dt <= 1n) break;
@@ -163,5 +237,8 @@
   }
 
   return Object.freeze({ SPT, N, CELLS, Q, add, sub, mul, div, cmp, floor, toNum, meanArcmin, sunApogeeArcmin, jyaQ, arcQ, mandaQ, places,
-    limbs, past, firstAtEdge, tauOfDays, daysOfTau, turnClock, tithiEnd, amavasya, purnima, parvaByIteration });
+    limbs, past, firstAtEdge, tauOfDays, daysOfTau, turnClock, tithiEnd, amavasya, purnima, parvaByIteration, gati,
+    sine: tier, MADHAVA_R, MADHAVA_C, madhavaJya, madhavaArc, withSine: build });
+  }
+  return build("table");
 });

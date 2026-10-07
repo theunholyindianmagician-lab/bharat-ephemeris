@@ -68,3 +68,53 @@ test('the turn\'s own clock: 108 pādas of the turn, 60 ghaṭīs, and the spand
   const d = SG.turnClock(SG.SPT - 1n);
   assert.equal(d.padaOfTurn, 108); assert.equal(d.ghati, 59); assert.equal(d.vinadi, 59); assert.equal(d.prana, 5); assert.equal(d.spanda, 15187499);
 });
+
+test('Mādhava\'s sine: the five Kaṭapayādi coefficients give the quadrant\'s sine EXACTLY equal to his radius, to the third', () => {
+  const M = SG.withSine('madhava');
+  const [c1, c2, c3, c4, c5] = M.MADHAVA_C;
+  assert.equal(5400n * 3600n - c1 + c2 - c3 + c4 - c5, 12375888n);           // in thirds (‴)
+  assert.equal(3437n * 3600n + 44n * 60n + 48n, 12375888n);                   // 3437′44″48‴
+  assert.deepEqual(M.madhavaJya(M.Q(5400n)), M.MADHAVA_R);
+  assert.deepEqual(M.madhavaJya(M.Q(0n)), M.Q(0n));
+  // against the sine itself on his radius: the series' truncation and the coefficients' thirds, < 1/10000 of a minute
+  const R = 12375888 / 3600;
+  for (let d = 0; d <= 90; d += 3.75) {
+    const v = M.toNum(M.madhavaJya(M.Q(BigInt(Math.round(d * 60 * 1e6)), 1000000n)));
+    assert.ok(Math.abs(v - R * Math.sin(d * Math.PI / 180)) < 1e-4, `${d}°: ${v}`);
+  }
+  // the arc on the lattice inverts it: at a lattice arc, the first arc-spanda reaching its sine is that arc
+  for (const m of [1n, 225n * 15187500n + 7n, 1800n * 15187500n, 5399n * 15187500n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 15187500n))), M.Q(m, 15187500n));
+});
+
+test('2026 with Mādhava\'s sine: exact to the spanda, within half a minute of the table, and 2.47-2.49\'s rate converges faster', () => {
+  const M = SG.withSine('madhava');
+  const t0 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
+  const secPerTau = SG.toNum(SG.daysOfTau(1000000000000n)) / 1e12 * 86400;
+  let t = t0, n = 0, maxSec = 0;
+  while (t < t0 + 365) {
+    const fl = P.syzygyNear(t, 0, +1);
+    const a = SG.tithiEnd(30, fl), b = M.tithiEnd(30, fl);
+    assert.equal(M.limbs(b - 1n).tithi, 30); assert.equal(M.limbs(b).tithi, 1);
+    maxSec = Math.max(maxSec, Math.abs(Number(b - a)) * secPerTau);
+    const d = SG.parvaByIteration(30, fl - 0.4), x = SG.parvaByIteration(30, fl - 0.4, { rate: 'text' });
+    assert.equal(x.tau, a, 'the text\'s rate lands on the same spanda');
+    assert.ok(x.steps <= d.steps && x.steps <= 4, `steps: text ${x.steps}, difference ${d.steps}`);
+    assert.equal(M.parvaByIteration(30, fl - 0.4, { rate: 'text' }).tau, b);
+    n++; t = fl + 20;
+  }
+  assert.ok(n >= 12);
+  assert.ok(maxSec > 5 && maxSec < 40, `the two sines differ by up to ${maxSec.toFixed(1)} s`);
+});
+
+test('SS 2.48: within a step the tabular difference ÷ 225 is the exact slope of the interpolated sine; 2.49\'s signs', () => {
+  for (const m of [100n, 1000n, 3000n, 5300n]) {
+    const i = m / 225n, h = SG.Q(1n, 1000n);
+    const slope = SG.div(SG.sub(SG.jyaQ(SG.add(SG.Q(m), h)), SG.jyaQ(SG.Q(m))), h);
+    assert.deepEqual(slope, SG.Q(BigInt(S.JYA[Number(i) + 1] - S.JYA[Number(i)]), 225n));
+  }
+  // the Moon's true motion swings about its mean by the epicycle: fastest near perigee, slowest near apogee
+  const mean = 57753336 * 21600 / 1582237828;
+  const g = []; for (let k = 0; k < 30; k++) g.push(SG.toNum(SG.gati(2000000000000000000n + BigInt(k) * 328050000000n).moon));
+  assert.ok(Math.min(...g) < mean && Math.max(...g) > mean);
+  assert.ok(Math.max(...g) - Math.min(...g) > 100 && Math.max(...g) - Math.min(...g) < 220, 'about 2 × 32/360 × 790′ × the kendra rate');
+});

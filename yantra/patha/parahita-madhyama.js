@@ -4,7 +4,8 @@
  *
  * Parameters and where each is attested:
  *   • 4,320,000 Sun, 57,753,336 Moon revolutions in a yuga, and 1,582,237,500 rotations —
- *     Āryabhaṭīya, Gītikāpāda 3 (editions/aryabhata-full-edition.html:67). Civil days = rotations − Sun
+ *     Āryabhaṭīya, Gītikāpāda 3: the words khyughṛ, cayagiyiṅśuchlṛ, ṅiśibuṇḷṣkhṛ, decoded by Āryabhaṭa's own
+ *     letter-numerals (katapayadi.js decodeAryabhata; granthas.test.js). Civil days = rotations − Sun
  *     revolutions = 1,577,917,500 [theorem on those two printed numbers].
  *   • 488,219 apogee, 232,226 node (retrograde) — Gītikāpāda 3 as printed in the standard editions, NOT in any
  *     local edition. They are certified here only by parahita-madhyama.test.js: the Kali start lies at ¾ of the yuga,

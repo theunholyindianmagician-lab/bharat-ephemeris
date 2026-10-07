@@ -282,16 +282,25 @@ function evalRhs(y, gm, dydt, options = {}) {
     if (r2 > 0) {
       const r = Math.sqrt(r2);
 
-      // 2PN
-      const factor2pn = (3.0 * gmSun * gmSun) / (C4 * r2 * r2);
-      acc[i3]     -= factor2pn * (rx / r);
-      acc[i3 + 1] -= factor2pn * (ry / r);
-      acc[i3 + 2] -= factor2pn * (rz / r);
-
-      // Lense-Thirring
+      // Lense-Thirring and 2PN both need the velocity relative to the Sun
       const vx = vel[i][0] - vel[0][0];
       const vy = vel[i][1] - vel[0][1];
       const vz = vel[i][2] - vel[0][2];
+
+      // 2PN, test body about the Sun, Schwarzschild in HARMONIC coordinates (the gauge of the EIH block above):
+      //   a_2PN = −(GM/c⁴r²)[(9(GM/r)² − 2(GM/r)ṙ²) n̂ + 2(GM/r) ṙ v]
+      // For a body at rest this is −9(GM)³/(c⁴r⁴) n̂ — attraction — the r⁻⁴ term of the exact static acceleration
+      // −(GM/r²)(1 − 4GM/c²r + 9(GM/c²r)² …) with r = R − GM/c². (2026-10-07: replaces ∓3(GM)²/(c⁴r⁴), whose sign
+      // differed between the engine's copy and this one and whose dimension was not an acceleration;
+      // checked against the exact geodesic in pn2-schwarzschild.test.js.)
+      {
+        const rdot = (rx * vx + ry * vy + rz * vz) / r, mr = gmSun / r;
+        const A2 = 9.0 * mr * mr - 2.0 * mr * rdot * rdot, B2 = 2.0 * mr * rdot;
+        const f2 = -gmSun / (C4 * r2);
+        acc[i3]     += f2 * (A2 * rx / r + B2 * vx);
+        acc[i3 + 1] += f2 * (A2 * ry / r + B2 * vy);
+        acc[i3 + 2] += f2 * (A2 * rz / r + B2 * vz);
+      }
 
       const r_dot_S = rx * S_SUN_VEC[0] + ry * S_SUN_VEC[1] + rz * S_SUN_VEC[2];
       const v_cross_r = [vy * rz - vz * ry, vz * rx - vx * rz, vx * ry - vy * rx];

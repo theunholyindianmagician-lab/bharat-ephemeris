@@ -12,12 +12,12 @@
  },
  "fitted": {
   "initialOsculating": {
-   "aAU": 0.0025607028474349657,
-   "e": 0.033143858871840945,
-   "iDeg": 4.7020640219769225,
-   "nodeDeg": 308.81651483496785,
-   "perigeeDeg": 439.5527833033014,
-   "meanLongitudeDeg": 118.03416788941955
+   "aAU": 0.002560702847487629,
+   "e": 0.03314385888455087,
+   "iDeg": 4.702064021942627,
+   "nodeDeg": 308.8165148354677,
+   "perigeeDeg": 439.5527833216107,
+   "meanLongitudeDeg": 118.03416777498859
   },
   "meanEccentricity": 0.055982,
   "meanInclinationDeg": 4.683184,
@@ -72,7 +72,7 @@
  },
  "tidalCheck": {
   "span_years": 74.4,
-  "ndotRecoveredArcsecPerCy2": -26.418,
+  "ndotRecoveredArcsecPerCy2": -26.426,
   "ndotInTheLawArcsecPerCy2": -25.858
  },
  "impliedByTheTextsApogeeRate": {
