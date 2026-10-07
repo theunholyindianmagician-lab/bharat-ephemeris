@@ -71,3 +71,23 @@ test('verses whose Sanskrit does not state the formula shown carry an "unverifie
   const flags = [['madhava-full-edition.html', '१.२'], ['brahmagupta-full-edition.html', '१८.३०-३२'], ['brahmagupta-full-edition.html', '१८.६४-६५'], ['bhaskara-full-edition.html', '१.१'], ['bhaskara-full-edition.html', '२.१']];
   for (const [f, v] of flags) assert.match(verse(read(f), v), /अप्रमाणित: [^<]*Unverified/, `${f} ${v}`);
 });
+
+test('[text] Mādhava\'s paridhi verse (bhūtasaṃkhyā, math-core.js): its word values against the Sūrya-Siddhānta\'s own verse words — six attested with these values, two by synonym, three not in the corpus; the circumference integer and π from them', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'math-core.js'), 'utf8');
+  const block = src.slice(src.indexOf('const MADHAVA_PARIDHI_VERSE'), src.indexOf('diameterWords:', src.indexOf('const MADHAVA_PARIDHI_VERSE')));
+  const words = [...block.matchAll(/iast: "([^"]+)", value: (\d+)/g)].map((m) => ({ w: m[1], v: Number(m[2]) }));
+  assert.equal(words.length, 11);
+  const numbers = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'surya-siddhanta', 'numbers.json'), 'utf8'));
+  const lex = require('./samskara.js').lexiconFromVerses(numbers);                 // digit → the SS's own words for it
+  const valueIn = (w) => lex.flatMap((list, d) => (list.includes(w) ? [d] : []));
+  const attested = { netra: 2, gaja: 8, hutāśana: 3, guṇa: 3, veda: 4 };
+  for (const [w, v] of Object.entries(attested)) assert.ok(valueIn(w).includes(v), `${w} = ${v} in the SS's words`);
+  assert.ok(valueIn('nava').includes(9));
+  for (const { w, v } of words) if (attested[w] !== undefined) assert.equal(v, attested[w], w);
+  for (const syn of ['sarpa', 'bhujaṅga', 'kuñjara']) assert.ok(valueIn(syn).includes(8), `${syn} = 8: ahi and vāraṇa by synonym`);
+  for (const w of ['vibudha', 'bha', 'bāhavaḥ']) assert.deepEqual(valueIn(w), [], `${w}: not in the SS corpus`);
+  const C = BigInt(words.map((x) => String(x.v)).reverse().join(''));                // aṅkānāṃ vāmato gatiḥ
+  assert.equal(C, 2827433388233n);
+  const q = C * 10n ** 12n / (9n * 10n ** 11n);                                        // 3.141592653592…
+  assert.equal(q, 3141592653592n);
+});

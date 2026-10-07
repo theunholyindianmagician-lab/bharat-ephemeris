@@ -65,6 +65,14 @@ def corrections(C):
     p6 = C['panini']['chapters'][5]
     p6['nameEn'] = 'The Codecs: Kaṭapayādi Alphanumeric Cipher & the π-verse'
     p6['verseRange'] = 'Kaṭapayādi matrix · the π-verse (31 digits agree with π)'
+    # the π-verse (गोपीभाग्यमधुव्रात…): its attribution to Mādhava is traditional (no text here documents it), and its 32 decoded digits
+    # agree with π in the first 31 only: the 32nd is 2 where π has 5 (π/10 − Σ dᵢ·10⁻ⁱ ≈ 3.03 × 10⁻³²)
+    # (the overview is set once, by the 2026-10-06 block below)
+    for sl in p6['slokas']:
+        # ASCII 'Pi': the reader renders meter tags with text-transform: uppercase, which would turn π into Π
+        sl['meter'] = re.sub(r"Madhava's Pi Shloka|the traditional π-verse", 'the traditional Pi-verse', sl['meter'])
+    p6['formula']['latex'] = ('\\sum_{i=1}^{32} d_i \\cdot 10^{-i} = 0.31415926535897932384626433832792, '
+                              '\\quad \\frac{\\pi}{10} - \\sum_{i=1}^{32} d_i \\cdot 10^{-i} \\approx 3.03 \\times 10^{-32}')
     p6['codeOutput'] = p6['codeOutput'].replace("'dh','v','t']) → '31415946'", "'dh','r','t']) → '31415926'")
     if 'व्रा → r' not in p6['codeOutput']:
         p6['codeOutput'] = p6['codeOutput'].replace('\nComputed by executing', '\n(गोपीभाग्यमधुव्रात: in a conjunct only the last consonant counts, so व्रा → r = 2; the full verse gives 32 digits of which the first 31 agree with π)\nComputed by executing')
@@ -76,13 +84,16 @@ def corrections(C):
     # and a wrong anvaya (ṇa = 0; it is 5, na = 0). Replaced by the attested Sadratnamālā verse
     # (Śaṅkaravarman, 1819) and the provenance of the π-verse stated (Bhāratī Kṛṣṇa Tīrtha, 1965).
     p6['overview'] = ('The crowning alphanumeric cipher of Indian mathematics (कटपयादि). Four series — ka, ṭa, pa, ya — carry the digits 1–9 '
-                      '(ञ, न and a standalone vowel = 0); in a conjunct only the last consonant counts; numbers are read right to left. '
+                      '(ञ, न and a standalone vowel = 0); in a conjunct only the last consonant counts; a number is read right to left '
+                      '(aṅkānāṃ vāmato gatiḥ: the first word is the units). The π-verse is a digit-string, not a number, and is read left to right: '
+                      'read right to left it does not give π. '
                       'Attested from Haridatta\'s Parahita (683 CE); defined in the Sadratnamālā (1819). The famous π-verse decodes to 32 digits of which the first 31 '
-                      'agree with π; its earliest attested source is Bhāratī Kṛṣṇa Tīrtha\'s Vedic Mathematics (1965), not Mādhava and not an ancient text.')
+                      'agree with π (the 32nd is 2 where π has 5). The earliest source known here is Bhāratī Kṛṣṇa Tīrtha\'s Vedic Mathematics (1965); '
+                      'no older text documents it, and none documents Mādhava as its author.')
     sl6 = p6['slokas'][0]
     sl6['deva'] = 'नञावचश्च शून्यानि संख्याः कटपयादयः ।\nमिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥\nगोपीभाग्यमधुव्रातः शृङ्गशोदधिसन्धिगः ।\nखलजीवितखाताव गलहालारसंधरः ॥'
     sl6['translit'] = 'nañāvacaśca śūnyāni saṃkhyāḥ kaṭapayādayaḥ |\nmiśre tūpāntyahal saṃkhyā na ca cintyo halasvaraḥ ||\ngopībhāgyamadhuvrātaḥ śṛṅgaśodadhisandhigaḥ |\nkhalajīvitakhātāva galahālārasaṃdharaḥ ||'
-    sl6['meter'] = 'अनुष्टुभ् छन्दः (Sadratnamālā का नियम-श्लोक, शङ्करवर्मन् 1819 · गोपीभाग्य π-श्लोक, भारती कृष्ण तीर्थ 1965)'
+    sl6['meter'] = 'अनुष्टुभ् छन्दः (Sadratnamālā का नियम-श्लोक, शङ्करवर्मन् 1819 · गोपीभाग्य Pi-verse, भारती कृष्ण तीर्थ 1965)'  # ASCII 'Pi': the reader upper-cases meter tags (π → Π)
     sl6['anvaya'] = [
         {'sa': 'नञावचश्च शून्यानि', 'en': 'na, ña and a standalone vowel count 0'},
         {'sa': 'संख्याः कटपयादयः', 'en': 'the digits are the series beginning ka, ṭa, pa, ya: क–झ = 1–9 (ञ = 0); ट–ध = 1–9 (ण = 5, न = 0); प–म = 1–5; य–ह = 1–8 (ळ = 9 in Kerala usage)'},
