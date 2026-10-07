@@ -57,12 +57,14 @@
  * optional palabha); the meridian is placed from mean time as panchanga.js does. Motions are arcminutes per civil day,
  * so the text's nāḍīs here are sixtieths of the civil day; the clock "ghaṭī after sunrise" is in nāḍīs of the turn
  * (3.46-3.48). This is the text's eclipse, not the sky's: how far it is from the sky is for the vedha to say.
+ * withSine("madhava"): the same with Mādhava's sine (sphuta.js, on R = 3438) in place of the table; measured in
+ * ss-madhava.test.js. The default is the text's table.
  * Browser: window.SSGrahana (needs Sphuta, SpandaGanita, SSUdaya, KalaDvara); node: module.exports.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./spanda-ganita.js"), require("./ss-udaya.js"), require("./kala-dvara.js"));
   else root.SSGrahana = factory(root.Sphuta, root.SpandaGanita, root.SSUdaya, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, G, U, K) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssGrahana(S, G, U, K) {
   "use strict";
   const R = S.R, PARAMA = U.PARAMA;                              // 3438; 1397 (2.28)
   const M = K.mana("surya");
@@ -465,5 +467,5 @@
   return Object.freeze({ TEXT, MEAN, NATI_RULES, ANGULA_READINGS, TURN_DAYS,
     bhukti, bhuktiAtTau, discs, discsFrom, moonLatitude, channa, sambhava, ardhas, parvaNear, siteOf, meridianAsus,
     parallaxAt, lambanaAt, natiAt, harijantara, lunarEclipse, solarEclipse, grasaAt, timeForGrasa, valanaAt, angulaAt,
-    eclipsesBetween, clock });
+    eclipsesBetween, clock, sine: S.sine || "table", withSine: (name) => ssGrahana(S.withSine(name), G.withSine(name), U.withSine(name), K) });
 });

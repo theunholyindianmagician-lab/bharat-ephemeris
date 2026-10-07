@@ -55,12 +55,14 @@
  * Floats on the text's table (the mean places are exact residues in BigInt, then floated); no spherical trigonometry;
  * the only root taken is 2.41's "mūlam". Every longitude is sidereal from the text's Meṣa 0°; the ayanāṃśa (3.9-3.10)
  * enters only where the text needs a declination (7.8-7.10). How close this is to the sky is for the owner's vedha.
+ * withSine("madhava"): the same with Mādhava's sine (sphuta.js, on R = 3438) in place of the table; measured in
+ * ss-madhava.test.js. The default is the text's table.
  * Browser: window.SSGraha (needs Sphuta, SSUdaya); node: module.exports.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./ss-udaya.js"));
   else root.SSGraha = factory(root.Sphuta, root.SSUdaya);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, U) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssGraha(S, U) {
   "use strict";
   const R = S.R, SPD = S.SPD, YUGA = S.YUGA_DAYS;
   const YUGA_N = Number(YUGA);
@@ -178,10 +180,10 @@
   }
 
   // ── true daily motion (2.47-2.51) ────────────────────────────────────────────────────────────────────────
-  /** 2.48: the tabular sine-difference of the 225′ step holding the bhuja of a kendra. */
+  /** 2.48: the tabular sine-difference of the 225′ step holding the bhuja of a kendra (with Mādhava's sine, 225 × its
+   *  derivative there). */
   function dorjyantara(kendra) {
-    const b = S.bhuja(kendra).bhuja * 60, i = Math.min(Math.floor(b / 225), 23);
-    return S.JYA[i + 1] - S.JYA[i];
+    return S.sineSlope(S.bhuja(kendra).bhuja * 60) * 225;
   }
   /** 2.47-2.49: the manda-corrected motion from a mean motion `n` (minutes a day), the kendra's motion `nk`, a kendra
    *  and its epicycle: n ± |nk| × difference ÷ 225 × epicycle ÷ 360, + from Karka, − from Makara. */
@@ -408,5 +410,6 @@
   return Object.freeze({ R, NAMES, PLANETS, YEARS_GONE, KALPA_YEARS, MOON_ORBIT_YOJANA_PER_ARCMIN,
     yugaDeg, kalpaDeg, meanPlaces, motions, synodicDays, paridhiAt, manda, sighra, fourSteps, truePlace, truePlaces, sunEquation,
     dorjyantara, mandaMotion, trueMotion, placeMotion, houseFromSighrocca, stations, retrogradeSpans,
-    moonState, bodyState, yutiInterval, yutiNear, conjunctions, diameter, yuddha, drkkarma, meridianAsus, yutiDrk });
+    moonState, bodyState, yutiInterval, yutiNear, conjunctions, diameter, yuddha, drkkarma, meridianAsus, yutiDrk,
+    sine: S.sine || "table", withSine: (name) => ssGraha(S.withSine(name), U.withSine(name)) });
 });

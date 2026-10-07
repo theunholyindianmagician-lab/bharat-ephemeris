@@ -25,12 +25,13 @@
  * half-day and the rest". Rising times are asus of the star-wheel's turn (21,600 to a turn; a ghaṭī is 360).
  * The text interpolates linearly within a sign (3.46, 3.48); that is the text's lagna, not the sphere's. How far it is from
  * the sphere is measured in ss-udaya.test.js. Requires sphuta.js (the table) only.
+ * withSine("madhava"): the same with sphuta.js's Mādhava sine on R = 3438 in place of the table.
  * Browser: window.SSUdaya (needs Sphuta); node: module.exports.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"));
   else root.SSUdaya = factory(root.Sphuta);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssUdaya(S) {
   "use strict";
   const R = S.R, PARAMA = 1397;                                   // 2.28
   const TURN = 21600, QUARTER = 5400, GHATI = 360, KALAMSA = 60, DARSHANA_KALAMSA = 12;
@@ -97,12 +98,17 @@
     while (rest >= rs[i]) { rest -= rs[i]; i = (i + 1) % 12; }                    // 3.47
     return 30 * i + rest * 30 / rs[i];                                             // 3.48
   }
-  /** The asus since the Sun rose, from the meridian: the Sun's hour angle (meridian − Sun, in Laṅkā asus) + its half-day. */
+  /** The asus since the Sun rose, from the meridian: the Sun's hour angle (meridian − Sun) + its half-day. The Sun's
+   *  right ascension by 3.42 at its own point (default), or with opts.ascension "linear" by the Laṅkā risings in
+   *  proportion within the sign (3.46's way). */
   function sinceSunrise(sunTrop, meridianAsus, palabha, opts) {
-    return mod(meridianAsus - ascension(sunTrop, risings(0, opts)) + halfDay(sunTrop, palabha), TURN);
+    const ra = opts && opts.ascension === "linear" ? ascension(sunTrop, risings(0, opts)) : rightAscension(sunTrop);
+    return mod(meridianAsus - ra + halfDay(sunTrop, palabha), TURN);
   }
-  /** The lagna from the meridian's asus (its right ascension × 60): 3.46-3.48 after `sinceSunrise`. */
-  const lagnaFromMeridian = (sunTrop, meridianAsus, palabha, opts) => lagna(sunTrop, sinceSunrise(sunTrop, meridianAsus, palabha, opts), risings(palabha, opts));
+  /** The lagna from the meridian's asus (its right ascension × 60): 3.46-3.48 after `sinceSunrise`, the Sun placed the
+   *  same linear way so that at sunrise the lagna is the Sun. */
+  const lagnaFromMeridian = (sunTrop, meridianAsus, palabha, opts) =>
+    lagna(sunTrop, sinceSunrise(sunTrop, meridianAsus, palabha, { ...opts, ascension: "linear" }), risings(palabha, opts));
   /** 3.49: the madhya-lagna (tropical) from the meridian's asus. */
   const madhyaLagna = (meridianAsus, opts) => longitudeOfAscension(meridianAsus, risings(0, opts));
 
@@ -197,5 +203,6 @@
 
   return Object.freeze({ R, PARAMA, TURN, QUARTER, GHATI, KALAMSA, DARSHANA_KALAMSA, krantiJya, kranti, dyujya, palabhaOf, caraAsus, halfDay,
     lankaRisings, risings, ascension, longitudeOfAscension, intervalAsus, kalamsa, lagna, sinceSunrise, lagnaFromMeridian, madhyaLagna,
-    drkkarma, moonAfterSunset, lagnaOwn, madhyaLagnaOwn, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn });
+    drkkarma, moonAfterSunset, lagnaOwn, madhyaLagnaOwn, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn,
+    sine: S.sine || "table", withSine: (name) => ssUdaya(S.withSine(name)) });
 });

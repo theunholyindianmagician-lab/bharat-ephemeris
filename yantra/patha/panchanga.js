@@ -17,9 +17,11 @@
  * inequality that comes from the obliquity.
  * Times are days since the Kali epoch, midnight at Laṅkā (the SS ahargaṇa); a site is { latitude, deshantara } in degrees,
  * deśāntara east of the Laṅkā–Ujjayinī meridian positive. Names other than the text's are marked in NAMES_SOURCE.
- * Lagna: by the sphere (default); by the text ({ lagna: "text" }: each point's own rising, 3.42 at the point and the cara
- * of its declination, 2.61-2.63 — within 0.29° of the sphere); or by 3.46-3.48 as worded ({ lagna: "text-linear" }:
- * the rising-times in proportion within a sign — within 1.1° at Ujjayinī).
+ * Lagna (default "madhava"): each point's own rising, 3.42 at the point and the cara of its declination (2.61-2.63),
+ * with Mādhava's sine on R = 3438 — the sphere's ascendant to 0.05″ with the text's obliquity, and no trigonometry
+ * (ss-madhava.test.js); { lagna: "text" } the same rule by the SS table (within 0.29°); { lagna: "text-linear" } 3.46-3.48
+ * as worded, in proportion within a sign (within 1.1° at Ujjayinī); { lagna: "sphere" } (or any opts.epsilon) the
+ * sphere's formula.
  * Browser: window.Panchanga (needs window.Sphuta, window.Dhruva, window.KalaDvara; window.SSUdaya for the text's lagna);
  * node: module.exports.
  */
@@ -187,23 +189,29 @@
       sankrantis: sank };
   }
 
+  const LAGNAS = Object.freeze(["madhava", "text", "text-linear", "sphere"]);
+  let UMcache = null;
+  const UM = () => UMcache || (UMcache = U.withSine("madhava"));
   /** Sidereal rising sign (lagna) at t: the ecliptic point on the eastern horizon, found on the turn about the dhruva —
-   *  by the sphere, or with { lagna: "text" } by SS 3.42-3.48 (rising-times from 1397 and the palabhā, linear within a
-   *  sign; site.palabha if the owner measured it, else from the latitude by the table). */
+   *  by SS 3.42 at the point with 2.61-2.63 (Mādhava's sine by default, the table with "text"), by 3.42-3.48 as worded
+   *  ("text-linear"), or by the sphere ("sphere", or any opts.epsilon); site.palabha if the owner measured it, else from
+   *  the latitude by the same sine. */
   function lagnaAt(t, site, opts) {
     checkSite(site);
     const p = placesAt(t), A = ayanamshaAt(t, opts), e = epsOf(opts) * D2R, phi = site.latitude * D2R;
     const localFrac = mod(t + site.deshantara / 360, 1);
     const ramcDeg = mod(p.mean.sun + A + 360 * localFrac - 180, 360), ramc = ramcDeg * D2R;   // right ascension of the meridian
     let asc;
-    const how = opts && opts.lagna;
-    if (how === "text" || how === "text-linear") {
+    const how = (opts && opts.lagna) || (opts && typeof opts.epsilon === "number" ? "sphere" : (U ? "madhava" : "sphere"));
+    if (!LAGNAS.includes(how)) throw new RangeError("panchanga: lagna is one of " + LAGNAS.join(", "));
+    if (how !== "sphere") {
       if (!U) throw new Error("panchanga: the text's lagna needs ss-udaya.js");
-      const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude);
-      asc = how === "text" ? U.lagnaOwn(ramcDeg * 60, pb) : U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts);
+      const UU = how === "madhava" ? UM() : U;
+      const pb = typeof site.palabha === "number" ? site.palabha : UU.palabhaOf(site.latitude);
+      asc = how === "text-linear" ? U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts) : UU.lagnaOwn(ramcDeg * 60, pb);
     } else asc = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e))) * R2D;
     const sid = mod(asc - A, 360);
-    const method = opts && opts.lagna === "text" ? "SS 3.42 at the point with 2.61-2.63" : opts && opts.lagna === "text-linear" ? "SS 3.42-3.48" : "sphere";
+    const method = { madhava: "SS 3.42 at the point with 2.61-2.63, Mādhava's sine", text: "SS 3.42 at the point with 2.61-2.63", "text-linear": "SS 3.42-3.48", sphere: "sphere" }[how];
     return { longitude: sid, rashi: RASHI[Math.floor(sid / 30)], index: Math.floor(sid / 30), method };
   }
 

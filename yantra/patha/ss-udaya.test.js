@@ -152,3 +152,19 @@ test('each body\'s own horizon (2.58, 2.61-2.63, 3.42 at the point): within 0.55
   const st = { sun: 230, moon: 245, moonLatArcmin: 200, sunBhukti: 60, moonBhukti: 790, palabha: pb };
   assert.equal(U.moonAfterSunset(st).drk, 'own'); assert.equal(U.moonAfterSunset(st, { drk: 'aksa' }).drk, 'aksa');
 });
+
+test('[MEASURED] the Sun\'s right ascension for the sunrise clock against the sphere: 3.42 at its own point rms 3.6 asus (19 at worst, the table\'s kink near 90°), the Laṅkā risings in proportion within a sign rms 12 (23 at worst); with Mādhava\'s sine the own point is exact — own point the default, the proportion kept as "linear"', () => {
+  const UM = U.withSine('madhava');
+  let own = 0, lin = 0, mad = 0, so = 0, sl = 0, n = 0;
+  for (let l = 0; l < 360; l += 0.25) {
+    const ra = mod(Math.atan2(Math.sin(l * D2R) * Math.cos(EPS), Math.cos(l * D2R)) * R2D, 360) * 60;
+    const d = (v) => Math.abs(mod(v - ra + 10800, 21600) - 10800);
+    const a = d(U.rightAscension(l)), b = d(U.ascension(l, U.risings(0)));
+    own = Math.max(own, a); lin = Math.max(lin, b); mad = Math.max(mad, d(UM.rightAscension(l))); so += a * a; sl += b * b; n++;
+  }
+  assert.ok(Math.sqrt(so / n) < 4 && Math.sqrt(sl / n) > 11 && own < lin && lin < 25, `own ${own} rms ${Math.sqrt(so / n)}, linear ${lin} rms ${Math.sqrt(sl / n)}`);
+  assert.ok(mad < 1e-3, `Mādhava ${mad}`);
+  const a = U.sinceSunrise(45, 3000, 5), b = U.sinceSunrise(45, 3000, 5, { ascension: 'linear' });
+  assert.ok(Math.abs(a - (3000 - U.rightAscension(45) + U.halfDay(45, 5))) < 1e-9 && Math.abs(b - (3000 - U.ascension(45, U.risings(0)) + U.halfDay(45, 5))) < 1e-9);
+  assert.ok(Math.abs(U.lagnaFromMeridian(45, U.ascension(45, U.risings(0)) - U.halfDay(45, 5), 5) - 45) < 1e-9, '3.46-3.48 keeps its own Sun: at sunrise the lagna is the Sun');
+});

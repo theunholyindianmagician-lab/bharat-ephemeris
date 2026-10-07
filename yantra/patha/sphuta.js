@@ -16,6 +16,8 @@
  *   3.9-3.10   ayanāṃśa: 600 librations a yuga; three-tenths of the bhuja of that arc, in degrees.
  * Only this tier's arithmetic is reproduced here; the Moon has the text's single equation and no second one. That is the
  * text's Moon, not the sky's: its distance from the sky is what the owner's vedha will measure. No imports.
+ * withSine("madhava") gives the same module with Mādhava's sine carried to R = 3438 in place of the table (the default
+ * stays the text's table); `sineSlope` is 2.48's tabular difference ÷ 225, or the polynomial's derivative.
  * Browser: window.Sphuta; node: module.exports.
  */
 (function (root, factory) {
@@ -23,6 +25,8 @@
   else root.Sphuta = factory();
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
+  return build("table");
+  function build(SINE_NAME) {
   const SPD = 328050000000n;                     // spandas per civil day
   const YUGA_DAYS = 1577917828n;                 // SS 1.37
   const Q_NUM = 1811n, Q_DEN = 4n;               // 452¾ yugas elapsed at the Kali start (1.45-1.47)
@@ -67,18 +71,65 @@
 
   // ── the sine table, as the text uses it ──────────────────────────────────────────────────────────
   /** 2.31-2.32: R-sine of an arc of 0…5400 minutes by the table and linear interpolation. */
-  function jyaOfArcmin(m) {
-    if (!(m >= 0 && m <= 5400)) throw new RangeError("sphuta: jyā is tabulated for 0…90°");
+  function tableJya(m) {
     const i = Math.min(Math.floor(m / 225), 23);
     return JYA[i] + (m - 225 * i) * (JYA[i + 1] - JYA[i]) / 225;
   }
   /** 2.33: arc in minutes of an R-sine 0…3438. */
-  function arcminOfJya(x) {
-    if (!(x >= 0 && x <= R)) throw new RangeError("sphuta: an R-sine lies in 0…3438");
+  function tableArc(x) {
     let i = 0;
     while (i < 23 && JYA[i + 1] <= x) i++;
     return 225 * i + (x - JYA[i]) * 225 / (JYA[i + 1] - JYA[i]);
   }
+  /** 2.48: the sine's rate (R-sine per minute) at an arc: the tabular difference of its 225′ step ÷ 225. */
+  const tableSlope = (m) => { const i = Math.min(Math.floor(m / 225), 23); return (JYA[i + 1] - JYA[i]) / 225; };
+
+  // ── Mādhava's sine, on the text's radius ─────────────────────────────────────────────────────────
+  // Rsin x = x − (x/q)³[c₁ − (x/q)²[c₂ − (x/q)²[c₃ − (x/q)²[c₄ − (x/q)² c₅]]]], q = 5400′, radius 3437′44″48‴; the
+  // coefficients are the Kaṭapayādi words nirviddhāṅganarendraruṅ, sarvārthaśīlasthira, kavīśanicaya, tunnabala, vidvān
+  // (katapayadi.test.js decodes them; spanda-ganita.js holds the same as exact rationals). Here it is carried to the text's
+  // R = 3438, so that 1397 (2.28) and every other R-sine of the text keep their radius; a sine → ratio → arc chain does
+  // not see the scale. Its arc is the polynomial's inverse (Newton's step on the polynomial, kept inside a bracket).
+  const MADHAVA_R = 3437 + 44 / 60 + 48 / 3600;
+  const MADHAVA_C = Object.freeze([2220 + 39 / 60 + 40 / 3600, 273 + 57 / 60 + 47 / 3600, 16 + 5 / 60 + 41 / 3600, 33 / 60 + 6 / 3600, 44 / 3600]);
+  const MS = R / MADHAVA_R;
+  function madhavaJya(m) {
+    const u = m / 5400, u2 = u * u, c = MADHAVA_C;
+    return (m - u2 * u * (c[0] - u2 * (c[1] - u2 * (c[2] - u2 * (c[3] - u2 * c[4]))))) * MS;
+  }
+  function madhavaSlope(m) {
+    const u = m / 5400, u2 = u * u, c = MADHAVA_C;
+    return (1 - u2 * (3 * c[0] - u2 * (5 * c[1] - u2 * (7 * c[2] - u2 * (9 * c[3] - u2 * 11 * c[4])))) / 5400) * MS;
+  }
+  function madhavaArc(x) {
+    let lo = 0, hi = 5400, m = tableArc(x);
+    for (let k = 0; k < 100; k++) {
+      const f = madhavaJya(m) - x;
+      if (f === 0) break;
+      if (f > 0) hi = m; else lo = m;
+      const d = madhavaSlope(m);
+      let next = d > 0 ? m - f / d : (lo + hi) / 2;
+      if (!(next > lo && next < hi)) next = (lo + hi) / 2;
+      if (Math.abs(next - m) < 1e-11) { m = next; break; }
+      m = next;
+    }
+    return m;
+  }
+  const SINES = Object.freeze(["table", "madhava"]);
+  if (!SINES.includes(SINE_NAME)) throw new RangeError("sphuta: the sine is one of " + SINES.join(", "));
+  const MADHAVA = SINE_NAME === "madhava";
+  /** R-sine of an arc of 0…5400 minutes: the table (2.31-2.32), or Mādhava's on R = 3438. */
+  function jyaOfArcmin(m) {
+    if (!(m >= 0 && m <= 5400)) throw new RangeError("sphuta: jyā is tabulated for 0…90°");
+    return MADHAVA ? madhavaJya(m) : tableJya(m);
+  }
+  /** The arc in minutes of an R-sine 0…3438 (2.33). */
+  function arcminOfJya(x) {
+    if (!(x >= 0 && x <= R)) throw new RangeError("sphuta: an R-sine lies in 0…3438");
+    return MADHAVA ? (x >= R ? 5400 : madhavaArc(x)) : tableArc(x);
+  }
+  /** The sine's rate at an arc of 0…5400 minutes (R-sine per minute): 2.48's tabular step, or the polynomial's derivative. */
+  function sineSlope(m) { return MADHAVA ? madhavaSlope(m) : tableSlope(m); }
   /** 2.29-2.30: the bhuja of an arc (degrees) and the sign of its sine. */
   function bhuja(deg) {
     const d = mod(deg, 360);
@@ -122,5 +173,7 @@
     return -b.sign * 0.3 * b.bhuja;
   }
 
-  return Object.freeze({ SPD, YUGA_DAYS, REV, JYA, PARIDHI, MOON_MAX_LATITUDE_ARCMIN, R, spandasOfDays, madhyama, jyaOfArcmin, arcminOfJya, bhuja, jya, mandaPhala, sphuta, sphutaAtDays, ayanamshaSS });
+  return Object.freeze({ SPD, YUGA_DAYS, REV, JYA, PARIDHI, MOON_MAX_LATITUDE_ARCMIN, R, spandasOfDays, madhyama, jyaOfArcmin, arcminOfJya, bhuja, jya, mandaPhala, sphuta, sphutaAtDays, ayanamshaSS,
+    sine: SINE_NAME, SINES, MADHAVA_R, MADHAVA_C, sineSlope, withSine: build });
+  }
 });
