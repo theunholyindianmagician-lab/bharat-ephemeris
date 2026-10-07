@@ -65,6 +65,18 @@ test('[MJ] Mādhava: R = 3437′44″48‴ and the first Rsine 224′50″22‴ 
   assert.ok(Math.abs(toMin(s1) - toMin(R) * Math.sin(3.75 * Math.PI / 180)) < 1 / 3600, 'Rsin 3.75° to the third');
 });
 
+test('[MJ] ḷa = 9: two Mādhava Rsines are words with ḷ, and they equal R·sin θ only if ḷ = 9', () => {
+  const R = 3437 + 44 / 60 + 48 / 3600;                          // arcminutes
+  const arcmin = (n) => Math.floor(Number(n) / 100) + (Number(n) % 100) / 60;
+  const a = v('tanvī vrīḷāniṣṭhā'), b = v('mṛṇāḷināḷīkam');      // 2092′46″ at 37.5°, 1909′55″ at 33.75°
+  assert.equal(a, 209246n); assert.equal(b, 190955n);
+  assert.ok(Math.abs(arcmin(a) - R * Math.sin(37.5 * Math.PI / 180)) < 1 / 60, 'Rsin 37.5° to the second');
+  assert.ok(Math.abs(arcmin(b) - R * Math.sin(33.75 * Math.PI / 180)) < 1 / 60, 'Rsin 33.75° to the second');
+  assert.notEqual(v('tanvī vrīlāniṣṭhā'), a, 'read with la = 3 the first word is a different number');
+  assert.equal(K.decodeWord('ळ').value, 9n);
+  assert.equal(K.decodeWord('तन्वी व्रीळानिष्ठा').value, a, 'Devanagari spelling decodes identically');
+});
+
 test('[MJ] the "vidvān" R-sine power-series coefficients decode and equal R·(π/2)^(2k+1)/(2k+1)!', () => {
   const words = ['vidvān', 'tunnabalaḥ', 'kavīśanicayaḥ', 'sarvārthaśīlasthiraḥ', 'nirviddhāṅganarendraruṅ'];
   const expect = [44n, 3306n, 160541n, 2735747n, 22203940n];
