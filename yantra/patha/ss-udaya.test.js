@@ -70,9 +70,27 @@ test('the text\'s lagna against the sphere: within 0.4° at Laṅkā and 1.1° a
   assert.ok(l23 > 0.5, 'and the difference is real, not rounding');
   // through the pañcāṅga: the same instant, both methods
   const t = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 4, day: 10 }) + 0.3;
-  const a = P.lagnaAt(t, UJJAIN), b = P.lagnaAt(t, UJJAIN, { lagna: 'text' });
+  const a = P.lagnaAt(t, UJJAIN), b = P.lagnaAt(t, UJJAIN, { lagna: 'text-linear' }), c = P.lagnaAt(t, UJJAIN, { lagna: 'text' });
   assert.equal(b.method, 'SS 3.42-3.48');
   assert.ok(Math.abs(mod(a.longitude - b.longitude + 180, 360) - 180) < 1.1);
+  assert.equal(c.method, 'SS 3.42 at the point with 2.61-2.63');
+  assert.ok(Math.abs(mod(a.longitude - c.longitude + 180, 360) - 180) < 0.3);
+});
+
+test('the text\'s lagna by each point\'s own rising (3.42 at the point, 2.61-2.63): within 0.3° of the sphere at every latitude — the table\'s own limit — where 3.46-3.48\'s proportion reaches 1.7° at 35°', () => {
+  for (const lat of [0, 12, 23.18, 28.6, 35]) {
+    const pb = U.palabhaOf(lat), phi = lat * D2R; let own = 0, lin = 0, mc = 0;
+    for (let r = 0; r < 360; r += 1) {
+      const ramc = r * D2R;
+      const asc = mod(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(EPS) + Math.tan(phi) * Math.sin(EPS))) * R2D, 360);
+      const m = mod(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(EPS)) * R2D, 360);
+      own = Math.max(own, Math.abs(mod(U.lagnaOwn(r * 60, pb) - asc + 180, 360) - 180));
+      lin = Math.max(lin, Math.abs(mod(U.lagnaFromMeridian(100, r * 60, pb) - asc + 180, 360) - 180));
+      mc = Math.max(mc, Math.abs(mod(U.madhyaLagnaOwn(r * 60) - m + 180, 360) - 180));
+    }
+    assert.ok(own < 0.3 && mc < 0.3, `φ ${lat}: own ${own.toFixed(3)}, MC ${mc.toFixed(3)}`);
+    if (lat >= 23) assert.ok(lin > 3 * own, `φ ${lat}: linear ${lin.toFixed(3)}`);
+  }
 });
 
 test('7.8-7.10 at the horizon: a northern latitude sets later (west +) and rises earlier (east −); āyana by the declination of λ + 90°', () => {

@@ -17,7 +17,9 @@
  * inequality that comes from the obliquity.
  * Times are days since the Kali epoch, midnight at Laṅkā (the SS ahargaṇa); a site is { latitude, deshantara } in degrees,
  * deśāntara east of the Laṅkā–Ujjayinī meridian positive. Names other than the text's are marked in NAMES_SOURCE.
- * Lagna: by the sphere (default), or by the text's own rising-times ({ lagna: "text" }: SS 3.42-3.48, ss-udaya.js).
+ * Lagna: by the sphere (default); by the text ({ lagna: "text" }: each point's own rising, 3.42 at the point and the cara
+ * of its declination, 2.61-2.63 — within 0.29° of the sphere); or by 3.46-3.48 as worded ({ lagna: "text-linear" }:
+ * the rising-times in proportion within a sign — within 1.1° at Ujjayinī).
  * Browser: window.Panchanga (needs window.Sphuta, window.Dhruva, window.KalaDvara; window.SSUdaya for the text's lagna);
  * node: module.exports.
  */
@@ -194,13 +196,15 @@
     const localFrac = mod(t + site.deshantara / 360, 1);
     const ramcDeg = mod(p.mean.sun + A + 360 * localFrac - 180, 360), ramc = ramcDeg * D2R;   // right ascension of the meridian
     let asc;
-    if (opts && opts.lagna === "text") {
+    const how = opts && opts.lagna;
+    if (how === "text" || how === "text-linear") {
       if (!U) throw new Error("panchanga: the text's lagna needs ss-udaya.js");
       const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude);
-      asc = U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts);
+      asc = how === "text" ? U.lagnaOwn(ramcDeg * 60, pb) : U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts);
     } else asc = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e))) * R2D;
     const sid = mod(asc - A, 360);
-    return { longitude: sid, rashi: RASHI[Math.floor(sid / 30)], index: Math.floor(sid / 30), method: opts && opts.lagna === "text" ? "SS 3.42-3.48" : "sphere" };
+    const method = opts && opts.lagna === "text" ? "SS 3.42 at the point with 2.61-2.63" : opts && opts.lagna === "text-linear" ? "SS 3.42-3.48" : "sphere";
+    return { longitude: sid, rashi: RASHI[Math.floor(sid / 30)], index: Math.floor(sid / 30), method };
   }
 
   /** The full pañcāṅga of civil day N (sunrise to the next sunrise) at the site. */

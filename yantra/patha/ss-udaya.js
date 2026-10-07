@@ -142,6 +142,24 @@
     return (d > TURN / 2 ? d - TURN : d) / KALAMSA;
   }
 
+  /** Solve f(λ) ≡ target (mod a turn) for a monotonic f of the tropical longitude: 1° scan, then bisection. */
+  function invertMonotonic(f, target) {
+    const g = (l) => { const d = mod(f(l) - target, TURN); return d > TURN / 2 ? d - TURN : d; };
+    let a = 0, ga = g(0);
+    for (let b = 1; b <= 360; b += 1) {
+      const gb = g(b);
+      if (ga < 0 && gb >= 0 && gb - ga < TURN / 4) { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (g(m) < 0) a = m; else b = m; } return mod((a + b) / 2, 360); }
+      a = b; ga = gb;
+    }
+    return null;
+  }
+  /** The lagna by each point's own horizon: the tropical λ whose own rising — its right ascension less its half-day
+   *  (3.42 at the point, 2.61-2.63) — is the meridian's asus less nothing: RA(λ) − 15 ghaṭīs − cara(δ(λ)) = meridian.
+   *  The same geometry as 3.46-3.48 without their proportion within a sign. */
+  const lagnaOwn = (meridianAsus, palabha) => invertMonotonic((l) => horizonAsus(l, kranti(l), palabha, "east"), meridianAsus);
+  /** The madhya-lagna by 3.42 at the point: the λ whose right ascension is the meridian's asus. */
+  const madhyaLagnaOwn = (meridianAsus) => invertMonotonic(rightAscension, meridianAsus);
+
   /** 7.8-7.10 at the horizon: the longitude (tropical, degrees) of the ecliptic point that rises or sets with a body of
    *  latitude `latArcmin` (north +) at λ. Returns the corrected longitude and both parts in arcminutes. */
   function drkkarma(lam, latArcmin, palabha, side) {
@@ -179,5 +197,5 @@
 
   return Object.freeze({ R, PARAMA, TURN, QUARTER, GHATI, KALAMSA, DARSHANA_KALAMSA, krantiJya, kranti, dyujya, palabhaOf, caraAsus, halfDay,
     lankaRisings, risings, ascension, longitudeOfAscension, intervalAsus, kalamsa, lagna, sinceSunrise, lagnaFromMeridian, madhyaLagna,
-    drkkarma, moonAfterSunset, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn });
+    drkkarma, moonAfterSunset, lagnaOwn, madhyaLagnaOwn, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn });
 });
