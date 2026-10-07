@@ -327,7 +327,8 @@
     for (const [name, t] of Object.entries(E.contacts)) if (t !== null) E.clock[name] = clock(t, k.siteInput);
     if (k.siteGiven) {
       const at = (t) => (t === null ? null : bodyState(E, t));
-      E.horizon = { sparsha: at(E.contacts.sparsha), madhya: at(E.contacts.madhya), moksha: at(E.contacts.moksha) };
+      // every contact the eclipse has, nimīlana and unmīlana included (a missing one read as "up" in vedha.html)
+      E.horizon = Object.fromEntries(Object.entries(E.contacts).map(([c, t]) => [c, at(t)]));
       // seen at the site: some instant of the perceptible span with the eclipsed body above the horizon
       let seenAtSite = false;
       if (seen) {

@@ -92,3 +92,23 @@ test('the lagnas of a day run from sunrise to the next sunrise without a gap', (
   for (let i = 1; i < L.length; i++) assert.ok(Math.abs(L[i].start - L[i - 1].end) < 1e-9);
   for (let i = 1; i < L.length; i++) assert.equal(L[i].index, (L[i - 1].index + 1) % 12);
 });
+
+test('every lagna-gaṇḍānta window is centred on a real change of sign, also when the sunrise lagna is Meṣa, Siṃha or Dhanu (council JY-03)', () => {
+  let n = 0, early = 0;
+  for (let N = day(2026, 1, 1); N < day(2027, 1, 1); N += 5) {
+    for (const w of M.varjya(N, UJJAYINI).filter((x) => x.kind === 'lagna-gaṇḍānta')) {
+      const before = P.lagnaAt(w.junction - 1e-6, UJJAYINI).index, after = P.lagnaAt(w.junction + 1e-6, UJJAYINI).index;
+      assert.notEqual(before, after, `junction at ${w.junction}`);
+      assert.ok([0, 4, 8].includes(after));
+      n++; if (w.junction < P.sunrise(N, UJJAYINI)) early++;
+    }
+  }
+  assert.ok(n > 60 && early > 0, `windows ${n}, junctions before sunrise ${early}`);
+});
+
+test('a polar day has no windows and says so', () => {
+  const N = day(2026, 6, 21), POLAR = { latitude: 78.22, deshantara: 15.6 - 75.7885 };
+  assert.equal(P.sunrise(N, POLAR), null);
+  for (const list of [M.varjya(N, POLAR), M.lagnas(N, POLAR)]) { assert.deepEqual(list, []); assert.equal(list.polar, true); }
+  assert.equal(M.muhurtas(N, POLAR), null);
+});

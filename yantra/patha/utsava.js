@@ -88,7 +88,7 @@
   function cardinalInSky(t1, t2, opts = {}) {
     const A = (t) => (typeof opts.ayanamsha === "number" ? opts.ayanamsha : S.ayanamshaSS(S.spandasOfDays(t)));
     const out = [];
-    for (const [L, kind] of [[270, "uttarāyaṇa begins (shortest noon shadow turns)"], [90, "dakṣiṇāyana begins"], [0, "vasanta viṣuva"], [180, "śarad viṣuva"]]) {
+    for (const [L, kind] of [[270, "uttarāyaṇa begins (the Sun turns north; north of the tropic the noon shadow is at its longest)"], [90, "dakṣiṇāyana begins (the Sun turns south; north of the tropic the noon shadow is at its shortest)"], [0, "vasanta viṣuva"], [180, "śarad viṣuva"]]) {
       const f = (t) => wrap180(P.placesAt(t).sun + A(t) - L);
       let a = t1, fa = f(a);
       for (let b = t1 + 1; a < t2; b += 1) { const fb = f(b); if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push({ at: hi, sayana: L, kind, source: "SS 3.9-3.12 (ayanāṃśa), dhruva frame" }); } a = b; fa = fb; }
@@ -111,9 +111,11 @@
       status: UNVERIFIED,
     };
   }
-  /** Rising of the Moon's centre after sunrise of day N: geometric, no parallax (SS ch.5 lambana not applied), no refraction. */
+  /** Rising of the Moon's centre between sunrise of day N and the next sunrise (null if the Moon does not rise in that
+   *  civil day): geometric, no parallax (SS ch.5 lambana not applied), no refraction. */
   function moonrise(N, site, opts = {}) {
     const rise = P.sunrise(N, site, opts); if (rise === null) return null;
+    const next = P.sunrise(N + 1, site, opts), until = next === null ? rise + 1.1 : next;
     const phi = site.latitude * D2R, eps = typeof opts.epsilon === "number" ? opts.epsilon : D.SS_EPSILON_DEG;
     const alt = (t) => {
       const p = P.placesAt(t), A = typeof opts.ayanamsha === "number" ? opts.ayanamsha : S.ayanamshaSS(S.spandasOfDays(t));
@@ -122,9 +124,9 @@
       return Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H);
     };
     let a = rise, fa = alt(a);
-    for (let b = rise + 1 / 96; b < rise + 1.1; b += 1 / 96) {
+    for (let b = rise + 1 / 96; a < until; b += 1 / 96) {
       const fb = alt(b);
-      if (fa < 0 && fb >= 0) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (alt(m) < 0) lo = m; else hi = m; } return hi; }
+      if (fa < 0 && fb >= 0) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (alt(m) < 0) lo = m; else hi = m; } return hi < until ? hi : null; }
       a = b; fa = fb;
     }
     return null;
@@ -223,6 +225,7 @@
       const share = rule.kala === "sunrise" || rule.kala === "candrodaya" ? (span.start <= w[0] && w[0] < span.end ? 1 : 0) : overlap(w, [span.start, span.end]) / (w[1] - w[0]);
       cands.push({ N, window: w, share, rise: W.rise, next: W.next, atSunrise: span.start <= W.rise && W.rise < span.end });
     }
+    if (!cands.length) return null;      // no civil day near the tithi has the rule's kāla window (a polar day, or no moonrise)
     let hits = cands.filter((c) => c.share > 0), pick, fallback = false;
     if (hits.length === 1) pick = hits[0];
     else if (hits.length > 1) pick = rule.prefer === "second" ? hits[1] : rule.prefer === "more" ? hits.reduce((a, b) => (b.share > a.share + 1e-9 ? b : a)) : hits[0];
@@ -243,28 +246,35 @@
 
   /** Festivals between t1 and t2 (Kali days) at the site. Each result names its rule, day and window; status unverified. */
   function festivals(t1, t2, site, opts = {}) {
-    const rules = opts.rules || RULES, out = [];
+    const rules = opts.rules || RULES, out = [], unplaced = [];
     let t = P.syzygyNear(t1, 0, -1);
     while (t < t2) {
       const m = P.lunarMonth(t + 0.5);
-      if (!m.adhika) for (const r of rules) if (r.month === m.name) {
+      // a kṣaya month carries the rites of the month it drops as well [unverified: common practice]
+      if (!m.adhika) for (const r of rules) if (r.month === m.name || (m.kshaya && r.month === m.kshayaDropped)) {
         const d = dayOfRule(r, m.start, site, opts);
-        if (d.N >= Math.floor(t1) && d.N < t2) out.push({ id: r.id, name: r.name, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name + (r.purnimanta ? " (pūrṇimānta " + r.purnimanta + ")" : ""), paksha: r.paksha, tithi: r.tithi, kala: r.kala, ...d, note: r.note, status: UNVERIFIED });
+        if (d === null) { unplaced.push({ id: r.id, name: r.name, month: m.name, reason: `no civil day near the tithi has the ${r.kala} window at this place` }); continue; }
+        const note = r.month === m.name ? r.note : [r.note, "kṣaya māsa: " + m.name + " also holds the rites of " + m.kshayaDropped + " [" + UNVERIFIED + "]"].filter(Boolean).join("; ");
+        if (d.N >= Math.floor(t1) && d.N < t2) out.push({ id: r.id, name: r.name, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name + (r.purnimanta ? " (pūrṇimānta " + r.purnimanta + ")" : ""), paksha: r.paksha, tithi: r.tithi, kala: r.kala, ...d, note, status: UNVERIFIED });
       }
       t = m.end + 0.01;
     }
     for (const r of rules) if (typeof r.solar === "number") for (const s of sankrantis(t1 - 2, t2 + 2)) if (s.index === r.solar) {
-      // the civil day whose daylight holds the most of the 14.11 puṇya time [which day: unverified]
+      // the civil day whose daylight holds the most of the 14.11 puṇya time; when the whole puṇya time falls in the night,
+      // the day whose daylight lies nearest the saṅkrānti (before local midnight: that evening's day; after: the next morning's)
+      // [which day: unverified]
       let best = null;
       for (let N = Math.floor(s.at) - 1; N <= Math.floor(s.at) + 1; N++) {
         const W = kalaWindows(N, site, opts); if (!W) continue;
         const sh = overlap([W.rise, W.set], [s.punya.from, s.punya.to]);
-        if (!best || sh > best.sh) best = { N, sh };
+        const gap = s.at < W.rise ? W.rise - s.at : s.at > W.set ? s.at - W.set : 0;
+        if (!best || sh > best.sh + 1e-12 || (best.sh === 0 && sh === 0 && gap < best.gap)) best = { N, sh, gap };
       }
       if (best && best.N >= Math.floor(t1) && best.N < t2) out.push({ id: r.id, name: r.name, N: best.N, civil: K.civilFromKaliDay(best.N, "gregorian"), sankranti: s.at, punya: s.punya, kind: s.kind, source: s.source + "; puṇya SS 14.11", status: "the saṅkrānti and its puṇya time: SS; the choice of day: " + UNVERIFIED });
     }
     for (const r of rules) if (r.after) for (const f of out.filter((x) => x.id === r.after)) out.push({ id: r.id, name: r.name, N: f.N + r.days, civil: K.civilFromKaliDay(f.N + r.days, "gregorian"), status: UNVERIFIED });
-    return out.sort((a, b) => a.N - b.N);
+    // rules no day could hold (polar day or night, no moonrise) are listed, not thrown: one rule must not lose the year
+    return Object.defineProperty(out.sort((a, b) => a.N - b.N), "unplaced", { value: unplaced, enumerable: false });
   }
 
   return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => utsavaOf(P.withSine(name), S.withSine(name), D, K, U && U.withSine(name)), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,

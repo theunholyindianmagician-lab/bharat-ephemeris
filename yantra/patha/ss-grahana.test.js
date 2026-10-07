@@ -354,3 +354,22 @@ test('[FRAME] ss-grahana.js requires only sovereign files, names no modern sourc
   assert.ok(reqs.length > 0);
   for (const r of reqs) assert.ok(allowed.has(r), r);
 });
+
+test('every contact of an eclipse carries its horizon state, and an eclipsed Moon is never "up" in broad daylight (council KH-01)', () => {
+  const GD = require('./ss-grahana.js'), P = require('./panchanga.js');
+  const sites = [UJJAIN, { latitude: 28.6139, deshantara: 1.4205 }, { latitude: 51.5, deshantara: -75.9 }];
+  let checked = 0;
+  for (const site of sites) {
+    for (const E of GD.eclipsesBetween(kali(2026, 1, 1), kali(2031, 1, 1), site)) {
+      for (const [c, t] of Object.entries(E.contacts)) {
+        if (t === null) continue;
+        assert.ok(E.horizon[c] && typeof E.horizon[c].above === 'boolean', `${E.kind} ${c}: horizon state present`);
+        if (E.kind !== 'lunar') continue;
+        let N = Math.floor(t) - 1; while (P.sunrise(N + 1, site) !== null && P.sunrise(N + 1, site) <= t) N++;
+        const rise = P.sunrise(N, site), set = P.sunset(N, site);
+        if (rise !== null && set !== null && t > rise + 0.02 && t < set - 0.02) { assert.equal(E.horizon[c].above, false, `${c} at ${t} is in daylight`); checked++; }
+      }
+    }
+  }
+  assert.ok(checked > 0, 'some lunar contacts fall in daylight');
+});

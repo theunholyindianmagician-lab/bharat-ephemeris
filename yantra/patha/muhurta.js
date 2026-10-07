@@ -74,9 +74,12 @@
     return out;
   }
 
+  /** An empty list marked `polar`: the Sun does not rise or set that civil day, so it has no sunrise-to-sunrise windows. */
+  const polar = (list) => Object.defineProperty(list, "polar", { value: true, enumerable: false });
   /** Exclusion windows touching civil day N at the site, each with its source. */
   function varjya(N, site, opts = {}) {
     const rise = P.sunrise(N, site, opts), next = P.sunrise(N + 1, site, opts);
+    if (rise === null || next === null) return polar([]);
     const nadis = opts.nadis || { tithi: 4, nakshatra: 4, lagna: 1 };
     const out = [];
     // SS 11.21-11.22: the pāda junctions (Moon within the last pāda before / first pāda after 120°, 240°, 360°)
@@ -98,8 +101,12 @@
         if (at !== null && at > rise - 0.2 && at < next + 0.2) out.push({ kind: "nakṣatra-gaṇḍānta", start: at - nadis.nakshatra * NADI_DAYS, end: at + nadis.nakshatra * NADI_DAYS, junction: at, source: "BPHS 92.3 [reading: on each side]" });
       }
     }
-    for (const L of lagnas(N, site, opts)) if ([0, 4, 8].includes(L.index))
-      out.push({ kind: "lagna-gaṇḍānta", start: L.start - nadis.lagna * NADI_DAYS, end: L.start + nadis.lagna * NADI_DAYS, junction: L.start, source: "BPHS 92.4 [reading: on each side]" });
+    for (const L of lagnas(N, site, opts)) if ([0, 4, 8].includes(L.index)) {
+      // the sunrise lagna's `start` is sunrise, not its junction: find the junction before sunrise
+      const at = L.startsBeforeSunrise ? lagnaJunctionBefore(L.start, L.index, site, opts) : L.start;
+      const w = [at - nadis.lagna * NADI_DAYS, at + nadis.lagna * NADI_DAYS];
+      if (w[1] > rise && w[0] < next) out.push({ kind: "lagna-gaṇḍānta", start: w[0], end: w[1], junction: at, source: "BPHS 92.4 [reading: on each side]" });
+    }
     // SS 11.20 and the 27th yoga
     for (const w of limbWindows(rise, next, "yoga", [17])) out.push({ kind: "Vyatīpāta (17th yoga)", ...w, source: "SS 11.20 [reading: the whole yoga]" });
     for (const w of limbWindows(rise, next, "yoga", [27])) out.push({ kind: "Vaidhṛti (27th yoga)", ...w, source: UNVERIFIED + " (SS 11.1 names the Vaidhṛta pāta, not this yoga)" });
@@ -161,9 +168,18 @@
     return out.filter((w) => { const k = w.kind + Math.round(w.start * 1e4); if (seen.has(k)) return false; seen.add(k); return true; });
   }
 
+  /** The instant before t at which the rising sign became `index` (searching back at most a day). */
+  function lagnaJunctionBefore(t, index, site, opts) {
+    let a = t; while (a > t - 1 && P.lagnaAt(a, site, opts).index === index) a -= 1 / 96;
+    let lo = a, hi = a + 1 / 96;
+    while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (P.lagnaAt(m, site, opts).index === index) hi = m; else lo = m; }
+    return hi;
+  }
+
   /** The rising signs through civil day N (sunrise to next sunrise): start and end of each. */
   function lagnas(N, site, opts) {
     const rise = P.sunrise(N, site, opts), next = P.sunrise(N + 1, site, opts);
+    if (rise === null || next === null) return polar([]);
     const out = []; let x = rise, cur = P.lagnaAt(x, site, opts).index;
     while (x < next) {
       let b = x + 1 / 96; while (b < next && P.lagnaAt(b, site, opts).index === cur) b += 1 / 96;

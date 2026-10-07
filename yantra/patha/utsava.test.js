@@ -84,3 +84,54 @@ test('2026 at Ujjayinī: each rule falls once, in its month, with its tithi in i
   assert.ok(by('ghatasthapana') < by('durga-ashtami') && by('durga-ashtami') < by('vijaya-dashami'));
   assert.ok(by('dhanteras') < by('dipavali') && by('dipavali') < by('bhratri-dvitiya'));
 });
+
+test('a kṣaya month keeps the rites of the month it drops (council JY-01): 1983 has Māgha\'s festivals, 2085 Mārgaśīrṣa\'s', () => {
+  const ymd = (N) => { const c = K.civilFromKaliDay(N, 'gregorian'); return `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`; };
+  const cases = [[day(1982, 12, 1), day(1983, 3, 31), ['vasanta-pancami', 'mahashivaratri'], 'Māgha'], [day(2085, 10, 1), day(2086, 1, 31), ['gita-jayanti'], 'Mārgaśīrṣa']];
+  for (const [t1, t2, ids, dropped] of cases) {
+    const f = U.festivals(t1, t2, UJJAYINI);
+    for (const id of ids) {
+      const hit = f.filter((x) => x.id === id);
+      assert.equal(hit.length, 1, `${id} occurs once in ${ymd(t1)}..${ymd(t2)}`);
+      assert.match(hit[0].note, new RegExp(`kṣaya māsa: .* also holds the rites of ${dropped}`));
+      assert.equal(P.limbsAt(hit[0].fallback ? hit[0].tithiSpan.start + 1e-6 : (Math.max(hit[0].window[0], hit[0].tithiSpan.start) + Math.min(hit[0].window[1], hit[0].tithiSpan.end)) / 2).tithi,
+        (hit[0].paksha === 'kṛṣṇa' ? 15 : 0) + hit[0].tithi);
+    }
+  }
+});
+
+test('a saṅkrānti whose puṇya time is all night goes to the day whose daylight is nearer, never a day before it (council JY-02)', () => {
+  const DELHI = { latitude: 28.6139, deshantara: 77.2090 - 75.7885 }, SRINAGAR = { latitude: 34.0837, deshantara: 74.7973 - 75.7885 };
+  let night = 0;
+  for (const site of [DELHI, SRINAGAR]) for (let y = 1900; y < 2100; y++) {
+    const x = U.festivals(day(y, 1, 5), day(y, 1, 25), site, { rules: U.RULES.filter((r) => r.solar === 9) })[0];
+    const W = U.kalaWindows(x.N, site, {});
+    if (x.punya.to > W.rise && x.punya.from < W.set) continue;            // daylight holds some of the puṇya time
+    night++;
+    const gap = (N) => { const w = U.kalaWindows(N, site, {}); return x.sankranti < w.rise ? w.rise - x.sankranti : x.sankranti > w.set ? x.sankranti - w.set : 0; };
+    assert.ok(gap(x.N) <= gap(x.N - 1) && gap(x.N) <= gap(x.N + 1), `${y}: the nearer daylight`);
+    assert.ok(W.next > x.sankranti, `${y}: the chosen day does not end before the saṅkrānti`);
+  }
+  assert.ok(night >= 4, `night saṅkrāntis exercised: ${night}`);
+});
+
+test('a polar site loses no year: festivals no day can hold are listed as unplaced, never thrown (page-builder report)', () => {
+  for (const latitude of [65, 78.22]) {
+    const f = U.festivals(day(2026, 1, 1), day(2027, 1, 1), { latitude, deshantara: 25 - 75.7885 });
+    assert.ok(Array.isArray(f.unplaced));
+    assert.ok(f.unplaced.length > 0, `${latitude}°: some rule has no window`);
+    for (const u of f.unplaced) assert.match(u.reason, /no civil day near the tithi/);
+    assert.equal(f.filter((x) => f.unplaced.some((u) => u.id === x.id && u.month === x.month.split(' ')[0])).length, 0);
+  }
+  assert.deepEqual(U.festivals(day(2026, 1, 1), day(2027, 1, 1), UJJAYINI).unplaced, []);
+});
+
+test('moonrise belongs to its civil day: between this sunrise and the next, or none', () => {
+  let none = 0;
+  for (let N = day(2026, 1, 1); N < day(2027, 1, 1); N++) {
+    const m = U.moonrise(N, UJJAYINI), r0 = P.sunrise(N, UJJAYINI), r1 = P.sunrise(N + 1, UJJAYINI);
+    if (m === null) { none++; continue; }
+    assert.ok(m > r0 && m < r1, `day ${N}`);
+  }
+  assert.ok(none >= 5 && none <= 20, `days without a moonrise: ${none}`);
+});
