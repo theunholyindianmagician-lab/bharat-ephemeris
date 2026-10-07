@@ -242,13 +242,23 @@ test('[JM] Parameśvara\'s four epoch values are inside their rāśi and in the 
 });
 
 // ── the frame, as a gate ────────────────────────────────────────────────────────────────────────
-test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT table, no IERS product, and import nothing', () => {
+test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT table, no IERS product, and import only each other', () => {
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine/;
-  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'corpus/jyotirmimamsa/eclipses.json', 'corpus/surya-siddhanta/yogatara.json']) {
+  const ROOTS = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js'];          // import nothing at all
+  const LAYERS = ['panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js'];                                     // import only the sovereign files
+  for (const f of [...ROOTS, ...LAYERS, 'corpus/jyotirmimamsa/eclipses.json', 'corpus/surya-siddhanta/yogatara.json', 'corpus/surya-siddhanta/numbers.json']) {
     const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
     assert.equal(FORBIDDEN.test(text), false, `${f} mentions a forbidden source`);
   }
-  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js']) {
+  for (const f of ROOTS) {
     assert.equal(/\brequire\s*\(|\bimport\s/.test(fs.readFileSync(path.join(__dirname, f), 'utf8')), false, `${f} must have no imports`);
+  }
+  const allowed = new Set([...ROOTS, ...LAYERS].map((f) => './' + f));
+  for (const f of LAYERS) {
+    const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
+    assert.equal(/\bimport\s/.test(text), false, `${f} uses no import statement`);
+    const reqs = [...text.matchAll(/\brequire\s*\(\s*["']([^"']+)["']\s*\)/g)].map((m) => m[1]);
+    assert.ok(reqs.length > 0, `${f} requires its layers`);
+    for (const r of reqs) assert.ok(allowed.has(r), `${f} requires ${r}, which is not a sovereign file`);
   }
 });
