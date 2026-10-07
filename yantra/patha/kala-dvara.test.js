@@ -244,11 +244,11 @@ test('[JM] Parameśvara\'s four epoch values are inside their rāśi and in the 
 // ── the frame, as a gate ────────────────────────────────────────────────────────────────────────
 test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT table, no IERS product, and import nothing', () => {
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine/;
-  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'corpus/jyotirmimamsa/eclipses.json']) {
+  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'corpus/jyotirmimamsa/eclipses.json', 'corpus/surya-siddhanta/yogatara.json']) {
     const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
     assert.equal(FORBIDDEN.test(text), false, `${f} mentions a forbidden source`);
   }
-  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js']) {
+  for (const f of ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js']) {
     assert.equal(/\brequire\s*\(|\bimport\s/.test(fs.readFileSync(path.join(__dirname, f), 'utf8')), false, `${f} must have no imports`);
   }
 });
