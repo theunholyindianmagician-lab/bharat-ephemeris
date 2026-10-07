@@ -4,13 +4,16 @@
  * mathematical identity the decoded value must satisfy. No modern ephemeris, no Swiss, no JPL.
  *
  * Sources (file:line are this repo; URLs were readable only as search snippets through this session's proxy):
- *   [SRM] Sadratnamālā (Śaṅkaravarman, 1819), defining verse "nañāvacaśca śūnyāni…" — editions/panini-rahasya-full-edition.html:1466-1474.
+ *   [SRM] the rule verse "nañāvacaśca śūnyāni…", commonly attributed to the Sadratnamālā (Śaṅkaravarman, 1819) — [unverified: no printed
+ *         witness in this repository; editions/panini-rahasya-full-edition.html gives only the opening words and hedges the attribution].
+ *         The table below is checked as the letter-digit map katapayadi.js implements, and against the edition's printed table.
  *   [JM]  Nīlakaṇṭha Somayājī, Jyotirmīmāṃsā (ed. K. V. Sarma, VVRI Hoshiarpur 1977), pp. 1–2, 11, 31–36 (§1, §14):
  *         the Kaṭapayādi ahargaṇas of his own eclipses, the Śakābda constants, the worked eclipse example.
  *   [MJ]  Mādhava's 24 Rsines (Nīlakaṇṭha's Āryabhaṭīya-bhāṣya; Yuktidīpikā) and the "vidvān…" R-sine series (Karaṇapaddhati ch. 6).
  *   [CV]  Candravākyas: Vararuci's "gīrnaḥ śreyaḥ" = 12°03′, Mādhava's "śīlaṃ rājñaḥ śriye" = 12°02′35″ (J. Astrophys. Astr. 46 (2025) art. 4; Sarma 1956/1973).
  *   [MK]  72-melakarta rule (first two syllables, vāmato gatiḥ).
- *   [BKT] "gopībhāgya madhuvrātaḥ…": Bhāratī Kṛṣṇa Tīrtha, Vedic Mathematics (Motilal Banarsidass, 1965) — its earliest attested source.
+ *   [BKT] "gopībhāgya madhuvrātaḥ…": often cited from Bhāratī Kṛṣṇa Tīrtha, Vedic Mathematics (Motilal Banarsidass, 1965) — [unverified: no
+ *         copy in this repository; the verse's origin is unresolved]. Its 32 digits are checked by decoding, not by the citation.
  */
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
@@ -23,6 +26,25 @@ test('[SRM] table: each series carries 1..9,0 in order; zero = ña, na, standalo
   for (const row of rows) row.forEach((c, i) => assert.equal(K.DEVA[c], (i + 1) % 10, c));
   assert.equal(K.DEVA['न'], 0); assert.equal(K.DEVA['ञ'], 0); assert.equal(K.DEVA['ण'], 5);
   assert.deepEqual(K.syllables('अ').map((x) => x.digit), [0]);
+});
+
+test('[RP-03] the Pāṇini edition\'s printed Kaṭapayādi table: every letter sits under the digit katapayadi.js gives it', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const ed = fs.readFileSync(path.join(__dirname, 'editions', 'panini-rahasya-full-edition.html'), 'utf8');
+  const m = ed.match(/<table class='mdtable' id='katapayadi-table'>([\s\S]*?)<\/table>/);
+  assert.ok(m, 'the table is present');
+  const rows = [...m[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<td>([^<]*)<\/td>/g)].map((c) => c[1].trim())).filter((r) => r.length);
+  assert.equal(rows.length, 10, 'ten digit rows');
+  let pairs = 0;
+  for (const [digit, ...letters] of rows) {
+    for (const cell of letters) {
+      const letter = cell.replace(/[()]/g, '');
+      if (letter === '—') continue;
+      assert.equal(K.DEVA[letter], Number(digit), `${letter} under ${digit}`); pairs++;
+    }
+  }
+  assert.equal(pairs, 34, 'all 34 letters of the four series (with ळ)');
+  assert.ok(!ed.includes('<th>त-वर्ग</th>'), 'no separate ta-series column (ta–dha are 6–9 of the ṭa-series)');
 });
 
 test('[SRM] rules: vowel signs, anusvāra, visarga carry nothing; conjunct → last consonant; vowel-less final consonant ignored', () => {
@@ -107,7 +129,7 @@ test('[MK] 72-melakarta rule', () => {
   assert.equal(v('jaya'), 18n);                          // Mahābhārata "Jaya" → 18 (popular example, consistent)
 });
 
-test('[BKT] the π-verse: 32 digits read LEFT TO RIGHT (not vāmato gatiḥ); 31 agree with π, the 32nd does not; its source is 1965', () => {
+test('[BKT] the π-verse: 32 digits read LEFT TO RIGHT (not vāmato gatiḥ); 31 agree with π, the 32nd does not', () => {
   const deva = 'गोपीभाग्य मधुव्रातः शृङ्गशोदधि सन्धिगः । खलजीवितखाताव गलहाला रसंधरः ॥';
   const iast = 'gopībhāgya madhuvrātaḥ śṛṅgaśodadhi sandhigaḥ | khalajīvitakhātāva galahālā rasaṃdharaḥ ||';
   for (const text of [deva, iast]) {
