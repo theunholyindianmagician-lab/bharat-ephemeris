@@ -37,6 +37,11 @@
  *                   dhruvaka), timed by the bowl from sunrise.
  *   ganita          the prediction written before the event (design §4.5, step 1): what it is for, the model that made
  *                   it, its values in the owner's units. An observation may cite it; the certifier makes sure it came first.
+ *   yantra          a reading of one of the owner's instruments (yantra.js: Jai Singh II's samrāṭ, nāḍīvalaya, jaya
+ *                   prakāśa, kapāla, rāma, digaṃśa, ṣaṣṭhāṃśa, dakṣiṇottara-bhitti, rāśivalaya, unnatāṃśa), in the
+ *                   instrument's own graduation — a nata in ghaṭī-vināḍī-prāṇa with its side, an arc in aṃśa-kalā-vikalā
+ *                   with its gola or disha — of the Sun or a junction star, optionally timed by the bowl from sunrise.
+ *                   yantra.js's checkReading is the schema; its reduceReading puts the text beside it.
  *
  * THE CERTIFIER refuses, with a reason each: any field outside the schema; any field of a modern clock, Julian day,
  * equatorial or horizontal coordinate, geodetic datum or ephemeris (named so in the reason); any string naming a modern
@@ -54,13 +59,13 @@
  * sunrise (its defaults; `drishya` passes options through).
  *
  * Requires only the sovereign files: kala-dvara.js, sphuta.js, dhruva.js, ss-udaya.js, ss-chaya.js, ss-grahana.js,
- * ss-drishya.js. No node built-in, no modern source as computation, seed or referee.
- * Browser: window.VedhaLekha (needs KalaDvara, Sphuta, Dhruva, SSUdaya, SSChaya, SSGrahana, SSDrishya); node: module.exports.
+ * ss-drishya.js, yantra.js. No node built-in, no modern source as computation, seed or referee.
+ * Browser: window.VedhaLekha (needs KalaDvara, Sphuta, Dhruva, SSUdaya, SSChaya, SSGrahana, SSDrishya, Yantra); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./kala-dvara.js"), require("./sphuta.js"), require("./dhruva.js"), require("./ss-udaya.js"), require("./ss-chaya.js"), require("./ss-grahana.js"), require("./ss-drishya.js"));
-  else root.VedhaLekha = factory(root.KalaDvara, root.Sphuta, root.Dhruva, root.SSUdaya, root.SSChaya, root.SSGrahana, root.SSDrishya);
-})(typeof globalThis !== "undefined" ? globalThis : this, function vedhaLekhaOf(K, S, Dh, U, C, G, D) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./kala-dvara.js"), require("./sphuta.js"), require("./dhruva.js"), require("./ss-udaya.js"), require("./ss-chaya.js"), require("./ss-grahana.js"), require("./ss-drishya.js"), require("./yantra.js"));
+  else root.VedhaLekha = factory(root.KalaDvara, root.Sphuta, root.Dhruva, root.SSUdaya, root.SSChaya, root.SSGrahana, root.SSDrishya, root.Yantra);
+})(typeof globalThis !== "undefined" ? globalThis : this, function vedhaLekhaOf(K, S, Dh, U, C, G, D, Y) {
   "use strict";
   const FORMAT = "vedha-lekha/1";
   const TURN = 21600, HALF = 10800, ASU_PER_VINADI = 6, ASU_PER_GHATI = 360;      // 1.11-1.12
@@ -172,6 +177,8 @@
     "candra-darshana": Object.freeze({ fields: Object.freeze(["horizon", "seen"]), source: "SS 10.1 (twelve kālāṃśa), 9.5, 7.8-7.10" }),
     "candra-yoga": Object.freeze({ fields: Object.freeze(["star", "kapala", "calibration"]), source: "SS 8.14-8.15 (a conjunction judged by the dhruvaka), 7.10 (the Moon's own circle through the dhruva)" }),
     ganita: Object.freeze({ fields: Object.freeze(["for", "model", "values"]), source: "design §4.5 step 1: the prediction is written first" }),
+    yantra: Object.freeze({ fields: Object.freeze(["yantra", "body", "reading", "kapala", "calibration"]),
+      source: "yantra.js: the instrument's own graduation (SS 3.34b-3.39 and 3.42 for the frame; Jai Singh II's instruments, geometry derived from the sphere)" }),
   });
   const OBSERVATION_KINDS = Object.freeze(Object.keys(KINDS).filter((k) => k !== "ganita"));
   const TOP = Object.freeze(["format", "site", "shanku", "entries", "seal"]);
@@ -317,6 +324,12 @@
     } else if (r.kind === "candra-yoga") {
       if (typeof r.star !== "string" || !r.star.trim()) throw new TypeError(`vedha-lekha: ${where}.star names the junction star`);
       asusOfKapala(r.kapala, `${where}.kapala`);
+    } else if (r.kind === "yantra") {
+      if (!Y) throw new RangeError(`vedha-lekha: ${where} is an instrument reading and yantra.js is not loaded`);
+      enumOf(r.yantra, Y.LEDGER_YANTRAS, `${where}.yantra`);
+      if (typeof r.body !== "string" || !r.body.trim()) throw new TypeError(`vedha-lekha: ${where}.body is "surya" or the star's name`);
+      Y.checkReading(r.yantra, r.reading, r.body);
+      if (r.kapala !== undefined) asusOfKapala(r.kapala, `${where}.kapala`);
     }
   }
   const dayOf = (r) => (r.day === undefined ? null : C.kaliDayOf(r.day, `record ${r.id}.day`));
@@ -771,6 +784,15 @@
         out.push(rec);
         continue;
       }
+      if (r.kind === "yantra") {
+        // the instrument's reading against the text at the instant the bowl gives, or the reading itself fixes (yantra.js)
+        const star = r.body === "surya" ? null : starOf(r.body);
+        const tBowl = r.kapala !== undefined ? afterTurnAsus(sunriseAt(N, site, o), turnAsusOf(r)) : null;
+        const x = Y.reduceReading(r, site, { N, t: tBowl, star });
+        if (x.warning) warnings.push(`${r.id}: ${x.warning}`);
+        out.push({ ...base, yantra: r.yantra, body: r.body, observed: x.observed, instant: x.instant, text: x.text, antara: x.antara });
+        continue;
+      }
     }
 
     // ── what the records say together ──
@@ -834,6 +856,11 @@
     const crescent = { tag, n: cd.length, agree: cd.filter((x) => x.antara.agree).length, disagree: cd.filter((x) => !x.antara.agree).map((x) => x.id),
       limit: { text: DARSHANA, seenAtLeast: seenK.length ? Math.min(...seenK) : null, unseenAtMost: unseenK.length ? Math.max(...unseenK) : null } };
     crescent.limit.consistent = crescent.limit.seenAtLeast === null || crescent.limit.unseenAtMost === null || crescent.limit.unseenAtMost < crescent.limit.seenAtLeast;
+    // the instruments: each antara, gathered by what it measures
+    const yan = T("yantra").filter((x) => x.antara);
+    const yantra = { tag, n: T("yantra").length, byInstrument: {} };
+    for (const k of ["natAsus", "krantiArcmin", "unnataArcmin", "digamshaArcmin", "natamshaArcmin", "sphutaArcmin"]) yantra[k] = stats(yan.filter((x) => x.antara[k] !== undefined).map((x) => x.antara[k]));
+    for (const x of T("yantra")) yantra.byInstrument[x.yantra] = (yantra.byInstrument[x.yantra] || 0) + 1;
     // the predictions written first
     const ganita = recs.filter((r) => r.kind === "ganita").map((g) => {
       const citedBy = recs.filter((r) => r.ganita === g.id).map((r) => ({ id: r.id, seq: seqOf.get(r.id) }));
@@ -849,13 +876,14 @@
           unnataArcmin: stats(yam.filter((x) => x.antara && x.antara.unnataArcmin !== undefined).map((x) => x.antara.unnataArcmin)), pairs },
         dhruva, grahana: ecl, candraDarshana: crescent,
         candraYoga: { moonArcmin: stats(T("candra-yoga").filter((x) => x.antara).map((x) => x.antara.moonArcmin)) },
+        yantra,
         ganita,
       },
     };
   }
 
   return Object.freeze({
-    sine: S.sine || "table", withSine: (name) => vedhaLekhaOf(K, S.withSine(name), Dh, U.withSine(name), C.withSine(name), G.withSine(name), D.withSine(name)),
+    sine: S.sine || "table", withSine: (name) => vedhaLekhaOf(K, S.withSine(name), Dh, U.withSine(name), C.withSine(name), G.withSine(name), D.withSine(name), Y ? Y.withSine(name) : Y),
     FORMAT, KINDS, CHAYA_KINDS, OBSERVATION_KINDS, COMMON, CONTACTS, TOP, SITE, ENTRY, SEAL, ASUS_PER_DAY,
     GATE_FORBIDDEN, MODERN_ACRONYMS, MODERN_PRODUCTS, MODERN_FIELDS,
     sha256, canonical, utf8,

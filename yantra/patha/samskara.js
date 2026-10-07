@@ -902,6 +902,7 @@
     for (const x of red.records) {
       const r = src.get(x.id);
       if (x.kind === "yamyottara") { skipped.push({ id: x.id, why: "a star transit sets the site and the clock (tier a), not the motion" }); continue; }
+      if (x.kind === "yantra") { skipped.push({ id: x.id, why: `an instrument reading (${x.yantra}): reduced beside the text by yantra.js; not yet a row of the fit` }); continue; }
       if (x.kind === "grahana") {
         if (!["sparsha", "madhya", "moksha"].includes(x.contact)) { skipped.push({ id: x.id, why: `${x.contact}: the fit takes sparśa, madhya and mokṣa` }); continue; }
         if (!x.antara || x.text.at === null) { skipped.push({ id: x.id, why: "the text gives no such contact here; a seen eclipse the model misses is a result, not a row" }); continue; }

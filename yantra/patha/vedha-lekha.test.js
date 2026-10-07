@@ -481,6 +481,30 @@ test('a sky the text misses is reported, not repaired: an eclipse contact 3 vin�
   assert.equal(out.summary.grahana[0].deshantaraDeg, undefined);
 });
 
+test('the kind "yantra": an instrument\'s reading in its own graduation is certified; a modern coordinate inside the reading, an unknown instrument or a half-read pair is refused [synthetic]', () => {
+  const Y = require('./yantra.js');
+  const GEN = 'vedha-lekha.test.js: yantra.js forward model (SYNTHETIC)';
+  const N = day(2026, 10, 14), site = { latitude: 23.18, deshantara: 0, palabha: C.palabhaOfLatitude(23.18).palabha };
+  const rise = L.sunriseAt(N, site), t0 = rise + 0.2, q = Y.quantitiesOf(Y.sunAt(t0, site), site);
+  const rec = Y.record('samrat', { id: 'samrat-1', day: { kali: N }, reading: Y.readingOfQuantities('samrat', q), kapala: L.kapalaOfAsus(L.turnAsusBetween(rise, t0)), synthetic: true, generator: GEN });
+  assert.deepEqual(L.KINDS.yantra.fields, ['yantra', 'body', 'reading', 'kapala', 'calibration']);
+  let l = L.append(L.create({ site: SITE }), rec, { at: N });
+  assert.ok(L.certify(l, { allowSynthetic: true }).ok);
+  const red = L.reduce(l, { allowSynthetic: true });
+  assert.ok(Math.abs(red.records[0].antara.natAsus) < 1e-4 && Math.abs(red.records[0].antara.krantiArcmin) < 1e-4, JSON.stringify(red.records[0].antara));
+  assert.equal(red.summary.yantra.n, 1);
+  const refuse = (mut, why) => {
+    const r = clone(rec); mut(r);
+    assert.throws(() => L.append(L.create({ site: SITE }), r, { at: N }), why);
+  };
+  refuse((r) => { r.reading.dec = 4.9; }, /declination|equatorial/);
+  refuse((r) => { r.reading.hour_angle = 30; }, /equatorial/);
+  refuse((r) => { r.yantra = 'astrolabe'; }, /yantra/);
+  refuse((r) => { delete r.reading.gola; }, /go together/);
+  refuse((r) => { r.reading.nata = { ghati: 31 }; }, /30 ghaṭī/);
+  refuse((r) => { r.body = 7; }, /body/);
+});
+
 // ── the frame ───────────────────────────────────────────────────────────────────────────────────────
 test('[FRAME] vedha-lekha.js is sovereign: the gate\'s own names, only sovereign requires, no node built-in, no trigonometry; LEDGER.md names no modern source', () => {
   const gate = fs.readFileSync(path.join(__dirname, 'kala-dvara.test.js'), 'utf8');
@@ -493,7 +517,7 @@ test('[FRAME] vedha-lekha.js is sovereign: the gate\'s own names, only sovereign
   assert.equal(FORBIDDEN.test(text), false, 'vedha-lekha.js mentions a forbidden source');
   assert.equal(/\bimport\s/.test(text), false);
   const reqs = [...text.matchAll(/\brequire\s*\(\s*["']([^"']+)["']\s*\)/g)].map((m) => m[1]);
-  assert.deepEqual(reqs.sort(), ['./dhruva.js', './kala-dvara.js', './sphuta.js', './ss-chaya.js', './ss-drishya.js', './ss-grahana.js', './ss-udaya.js']);
+  assert.deepEqual(reqs.sort(), ['./dhruva.js', './kala-dvara.js', './sphuta.js', './ss-chaya.js', './ss-drishya.js', './ss-grahana.js', './ss-udaya.js', './yantra.js']);
   for (const r of reqs) assert.ok(allowed.has(r), `${r} is not a sovereign file`);
   assert.equal(/\brequire\s*\(\s*["'](?!\.\/)/.test(text), false, 'no node built-in');
   assert.equal(/Math\.(?:sin|cos|tan|asin|acos|atan|atan2)\b/.test(text), false, 'the computation path uses the text\'s table');
