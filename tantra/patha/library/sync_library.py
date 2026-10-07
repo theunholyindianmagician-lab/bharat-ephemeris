@@ -68,7 +68,8 @@ def corrections(C):
                       "Demonstrates the π-verse गोपीभाग्यमधुव्रात…, whose 32 decoded digits agree with π in the first 31 "
                       "(attribution traditional, origin unverified), and Aryabhata's place-value alphabet system.")
     for sl in p6['slokas']:
-        sl['meter'] = sl['meter'].replace("Madhava's Pi Shloka", 'the traditional π-verse')
+        # ASCII 'Pi': the reader renders meter tags with text-transform: uppercase, which would turn π into Π
+        sl['meter'] = re.sub(r"Madhava's Pi Shloka|the traditional π-verse", 'the traditional Pi-verse', sl['meter'])
     p6['formula']['latex'] = ('\\sum_{i=1}^{32} d_i \\cdot 10^{-i} = 0.31415926535897932384626433832792, '
                               '\\quad \\frac{\\pi}{10} - \\sum_{i=1}^{32} d_i \\cdot 10^{-i} \\approx 3.03 \\times 10^{-32}')
     p6['codeOutput'] = p6['codeOutput'].replace("'dh','v','t']) → '31415946'", "'dh','r','t']) → '31415926'")
