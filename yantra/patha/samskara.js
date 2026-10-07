@@ -73,7 +73,9 @@
  * THE OWNER'S LEDGER: `fromLedger(file, { catalogue })` reads a certified vedha-lekha/1 ledger (vedha-lekha.js reduce):
  * the shadows through `fromVedha`, each lunar eclipse's contacts as one `grahana`, each evening crescent as `darshana`
  * with `seen`, and each Moon–junction-star timing as a polar `candra` at the star's dhruvaka (8.14-8.15). Star transits
- * set the site and the clock (tier a) and enter no motion; solar contacts and morning crescents are listed as not used.
+ * set the site and the clock (tier a) and enter no motion; morning crescents are listed as not used. Each solar eclipse's
+ * contacts enter as one `grahana-surya` (council KH-03): the text's own ch.5 parallax held, the conjunction and the latitude
+ * carried on the model; and `grahana-drishta` takes an eclipse seen or not seen, untimed, against 6.13's limit.
  * Browser: window.Samskara (needs Sphuta, ParahitaMadhyama, Katapayadi, KalaDvara, SSUdaya, SSChaya, SSGraha, SSGrahana,
  * SSDrishya, VedhaLekha); node: module.exports.
  */
@@ -309,6 +311,42 @@
   /** The text's sunset of civil day N at the site (ss-drishya.js sunEvent): the observer's own sunset, held fixed. */
   const sunsetOf = (N, site) => D.sunEvent(N, site, "set");
 
+  // ── the solar eclipse on the model (SS 4 with 5) ──────────────────────────────────────────────────────
+  // The text's own solar eclipse at the site (ss-grahana.js: the parva, the lambana iterated by 5.9, the nati of 5.10-5.12)
+  // gives the contacts at the text's values. Under a correction the conjunction moves with Moon − Sun and the half-durations
+  // with the Moon's latitude (the node), the discs and the rate; those are carried on the model, and the parallax of ch.5
+  // — a function of the Sun's place and the hour, which a correction of minutes moves by a second-order amount — is held at
+  // the text's value [reading]. Times in days since the Kali epoch.
+  const textModels = new WeakMap();
+  const textModelOf = (M) => { let M0 = textModels.get(M.ctx); if (!M0) { M0 = buildModel(M.ctx, {}); textModels.set(M.ctx, M0); } return M0; };
+  function solarOnModel(M, E0) {
+    const k0 = E0._k, nati = (t) => k0.trueLat(t) - k0.latFn(t);             // 5.10-5.12 at the text's values, held
+    const M0 = textModelOf(M);
+    const c0 = syzygy(M0, E0.parva.days, 0), shift = syzygy(M, c0, 0) - c0;  // the conjunction on each model (4.8)
+    const tm = E0.middle + shift;
+    const geom = (MM, t) => {
+      const b = { sun: MM.motion(t, "sun"), moon: MM.motion(t, "moon") }, d = GH.discsFrom(b);
+      const beta = MM.places(t).latitude - nati(t - (MM === M0 ? 0 : shift));
+      return { beta, halfSum: (d.sun + d.moon) / 2, sthiti: GH.ardhas(d.sun, d.moon, beta, b.moon - b.sun).sthiti, grahya: d.sun };
+    };
+    const at = (c) => {
+      if (c === "madhya" || E0.contacts[c] === null || E0.contacts[c] === undefined) return E0.middle + shift;
+      const s = c === "sparsha" ? -1 : 1, t0 = E0.contacts[c], g0 = geom(M0, t0), g = geom(M, t0 + shift);
+      const d = (g.sthiti > 0 ? g.sthiti : 0) - (g0.sthiti > 0 ? g0.sthiti : 0);     // nāḍīs
+      return t0 + shift + s * d / 60;
+    };
+    const g = geom(M, tm);
+    return { middle: tm, shift, at, channa: g.halfSum - Math.abs(g.beta), halfSum: g.halfSum, latitude: g.beta, grahya: g.grahya };
+  }
+  const solarText = new Map();
+  function textSolar(near, site, id) {
+    const key = `${near}|${site.latitude}|${site.deshantara}|${site.palabha}`;
+    if (!solarText.has(key)) solarText.set(key, GH.solarEclipse(near, site));
+    const E0 = solarText.get(key);
+    if (!E0 || !E0._k) throw new RangeError(`samskara: ${id}: the text gives no solar parva near this time`);
+    return E0;
+  }
+
   // ── observations → equations ────────────────────────────────────────────────────────────────────────
   const COMMON = ["id", "kind", "synthetic", "generator", "observer", "note"];
   const FIELDS = Object.freeze({
@@ -320,6 +358,8 @@
     madhyama: ["body", "t", "lambda", "sigma"],
     ayanamsha: ["t", "value", "sigma"],
     grahana: ["sparsha", "madhya", "moksha", "sigmaVinadi"],
+    "grahana-surya": ["site", "sparsha", "madhya", "moksha", "near", "sigmaVinadi"],
+    "grahana-drishta": ["body", "near", "site", "seen", "sigma"],
     "grahana-abhava": ["near", "sigma"],
     darshana: ["N", "site", "seen", "sigmaKalamsa"],
   });
@@ -412,6 +452,40 @@
           const E = lunarEclipse(M, near), at = { sparsha: E.possible ? E.sparsha : E.middle, madhya: E.middle, moksha: E.possible ? E.moksha : E.middle };
           return [...got.map(([k, v]) => (at[k] - v) * VINADI_PER_DAY), E.halfSum - Math.abs(E.latitude)];
         } };
+      }
+      case "grahana-surya": {
+        // a solar eclipse's timed contacts at a site: the text's moment on the model − the observed, in vināḍī, plus the
+        // inequality "an eclipse is possible here" (4.11 with the nati of 5.12)
+        const site = o.site;
+        if (!site || typeof site.deshantara !== "number" || (typeof site.latitude !== "number" && site.palabha === undefined)) throw new TypeError(`samskara: ${o.id}.site needs { latitude or palabha, deshantara }`);
+        const st = { latitude: site.latitude ?? 0, deshantara: site.deshantara, palabha: site.palabha !== undefined ? shadowAngula(site.palabha, `${o.id}.site.palabha`) : undefined };
+        if (st.palabha === undefined) delete st.palabha;
+        const got = ["sparsha", "madhya", "moksha"].filter((k) => o[k] !== undefined).map((k) => [k, daysOf(o[k], `${o.id}.${k}`, canon.name)]);
+        if (!got.length) throw new TypeError(`samskara: ${o.id} times none of sparsha, madhya, moksha`);
+        const near = o.near !== undefined ? daysOf(o.near, `${o.id}.near`, canon.name) : got.reduce((x, [, v]) => x + v, 0) / got.length;
+        const E0 = textSolar(near, st, o.id);
+        if (!E0.possible) throw new RangeError(`samskara: ${o.id}: the text gives no solar eclipse at this site; a seen eclipse the model misses is a result, not a row`);
+        const sig = o.sigmaVinadi ?? 6;
+        const NAME = { sparsha: "sparśa (SS 4.16, 5)", madhya: "madhya (SS 5.9)", moksha: "mokṣa (SS 4.16, 5)" };
+        return { ...base, t: near, rows: [
+          ...got.map(([k]) => ({ what: NAME[k], unit: "vināḍī", observed: 0, sigma: sig })),
+          { what: "eclipse possible here: half-sum − |latitude − nati| (SS 4.11, 5.12)", unit: "arcmin", sigma: 1, ineq: true, margin: 0.01 },
+        ], predict: (M) => { const X = solarOnModel(M, E0); return [...got.map(([k, v]) => (X.at(k) - v) * VINADI_PER_DAY), X.channa]; } };
+      }
+      case "grahana-drishta": {
+        // an eclipse seen, or not seen, untimed: SS 6.13's limit as an inequality — a twelfth of the Moon; three minutes of the Sun
+        if (o.body !== "candra" && o.body !== "surya") throw new RangeError(`samskara: ${o.id}.body is "candra" or "surya"`);
+        if (typeof o.seen !== "boolean") throw new TypeError(`samskara: ${o.id}.seen is true or false`);
+        const near = daysOf(o.near, `${o.id}.near`, canon.name), sg = sigmaOf(1), sign = o.seen ? 1 : -1;
+        const what = `${o.seen ? "seen" : "not seen"}: ${o.seen ? "" : "−("}obscuration − the 6.13 limit${o.seen ? "" : ")"}`;
+        if (o.body === "candra") return { ...base, t: near, rows: [{ what: `${what} (SS 4, 6.13: a twelfth of the Moon)`, unit: "arcmin", sigma: sg, ineq: true, margin: 0.01 }],
+          predict: (M) => { const E = lunarEclipse(M, near); return [sign * (E.halfSum - Math.abs(E.latitude) - E.discs.moon / GH.TEXT.moonSeenPart)]; } };
+        const site = o.site;
+        if (!site || typeof site.deshantara !== "number") throw new TypeError(`samskara: ${o.id}.site needs { latitude or palabha, deshantara }`);
+        const st = { latitude: site.latitude ?? 0, deshantara: site.deshantara, ...(site.palabha !== undefined ? { palabha: shadowAngula(site.palabha, `${o.id}.site.palabha`) } : {}) };
+        const E0 = textSolar(near, st, o.id);
+        return { ...base, t: near, rows: [{ what: `${what} (SS 4-5, 6.13: three minutes of the Sun)`, unit: "arcmin", sigma: sg, ineq: true, margin: 0.01 }],
+          predict: (M) => { const X = solarOnModel(M, E0); return [sign * (X.channa - GH.TEXT.sunUnseenArcmin)]; } };
       }
       case "grahana-abhava": {
         const near = daysOf(o.near, `${o.id}.near`, canon.name);
@@ -829,10 +903,13 @@
       const r = src.get(x.id);
       if (x.kind === "yamyottara") { skipped.push({ id: x.id, why: "a star transit sets the site and the clock (tier a), not the motion" }); continue; }
       if (x.kind === "grahana") {
-        if (x.body !== "candra") { skipped.push({ id: x.id, why: "a solar contact: the fit's eclipse equations are lunar (SS 4); the solar one carries the parallax of ch.5" }); continue; }
         if (!["sparsha", "madhya", "moksha"].includes(x.contact)) { skipped.push({ id: x.id, why: `${x.contact}: the fit takes sparśa, madhya and mokṣa` }); continue; }
         if (!x.antara || x.text.at === null) { skipped.push({ id: x.id, why: "the text gives no such contact here; a seen eclipse the model misses is a result, not a row" }); continue; }
-        const key = x.text.parva, o = ecl.get(key) || lab({ id: `ledger-grahana-${x.day}`, kind: "grahana", sigmaVinadi: opts.sigmaVinadi ?? 1 }, r);
+        const solar = x.body !== "candra", key = `${solar ? "s" : "c"}${x.text.parva}`;
+        const o = ecl.get(key) || lab(solar
+          ? { id: `ledger-grahana-surya-${x.day}`, kind: "grahana-surya", sigmaVinadi: opts.sigmaSolarVinadi ?? 6,
+            site: { latitude: red.site.latitude, deshantara: red.site.deshantara, ...(typeof red.site.palabha === "number" ? { palabha: red.site.palabha } : {}) } }
+          : { id: `ledger-grahana-${x.day}`, kind: "grahana", sigmaVinadi: opts.sigmaVinadi ?? 1 }, r);
         o[x.contact] = x.text.at + x.antara.asus * daysPerAsu;
         ecl.set(key, o);
         continue;
@@ -1063,7 +1140,7 @@
     return out;
   }
 
-  return Object.freeze({
+  return Object.freeze({ solarEclipseOnModel: (M, near, site) => solarOnModel(M, textSolar(near, site, "solarEclipseOnModel")),
     sine: S.sine || "table", withSine: (name) => samskaraOf(S.withSine(name), PM, KP, K, U.withSine(name), C.withSine(name), GR.withSine(name), GH.withSine(name), D.withSine(name), V.withSine(name)),
     CANONS, PARAMS, DEFAULT_PARAMS, KINDS: Object.freeze(Object.keys(FIELDS)), BODIES,
     model, contextOf, buildModel, lunarEclipse, syzygy, moonAt, kalamsaWest, sunsetOf,

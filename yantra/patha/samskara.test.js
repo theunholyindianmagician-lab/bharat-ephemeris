@@ -466,3 +466,31 @@ test('[decision 36] the default correction is robust: every record used as the f
   assert.ok(Math.abs(r.params['moon.epoch'].delta + 12) < 3 * r.params['moon.epoch'].sigma);
   assert.equal(SK.correct(obs, { epoch: T0, params: p, bija: false }).rejected.length, 0, 'nothing set aside from clean records');
 });
+
+test('[synthetic, council KH-03] solar contacts enter the fit: at the text\'s values the model gives ss-grahana\'s contacts, and a moved Moon and node come back from them', () => {
+  const site = { latitude: 23.18, deshantara: 0 };
+  const sols = GH.eclipsesBetween(dayOf(2026, 1, 1), dayOf(2040, 1, 1), site).filter((e) => e.kind === 'solar' && e.contacts.sparsha !== null && e.contacts.moksha !== null);
+  assert.ok(sols.length >= 5, `${sols.length} solar eclipses`);
+  const X0 = SK.solarEclipseOnModel(SK.model({}, { epoch: T0 }), sols[0].middle, site);
+  for (const c of ['sparsha', 'madhya', 'moksha']) assert.ok(Math.abs(X0.at(c) - sols[0].contacts[c]) < 1e-9, c);
+  const moved = { 'moon.epoch': 3, 'node.epoch': -30 }, Mt = SK.model(moved, { epoch: T0 });
+  const GEN = 'samskara.test.js: the text\'s solar eclipses on a moved model (SYNTHETIC)';
+  const obs = sols.map((E) => { const X = SK.solarEclipseOnModel(Mt, E.middle, site);
+    return { id: `s-${Math.round(E.middle)}`, kind: 'grahana-surya', site, near: E.middle, sparsha: X.at('sparsha'), moksha: X.at('moksha'), sigmaVinadi: 1, synthetic: true, generator: GEN }; });
+  const f = SK.samskara(obs, { epoch: T0, params: ['moon.epoch', 'node.epoch'], bija: false });
+  for (const n of Object.keys(moved)) assert.ok(Math.abs(f.params[n].delta - moved[n]) < 0.05 * Math.abs(moved[n]) + 0.05, `${n}: ${f.params[n].delta} against ${moved[n]}`);
+});
+
+test('[council KH-03] an eclipse seen or not seen, untimed, is an inequality on 6.13\'s limit; at the text\'s values its sign is the text\'s own verdict', () => {
+  const site = { latitude: 23.18, deshantara: 0 };
+  const list = GH.eclipsesBetween(dayOf(2026, 1, 1), dayOf(2031, 1, 1), site);
+  for (const E of list) {
+    const body = E.kind === 'lunar' ? 'candra' : 'surya';
+    for (const seen of [true, false]) {
+      const o = { id: `d-${Math.round(E.middle)}-${seen}`, kind: 'grahana-drishta', body, near: E.middle, seen, ...(body === 'surya' ? { site } : {}) };
+      const f = SK.samskara([o], { epoch: T0, params: ['node.epoch'], bija: false, freezeAbove: Infinity });
+      const v = f.residuals.before.inequalities.violated;
+      assert.equal(v === 0, seen === E.perceptible.seen, `${E.kind} ${E.middle.toFixed(2)} seen=${seen}: the text says ${E.perceptible.seen}`);
+    }
+  }
+});
