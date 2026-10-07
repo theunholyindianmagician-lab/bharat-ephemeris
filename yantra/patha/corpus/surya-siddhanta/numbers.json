@@ -1296,6 +1296,212 @@
      ],
      "n": 1935
     }
+   ],
+   "forbidden": [
+    "1870"
+   ]
+  },
+  {
+   "v": "12.85",
+   "items": [
+    {
+     "what": "Moon's orbit, yojanas",
+     "words": "khatraya-abdhi-dvi-dahana",
+     "values": [
+      "000",
+      4,
+      2,
+      3
+     ],
+     "n": 324000
+    },
+    {
+     "what": "Mercury's śīghra orbit",
+     "words": "aṅka-kha-dvi-tri-kṛta-śūnya-indu",
+     "values": [
+      9,
+      0,
+      2,
+      3,
+      4,
+      0,
+      1
+     ],
+     "n": 1043209
+    }
+   ],
+   "forbidden": [
+    "32430"
+   ]
+  },
+  {
+   "v": "12.86",
+   "items": [
+    {
+     "what": "Venus's śīghra orbit",
+     "words": "sapta-agni-rasa-abdhi-rasa-ṣaṭ-yama",
+     "values": [
+      7,
+      3,
+      6,
+      4,
+      6,
+      6,
+      2
+     ],
+     "n": 2664637
+    },
+    {
+     "what": "Sun's orbit",
+     "words": "kha-kha-artha-eka-sura-arṇava",
+     "values": [
+      0,
+      0,
+      5,
+      1,
+      33,
+      4
+     ],
+     "n": 4331500
+    }
+   ]
+  },
+  {
+   "v": "12.87",
+   "items": [
+    {
+     "what": "Mars's orbit",
+     "words": "aṅka-śūnya-aṅka-ṣaṭ-veda-eka-bhujaṅgama",
+     "values": [
+      9,
+      0,
+      9,
+      6,
+      4,
+      1,
+      8
+     ],
+     "n": 8146909
+    },
+    {
+     "what": "Moon's apogee orbit",
+     "words": "kṛta-aṣṭa-abdhi-vasu-dvi-tri-aṣṭa-vahni",
+     "values": [
+      4,
+      8,
+      4,
+      8,
+      2,
+      3,
+      8,
+      3
+     ],
+     "n": 38328484
+    }
+   ]
+  },
+  {
+   "v": "12.88",
+   "items": [
+    {
+     "what": "Jupiter's orbit",
+     "words": "kṛta-ṛtu-muni-pañca-adri-guṇa-indu-viṣaya",
+     "values": [
+      4,
+      6,
+      7,
+      5,
+      7,
+      3,
+      1,
+      5
+     ],
+     "n": 51375764
+    },
+    {
+     "what": "Rāhu's orbit",
+     "words": "veda-tarka-aṣṭa-dvi-śaila-artha-kha-kuñjara",
+     "values": [
+      4,
+      6,
+      8,
+      2,
+      7,
+      5,
+      0,
+      8
+     ],
+     "n": 80572864
+    }
+   ]
+  },
+  {
+   "v": "12.89",
+   "items": [
+    {
+     "what": "Saturn's orbit",
+     "words": "pañca-bāṇa-akṣi-nāga-ṛtu-rasa-adri-arka",
+     "values": [
+      5,
+      5,
+      2,
+      8,
+      6,
+      6,
+      7,
+      12
+     ],
+     "n": 127668255
+    },
+    {
+     "what": "the stars' orbit",
+     "words": "ravi-kha-śūnya-aṅka-vasu-randhra-śara-aśvin",
+     "values": [
+      12,
+      0,
+      0,
+      9,
+      8,
+      9,
+      5,
+      2
+     ],
+     "n": 259890012
+    }
+   ],
+   "forbidden": [
+    "25980012",
+    "25989012"
+   ]
+  },
+  {
+   "v": "12.90",
+   "items": [
+    {
+     "what": "the brahmāṇḍa circuit",
+     "words": "kha-vyoma-khatraya-kha-sāgara-ṣaṭka-nāga-vyoma-aṣṭa-śūnya-yama-rūpa-naga-aṣṭa-candra",
+     "values": [
+      0,
+      0,
+      "000",
+      0,
+      4,
+      6,
+      8,
+      0,
+      8,
+      0,
+      2,
+      1,
+      7,
+      8,
+      1
+     ],
+     "n": 18712080864000000
+    }
+   ],
+   "forbidden": [
+    "187120808640000000"
    ]
   }
  ],
@@ -1405,6 +1611,34 @@
   {
    "text": "text: nimiṣa",
    "why": "14.5 reads animiṣa, the fish (Mīna); forced by 14.4's 86° steps"
+  },
+  {
+   "text": "मंगल ७२.५",
+   "why": "Mars manda mean is 73.5 (75/72, 2.35)"
+  },
+  {
+   "text": "कुज ७२.५",
+   "why": "as above"
+  },
+  {
+   "text": "R_manda,☉ ≈ 13°40′",
+   "why": "13°40′ is the odd end; the mean is 13°50′"
+  },
+  {
+   "text": "2,993 असु",
+   "why": "Vṛṣa rises in 1795 asus (3.44), not 1791"
+  },
+  {
+   "text": "1 घटी = 3,600 असु",
+   "why": "1.11: a ghaṭī is 360 asus"
+  },
+  {
+   "text": "κ_m = ग्रह − मन्दोच्च",
+   "why": "2.29: the planet is subtracted from the apex"
+  },
+  {
+   "text": "मेष = तुल = 1670",
+   "why": "at Laṅkā Kanyā = Meṣa; the edition paired Meṣa with Tulā (3.45)"
   }
  ]
 }
