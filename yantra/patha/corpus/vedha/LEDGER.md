@@ -73,8 +73,8 @@ nāḍīs of the turn (SS 1.11-1.12, 13.23): 6 prāṇa = 1 vināḍī, 60 vinā
 the `kapala` records. Sunrise is the instant the true Sun's hour angle is minus its half-day (2.61-2.63), the hour
 angle being the meridian's asus less the Sun's own ascension (3.42 at its point, `ss-udaya.js`) — the sunrise
 `ss-grahana.js`'s clock counts from and `ss-chaya.js`'s shadow clock reads as half-day ∓ nata. Counts here are asus of
-the **turn**; `ss-grahana.js`'s `clock().ghatiAfterSunrise` is in the Sun's own asus (2.59), about 7 vināḍī less at 55
-ghaṭī, and must not be compared with a bowl count directly. The `day` is `{ "kali": N }` or `{ "calendar", "year", "month", "day" }`; for a night event it is the civil day of
+the **turn**, as `ss-grahana.js`'s `clock().ghatiAfterSunrise` now counts too (its `sunGhatiAfterSunrise` is the Sun's
+own asus, about 7 vināḍī less at 55 ghaṭī, and is not a bowl count). `vedha.html` writes these records for you. The `day` is `{ "kali": N }` or `{ "calendar", "year", "month", "day" }`; for a night event it is the civil day of
 the sunrise before it (Jyotirmīmāṃsā p.36).
 
 ### `yamyottara` — a star on the meridian (SS 1.12, 2.58, 2.63, 3.42; 12.72-12.73)
