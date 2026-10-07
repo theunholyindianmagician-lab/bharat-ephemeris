@@ -10,6 +10,10 @@ There are **no observations here yet**. The test (`ss-chaya.test.js`) makes synt
 forward model and reduces them back; those records say `"synthetic": true` and name their generator, and they live only
 in the test. A synthetic record must never be stored here as if it were an observation.
 
+The whole season's record — star transits, eclipse contacts, crescents, the Moon on a junction star, and the
+predictions written first — goes in the sealed ledger of [LEDGER.md](LEDGER.md) (format `vedha-lekha/1`, `vedha-lekha.js`),
+which carries these shadow records unchanged.
+
 ## Units — the owner's, and only the owner's
 
 | Quantity | Unit | Source |

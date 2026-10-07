@@ -281,18 +281,30 @@
     const halfDay = halfDayOfKj(kj, st.palabha);                                      // 2.60-2.63
     return { lambdaTrop: lam, hourAngleAsus: ha, halfDayAsus: halfDay, unnataAsus: halfDay - Math.abs(ha), above: Math.abs(ha) < halfDay };
   }
-  /** The clock at the site: civil date and local mean time; and the ghaṭīs of the turn since sunrise (3.46-3.48). */
+  /** The clock at the site: civil date and local mean time; the ghaṭīs since sunrise and to sunset in nāḍīs of the turn
+   *  (1.11-1.12, what a kapāla calibrated on the stars counts), and in the Sun's own asus (its hour angle, 2.59-2.62),
+   *  which run about 59 asus a day slower. */
   function clock(t, site) {
     const st = site ? siteOf(site) : LANKA;
     const local = t + st.deshantara / 360, day = Math.floor(local);
     let s = Math.round((local - day) * 86400), d = day;
     if (s >= 86400) { s -= 86400; d += 1; }
     const p2 = (x) => String(x).padStart(2, "0"), ymd = (g) => `${g.year}-${p2(g.month)}-${p2(g.day)}`;
-    const A = ayanamsha(t), sunT = mod(S.sphutaAtDays(t).sun + A, 360), mer = meridianAsus(t, st, A), pb = st.palabha || 0;
-    const since = U.sinceSunrise(sunT, mer, pb), halfDay = U.halfDay(sunT, pb);
+    const pb = st.palabha || 0;
+    // the Sun's own asus since it rose (its hour angle + half-day) and to its setting, at a moment
+    const sunAt = (x) => { const A = ayanamsha(x), sunT = mod(S.sphutaAtDays(x).sun + A, 360), since = U.sinceSunrise(sunT, meridianAsus(x, st, A), pb);
+      return { since, toSet: 2 * U.halfDay(sunT, pb) - since }; };
+    const now = sunAt(t), w = (x) => mod(x + 10800, 21600) - 10800;
+    // the instants of that sunrise and sunset: the Sun's asus run 21,600 to the civil day
+    let rise = t - now.since / 21600, set = t + now.toSet / 21600;
+    for (let i = 0; i < 6; i++) { rise -= w(sunAt(rise).since) / 21600; set += w(sunAt(set).toSet) / 21600; }
+    // asus of the turn between two instants: the meridian runs 21,600 + the mean Sun's minutes to the civil day (1.11-1.12)
+    const turnAsus = (a, b) => (b - a) * (21600 + MEAN.sun) + 60 * (ayanamsha(b) - ayanamsha(a));
     return { days: t, kaliDay: d, date: ymd(K.civilFromKaliDay(d, "gregorian")), julian: ymd(K.civilFromKaliDay(d, "julian")),
       lmt: `${p2(Math.floor(s / 3600))}:${p2(Math.floor(s / 60) % 60)}:${p2(s % 60)}`, hours: (local - day) * 24,
-      ghatiAfterSunrise: since / U.GHATI, ghatiBeforeSunset: (2 * halfDay - since) / U.GHATI };
+      sunrise: rise, sunset: set,
+      ghatiAfterSunrise: turnAsus(rise, t) / U.GHATI, ghatiBeforeSunset: turnAsus(t, set) / U.GHATI,      // nāḍīs of the turn
+      sunGhatiAfterSunrise: now.since / U.GHATI, sunGhatiBeforeSunset: now.toSet / U.GHATI };            // the Sun's own asus
   }
 
   function finish(E, k) {

@@ -254,6 +254,15 @@ test('[text 6.13] a twelfth of the Moon is seen, three minutes of the Sun are no
   assert.ok(s.possible && s.channa < 3 && s.perceptible.threshold === 3 && !s.perceptible.seen && !s.seenAtSite);
 });
 
+test('[theorem 1.11-1.12] the clock counts nāḍīs of the turn (what a kapāla set by the stars counts); the Sun\'s own asus run slower by its motion in right ascension', () => {
+  const t = kali(2026, 3, 3) + 0.4, c = Gr.clock(t, UJJAIN);
+  assert.ok(Math.abs(Gr.clock(c.sunrise, UJJAIN).sunGhatiAfterSunrise % 60) < 1e-6 || Math.abs(Gr.clock(c.sunrise, UJJAIN).sunGhatiAfterSunrise - 60) < 1e-6, 'the clock\'s sunrise is the Sun\'s rising');
+  const turn = (t - c.sunrise) * (21600 + Gr.MEAN.sun) + 60 * (S.ayanamshaSS(S.spandasOfDays(t)) - S.ayanamshaSS(S.spandasOfDays(c.sunrise)));
+  assert.ok(Math.abs(c.ghatiAfterSunrise * 360 - turn) < 1e-9);
+  const lag = (c.ghatiAfterSunrise - c.sunGhatiAfterSunrise) * 360 / (t - c.sunrise);   // asus a day
+  assert.ok(lag > 45 && lag < 75, `${lag} asus a day`);
+});
+
 // ── 2026 at Ujjayinī ───────────────────────────────────────────────────────────────────────────────
 
 test('[measured] 2026 at Ujjayinī: the text gives two lunar eclipses, both total — 3 March (rising eclipsed) and 28 August (Moon down) — and no solar eclipse', (t) => {
