@@ -17,12 +17,14 @@
  * inequality that comes from the obliquity.
  * Times are days since the Kali epoch, midnight at Laṅkā (the SS ahargaṇa); a site is { latitude, deshantara } in degrees,
  * deśāntara east of the Laṅkā–Ujjayinī meridian positive. Names other than the text's are marked in NAMES_SOURCE.
- * Browser: window.Panchanga (needs window.Sphuta, window.Dhruva, window.KalaDvara); node: module.exports.
+ * Lagna: by the sphere (default), or by the text's own rising-times ({ lagna: "text" }: SS 3.42-3.48, ss-udaya.js).
+ * Browser: window.Panchanga (needs window.Sphuta, window.Dhruva, window.KalaDvara; window.SSUdaya for the text's lagna);
+ * node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"));
-  else root.Panchanga = factory(root.Sphuta, root.Dhruva, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (S, D, K) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"), require("./ss-udaya.js"));
+  else root.Panchanga = factory(root.Sphuta, root.Dhruva, root.KalaDvara, root.SSUdaya);
+})(typeof globalThis !== "undefined" ? globalThis : this, function (S, D, K, U) {
   "use strict";
   function build(placesFn, model) {
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -183,15 +185,22 @@
       sankrantis: sank };
   }
 
-  /** Sidereal rising sign (lagna) at t: the ecliptic point on the eastern horizon, found on the turn about the dhruva. */
+  /** Sidereal rising sign (lagna) at t: the ecliptic point on the eastern horizon, found on the turn about the dhruva —
+   *  by the sphere, or with { lagna: "text" } by SS 3.42-3.48 (rising-times from 1397 and the palabhā, linear within a
+   *  sign; site.palabha if the owner measured it, else from the latitude by the table). */
   function lagnaAt(t, site, opts) {
     checkSite(site);
     const p = placesAt(t), A = ayanamshaAt(t, opts), e = epsOf(opts) * D2R, phi = site.latitude * D2R;
     const localFrac = mod(t + site.deshantara / 360, 1);
-    const ramc = mod(p.mean.sun + A + 360 * localFrac - 180, 360) * D2R;      // right ascension of the meridian
-    const asc = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e))) * R2D;
+    const ramcDeg = mod(p.mean.sun + A + 360 * localFrac - 180, 360), ramc = ramcDeg * D2R;   // right ascension of the meridian
+    let asc;
+    if (opts && opts.lagna === "text") {
+      if (!U) throw new Error("panchanga: the text's lagna needs ss-udaya.js");
+      const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude);
+      asc = U.lagnaFromMeridian(mod(p.sun + A, 360), ramcDeg * 60, pb, opts);
+    } else asc = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e))) * R2D;
     const sid = mod(asc - A, 360);
-    return { longitude: sid, rashi: RASHI[Math.floor(sid / 30)], index: Math.floor(sid / 30) };
+    return { longitude: sid, rashi: RASHI[Math.floor(sid / 30)], index: Math.floor(sid / 30), method: opts && opts.lagna === "text" ? "SS 3.42-3.48" : "sphere" };
   }
 
   /** The full pañcāṅga of civil day N (sunrise to the next sunrise) at the site. */
@@ -232,7 +241,7 @@
     if (!site || typeof site.latitude !== "number" || typeof site.deshantara !== "number") throw new TypeError("panchanga: site needs { latitude, deshantara } in degrees");
   }
 
-  return Object.freeze({ moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
+  return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
     placesAt, sunHourAngle, sunEvent, sunrise, sunset, limbsAt, tithiName, karanaName, nextChange, prevChange, syzygyNear, sankrantisBetween, lunarMonth, lagnaAt, panchanga });
   }
   return build(S.sphutaAtDays, "sūrya-siddhānta");

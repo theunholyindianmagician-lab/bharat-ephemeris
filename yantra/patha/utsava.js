@@ -16,12 +16,14 @@
  * NOT in any local text — every festival rule below, the five-fold day (prātaḥ, saṅgava, madhyāhna, aparāhṇa, sāyāhna),
  * pradoṣa, niśītha, aruṇodaya, the choice between two days, and the month naming by saṅkrānti. They are common practice
  * as printed pañcāṅgas apply it; each carries status "unverified" until the governing nibandha is in the repository.
- * Browser: window.Utsava (needs Panchanga, Sphuta, Dhruva, KalaDvara); node: module.exports.
+ * Candra-darśana (SS 10.1-10.4, with 9.5 and 7.8-7.10): the first evening after amāvāsyā on which Sun and Moon set at least
+ * 12 kālāṃśa apart — the text's rule — with the Moon's setting after sunset; ss-udaya.js does the arithmetic.
+ * Browser: window.Utsava (needs Panchanga, Sphuta, Dhruva, KalaDvara, SSUdaya); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"));
-  else root.Utsava = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./sphuta.js"), require("./dhruva.js"), require("./kala-dvara.js"), require("./ss-udaya.js"));
+  else root.Utsava = factory(root.Panchanga, root.Sphuta, root.Dhruva, root.KalaDvara, root.SSUdaya);
+})(typeof globalThis !== "undefined" ? globalThis : this, function (P, S, D, K, U) {
   "use strict";
   function build(P) {
   const mod = (a, m) => ((a % m) + m) % m;
@@ -126,6 +128,33 @@
       a = b; fa = fb;
     }
     return null;
+  }
+
+  /** SS 10.1-10.4: candra-darśana after each amāvāsyā in [t1, t2) — the first evening the Moon is seen (≥ 12 kālāṃśa
+   *  between the settings of Sun and Moon, the Moon's place carried by 7.8-7.10 to the ecliptic point setting with it),
+   *  its moonset after sunset by 10.3-10.4, and the kālāṃśa of each evening tried. Positions are the pañcāṅga's own
+   *  (sidereal) made tropical with its ayanāṃśa (3.10); the evening is the pañcāṅga's sunset. */
+  function candraDarshana(t1, t2, site, opts = {}) {
+    if (!U) throw new Error("utsava: candra-darśana needs ss-udaya.js");
+    const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude), out = [];
+    let conj = P.syzygyNear(t1, 0, +1);
+    while (conj !== null && conj < t2) {
+      const evenings = [];
+      for (let N = Math.floor(conj + site.deshantara / 360) - 1; N <= Math.floor(conj) + 5 && evenings.length < 4; N++) {
+        const set = P.sunset(N, site, opts); if (set === null || set <= conj) continue;
+        const p = P.placesAt(set), A = P.ayanamshaAt(set, opts);
+        const r = U.moonAfterSunset({ sun: mod(p.sun + A, 360), moon: mod(p.moon + A, 360), moonLatArcmin: p.moonLatitude * 60,
+          sunBhukti: bhukti(set, "sun"), moonBhukti: bhukti(set, "moon"), palabha: pb }, opts);
+        evenings.push({ N, sunset: set, hoursAfterConjunction: (set - conj) * 24, kalamsa: r.kalamsa, visible: r.visible,
+          moonset: set + r.moonsetAfterSunsetAsus / U.GHATI * P.NADI_DAYS, moonsetAfterSunsetGhati: r.moonsetAfterSunsetGhati });
+        if (r.visible) break;
+      }
+      const first = evenings.find((e) => e.visible) || null;
+      out.push({ amavasya: conj, first, N: first && first.N, civil: first && K.civilFromKaliDay(first.N, "gregorian"), evenings,
+        source: "SS 10.1-10.4 (12 kālāṃśa), 9.5, 7.8-7.10 at the horizon; positions and sunset: the pañcāṅga's" });
+      conj = P.syzygyNear(conj + 25, 0, +1);
+    }
+    return out;
   }
 
   // ── festival rules [unverified] ─────────────────────────────────────────────────────────────────
@@ -239,7 +268,7 @@
   }
 
   return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
-    shadashitimukhas, pitrDays, cardinalInSky, kalaWindows, moonrise, tithiSpan, dayOfRule, festivals });
+    shadashitimukhas, pitrDays, cardinalInSky, kalaWindows, moonrise, tithiSpan, dayOfRule, festivals, candraDarshana });
   }
   return build(P);
 });
