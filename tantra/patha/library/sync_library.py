@@ -28,11 +28,12 @@ What it does, in order
   python3 scripts/library/sync_library.py            # full sync
   python3 scripts/library/sync_library.py --check    # verify only (exit 1 on any mismatch), no files written
 """
-import json, os, re, sys, io, hashlib, subprocess, tempfile, contextlib, datetime, html as H
+import json, os, re, sys, io, hashlib, subprocess, tempfile, contextlib, datetime, shutil, html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LIB = os.path.join(ROOT, 'library.html'); DL = os.path.join(ROOT, 'downloads')
-PY = os.path.expanduser('~/.local/bin/python3.12')
-if not os.path.exists(PY): PY = sys.executable
+# the interpreter that executes the snippets: $LIBRARY_PYTHON if set, else python3.12 on PATH, else this interpreter
+PY = os.environ.get('LIBRARY_PYTHON') or shutil.which('python3.12') or sys.executable
+if not (os.path.exists(PY) or shutil.which(PY)): PY = sys.executable
 DATE = datetime.date.today().isoformat()
 PYVER = subprocess.run([PY, '-c', 'import platform; print(platform.python_version())'], capture_output=True, text=True).stdout.strip() or 'unknown'  # the interpreter that actually executed the snippets
 CHECK = '--check' in sys.argv

@@ -13,13 +13,14 @@ Outputs (all under corpus/bphs/):
                            and the verdict used by bphs_canon.py
 
 Usage: python3 scripts/library/bphs_witness.py [--wiki DIR] [--sd DIR]
+  --wiki defaults to $BPHS_WIKI_SOURCE, else scratch/lib-audit/wiki (adhyaya-*.wiki.txt); --sd to scratch/lib-audit/sd
 """
 import re, glob, json, os, sys, html as H, difflib
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'corpus', 'bphs')
 args = sys.argv[1:]
 def opt(k, d): return args[args.index(k) + 1] if k in args else d
-WIKI = opt('--wiki', os.path.expanduser('~/Projects/tribev2/bphs-book/source'))
+WIKI = opt('--wiki', os.environ.get('BPHS_WIKI_SOURCE') or os.path.join(ROOT, 'scratch', 'lib-audit', 'wiki'))
 SD = opt('--sd', os.path.join(ROOT, 'scratch', 'lib-audit', 'sd'))
 DIG = '०१२३४५६७८९'
 def toint(s): return int(''.join(str(DIG.index(c)) if c in DIG else c for c in s))
@@ -71,10 +72,13 @@ def norm(x): return re.sub(r'[\s।॥\-‌‍ऽ]', '', x)
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    wiki_files = sorted(glob.glob(os.path.join(WIKI, 'adhyaya-*.wiki.txt'))); sd_files = glob.glob(os.path.join(SD, 'par*.html'))
+    if not wiki_files or not sd_files:   # never overwrite the corpus with an empty witness
+        sys.exit('no witness files: --wiki %s (adhyaya-*.wiki.txt) and --sd %s (par*.html) must both exist' % (WIKI, SD))
     wiki = {}
-    for f in sorted(glob.glob(os.path.join(WIKI, 'adhyaya-*.wiki.txt'))):
+    for f in wiki_files:
         ch = int(re.search(r'adhyaya-(\d+)', f).group(1)); wiki[ch] = parse_wiki(f)
-    sd = parse_sd(sorted(glob.glob(os.path.join(SD, 'par*.html')), key=lambda p: int(re.search(r'par(\d\d)', p).group(1))))
+    sd = parse_sd(sorted(sd_files, key=lambda p: int(re.search(r'par(\d\d)', p).group(1))))
     json.dump({str(k): v for k, v in sorted(wiki.items())}, open(os.path.join(OUT, 'wikisource.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({str(k): v for k, v in sorted(sd.items())}, open(os.path.join(OUT, 'sanskritdocuments.json'), 'w'), ensure_ascii=False, indent=1)
     report = {}
