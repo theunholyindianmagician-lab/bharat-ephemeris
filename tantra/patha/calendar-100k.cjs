@@ -2,27 +2,27 @@
 'use strict';
 /* scripts/calendar-100k.cjs — the Sūrya-Siddhānta's lunisolar calendar for every Kali year whose [start, end) meets the
  * proleptic Gregorian span −50000-01-01 … 50000-12-31 (Kali years −46,897 … 53,099), on the sovereign modules only:
- * kala-dvara.js, sphuta.js, panchanga.js, ss-graha.js, ss-ahargana.js (with dhruva.js and ss-udaya.js under panchanga).
- * The sky tier is not generated (it refuses outside −500 … 2150).
+ * kala-dvara.js, sphuta.js, panchanga.js, ss-graha.js, ss-ahargana.js (with dhruva.js and ss-udaya.js under panchanga), and
+ * for the default tier ss-tier.js with parampara.js and the paramparā record.
  *
- * TIERS. The calendar is built for one named tier (--tier, required; see TIERS below). Owner decision 2026-10-08: the
- * text tier's PRIMARY DEFAULT is "Sūrya-Siddhānta + Parameśvara's saṃskāra" (the saṃskāra corrects only the Moon and the
- * node); the plain Sūrya-Siddhānta is the secondary, labelled choice; the third choice is "Modern Bhāratīya (dṛk)", from
- * the owner's own dṛk derivations. Only the plain text, tier "ss", can be computed by this generator now. The default
- * tier's 100,000-year calendar and manifest are produced after Stage B, when the saṃskāra is available as a calendar;
- * they get their own manifest file, and corpus/calendar/manifest-100k.json stays the plain text's ("tier": "ss").
+ * TIERS. The calendar is built for one named tier (--tier; see TIERS below). Owner decision 2026-10-08: the text tier's
+ * PRIMARY DEFAULT is "Sūrya-Siddhānta + Parameśvara's saṃskāra" (tier "ss+parameshvara"; the saṃskāra corrects only what
+ * the paramparā record names — today the Moon and the node); the plain Sūrya-Siddhānta (tier "ss") is the secondary,
+ * labelled choice; the third choice, "Modern Bhāratīya (dṛk)", is not generated (it refuses outside 1850-2150). The default
+ * tier's places are ss-tier.js's (SSTier.calendar: the text's model with the record's mean-place shifts, read through
+ * parampara.js from corpus/parampara/samskara.json), the same code math-core.js and the pages use. Each tier has its own
+ * manifest: corpus/calendar/manifest-100k-ss-parameshvara.json for the default, corpus/calendar/manifest-100k.json for "ss".
  *
  * The core of each year is SSAhargana.yearOfKali(k, Panchanga) — the function a page's year panel uses — so generator and
  * page share one implementation. Each year is one NDJSON line (keys in a fixed order); shards of 1,000 Kali years are
  * gzip files kali_<from>_<to>.ndjson.gz in --out, which must lie outside the repository. Every year is checked against
  * the invariants below; the run fails (exit 1) on any failure, exception, non-finite value, or a year that takes more
- * than 30 s. With --write-manifest it writes the tier's manifest (corpus/calendar/manifest-100k.json for "ss"; no
- * absolute path in it).
+ * than 30 s. With --write-manifest it writes the tier's manifest (no absolute path in it).
  *
- * Usage: node scripts/calendar-100k.cjs --tier ss [--from-year -50000] [--to-year 50000] [--out DIR] [--workers N] [--days]
- *          [--write-manifest] [--verify]
- *   --tier ID        the calendar to build: "ss" (the plain Sūrya-Siddhānta; "classical" is accepted for it). Required,
- *                    so that no manifest is taken for the text tier's default by mistake
+ * Usage: node scripts/calendar-100k.cjs [--tier ss+parameshvara] [--from-year -50000] [--to-year 50000] [--out DIR] [--workers N]
+ *          [--days] [--write-manifest] [--verify]
+ *   --tier ID        the calendar to build: "ss+parameshvara" (the default; "ss-parameshvara" and "ss parameshvara" are
+ *                    accepted for it) or "ss" (the plain Sūrya-Siddhānta; "classical" is accepted for it)
  *   --out DIR        where the shards go (default: <os temp dir>/calendar-100k-out/<tier>); refused inside the repository
  *   --workers N      worker threads (default: the number of CPUs)
  *   --days           also one row per civil day (sunrise at Ujjayinī, vāra, the limbs at sunrise) in day_kali_*.ndjson.gz;
@@ -41,6 +41,7 @@ const K = require('../kala-dvara.js');
 const P = require('../panchanga.js');
 const G = require('../ss-graha.js');
 const A = require('../ss-ahargana.js');
+const SST = require('../ss-tier.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const YUGA = 1577917828, SUN = 4320000;
@@ -59,31 +60,45 @@ const dateOf = (t, calendar = 'gregorian') => ymd(K.civilFromKaliDay(Math.floor(
 const kaliDay = (year, month, day) => K.kaliDayFromCivil({ calendar: 'gregorian', year, month, day });
 
 // ── the tiers ──────────────────────────────────────────────────────────────────────────────────────────────
-/** The calendars this generator can build, by tier id. `calendar` is the panchanga.js instance whose places make the new
- *  moons and saṅkrāntis; `manifest` is the tier's manifest file in corpus/calendar/. Only the plain text is here: the
- *  text tier's default (the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node, and
- *  so moves the new moons that bound every month [reasoning]) is added after Stage B, with its own manifest file. */
+const PARAMESHVARA = SST.correction('parameshvara');               // the paramparā record, through parampara.js (never typed here)
+/** The calendars this generator builds, by tier id. `calendar` is the panchanga.js instance whose places make the new
+ *  moons and saṅkrāntis (for the default, ss-tier.js's: Panchanga.withPlaces on the saṃskāra places; for "ss", panchanga.js
+ *  itself); `manifest` is the tier's manifest file in corpus/calendar/; `modules` are the files, beyond MODULES, whose
+ *  sha256 the manifest records. */
 const TIERS = Object.freeze({
+  'ss+parameshvara': Object.freeze({
+    id: 'ss+parameshvara', calendar: SST.calendar({ samskara: 'parameshvara' }), manifest: 'manifest-100k-ss-parameshvara.json',
+    label: PARAMESHVARA.label, labelSa: PARAMESHVARA.labelSa,
+    role: "the text tier's primary default (owner decision 2026-10-08)",
+    samskara: Object.freeze({ corrects: PARAMESHVARA.corrects, moonArcmin: PARAMESHVARA.moonArcmin, nodeArcmin: PARAMESHVARA.nodeArcmin,
+      epochKali: PARAMESHVARA.epochKali, julian: PARAMESHVARA.julian, rule: PARAMESHVARA.rule, record: 'corpus/parampara/samskara.json (parampara.js samskaraParameshvara)' }),
+    modules: Object.freeze(['ss-tier.js', 'parampara.js', 'corpus/parampara/samskara.json', 'corpus/parampara/registry.json']),
+  }),
   ss: Object.freeze({
     id: 'ss', calendar: P, manifest: 'manifest-100k.json',
-    label: 'Sūrya-Siddhānta (plain text)',
+    label: 'Sūrya-Siddhānta (plain text)', labelSa: 'सूर्य-सिद्धान्त',
     role: "the text tier's secondary, labelled choice (owner decision 2026-10-08); the default is the Sūrya-Siddhānta with Parameśvara's saṃskāra",
+    samskara: null, modules: Object.freeze([]),
   }),
 });
-const TIER_ALIASES = Object.freeze({ classical: 'ss' });
-const NOT_GENERATED = "Only the plain Sūrya-Siddhānta (--tier ss) is computed by this generator now. The text tier's default, the Sūrya-Siddhānta " +
-  "with Parameśvara's saṃskāra (it corrects only the Moon and the node), is produced after Stage B, with its own manifest. The sky tier " +
-  "('drik') and 'Modern Bhāratīya (dṛk)' are not generated.";
+const DEFAULT_TIER = 'ss+parameshvara';
+const TIER_ALIASES = Object.freeze({ classical: 'ss', 'ss parameshvara': 'ss+parameshvara', 'ss-parameshvara': 'ss+parameshvara' });
+const NOT_GENERATED = "The generator builds the two text tiers: 'ss+parameshvara' (the default: the Sūrya-Siddhānta with Parameśvara's saṃskāra) and 'ss' " +
+  "(the plain Sūrya-Siddhānta). 'Modern Bhāratīya (dṛk)' ('drik') is not generated: it refuses outside 1850-2150. 'calibrated' was retired on 2026-10-08.";
 /** What a tier's manifest says about itself, beside its label. */
 const TIER_NOTE = Object.freeze({
+  'ss+parameshvara': "Built for the text tier's primary default (owner decision 2026-10-08): the Sūrya-Siddhānta's model with Parameśvara's " +
+    "saṃskāra, the mean-place shifts that corpus/parampara/samskara.json records (fitted to his recorded eclipses), carried at the text's own " +
+    "rates. It corrects only what the record names (" + PARAMESHVARA.corrects.join(', ') + "); the Sun, the planets, mean Jupiter (the saṃvatsara) " +
+    "and every rate are the text's. The plain Sūrya-Siddhānta's calendar is manifest-100k.json.",
   ss: "Built for the plain Sūrya-Siddhānta, the text tier's secondary, labelled choice. The text tier's default (owner decision " +
     "2026-10-08) is the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node; since the Moon " +
-    "makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar and " +
-    "manifest are produced after Stage B, in a manifest file of their own; this file stays the plain text's.",
+    "makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar has " +
+    "its own manifest, manifest-100k-ss-parameshvara.json; this file stays the plain text's.",
 });
-/** The tier record for an id (or alias); refuses an unknown or not-yet-computable tier. */
+/** The tier record for an id (or alias); no id → the default tier ('ss+parameshvara'). Refuses an unknown tier. */
 function tierOf(id) {
-  if (id === undefined || id === null || id === '') throw new RangeError(`calendar-100k: choose a tier (--tier ss). ${NOT_GENERATED}`);
+  if (id === undefined || id === null || id === '') id = DEFAULT_TIER;
   const key = typeof id === 'string' && Object.hasOwn(TIER_ALIASES, id) ? TIER_ALIASES[id] : id;
   const t = typeof key === 'string' && Object.hasOwn(TIERS, key) ? TIERS[key] : null;
   if (!t) throw new RangeError(`calendar-100k: tier "${id}" is not generated here. ${NOT_GENERATED}`);
@@ -289,7 +304,7 @@ function shardsOf(range) {
 
 // ── the CLI ────────────────────────────────────────────────────────────────────────────────────────────────
 function parseArgs(argv) {
-  const o = { tier: undefined, fromYear: -50000, toYear: 50000, out: null, workers: os.cpus().length || 1, days: false, writeManifest: false, verify: false };
+  const o = { tier: DEFAULT_TIER, fromYear: -50000, toYear: 50000, out: null, workers: os.cpus().length || 1, days: false, writeManifest: false, verify: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], next = () => { if (i + 1 >= argv.length) throw new Error(`${a} needs a value`); return argv[++i]; };
     if (a === '--tier') o.tier = next();
@@ -302,8 +317,8 @@ function parseArgs(argv) {
     else if (a === '--verify') o.verify = true;
     else throw new Error(`unknown option ${a}`);
   }
-  o.tier = tierOf(o.tier).id;                                        // required: refuses a missing, unknown or not-yet tier
-  if (o.out === null) o.out = path.join(os.tmpdir(), 'calendar-100k-out', o.tier);
+  o.tier = tierOf(o.tier).id;                                        // refuses an unknown tier
+  if (o.out === null) o.out = path.join(os.tmpdir(), 'calendar-100k-out', o.tier.replace(/[^a-z0-9-]/gi, '-'));
   for (const k of ['fromYear', 'toYear']) if (!Number.isInteger(o[k]) || o[k] < -50000 || o[k] > 50000) throw new Error('years are integers in −50000 … 50000 (the tested span)');
   if (o.fromYear > o.toYear) throw new Error('--from-year is after --to-year');
   if (!Number.isInteger(o.workers) || o.workers < 1) throw new Error('--workers is a positive integer');
@@ -400,10 +415,11 @@ async function main(argv) {
   if (failures.length) { console.error(failures.slice(0, 40).join('\n')); }
   if (o.writeManifest && !failures.length) {
     const moduleSha256 = {};
-    for (const f of MODULES) moduleSha256[f] = sha256(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    for (const f of [...MODULES, ...T.modules]) moduleSha256[f] = sha256(fs.readFileSync(path.join(ROOT, f), 'utf8'));
     const manifest = {
-      generator: 'scripts/calendar-100k.cjs: the Sūrya-Siddhānta on the sovereign modules (kala-dvara, sphuta, panchanga, ss-graha, ss-ahargana); see corpus/calendar/README.md',
-      tier: T.id, tierLabel: T.label, tierRole: T.role, tierNote: TIER_NOTE[T.id],
+      generator: 'scripts/calendar-100k.cjs: the Sūrya-Siddhānta on the sovereign modules (kala-dvara, sphuta, panchanga, ss-graha, ss-ahargana' +
+        (T.samskara ? '; the saṃskāra places of ss-tier.js, read through parampara.js' : '') + '); see corpus/calendar/README.md',
+      tier: T.id, tierLabel: T.label, tierLabelSa: T.labelSa, tierRole: T.role, tierNote: TIER_NOTE[T.id], ...(T.samskara ? { samskara: T.samskara } : {}),
       moduleSha256, node: process.version, sine: T.calendar.sine, reading: 'A (SS 1.55: remainder 0 = Vijaya)',
       dateBasis: 'civil dates of the Kali day holding the instant: midnight reckoning at the Laṅkā–Ujjayinī meridian; proleptic calendars, astronomical years',
       range, years: st.years, months: st.months, adhika: st.adhika, kshaya: st.kshaya, adhikaMinusKshaya: net, expectedByTextRate: summary.expectedByTextRate,
@@ -438,4 +454,4 @@ if (!isMainThread && workerData && workerData.role === 'calendar-worker') {
   main(process.argv.slice(2)).catch((e) => { console.error(e && e.stack || e); process.exit(1); });
 }
 
-module.exports = { TIERS, tierOf, manifestPath, rangeOf, sampleKs, buildYear, checkYear, checkSequence, headOf, tailOf, runShard, shardsOf, sha256, SAMVATSARA_INTERVAL, ADHIKA_PER_YEAR };
+module.exports = { TIERS, DEFAULT_TIER, TIER_NOTE, tierOf, manifestPath, rangeOf, sampleKs, buildYear, checkYear, checkSequence, headOf, tailOf, runShard, shardsOf, sha256, SAMVATSARA_INTERVAL, ADHIKA_PER_YEAR };

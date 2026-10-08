@@ -3,8 +3,9 @@
 `scripts/calendar-100k.cjs` computes a lunisolar calendar for every Kali year whose span meets the proleptic Gregorian
 dates −50000-01-01 … 50000-12-31. That is Kali years **−46,897 … 53,099, 99,997 years**. It uses the sovereign modules
 only: `kala-dvara.js`, `sphuta.js`, `panchanga.js`, `ss-graha.js` and `ss-ahargana.js`, with `dhruva.js` and
-`ss-udaya.js` under `panchanga.js`. No modern ephemeris, no ΔT and no library trigonometry enter a year record. The sky
-tier (the modern ephemeris) is not generated, because it refuses dates outside −500 … 2150.
+`ss-udaya.js` under `panchanga.js`, and for the default tier `ss-tier.js` with `parampara.js` and the paramparā record
+(`corpus/parampara/samskara.json`). No modern ephemeris, no ΔT and no library trigonometry enter a year record. The third
+choice, Modern Bhāratīya (dṛk), is not generated, because it refuses dates outside 1850.0 … 2150.0.
 
 Each year comes from `SSAhargana.yearOfKali(k, Panchanga)`, the same function a page's year panel calls, so the generator
 and the page share one implementation. This directory holds only the manifest. The year records (the shards) are written
@@ -17,35 +18,40 @@ choices:
 
 | choice | tier | generated here |
 |---|---|---|
-| **Sūrya-Siddhānta + Parameśvara's saṃskāra**: the text tier's default. The saṃskāra corrects only the Moon and the node. | not yet | **after Stage B** |
+| **Sūrya-Siddhānta + Parameśvara's saṃskāra**: the default. The saṃskāra moves only what the paramparā record names (today the Moon and the node). | `ss+parameshvara` (`ss-parameshvara` and `ss parameshvara` are accepted; the default of `--tier`) | **yes: `manifest-100k-ss-parameshvara.json`** |
 | Sūrya-Siddhānta (plain text): the secondary, labelled choice | `ss` (`classical` is accepted for it) | **yes: `manifest-100k.json`** |
-| Modern Bhāratīya (dṛk), from the owner's own dṛk derivations | — | no |
-| the sky tier (`drik`) | — | no (it refuses outside −500 … 2150) |
+| Modern Bhāratīya (dṛk), from the owner's own dṛk derivations | `drik` | no (it refuses outside 1850.0 … 2150.0) |
 
-**`manifest-100k.json` is the plain Sūrya-Siddhānta's calendar** (`"tier": "ss"`). It is not the default tier's.
-The default tier's Moon is corrected, and the Moon makes the new moons that bound every month. So that calendar will
-differ from this one [reasoning]. Its 100,000-year calendar and manifest will be produced **after Stage B**, when the
-saṃskāra is available as a calendar to `yearOfKali`. It gets a manifest file of its own, and this file stays the plain
-text's. Until then, no manifest exists for the default tier. `--tier` has no default, so a run cannot be taken for the
-default tier by mistake. Any other tier is refused with this explanation.
+**`manifest-100k-ss-parameshvara.json` is the default tier's calendar** (`"tier": "ss+parameshvara"`). Its places are
+`ss-tier.js`'s (`SSTier.calendar({ samskara: 'parameshvara' })`, the same code `math-core.js` and the pages use): the
+text's model with the record's mean-place shifts at its epoch, carried at the text's own rates, so the shift is the same
+at every instant [theorem: no rate is changed]. The record is read through `parampara.js` and is never typed in the
+generator; the manifest copies it (`samskara`) and the sha256 of `ss-tier.js`, `parampara.js` and the two record files.
+The Sun, the planets, mean Jupiter (the saṃvatsara) and every rate are the text's, so the saṅkrāntis are the same in both
+calendars and the new moons are later by the Moon's shift over the elongation rate (16.4–16.6 minutes for the record's
+present Moon shift [measured on the 109 sampled years, deep-time.test.js]); now and then that moves a month's name or the year's start.
+
+**`manifest-100k.json` is the plain Sūrya-Siddhānta's calendar** (`"tier": "ss"`), the secondary choice. Any other tier
+is refused with an explanation; `calibrated` was retired on 2026-10-08.
 
 ## Running it
 
 ```
-node scripts/calendar-100k.cjs --tier ss --workers 4 --write-manifest --out <a directory outside the repository>
+node scripts/calendar-100k.cjs --workers 4 --write-manifest --out <a directory outside the repository>   # the default tier
+node scripts/calendar-100k.cjs --tier ss --workers 4 --write-manifest --out <another directory>          # the plain text
 node scripts/calendar-100k.cjs --tier ss --verify       # recompute 3 random shards in memory, compare with the manifest
 node scripts/calendar-100k.cjs --tier ss --from-year 1900 --to-year 2100 --out <dir>   # part of the span, no manifest
 ```
 
-- `--tier ID`: required. `ss` is the only tier generated now (see above).
+- `--tier ID`: `ss+parameshvara` (the default) or `ss` (see above).
 - `--out DIR`: where the shards go. The default is `calendar-100k-out/<tier>` in the system's temporary directory. A
   directory inside the repository is refused, so the shards cannot be committed by accident.
 - `--workers N`: the number of worker threads. The default is the number of CPUs.
 - `--days`: also writes one row per civil day (`day_kali_<from>_<to>.ndjson.gz`). Each row holds the sunrise at Ujjayinī
   (latitude 23.1765°, on the prime meridian), the vāra, and tithi, nakṣatra, yoga and karaṇa at sunrise. Off by default.
   Sunrise uses the library's trigonometry, so these hashes are valid for one Node version only (see Determinism).
-- `--write-manifest`: writes the tier's manifest (`corpus/calendar/manifest-100k.json` for `ss`), for the full span
-  only. The manifest records the tier, basenames only and no absolute path.
+- `--write-manifest`: writes the tier's manifest (`manifest-100k-ss-parameshvara.json` for the default,
+  `manifest-100k.json` for `ss`, in `corpus/calendar/`), for the full span only. The manifest records the tier, basenames only and no absolute path.
 - The run exits with status 1 on any failed invariant, exception or non-finite value, or when a year takes more than 30 s
   (a watchdog on the worker threads).
 
@@ -133,14 +139,13 @@ year of the span starts in May 50000 [measured]. This is how the text's calendar
   obliquity constant. The year records do not use that constant (it serves sunrise and the lagna). ECMAScript
   specifies every one of these operations exactly, so the hashes should be identical on other engines [reasoning].
   **This has not been measured.** The manifest records the Node version, the sine and the sha256 of each module.
-- `deep-time.test.js` rebuilds 109 sampled years with the generator's own `buildYear` and `checkYear`. It checks that
-  each year line hashes to `sampleHashes[k]` in the manifest. This ties the test to the full run, and it fails if any
-  module change alters a year. Run it with `node deep-time.test.js`. It becomes part of `npm test` once
-  `scripts/test-all.cjs` lists it; that file belongs to the integration step.
+- `deep-time.test.js` rebuilds 109 sampled years of each tier with the generator's own `buildYear` and `checkYear`. It
+  checks that each year line hashes to `sampleHashes[k]` in that tier's manifest. This ties the test to the full runs,
+  and it fails if any module change alters a year. It is part of `npm test`.
 
 ## Measured
 
-The run that wrote `manifest-100k.json` recorded its runtime, its worker count and the cost per year (`runtimeSeconds`,
+The run that wrote each manifest recorded its runtime, its worker count and the cost per year (`runtimeSeconds`,
 `workers`, `msPerYearPerWorker`). It also recorded the counts of months, adhika, kṣaya and 13-month years, and the
 extreme month lengths and saṅkrānti intervals. See the manifest for those numbers; they are not repeated here, so they
 cannot drift from it.

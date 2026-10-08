@@ -2,17 +2,18 @@
  "generator": "scripts/calendar-100k.cjs: the Sūrya-Siddhānta on the sovereign modules (kala-dvara, sphuta, panchanga, ss-graha, ss-ahargana); see corpus/calendar/README.md",
  "tier": "ss",
  "tierLabel": "Sūrya-Siddhānta (plain text)",
+ "tierLabelSa": "सूर्य-सिद्धान्त",
  "tierRole": "the text tier's secondary, labelled choice (owner decision 2026-10-08); the default is the Sūrya-Siddhānta with Parameśvara's saṃskāra",
- "tierNote": "Built for the plain Sūrya-Siddhānta, the text tier's secondary, labelled choice. The text tier's default (owner decision 2026-10-08) is the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node; since the Moon makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar and manifest are produced after Stage B, in a manifest file of their own; this file stays the plain text's.",
+ "tierNote": "Built for the plain Sūrya-Siddhānta, the text tier's secondary, labelled choice. The text tier's default (owner decision 2026-10-08) is the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node; since the Moon makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar has its own manifest, manifest-100k-ss-parameshvara.json; this file stays the plain text's.",
  "moduleSha256": {
   "kala-dvara.js": "540ff27423a4b1b8095f9269927734bf4589308c8ed7c80d10a824b5012a4433",
   "sphuta.js": "8cab54097dd0144cf2213b67f6837f083227c2527a2ae99a3858027e1fdbf3c3",
   "dhruva.js": "d647b9459a2a6f58e52d2151a8d75026793daad95b0a5677c0853813142fe5f1",
   "ss-udaya.js": "eeadb01b0b5da8597e992e0304b89b5cf72b247749bdccf1c4fa9cd0fcbb20fc",
-  "panchanga.js": "9771ea35969f33ce7f125a8ed62c646177261989e9eeb42bf0fb46d41d13426a",
-  "ss-graha.js": "6930d03a99cf2b185b18fe5f16923bd1a4598ab88520ad980a6a0e18f598c966",
+  "panchanga.js": "8b809b93317fceda1df467f2b733992b9aa72ec85580b26602e145dce612172d",
+  "ss-graha.js": "04e8aada697e9ab17eff64e8ea0a2e158e884a883e7fc279d280c4df6c0859c0",
   "ss-ahargana.js": "c9905976e4653f2ea3b65d4474d47edf918b3e8068cb15a7d235dd2c96224cbf",
-  "scripts/calendar-100k.cjs": "bf2edd7ac1d6944389059c9c94d6525620097237a4ee31dc963d28aed0aa2c73"
+  "scripts/calendar-100k.cjs": "fd4e77b744d487058d68996a85c2da59d2450feaa58f1c81abf24ecd9a9f50eb"
  },
  "node": "v22.22.0",
  "sine": "madhava",
@@ -866,7 +867,7 @@
   "-899": "9178a0ddcc38e416fe4d2d4e5d07d8f42741ebabbf50177f0f284a3b48ba0f23"
  },
  "hashOf": "sha256 of the uncompressed UTF-8 text: a shard is its year lines joined by \\n with a final \\n; a sample is one year line without the \\n",
- "runtimeSeconds": 460.3,
- "workers": 4,
- "msPerYearPerWorker": 18.41
+ "runtimeSeconds": 506.1,
+ "workers": 3,
+ "msPerYearPerWorker": 15.18
 }
