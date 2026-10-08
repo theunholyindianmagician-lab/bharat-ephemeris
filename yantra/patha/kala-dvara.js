@@ -24,6 +24,10 @@
  * Also: civil date (Julian or Gregorian, proleptic) ↔ Kali-ahargaṇa (civil days since Friday 18 Feb 3102
  * BCE Julian, JD 588465.5 at 0h); vāra. No imports, no floating point, no Earth-rotation correction: the
  * clock IS the rotation, so nothing has to be converted to or from it.
+ * Both calendars are proleptic, with astronomical year numbers (0 = 1 BCE, −3101 = 3102 BCE, −50000 = 50001 BCE),
+ * and hold for every integer year: below JDN 0 a date is carried up by whole cycles (146,097 days = 400 Gregorian
+ * years; 1,461 days = 4 Julian years) and carried back. Tested over −50,000 … +50,000 years, against round trips and
+ * independently against sums of year lengths (kala-dvara.test.js).
  * Browser: window.KalaDvara; node: module.exports.
  */
 (function (root, factory) {
@@ -114,15 +118,22 @@
     if (calendar !== "julian" && calendar !== "gregorian") throw new RangeError(`kala-dvara: calendar must be "julian" or "gregorian"`);
     const a = fl((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
     const base = d + fl((153 * mm + 2) / 5) + 365 * yy + fl(yy / 4);
-    const jdn = calendar === "julian" ? base - 32083 : base - fl(yy / 100) + fl(yy / 400) - 32045;
-    if (jdn < 0) throw new RangeError("kala-dvara: dates before JDN 0 are not supported");
+    const jdn = calendar === "julian" ? base - 32083 : base - fl(yy / 100) + fl(yy / 400) - 32045;   // floor division: every integer year
     const back = civilFromJdn(calendar, jdn);                       // reject 30 Feb, 31 Apr, 29 Feb in a common year
     if (back.year !== y || back.month !== m || back.day !== d) throw new RangeError(`kala-dvara: ${y}-${m}-${d} does not exist in the ${calendar} calendar`);
     return jdn;
   }
 
+  const JDN_LIMIT = 2 ** 50;                       // |4·JDN| and every intermediate below stay exact integers in a double
   function civilFromJdn(calendar, jdn) {
-    if (!isInt(jdn) || jdn < 0) throw new RangeError("kala-dvara: JDN must be a non-negative integer");
+    if (!isInt(jdn)) throw new RangeError("kala-dvara: JDN must be an integer");
+    if (calendar !== "julian" && calendar !== "gregorian") throw new RangeError(`kala-dvara: calendar must be "julian" or "gregorian"`);
+    if (Math.abs(jdn) > JDN_LIMIT) throw new RangeError("kala-dvara: JDN beyond ±2^50 is not exactly representable here");
+    if (jdn < 0) {                                  // whole cycles: 146,097 days = 400 Gregorian years; 1,461 days = 4 Julian years
+      const P = calendar === "gregorian" ? 146097 : 1461, Y = calendar === "gregorian" ? 400 : 4, k = Math.ceil(-jdn / P);
+      const c = civilFromJdn(calendar, jdn + k * P);
+      return { year: c.year - k * Y, month: c.month, day: c.day };
+    }
     let f = jdn + 1401;
     if (calendar === "gregorian") f += fl((fl((4 * jdn + 274277) / 146097) * 3) / 4) - 38;
     else if (calendar !== "julian") throw new RangeError(`kala-dvara: calendar must be "julian" or "gregorian"`);
