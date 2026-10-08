@@ -923,6 +923,8 @@
       out.push(...fromVedha(file, { sigmaVyangula: opts.sigmaVyangula ?? 1 }));
     }
     for (const r of chayaRecs) if (r.kind !== "madhyahna") skipped.push({ id: r.id, why: `${r.kind}: reduced by ss-chaya.js for the site and the clock (tier a), not a parameter of the motion` });
+    for (const e of Lf.entries) if ((V.FRAME_KINDS || ["uttara-rekha", "ayananta-yugma"]).includes(e.record.kind))
+      skipped.push({ id: e.record.id, why: `${e.record.kind}: a frame record (true north, or ε and the latitude from the solstice noons), reduced by vedha-lekha.js and shown beside the text's values; not a parameter of the motion` });
     const ecl = new Map();
     for (const x of red.records) {
       const r = src.get(x.id);

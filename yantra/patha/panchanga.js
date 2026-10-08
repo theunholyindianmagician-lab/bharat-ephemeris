@@ -309,7 +309,7 @@
     if (!site || typeof site.latitude !== "number" || typeof site.deshantara !== "number") throw new TypeError("panchanga: site needs { latitude, deshantara } in degrees");
     if (!Number.isFinite(site.latitude) || !Number.isFinite(site.deshantara)) throw new TypeError("panchanga: the site's latitude and deśāntara must be finite numbers");
     if (site.latitude < -90 || site.latitude > 90) throw new RangeError(`panchanga: latitude ${site.latitude}° is not in [−90°, 90°]`);
-    if (site.deshantara < -180 || site.deshantara > 180) throw new RangeError(`panchanga: deśāntara ${site.deshantara}° is not in [−180°, 180°] (degrees east of the Laṅkā–Ujjayinī meridian)`);
+    if (site.deshantara <= -360 || site.deshantara >= 360) throw new RangeError(`panchanga: deśāntara ${site.deshantara}° is not within one turn (−360°, 360°) of the Laṅkā–Ujjayinī meridian`);   // longitude − 75.79°: San Francisco is −198°
   }
 
   return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name) => build(fn, name || "custom"),

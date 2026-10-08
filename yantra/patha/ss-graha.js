@@ -426,7 +426,7 @@
   /** Mean Jupiter's revolutions since creation at civil spandas Sp since the Kali epoch, as the exact fraction num/den:
    *  364,220 × (1,955,880,000 years + Sp of civil time) ÷ (4,320,000 years of a yuga) (1.45-1.47, 1.53). */
   const jupiterRevolutions = (Sp) => ({ num: JUP_REV * (YEARS_GONE * YUGA * SPD + SUN_REV * Sp), den: SUN_REV * YUGA * SPD });
-  /** SS 1.55: "dvādaśaghnā guror yātā bhagaṇā vartamānakaiḥ rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syur vijayādayaḥ" — Jupiter's
+  /** SS 1.55: "dvādaśaghnā guroryātā bhagaṇā vartamānakaiḥ rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syurvijayādayaḥ" — Jupiter's
    *  revolutions gone × 12, with the signs, cleared of sixties: the years from Vijaya. Exact (BigInt) from mean Jupiter
    *  since creation (1.45-1.47). Reading "A" (default, opts.zero 0) [reading]: the signs gone in the current revolution
    *  are added, and remainder 0 is Vijaya, the current year of a cycle that begins at creation; reading "B" (opts.zero 1)

@@ -199,18 +199,19 @@ test('deep time: panchanga(N), the month, the civil day and the meridian end qui
   }
 });
 
-test('a site is a place: latitude in [−90°, 90°] and deśāntara in [−180°, 180°], finite (owner audit A1) — NaN and 200 no longer pass', () => {
+test('a site is a place: latitude in [−90°, 90°] and deśāntara within one turn of the Laṅkā–Ujjayinī meridian, finite (owner audit A1) — NaN, 360 and 90.5° no longer pass', () => {
   const N = N2026 + 100;
   for (const site of [{ latitude: NaN, deshantara: 0 }, { latitude: 23, deshantara: NaN }, { latitude: Infinity, deshantara: 0 }, { latitude: 23, deshantara: -Infinity }]) {
     assert.throws(() => P.sunrise(N, site), TypeError, JSON.stringify(site));
     assert.throws(() => P.lagnaAt(N + 0.3, site), TypeError);
   }
-  for (const site of [{ latitude: 23, deshantara: 200 }, { latitude: 23, deshantara: -180.0001 }, { latitude: 90.5, deshantara: 0 }, { latitude: -91, deshantara: 0 }]) {
+  for (const site of [{ latitude: 23, deshantara: 360 }, { latitude: 23, deshantara: -360 }, { latitude: 90.5, deshantara: 0 }, { latitude: -91, deshantara: 0 }]) {
     assert.throws(() => P.sunrise(N, site), RangeError, JSON.stringify(site));
     assert.throws(() => P.panchanga(N, site), RangeError);
     assert.throws(() => P.meridianAt(N, site), RangeError);
     assert.throws(() => P.civilDayOf(N + 0.5, site), RangeError);
   }
   assert.throws(() => P.sunrise(N, { latitude: '23', deshantara: 0 }), TypeError);
-  for (const site of [{ latitude: 90, deshantara: 180 }, { latitude: -90, deshantara: -180 }, { latitude: 0, deshantara: 0 }]) assert.doesNotThrow(() => P.sunrise(N, site));
+  // deśāntara = longitude − 75.79°, so every real site lies in about [−255.8°, +104.2°]: San Francisco −198.2°, Honolulu −233.6°
+  for (const site of [{ latitude: 90, deshantara: 180 }, { latitude: -90, deshantara: -180 }, { latitude: 0, deshantara: 0 }, { latitude: 37.77, deshantara: -198.21 }, { latitude: 21.31, deshantara: -233.65 }]) assert.doesNotThrow(() => P.sunrise(N, site));
 });

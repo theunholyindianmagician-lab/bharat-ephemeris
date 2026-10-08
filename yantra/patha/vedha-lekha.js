@@ -995,7 +995,9 @@
       const whole = (d) => Math.abs(d * 3600 - Math.round(d * 3600)) < 1e-6;
       let latitude, polarDistance, exact = false;
       if (whole(up) && whole(lo) && s.upper.length === 1 && s.lower.length === 1) {   // dhruva.js: exact, in arcseconds
-        const q = Dh.dhruvaFromCulminations({ upper: Math.round(up * 3600), lower: Math.round(lo * 3600) });
+        let q;
+        try { q = Dh.dhruvaFromCulminations({ upper: Math.round(up * 3600), lower: Math.round(lo * 3600) }); }
+        catch (e) { warnings.push(`${name}: ${e.message}; no dhruva from this pair`); continue; }
         latitude = Number(q.elevation.num) / Number(q.elevation.den) / 3600; polarDistance = Number(q.polarDistance.num) / Number(q.polarDistance.den) / 3600; exact = true;
       } else { latitude = (up + lo) / 2; polarDistance = (up - lo) / 2; }
       dhruva.push({ star: name, tag, upperDeg: up, lowerDeg: lo, latitudeDeg: latitude, polarDistanceDeg: polarDistance, exact,
