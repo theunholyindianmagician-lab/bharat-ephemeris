@@ -9,8 +9,10 @@
  * Candidates (each a model of samskara.js or parahita-madhyama.js, never a number typed here):
  *   ss              the plain Sūrya-Siddhānta
  *   par             + Parameśvara's Moon and node (corpus/parampara/samskara.json) — the current default
- *   par+ayanPhase   + his ayanāṃśa (15° completed in Kali 4536, registry PAR-ayanamsha-4536) as a libration-phase shift
- *   par+ayanAmp     the same record as an amplitude change
+ *   par+ayanPhase   + Parameśvara's 15° (registry PAR-ayanamsha-4536) as a libration-phase shift alone (the morning's default, superseded)
+ *   par+ayanAmp     the same single record as an amplitude change alone
+ *   par+ayan3       + the libration fitted to the paramparā's THREE determinations (Āryabhaṭa's zero, Nīlakaṇṭha, Parameśvara) on its phase and
+ *                   greatest value, as corpus/parampara/samskara.json records it — THE DEFAULT TIER (owner: adopt every improvement the records support)
  *   par+keralaLin   + the Kerala linear ayanāṃśa: 14°26′ at Kali day 1,643,524 and 0.9′ a year (NIL-ayanamsha-rate)
  *   par+sunEpoch    + Parameśvara's epoch Sun (Meṣa 0°15′ at Kali 1,651,700, sunrise at Laṅkā; PAR-epoch-1651700)
  *   kerala          Āryabhaṭa's integers + the Śakābda rule + Parameśvara's fractions (parahita-madhyama.js) for the mean Sun,
@@ -28,6 +30,7 @@ const S = require(path.join(ROOT, 'sphuta.js'));
 const SK = require(path.join(ROOT, 'samskara.js'));
 const PA = require(path.join(ROOT, 'parahita-madhyama.js'));
 const Parampara = require(path.join(ROOT, 'parampara.js'));
+const ST = require(path.join(ROOT, 'ss-tier.js'));
 const REG = require(path.join(ROOT, 'corpus/parampara/registry.json'));
 const SAM = require(path.join(ROOT, 'corpus/parampara/samskara.json'));
 
@@ -72,19 +75,21 @@ function textLike(model, ayan) {
     return { sun: p.sun + a, moon: p.moon + a, ayan: a, sid: { sun: p.sun, moon: p.moon } }; };
 }
 const mk = (deltas) => SK.model(deltas, { epoch: rec.epochKali });
+const KER = ST.correction('kerala');
 const CANDIDATES = {
   'ss': textLike(null),
   'par': textLike(mk(base)),
   'par+ayanPhase': textLike(mk({ ...base, 'ayanamsha.phase': phase })),
   'par+ayanAmp': textLike(mk({ ...base, 'ayanamsha.amplitude': amp })),
+  'par+ayan3': textLike(mk({ ...base, 'ayanamsha.phase': rec.ayanamshaPhaseDeg, 'ayanamsha.amplitude': rec.ayanamshaAmplitudeDeg })),
   'par+keralaLin': textLike(mk(base), keralaLinear),
   'par+keralaLin+sunEpoch': textLike(mk({ ...base, 'sun.epoch': sunEpochArcmin }), keralaLinear),
-  'kerala': (jd) => { const t = tOf(jd), a = keralaLinear(t);                       // Parahita means (Sun, Moon, apogee, node) with the text's epicycles
+  'kerala': (jd) => { const t = tOf(jd), a = KER.ayanamshaAt(t);                    // Parahita means (Sun, Moon, apogee, node) with the text's epicycles; the line through the three determinations
     const m = { sun: parahitaMean('sun', t), moon: parahitaMean('moon', t), moonApogee: parahitaMean('apogee', t), node: parahitaMean('node', t) };
     const sunApogee = S.madhyama(S.spandasOfDays(t)).sunApogee;
     const sun = mod(m.sun + S.mandaPhala(m.sun, sunApogee, S.PARIDHI.sun).degrees, 360), moon = mod(m.moon + S.mandaPhala(m.moon, m.moonApogee, S.PARIDHI.moon).degrees, 360);
     return { sun: sun + a, moon: moon + a, ayan: a, sid: { sun, moon } }; },
-  'kerala+vakyaMoon': (jd) => { const t = tOf(jd), a = keralaLinear(t), m = parahitaMean('sun', t), sunApogee = S.madhyama(S.spandasOfDays(t)).sunApogee;
+  'kerala+vakyaMoon': (jd) => { const t = tOf(jd), a = KER.ayanamshaAt(t), m = parahitaMean('sun', t), sunApogee = S.madhyama(S.spandasOfDays(t)).sunApogee;
     const sun = mod(m + S.mandaPhala(m, sunApogee, S.PARIDHI.sun).degrees, 360), moon = keralaMoon(t);
     return { sun: sun + a, moon: moon + a, ayan: a, sid: { sun, moon } }; },
 };
@@ -103,7 +108,7 @@ function result() {
   return { generatedBy: 'node scripts/parampara-apply.cjs --write', frame: 'candidate minus the Modern Bhāratīya (dṛk) tier in the tropical frame (each candidate with its own ayanāṃśa); the ayanāṃśa column is candidate minus Citrā-pakṣa', unit: 'arcminutes',
     record: { moonArcmin: rec.moonArcmin, nodeArcmin: rec.nodeArcmin, epochKali: rec.epochKali }, phaseDeg: phase, amplitudeDeg: amp, keralaLinear2026: keralaLinear(tOf(2461322.5)), citra2026: M.tierAyanamsha(2461322.5, 'drik').deg,
     sunEpochArcmin, aryaSunAtEpoch, parameshvaraMoonDeg: rashiDeg(PAR_EP.value.moon), parahitaMoonAtEpoch: aryaMoonAtEpoch, textMoonAtEpoch: ssMoonAtEpoch,
-    candidates: { ss: 'the plain Sūrya-Siddhānta', par: "+ Parameśvara's Moon and node (the record)", 'par+ayanPhase': "+ his ayanāṃśa record as a phase of the libration (the default tier since 2026-10-09)", 'par+ayanAmp': 'the same record read as an amplitude change (no text states it: not adopted)', 'par+keralaLin': "+ Nīlakaṇṭha's linear ayanāṃśa instead", 'par+keralaLin+sunEpoch': "+ Parameśvara's epoch Sun as a shift of the text's (a canon difference, not a correction: not adopted)", kerala: "the Kerala tier: Parahita + Dṛggaṇita means, the text's epicycles, the linear ayanāṃśa", 'kerala+vakyaMoon': 'the same with the Moon of candravakya.js (Mādhava\'s sine, the 31.5 epicycle [unverified])' },
+    candidates: { ss: 'the plain Sūrya-Siddhānta', par: "+ Parameśvara's Moon and node (the record)", 'par+ayanPhase': "+ Parameśvara's 15° as a phase shift alone (the morning's default of 2026-10-09; it breaks Āryabhaṭa's zero by 57.6′: superseded)", 'par+ayanAmp': "+ the same single record as an amplitude change alone (within a minute of the three-record fit)", 'par+ayan3': "+ the libration fitted to the paramparā's three determinations — Āryabhaṭa's zero in Kali 3600, Nīlakaṇṭha's 14°26′, Parameśvara's 15° — on its phase and greatest value: THE DEFAULT TIER (adopted; residuals 0, −0.5, +0.5′)", 'par+keralaLin': "+ Nīlakaṇṭha's stated linear rule (14°26′ + 0.9′ a year) instead: it misses Āryabhaṭa's zero by 56′, kept as a cross-check", 'par+keralaLin+sunEpoch': "+ Parameśvara's epoch Sun as a shift of the text's (a canon difference, not a correction: not adopted)", kerala: "the Kerala tier: Parahita + Dṛggaṇita means, the text's epicycles, the line through the three determinations", 'kerala+vakyaMoon': 'the same with the Moon of candravakya.js (Mādhava\'s sine, the 31.5 epicycle [unverified])' },
     spans };
 }
 if (require.main === module) {

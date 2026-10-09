@@ -19,11 +19,12 @@
  "candidates": {
   "ss": "the plain Sūrya-Siddhānta",
   "par": "+ Parameśvara's Moon and node (the record)",
-  "par+ayanPhase": "+ his ayanāṃśa record as a phase of the libration (the default tier since 2026-10-09)",
-  "par+ayanAmp": "the same record read as an amplitude change (no text states it: not adopted)",
-  "par+keralaLin": "+ Nīlakaṇṭha's linear ayanāṃśa instead",
+  "par+ayanPhase": "+ Parameśvara's 15° as a phase shift alone (the morning's default of 2026-10-09; it breaks Āryabhaṭa's zero by 57.6′: superseded)",
+  "par+ayanAmp": "+ the same single record as an amplitude change alone (within a minute of the three-record fit)",
+  "par+ayan3": "+ the libration fitted to the paramparā's three determinations — Āryabhaṭa's zero in Kali 3600, Nīlakaṇṭha's 14°26′, Parameśvara's 15° — on its phase and greatest value: THE DEFAULT TIER (adopted; residuals 0, −0.5, +0.5′)",
+  "par+keralaLin": "+ Nīlakaṇṭha's stated linear rule (14°26′ + 0.9′ a year) instead: it misses Āryabhaṭa's zero by 56′, kept as a cross-check",
   "par+keralaLin+sunEpoch": "+ Parameśvara's epoch Sun as a shift of the text's (a canon difference, not a correction: not adopted)",
-  "kerala": "the Kerala tier: Parahita + Dṛggaṇita means, the text's epicycles, the linear ayanāṃśa",
+  "kerala": "the Kerala tier: Parahita + Dṛggaṇita means, the text's epicycles, the line through the three determinations",
   "kerala+vakyaMoon": "the same with the Moon of candravakya.js (Mādhava's sine, the 31.5 epicycle [unverified])"
  },
  "spans": [
@@ -126,6 +127,29 @@
      }
     },
     {
+     "name": "par+ayan3",
+     "sun": {
+      "mean": -5.815959252710842,
+      "rms": 13.268744507396429,
+      "max": 22.998089325956244
+     },
+     "moon": {
+      "mean": -4.984762391145227,
+      "rms": 84.00471226880629,
+      "max": 193.74454760508797
+     },
+     "el": {
+      "mean": 0.8311968615654279,
+      "rms": 83.73113418529258,
+      "max": 198.55203806862392
+     },
+     "ay": {
+      "mean": 15.496000503582984,
+      "rms": 15.496018086889595,
+      "max": 15.538282229865459
+     }
+    },
+    {
      "name": "par+keralaLin",
      "sun": {
       "mean": -44.24207920718024,
@@ -174,47 +198,47 @@
     {
      "name": "kerala",
      "sun": {
-      "mean": -36.0053642556942,
-      "rms": 37.94605301774084,
-      "max": 53.30287808407775
+      "mean": 2.4205284674556498,
+      "rms": 12.208715804025411,
+      "max": 18.460487014667706
      },
      "moon": {
-      "mean": -51.863387698243805,
-      "rms": 94.34160727348187,
-      "max": 218.0219007773985
+      "mean": -13.4374949750948,
+      "rms": 79.94306294317975,
+      "max": 179.60280239396525
      },
      "el": {
-      "mean": -15.858023442550216,
-      "rms": 80.24819000576132,
+      "mean": -15.85802344255003,
+      "rms": 80.24819000576137,
       "max": 192.4203971345787
      },
      "ay": {
-      "mean": -22.930119450886597,
-      "rms": 22.930123887465054,
-      "max": 22.95701072587697
+      "mean": 15.495773272263104,
+      "rms": 15.495790855472602,
+      "max": 15.538054589110999
      }
     },
     {
      "name": "kerala+vakyaMoon",
      "sun": {
-      "mean": -36.0053642556942,
-      "rms": 37.94605301774084,
-      "max": 53.30287808407775
+      "mean": 2.4205284674556498,
+      "rms": 12.208715804025411,
+      "max": 18.460487014667706
      },
      "moon": {
-      "mean": -51.87876641023475,
-      "rms": 95.19456322850162,
-      "max": 219.86096000749058
+      "mean": -13.452873687084532,
+      "rms": 80.94059467431818,
+      "max": 181.44186162406413
      },
      "el": {
-      "mean": -15.873402154540743,
-      "rms": 81.24356705185096,
+      "mean": -15.873402154540836,
+      "rms": 81.24356705185103,
       "max": 194.2594563646776
      },
      "ay": {
-      "mean": -22.930119450886597,
-      "rms": 22.930123887465054,
-      "max": 22.95701072587697
+      "mean": 15.495773272263104,
+      "rms": 15.495790855472602,
+      "max": 15.538054589110999
      }
     }
    ]
@@ -318,6 +342,29 @@
      }
     },
     {
+     "name": "par+ayan3",
+     "sun": {
+      "mean": -5.295197437704534,
+      "rms": 12.859190528177072,
+      "max": 24.4991509312149
+     },
+     "moon": {
+      "mean": -3.6868448515346848,
+      "rms": 85.05999412614625,
+      "max": 212.5762566757885
+     },
+     "el": {
+      "mean": 1.6083525861699584,
+      "rms": 84.71967482887293,
+      "max": 208.34194824425595
+     },
+     "ay": {
+      "mean": 12.324506041937203,
+      "rms": 14.253963692443879,
+      "max": 24.663859149178435
+     }
+    },
+    {
      "name": "par+keralaLin",
      "sun": {
       "mean": -42.06873664143569,
@@ -366,47 +413,47 @@
     {
      "name": "kerala",
      "sun": {
-      "mean": -33.95143917774051,
-      "rms": 36.180267205616644,
-      "max": 58.72974812743905
+      "mean": 2.8219002663117356,
+      "rms": 12.073686168629198,
+      "max": 19.79796097999042
      },
      "moon": {
-      "mean": -48.70681720342014,
-      "rms": 94.92140557404215,
-      "max": 243.07748873241053
+      "mean": -11.933477759368031,
+      "rms": 82.18593522217795,
+      "max": 203.91360120598165
      },
      "el": {
-      "mean": -14.755378025679791,
+      "mean": -14.755378025679795,
       "rms": 82.36004177468736,
       "max": 204.28017179153358
      },
      "ay": {
-      "mean": -24.449033161794073,
-      "rms": 24.710106311286236,
-      "max": 30.932272733053452
+      "mean": 12.324306282258142,
+      "rms": 14.253761073326977,
+      "max": 24.66355640402533
      }
     },
     {
      "name": "kerala+vakyaMoon",
      "sun": {
-      "mean": -33.95143917774051,
-      "rms": 36.180267205616644,
-      "max": 58.72974812743905
+      "mean": 2.8219002663117356,
+      "rms": 12.073686168629198,
+      "max": 19.79796097999042
      },
      "moon": {
-      "mean": -48.7067779237469,
-      "rms": 95.84853139126237,
-      "max": 245.00415525536937
+      "mean": -11.933438479694635,
+      "rms": 83.25482721774566,
+      "max": 205.92365103851762
      },
      "el": {
-      "mean": -14.755338746006567,
-      "rms": 83.42659202644778,
+      "mean": -14.755338746006592,
+      "rms": 83.42659202644771,
       "max": 206.21182104134732
      },
      "ay": {
-      "mean": -24.449033161794073,
-      "rms": 24.710106311286236,
-      "max": 30.932272733053452
+      "mean": 12.324306282258142,
+      "rms": 14.253761073326977,
+      "max": 24.66355640402533
      }
     }
    ]

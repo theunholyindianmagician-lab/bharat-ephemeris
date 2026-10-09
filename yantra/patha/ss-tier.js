@@ -121,8 +121,8 @@
     return PM;
   }
   const textAyanamsha = (t) => S.ayanamshaSS(S.spandasOfDays(t));
-  /** The libration's rate at t, ±54″ a year, signed by the change over a day (the phase moved as the tier has it). */
-  const librationRate = (ayanamshaAt) => (t) => (ayanamshaAt(t + 0.5) >= ayanamshaAt(t - 0.5) ? 1 : -1) * TEXT_AYANAMSHA_RATE_ARCSEC;
+  /** The libration's rate at t: 54″ a year × (27 + δ)/27 for a greatest value 27 + δ, signed by the change over a day. */
+  const librationRate = (ayanamshaAt, amplitudeDeltaDeg = 0) => (t) => (ayanamshaAt(t + 0.5) >= ayanamshaAt(t - 0.5) ? 1 : -1) * TEXT_AYANAMSHA_RATE_ARCSEC * (27 + amplitudeDeltaDeg) / 27;
   /** The correction a tier applies: null for the plain text; else a frozen record { name, tierId, corrects, mean(t) →
    *  { sun, moon, moonApogee, node, sunApogee }, ayanamshaAt(t), ayanamshaRule, ayanamshaRateArcsecPerYear(t), modelDeltas,
    *  modelEpoch, modelAyanamsha (samskara.js model inputs for the eclipse search), label, labelSa, caption, epochKali, source,
@@ -141,11 +141,11 @@
     if (rec.offered !== true) throw new RangeError("ss-tier: the paramparā record does not offer Parameśvara's saṃskāra (its leave-one-out test does not improve on the plain text)");
     if (!Array.isArray(rec.corrects) || !rec.corrects.length) throw new RangeError("ss-tier: the saṃskāra record names nothing it corrects");
     const shiftDeg = { moon: 0, node: 0, moonApogee: 0 }, shiftArcmin = { moon: 0, node: 0, moonApogee: 0 };
-    let ayanamshaPhaseDeg = 0;
+    let ayanamshaPhaseDeg = 0, ayanamshaAmplitudeDeg = 0;
     for (const body of rec.corrects) {
       if (body === "ayanamsha") {
-        if (typeof rec.ayanamshaPhaseDeg !== "number" || !Number.isFinite(rec.ayanamshaPhaseDeg)) throw new RangeError("ss-tier: the saṃskāra record corrects the ayanāṃśa but gives no phaseDeg");
-        ayanamshaPhaseDeg = rec.ayanamshaPhaseDeg; continue;
+        for (const k of ["ayanamshaPhaseDeg", "ayanamshaAmplitudeDeg"]) if (typeof rec[k] !== "number" || !Number.isFinite(rec[k])) throw new RangeError(`ss-tier: the saṃskāra record corrects the ayanāṃśa but gives no ${k}`);
+        ayanamshaPhaseDeg = rec.ayanamshaPhaseDeg; ayanamshaAmplitudeDeg = rec.ayanamshaAmplitudeDeg; continue;
       }
       const field = BODY_FIELDS[body];
       if (!field || typeof rec[field] !== "number" || !Number.isFinite(rec[field])) throw new RangeError(`ss-tier: the saṃskāra record corrects "${body}" but gives no ${field || "arcminutes"} for it`);
@@ -153,18 +153,18 @@
     }
     const modelDeltas = {};
     for (const body of rec.corrects) if (body !== "ayanamsha") modelDeltas[`${body}.epoch`] = shiftArcmin[body];
-    if (rec.corrects.includes("ayanamsha")) modelDeltas["ayanamsha.phase"] = ayanamshaPhaseDeg;
+    if (rec.corrects.includes("ayanamsha")) { modelDeltas["ayanamsha.phase"] = ayanamshaPhaseDeg; modelDeltas["ayanamsha.amplitude"] = ayanamshaAmplitudeDeg; }
     const mean = (t) => {
       const m0 = S.madhyama(S.spandasOfDays(t));
       return { sun: m0.sun, moon: mod(m0.moon + shiftDeg.moon, 360), moonApogee: mod(m0.moonApogee + shiftDeg.moonApogee, 360), node: mod(m0.node + shiftDeg.node, 360), sunApogee: m0.sunApogee };
     };
-    const ayanamshaAt = (t) => S.ayanamshaSS(S.spandasOfDays(t), ayanamshaPhaseDeg);
+    const ayanamshaAt = (t) => S.ayanamshaSS(S.spandasOfDays(t), ayanamshaPhaseDeg, ayanamshaAmplitudeDeg);
     return Object.freeze({ name: "parameshvara", tierId: "ss+parameshvara", calendarName: "sūrya-siddhānta + parameśvara-saṃskāra",
       shiftDeg: Object.freeze(shiftDeg), shiftArcmin: Object.freeze(shiftArcmin), corrects: Object.freeze(rec.corrects.slice()), label: rec.label, labelSa: rec.labelSa,
       caption: rec.caption, epochKali: rec.epochKali, julian: rec.julian, sigma: rec.sigma, moonArcmin: rec.moonArcmin, nodeArcmin: rec.nodeArcmin,
-      ayanamshaPhaseDeg, ayanamsha: rec.ayanamsha, mean, ayanamshaAt, ayanamshaRateArcsecPerYear: librationRate(ayanamshaAt),
+      ayanamshaPhaseDeg, ayanamshaAmplitudeDeg, ayanamsha: rec.ayanamsha, mean, ayanamshaAt, ayanamshaRateArcsecPerYear: librationRate(ayanamshaAt, ayanamshaAmplitudeDeg),
       ayanamshaRule: rec.corrects.includes("ayanamsha")
-        ? `SS 3.9-3.10 with the libration's phase moved by ${ayanamshaPhaseDeg}° of its angle (${(ayanamshaPhaseDeg * 12).toFixed(1)} years): Parameśvara's determination, ${rec.ayanamsha.value.split(':')[0]} (registry ${rec.ayanamsha.record}), cross-checked on Nīlakaṇṭha's ${rec.ayanamsha.crossCheck.stated} (${rec.ayanamsha.crossCheck.record}: residual ${rec.ayanamsha.crossCheck.residualArcmin}′); ±54″ a year as the text [paramparā]`
+        ? `SS 3.9-3.10, the text's libration, fitted to the paramparā's three determinations (${rec.ayanamsha.records.map((r) => `${r.who}: ${r.stated}, residual ${r.residualArcmin}′`).join("; ")}): phase ${ayanamshaPhaseDeg}° of the libration angle, greatest value ${27 + ayanamshaAmplitudeDeg}° (the text's 27°), ±${rec.ayanamsha.rateArcsecPerYear}″ a year (the text's 54″) [paramparā]`
         : "SS 3.9-3.10, the text's libration: ±54″ a year",
       modelDeltas: Object.freeze(modelDeltas), modelEpoch: rec.epochKali, modelAyanamsha: null,
       default: rec.default === true, records: rec.records, rule: "the record's mean-place shifts at its epoch, carried at the text's own rates: the same shift at every instant [theorem]; the ayanāṃśa's zero moved by the record's phase",
@@ -182,15 +182,25 @@
     const m = /^(\d+)°(\d+)′$/.exec(String(nil.value.ayanamshaAtTheEclipse));
     if (!m || typeof nil.value.rateArcminPerYear !== "number" || !Number.isInteger(nil.era.kaliDay)) throw new RangeError("ss-tier: NIL-ayanamsha-rate must give the ayanāṃśa as D°M′, its Kali day and rateArcminPerYear");
     if (!aps.value || typeof aps.value.mandoccaDegrees.sun !== "number") throw new RangeError("ss-tier: ABH-apsides-G9 must give the Sun's mandocca");
-    const nilDeg = Number(m[1]) + Number(m[2]) / 60, nilDay = nil.era.kaliDay, ratePerYear = nil.value.rateArcminPerYear / 60;   // degrees a year
+    const nilDeg = Number(m[1]) + Number(m[2]) / 60, nilDay = nil.era.kaliDay;
     const yearDays = Number(PM.YUGA_DAYS) / 4320000;                                      // Āryabhaṭa's year in civil days (Gītikā 3)
+    // the ayanāṃśa: a line through the paramparā's three determinations (least squares) — Āryabhaṭa's zero in Kali 3600,
+    // Nīlakaṇṭha's figure at his day, Parameśvara's 15° in Kali 4536; its slope is the rate the records imply, beside the
+    // rule Nīlakaṇṭha states (0.9′ a year) which is kept as a cross-check
+    const abh = reg.record("ABH-no-ayanacalana-3600");
+    if (!abh || typeof abh.value.ayanamshaAtKali3600 !== "number" || !Number.isInteger(abh.era.kaliYear)) throw new RangeError("ss-tier: ABH-no-ayanacalana-3600 must give the ayanāṃśa and its Kali year");
+    const pts = [[abh.era.kaliYear * yearDays, abh.value.ayanamshaAtKali3600], [nilDay, nilDeg], [par.value.kaliYearsElapsed * yearDays, par.value.ayanamshaDegrees]];
+    const n = pts.length, sx = pts.reduce((s, q) => s + q[0], 0), sy = pts.reduce((s, q) => s + q[1], 0), sxx = pts.reduce((s, q) => s + q[0] * q[0], 0), sxy = pts.reduce((s, q) => s + q[0] * q[1], 0);
+    const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), intercept = (sy - slope * sx) / n;   // degrees per civil day
+    const ratePerYear = slope * yearDays;                                                 // degrees a year
+    const lineResidualsArcmin = pts.map(([t, v]) => (intercept + slope * t - v) * 60);
     const sunApogee = aps.value.mandoccaDegrees.sun;
     const degOf = (r) => Number((r.num * 9007199254740992n) / r.den) / 9007199254740992 / 3600;
     const mean = (t) => {
       const Sp = S.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));
       return { sun: g("sun"), moon: g("moon"), moonApogee: g("apogee"), node: g("node"), sunApogee };
     };
-    const ayanamshaAt = (t) => nilDeg + ratePerYear * (t - nilDay) / yearDays;
+    const ayanamshaAt = (t) => intercept + slope * t;
     // the model's deltas: the difference of the canons at the epoch (arcmin) and its slope over a century (revolutions a yuga)
     const epochKali = ep.era.kaliDay, t0 = epochKali + SUNRISE_DAY, DT = 36525, YS = Number(S.YUGA_DAYS);
     const s0 = S.madhyama(S.spandasOfDays(t0)), s1 = S.madhyama(S.spandasOfDays(t0 + DT)), k0 = mean(t0), k1 = mean(t0 + DT);
@@ -209,15 +219,15 @@
       caption: `The mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over ${PM.YUGA_DAYS.toLocaleString("en-US")} civil days, the Śakābda-saṃskāra from Śaka ${PM.SAKA_ZERO}) ` +
         `with Parameśvara's fractions (Jyotirmīmāṃsā: ${need["PAR-fractions"].value.moon}, node ${need["PAR-fractions"].value.node}, apogee ${need["PAR-fractions"].value.apogee}), counted from sunrise at Laṅkā; ` +
         `his epoch places at Kali day ${epochKali} (${ep.era.julian} Julian: Sun ${epochPlaces.sun}, Moon ${epochPlaces.moon}, apogee ${epochPlaces.apogee}, node ${epochPlaces.node}) are reproduced ` +
-        `to the minute. Āryabhaṭa's Sun apogee ${sunApogee}°; the text's epicycles (SS 2.34-2.38) on these means [reading]; the ayanāṃśa ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay} ` +
-        `and ${nil.value.rateArcminPerYear}′ a year (Nīlakaṇṭha), linear [reading]. The five star-planets, mean Jupiter and the rest are the text's.`,
+        `to the minute. Āryabhaṭa's Sun apogee ${sunApogee}°; the text's epicycles (SS 2.34-2.38) on these means [reading]; the ayanāṃśa a line through the paramparā's three determinations ` +
+        `(Āryabhaṭa's zero in Kali ${abh.era.kaliYear}, Nīlakaṇṭha's ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay}, Parameśvara's ${par.value.ayanamshaDegrees}° in Kali ${par.value.kaliYearsElapsed}): ${(ratePerYear * 60).toFixed(4)}′ a year [reading]. The five star-planets, mean Jupiter and the rest are the text's.`,
       corrects: Object.freeze(["sun", "moon", "moonApogee", "node", "ayanamsha"]), shiftArcmin: Object.freeze(shiftArcmin),
       epochKali, julian: ep.era.julian, epochPlaces: Object.freeze(epochPlaces), sunApogeeDeg: sunApogee, sunriseDay: SUNRISE_DAY, yearDays,
-      mean, ayanamshaAt, ayanamshaRateArcsecPerYear: () => nil.value.rateArcminPerYear * 60,
-      ayanamshaRule: `${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay} (${nil.era.julian} Julian) and ${nil.value.rateArcminPerYear}′ a year, linear, as Nīlakaṇṭha states it (registry NIL-ayanamsha-rate) [reading]; ` +
-        `Parameśvara's ${par.value.ayanamshaDegrees}° complete in Kali ${par.value.kaliYearsElapsed} (PAR-ayanamsha-4536) is met within ${Math.abs((ayanamshaAt(par.value.kaliYearsElapsed * yearDays) - par.value.ayanamshaDegrees) * 60).toFixed(1)}′`,
+      mean, ayanamshaAt, ayanamshaRateArcsecPerYear: () => ratePerYear * 3600, ayanamshaLine: Object.freeze({ intercept, slope, ratePerYear, residualsArcmin: Object.freeze(lineResidualsArcmin), statedRateArcminPerYear: nil.value.rateArcminPerYear }),
+      ayanamshaRule: `linear through the paramparā's three determinations — Āryabhaṭa's ${abh.value.ayanamshaAtKali3600}° in Kali ${abh.era.kaliYear} (${abh.id}), Nīlakaṇṭha's ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay} (${nil.id}), Parameśvara's ${par.value.ayanamshaDegrees}° in Kali ${par.value.kaliYearsElapsed} (${par.id}) — ` +
+        `by least squares: ${(ratePerYear * 60).toFixed(4)}′ a year, residuals ${lineResidualsArcmin.map((x) => x.toFixed(1) + '′').join(', ')} [reading]; Nīlakaṇṭha's stated rule, ${nil.value.rateArcminPerYear}′ a year, is the text's 54″ and is kept as a cross-check`,
       modelDeltas: Object.freeze(modelDeltas), modelEpoch: epochKali, modelAyanamsha: ayanamshaAt,
-      default: false, records: Object.freeze(Object.keys(need)), sigma: null, moonArcmin: null, nodeArcmin: null,
+      default: false, records: Object.freeze([...Object.keys(need), abh.id]), sigma: null, moonArcmin: null, nodeArcmin: null,
       rule: "the Parahita + Dṛggaṇita mean places themselves (exact, parahita-madhyama.js), the text's equations on them; the ayanāṃśa linear [reading]",
       source: { means: "parahita-madhyama.js (Āryabhaṭīya Gītikā 3 in the local edition; the Śakābda rule and Parameśvara's fractions from the Jyotirmīmāṃsā)", registry: "corpus/parampara/registry.json: " + Object.keys(need).join(", "),
         planets: "the text's (ss-graha.js): the Parahita integers for them are in the registry (PH-yugabhoga), their epicycles are not attested locally" } });

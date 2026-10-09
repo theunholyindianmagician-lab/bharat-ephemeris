@@ -8,7 +8,7 @@
    "id": "kerala-tier",
    "title": "The fourth choice: the Kerala paramparā (Parahita + Dṛggaṇita) as one tier",
    "titleSa": "केरल-परम्परा (परहित + दृग्गणित)",
-   "derives": "A fourth choice on every page, on the same geocentric model: the mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over 1,577,917,500 civil days with Haridatta's Śakābda-saṃskāra) carried to Parameśvara's Dṛggaṇita by his fractions, counted from sunrise at Laṅkā as Āryabhaṭa's day is; Āryabhaṭa's Sun apogee; the text's epicycles on those means; Nīlakaṇṭha's linear ayanāṃśa. The five star-planets stay the text's. Parameśvara's epoch places are reproduced to the minute. The tier's calendar (sunrise, months, lagna, shadow, eclipses) runs on these places and this ayanāṃśa, one code path.",
+   "derives": "A fourth choice on every page, on the same geocentric model: the mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over 1,577,917,500 civil days with Haridatta's Śakābda-saṃskāra) carried to Parameśvara's Dṛggaṇita by his fractions, counted from sunrise at Laṅkā as Āryabhaṭa's day is; Āryabhaṭa's Sun apogee; the text's epicycles on those means; the ayanāṃśa a line through the paramparā's three determinations (Āryabhaṭa's zero, Nīlakaṇṭha's 14°26′, Parameśvara's 15°: 0.9620′ a year). The five star-planets stay the text's. Parameśvara's epoch places are reproduced to the minute. The tier's calendar (sunrise, months, lagna, shadow, eclipses) runs on these places and this ayanāṃśa, one code path.",
    "fromText": [
     "Āryabhaṭīya Gītikā 3 (the local edition): 4,320,000 Sun and 57,753,336 Moon revolutions, 1,582,237,500 rotations → 1,577,917,500 civil days [text; theorem]",
     "Āryabhaṭīya Gītikā 9: the Sun's mandocca 78° (registry ABH-apsides-G9) [text]",
@@ -30,11 +30,6 @@
      "verbatim": "assert.ok(Math.abs(wrap(x - y)) < 1e-5, `${k} at JD ${jd}: ${x} vs ${y}`);"
     },
     {
-     "claim": "the linear ayanāṃśa meets Parameśvara's 15° in Kali 4536 within 1.5′ (measured 1.3′); its rate is 54″ a year",
-     "where": "tier-unity.test.js:650-651",
-     "verbatim": "assert.ok(Math.abs(K.ayanamshaAt(par.value.kaliYearsElapsed * K.yearDays) - par.value.ayanamshaDegrees) * 60 < 1.5); assert.equal(M.tierAyanamsha(2461322.5, 'kerala').rateArcsecPerYear, 54);"
-    },
-    {
      "claim": "the Kerala sunrise is its own, within three minutes of the text's",
      "where": "tier-unity.test.js:659",
      "verbatim": "assert.ok(Number.isFinite(d1.sunriseJd) && Math.abs(d1.sunriseJd - d0.sunriseJd) < 3 / 1440, 'the Kerala sunrise is its own, within three minutes of the text\\'s [measured]');"
@@ -45,9 +40,9 @@
      "verbatim": "const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };\nconst LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-05-26' };\nconst END_5129 = { 'ss+parameshvara': ['Caitra', true], ss: ['Caitra', true], kerala: ['Phālguna', false] };"
     },
     {
-     "claim": "against the sky, 2026 (every 5 days), tropical frame: Sun −36.0′ rms 37.9′ max 53.3′; Moon − Sun −15.9′ rms 80.2′ max 192.4′",
+     "claim": "against the sky, 2026, tropical frame: Sun +2.4′ rms 12.2′ max 18.5′; ayanāṃśa − Citrā-pakṣa +15.5′ rms 15.5′ max 15.5′",
      "where": "corpus/research/parampara-apply.json spans[0] kerala",
-     "verbatim": "{\n \"sun\": {\n  \"mean\": -36.0053642556942,\n  \"rms\": 37.94605301774084,\n  \"max\": 53.30287808407775\n },\n \"el\": {\n  \"mean\": -15.858023442550216,\n  \"rms\": 80.24819000576132,\n  \"max\": 192.4203971345787\n },\n \"ay\": {\n  \"mean\": -22.930119450886597,\n  \"rms\": 22.930123887465054,\n  \"max\": 22.95701072587697\n }\n}",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": 2.4205284674556498,\n  \"rms\": 12.208715804025411,\n  \"max\": 18.460487014667706\n },\n \"ay\": {\n  \"mean\": 15.495773272263104,\n  \"rms\": 15.495790855472602,\n  \"max\": 15.538054589110999\n }\n}",
      "verified": "values found in the data file"
     }
    ],
@@ -69,31 +64,42 @@
   },
   {
    "id": "parameshvara-ayanamsha",
-   "title": "Parameśvara's ayanāṃśa determination as the phase of the text's libration (the default's zero)",
-   "titleSa": "परमेश्वर का अयनांश-निर्णय",
-   "derives": "'पञ्चदशभागाः पूर्णा इति परीक्ष्य निर्णीतम्' — 15° complete in Kali 4536 (1435 CE) — applied to the default choice as a change of the phase of SS 3.9-3.10's libration: +57.6′ in his year, 3.2° of the libration angle (38.4 years). One record cannot tell a phase from an amplitude change; Nīlakaṇṭha states the rate as 0.9′ a year, the text's own 54″, so the amplitude stands and the zero moves. Not fitted with the eclipses (they see the elongation and the argument of latitude, both sidereal); cross-checked on Nīlakaṇṭha's 14°26′ at Kali day 1,643,524.",
+   "title": "The ayanāṃśa from the paramparā's three determinations: the text's libration fitted on its phase and its greatest value",
+   "titleSa": "परम्परा के तीन अयनांश-निर्णय",
+   "derives": "Āryabhaṭa states the ayanāṃśa was zero in Kali 3600 (499 CE); Nīlakaṇṭha works an eclipse with 14°26′ at Kali day 1,643,524 (1398); Parameśvara 'determined by testing' 15° complete in Kali 4536 (1435). The text's libration (SS 3.9-3.10) has two parameters, its phase and its greatest value (27° + δ); fitted to the three records by least squares they come out phase 0.001°, δ = +1.8613° — Āryabhaṭa's zero stands and the swing widens, so the rate grows from 54″ to 57.72″ a year, the rate his zero and Nīlakaṇṭha's figure imply between them. Residuals 0.0, −0.5, +0.5′. A single record cannot tell a phase from an amplitude change; the phase-only reading of the morning met the two Kerala figures but broke Āryabhaṭa's zero by 57.6′ and was superseded the same day (owner: adopt every improvement the records support). The default choice applies both parameters; the Kerala choice runs a line through the same three records (0.9620′ a year, its zero at Kali 3600.0).",
    "fromText": [
-    "Jyotirmīmāṃsā p.44 (§17): अस्मदाचार्येण 'रसरामेष्वब्धि' मिते कल्यब्दे पञ्चदशभागाः पूर्णा इति परीक्ष्य निर्णीतम् (registry PAR-ayanamsha-4536) [text]",
-    "Jyotirmīmāṃsā p.44: ततः दशांशोनतदन्तराब्दकलाः चतुस्त्रिंशत्संख्याः शोध्याः । शिष्टं 'तन्त्रं वेद्यम्' (१४° २६′) — 14°26′, and the rate 'the years less a tenth, as minutes' (NIL-ayanamsha-rate) [text]",
+    "Āryabhaṭīya (the local edition, registry ABH-no-ayanacalana-3600): no ayana motion in Kali 3600 — uttarāyaṇa at Makara-ādi, dakṣiṇāyana at Karka-ādi [text]",
+    "Jyotirmīmāṃsā p.44 (§17): ततः दशांशोनतदन्तराब्दकलाः चतुस्त्रिंशत्संख्याः शोध्याः । शिष्टं 'तन्त्रं वेद्यम्' (१४° २६′) — 14°26′ (registry NIL-ayanamsha-rate) [text]",
+    "Jyotirmīmāṃsā p.44: अस्मदाचार्येण 'रसरामेष्वब्धि' मिते कल्यब्दे पञ्चदशभागाः पूर्णा इति परीक्ष्य निर्णीतम् (registry PAR-ayanamsha-4536) [text]",
     "Sūrya-Siddhānta 3.9-3.10: 600 librations a yuga, three-tenths of the bhuja (sphuta.js ayanamshaSS) [text]"
    ],
-   "method": "scripts/parampara-samskara.cjs ayanamshaDetermination(): bisection on samskara.js model({'ayanamsha.phase'}) for 15° at the start of the year after 4536 elapsed (the text's year) [reading]; written into corpus/parampara/samskara.json (ayanamsha, corrects += 'ayanamsha'); parampara.js validates it; ss-tier.js applies it through sphuta.js ayanamshaSS(spandas, phaseDeg).",
+   "method": "scripts/parampara-samskara.cjs ayanamshaDetermination(): least squares of the three records on samskara.js model({'ayanamsha.phase','ayanamsha.amplitude'}) by a 0.05° × 0.02° grid refined three times to 0.00005°; written into corpus/parampara/samskara.json (ayanamsha: records, phaseDeg, amplitudeDeg, residuals, alternatives); parampara.js validates it; ss-tier.js applies it through sphuta.js ayanamshaSS(spandas, phaseDeg, amplitudeDeltaDeg); not part of the eclipse fit.",
    "figures": [
     {
-     "claim": "the phase 3.2°, the text's 14.04° in his year, +57.6′; cross-check residual +1.3′ (the text alone −56.3′)",
-     "where": "parampara.test.js:387-389",
-     "verbatim": "assert.equal(s.ayanamshaPhaseDeg, 3.2); assert.equal(s.ayanamsha.record, 'PAR-ayanamsha-4536'); assert.equal(s.ayanamsha.textDeg, 14.04); assert.equal(s.ayanamsha.deltaArcmin, 57.6);\nassert.deepEqual([s.ayanamsha.crossCheck.record, s.ayanamsha.crossCheck.kaliDay, s.ayanamsha.crossCheck.stated, s.ayanamsha.crossCheck.residualArcmin, s.ayanamsha.crossCheck.textResidualArcmin],\n['NIL-ayanamsha-rate', 1643524, '14°26′', 1.3, -56.3]);"
+     "claim": "pinned: phase 0.001°, +1.8613° on the 27° (28.8613°), 57.72″ a year",
+     "where": "parampara.test.js:389",
+     "verbatim": "assert.equal(s.ayanamshaPhaseDeg, 0.001); assert.equal(s.ayanamshaAmplitudeDeg, 1.8613); assert.equal(s.ayanamsha.amplitudeTotalDeg, 28.8613); assert.equal(s.ayanamsha.rateArcsecPerYear, 57.72);"
     },
     {
-     "claim": "against the sky, 2026 (every 5 days), tropical frame, the default before and after: Sun −100.6′ rms 101.3′ max 117.8′ → −43.0′ rms 44.6′ max 60.2′; ayanāṃśa − Citrā-pakṣa −79.3′ rms 79.3′ max 79.3′ → −21.7′ rms 21.7′ max 21.7′",
-     "where": "corpus/research/parampara-apply.json spans[0] par, par+ayanPhase",
-     "verbatim": "{\n \"par\": {\n  \"sun\": {\n   \"mean\": -100.5880360056355,\n   \"rms\": 101.29417420603639,\n   \"max\": 117.78302599379458\n  },\n  \"ay\": {\n   \"mean\": -79.27607624934197,\n   \"rms\": 79.27607753259521,\n   \"max\": 79.30296752433222\n  }\n },\n \"par+ayanPhase\": {\n  \"sun\": {\n   \"mean\": -42.9892680089545,\n   \"rms\": 44.61652053396293,\n   \"max\": 60.184257997113946\n  },\n  \"ay\": {\n   \"mean\": -21.677308252661085,\n   \"rms\": 21.677312945645625,\n   \"max\": 21.70419952765009\n  }\n }\n}",
+     "claim": "the three records and their residuals: Āryabhaṭa 0 (the text 0), Nīlakaṇṭha −0.5′ (the text −56.3′), Parameśvara +0.5′ (the text −57.6′)",
+     "where": "parampara.test.js:390-391",
+     "verbatim": "assert.deepEqual(s.ayanamsha.records.map((r) => [r.id, r.who, r.residualArcmin, r.textResidualArcmin]), [['ABH-no-ayanacalana-3600', 'Āryabhaṭa', 0, 0], ['NIL-ayanamsha-rate', 'Nīlakaṇṭha', -0.5, -56.3], ['PAR-ayanamsha-4536', 'Parameśvara', 0.5, -57.6]]);"
+    },
+    {
+     "claim": "the phase-only reading (3.2°) breaks Āryabhaṭa's zero by 57.6′; the amplitude-only reading is within a minute of the joint fit",
+     "where": "parampara.test.js:392-393",
+     "verbatim": "assert.equal(s.ayanamsha.alternatives.phaseOnly.phaseDeg, 3.2); assert.deepEqual(s.ayanamsha.alternatives.phaseOnly.residualsArcmin, [57.6, 1.3, 0]); assert.deepEqual(s.ayanamsha.alternatives.amplitudeOnly.residualsArcmin, [0, -1, 0]);"
+    },
+    {
+     "claim": "against the sky, 2026 (every 5 days), tropical frame: the default before and after — Sun −100.6′ rms 101.3′ max 117.8′ → −5.8′ rms 13.3′ max 23.0′; ayanāṃśa − Citrā-pakṣa −79.3′ rms 79.3′ max 79.3′ → +15.5′ rms 15.5′ max 15.5′",
+     "where": "corpus/research/parampara-apply.json spans[0] par, par+ayan3",
+     "verbatim": "{\n \"par\": {\n  \"sun\": {\n   \"mean\": -100.5880360056355,\n   \"rms\": 101.29417420603639,\n   \"max\": 117.78302599379458\n  },\n  \"ay\": {\n   \"mean\": -79.27607624934197,\n   \"rms\": 79.27607753259521,\n   \"max\": 79.30296752433222\n  }\n },\n \"par+ayan3\": {\n  \"sun\": {\n   \"mean\": -5.815959252710842,\n   \"rms\": 13.268744507396429,\n   \"max\": 22.998089325956244\n  },\n  \"ay\": {\n   \"mean\": 15.496000503582984,\n   \"rms\": 15.496018086889595,\n   \"max\": 15.538282229865459\n  }\n }\n}",
      "verified": "values found in the data file"
     },
     {
-     "claim": "1900–2100 (every 97 days): Sun −40.8′ rms 42.7′ max 66.0′; ayanāṃśa − Citrā-pakṣa −23.2′ rms 23.5′ max 29.7′",
-     "where": "corpus/research/parampara-apply.json spans[1] par+ayanPhase",
-     "verbatim": "{\n \"sun\": {\n  \"mean\": -40.81592544321027,\n  \"rms\": 42.70376277549023,\n  \"max\": 65.95622192666724\n },\n \"ay\": {\n  \"mean\": -23.1962219635687,\n  \"rms\": 23.47123441048021,\n  \"max\": 29.67946153482785\n }\n}",
+     "claim": "1900–2100 (every 97 days): Sun −5.3′ rms 12.9′ max 24.5′; ayanāṃśa − Citrā-pakṣa +12.3′ rms 14.3′ max 24.7′",
+     "where": "corpus/research/parampara-apply.json spans[1] par+ayan3",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": -5.295197437704534,\n  \"rms\": 12.859190528177072,\n  \"max\": 24.4991509312149\n },\n \"ay\": {\n  \"mean\": 12.324506041937203,\n  \"rms\": 14.253963692443879,\n  \"max\": 24.663859149178435\n }\n}",
      "verified": "values found in the data file"
     }
    ],
@@ -113,13 +119,13 @@
     "parampara.test.js",
     "corpus/research/parampara-apply.json"
    ],
-   "caveats": "The same record read as an amplitude change would land nearer the sky in 2026 (Sun −6.6′ rms 13.6′ max 23.8′), but no text states a changed amplitude or rate; not adopted. 'pūrṇāḥ' may make 15° a lower bound [reading]."
+   "caveats": "The libration's turn (now at 28.86°, about 2235 CE) is the text's model, not a measurement; whether the paramparā's ayanāṃśa librates is for the owner. 'pūrṇāḥ' may make 15° a lower bound [reading]. In 2026 the fitted ayanāṃśa stands +15.5′ from Citrā-pakṣa, a convention, not the sky."
   },
   {
    "id": "parampara-applied",
    "title": "Every applicable record of the paramparā applied where it belongs, and measured against the sky",
    "titleSa": "परम्परा-सूत्र, लागू और मापित",
-   "derives": "scripts/parampara-apply.cjs builds each candidate as a model of samskara.js or parahita-madhyama.js (no number typed) and scores it against the Modern Bhāratīya (dṛk) tier in the tropical frame, each with its own ayanāṃśa, over 2026 (every 5 days) and 1900–2100 (every 97 days). What improved was adopted (the ayanāṃśa phase in the default; the Kerala tier); what did not is reported with the reason.",
+   "derives": "scripts/parampara-apply.cjs builds each candidate as a model of samskara.js or parahita-madhyama.js (no number typed) and scores it against the Modern Bhāratīya (dṛk) tier in the tropical frame, each with its own ayanāṃśa, over 2026 (every 5 days) and 1900–2100 (every 97 days). What improved and the records support was adopted (the three-record ayanāṃśa fit in the default; the Kerala tier); what did not is reported with the reason.",
    "fromText": [
     "the registry records PAR-ayanamsha-4536, NIL-ayanamsha-rate, PAR-epoch-1651700, PAR-fractions, ABH-apsides-G9 and corpus/parampara/samskara.json (Moon −8.37′, node −73.54′ at Kali 1,652,000)"
    ],
