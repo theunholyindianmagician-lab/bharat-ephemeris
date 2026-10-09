@@ -281,17 +281,46 @@
   "improved": 5,
   "n": 6
  },
+ "ayanamsha": {
+  "record": "PAR-ayanamsha-4536",
+  "locus": "JM p.44 (§17), with the editor's fn 44_5",
+  "value": "15° complete in Kali year 4536 elapsed (Śaka 1357, 1435 CE): \"पञ्चदशभागाः पूर्णा इति परीक्ष्य निर्णीतम् ।\"",
+  "instant": {
+   "kaliDay": 1656813.7194,
+   "reading": "the start of the year after 4536 Kali years elapsed, by the text's year (SS 1.37) [reading]; 'pūrṇāḥ' may make 15° a lower bound"
+  },
+  "textDeg": 14.04,
+  "deltaArcmin": 57.6,
+  "phaseDeg": 3.2,
+  "unit": "degrees of the libration angle (SS 3.9: 600 turns a yuga, so one degree of it is 12 years); applied as sphuta.js ayanamshaSS(spandas, phaseDeg)",
+  "reading": "a change of the libration's phase, not of its amplitude: one record cannot tell the two apart [theorem]; Nīlakaṇṭha states the rate as 0.9′ a year, the text's own 54″ (NIL-ayanamsha-rate), so the amplitude stands and the zero moves [reading]",
+  "crossCheck": {
+   "record": "NIL-ayanamsha-rate",
+   "kaliDay": 1643524,
+   "julian": "1398-11-09",
+   "stated": "14°26′",
+   "statedDeg": 14.4333,
+   "modelDeg": 14.4542,
+   "residualArcmin": 1.3,
+   "textResidualArcmin": -56.3,
+   "rate": "the intervening years less a tenth, as minutes: 0.9′ a year",
+   "rateArcminPerYear": 0.9
+  },
+  "notFitted": "not part of the eclipse fit: the eclipses see the elongation and the argument of latitude, both sidereal, never the ayanāṃśa",
+  "tag": "[paramparā]"
+ },
  "offered": {
   "label": "Sūrya-Siddhānta + Parameśvara's saṃskāra",
   "labelSa": "सूर्य-सिद्धान्त + परमेश्वर-संस्कार",
-  "caption": "The text's own model, with the Moon's and the node's mean places moved by -8.37 ± 1.04′ and -73.54 ± 6.72′ at Kali day 1652000 (1422-01-23 Julian) and carried at the text's own rates; fitted by this engine to Parameśvara's recorded eclipses (Siddhāntadīpikā vv.69-85, quoted in the Jyotirmīmāṃsā pp.33-34), a man's height taken as 7 of his own padas [unverified], the Sun held. Held out one eclipse at a time, the mean error of the timed contacts goes from 1.08 to 0.67 ghaṭikā. Only the Moon and the node are moved; every other number is the text's. The default of the text tier; the plain Sūrya-Siddhānta is one labelled choice away.",
+  "caption": "The text's own model, with the Moon's and the node's mean places moved by -8.37 ± 1.04′ and -73.54 ± 6.72′ at Kali day 1652000 (1422-01-23 Julian) and carried at the text's own rates; fitted by this engine to Parameśvara's recorded eclipses (Siddhāntadīpikā vv.69-85, quoted in the Jyotirmīmāṃsā pp.33-34), a man's height taken as 7 of his own padas [unverified], the Sun held. Held out one eclipse at a time, the mean error of the timed contacts goes from 1.08 to 0.67 ghaṭikā. The ayanāṃśa's zero is Parameśvara's own determination (15° complete in Kali 4536, \"parīkṣya nirṇītam\"), applied as a phase of the text's libration: +57.6′ in his year, cross-checked on Nīlakaṇṭha's 14°26′ at Kali day 1643524 (residual 1.3′; the text alone: -56.3′). Only the Moon, the node and the ayanāṃśa's zero are moved; every other number is the text's. The default of the text tier; the plain Sūrya-Siddhānta is one labelled choice away.",
   "corrects": [
    "moon",
-   "node"
+   "node",
+   "ayanamsha"
   ],
   "offered": true,
   "default": true,
-  "rule": "owner, 2026-10-08 (decision a): Parameśvara's saṃskāra is the primary default of the text tier; the plain Sūrya-Siddhānta is the secondary labelled choice, exactly the text; the saṃskāra corrects only the Moon and the node. It is the default only while its leave-one-out test improves on the plain text (offered and default are both that test).",
+  "rule": "owner, 2026-10-08 (decision a): Parameśvara's saṃskāra is the primary default of the text tier; the plain Sūrya-Siddhānta is the secondary labelled choice, exactly the text; the saṃskāra corrects only the Moon, the node and the ayanāṃśa's zero (owner, 2026-10-09: apply what the paramparā recorded where it applies). It is the default only while its leave-one-out test improves on the plain text (offered and default are both that test).",
   "choices": [
    {
     "id": "ss+parameshvara",

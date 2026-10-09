@@ -169,9 +169,12 @@
   /** 3.9-3.10: the text's ayanāṃśa in degrees. The arc runs 600 times round in a yuga and is zero at the Kali start
    *  (271,650 whole turns since creation); the ayanāṃśa is three-tenths of its bhuja. The sign is the reading that makes
    *  the present half-cycle (from Kali 3600 = 499 CE) positive, as Parameśvara's observed 15° in Kali 4536 implies. */
-  function ayanamshaSS(S) {
+  /** SS 3.9-3.10 at civil spandas S: 600 librations a yuga, three-tenths of the bhuja (±27°). phaseDeg (0 = the text)
+   *  moves the libration's phase: the paramparā's determination of its zero (Parameśvara, 15° complete in Kali 4536,
+   *  registry PAR-ayanamsha-4536) is applied this way by ss-tier.js through the saṃskāra record; nothing else changes. */
+  function ayanamshaSS(S, phaseDeg = 0) {
     const f = revFraction(AYANA_LIBRATIONS, 1n, big(S), false);
-    const theta = toDeg(f);
+    const theta = toDeg(f) + (Number.isFinite(phaseDeg) ? phaseDeg : 0);
     const b = bhuja(theta);
     return -b.sign * 0.3 * b.bhuja;
   }

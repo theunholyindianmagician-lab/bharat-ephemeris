@@ -7,21 +7,31 @@
  * The text's obliquity is the arc of 1397 on R = 3438 (SS 2.28; Dhruva.SS_EPSILON_DEG) and its ayanāṃśa is SS 3.9-3.10
  * (Sphuta.ayanamshaSS); both are used everywhere in this tier (lagna, madhya-lagna, sunrise, moonrise, the shadow).
  *
- * THE TWO TEXT TIERS (owner, 2026-10-08). Every function takes opts.samskara:
+ * THE TEXT TIERS (owner, 2026-10-08; the fourth 2026-10-09). Every function takes opts.samskara, the tier's variant:
  *   'parameshvara' (the default, the page default): the text's model with Parameśvara's saṃskāra — the mean places that
  *       the paramparā record names (corpus/parampara/samskara.json, read through parampara.js samskaraParameshvara(),
  *       never typed here) moved by its arcminutes; the record moves them at its epoch and carries them at the text's own
  *       rates, so the shift is the same at every instant [theorem: no rate is changed]. Today the record corrects the
- *       Moon and the node only; the Moon's apogee would move only if the record named it.
+ *       Moon and the node, and the ayanāṃśa's zero: Parameśvara's own determination (15° complete in Kali 4536) as a
+ *       phase of the text's libration (sphuta.js ayanamshaSS(spandas, phaseDeg)); the Moon's apogee would move only if
+ *       the record named it. The Sun and the five star-planets are the text's.
+ *   'kerala': the Kerala paramparā (Parahita + Dṛggaṇita) on the same geocentric model — the mean Sun, Moon, apogee and
+ *       node of parahita-madhyama.js (Āryabhaṭa's integers, Haridatta's Śakābda-saṃskāra, Parameśvara's fractions),
+ *       counted from sunrise at Laṅkā as Āryabhaṭa's day is [reading; measured: his epoch Moon reproduced to 0.3′];
+ *       Āryabhaṭa's Sun apogee 78° (registry ABH-apsides-G9); the text's epicycles on those means [reading: no local
+ *       edition attests Āryabhaṭa's]; the ayanāṃśa by Nīlakaṇṭha's linear rule (registry NIL-ayanamsha-rate). The five
+ *       star-planets are the text's: their Parahita integers are in the registry (PH-yugabhoga), their epicycles are not.
  *   null: the plain Sūrya-Siddhānta, exactly the text.
- * The Sun and the five star-planets are the text's in both. Everything the Moon or the node touches — tithi, nakṣatra,
- * yoga, karaṇa, the months and the year, daśā, moonrise, the eclipses — follows the tier's places.
+ * Everything a tier's places or ayanāṃśa touch — sunrise and the day, tithi, nakṣatra, yoga, karaṇa, the months and
+ * the year, lagna, the shadow, daśā, moonrise, the eclipses — follows the tier (one code path each: the tier's calendar
+ * is Panchanga.withPlaces on its places and its ayanāṃśa).
  *
  * THE PARAMPARĀ RECORD. In Node it is read from corpus/parampara/ on first use. In a browser the page loads the two JSON
  * files and calls SSTier.useParampara(Parampara.load({ registry, samskara })) before asking for the saṃskāra tier.
  *
  * Browser: window.SSTier (needs KalaDvara, Sphuta, Dhruva, SSUdaya, SSGraha, SSChaya, SSGrahana, SSAhargana, Panchanga,
- * Dasha, Muhurta, Utsava, Parampara; Samskara for the saṃskāra tier's eclipses); node: module.exports.
+ * Dasha, Muhurta, Utsava, Parampara; ParahitaMadhyama for the Kerala tier; Samskara for the corrected tiers' eclipses);
+ * node: module.exports.
  * Exact arithmetic where the modules have it; no library trigonometry here.
  */
 (function (root, factory) {
@@ -30,12 +40,12 @@
       require("./ss-chaya.js"), require("./ss-grahana.js"), require("./ss-ahargana.js"), require("./panchanga.js"), require("./dasha.js"), require("./muhurta.js"),
       require("./utsava.js"), require("./parampara.js"),
       () => ({ registry: require("./corpus/parampara/registry.json"), samskara: require("./corpus/parampara/samskara.json") }),
-      () => require("./samskara.js"));
+      () => require("./samskara.js"), () => require("./parahita-madhyama.js"));
   } else {
     root.SSTier = factory(root.KalaDvara, root.Sphuta, root.Dhruva, root.SSUdaya, root.SSGraha, root.SSChaya, root.SSGrahana, root.SSAhargana, root.Panchanga,
-      root.Dasha, root.Muhurta, root.Utsava, root.Parampara, null, () => root.Samskara || null);
+      root.Dasha, root.Muhurta, root.Utsava, root.Parampara, null, () => root.Samskara || null, () => root.ParahitaMadhyama || null);
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function ssTierOf(K, S, D, U, G, C, GH, A, P, DA, MU, UT, PA, nodeCorpus, samskaraModule) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssTierOf(K, S, D, U, G, C, GH, A, P, DA, MU, UT, PA, nodeCorpus, samskaraModule, parahitaModule) {
   "use strict";
   const need = { KalaDvara: K, Sphuta: S, Dhruva: D, SSUdaya: U, SSGraha: G, SSChaya: C, SSGrahana: GH, SSAhargana: A, Panchanga: P, Dasha: DA, Muhurta: MU, Utsava: UT };
   for (const [name, mod] of Object.entries(need)) if (!mod) throw new Error(`ss-tier: ${name} must be loaded before ss-tier.js`);
@@ -46,8 +56,11 @@
   const SPAN_YEARS = Object.freeze([-50000, 50000]); // the span the text tier is tested over (deep-time.test.js, tier-unity.test.js)
   const EPSILON_DEG = D.SS_EPSILON_DEG;              // SS 2.28: arc of 1397 on R = 3438
   const SPD = S.SPD;
-  const SAMSKARAS = Object.freeze(["parameshvara", null]);
+  const SAMSKARAS = Object.freeze(["parameshvara", "kerala", null]);
   const DEFAULT_SAMSKARA = "parameshvara";           // owner, 2026-10-08 (decision a): the text tier's primary default
+  const SUNRISE_DAY = 0.25;                          // Āryabhaṭa's day begins at sunrise at Laṅkā: a quarter day after the text's midnight [reading: registry PAR-epoch-1651700]
+  const TEXT_AYANAMSHA_RATE_ARCSEC = 600 * 360 / 4320000 * 0.3 * 3600;   // 54″ a year [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]
+  const wrap = (d) => mod(d + 180, 360) - 180;
   const mod = (a, m) => ((a % m) + m) % m;
   const fin = (x, what) => { if (typeof x !== "number" || !Number.isFinite(x)) throw new TypeError(`ss-tier: ${what} must be a finite number`); return x; };
 
@@ -99,37 +112,121 @@
   const BODY_FIELDS = Object.freeze({ moon: "moonArcmin", node: "nodeArcmin", moonApogee: "moonApogeeArcmin" });
   const resolveSamskara = (name) => {
     const s = name === undefined ? DEFAULT_SAMSKARA : name;
-    if (!SAMSKARAS.includes(s)) throw new RangeError(`ss-tier: saṃskāra is 'parameshvara' (the default) or null (the plain text), not ${JSON.stringify(name)}`);
+    if (!SAMSKARAS.includes(s)) throw new RangeError(`ss-tier: the tier's variant (opts.samskara) is 'parameshvara' (the default), 'kerala' or null (the plain text), not ${JSON.stringify(name)}`);
     return s;
   };
-  /** The correction the tier applies: null for the plain text; for 'parameshvara' { shiftDeg: { moon, node, moonApogee },
-   *  corrects, label, labelSa, epochKali, sigma, source, … } read from the paramparā record. */
+  function parahita() {
+    const PM = parahitaModule ? parahitaModule() : null;
+    if (!PM || typeof PM.parahitaArcsec !== "function") throw new Error("ss-tier: the Kerala tier needs parahita-madhyama.js loaded (window.ParahitaMadhyama)");
+    return PM;
+  }
+  const textAyanamsha = (t) => S.ayanamshaSS(S.spandasOfDays(t));
+  /** The libration's rate at t, ±54″ a year, signed by the change over a day (the phase moved as the tier has it). */
+  const librationRate = (ayanamshaAt) => (t) => (ayanamshaAt(t + 0.5) >= ayanamshaAt(t - 0.5) ? 1 : -1) * TEXT_AYANAMSHA_RATE_ARCSEC;
+  /** The correction a tier applies: null for the plain text; else a frozen record { name, tierId, corrects, mean(t) →
+   *  { sun, moon, moonApogee, node, sunApogee }, ayanamshaAt(t), ayanamshaRule, ayanamshaRateArcsecPerYear(t), modelDeltas,
+   *  modelEpoch, modelAyanamsha (samskara.js model inputs for the eclipse search), label, labelSa, caption, epochKali, source,
+   *  … }: 'parameshvara' from the paramparā record (shiftDeg/shiftArcmin of the Moon, node, apogee; ayanamshaPhaseDeg),
+   *  'kerala' from parahita-madhyama.js and the registry (see keralaCorrection). */
   function correction(name) {
     const s = resolveSamskara(name);
     if (s === null) return null;
     if (correctionCache.has(s)) return correctionCache.get(s);
+    const out = s === "kerala" ? keralaCorrection() : parameshvaraCorrection();
+    correctionCache.set(s, out);
+    return out;
+  }
+  function parameshvaraCorrection() {
     const rec = parampara().samskaraParameshvara();
     if (rec.offered !== true) throw new RangeError("ss-tier: the paramparā record does not offer Parameśvara's saṃskāra (its leave-one-out test does not improve on the plain text)");
     if (!Array.isArray(rec.corrects) || !rec.corrects.length) throw new RangeError("ss-tier: the saṃskāra record names nothing it corrects");
     const shiftDeg = { moon: 0, node: 0, moonApogee: 0 }, shiftArcmin = { moon: 0, node: 0, moonApogee: 0 };
+    let ayanamshaPhaseDeg = 0;
     for (const body of rec.corrects) {
+      if (body === "ayanamsha") {
+        if (typeof rec.ayanamshaPhaseDeg !== "number" || !Number.isFinite(rec.ayanamshaPhaseDeg)) throw new RangeError("ss-tier: the saṃskāra record corrects the ayanāṃśa but gives no phaseDeg");
+        ayanamshaPhaseDeg = rec.ayanamshaPhaseDeg; continue;
+      }
       const field = BODY_FIELDS[body];
       if (!field || typeof rec[field] !== "number" || !Number.isFinite(rec[field])) throw new RangeError(`ss-tier: the saṃskāra record corrects "${body}" but gives no ${field || "arcminutes"} for it`);
       shiftArcmin[body] = rec[field]; shiftDeg[body] = rec[field] / 60;
     }
-    const out = Object.freeze({ name: s, shiftDeg: Object.freeze(shiftDeg), shiftArcmin: Object.freeze(shiftArcmin), corrects: Object.freeze(rec.corrects.slice()), label: rec.label, labelSa: rec.labelSa,
-      caption: rec.caption, epochKali: rec.epochKali, julian: rec.julian, sigma: rec.sigma, moonArcmin: rec.moonArcmin, nodeArcmin: rec.nodeArcmin,
-      default: rec.default === true, records: rec.records, rule: "the record's mean-place shifts at its epoch, carried at the text's own rates: the same shift at every instant [theorem]",
-      source: rec.source });
-    correctionCache.set(s, out);
-    return out;
-  }
-  /** The tier's true places at day count t, in the shape of Sphuta.sphutaAtDays (the plain text is that function itself). */
-  function placesWith(shift) {
-    return function places(t) {
+    const modelDeltas = {};
+    for (const body of rec.corrects) if (body !== "ayanamsha") modelDeltas[`${body}.epoch`] = shiftArcmin[body];
+    if (rec.corrects.includes("ayanamsha")) modelDeltas["ayanamsha.phase"] = ayanamshaPhaseDeg;
+    const mean = (t) => {
       const m0 = S.madhyama(S.spandasOfDays(t));
-      const m = { sun: m0.sun, moon: mod(m0.moon + shift.moon, 360), moonApogee: mod(m0.moonApogee + shift.moonApogee, 360),
-        node: mod(m0.node + shift.node, 360), sunApogee: m0.sunApogee };
+      return { sun: m0.sun, moon: mod(m0.moon + shiftDeg.moon, 360), moonApogee: mod(m0.moonApogee + shiftDeg.moonApogee, 360), node: mod(m0.node + shiftDeg.node, 360), sunApogee: m0.sunApogee };
+    };
+    const ayanamshaAt = (t) => S.ayanamshaSS(S.spandasOfDays(t), ayanamshaPhaseDeg);
+    return Object.freeze({ name: "parameshvara", tierId: "ss+parameshvara", calendarName: "sūrya-siddhānta + parameśvara-saṃskāra",
+      shiftDeg: Object.freeze(shiftDeg), shiftArcmin: Object.freeze(shiftArcmin), corrects: Object.freeze(rec.corrects.slice()), label: rec.label, labelSa: rec.labelSa,
+      caption: rec.caption, epochKali: rec.epochKali, julian: rec.julian, sigma: rec.sigma, moonArcmin: rec.moonArcmin, nodeArcmin: rec.nodeArcmin,
+      ayanamshaPhaseDeg, ayanamsha: rec.ayanamsha, mean, ayanamshaAt, ayanamshaRateArcsecPerYear: librationRate(ayanamshaAt),
+      ayanamshaRule: rec.corrects.includes("ayanamsha")
+        ? `SS 3.9-3.10 with the libration's phase moved by ${ayanamshaPhaseDeg}° of its angle (${(ayanamshaPhaseDeg * 12).toFixed(1)} years): Parameśvara's determination, ${rec.ayanamsha.value.split(':')[0]} (registry ${rec.ayanamsha.record}), cross-checked on Nīlakaṇṭha's ${rec.ayanamsha.crossCheck.stated} (${rec.ayanamsha.crossCheck.record}: residual ${rec.ayanamsha.crossCheck.residualArcmin}′); ±54″ a year as the text [paramparā]`
+        : "SS 3.9-3.10, the text's libration: ±54″ a year",
+      modelDeltas: Object.freeze(modelDeltas), modelEpoch: rec.epochKali, modelAyanamsha: null,
+      default: rec.default === true, records: rec.records, rule: "the record's mean-place shifts at its epoch, carried at the text's own rates: the same shift at every instant [theorem]; the ayanāṃśa's zero moved by the record's phase",
+      source: rec.source });
+  }
+  /** The Kerala paramparā (Parahita + Dṛggaṇita) as one correction record — see the header. Every number is read from
+   *  parahita-madhyama.js or the registry; the samskara.js model for the eclipse search is the text's canon moved, at
+   *  Parameśvara's epoch, by the difference of the two canons' mean places and, per yuga, by the difference of their rates
+   *  (both linear in t, so the model is exact [theorem]; checked against the exact places in tier-unity.test.js). */
+  function keralaCorrection() {
+    const PM = parahita(), reg = parampara();
+    const need = { "NIL-ayanamsha-rate": null, "PAR-ayanamsha-4536": null, "ABH-apsides-G9": null, "PAR-epoch-1651700": null, "PAR-fractions": null };
+    for (const id of Object.keys(need)) { need[id] = reg.record(id); if (!need[id]) throw new RangeError(`ss-tier: the Kerala tier needs registry record ${id}`); }
+    const nil = need["NIL-ayanamsha-rate"], par = need["PAR-ayanamsha-4536"], aps = need["ABH-apsides-G9"], ep = need["PAR-epoch-1651700"];
+    const m = /^(\d+)°(\d+)′$/.exec(String(nil.value.ayanamshaAtTheEclipse));
+    if (!m || typeof nil.value.rateArcminPerYear !== "number" || !Number.isInteger(nil.era.kaliDay)) throw new RangeError("ss-tier: NIL-ayanamsha-rate must give the ayanāṃśa as D°M′, its Kali day and rateArcminPerYear");
+    if (!aps.value || typeof aps.value.mandoccaDegrees.sun !== "number") throw new RangeError("ss-tier: ABH-apsides-G9 must give the Sun's mandocca");
+    const nilDeg = Number(m[1]) + Number(m[2]) / 60, nilDay = nil.era.kaliDay, ratePerYear = nil.value.rateArcminPerYear / 60;   // degrees a year
+    const yearDays = Number(PM.YUGA_DAYS) / 4320000;                                      // Āryabhaṭa's year in civil days (Gītikā 3)
+    const sunApogee = aps.value.mandoccaDegrees.sun;
+    const degOf = (r) => Number((r.num * 9007199254740992n) / r.den) / 9007199254740992 / 3600;
+    const mean = (t) => {
+      const Sp = S.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));
+      return { sun: g("sun"), moon: g("moon"), moonApogee: g("apogee"), node: g("node"), sunApogee };
+    };
+    const ayanamshaAt = (t) => nilDeg + ratePerYear * (t - nilDay) / yearDays;
+    // the model's deltas: the difference of the canons at the epoch (arcmin) and its slope over a century (revolutions a yuga)
+    const epochKali = ep.era.kaliDay, t0 = epochKali + SUNRISE_DAY, DT = 36525, YS = Number(S.YUGA_DAYS);
+    const s0 = S.madhyama(S.spandasOfDays(t0)), s1 = S.madhyama(S.spandasOfDays(t0 + DT)), k0 = mean(t0), k1 = mean(t0 + DT);
+    const modelDeltas = {}, shiftArcmin = {};
+    for (const b of ["sun", "moon", "moonApogee", "node"]) {
+      const d0 = wrap(k0[b] - s0[b]), d1 = wrap(k1[b] - s1[b]);
+      shiftArcmin[b] = d0 * 60; modelDeltas[`${b}.epoch`] = d0 * 60;
+      const slopeRevPerYuga = wrap(d1 - d0) / 360 * YS / DT;
+      modelDeltas[`${b}.rev`] = b === "node" ? -slopeRevPerYuga : slopeRevPerYuga;        // samskara.js counts the node's revolutions retrograde
+    }
+    modelDeltas["sunApogee.epoch"] = wrap(sunApogee - s0.sunApogee) * 60;
+    modelDeltas["sunApogee.rev"] = -wrap(s1.sunApogee - s0.sunApogee) / 360 * YS / DT;    // the text's apogee moves (SS 1.41); Āryabhaṭa's stands
+    const epochPlaces = { sun: ep.value.sun, moon: ep.value.moon, apogee: ep.value.apogee, node: ep.value.node };
+    return Object.freeze({ name: "kerala", tierId: "kerala", calendarName: "kerala-paramparā (parahita + dṛggaṇita)",
+      label: "Kerala paramparā (Parahita + Dṛggaṇita)", labelSa: "केरल-परम्परा (परहित + दृग्गणित)",
+      caption: `The mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over ${PM.YUGA_DAYS.toLocaleString("en-US")} civil days, the Śakābda-saṃskāra from Śaka ${PM.SAKA_ZERO}) ` +
+        `with Parameśvara's fractions (Jyotirmīmāṃsā: ${need["PAR-fractions"].value.moon}, node ${need["PAR-fractions"].value.node}, apogee ${need["PAR-fractions"].value.apogee}), counted from sunrise at Laṅkā; ` +
+        `his epoch places at Kali day ${epochKali} (${ep.era.julian} Julian: Sun ${epochPlaces.sun}, Moon ${epochPlaces.moon}, apogee ${epochPlaces.apogee}, node ${epochPlaces.node}) are reproduced ` +
+        `to the minute. Āryabhaṭa's Sun apogee ${sunApogee}°; the text's epicycles (SS 2.34-2.38) on these means [reading]; the ayanāṃśa ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay} ` +
+        `and ${nil.value.rateArcminPerYear}′ a year (Nīlakaṇṭha), linear [reading]. The five star-planets, mean Jupiter and the rest are the text's.`,
+      corrects: Object.freeze(["sun", "moon", "moonApogee", "node", "ayanamsha"]), shiftArcmin: Object.freeze(shiftArcmin),
+      epochKali, julian: ep.era.julian, epochPlaces: Object.freeze(epochPlaces), sunApogeeDeg: sunApogee, sunriseDay: SUNRISE_DAY, yearDays,
+      mean, ayanamshaAt, ayanamshaRateArcsecPerYear: () => nil.value.rateArcminPerYear * 60,
+      ayanamshaRule: `${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay} (${nil.era.julian} Julian) and ${nil.value.rateArcminPerYear}′ a year, linear, as Nīlakaṇṭha states it (registry NIL-ayanamsha-rate) [reading]; ` +
+        `Parameśvara's ${par.value.ayanamshaDegrees}° complete in Kali ${par.value.kaliYearsElapsed} (PAR-ayanamsha-4536) is met within ${Math.abs((ayanamshaAt(par.value.kaliYearsElapsed * yearDays) - par.value.ayanamshaDegrees) * 60).toFixed(1)}′`,
+      modelDeltas: Object.freeze(modelDeltas), modelEpoch: epochKali, modelAyanamsha: ayanamshaAt,
+      default: false, records: Object.freeze(Object.keys(need)), sigma: null, moonArcmin: null, nodeArcmin: null,
+      rule: "the Parahita + Dṛggaṇita mean places themselves (exact, parahita-madhyama.js), the text's equations on them; the ayanāṃśa linear [reading]",
+      source: { means: "parahita-madhyama.js (Āryabhaṭīya Gītikā 3 in the local edition; the Śakābda rule and Parameśvara's fractions from the Jyotirmīmāṃsā)", registry: "corpus/parampara/registry.json: " + Object.keys(need).join(", "),
+        planets: "the text's (ss-graha.js): the Parahita integers for them are in the registry (PH-yugabhoga), their epicycles are not attested locally" } });
+  }
+  /** A tier's true places at day count t, in the shape of Sphuta.sphutaAtDays, from its mean places: the text's equations
+   *  (SS 2.29-2.45, 2.57) on them. The plain text is Sphuta.sphutaAtDays itself. */
+  function placesOf(meanFn) {
+    return function places(t) {
+      const m = meanFn(t);
       const sunEq = S.mandaPhala(m.sun, m.sunApogee, S.PARIDHI.sun);                 // 2.29-2.45, as sphuta.js
       const moonEq = S.mandaPhala(m.moon, m.moonApogee, S.PARIDHI.moon);
       const sun = mod(m.sun + sunEq.degrees, 360), moon = mod(m.moon + moonEq.degrees, 360);
@@ -144,9 +241,10 @@
     const s = resolveSamskara(name);
     if (tiers.has(s)) return tiers.get(s);
     const corr = correction(s);
-    const places = corr ? placesWith(corr.shiftDeg) : S.sphutaAtDays;
-    const cal = corr ? P.withPlaces(places, "sūrya-siddhānta + parameśvara-saṃskāra") : P;
-    const T = { samskara: s, correction: corr, places, calendar: cal, months: [], years: [],
+    const places = corr ? placesOf(corr.mean) : S.sphutaAtDays;
+    const ayanamsha = corr ? corr.ayanamshaAt : textAyanamsha;
+    const cal = corr ? P.withPlaces(places, corr.calendarName, ayanamsha) : P;
+    const T = { samskara: s, correction: corr, places, ayanamsha, calendar: cal, months: [], years: [],
       dasha: corr ? DA.withPanchanga(cal) : DA, muhurta: corr ? MU.withPanchanga(cal) : MU, utsava: corr ? UT.withPanchanga(cal) : UT,
       model: null, last: { t: NaN, g: null } };
     tiers.set(s, T);
@@ -183,14 +281,17 @@
   }
 
   // ── ayanāṃśa ───────────────────────────────────────────────────────────────────────────────────────────
-  /** SS 3.9-3.10 at jd, degrees. */
-  const ayanamshaDeg = (jd) => S.ayanamshaSS(S.spandasOfDays(daysOfJd(jd)));
-  /** Its rate, arcseconds a (sidereal) year: ±54″ by the sign of the bhuja's slope [theorem: 600 turns a yuga × 360° ÷
-   *  4,320,000 years × 0.3]; the sign is that of the change over a day. */
-  function ayanamshaRateArcsecPerYear(jd) {
-    const t = daysOfJd(jd), a = S.ayanamshaSS(S.spandasOfDays(t - 0.5)), b = S.ayanamshaSS(S.spandasOfDays(t + 0.5));
-    return (b >= a ? 1 : -1) * 600 * 360 / 4320000 * 0.3 * 3600;
+  /** The tier's ayanāṃśa at jd, degrees: SS 3.9-3.10 for the plain text; the libration with Parameśvara's phase for the
+   *  default; Nīlakaṇṭha's linear rule for the Kerala tier (see correction()). */
+  const ayanamshaDeg = (jd, opts) => T_(opts).ayanamsha(daysOfJd(jd));
+  /** Its rate, arcseconds a (sidereal) year: ±54″ by the libration's direction over a day for the text and the default
+   *  [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]; the record's 0.9′ a year for the Kerala tier. */
+  function ayanamshaRateArcsecPerYear(jd, opts) {
+    const T = T_(opts), t = daysOfJd(jd);
+    return T.correction ? T.correction.ayanamshaRateArcsecPerYear(t) : librationRate(textAyanamsha)(t);
   }
+  /** The rule the tier's ayanāṃśa follows, in words (for the pages' labels). */
+  const ayanamshaRule = (opts) => { const T = T_(opts); return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
 
   // ── the limbs, the day, the lagna ──────────────────────────────────────────────────────────────────────
   /** Panchanga.limbsAt at jd (tithi 1-30, nakṣatra 1-27, pada, yoga 1-27, karaṇa 1-60) with the text's names (IAST). */
@@ -201,22 +302,22 @@
       karanaOrder: "SS 2.67 (Śakuni, Nāga, Catuṣpada, Kiṃstughna)" };
   }
   /** The civil day holding jd at the site (SS 14.18: sunrise to sunrise), in JDs: { N, sunriseJd, sunsetJd, nextSunriseJd,
-   *  vara: { index, name }, polar, rule }. The Sun is the text's in both tiers, so the day is the same in both. */
+   *  vara: { index, name }, polar, rule } — on the tier's calendar: its Sun and its ayanāṃśa make its sunrise. */
   function dayOf(jd, site, opts) {
-    const st = siteOf(site), d = P.civilDayOf(daysOfJd(jd), st, optsOf(opts).panchanga);
+    const st = siteOf(site), d = T_(opts).calendar.civilDayOf(daysOfJd(jd), st, optsOf(opts).panchanga);
     return { N: d.N, sunriseJd: jdOrNull(d.sunrise), sunsetJd: jdOrNull(d.sunset), nextSunriseJd: jdOrNull(d.nextSunrise), vara: d.vara, polar: d.polar, rule: d.rule,
       sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise };
   }
   /** Sunrise, sunset and the next sunrise of civil day N at the site (JDs; null where the Sun does not cross). */
   function dayEvents(N, site, opts) {
-    const st = siteOf(site), o = optsOf(opts).panchanga;
-    const rise = P.sunrise(N, st, o), set = P.sunset(N, st, o), next = P.sunrise(N + 1, st, o);
+    const st = siteOf(site), o = optsOf(opts).panchanga, cal = T_(opts).calendar;
+    const rise = cal.sunrise(N, st, o), set = cal.sunset(N, st, o), next = cal.sunrise(N + 1, st, o);
     return { N, sunriseJd: jdOrNull(rise), sunsetJd: jdOrNull(set), nextSunriseJd: jdOrNull(next), vara: K.varaOfKaliDay(N), polar: rise === null || set === null || next === null };
   }
   /** Panchanga.lagnaAt at jd (sidereal, the text's frame: SS ε and SS 3.9-3.10). */
-  const lagna = (jd, site, opts) => P.lagnaAt(daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
+  const lagna = (jd, site, opts) => T_(opts).calendar.lagnaAt(daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
   /** Panchanga.meridianAt at jd: { ramcDeg (sāyana), madhyaLagna: { longitude (sidereal), rashi, index }, method }. */
-  const meridian = (jd, site, opts) => P.meridianAt(daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
+  const meridian = (jd, site, opts) => T_(opts).calendar.meridianAt(daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
 
   // ── months, years, saṃvatsara ──────────────────────────────────────────────────────────────────────────
   const hit = (list, t) => list.find((x) => x.start <= t && t < x.end) || null;
@@ -275,15 +376,15 @@
   /** The gnomon's shadow at jd (ss-chaya.js): the noon shadow of the sāyana Sun (SS 3.20b-3.22a) and the shadow at the
    *  Sun's hour angle at jd (3.34b-3.36); the sāyana Sun is the text's Sun + SS 3.9-3.10. { error } where the text's chain
    *  does not reach (a southern place, SS 3.14; the Sun below the horizon at noon). */
-  function shadow(jd, site) {
-    const st = siteOf(site), t = daysOfJd(jd);
+  function shadow(jd, site, opts) {
+    const T = T_(opts), st = siteOf(site), t = daysOfJd(jd);
     if (st.latitude < 0) return { error: "SS 3.14 states the chain for northern places; not computed for a southern latitude" };
-    const p = S.sphutaAtDays(t), A_ = S.ayanamshaSS(S.spandasOfDays(t)), sayanaSun = mod(p.sun + A_, 360);
+    const p = T.places(t), A_ = T.ayanamsha(t), sayanaSun = mod(p.sun + A_, 360);
     const palabha = typeof st.palabha === "number" ? st.palabha : C.palabhaOfLatitude(st.latitude).palabha;
-    const H = P.sunHourAngle(t, st).H;                                                  // degrees, west +; 1′ = one asu
+    const H = T.calendar.sunHourAngle(t, st).H;                                         // degrees, west +; 1′ = one asu
     try {
       return { sayanaSun, ayanamsha: A_, palabha, hourAngleDeg: H, noon: C.noonShadow(sayanaSun, palabha), atInstant: C.shadowAt(sayanaSun, palabha, H * 60),
-        method: "SS 3.20b-3.22a (noon), 3.34b-3.36 (at the hour angle); the text's Sun, ε and ayanāṃśa" };
+        method: "SS 3.20b-3.22a (noon), 3.34b-3.36 (at the hour angle); the tier's Sun and ayanāṃśa, the text's ε", samskara: T.samskara };
     } catch (e) { return { error: String(e && e.message || e) }; }
   }
 
@@ -292,8 +393,8 @@
   /** The eclipsed body against the text's horizon at day count t, read as ss-grahana.js reads an eclipse's contacts:
    *  the Laṅkā risings (SS 3.42-3.43) for the hour angle, the Moon's latitude joined to its declination (2.58), the
    *  half-day by 2.60-2.63. lamSid: the body's sidereal longitude; betaArcmin: the Moon's latitude (lunar only). */
-  function horizonAt(kind, t, lamSid, betaArcmin, st) {
-    const A = S.ayanamshaSS(S.spandasOfDays(t)), lam = mod(lamSid + A, 360);
+  function horizonAt(kind, t, lamSid, betaArcmin, st, T) {
+    const A = T.ayanamsha(t), lam = mod(lamSid + A, 360);
     const ha = mod(GH.meridianAsus(t, st, A) - U.ascension(lam, U.risings(0)) + 10800, 21600) - 10800;
     const kj = kind === "lunar" ? S.jya(U.kranti(lam) + betaArcmin / 60) : U.krantiJya(lam);
     const palabha = typeof st.palabha === "number" ? st.palabha : U.palabhaOf(st.latitude);
@@ -303,7 +404,7 @@
   /** The eclipsed body above the text's horizon at the middle, on the tier's own places. */
   function aboveAtMiddle(T, kind, middle, st) {
     const p = T.places(middle);
-    return horizonAt(kind, middle, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st).above;
+    return horizonAt(kind, middle, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st, T).above;
   }
   function plainEclipse(E, T, st) {
     const contactsJd = {};
@@ -326,13 +427,12 @@
     if (!T.correction) return GH.eclipsesBetween(t - spanDays, t + spanDays, st).map((E) => plainEclipse(E, T, st));
     const SK = samskaraModule ? samskaraModule() : null;
     if (!SK) throw new Error("ss-tier: the saṃskāra tier's eclipses need samskara.js (and its modules) loaded");
-    if (!T.model) T.model = SK.model(samskaraDeltas(T.correction), { epoch: T.correction.epochKali });
-    const M = T.model, out = [];
+    const M = modelOf(T, SK), out = [];
     // seen at the site as ss-grahana.js says it for the plain text (6.13's threshold, the body above the text's horizon),
     // over the contacts' span: the perceptible span of 6.13 is not re-derived on the saṃskāra model
     const seenOver = (kind, a, b, beyond) => {
       if (!(beyond && a !== null && b !== null)) return false;
-      for (let i = 0; i <= 48; i++) { const x = a + (b - a) * i / 48, p = T.places(x); if (horizonAt(kind, x, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st).above) return true; }
+      for (let i = 0; i <= 48; i++) { const x = a + (b - a) * i / 48, p = T.places(x); if (horizonAt(kind, x, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st, T).above) return true; }
       return false;
     };
     const seenRule = "SS 6.13's threshold reached at the middle, with the eclipsed body above the text's horizon at some instant between sparśa and mokṣa (on the saṃskāra model)";
@@ -360,26 +460,33 @@
     }
     return out.filter((E) => E.possible).sort((a, b) => a.middle - b.middle);
   }
-  /** samskara.js model deltas for a correction: each body the record corrects moved at its epoch by the record's
-   *  arcminutes ('<body>.epoch'), the same shift placesWith applies — nothing the record does not name. */
-  function samskaraDeltas(corr) {
-    const deltas = {};
-    for (const body of corr.corrects) deltas[`${body}.epoch`] = corr.shiftArcmin[body];
-    return deltas;
+  /** The samskara.js model that carries a corrected tier's places into the eclipse search (built once per tier): the
+   *  correction's modelDeltas about its epoch, with its own ayanāṃśa rule where it has one (the Kerala tier). */
+  function modelOf(T, SK) {
+    if (!T.model) {
+      const c = T.correction;
+      T.model = SK.model(c.modelDeltas, c.modelAyanamsha ? { epoch: c.modelEpoch, ayanamsha: c.modelAyanamsha } : { epoch: c.modelEpoch });
+    }
+    return T.model;
   }
+  /** samskara.js model deltas of a tier's correction (its modelDeltas): for 'parameshvara' each body the record corrects
+   *  moved at its epoch by the record's arcminutes ('<body>.epoch') and the libration's phase ('ayanamsha.phase'); for
+   *  'kerala' the difference of the canons at the epoch and per yuga. */
+  const samskaraDeltas = (corr) => ({ ...corr.modelDeltas });
 
   /** The labels a page shows for a text tier. */
   function label(opts) {
     const T = T_(opts);
-    return T.correction ? { id: "ss+parameshvara", label: T.correction.label, labelSa: T.correction.labelSa, caption: T.correction.caption }
+    return T.correction ? { id: T.correction.tierId, label: T.correction.label, labelSa: T.correction.labelSa, caption: T.correction.caption }
       : { id: "ss", label: "Sūrya-Siddhānta", labelSa: "सूर्य-सिद्धान्त", caption: "the text exactly as it stands" };
   }
 
   return Object.freeze({
-    MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA,
+    MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY,
     daysOfJd, jdOfDays, spandasOfJd, meanAtDays, siteOf, useParampara, correction, label,
-    calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
-    grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,
+    calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), ayanamshaAt: (t, opts) => T_(opts).ayanamsha(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
+    model: (opts) => { const T = T_(opts); if (!T.correction) return null; const SK = samskaraModule ? samskaraModule() : null; if (!SK) throw new Error("ss-tier: the model needs samskara.js loaded"); return modelOf(T, SK); },
+    grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, ayanamshaRule, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,
     vimshottari, muhurtas, moonEvents, shadow, eclipsesNear,
     samskaraDeltas: (opts) => { const T = T_(opts); return T.correction ? samskaraDeltas(T.correction) : null; },
   });

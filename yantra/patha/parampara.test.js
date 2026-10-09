@@ -380,8 +380,14 @@ test('[paramparā] samskaraParameshvara: the fit re-run reproduces samskara.json
   assert.equal(s.labelSa, 'सूर्य-सिद्धान्त + परमेश्वर-संस्कार');
   assert.equal(s.default, true); assert.equal(s.offered, true);
   assert.deepEqual(s.choices.map((c) => [c.id, c.label, c.default]), [['ss+parameshvara', "Sūrya-Siddhānta + Parameśvara's saṃskāra", true], ['ss', 'Sūrya-Siddhānta', false]]);
-  assert.deepEqual(s.corrects, ['moon', 'node']);
+  assert.deepEqual(s.corrects, ['moon', 'node', 'ayanamsha']);
   assert.deepEqual(fresh.params, ['moon.epoch', 'node.epoch']);
+  // 2026-10-09 (owner: apply what the paramparā recorded where it applies): Parameśvara's ayanāṃśa, 15° complete in Kali 4536,
+  // as a phase of the text's libration, not fitted with the eclipses; cross-checked on Nīlakaṇṭha's 14°26′ at Kali day 1,643,524
+  assert.equal(s.ayanamshaPhaseDeg, 3.2); assert.equal(s.ayanamsha.record, 'PAR-ayanamsha-4536'); assert.equal(s.ayanamsha.textDeg, 14.04); assert.equal(s.ayanamsha.deltaArcmin, 57.6);
+  assert.deepEqual([s.ayanamsha.crossCheck.record, s.ayanamsha.crossCheck.kaliDay, s.ayanamsha.crossCheck.stated, s.ayanamsha.crossCheck.residualArcmin, s.ayanamsha.crossCheck.textResidualArcmin],
+    ['NIL-ayanamsha-rate', 1643524, '14°26′', 1.3, -56.3]);
+  assert.match(s.caption, /15° complete in Kali 4536/);
   assert.match(s.caption, /-8\.37 ± 1\.04′ and -73\.54 ± 6\.72′ at Kali day 1652000 \(1422-01-23 Julian\)/);
   // the inputs the record was made from are the files in the repository now
   assert.deepEqual(fresh.inputs, P.inputDigests());

@@ -26,6 +26,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const SK = require(path.join(ROOT, 'samskara.js')), V = require(path.join(ROOT, 'vedha-lekha.js')), GH = require(path.join(ROOT, 'ss-grahana.js'));
 const K = require(path.join(ROOT, 'kala-dvara.js'));
+const S = require(path.join(ROOT, 'sphuta.js'));
 const FILES = {
   registry: path.join(ROOT, 'corpus', 'parampara', 'registry.json'),
   samskara: path.join(ROOT, 'corpus', 'parampara', 'samskara.json'),
@@ -168,15 +169,48 @@ function inputDigests() {
   return { readings: V.sha256(fs.readFileSync(FILES.readings, 'utf8')), eclipses: V.sha256(fs.readFileSync(FILES.eclipses, 'utf8')),
     registryRows: V.sha256(V.canonical({ rows, site: REG.sites.ashvatthagrama })) };
 }
+/** Parameśvara's ayanāṃśa (registry PAR-ayanamsha-4536: 15° complete in Kali year 4536, "परीक्ष्य निर्णीतम्"), applied as a
+ *  change of the libration's PHASE (SS 3.9-3.10; sphuta.js ayanamshaSS(spandas, phaseDeg)). One record cannot tell a phase
+ *  from an amplitude change [theorem]; Nīlakaṇṭha states the rate as 0.9′ a year — the text's own 54″ (NIL-ayanamsha-rate) —
+ *  so the amplitude, which sets the rate, stands and the zero moves [reading]. The instant is the start of the year after
+ *  4536 elapsed, by the text's year [reading]. Cross-checked on Nīlakaṇṭha's 14°26′ at Kali day 1,643,524. It is not part of
+ *  the eclipse fit: the eclipses see the elongation and the argument of latitude, both sidereal, never the ayanāṃśa. */
+function ayanamshaDetermination() {
+  const par = REG.records.find((r) => r.id === 'PAR-ayanamsha-4536'), nil = REG.records.find((r) => r.id === 'NIL-ayanamsha-rate');
+  if (!par || !nil) throw new RangeError('registry: PAR-ayanamsha-4536 and NIL-ayanamsha-rate are needed for the ayanāṃśa');
+  const yearDays = Number(S.YUGA_DAYS) / 4320000;                              // the text's year (SS 1.37), civil days
+  const tPar = par.value.kaliYearsElapsed * yearDays, target = par.value.ayanamshaDegrees;
+  const at = (phase, t) => SK.model({ 'ayanamsha.phase': phase }, { epoch: EPOCH }).ayanamsha(t);
+  let lo = -45, hi = 45;                                                        // the phase in degrees of the libration angle
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (at(mid, tPar) < target) lo = mid; else hi = mid; }
+  const phaseDeg = Math.round((lo + hi) / 2 * 1e4) / 1e4;
+  const r4 = (x) => Math.round(x * 1e4) / 1e4, r1 = (x) => Math.round(x * 10) / 10;
+  const textDeg = at(0, tPar), modelNil = at(phaseDeg, nil.era.kaliDay), textNil = at(0, nil.era.kaliDay);
+  const m = /^(\d+)°(\d+)′$/.exec(nil.value.ayanamshaAtTheEclipse), nilDeg = Number(m[1]) + Number(m[2]) / 60;
+  return {
+    record: par.id, locus: par.locus,
+    value: `${target}° complete in Kali year ${par.value.kaliYearsElapsed} elapsed (Śaka ${par.era.sakaYear}, ${par.era.ad} CE): "${par.quote[1].sa}"`,
+    instant: { kaliDay: r4(tPar), reading: "the start of the year after 4536 Kali years elapsed, by the text's year (SS 1.37) [reading]; 'pūrṇāḥ' may make 15° a lower bound" },
+    textDeg: r4(textDeg), deltaArcmin: r1((target - textDeg) * 60),
+    phaseDeg, unit: 'degrees of the libration angle (SS 3.9: 600 turns a yuga, so one degree of it is 12 years); applied as sphuta.js ayanamshaSS(spandas, phaseDeg)',
+    reading: "a change of the libration's phase, not of its amplitude: one record cannot tell the two apart [theorem]; Nīlakaṇṭha states the rate as 0.9′ a year, the text's own 54″ (NIL-ayanamsha-rate), so the amplitude stands and the zero moves [reading]",
+    crossCheck: { record: nil.id, kaliDay: nil.era.kaliDay, julian: nil.era.julian, stated: nil.value.ayanamshaAtTheEclipse, statedDeg: r4(nilDeg),
+      modelDeg: r4(modelNil), residualArcmin: r1((modelNil - nilDeg) * 60), textResidualArcmin: r1((textNil - nilDeg) * 60), rate: nil.value.rate, rateArcminPerYear: nil.value.rateArcminPerYear },
+    notFitted: 'not part of the eclipse fit: the eclipses see the elongation and the argument of latitude, both sidereal, never the ayanāṃśa',
+    tag: '[paramparā]',
+  };
+}
 /** The whole generated record: corpus/parampara/samskara.json. */
 function result() {
-  const fits = SENSITIVITY.map((m) => fit(m)), main = fits[0], loo = leaveOneOut(MAN, main);
+  const fits = SENSITIVITY.map((m) => fit(m)), main = fits[0], loo = leaveOneOut(MAN, main), ay = ayanamshaDetermination();
   const mo = main.params['moon.epoch'], no = main.params['node.epoch'];
   const caption = `The text's own model, with the Moon's and the node's mean places moved by ${mo.delta} ± ${mo.sigma}′ and ${no.delta} ± ${no.sigma}′ ` +
     `at Kali day ${EPOCH} (${julianOf(EPOCH)} Julian) and carried at the text's own rates; fitted by this engine to Parameśvara's recorded eclipses ` +
     `(Siddhāntadīpikā vv.69-85, quoted in the Jyotirmīmāṃsā pp.33-34), a man's height taken as ${MAN} of his own padas [unverified], the Sun held. ` +
     `Held out one eclipse at a time, the mean error of the timed contacts goes from ${loo.meanTextGhati} to ${loo.meanCorrectedGhati} ghaṭikā. ` +
-    'Only the Moon and the node are moved; every other number is the text\'s. The default of the text tier; the plain Sūrya-Siddhānta is one labelled choice away.';
+    `The ayanāṃśa's zero is Parameśvara's own determination (15° complete in Kali 4536, "parīkṣya nirṇītam"), applied as a phase of the text's ` +
+    `libration: +${ay.deltaArcmin}′ in his year, cross-checked on Nīlakaṇṭha's 14°26′ at Kali day ${ay.crossCheck.kaliDay} (residual ${ay.crossCheck.residualArcmin}′; the text alone: ${ay.crossCheck.textResidualArcmin}′). ` +
+    'Only the Moon, the node and the ayanāṃśa\'s zero are moved; every other number is the text\'s. The default of the text tier; the plain Sūrya-Siddhānta is one labelled choice away.';
   const improved = loo.meanCorrectedGhati < loo.meanTextGhati;
   return {
     format: 'parampara-samskara/1',
@@ -185,10 +219,11 @@ function result() {
     epochKali: EPOCH, julian: julianOf(EPOCH), vara: K.varaOfKaliDay(EPOCH).name,
     site: { registry: 'sites.ashvatthagrama', palabha: SITE_IN.palabha, deshantaraVinadi: VILLAGE.deshantara.vinadi, deshantaraDegrees: SITE_IN.deshantara },
     params: PARAMS, held: { 'sun.epoch': 'shadows fix it; six contacts cannot separate a common shift of Sun, Moon and node', rates: 'one epoch: no rate is identifiable', 'moonApogee.epoch': 'unseen by these records' },
-    fits, leaveOneOut: loo,
-    offered: { label: LABEL, labelSa: LABEL_SA, caption, corrects: ['moon', 'node'], offered: improved, default: improved,
+    fits, leaveOneOut: loo, ayanamsha: ay,
+    offered: { label: LABEL, labelSa: LABEL_SA, caption, corrects: ['moon', 'node', 'ayanamsha'], offered: improved, default: improved,
       rule: "owner, 2026-10-08 (decision a): Parameśvara's saṃskāra is the primary default of the text tier; the plain Sūrya-Siddhānta is the " +
-        'secondary labelled choice, exactly the text; the saṃskāra corrects only the Moon and the node. It is the default only while its ' +
+        "secondary labelled choice, exactly the text; the saṃskāra corrects only the Moon, the node and the ayanāṃśa's zero (owner, 2026-10-09: " +
+        "apply what the paramparā recorded where it applies). It is the default only while its " +
         'leave-one-out test improves on the plain text (offered and default are both that test).',
       choices: [
         { id: 'ss+parameshvara', label: LABEL, labelSa: LABEL_SA, default: improved },
@@ -291,5 +326,5 @@ if (require.main === module) {
     if (f.textNone.length) console.log('  not rows: ' + f.textNone.map((z) => `${z.id} ${z.contact} (${z.why})`).join('; '));
   }
 }
-module.exports = { observations, fit, leaveOneOut, residualTable, registryRows, result, resultText, inputDigests, recordDigest, stamp, etextQuotes, etextLines, loadParampara,
+module.exports = { observations, fit, leaveOneOut, residualTable, registryRows, result, resultText, ayanamshaDetermination, inputDigests, recordDigest, stamp, etextQuotes, etextLines, loadParampara,
   site, EPOCH, MAN, LABEL, LABEL_SA, PLAIN_LABEL, PLAIN_LABEL_SA, FILES };

@@ -66,19 +66,23 @@ P.samskaraParameshvara()
 | `label` | "Sūrya-Siddhānta + Parameśvara's saṃskāra" (`labelSa` सूर्य-सिद्धान्त + परमेश्वर-संस्कार) | the choice's exact wording |
 | `default` | `true` | owner, 2026-10-08 (decision a): the primary default of the text tier |
 | `choices` | `[{ id: "ss+parameshvara", default: true }, { id: "ss", label: "Sūrya-Siddhānta", default: false }]` | the plain text is the secondary labelled choice, exactly the text |
-| `corrects` | `["moon", "node"]` | nothing else is moved: the Sun, the apogee and every rate stay the text's |
+| `corrects` | `["moon", "node", "ayanamsha"]` | nothing else is moved: the Sun, the apogee and every rate stay the text's |
+| `ayanamsha` / `ayanamshaPhaseDeg` | `{ record: "PAR-ayanamsha-4536", phaseDeg: 3.2, textDeg: 14.04, deltaArcmin: 57.6, crossCheck: { record: "NIL-ayanamsha-rate", stated: "14°26′", residualArcmin: 1.3, textResidualArcmin: -56.3 }, … }` | 2026-10-09: Parameśvara's own determination of the ayanāṃśa (15° complete in Kali 4536) as a phase of the text's libration — the rate stays the text's 54″, as Nīlakaṇṭha states it; not fitted with the eclipses (they do not see the ayanāṃśa); cross-checked on his 14°26′ |
 | `leaveOneOut` | mean \|text − record\| 1.08 → 0.67 ghaṭikā; 5 of 6 contacts improve | each timed eclipse held out whole and predicted by the rest |
 | `source` | registry → readings.json → `scripts/parampara-samskara.cjs` → `samskara.json`, with input digests | where every number comes from |
 
 How Stage B applies it: the text's model with `moon.epoch` and `node.epoch` moved by `moonArcmin` and `nodeArcmin` at
-`epochKali` and carried at the text's own rates — exactly `samskara.js` `model({ "moon.epoch": moonArcmin,
-"node.epoch": nodeArcmin }, { epoch: epochKali })`. The record is generated, never typed: `parampara.test.js` re-runs the
+`epochKali` and carried at the text's own rates, and the libration's phase moved by `ayanamshaPhaseDeg` — exactly `samskara.js`
+`model({ "moon.epoch": moonArcmin, "node.epoch": nodeArcmin, "ayanamsha.phase": ayanamshaPhaseDeg }, { epoch: epochKali })`
+(`ss-tier.js` applies the phase through `sphuta.js ayanamshaSS(spandas, phaseDeg)`). The record is generated, never typed: `parampara.test.js` re-runs the
 fit and fails if `samskara.json` differs by a byte; in Node, `P.samskaraParameshvara({ fit: require('./scripts/parampara-samskara.cjs').result })`
 computes it afresh. The correction stays the default only while its leave-one-out test improves on the plain text
 (`offered` and `default` are both that test).
 
 The third choice, "Modern Bhāratīya (dṛk)" (owner, 2026-10-08, decision b), is built from the owner's own dṛk derivations
-by another stage and is not part of this corpus.
+by another stage and is not part of this corpus. The fourth, "Kerala paramparā (Parahita + Dṛggaṇita)" (owner, 2026-10-09), reads
+this registry's `NIL-ayanamsha-rate`, `PAR-ayanamsha-4536`, `ABH-apsides-G9`, `PAR-epoch-1651700` and `PAR-fractions` through
+`P.record(id)` in `ss-tier.js keralaCorrection()`, with the mean places of `parahita-madhyama.js`.
 
 Other accessors: `P.records({ class, observer, status, tag, source })`, `P.record(id)`, `P.sites`, `P.timeUnits.unit(id)`,
 `P.timeUnits.spandasOf(id)`, `P.timeUnits.canonical | ladders | conflicts`, `P.graha.layer(name)`, `P.graha.of(graha)`.
