@@ -60,6 +60,23 @@
   in anchors ko byte-identical chhodkar hi ho sakta hai.
 - **Seal:** SIDDHA
 
+## BE-S08b · Anchors evolve with the corrected text tier
+- **Decision:** BE-S08 ke anchors 2026-10-08 ke text-tier correction ke saath
+  naye freeze hue (commit 430dfec): math-core ka classical path ab sovereign
+  engine hi hai (Laṅkā-midnight civil days, ΔT nahi, modern three-term Moon
+  nahi). Naye anchors sphuta.js / ss-graha.js se derive kiye gaye aur 68905b9
+  ke arithmetic (ΔT hata kar, epoch Laṅkā par) se independently cross-check:
+  max |Δ| = 1.067e-6°. BE-S08 ka byte-identical niyam is badlav par supersede.
+- **Sealed:** 2026-10-09, owner.
+- **Seal:** SIDDHA
+
+## BE-S14 · Gyān kā vikās (सर्वोपरि)
+- **Decision (owner's words, 2026-10-09):** "SANKALP is to never deny evolution
+  of knowledge and never restrict knowledge."
+- Har seal knowledge ke saath badal sakta hai: naya entry likh kar, purana mitaye
+  bina, aur badlav ka praman (measured cross-check) saath rakh kar.
+- **Sealed:** 2026-10-09, owner.
+
 ---
 *Append-only. Supersede karne ke liye naya entry likho, purana kabhi mitao mat.*
 *ॐ कालाय नमः*
