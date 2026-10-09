@@ -277,9 +277,12 @@
     if (rise === null || set === null || nextRise === null) return { N, polar: true };
     const at = limbsAt(rise);
     // Ghaṭī after sunrise in nāḍīs of the star-wheel's turn (SS 1.11-1.12: sixty nāḍīs make the nākṣatra ahorātra); the
-    // count in sixtieths of the civil day, which printed pañcāṅgas commonly use, is given beside it.
-    const sexa = (g) => { const gh = Math.floor(g); const vi = (g - gh) * 60; const pl = Math.round((vi - Math.floor(vi)) * 60);
-      return pl === 60 ? { ghati: gh, vinadi: Math.floor(vi) + 1, pala: 0 } : { ghati: gh, vinadi: Math.floor(vi), pala: pl }; };
+    // count in sixtieths of the civil day, which printed pañcāṅgas commonly use, is given beside it. The three places are
+    // { ghati, vinadi, vipala }: the vināḍī is 1/60 ghaṭī (= the pala of BPHS 5.8) and the vipala 1/60 of it (owner
+    // decision P1, 2026-10-08, corpus/sources/time-units.json: 'pala' = 1/60 ghaṭī; vipala = 1/60 pala [standard; no local
+    // text]). Until P1 this third place was named 'pala'; its value is unchanged.
+    const sexa = (g) => { const gh = Math.floor(g); const vi = (g - gh) * 60; const vp = Math.round((vi - Math.floor(vi)) * 60);
+      return vp === 60 ? { ghati: gh, vinadi: Math.floor(vi) + 1, vipala: 0 } : { ghati: gh, vinadi: Math.floor(vi), vipala: vp }; };
     const ghatiAfterRise = (x) => ({ ...sexa((x - rise) / NADI_DAYS), unit: "nāḍī of the turn (SS 1.11-1.12)", civil: sexa((x - rise) * 60) });
     const limb = (key, nameOf) => {
       const out = []; let x = rise;

@@ -95,6 +95,26 @@ test('7 October 2026 at Ujjayinī: Budhavāra, kṛṣṇa Dvādaśī into Trayo
   assert.equal(p.tithi[0].endAfterSunrise.unit, 'nāḍī of the turn (SS 1.11-1.12)');
 });
 
+test('[P1] a count after sunrise is { ghati, vinadi, vipala }: the vināḍī is 1/60 ghaṭī (the pala of BPHS 5.8) and the vipala 1/60 vināḍī; no field is named pala', () => {
+  let n = 0;
+  for (let N = N2026; N < N2026 + 120; N += 7) {
+    const p = P.panchanga(N, UJJAYINI);
+    for (const key of ['tithi', 'nakshatra', 'yoga', 'karana']) {
+      for (const x of p[key]) {
+        if (x.end === null) continue;
+        const e = x.endAfterSunrise;
+        for (const [c, g] of [[e, (x.end - p.sunrise) / P.NADI_DAYS], [e.civil, (x.end - p.sunrise) * 60]]) {
+          assert.deepEqual(Object.keys(c).filter((k) => ['ghati', 'vinadi', 'vipala', 'pala'].includes(k)), ['ghati', 'vinadi', 'vipala']);
+          assert.ok(Number.isInteger(c.vinadi) && c.vinadi >= 0 && c.vinadi < 60 && Number.isInteger(c.vipala) && c.vipala >= 0 && c.vipala < 60);
+          assert.ok(Math.abs(c.ghati + c.vinadi / 60 + c.vipala / 3600 - g) <= 0.5 / 3600 + 1e-9, `${key} ${N}: ${JSON.stringify(c)} vs ${g}`);
+          n++;
+        }
+      }
+    }
+  }
+  assert.ok(n > 300, `${n} counts`);
+});
+
 // ── the shared rules (2026-10-08): one month-naming rule, one meridian, one civil day ──────────────────
 const MER = 75.7885;
 const tIST = (y, m, d, h) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d }) + (h - 5.5) / 24 + MER / 360;
@@ -173,10 +193,19 @@ test('meridianAt: the madhya-lagna\'s own right ascension (SS 3.42 at the point)
 test('in-range bit identity with commit 68905b9: panchanga(N), lagnaAt by all four methods and lunarMonth at 60 days from JDN 0 to Kali day 8,388,000 (test-fixtures/panchanga-days-68905b9.json)', () => {
   const fx = require('./test-fixtures/panchanga-days-68905b9.json');
   const J = (x) => JSON.parse(JSON.stringify(x));
+  // The fixture is 68905b9's output as it was. Decision P1 (2026-10-08) renamed the third sexagesimal place of a count
+  // after sunrise from 'pala' to 'vipala' (it is 1/60 vināḍī); only the name changed, so the old name is read as the new.
+  const renamed = (x) => {
+    if (Array.isArray(x)) return x.map(renamed);
+    if (!x || typeof x !== 'object') return x;
+    const out = {};
+    for (const [k, v] of Object.entries(x)) out[k === 'pala' && 'vinadi' in x ? 'vipala' : k] = renamed(v);
+    return out;
+  };
   assert.equal(fx.days.length, 60); assert.match(fx.provenance, /68905b9/);
   for (const d of fx.days) {
     const pan = P.panchanga(d.N, fx.site);
-    assert.deepStrictEqual(J(pan), d.panchanga, `panchanga ${d.N}`);
+    assert.deepStrictEqual(J(pan), renamed(d.panchanga), `panchanga ${d.N}`);
     for (const how of ['madhava', 'text', 'text-linear', 'sphere']) assert.deepStrictEqual(J(P.lagnaAt(pan.sunrise, fx.site, { lagna: how })), d.lagnaAt[how], `lagnaAt ${how} ${d.N}`);
     assert.deepStrictEqual(J(P.lunarMonth(pan.sunrise + 0.5)), d.lunarMonth, `lunarMonth ${d.N}`);
   }

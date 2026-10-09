@@ -6,6 +6,14 @@
  *         So 21,600 prāṇa = 21,600 kalā = 360°: a prāṇa is the time of one arc-minute of that turn.
  *         TIME IS THE ANGLE THE WHEEL HAS TURNED. On the spanda lattice (328,050,000,000 per turn)
  *         1″ of the turn = 253,125 spandas, 1 prāṇa = 1′ = 15,187,500, 1 nāḍī = 6°.
+ *   THE LATTICE AND ITS SOURCES (corpus/sources/time-units.json, "canonical"; owner decision P1, 2026-10-08):
+ *         only SS 1.11-1.12 is the text here — 6 prāṇa, 60 vināḍī, 60 nāḍī to the turn — and it reaches down to the
+ *         prāṇa and no further (SS 1.11 names the truṭi but gives it no ratio). Below the prāṇa the lattice is the
+ *         engine's chain (math-core.js SUBDAY_CHAIN): its twelve steps paramāṇu → ahorātra carry the label
+ *         'Bhāgavata 3.11' in code only, a claim awaiting an edition [claim-only; no Bhāgavata text is in any
+ *         repository]; the thirteenth factor, 100 spandas to a paramāṇu, is an engine choice [claim-only; no located
+ *         source] that makes 1″ of the turn a whole number of cells. This file divides the lattice only by SS 1.11-1.12.
+ *         Names: 'pala' = 1/60 ghaṭī (= vināḍī), vipala = 1/60 pala [standard; no local text] (time-units.json, P1).
  *   1.34  In a yuga the stars rise 1,582,237,828 times; a body's own risings are that count less its
  *         own revolutions.
  *   1.39  So the Sun's own risings — the civil (sāvana) days, sunrise to sunrise (1.36, 14.18) — are the
