@@ -111,13 +111,13 @@
     const rec = parampara().samskaraParameshvara();
     if (rec.offered !== true) throw new RangeError("ss-tier: the paramparā record does not offer Parameśvara's saṃskāra (its leave-one-out test does not improve on the plain text)");
     if (!Array.isArray(rec.corrects) || !rec.corrects.length) throw new RangeError("ss-tier: the saṃskāra record names nothing it corrects");
-    const shiftDeg = { moon: 0, node: 0, moonApogee: 0 };
+    const shiftDeg = { moon: 0, node: 0, moonApogee: 0 }, shiftArcmin = { moon: 0, node: 0, moonApogee: 0 };
     for (const body of rec.corrects) {
       const field = BODY_FIELDS[body];
       if (!field || typeof rec[field] !== "number" || !Number.isFinite(rec[field])) throw new RangeError(`ss-tier: the saṃskāra record corrects "${body}" but gives no ${field || "arcminutes"} for it`);
-      shiftDeg[body] = rec[field] / 60;
+      shiftArcmin[body] = rec[field]; shiftDeg[body] = rec[field] / 60;
     }
-    const out = Object.freeze({ name: s, shiftDeg: Object.freeze(shiftDeg), corrects: Object.freeze(rec.corrects.slice()), label: rec.label, labelSa: rec.labelSa,
+    const out = Object.freeze({ name: s, shiftDeg: Object.freeze(shiftDeg), shiftArcmin: Object.freeze(shiftArcmin), corrects: Object.freeze(rec.corrects.slice()), label: rec.label, labelSa: rec.labelSa,
       caption: rec.caption, epochKali: rec.epochKali, julian: rec.julian, sigma: rec.sigma, moonArcmin: rec.moonArcmin, nodeArcmin: rec.nodeArcmin,
       default: rec.default === true, records: rec.records, rule: "the record's mean-place shifts at its epoch, carried at the text's own rates: the same shift at every instant [theorem]",
       source: rec.source });
@@ -289,44 +289,83 @@
 
   // ── eclipses ───────────────────────────────────────────────────────────────────────────────────────────
   const CONTACTS = ["sparsha", "madhya", "moksha", "nimilana", "unmilana"];
-  function plainEclipse(E) {
+  /** The eclipsed body against the text's horizon at day count t, read as ss-grahana.js reads an eclipse's contacts:
+   *  the Laṅkā risings (SS 3.42-3.43) for the hour angle, the Moon's latitude joined to its declination (2.58), the
+   *  half-day by 2.60-2.63. lamSid: the body's sidereal longitude; betaArcmin: the Moon's latitude (lunar only). */
+  function horizonAt(kind, t, lamSid, betaArcmin, st) {
+    const A = S.ayanamshaSS(S.spandasOfDays(t)), lam = mod(lamSid + A, 360);
+    const ha = mod(GH.meridianAsus(t, st, A) - U.ascension(lam, U.risings(0)) + 10800, 21600) - 10800;
+    const kj = kind === "lunar" ? S.jya(U.kranti(lam) + betaArcmin / 60) : U.krantiJya(lam);
+    const palabha = typeof st.palabha === "number" ? st.palabha : U.palabhaOf(st.latitude);
+    const halfDay = U.QUARTER + U.caraOfKrantiJya(kj, palabha);
+    return { hourAngleAsus: ha, halfDayAsus: halfDay, above: Math.abs(ha) < halfDay };
+  }
+  /** The eclipsed body above the text's horizon at the middle, on the tier's own places. */
+  function aboveAtMiddle(T, kind, middle, st) {
+    const p = T.places(middle);
+    return horizonAt(kind, middle, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st).above;
+  }
+  function plainEclipse(E, T, st) {
     const contactsJd = {};
     for (const c of CONTACTS) contactsJd[c] = E.contacts && E.contacts[c] !== null && E.contacts[c] !== undefined ? jdOfDays(E.contacts[c]) : null;
-    return { kind: E.kind, middleJd: jdOfDays(E.middle), possible: E.possible, total: !!E.total, magnitude: E.magnitude, contactsJd, middle: E.middle,
-      latitude: E.latitude, grahyaDisc: E.grahyaDisc, grahakaDisc: E.grahakaDisc, seenAtSite: E.seenAtSite, grazing: !!E.grazing,
-      method: E.kind === "lunar" ? "SS 4 (ss-grahana.js)" : "SS 4 with 5 (ss-grahana.js)" };
+    return { kind: E.kind, middleJd: jdOfDays(E.middle), possible: E.possible, total: !!E.total, magnitude: E.magnitude, channa: E.channa, contactsJd, middle: E.middle,
+      latitude: E.latitude, grahyaDisc: E.grahyaDisc, grahakaDisc: E.grahakaDisc, seenAtSite: E.seenAtSite, aboveAtMiddle: aboveAtMiddle(T, E.kind, E.middle, st),
+      grazing: !!E.grazing, method: E.kind === "lunar" ? "SS 4 (ss-grahana.js)" : "SS 4 with 5 (ss-grahana.js)",
+      seenRule: "SS 6.13 (a twelfth of the Moon / three minutes of the Sun) with the eclipsed body above the text's horizon at some instant of the perceptible part (ss-grahana.js)" };
   }
   /** Lunar and solar eclipses within ±spanDays of jd at the site. Plain text: ss-grahana.js eclipsesBetween. Saṃskāra:
-   *  the same parvas on the saṃskāra model of samskara.js (the code the fit itself uses): the lunar eclipse by
-   *  Samskara.lunarEclipse, the solar by Samskara.solarEclipseOnModel (the text's ch.5 parallax held at the text's value,
-   *  as samskara.js states). */
+   *  the same parvas on the saṃskāra model of samskara.js (the code the fit itself uses), built from what the record
+   *  corrects (its 'corrects', exactly as placesWith moves the places): the lunar eclipse by Samskara.lunarEclipse, the
+   *  solar by Samskara.solarEclipseOnModel (the text's ch.5 parallax held at the text's value, as samskara.js states).
+   *  Every row: { kind, middleJd, middle, possible, total, magnitude (the covered part ÷ the eclipsed disc, ≥ 0), channa
+   *  (arcminutes), contactsJd { sparsha, madhya, moksha, nimilana, unmilana } (JD UT, null where none), latitude,
+   *  seenAtSite (SS 6.13 and the text's horizon, see seenRule), aboveAtMiddle (the eclipsed body above the text's horizon
+   *  at the middle), method }. */
   function eclipsesNear(jd, site, spanDays = 16, opts) {
     const T = T_(opts), st = siteOf(site), t = daysOfJd(jd);
-    if (!T.correction) return GH.eclipsesBetween(t - spanDays, t + spanDays, st).map(plainEclipse);
+    if (!T.correction) return GH.eclipsesBetween(t - spanDays, t + spanDays, st).map((E) => plainEclipse(E, T, st));
     const SK = samskaraModule ? samskaraModule() : null;
     if (!SK) throw new Error("ss-tier: the saṃskāra tier's eclipses need samskara.js (and its modules) loaded");
-    if (!T.model) T.model = SK.model({ "moon.epoch": T.correction.moonArcmin, "node.epoch": T.correction.nodeArcmin }, { epoch: T.correction.epochKali });
+    if (!T.model) T.model = SK.model(samskaraDeltas(T.correction), { epoch: T.correction.epochKali });
     const M = T.model, out = [];
+    // seen at the site as ss-grahana.js says it for the plain text (6.13's threshold, the body above the text's horizon),
+    // over the contacts' span: the perceptible span of 6.13 is not re-derived on the saṃskāra model
+    const seenOver = (kind, a, b, beyond) => {
+      if (!(beyond && a !== null && b !== null)) return false;
+      for (let i = 0; i <= 48; i++) { const x = a + (b - a) * i / 48, p = T.places(x); if (horizonAt(kind, x, kind === "lunar" ? p.moon : p.sun, p.moonLatitude * 60, st).above) return true; }
+      return false;
+    };
+    const seenRule = "SS 6.13's threshold reached at the middle, with the eclipsed body above the text's horizon at some instant between sparśa and mokṣa (on the saṃskāra model)";
     for (const [target, kind] of [[180, "lunar"], [0, "solar"]]) {
       for (let x = T.calendar.syzygyNear(t - spanDays, target, +1); x !== null && x < t + spanDays; x = T.calendar.syzygyNear(x + 1, target, +1)) {
         if (kind === "lunar") {
           const E = SK.lunarEclipse(M, x);
-          out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible: E.possible, magnitude: E.magnitude, latitude: E.latitude,
+          const channa = E.halfSum - Math.abs(E.latitude), threshold = E.discs.moon / GH.TEXT.moonSeenPart;   // 4.11, 6.13
+          out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible: E.possible, total: E.magnitude >= 1, magnitude: E.magnitude, channa, latitude: E.latitude,
             contactsJd: { sparsha: jdOrNull(E.sparsha), madhya: jdOfDays(E.middle), moksha: jdOrNull(E.moksha), nimilana: null, unmilana: null },
+            seenAtSite: E.possible ? seenOver(kind, E.sparsha, E.moksha, channa > threshold) : false, aboveAtMiddle: aboveAtMiddle(T, kind, E.middle, st), seenRule,
             method: "SS 4 on the saṃskāra model (samskara.js lunarEclipse)" });
         } else {
           let E;
           try { E = SK.solarEclipseOnModel(M, x, st); } catch (e) { continue; }          // the text gives no solar parva here
-          const contact = (c) => { try { const v = E.at(c); return Number.isFinite(v) ? jdOfDays(v) : null; } catch (e) { return null; } };
-          const sparsha = contact("sparsha"), moksha = contact("moksha");
+          const at = (c) => { try { const v = E.at(c); return Number.isFinite(v) ? v : null; } catch (e) { return null; } };
+          const sp = at("sparsha"), mo = at("moksha"), sparsha = jdOrNull(sp), moksha = jdOrNull(mo);
           const possible = E.channa > 0 && sparsha !== null && moksha !== null;          // the model's eclipse, with the text's contacts to carry
-          out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible, magnitude: E.channa / E.grahya, latitude: E.latitude,
+          out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible, total: E.channa >= E.grahya, magnitude: E.channa / E.grahya, channa: E.channa, latitude: E.latitude,
             contactsJd: { sparsha, madhya: jdOfDays(E.middle), moksha, nimilana: null, unmilana: null },
+            seenAtSite: possible ? seenOver(kind, sp, mo, E.channa > GH.TEXT.sunUnseenArcmin) : false, aboveAtMiddle: aboveAtMiddle(T, kind, E.middle, st), seenRule,
             method: "SS 4 with 5 on the saṃskāra model (samskara.js solarEclipseOnModel; the ch.5 parallax held at the text's value)" });
         }
       }
     }
     return out.filter((E) => E.possible).sort((a, b) => a.middle - b.middle);
+  }
+  /** samskara.js model deltas for a correction: each body the record corrects moved at its epoch by the record's
+   *  arcminutes ('<body>.epoch'), the same shift placesWith applies — nothing the record does not name. */
+  function samskaraDeltas(corr) {
+    const deltas = {};
+    for (const body of corr.corrects) deltas[`${body}.epoch`] = corr.shiftArcmin[body];
+    return deltas;
   }
 
   /** The labels a page shows for a text tier. */
@@ -342,5 +381,6 @@
     calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
     grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,
     vimshottari, muhurtas, moonEvents, shadow, eclipsesNear,
+    samskaraDeltas: (opts) => { const T = T_(opts); return T.correction ? samskaraDeltas(T.correction) : null; },
   });
 });

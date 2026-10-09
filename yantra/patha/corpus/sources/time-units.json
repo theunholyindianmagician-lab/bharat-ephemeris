@@ -3,7 +3,7 @@
   "_provenance": {
     "what": "Every unit of time from the paramāṇu to Brahmā's life: the ratio the engine computes with, every attestation a local text gives (with its file and line or verse), the loci the code claims, the owner's attributions, the other ladders in the owner's repositories, and the conflicts between them. Built 2026-10-08 from the verified research of that day (the owner: 'add the Purāṇas and Upaniṣads from which the time ladder and names were built').",
     "decisions": "Owner, 2026-10-08. P1: the engine's chain stays canonical (canonical, below); the other ladders are alternative readings (ladders). 'pala' = 1/60 ghaṭī = vināḍī everywhere; vipala = 1/60 pala [standard; no local text]. P2: the Bhagavad Gītā, the Chāndogya Upaniṣad, the Navagraha Stotra, the Bhāgavata and the Viṣṇu Purāṇa are in no repository; the owner's attributions to them are recorded as class owner-statement, status 'awaiting edition' (corpus/parampara/registry.json), with a locus only where a repository file gives one, and are upgraded to [text] when an edition is added. No verse and no verse number is supplied before then.",
-    "quotes": "Every 'from' is a local file and line (editions/…html:N), a BPHS verse (corpus/bphs/canon.json#chapter.verse), or a line of an e-text kept outside the repository (etext:<file>:N), whose quoted lines are copied in corpus/parampara/etext-lines.json. 'sa' is verbatim from that line. A reference in another of the owner's repositories is given as 'at' (not checked here) and is never [text].",
+    "quotes": "Every 'from' is a local file and line (editions/…html:N), a BPHS verse (corpus/bphs/canon.json#chapter.verse), or a line of an e-text kept outside the repository (etext:<file>:N), whose quoted lines are copied in corpus/parampara/etext-lines.json. 'sa' is verbatim from that line. A reference in another of the owner's repositories is given as 'at' (not checked here) and is never [text]. This repository's code is cited by its symbol, 'symbol': '<file> <NAME>' (e.g. math-core.js SUBDAY_CHAIN), never by a line number, so a citation does not move when the file grows; parampara.test.js checks that the file declares the name and that SUBDAY_CHAIN is the chain below.",
     "derive": "Each attestation that states a ratio carries 'states' (1 unit = equals × of) and 'expr', an expression over numberWords whose inflected 'forms' stand in the quoted lines; parampara.test.js evaluates it and checks it gives 'equals'. Expressions: a stem; {\"×\": [...]} product; {\"+\": [...]} sum; {\"bh\": [...]} bhūtasaṅkhyā, first word the units.",
     "tags": "[text] stated by a local source edition or e-text; [reading] this repository's reading of it; [standard] a convention of the tradition no local text states; [claim-only] stated in code or derived prose with no local source; [owner-statement] the owner's attribution, no local edition; [theorem] exact arithmetic on the stated numbers."
   },
@@ -29,14 +29,14 @@
   },
   "canonical": {
     "what": "The engine's chain (decision P1): math-core.js SUBDAY_CHAIN, each pair [unit, how many of it make the next]; the last makes the ahorātra. kala-dvara.js uses its product per turn of the star-wheel and divides it only by SS 1.11-1.12 (6 prāṇa, 60 vināḍī, 60 nāḍī).",
-    "from": "math-core.js:662",
+    "symbol": "math-core.js SUBDAY_CHAIN",
     "chain": [["spanda", 100], ["paramanu", 2], ["anu", 3], ["trasarenu", 3], ["truti", 100], ["vedha", 3], ["lava", 3], ["nimesha", 3], ["kshana", 5], ["kashtha", 15], ["laghu", 15], ["nadika", 2], ["muhurta", 30]],
     "paramanuPerAhoratra": 3280500000,
     "spandasPerAhoratra": 328050000000,
     "factors": { "paramanu": "2^5·3^8·5^6", "spanda": "2^7·3^8·5^8" },
     "label": {
       "text": "Bhāgavata 3.11",
-      "where": ["museum.html:2861 (भागवत 3.11)"],
+      "where": ["museum.html (its भागवत 3.11 label)"],
       "at": ["mangalkaalyantra jyotisha.ts:93 ('Bhāgavata III.11 chain'; commit 33619ac, 2026-08-06, the earliest)"],
       "status": "awaiting edition", "tag": "[claim-only]", "record": "OWNER-bhagavata-ladder",
       "note": "no Bhāgavata text is in any repository; the twelve steps paramāṇu → ahorātra carry this label in code only, and math-core.js itself gives no source"
@@ -45,56 +45,56 @@
       "value": 100, "tag": "[claim-only]",
       "note": "the 13th factor, 100 spandas to a paramāṇu, has no located source; its arithmetic role is to make 1″ of the turn a whole number of cells (3,280,500,000 ÷ 1,296,000 = 10125/4 paramāṇu, so ×4 would already do); the name 'spanda' is shared with the Spanda-kārikā, which states no unit or ratio"
     },
-    "ahoratra": "kala-dvara.js counts the lattice per turn of the star-wheel (SS 1.12's nākṣatra ahorātra; SS 13.23's bowl sinks sixty times in it); math-core.js counts it per civil day. Both are 'the ahorātra' of the chain; the caller says which (kala-dvara.js:36).",
+    "ahoratra": "kala-dvara.js counts the lattice per turn of the star-wheel (SS 1.12's nākṣatra ahorātra; SS 13.23's bowl sinks sixty times in it); math-core.js counts it per civil day. Both are 'the ahorātra' of the chain; the caller says which (kala-dvara.js SPANDAS_PER_DAY).",
     "agreesWithText": "60 nāḍikā to the ahorātra = SS 1.12's 60 nāḍī; one prāṇa of SS 1.11 = 151,875 paramāṇu = 15,187,500 spandas, a whole number. Below the prāṇa the local SS names only the truṭi (1.11) and gives no ratio, so nothing in a local text checks the chain there."
   },
   "units": [
     {
       "id": "spanda", "sa": "स्पन्द", "iast": "spanda", "size": { "equals": "1/100", "of": "paramanu" }, "spandas": 1, "status": "canonical",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:663", "note": "the chain's first factor; kala-dvara.js:36 SPANDAS_PER_DAY" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "the chain's first factor; kala-dvara.js SPANDAS_PER_DAY" },
         { "tag": "[owner-statement]", "source": "owner", "record": "OWNER-gita-units", "status": "awaiting edition", "note": "the owner's synthesis: spanda from the Bhagavad Gītā" }
       ]
     },
     { "id": "paramanu", "sa": "परमाणु", "iast": "paramāṇu", "size": { "equals": 100, "of": "spanda" }, "spandas": 100, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:663", "note": "chain; 'Bhāgavata 3.11' label (canonical.label)" }] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "chain; 'Bhāgavata 3.11' label (canonical.label)" }] },
     { "id": "anu", "sa": "अणु", "iast": "aṇu", "size": { "equals": 2, "of": "paramanu" }, "spandas": 200, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:663" }] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }] },
     { "id": "trasarenu", "sa": "त्रसरेणु", "iast": "trasareṇu", "size": { "equals": 3, "of": "anu" }, "spandas": 600, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:663" }] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }] },
     {
       "id": "truti", "sa": "त्रुटि", "iast": "truṭi", "size": { "equals": 3, "of": "trasarenu" }, "spandas": 1800, "status": "canonical",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:663" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" },
         { "tag": "[text]", "source": "SS", "locus": "SS 1.11", "quote": [{ "sa": "प्राणादिः कथितो मूर्तस्त्रुट्याद्यो अमूर्तसंज्ञकः ।", "from": "editions/surya-siddhanta-full-edition.html:367" }], "note": "amūrta time begins with the truṭi; no ratio is given" }
       ],
       "conflicts": ["nimesha-values"]
     },
     { "id": "vedha", "sa": "वेध", "iast": "vedha", "size": { "equals": 100, "of": "truti" }, "spandas": 180000, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" }] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }] },
     { "id": "lava", "sa": "लव", "iast": "lava", "size": { "equals": 3, "of": "vedha" }, "spandas": 540000, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" }], "conflicts": ["nimesha-values"] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }], "conflicts": ["nimesha-values"] },
     {
       "id": "nimesha", "sa": "निमेष", "iast": "nimeṣa", "size": { "equals": 3, "of": "lava" }, "spandas": 1620000, "status": "canonical",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" },
         { "tag": "[text]", "source": "JM", "locus": "Kālanirṇaya, quoted JM p.23", "quote": [{ "sa": "निमेषादिपरार्ध", "from": "etext:jm/mulam.md:663" }], "record": "KALANIRNAYA-nimesadi", "note": "names the division of time from the nimeṣa to the parārdha; gives no ratio" }
       ],
       "conflicts": ["nimesha-values"]
     },
     { "id": "kshana", "sa": "क्षण", "iast": "kṣaṇa", "size": { "equals": 3, "of": "nimesha" }, "spandas": 4860000, "status": "canonical",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" },
         { "tag": "[text]", "source": "BPHS", "locus": "BPHS 3.33", "quote": [{ "sa": "अयनक्षणवारर्तुमासपक्षसमा द्विज।", "from": "corpus/bphs/canon.json#3.33" }], "note": "names kṣaṇa among the grahas' time measures (corpus/parampara/graha.json); no ratio" }
       ] },
     { "id": "kashtha", "sa": "काष्ठा", "iast": "kāṣṭhā", "size": { "equals": 5, "of": "kshana" }, "spandas": 24300000, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" }], "conflicts": ["kala-time", "nimesha-values"] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }], "conflicts": ["kala-time", "nimesha-values"] },
     { "id": "laghu", "sa": "लघु", "iast": "laghu", "size": { "equals": 15, "of": "kashtha" }, "spandas": 364500000, "status": "canonical",
-      "attestations": [{ "tag": "[claim-only]", "source": "code", "from": "math-core.js:664" }] },
+      "attestations": [{ "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN" }] },
     {
       "id": "nadika", "sa": "नाडिका", "iast": "nāḍikā", "aliases": ["nāḍī", "ghaṭī", "ghaṭikā", "daṇḍa [standard]"], "size": { "equals": 60, "of": "vinadi" }, "spandas": 5467500000, "status": "text",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:665", "note": "the chain: 15 laghu" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "the chain: 15 laghu" },
         { "tag": "[text]", "source": "SS", "locus": "SS 1.11", "quote": [{ "sa": "षड्भिः प्राणैर्विनाडी स्यात्तत्षष्ट्या नाडिका स्मृता ॥", "from": "editions/surya-siddhanta-full-edition.html:367" }],
           "states": { "unit": "nadika", "equals": 60, "of": "vinadi" }, "forms": ["षष्ट्या"], "expr": "ṣaṣṭi" },
         { "tag": "[text]", "source": "ABh1931", "locus": "Āryabhaṭīya, Kālakriyā 1", "quote": [{ "sa": "षष्टिर्नाड्यो दिवसः षष्टिश्च", "from": "etext:jm/abh2.md:172" }, { "sa": "विनाडिका नाडी ॥ १ ॥", "from": "etext:jm/abh2.md:172" }],
@@ -110,7 +110,7 @@
     {
       "id": "muhurta", "sa": "मुहूर्त", "iast": "muhūrta", "size": { "equals": 2, "of": "nadika" }, "spandas": 10935000000, "status": "claim-only",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:665", "note": "the chain: 2 nāḍikā; 30 to the ahorātra" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "the chain: 2 nāḍikā; 30 to the ahorātra" },
         { "tag": "[standard]", "source": "code", "from": "muhurta.js:25", "note": "muhurta.js: fifteen muhūrtas of the day and fifteen of the night, 'standard usage; no local text states it'" }
       ],
       "conflicts": ["muhurta", "prahara"]
@@ -118,7 +118,7 @@
     {
       "id": "ahoratra", "sa": "अहोरात्र", "iast": "ahorātra", "aliases": ["dina", "divasa"], "size": { "equals": 60, "of": "nadika" }, "spandas": 328050000000, "status": "text",
       "attestations": [
-        { "tag": "[claim-only]", "source": "code", "from": "math-core.js:665", "note": "the chain: 30 muhūrta" },
+        { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "the chain: 30 muhūrta" },
         { "tag": "[text]", "source": "SS", "locus": "SS 1.12", "quote": [{ "sa": "नाडीषष्ट्या तु नाक्षत्रं अहोरात्रं प्रकीर्तितम् ।", "from": "editions/surya-siddhanta-full-edition.html:379" }],
           "states": { "unit": "ahoratra", "equals": 60, "of": "nadika" }, "forms": ["षष्ट्या"], "expr": "ṣaṣṭi", "note": "the nākṣatra ahorātra" },
         { "tag": "[text]", "source": "ABh1931", "locus": "Āryabhaṭīya, Kālakriyā 1", "quote": [{ "sa": "षष्टिर्नाड्यो दिवसः", "from": "etext:jm/abh2.md:172" }],
@@ -348,7 +348,7 @@
   "ladders": [
     {
       "id": "canonical", "what": "the engine's chain (canonical, above)", "nimeshaPerAhoratra": 202500, "paramanuPerAhoratra": 3280500000, "status": "canonical (decision P1)",
-      "from": "math-core.js:662", "label": "Bhāgavata 3.11 [claim-only, awaiting edition]"
+      "symbol": "math-core.js SUBDAY_CHAIN", "label": "Bhāgavata 3.11 [claim-only, awaiting edition]"
     },
     {
       "id": "sphuta", "what": "1 ahorātra = 60 ghaṭī = 3,600 vighaṭī = 21,600 prāṇa = 324,000 nimeṣa = 32,400,000 tatpara = 97,200,000 truṭi = 1,166,400,000 paramāṇu",

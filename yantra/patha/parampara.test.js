@@ -265,9 +265,28 @@ test('[text] every textual time ratio is re-derived from the words of its own qu
 
 test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 328,050,000,000 spandas to the ahorātra, whole at the prāṇa of SS 1.11-1.12, and kala-dvara.js\'s lattice', () => {
   const c = TU.canonical;
-  const at = Number(c.from.split(':')[1]);
-  const chainSrc = fs.readFileSync(path.join(ROOT, 'math-core.js'), 'utf8').split('\n').slice(at - 1, at + 4).join(' ');
-  for (const [u, k] of c.chain) assert.ok(chainSrc.includes(`['${u}', ${k}]`), `math-core.js has [${u}, ${k}]`);
+  // cited by its symbol, never by a line (a line moves whenever math-core.js grows above it): the file declares the
+  // name, its declaration holds each pair, and the exported value is the registry's chain pair for pair
+  assert.equal(c.symbol, 'math-core.js SUBDAY_CHAIN');
+  assert.equal(c.from, undefined, 'no line citation');
+  const coreSrc = fs.readFileSync(path.join(ROOT, 'math-core.js'), 'utf8');
+  const decl = /\bconst SUBDAY_CHAIN = Object\.freeze\(\[([\s\S]*?)\]\);/.exec(coreSrc);
+  assert.ok(decl, 'math-core.js declares SUBDAY_CHAIN');
+  for (const [u, k] of c.chain) assert.ok(decl[1].includes(`['${u}', ${k}]`), `math-core.js SUBDAY_CHAIN has [${u}, ${k}]`);
+  assert.deepEqual(require('./math-core.js').SUBDAY_CHAIN.map(([u, k]) => [u, k]), c.chain);
+  // every code citation by symbol names a declaration that exists; math-core.js is cited by line nowhere
+  const symbols = [];
+  const walkSymbols = (o) => { if (Array.isArray(o)) return o.forEach(walkSymbols); if (!o || typeof o !== 'object') return;
+    if (typeof o.symbol === 'string') symbols.push(o.symbol); Object.values(o).forEach(walkSymbols); };
+  walkSymbols(TU);
+  assert.ok(symbols.length >= 15, `${symbols.length} symbol citations`);
+  for (const s of symbols) {
+    const m = /^([\w./-]+\.(?:js|cjs)) ([A-Za-z_$][\w$]*)$/.exec(s);
+    assert.ok(m, `a symbol citation is '<file> <NAME>': ${s}`);
+    assert.match(fs.readFileSync(path.join(ROOT, m[1]), 'utf8'), new RegExp(`\\b(?:const|let|var|function)\\s+${m[2]}\\b`), `${m[1]} declares ${m[2]}`);
+  }
+  assert.doesNotMatch(JSON.stringify(TU), /math-core\.js:\d/, 'no line citation of math-core.js');
+  assert.ok(/\bconst SPANDAS_PER_DAY\b/.test(fs.readFileSync(path.join(ROOT, 'kala-dvara.js'), 'utf8')), 'kala-dvara.js SPANDAS_PER_DAY (cited in the notes) exists');
   const prod = c.chain.reduce((p, [, k]) => p * BigInt(k), 1n);
   assert.equal(prod, 328050000000n);
   assert.equal(prod / 100n, 3280500000n);
