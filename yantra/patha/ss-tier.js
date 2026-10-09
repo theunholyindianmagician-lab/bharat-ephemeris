@@ -352,7 +352,7 @@
           const sp = at("sparsha"), mo = at("moksha"), sparsha = jdOrNull(sp), moksha = jdOrNull(mo);
           const possible = E.channa > 0 && sparsha !== null && moksha !== null;          // the model's eclipse, with the text's contacts to carry
           out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible, total: E.channa >= E.grahya, magnitude: E.channa / E.grahya, channa: E.channa, latitude: E.latitude,
-            contactsJd: { sparsha, madhya: jdOfDays(E.middle), moksha, nimilana: null, unmilana: null },
+            contactsJd: { sparsha, madhya: jdOfDays(E.middle), moksha, nimilana: jdOrNull(at("nimilana")), unmilana: jdOrNull(at("unmilana")) },
             seenAtSite: possible ? seenOver(kind, sp, mo, E.channa > GH.TEXT.sunUnseenArcmin) : false, aboveAtMiddle: aboveAtMiddle(T, kind, E.middle, st), seenRule,
             method: "SS 4 with 5 on the saṃskāra model (samskara.js solarEclipseOnModel; the ch.5 parallax held at the text's value)" });
         }

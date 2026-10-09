@@ -333,12 +333,19 @@
     const geom = (MM, t) => {
       const b = { sun: MM.motion(t, "sun"), moon: MM.motion(t, "moon") }, d = GH.discsFrom(b);
       const beta = MM.places(t).latitude - nati(t - (MM === M0 ? 0 : shift));
-      return { beta, halfSum: (d.sun + d.moon) / 2, sthiti: GH.ardhas(d.sun, d.moon, beta, b.moon - b.sun).sthiti, grahya: d.sun };
+      const halves = GH.ardhas(d.sun, d.moon, beta, b.moon - b.sun);
+      return { beta, halfSum: (d.sun + d.moon) / 2, sthiti: halves.sthiti, vimarda: halves.vimarda, grahya: d.sun };
     };
     const at = (c) => {
-      if (c === "madhya" || E0.contacts[c] === null || E0.contacts[c] === undefined) return E0.middle + shift;
-      const s = c === "sparsha" ? -1 : 1, t0 = E0.contacts[c], g0 = geom(M0, t0), g = geom(M, t0 + shift);
-      const d = (g.sthiti > 0 ? g.sthiti : 0) - (g0.sthiti > 0 ? g0.sthiti : 0);     // nāḍīs
+      if (!["madhya", "sparsha", "nimilana", "unmilana", "moksha"].includes(c))
+        throw new RangeError(`samskara: unknown solar contact ${c}`);
+      if (c === "madhya") return tm;
+      if (!E0.contacts || !Number.isFinite(E0.contacts[c])) return null;
+      const s = (c === "sparsha" || c === "nimilana") ? -1 : 1;
+      const t0 = E0.contacts[c], g0 = geom(M0, t0), g = geom(M, t0 + shift);
+      const duration = (c === "nimilana" || c === "unmilana") ? "vimarda" : "sthiti";
+      if (!(g[duration] > 0) || !(g0[duration] > 0)) return null;
+      const d = g[duration] - g0[duration];     // nāḍīs; inner contacts use vimarda (SS 6.20–22)
       return t0 + shift + s * d / 60;
     };
     const g = geom(M, tm);
