@@ -1,0 +1,2522 @@
+{
+ "format": "ganita-shala-derivations/1",
+ "generatedBy": "the derivations ledger: one reader per derivation over its test file and module (2026-10-09), each figure kept only when its quoted line is found verbatim in the named file; five entries of the same day written by hand from their tests",
+ "date": "2026-10-09",
+ "rule": "every figure is the test's own assertion or message, copied (or, for a data file, its values found in that file); a figure whose quoted line was not found is listed under figuresNotFoundVerbatim with its claim only",
+ "entries": [
+  {
+   "id": "kerala-tier",
+   "title": "The fourth choice: the Kerala paramparā (Parahita + Dṛggaṇita) as one tier",
+   "titleSa": "केरल-परम्परा (परहित + दृग्गणित)",
+   "derives": "A fourth choice on every page, on the same geocentric model: the mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over 1,577,917,500 civil days with Haridatta's Śakābda-saṃskāra) carried to Parameśvara's Dṛggaṇita by his fractions, counted from sunrise at Laṅkā as Āryabhaṭa's day is; Āryabhaṭa's Sun apogee; the text's epicycles on those means; the ayanāṃśa a line through the paramparā's three determinations (Āryabhaṭa's zero, Nīlakaṇṭha's 14°26′, Parameśvara's 15°: 0.9620′ a year). The five star-planets stay the text's. Parameśvara's epoch places are reproduced to the minute. The tier's calendar (sunrise, months, lagna, shadow, eclipses) runs on these places and this ayanāṃśa, one code path.",
+   "fromText": [
+    "Āryabhaṭīya Gītikā 3 (the local edition): 4,320,000 Sun and 57,753,336 Moon revolutions, 1,582,237,500 rotations → 1,577,917,500 civil days [text; theorem]",
+    "Āryabhaṭīya Gītikā 9: the Sun's mandocca 78° (registry ABH-apsides-G9) [text]",
+    "Jyotirmīmāṃsā p.11 (the Parahita system): the Śakābda-saṃskāra from Śaka 444, 9/85, 65/134, 13/32 minutes a year, subtracted from the Moon, its apogee and its node [text]",
+    "Siddhāntadīpikā (JM p.35): Parameśvara's fractions 4/5 (Moon), 1 (apogee), 11/12 (node), 'by seeing many eclipses' (registry PAR-fractions) [text]",
+    "Siddhāntadīpikā vv.87-92 (JM pp.34-35): his epoch places at Kali day 1,651,700 — Sun Meṣa 0°15′, Moon Kumbha 4°6′, apogee Karkaṭa 9°57′, node Siṃha 23°55′ (registry PAR-epoch-1651700) [text]",
+    "Jyotirmīmāṃsā §17: the ayanāṃśa 14°26′ at Kali day 1,643,524 and 0.9′ a year (registry NIL-ayanamsha-rate) [text]; 15° complete in Kali 4536 (PAR-ayanamsha-4536) [text]"
+   ],
+   "method": "ss-tier.js keralaCorrection(): parahita-madhyama.js parahitaArcsec (exact rational) at spandas counted from sunrise (t − 1/4 day); the text's manda equation (SS 2.29-2.45) on those means; the ayanāṃśa linear from the record; Panchanga.withPlaces(places, name, ayanamsha) binds the calendar; for the eclipse search a samskara.js model carries the difference of the two canons (epoch and rate per body, sunApogee.rev), checked against the exact places.",
+   "figures": [
+    {
+     "claim": "Parameśvara's four epoch places reproduced within 0.5′ (measured 0.16–0.43′)",
+     "where": "tier-unity.test.js:633",
+     "verbatim": "assert.ok(Math.abs(wrap(m[k] - deg(K.epochPlaces[b]))) * 60 < 0.5, `${b}: ${m[k]} vs ${K.epochPlaces[b]} (registry PAR-epoch-1651700)`);"
+    },
+    {
+     "claim": "the eclipse-search model equals the exact Parahita places within 1e-5° over ±50,000 years (measured 3.6e-6°)",
+     "where": "tier-unity.test.js:640",
+     "verbatim": "assert.ok(Math.abs(wrap(x - y)) < 1e-5, `${k} at JD ${jd}: ${x} vs ${y}`);"
+    },
+    {
+     "claim": "the Kerala sunrise is its own, within three minutes of the text's",
+     "where": "tier-unity.test.js:659",
+     "verbatim": "assert.ok(Number.isFinite(d1.sunriseJd) && Math.abs(d1.sunriseJd - d0.sunriseJd) < 3 / 1440, 'the Kerala sunrise is its own, within three minutes of the text\\'s [measured]');"
+    },
+    {
+     "claim": "the 100,000-year calendar: the first and last years' starts and the end of 2028-29, per tier",
+     "where": "deep-time.test.js:27-29",
+     "verbatim": "const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };\nconst LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-05-26' };\nconst END_5129 = { 'ss+parameshvara': ['Caitra', true], ss: ['Caitra', true], kerala: ['Phālguna', false] };"
+    },
+    {
+     "claim": "against the sky, 2026, tropical frame: Sun +2.4′ rms 12.2′ max 18.5′; ayanāṃśa − Citrā-pakṣa +15.5′ rms 15.5′ max 15.5′",
+     "where": "corpus/research/parampara-apply.json spans[0] kerala",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": 2.4205284674556498,\n  \"rms\": 12.208715804025411,\n  \"max\": 18.460487014667706\n },\n \"ay\": {\n  \"mean\": 15.495773272263104,\n  \"rms\": 15.495790855472602,\n  \"max\": 15.538054589110999\n }\n}",
+     "verified": "values found in the data file"
+    }
+   ],
+   "tags": [
+    "text",
+    "paramparā",
+    "reading",
+    "measured"
+   ],
+   "sourceFiles": [
+    "ss-tier.js",
+    "parahita-madhyama.js",
+    "tier-unity.test.js",
+    "deep-time.test.js",
+    "corpus/calendar/manifest-100k-kerala.json",
+    "corpus/parampara/registry.json"
+   ],
+   "caveats": "Āryabhaṭa's epicycles and the Parahita planets' epicycles are not in any local edition: the tier carries the text's epicycles and the text's five star-planets, labelled. Whether the Kerala ayanāṃśa librates is not settled by the records; it is applied linear as Nīlakaṇṭha words it [reading]."
+  },
+  {
+   "id": "parameshvara-ayanamsha",
+   "title": "The ayanāṃśa from the paramparā's three determinations: the text's libration fitted on its phase and its greatest value",
+   "titleSa": "परम्परा के तीन अयनांश-निर्णय",
+   "derives": "Āryabhaṭa states the ayanāṃśa was zero in Kali 3600 (499 CE); Nīlakaṇṭha works an eclipse with 14°26′ at Kali day 1,643,524 (1398); Parameśvara 'determined by testing' 15° complete in Kali 4536 (1435). The text's libration (SS 3.9-3.10) has two parameters, its phase and its greatest value (27° + δ); fitted to the three records by least squares they come out phase 0.001°, δ = +1.8613° — Āryabhaṭa's zero stands and the swing widens, so the rate grows from 54″ to 57.72″ a year, the rate his zero and Nīlakaṇṭha's figure imply between them. Residuals 0.0, −0.5, +0.5′. A single record cannot tell a phase from an amplitude change; the phase-only reading of the morning met the two Kerala figures but broke Āryabhaṭa's zero by 57.6′ and was superseded the same day (owner: adopt every improvement the records support). The default choice applies both parameters; the Kerala choice runs a line through the same three records (0.9620′ a year, its zero at Kali 3600.0).",
+   "fromText": [
+    "Āryabhaṭīya (the local edition, registry ABH-no-ayanacalana-3600): no ayana motion in Kali 3600 — uttarāyaṇa at Makara-ādi, dakṣiṇāyana at Karka-ādi [text]",
+    "Jyotirmīmāṃsā p.44 (§17): ततः दशांशोनतदन्तराब्दकलाः चतुस्त्रिंशत्संख्याः शोध्याः । शिष्टं 'तन्त्रं वेद्यम्' (१४° २६′) — 14°26′ (registry NIL-ayanamsha-rate) [text]",
+    "Jyotirmīmāṃsā p.44: अस्मदाचार्येण 'रसरामेष्वब्धि' मिते कल्यब्दे पञ्चदशभागाः पूर्णा इति परीक्ष्य निर्णीतम् (registry PAR-ayanamsha-4536) [text]",
+    "Sūrya-Siddhānta 3.9-3.10: 600 librations a yuga, three-tenths of the bhuja (sphuta.js ayanamshaSS) [text]"
+   ],
+   "method": "scripts/parampara-samskara.cjs ayanamshaDetermination(): least squares of the three records on samskara.js model({'ayanamsha.phase','ayanamsha.amplitude'}) by a 0.05° × 0.02° grid refined three times to 0.00005°; written into corpus/parampara/samskara.json (ayanamsha: records, phaseDeg, amplitudeDeg, residuals, alternatives); parampara.js validates it; ss-tier.js applies it through sphuta.js ayanamshaSS(spandas, phaseDeg, amplitudeDeltaDeg); not part of the eclipse fit.",
+   "figures": [
+    {
+     "claim": "pinned: phase 0.001°, +1.8613° on the 27° (28.8613°), 57.72″ a year",
+     "where": "parampara.test.js:389",
+     "verbatim": "assert.equal(s.ayanamshaPhaseDeg, 0.001); assert.equal(s.ayanamshaAmplitudeDeg, 1.8613); assert.equal(s.ayanamsha.amplitudeTotalDeg, 28.8613); assert.equal(s.ayanamsha.rateArcsecPerYear, 57.72);"
+    },
+    {
+     "claim": "the three records and their residuals: Āryabhaṭa 0 (the text 0), Nīlakaṇṭha −0.5′ (the text −56.3′), Parameśvara +0.5′ (the text −57.6′)",
+     "where": "parampara.test.js:390-391",
+     "verbatim": "assert.deepEqual(s.ayanamsha.records.map((r) => [r.id, r.who, r.residualArcmin, r.textResidualArcmin]), [['ABH-no-ayanacalana-3600', 'Āryabhaṭa', 0, 0], ['NIL-ayanamsha-rate', 'Nīlakaṇṭha', -0.5, -56.3], ['PAR-ayanamsha-4536', 'Parameśvara', 0.5, -57.6]]);"
+    },
+    {
+     "claim": "the phase-only reading (3.2°) breaks Āryabhaṭa's zero by 57.6′; the amplitude-only reading is within a minute of the joint fit",
+     "where": "parampara.test.js:392-393",
+     "verbatim": "assert.equal(s.ayanamsha.alternatives.phaseOnly.phaseDeg, 3.2); assert.deepEqual(s.ayanamsha.alternatives.phaseOnly.residualsArcmin, [57.6, 1.3, 0]); assert.deepEqual(s.ayanamsha.alternatives.amplitudeOnly.residualsArcmin, [0, -1, 0]);"
+    },
+    {
+     "claim": "against the sky, 2026 (every 5 days), tropical frame: the default before and after — Sun −100.6′ rms 101.3′ max 117.8′ → −5.8′ rms 13.3′ max 23.0′; ayanāṃśa − Citrā-pakṣa −79.3′ rms 79.3′ max 79.3′ → +15.5′ rms 15.5′ max 15.5′",
+     "where": "corpus/research/parampara-apply.json spans[0] par, par+ayan3",
+     "verbatim": "{\n \"par\": {\n  \"sun\": {\n   \"mean\": -100.5880360056355,\n   \"rms\": 101.29417420603639,\n   \"max\": 117.78302599379458\n  },\n  \"ay\": {\n   \"mean\": -79.27607624934197,\n   \"rms\": 79.27607753259521,\n   \"max\": 79.30296752433222\n  }\n },\n \"par+ayan3\": {\n  \"sun\": {\n   \"mean\": -5.815959252710842,\n   \"rms\": 13.268744507396429,\n   \"max\": 22.998089325956244\n  },\n  \"ay\": {\n   \"mean\": 15.496000503582984,\n   \"rms\": 15.496018086889595,\n   \"max\": 15.538282229865459\n  }\n }\n}",
+     "verified": "values found in the data file"
+    },
+    {
+     "claim": "1900–2100 (every 97 days): Sun −5.3′ rms 12.9′ max 24.5′; ayanāṃśa − Citrā-pakṣa +12.3′ rms 14.3′ max 24.7′",
+     "where": "corpus/research/parampara-apply.json spans[1] par+ayan3",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": -5.295197437704534,\n  \"rms\": 12.859190528177072,\n  \"max\": 24.4991509312149\n },\n \"ay\": {\n  \"mean\": 12.324506041937203,\n  \"rms\": 14.253963692443879,\n  \"max\": 24.663859149178435\n }\n}",
+     "verified": "values found in the data file"
+    }
+   ],
+   "tags": [
+    "text",
+    "paramparā",
+    "reading",
+    "theorem",
+    "measured"
+   ],
+   "sourceFiles": [
+    "scripts/parampara-samskara.cjs",
+    "corpus/parampara/samskara.json",
+    "parampara.js",
+    "ss-tier.js",
+    "sphuta.js",
+    "parampara.test.js",
+    "corpus/research/parampara-apply.json"
+   ],
+   "caveats": "The libration's turn (now at 28.86°, about 2235 CE) is the text's model, not a measurement; whether the paramparā's ayanāṃśa librates is for the owner. 'pūrṇāḥ' may make 15° a lower bound [reading]. In 2026 the fitted ayanāṃśa stands +15.5′ from Citrā-pakṣa, a convention, not the sky."
+  },
+  {
+   "id": "parampara-applied",
+   "title": "Every applicable record of the paramparā applied where it belongs, and measured against the sky",
+   "titleSa": "परम्परा-सूत्र, लागू और मापित",
+   "derives": "scripts/parampara-apply.cjs builds each candidate as a model of samskara.js or parahita-madhyama.js (no number typed) and scores it against the Modern Bhāratīya (dṛk) tier in the tropical frame, each with its own ayanāṃśa, over 2026 (every 5 days) and 1900–2100 (every 97 days). What improved and the records support was adopted (the three-record ayanāṃśa fit in the default; the Kerala tier); what did not is reported with the reason.",
+   "fromText": [
+    "the registry records PAR-ayanamsha-4536, NIL-ayanamsha-rate, PAR-epoch-1651700, PAR-fractions, ABH-apsides-G9 and corpus/parampara/samskara.json (Moon −8.37′, node −73.54′ at Kali 1,652,000)"
+   ],
+   "method": "candidate minus sky in arcminutes (mean, rms, max) for the Sun, the Moon, the elongation Moon − Sun (which makes the tithi) and the ayanāṃśa against Citrā-pakṣa; written as corpus/research/parampara-apply.json.",
+   "figures": [
+    {
+     "claim": "the plain text, 2026: Sun −100.6′ rms 101.3′ max 117.8′; Moon − Sun +9.2′ rms 84.0′ max 189.5′; ayanāṃśa −79.3′ rms 79.3′ max 79.3′",
+     "where": "corpus/research/parampara-apply.json spans[0] ss",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": -100.58803600563539,\n  \"rms\": 101.29417420603627,\n  \"max\": 117.78302599379458\n },\n \"el\": {\n  \"mean\": 9.21411966678677,\n  \"rms\": 84.02886802110099,\n  \"max\": 189.54123660920004\n },\n \"ay\": {\n  \"mean\": -79.27607624934197,\n  \"rms\": 79.27607753259521,\n  \"max\": 79.30296752433222\n }\n}",
+     "verified": "values found in the data file"
+    },
+    {
+     "claim": "with the record's Moon and node, 2026: Moon − Sun +0.8′ rms 83.7′ max 198.6′ (the tithi's end 2.75 h rms: the text's one-term Moon)",
+     "where": "corpus/research/parampara-apply.json spans[0] par",
+     "verbatim": "{\n \"el\": {\n  \"mean\": 0.8311968615657083,\n  \"rms\": 83.73113418529262,\n  \"max\": 198.55203806862392\n }\n}",
+     "verified": "values found in the data file"
+    },
+    {
+     "claim": "Parameśvara's epoch Sun as a shift of the text's Sun worsens the elongation: −5.1′ rms 83.9′ max 204.3′ (a canon difference, not a correction: not adopted)",
+     "where": "corpus/research/parampara-apply.json spans[0] par+keralaLin+sunEpoch",
+     "verbatim": "{\n \"sun\": {\n  \"mean\": -38.301354228394445,\n  \"rms\": 40.127935470431055,\n  \"max\": 55.57098353579704\n },\n \"el\": {\n  \"mean\": -5.109528117219715,\n  \"rms\": 83.89005004294738,\n  \"max\": 204.3298807343831\n }\n}",
+     "verified": "values found in the data file"
+    },
+    {
+     "claim": "the Parahita count is from sunrise at Laṅkā: read at sunrise, Parameśvara's epoch Moon 304.1000° is reproduced as 304.0952° (the text's 304.1345°)",
+     "where": "corpus/research/parampara-apply.json parameshvaraMoonDeg, parahitaMoonAtEpoch",
+     "verbatim": "{\n \"parameshvaraMoonDeg\": 304.1,\n \"parahitaMoonAtEpoch\": 304.09516006555555,\n \"textMoonAtEpoch\": 304.13449514558624,\n \"sunEpochArcmin\": 5.940887956048755\n}",
+     "verified": "values found in the data file"
+    }
+   ],
+   "tags": [
+    "measured",
+    "paramparā"
+   ],
+   "sourceFiles": [
+    "scripts/parampara-apply.cjs",
+    "corpus/research/parampara-apply.json",
+    "samskara.js",
+    "parahita-madhyama.js",
+    "siddhanta-tier.js"
+   ],
+   "caveats": "The sky here is this engine's own dṛk series (λ ≤ 0.9″ against DE440s, 1850–2150); outside that span no comparison is made. The elongation's scatter is the text's single lunar equation and no record corrects it."
+  },
+  {
+   "id": "kaal-cross-check",
+   "title": "Cross-check against KAAL's Sūrya-Siddhānta, a second implementation of the same text",
+   "titleSa": "KAAL से मिलान",
+   "derives": "The sibling repository's kaal_siddhanta.py and kaal_surya_siddhanta_sphuta.py were run against this engine's text tier at two instants of 2026. Two differences, both explained by arithmetic: KAAL counts the mahāyuga as Āryabhaṭa's 1,577,917,500 civil days with the Sūrya-Siddhānta's bhagaṇas, a hybrid; and its manda equation carries the inverted sign — the sign this repository fixed on 2026-08-17 (SANKALP BE-S09).",
+   "fromText": [
+    "Sūrya-Siddhānta 1.37: 1,577,917,828 civil days in a mahāyuga [text]; Āryabhaṭīya Gītikā 3: 1,577,917,500 [text]"
+   ],
+   "method": "both implementations evaluated at Kali days 1,872,675.2 and 1,872,857.2; the mean-place offsets compared with the day-count arithmetic; the manda sign compared with the modern equation of centre's sign in October.",
+   "figures": [
+    {
+     "claim": "KAAL's hybrid day count puts its mean Sun +0.384° and mean Moon +5.13° ahead of the text today; the arithmetic of the two counts gives exactly 0.3837° and 5.130°",
+     "where": "END-TO-END-REVIEW-2026-10-09.md §4.3 (measured 2026-10-09)",
+     "verbatim": "(a) KAAL counts the mahāyuga as 1,577,917,500 civil days (Āryabhaṭa's count) with the Sūrya-Siddhānta's bhagaṇas — a hybrid that puts its mean Sun +0.384° and its mean Moon +5.13° ahead of the text today (the arithmetic of the two counts gives exactly 0.3837° and 5.130°)"
+    },
+    {
+     "claim": "KAAL's manda equation has the inverted sign; ours agrees with the sign of the modern equation of centre",
+     "where": "END-TO-END-REVIEW-2026-10-09.md §4.3 (measured 2026-10-09)",
+     "verbatim": "(b) its manda equation has the inverted sign (October: KAAL +2.03°, ours −2.17°; April: KAAL −2.02°, ours +2.16°) — the same sign error our repository fixed on 2026-08-17 (BE-S09); the modern equation of centre in October is about −1.9°, so ours is the right way round."
+    }
+   ],
+   "tags": [
+    "measured"
+   ],
+   "sourceFiles": [
+    "END-TO-END-REVIEW-2026-10-09.md"
+   ],
+   "caveats": "KAAL is read-only here; its fix is the owner's. Its number-theoretic frameworks (the Ring of Nine, Trikoṇa) live in this engine's exact integer core and yield no sky position."
+  },
+  {
+   "id": "sukshma-kala",
+   "title": "The resolution the vargas demand: exact varga indices and margins, the 108-lattice, the daśā's sensitivity",
+   "titleSa": "सूक्ष्म-काल",
+   "derives": "The sixteen vargas of BPHS ch.6 (and D-144, D-150 as standard higher divisions) computed exactly in micro-arcseconds: for any longitude the varga sign, the part, and the distance to the nearest edge; a placement 'decided' only when that distance exceeds the choice's measured uncertainty. The time one part is worth for given rates (lagna seconds, Moon minutes, Sun hours). The lattice 27 × 4 = 108 = 12 × 9 with the theorem that one pāda is one navāṃśa, the 27 → 9 Vimśottarī lord projection, and the daśā days per minute of arc of the Moon (BPHS 46.16).",
+   "fromText": [
+    "BPHS ch.6 (the local Parāśara edition, the 'गणित / तकनीक' lines): equal arcs of 30°/n counted by the sign's parity or triplicity; the triṃśāṃśa's 5/5/8/7/5 and 5/7/8/5/5; the ṣaṣṭyāṃśa N = ⌊2λ⌋ + 1 counted from the sign itself [text] — thirteen rules verbatim; D-16's dual start, D-24's even signs and D-27's sign offsets are where the edition is silent or variant [standard, noted]",
+    "BPHS 46.12-46.13 (dasha.js): the lords from Aśvinī, Ketu … Budha; 46.16: the balance is the part of the nakṣatra gone [text]"
+   ],
+   "method": "sukshma-kala.js: longitudes rounded once to micro-arcseconds (BigInt), every division exact; the rules equal math-core computeVarga; resolution(code, rates); assess(lon, code, budgetArcsec); cell(lon) on the 108-lattice; dashaDaysPerArcmin(lord, yearDays).",
+   "figures": [
+    {
+     "claim": "every rule equals computeVarga on 6,000 random longitudes; exact boundaries have zero margin",
+     "where": "sukshma-kala.test.js:25",
+     "verbatim": "test('every rule equals math-core computeVarga on 6,000 random longitudes and at every exact part boundary (D-144 included)', () => {"
+    },
+    {
+     "claim": "the edition's worked ṣaṣṭyāṃśa example (10°20′ Kanyā → the 21st part, Vṛṣabha) with its margin 10′ to the upper edge",
+     "where": "sukshma-kala.test.js:47-50",
+     "verbatim": "const lon = 150 + 10 + 20 / 60; const m = SK.margin(lon, 'D60');"
+    },
+    {
+     "claim": "one pāda = one navāṃśa for all 108 cells; the lords equal dasha.js's; the years sum to 120",
+     "where": "sukshma-kala.test.js:55-70",
+     "verbatim": "assert.equal(c.k, k); assert.equal(c.nakshatra, Math.floor(k / 4) + 1); assert.equal(c.pada, (k % 4) + 1); assert.equal(c.rashi, Math.floor(k / 9)); assert.equal(c.navamsha, k % 9); assert.equal(c.lordIndex, (c.nakshatra - 1) % 9);"
+    },
+    {
+     "claim": "D-60 at a lagna moving 0.25°/min is 120 s of clock and 54.5 min of the Moon; D-150 is 48 s and 21.8 min",
+     "where": "sukshma-kala.test.js:76-79",
+     "verbatim": "const d60 = SK.resolution('D60', r), d150 = SK.resolution('D150', r), d30 = SK.resolution('D30', r);"
+    },
+    {
+     "claim": "one minute of arc of the Moon at birth is 20 × 365.26 ÷ 800 = 9.13 days of a Śukra daśā (2.74 of a Sūrya daśā)",
+     "where": "sukshma-kala.test.js:67-68",
+     "verbatim": "for (let i = 0; i < 3000; i++) { const lon = rnd() * 360, c = SK.cell(lon); assert.equal(c.navamsha, SK.margin(lon, 'D9').part); assert.equal(c.navamshaSign, M.computeVarga(lon, 'D9')); }"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "standard"
+   ],
+   "sourceFiles": [
+    "sukshma-kala.js",
+    "sukshma-kala.test.js",
+    "dasha.js",
+    "math-core.js (computeVarga)",
+    "editions/parashara-rahasya-full-edition.html"
+   ],
+   "caveats": "No division adds a measurement: the module states what a choice can decide, not a better place. D-144 and D-150 are not among the edition's sixteen; D-16 (dual signs), D-24 (even signs) and D-27 (sign offsets) follow the common rule where the edition is silent or variant, and for D-60 verse 6.40 reverses the sixty names in even signs (the names are not computed). The uncertainties it takes are the choices' measured figures (the research page passes them); within its own model a text choice is exact."
+  },
+  {
+   "id": "kala-dvara",
+   "title": "Time from one turn of the star-wheel: civil day, spandas, Kali day, vāra",
+   "titleSa": "काल-द्वार",
+   "derives": "From SS 1.11–1.12 one turn of the star-wheel (nākṣatra ahorātra) is 60 nāḍī = 21,600 prāṇa = 360°: time is the angle turned, and on the 328,050,000,000-spanda lattice 1″ = 253,125, 1 prāṇa = 1′. By SS 1.34 a body's own risings are star-risings less its revolutions, so three integers (risings, Sun, Moon; SS 1.29–1.34) yield civil days, lunar/solar months, adhimāsa, tithis, tithikṣaya (1.35–1.39, 14.14); Āryabhaṭa's canon (Gītikā 3) too. Adds civil date ↔ Kali-ahargaṇa and vāra, and the kapāla's turn-nāḍī → civil-spanda identity (1.12, 13.23), feeding mean motions by the civil day (14.19).",
+   "fromText": [
+    "SS 1.11: 6 prāṇa = 1 vināḍī; 60 vināḍī = 1 nāḍikā",
+    "SS 1.12: 60 nāḍī = the nākṣatra ahorātra, one turn of the star-wheel",
+    "SS 1.29: 4,320,000 Sun revolutions in a yuga",
+    "SS 1.30: 57,753,336 Moon revolutions",
+    "SS 1.34: 1,582,237,828 star-risings; a body's own risings = star-risings − its revolutions",
+    "SS 1.37: 1,577,917,828 civil days; 1,603,000,080 tithis",
+    "SS 1.38: 1,593,336 adhimāsa; 25,082,252 tithikṣaya",
+    "SS 1.39: 51,840,000 solar months",
+    "SS 14.14: 30 tithis a lunar month",
+    "SS 13.23: the kapāla sinks 60 times in an ahorātra",
+    "SS 14.19: mean daily motions are counted by the civil day",
+    "Āryabhaṭīya Gītikā 3: 1,582,237,500 rotations (khyughṛ, decoded by katapayadi.js)",
+    "JM p.36: deśāntara 'nakha' = 20 vināḍī; arc = prāṇas × own daily motion ÷ 21,600",
+    "[CAL] Kali epoch: Friday 18 Feb 3102 BCE Julian, JD 588465.5 at 0h (JDN 588466)"
+   ],
+   "method": "Integer (BigInt) arithmetic only, no imports, no floating point, no ΔT. Each printed yuga count is decoded from the verse's own bhūtasaṅkhyā words and compared with the derivation from three integers; turn↔civil conversions are exact rationals (× savana/nakshatra). Calendars are proleptic Julian/Gregorian, round-tripped over −50,000…+50,000 years and checked against sums of year lengths.",
+   "figures": [
+    {
+     "claim": "All eight yuga counts printed in SS 1.29–1.39 decode from their numeral words; civil days 1,577,917,828, tithis 1,603,000,080",
+     "where": "kala-dvara.test.js:183",
+     "verbatim": "assert.deepEqual(printed, { sun: 4320000, moon: 57753336, risings: 1582237828, savana: 1577917828, tithi: 1603000080, adhimasa: 1593336, tithiksaya: 25082252, sauraMasa: 51840000 });"
+    },
+    {
+     "claim": "The Sūrya-Siddhānta year, civil days ÷ Sun revolutions, is 365 d 15 gh 31 vi 31 pala 24 exactly",
+     "where": "kala-dvara.test.js:204",
+     "verbatim": "assert.deepEqual(sexa(ss.savana, ss.sun, 4), [365, 15, 31, 31, 24]);"
+    },
+    {
+     "claim": "Āryabhaṭa's year, from rotations 1,582,237,500, is 365 d 15 gh 31 vi 15 pala exactly",
+     "where": "kala-dvara.test.js:205",
+     "verbatim": "assert.deepEqual(sexa(ab.savana, ab.sun, 4), [365, 15, 31, 15, 0]);"
+    },
+    {
+     "claim": "Reading a kapāla nāḍī of the turn as a civil nāḍī is wrong by 4.91 vināḍī at 30 ghaṭī",
+     "where": "kala-dvara.test.js:219",
+     "verbatim": "assert.equal(deficitVinadi.toFixed(2), '4.91');                   // 30 ghaṭī × 4,320,000 / 1,582,237,828, in vināḍī"
+    },
+    {
+     "claim": "One arcsecond of the turn is 253,125 spandas on the 328,050,000,000-spanda lattice",
+     "where": "kala-dvara.test.js:160",
+     "verbatim": "assert.equal(K.SPANDAS_PER_ARCSEC, 253125n);                              // 3⁴·5⁵"
+    },
+    {
+     "claim": "Kali day 0 (18 Feb 3102 BCE Julian) is a śukravāra, a Friday",
+     "where": "kala-dvara.test.js:34",
+     "verbatim": "assert.equal(K.varaOfKaliDay(0).name, 'śukravāra');"
+    },
+    {
+     "claim": "1 January 2025 Gregorian is Kali day 1,872,211",
+     "where": "kala-dvara.test.js:42",
+     "verbatim": "assert.equal(gre(2025, 1, 1), 1872211);"
+    },
+    {
+     "claim": "Gregorian −50,000-01-01 to 50,000-12-31 spans Kali days −17,129,531 to 19,395,084, round-tripped in both calendars",
+     "where": "kala-dvara.test.js:80",
+     "verbatim": "assert.equal(lo, -17129531); assert.equal(hi, 19395084);                       // the Kali-day span of ±50,000 years"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "text",
+    "measured",
+    "reading",
+    "standard"
+   ],
+   "sourceFiles": [
+    "kala-dvara.js",
+    "kala-dvara.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Nothing is claimed about Earth-rotation drift or ΔT. Below the prāṇa the 328,050,000,000-spanda lattice is the engine's chain, labelled 'Bhāgavata 3.11' in code only [claim-only; no edition in any repository]; the names pala/vipala are [standard; no local text]."
+  },
+  {
+   "id": "dhruva",
+   "title": "The dhruva frame: the fixed point, obliquity SS 2.28, ecliptic ↔ equatorial",
+   "titleSa": "ध्रुव — ध्रुवक-विक्षेप",
+   "derives": "From SS 12.72-12.73, 12.43-44, 13.4 and 8.1-8.15, dhruva.js finds the dhruva POINT (the axis of the turn, not the star near it) from observation: latitude = mean of a circumpolar star's two meridian altitudes; true north = midpoint of its two greatest elongations; ε and latitude = half-difference and half-sum of the two solstitial noon zenith distances, all exact rationals. SS 2.28's sine 1397 on R 3438 is the default ε. It then converts polar (dhruvaka, vikṣepa) ↔ equatorial ↔ ecliptic for the ch.8 star catalogue, 8.15 conjunctions and the time frame of kala-dvara.js.",
+   "fromText": [
+    "SS 2.28: paramāpakramajyā (sine of the greatest declination) 1397 on R = 3438 — sapta-randhra-guṇa-indavaḥ",
+    "SS 8.1: a junction star's dhruvaka = (bhoga − 1) × 800′ + the verse's figure × 10′ (bhogaliptāyutā dhruvāḥ)",
+    "SS 8.4-8.5: positional rules — middle of a bhoga (+400′), end of a bhoga (+800′), padas into a bhoga (× 200′)",
+    "SS 8.8: Abhijit's vikṣepa 60°, the polar extreme of the belt",
+    "SS 8.12: golaṃ labdhvā parīkṣeta vikṣepaṃ dhruvakaṃ sphuṭam — both coordinates to be checked on the gola",
+    "SS 8.15: a conjunction with a star is judged against its dhruvaka, not its ecliptic longitude",
+    "SS 12.43-12.44: at the equator both dhruvas lie on the horizon",
+    "SS 12.72: the dhruva's elevation is the measure of where one stands (latitude)",
+    "SS 12.73: bhacakraṃ dhruvayor baddham — the star-wheel is bound to the two dhruvas and turns without pause",
+    "SS 13.4: the gola has a rod through its centre for the axis",
+    "yogatara.json (ch.8 catalogue): 28 junction stars, 12 north, 13 south, 3 on the ecliptic (Puṣya, Maghā, Revatī); Svātī 199° / vikṣepa 37°, Abhijit 266°40′ / 60°, Citrā 180° / −2°, Revatī 359°50′"
+   ],
+   "method": "Exact BigInt rationals for three observation reductions (mean of culminations, midpoint of elongations, half-sum/difference of solstice zenith distances) behind physical-domain guards (audit A1); floating-point spherical trig for ecliptic↔equatorial↔polar with SS 2.28's ε as default; ch.8 dhruvakas decoded from numeral words (rules 8.1, 8.4-8.5); bit identity with 68905b9 on >20000 points.",
+   "figures": [
+    {
+     "claim": "The text's obliquity ε = asin(1397/3438) is 23.9752°, held to 1e-4°.",
+     "where": "dhruva.test.js:113",
+     "verbatim": "near(D.SS_EPSILON_DEG, 23.9752, 1e-4, 'ε from the text');"
+    },
+    {
+     "claim": "The figure words sapta-randhra-guṇa-indavaḥ (7, 9, 3, 1) decode to the sine 1397 of SS 2.28.",
+     "where": "dhruva.test.js:111",
+     "verbatim": "assert.equal(bhuta([7, 9, 3, 1]), D.SS_PARAMAPAKRAMA_JYA);"
+    },
+    {
+     "claim": "Svātī's polar place (dhruvaka 199°, vikṣepa 37°) is ecliptic λ 182.7177°, β 33.6947°, to 0.001°.",
+     "where": "dhruva.test.js:168",
+     "verbatim": "near(svati.lambda, 182.7177, 1e-3, 'Svātī ecliptic longitude'); near(svati.beta, 33.6947, 1e-3, 'Svātī ecliptic latitude');"
+    },
+    {
+     "claim": "Abhijit's polar place (266°40′, vikṣepa 60°) is ecliptic longitude 264.1032°, to 0.001°.",
+     "where": "dhruva.test.js:170",
+     "verbatim": "near(abhijit.lambda, 264.1032, 1e-3, 'Abhijit');"
+    },
+    {
+     "claim": "Citrā's polar place (180°, vikṣepa −2°) is ecliptic longitude 180.8130°, to 0.001°.",
+     "where": "dhruva.test.js:172",
+     "verbatim": "near(citra.lambda, 180.8130, 1e-3, 'Citrā');"
+    },
+    {
+     "claim": "Citrā's dhruvaka, decoded by the rule of SS 8.1 from the verse, is 10800′ = exactly 180°.",
+     "where": "dhruva.test.js:134",
+     "verbatim": "assert.equal(mins['Citrā'], 10800, 'Citrā at exactly 180°');"
+    },
+    {
+     "claim": "Revatī's dhruvaka, decoded from the verse, is 21590′ = 359°50′.",
+     "where": "dhruva.test.js:135",
+     "verbatim": "assert.equal(mins['Revatī'], 21590, 'Revatī at 359°50′');"
+    },
+    {
+     "claim": "The largest vikṣepa in the 28-star catalogue is 60°, Abhijit's (SS 8.8).",
+     "where": "dhruva.test.js:141",
+     "verbatim": "assert.equal(Math.max(...cat.stars.map((s) => Math.abs(s.vikshepa))), 60, 'Abhijit, the polar extreme of the belt (8.8)');"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "dhruva.js",
+    "dhruva.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Sphere trig is floating-point: 'a certificate within its tolerance, not a theorem' (dhruva.js:15-16). Star-to-point offset, precession of the point and refraction are [unverified] (§1.6). Ecliptic figures assume zero ayanāṃśa and the text's ε; no owner-measured ε in files. yogatara.json not read."
+  },
+  {
+   "id": "katapayadi",
+   "title": "The Kaṭapayādi codec, corrected, tested on the texts' own numbers",
+   "titleSa": "कटपयादि — अङ्कानां वामतो गतिः",
+   "derives": "A letter-to-digit cipher from the rule verse nañāvacaśca śūnyāni…, commonly attributed to the Sadratnamālā: क…झ and ट…ध = 1–9 with ञ, न = 0; प…म = 1–5; य…ह = 1–8, ळ = 9; a lone vowel = 0; a conjunct counts only its last consonant (kṣa = 6), a vowel-less consonant nothing; aṅkānāṃ vāmato gatiḥ makes the first syllable the units digit. BigInt decoding from Devanāgarī or IAST, checked on Nīlakaṇṭha's Jyotirmīmāṃsā ahargaṇas and Śakābda constants, Mādhava's Rsines, two candravākyas, the melakarta rule and the π verse; it feeds the engine's reading of ahargaṇas and constants from the texts (§3).",
+   "fromText": [
+    "Rule verse (attributed to the Sadratnamālā, unverified): नञावचश्च शून्यानि संख्याः कटपयादयः । मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥",
+    "JM pp. 1–2, 31: hrāsavṛddhyādito'rkaḥ = Kali-ahargaṇa 1,681,472 (total solar eclipse at Syānandūrapura)",
+    "JM pp. 1–2, 31: saṃbhuñjītāhistapanam = Kali-ahargaṇa 1,686,847 (total solar eclipse at Harihara)",
+    "JM: grāhyo'ntyagrahānte'rkaḥ = 1,682,112 (the common date for comparing the siddhāntas)",
+    "JM §14: vāgbhāva = Śaka 444 (epoch of the Śakābda correction); māgara = 235 (the divisor)",
+    "MJ (Āryabhaṭīya-bhāṣya, Yuktidīpikā): devo viśvasthalī bhṛguḥ = R 3437′44″48‴; śreṣṭhaṃ nāma variṣṭhānāṃ = Rsin 3.75° 224′50″22‴",
+    "MJ: tanvī vrīḷāniṣṭhā = 2092′46″ (Rsin 37.5°); mṛṇāḷināḷīkam = 1909′55″ (Rsin 33.75″)",
+    "Karaṇapaddhati ch. 6 vidvān series: vidvān 44, tunnabalaḥ 3306, kavīśanicayaḥ 160541, sarvārthaśīlasthiraḥ 2735747, nirviddhāṅganarendraruṅ 22203940",
+    "CV: Vararuci gīrnaḥ śreyaḥ = 12°03′; Mādhava śīlaṃ rājñaḥ śriye = 12°02′35″",
+    "BKT π verse gopībhāgya madhuvrātaḥ…: 32 digits 31415926535897932384626433832792, read in writing order",
+    "editions/panini-rahasya-full-edition.html: printed Kaṭapayādi table of 34 letters (with ळ)"
+   ],
+   "method": "Each fixture is a Kaṭapayādi word from a text with its stated value, or an identity the decoded value must satisfy (R = 21600/2π, R·sin θ, R·(π/2)^(2k+1)/(2k+1)!). Devanāgarī and IAST spellings must decode alike; the letter table is checked cell by cell against the Pāṇini edition's printed table; encodeInteger ↔ decodeWord round-trips BigInt. No modern ephemeris, no Swiss, no JPL.",
+   "figures": [
+    {
+     "claim": "Nīlakaṇṭha's word for his total solar eclipse at Syānandūrapura decodes to Kali-ahargaṇa 1,681,472",
+     "where": "katapayadi.test.js:60",
+     "verbatim": "assert.equal(v(\"hrāsavṛddhyādito'rkaḥ\"), 1681472n);   // his total solar eclipse at Syānandūrapura (Trivandrum)"
+    },
+    {
+     "claim": "His word for the total solar eclipse at Harihara decodes to Kali-ahargaṇa 1,686,847",
+     "where": "katapayadi.test.js:61",
+     "verbatim": "assert.equal(v('saṃbhuñjītāhistapanam'), 1686847n);   // his total solar eclipse at Harihara"
+    },
+    {
+     "claim": "vāgbhāva, the epoch of the Śakābda correction, decodes to Śaka 444",
+     "where": "katapayadi.test.js:68",
+     "verbatim": "assert.equal(v('vāgbhāva'), 444n);                     // Śaka 444, the epoch of the correction"
+    },
+    {
+     "claim": "Mādhava's R decodes to 3437′44″48‴ and equals 21600/2π to within one third (1/3600′)",
+     "where": "katapayadi.test.js:86",
+     "verbatim": "assert.ok(Math.abs(toMin(R) - 21600 / (2 * Math.PI)) < 1 / 3600, 'R = 21600/2π to the third');"
+    },
+    {
+     "claim": "With ḷ = 9, tanvī vrīḷāniṣṭhā = 2092′46″ and mṛṇāḷināḷīkam = 1909′55″, Rsines of 37.5° and 33.75° to the second",
+     "where": "katapayadi.test.js:94",
+     "verbatim": "assert.equal(a, 209246n); assert.equal(b, 190955n);"
+    },
+    {
+     "claim": "All 34 letters of the Pāṇini edition's printed table (with ळ) sit under the digit the codec gives them",
+     "where": "katapayadi.test.js:46",
+     "verbatim": "assert.equal(pairs, 34, 'all 34 letters of the four series (with ळ)');"
+    },
+    {
+     "claim": "The π verse yields 32 digits read left to right; 31 agree with π, the 32nd does not",
+     "where": "katapayadi.test.js:137",
+     "verbatim": "assert.equal(d, '31415926535897932384626433832792');"
+    },
+    {
+     "claim": "Vararuci's first candravākya gīrnaḥ śreyaḥ decodes to 1203 (12°03′); Mādhava's śīlaṃ rājñaḥ śriye to 120235 (12°02′35″)",
+     "where": "katapayadi.test.js:118",
+     "verbatim": "assert.equal(v('śīlaṃ rājñaḥ śriye'), 120235n);"
+    }
+   ],
+   "tags": [
+    "text",
+    "measured",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "katapayadi.js",
+    "katapayadi.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The rule verse's second line, its attribution to Śaṅkaravarman's Sadratnamālā and the π verse's origin (Bhāratī Kṛṣṇa Tīrtha, 1965) are unverified: no printed witness in the repository. ḷa = 9 follows the southern lists. The tests check decoding and identities, not that any number matches the sky."
+  },
+  {
+   "id": "spanda-ganita",
+   "title": "Mādhava's sine (R = 3437′44″48‴) as the exact default sine",
+   "titleSa": "स्पन्द-गणित: माधव-ज्या",
+   "derives": "Mādhava's R-sine (Kerala), as Nīlakaṇṭha's school records it in five Kaṭapayādi words, is evaluated as an exact rational polynomial on radius 3437′44″48‴ with q = 5400′: Rsin x = x − (x/q)³[c₁ − (x/q)²[c₂ − (x/q)²[c₃ − (x/q)²[c₄ − (x/q)²c₅]]]]. Since 2026-10-07 it replaces the Sūrya-Siddhānta's 24-entry table (SS 2.17-2.22, 2.31-2.33) as the default sine in the manda equation (2.29-2.45) and the true motion (2.47-2.49), so the Sun, Moon and every pañcāṅga limb stay exact fractions on the spanda lattice; sphuta.js and the SS modules carry the same coefficients to R = 3438.",
+   "fromText": [
+    "Nīlakaṇṭha's school (Kaṭapayādi): Mādhava's radius 3437′44″48‴, with q = 5400′",
+    "Kaṭapayādi words: nirviddhāṅganarendraruṅ c₁ = 2220′39″40‴, sarvārthaśīlasthira c₂ = 273′57″47‴, kavīśanicaya c₃ = 16′05″41‴, tunnabala c₄ = 33″06‴, vidvān c₅ = 44‴",
+    "SS 2.17-2.22, 2.31-2.32: the 24-entry R-sine table at 225′ steps, R = 3438",
+    "SS 2.34: epicycles Sun 14°/13°40′, Moon 32°/31°40′",
+    "SS 1.34-1.37: 1,582,237,828 turns of the star-wheel and 1,577,917,828 civil days in a yuga",
+    "SS 1.11-1.12: sixty nāḍīs are one turn of the star-wheel",
+    "SS 3.44: stated risings 1670, 1795, 1935"
+   ],
+   "method": "Horner evaluation in BigInt, with c₁…c₅ in thirds and x/q as X/B, gives Rsin as an exact fraction; the arc is the first point of a lattice 10,000 times finer than the arc-spanda whose sine reaches the value, by integer bisection (not a Mādhava rule). Tests compare the table and Mādhava tiers (withSine) on the same dates, and both against Math.sin, which appears only to measure.",
+   "figures": [
+    {
+     "claim": "The five coefficients make the quadrant's sine 12,375,888 thirds, which is 3437′44″48‴, Mādhava's radius, exactly",
+     "where": "spanda-ganita.test.js:75",
+     "verbatim": "assert.equal(5400n * 3600n - c1 + c2 - c3 + c4 - c5, 12375888n);           // in thirds (‴)"
+    },
+    {
+     "claim": "At every 3.75° from 0° to 90° the exact polynomial is within 1/10000 of a minute of R·sin on Mādhava's radius",
+     "where": "spanda-ganita.test.js:83",
+     "verbatim": "assert.ok(Math.abs(v - R * Math.sin(d * Math.PI / 180)) < 1e-4, `${d}°: ${v}`);"
+    },
+    {
+     "claim": "At four lattice arcs the first arc-spanda whose Mādhava sine reaches the value is that very arc: the inverse is exact",
+     "where": "spanda-ganita.test.js:86",
+     "verbatim": "for (const m of [1n, 225n * 15187500n + 7n, 1800n * 15187500n, 5399n * 15187500n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 15187500n))), M.Q(m, 15187500n));"
+    },
+    {
+     "claim": "Across 2026's amāvāsyās the table's sine and Mādhava's place the instant between 5 and 40 seconds apart",
+     "where": "spanda-ganita.test.js:106",
+     "verbatim": "assert.ok(maxSec > 5 && maxSec < 40, `the two sines differ by up to ${maxSec.toFixed(1)} s`);"
+    },
+    {
+     "claim": "Carried to R = 3438, the polynomial is within 6e-5 of 3438·sin at every half-minute of arc from 0′ to 5400′",
+     "where": "ss-madhava.test.js:31",
+     "verbatim": "assert.ok(e < 6e-5, `${e}`);"
+    },
+    {
+     "claim": "The radius cancels: the float Sun on R = 3438 and the exact Sun on 3437′44″48‴ agree within 2e-7° at four epochs",
+     "where": "ss-madhava.test.js:43",
+     "verbatim": "assert.ok(Math.abs(w180(G.toNum(p.sun) / 60 - q.sun)) < 2e-7, `sun ${days}`);"
+    },
+    {
+     "claim": "Over 2026, switching from the table to Mādhava's sine moves the Sun under 10″ and the Moon under 30″",
+     "where": "ss-madhava.test.js:57",
+     "verbatim": "assert.ok(sun * 3600 < 10 && moon * 3600 < 30, `Sun ${sun * 3600}″, Moon ${moon * 3600}″`);"
+    },
+    {
+     "claim": "The pañcāṅga's default lagna (SS 3.42 with Mādhava's sine) is within 0.1″ of the sphere's ascendant over a day at 23.18° N",
+     "where": "ss-madhava.test.js:93",
+     "verbatim": "assert.ok(e * 3600 < 0.1, `${e * 3600}″`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "text",
+    "measured"
+   ],
+   "sourceFiles": [
+    "spanda-ganita.js",
+    "spanda-ganita.test.js",
+    "ss-madhava.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The inverse arc is integer bisection, not a Mādhava rule. Fit to the sky is not claimed: the text's model, computed without error. SS 3.44's stated risings lie nearer the table than Mādhava's sine, so the text tier keeps the table. Kaṭapayādi decoding lives in katapayadi.test.js, not read here."
+  },
+  {
+   "id": "sphuta",
+   "title": "Sūrya-Siddhānta mean and true Sun and Moon, apogee, node, ayanāṃśa",
+   "titleSa": "स्फुट — मध्यम, मन्दफल, अयनांश",
+   "derives": "Mean Sun, Moon, apogee and node as exact residues on the SS wheel: revolutions per yuga of 1,577,917,828 civil days (SS 1.29-1.37), from the Kali start with 452¾ yugas elapsed (1.45-1.47); the Sun's apogee, 387 revolutions a kalpa (1.41). True places by ch.2: 24 sines on R = 3438 (2.17-2.22), kendra and bhuja (2.29-2.30), epicycles 14°/13°40′ and 32°/31°40′ varying with the bhuja (2.34-2.38), one manda equation (2.39, 2.43, 2.45), the Moon's latitude from 270′ (2.57, 1.68); ayanāṃśa = three-tenths of the bhuja of a 600-libration arc (3.9-3.10). Feeds the pañcāṅga and ss-* modules.",
+   "fromText": [
+    "SS 1.37: 1,577,917,828 civil days in a yuga",
+    "SS 1.29-1.37: revolutions in a yuga — Sun 4,320,000; Moon 57,753,336; Moon's apogee 488,203; node 232,238 backwards (1.33)",
+    "SS 1.40-1.41: the Sun's apogee 387 revolutions in a kalpa of 1000 yugas",
+    "SS 1.45-1.47: 452¾ yugas elapsed at the Kali start; 1,953,720,000 years to the end of the Kṛta, + Tretā 1,296,000 + Dvāpara 864,000 = 1,955,880,000",
+    "SS 2.17-2.22: the 24 sines at 225′ steps on R = 3438 — 225, 449, 671, 890, 1105, 1315, 1520, 1719, 1910, 2093, 2267, 2431, 2585, 2728, 2859, 2978, 3084, 3177, 3256, 3321, 3372, 3409, 3431, 3438",
+    "SS 2.34-2.35: manda epicycles 14° (Sun) and 32° (Moon) at the even ends, 13°40′ and 31°40′ at the odd ends",
+    "SS 1.68, 2.57: the Moon's greatest latitude 270′",
+    "SS 3.9-3.10: 600 librations in a yuga; the ayanāṃśa is three-tenths of the bhuja of that arc",
+    "Mādhava's sine (Kaṭapayādi words nirviddhāṅganarendraruṅ, sarvārthaśīlasthira, kavīśanicaya, tunnabala, vidvān): radius 3437′44″48‴; coefficients 2220′39″40‴, 273′57″47‴, 16′5″41‴, 33″6‴, 44‴"
+   ],
+   "method": "Mean place = frac(R × (1811/4 + days/1,577,917,828)), exact in BigInt on 328,050,000,000 spandas a day. True place = mean ± arc(bhujajyā × paridhi ÷ 360), the paridhi shrunk from even to odd end by bhujajyā/R; the sine is Mādhava's polynomial carried to R = 3438 by default, or the 24-entry table with linear interpolation (withSine('table')). Latitude = jyā(Moon − node) × 270′ ÷ R.",
+   "figures": [
+    {
+     "claim": "Largest manda equation: 2.1753° (2°10′31″) for the Sun, 5.046° (5°2′46″) for the Moon, held within 0.002°.",
+     "where": "sphuta.test.js:66",
+     "verbatim": "assert.ok(Math.abs(maxSun - 2.1753) < 2e-3); assert.ok(Math.abs(maxMoon - 5.046) < 2e-3);"
+    },
+    {
+     "claim": "The ayanāṃśa in Kali 4536 is 14.04° (14°2′) in magnitude, to 1e-6°.",
+     "where": "sphuta.test.js:74",
+     "verbatim": "assert.ok(Math.abs(Math.abs(at(4536)) - 14.04) < 1e-6);"
+    },
+    {
+     "claim": "The ayanāṃśa is 27° in magnitude 1800 years after Kali 3600, its greatest, to 1e-6°.",
+     "where": "sphuta.test.js:73",
+     "verbatim": "assert.ok(Math.abs(Math.abs(at(3600 + 1800)) - 27) < 1e-6);"
+    },
+    {
+     "claim": "The ayanāṃśa is 0 at the Kali epoch (within 1e-9°) and in Kali 3600 (within 1e-6°).",
+     "where": "sphuta.test.js:71-72",
+     "verbatim": "assert.ok(Math.abs(at(0)) < 1e-9); assert.ok(Math.abs(at(3600)) < 1e-6);"
+    },
+    {
+     "claim": "At the Kali epoch 452¾ yugas × the integers put the Moon's apogee at 90° and the node at 180°, exactly.",
+     "where": "sphuta.test.js:39",
+     "verbatim": "assert.equal(frac(488203), 90); assert.equal(frac(232238), 180);"
+    },
+    {
+     "claim": "The 24 sines are exactly the numbers decoded from the verse words of SS 2.17-2.22; R = 3438 is asserted on the next line.",
+     "where": "sphuta.test.js:18",
+     "verbatim": "assert.deepEqual([...S.JYA], [0, ...sines]);"
+    },
+    {
+     "claim": "The BigInt mean Sun and Moon agree with a floating-point reading of the same integers within 1e-6° at five day counts.",
+     "where": "sphuta.test.js:51",
+     "verbatim": "assert.ok(d < 1e-6, `${k} at ${days}: ${m[k]} vs ${f(rev)}`);"
+    },
+    {
+     "claim": "Kṛta end (SS 1.47) + Tretā 1,296,000 + Dvāpara 864,000 years = 1,955,880,000, the Kali start.",
+     "where": "ss-numbers.test.js:53",
+     "verbatim": "assert.equal(item('1.47', 0) + 1296000 + 864000, 1955880000, 'Kṛta end + Tretā + Dvāpara = the Kali start');"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "paramparā"
+   ],
+   "sourceFiles": [
+    "sphuta.js",
+    "sphuta.test.js",
+    "ss-numbers.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The text's Moon has one manda equation (no evection or variation); sky accuracy is not claimed, it is for the owner's vedha. The śīghra planets are not built here. The ayanāṃśa sign is a reading (positive half-cycle from 499 CE); Parameśvara's phase is applied by ss-tier.js, not here."
+  },
+  {
+   "id": "ss-graha",
+   "title": "The five star-planets of the Sūrya-Siddhānta and the 1.55 saṃvatsara",
+   "titleSa": "ग्रह — मन्द, शीघ्र, संवत्सर",
+   "derives": "From the Sūrya-Siddhānta's revolution numbers (1.29-1.32), per-kalpa apogees and nodes (1.41-1.44), epicycles (2.34-2.38) and its 24-entry sine table on R = 3438 (sphuta.js): the mean places (1.53-1.54), the manda and śīghra equations (2.39-2.42), the four operations (2.43-2.44), latitudes (2.56-2.57), true motion (2.47-2.51), stations (2.53-2.55), conjunctions with dṛkkarma, discs and yuddha (7.1-7.23), and the sixty-year cycle from mean Jupiter (1.55). Feeds the `ss` tier (saṃvatsara reading A, per the design document) and ss-madhava.test.js, which measures the same with Mādhava's sine.",
+   "fromText": [
+    "SS 1.29-1.32: revolutions in a yuga — Mars 2,296,832; Jupiter 364,220; Saturn 146,568; Mercury's śīghra 17,937,060; Venus's śīghra 7,022,376; Sun (and mean Mercury, Venus, the outer śīghras) 4,320,000",
+    "yuga: 1,577,917,828 civil days (S.YUGA_DAYS, used at 1.45-1.47 and 1.55; the files cite the number, not a verse)",
+    "SS 1.40: 1000 yugas a kalpa (4,320,000,000 years)",
+    "SS 1.41-1.44: per kalpa — mandoccas eastward Mars 204, Mercury 368, Jupiter 900, Venus 535, Saturn 39; nodes westward Mars 214, Mercury 488, Jupiter 174, Venus 903, Saturn 662",
+    "SS 1.45-1.47: 1,953,720,000 years from creation to the end of the Kṛta; 1,955,880,000 years at the Kali epoch = 452¾ yugas",
+    "SS 1.55: Jupiter's revolutions gone × 12, with the signs, cleared of sixties = the years from Vijaya",
+    "SS 1.68-1.70: greatest latitudes Moon 270′, Mars 90′, Mercury 120′, Jupiter 60′, Venus 120′, Saturn 120′",
+    "SS 2.34-2.38: epicycles (even/odd ends) manda 75/72, 30/28, 33/32, 12/11, 49/48; śīghra 235/232, 133/132, 70/72, 262/260, 39/40 (Mars, Mercury, Jupiter, Venus, Saturn)",
+    "SS 2.53: station kendras 164, 144, 130, 83, 115; SS 2.55: the 7th, 8th, 8th, 7th, 9th sign from the śīghrocca",
+    "SS 7.13-7.14: diameters on the Moon's orbit Mars 30, Saturn 37½, Mercury 45, Jupiter 52½, Venus 60 yojanas; ÷ 15 = minutes",
+    "R = 3438, the text's 24-entry sine table"
+   ],
+   "method": "Mean places as exact BigInt residues (per-kalpa bodies from creation, 452¾ yugas before Kali), then floated; both equations by the text's 24-entry sine table on R = 3438; the four operations in 2.43-2.44's order; stations by the place's own turning points or by the 2.50-2.51 rule; the 1.55 cycle exact in BigInt. The tests measure the text's model against itself: no ephemeris, no referee.",
+   "figures": [
+    {
+     "claim": "For every planet the table's śīghra equation stays within 3′ and its manda equation within 0.7′ of the sphere's for the same epicycle",
+     "where": "ss-graha.test.js:136",
+     "verbatim": "assert.ok(ms < 3 && mm < 0.7, `${n}: śīghra ${ms.toFixed(2)}′, manda ${mm.toFixed(2)}′`);"
+    },
+    {
+     "claim": "Summed over 120 years, the 2.50-2.51 motion rule falls more than 1° short of the place's own motion each synodic period, for every planet",
+     "where": "ss-graha.test.js:210",
+     "verbatim": "assert.ok(lossPerCycle > 1, `${n}: the 2.51 rule loses ${lossPerCycle.toFixed(2)}° a synodic period`);"
+    },
+    {
+     "claim": "The place's own mean station kendra over ±60 years is within 2.5° of 2.53's 164, 144 and 115 for Mars, Mercury and Saturn",
+     "where": "ss-graha.test.js:240",
+     "verbatim": "for (const n of ['mars', 'mercury', 'saturn']) assert.ok(Math.abs(P[n].kv.mean - G.PLANETS[n].station) < 2.5, n);"
+    },
+    {
+     "claim": "Venus's place turns retrograde at a mean kendra of 167° ± 1°, never within 80° of 2.53's 83",
+     "where": "ss-graha.test.js:242",
+     "verbatim": "assert.ok(Math.abs(P.venus.kv.mean - 167) < 1 && P.venus.kv.min - 83 > 80, `Venus ${P.venus.kv.mean}`);"
+    },
+    {
+     "claim": "Design-document record of the printed station means (place's own, ±60 years): Mars 163.5, Mercury 145.6, Jupiter 123.9, Venus 167.1, Saturn 112.9 vs 2.53",
+     "where": "VEDHA-YANTRA-DESIGN-2026-10-07.md:840",
+     "verbatim": "| the place's own (mean) | 163.5 | 145.6 | 123.9 | 167.1 | 112.9 |"
+    },
+    {
+     "claim": "At the Kali epoch mean Jupiter has made exactly 164,900,605 revolutions since creation (364,220 × 1811/4), so reading A gives Vijaya",
+     "where": "ss-graha.test.js:398",
+     "verbatim": "assert.equal(s.revolutionsGone, 364220n * 1811n / 4n); assert.equal(s.revolutionsGone, 164900605n);"
+    },
+    {
+     "claim": "The 1.55 name changes every 1,577,917,828 ÷ (364,220 × 12) = 361.0267 days, when mean Jupiter enters a new sign",
+     "where": "ss-graha.test.js:425",
+     "verbatim": "assert.ok(Math.abs(Number(Y) / (12 * 364220) - 361.0267) < 1e-4);"
+    },
+    {
+     "claim": "Reading A for 2026: Siddhārthī until mean Jupiter enters a new sign on 11 March 2026 at about 14:53 IST, then Raudra",
+     "where": "ss-graha.test.js:437",
+     "verbatim": "assert.ok(Math.abs(minutes - (14 * 60 + 53)) < 1, `${Math.floor(minutes / 60)}:${(minutes % 60).toFixed(1)} IST`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured",
+    "reading",
+    "standard",
+    "text"
+   ],
+   "sourceFiles": [
+    "ss-graha.js",
+    "ss-graha.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "No ephemeris, no referee: each [measured] figure is the text's model against itself; the 2026 places, spans and conjunctions are printed, not compared. Closeness to the sky is left to the owner's vedha. Reading A/B of 1.55 is a choice; the 59 names after Vijaya are the standard list."
+  },
+  {
+   "id": "ss-udaya",
+   "title": "Rising times, lagna and the meridian by the Sūrya-Siddhānta (SS 3.42-3.50)",
+   "titleSa": "उदय: चर, लग्न, मध्यलग्न, कालांश",
+   "derives": "From the Sūrya-Siddhānta's own sine table and its greatest declination 1397 (SS 2.28) it derives the day-radius and cara (2.60-2.63), the Laṅkā risings of the first three signs (3.42-3.43; 3.44 states 1670, 1795, 1935), the twelve risings at a place (3.44-3.45), the lagna by proportion within a sign (3.46-3.48), the madhya-lagna (3.49), the time between two points (3.50), kālāṃśa (9.5), dṛkkarma at the horizon (7.8-7.10) and each body's own horizon (2.58, 2.61-2.63); all sāyana (3.10). It feeds Panchanga.lagnaAt ('text', 'text-linear') and Utsava.candraDarshana (10.1-10.4).",
+   "fromText": [
+    "SS 2.28: R-sine of the greatest declination 1397",
+    "Sine table: 24 entries on R = 3438",
+    "SS 3.44: Laṅkā risings 1670, 1795, 1935 asus",
+    "SS 2.62-2.63: half-day = 15 ghaṭīs (5400 asus) + cara (northern declination), − (southern)",
+    "A turn is 21,600 asus; a ghaṭī is 360",
+    "SS 3.13-3.14: palabhā, the equinoctial noon shadow of the 12-aṅgula gnomon",
+    "SS 9.5: kālāṃśa = asus ÷ 60",
+    "SS 10.1-10.4: the Moon is seen at 12 kālāṃśa (720 asus)",
+    "SS 3.10: every longitude sāyana (corrected by the ayanāṃśa)"
+   ],
+   "method": "Table arithmetic, no spherical trigonometry: krāntijyā = jyā(λ)·1397/R; dyujyā = jyā(90°−δ); carajyā = krāntijyā·palabhā/12·R/dyujyā, its arc the cara in asus; Laṅkā risings = arcs of jyā(30k)·dyujyā(90°)/dyujyā(30k), differenced; local risings ∓ cara-khaṇḍas; lagna by bhogya + whole signs + bhukta in proportion; or 3.42 at the point, inverted by 1° scan and bisection (lagnaOwn).",
+   "figures": [
+    {
+     "claim": "From 1397 the Laṅkā risings of Meṣa, Vṛṣa, Mithuna match 3.44's 1670, 1795, 1935 within 1.5 asus.",
+     "where": "ss-udaya.test.js:22",
+     "verbatim": "[1670, 1795, 1935].forEach((v, i) => assert.ok(Math.abs(l[i] - v) < 1.5, `${v} vs ${l[i].toFixed(2)}`));"
+    },
+    {
+     "claim": "The cara by the table is within 1 asu of the sphere's ascensional difference at latitudes 10°, 23.18°, 35°, every 7.5° of longitude.",
+     "where": "ss-udaya.test.js:40",
+     "verbatim": "assert.ok(Math.abs(U.caraAsus(lam, pb) - exact) < 1, `φ ${lat}, λ ${lam}`);"
+    },
+    {
+     "claim": "Ujjain's longest half-day (Sun at 90°) is 16.83 ghaṭīs to within 0.01.",
+     "where": "ss-udaya.test.js:43",
+     "verbatim": "assert.ok(Math.abs(U.halfDay(90, U.palabhaOf(23.18)) / 360 - 16.83) < 0.01, 'Ujjain\\'s longest half-day ≈ 16.83 ghaṭīs: 15 + asin(tan φ tan ε) in asus');"
+    },
+    {
+     "claim": "The text's linear lagna (3.46-3.48) and madhya-lagna are within 0.4° of the sphere at Laṅkā, and the lagna within 1.1° at Ujjayinī.",
+     "where": "ss-udaya.test.js:71",
+     "verbatim": "assert.ok(l0 < 0.4 && m0 < 0.4 && l23 < 1.1, `Laṅkā ${l0.toFixed(3)}°, MC ${m0.toFixed(3)}°, Ujjayinī ${l23.toFixed(3)}°`);"
+    },
+    {
+     "claim": "Lagna and madhya-lagna by each point's own rising (3.42 at the point) are within 0.3° of the sphere at latitudes 0°, 12°, 23.18°, 28.6°, 35°.",
+     "where": "ss-udaya.test.js:93",
+     "verbatim": "assert.ok(own < 0.3 && mc < 0.3, `φ ${lat}: own ${own.toFixed(3)}, MC ${mc.toFixed(3)}`);"
+    },
+    {
+     "claim": "Sun's right ascension by 3.42 at its own point: rms under 4 asus against the sphere; by proportion within a sign rms over 11, worst under 25.",
+     "where": "ss-udaya.test.js:167",
+     "verbatim": "assert.ok(Math.sqrt(so / n) < 4 && Math.sqrt(sl / n) > 11 && own < lin && lin < 25, `own ${own} rms ${Math.sqrt(so / n)}, linear ${lin} rms ${Math.sqrt(sl / n)}`);"
+    },
+    {
+     "claim": "With Mādhava's sine the right ascension at its own point agrees with the sphere to under 0.001 asu.",
+     "where": "ss-udaya.test.js:168",
+     "verbatim": "assert.ok(mad < 1e-3, `Mādhava ${mad}`);"
+    },
+    {
+     "claim": "Kālāṃśa by each body's own horizon is within 0.55 of the sphere for ecliptic latitudes up to 5°, at φ 0°, 23.18°, 28.6°.",
+     "where": "ss-udaya.test.js:150",
+     "verbatim": "assert.ok(own < 0.55, `φ ${lat}: own ${own.toFixed(2)}`);"
+    }
+   ],
+   "tags": [
+    "text",
+    "measured",
+    "reading"
+   ],
+   "sourceFiles": [
+    "ss-udaya.js",
+    "ss-udaya.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The sphere only measures, never computes. The 3.46-3.48 lagna is the text's linear one (1.1° off at Ujjayinī; test title: 1.7° at 35°). Taking 3.42 at a point inside a sign is a reading, not the text's wording. Design §11 covers the calendar; §15.5 is the udaya section. Tests not run."
+  },
+  {
+   "id": "ss-chaya",
+   "title": "Chāyā: the gnomon's shadow and the palabhā chain (SS 3.14-3.36)",
+   "titleSa": "छाया — शङ्कुच्छाया और पलभा",
+   "derives": "From a 12-aṅgula gnomon's shadow (SS 3.8), the text's 24 sines on R = 3438 (2.17-2.22), its versed sines (2.23-2.27) and the greatest declination's sine 1397 (2.28), it derives chapter 3's palabhā chain: equinoctial shadow → akṣajyā, lambajyā, latitude (3.12-3.14); noon shadow → nata → latitude or declination → the sāyana Sun (3.14-3.19); the mean Sun by reversed manda (3.20); agrā and corner gnomons (3.21-3.34); the shadow at any hour, antyā = R ± carajyā (3.34-3.36); time from a shadow (3.37-3.39). It feeds the vedha record: shadows reduced to latitude, ayanāṃśa (3.11-3.12) and clock drift.",
+   "fromText": [
+    "SS 3.2: a gnomon of twelve aṅgulas",
+    "SS 2.17-2.22: the 24 sines on R = 3438, with linear interpolation",
+    "SS 2.23-2.27: the 24 versed sines, the sines read backwards (R − jyā(90° − x))",
+    "SS 2.28: the greatest declination's sine 1397",
+    "SS 3.8: karṇa = √(śaṅku² + chāyā²); 12 and 5 give 13",
+    "SS 1.11: 360 asus per ghaṭī, 6 asus per vināḍī",
+    "SS 2.34-2.38: the Sun's epicycle 14° at the even ends, 13°40′ at the odd",
+    "SS 2.59: the Sun's own day = 21,600 asus + its daily motion × the rising of its sign ÷ 1800",
+    "SS 3.20 worked example: true Sun 40°, mandocca 78° → mean 38.607°",
+    "SS 3.35 worked example (edition, corrected 2026-10-07): φ 30°, δ 20°, H 30° → śaṅku 0.8758 R",
+    "Edition's 3.28-3.29 and 3.33 examples: R²/2 = 5,909,922; agrājyā 1037; √(R² − 1719²) = 2977.4",
+    "Parameśvara: duṣkarā (kaṭapayādi 218) = a palabhā of 2 aṅgula 18 vyaṅgula"
+   ],
+   "method": "Each step is the verse's arithmetic on the text's 24-sine table with linear interpolation and its roots (mūla, pada); no spherical trigonometry — a [FRAME] test greps the file for Math.sin/cos/tan and modern sources. Tests check the register's and edition's numbers, identities and round trips, and measure the distance from the sphere in the tests only. Vedha records are synthetic.",
+   "figures": [
+    {
+     "claim": "Parameśvara's duṣkarā palabhā (2 aṅgula 18 vyaṅgula, kaṭapayādi 218) gives a latitude of 10°51′ by SS 3.12-3.14",
+     "where": "ss-chaya.test.js:42",
+     "verbatim": "assert.equal(Math.round(a.akshaArcmin), 10 * 60 + 51, `${a.akshaArcmin.toFixed(2)}′`);"
+    },
+    {
+     "claim": "Declination from the noon shadow: round trip within 1.9′ and within 2.0′ of the sphere, at latitudes 10.85°, 23.18° and 28.6°",
+     "where": "ss-chaya.test.js:118",
+     "verbatim": "assert.ok(rtD < 1.9 && spD < 2.0, report.at(-1));                              // √(144 + s²) is not 12R ÷ koṭijyā on the table"
+    },
+    {
+     "claim": "The Sun from the noon shadow, within 30° of an equinox: round trip within 3.5′, within 5.3′ of the sphere",
+     "where": "ss-chaya.test.js:119",
+     "verbatim": "assert.ok(rtL < 3.5 && spL < 5.3, report.at(-1));                               // within 30° of an equinox"
+    },
+    {
+     "claim": "One vyaṅgula of noon shadow at Ujjayinī's equinox is 4.07′ of declination and 10.0′ of the Sun",
+     "where": "ss-chaya.test.js:138",
+     "verbatim": "assert.ok(Math.abs(d1 - 4.07) < 0.1 && Math.abs(l1 - 10.0) < 0.3, `1 vyaṅgula: δ ${d1.toFixed(2)}′, λ ${l1.toFixed(1)}′`);"
+    },
+    {
+     "claim": "The shadow at any hour (3.34-3.36): zenith distance within 6.2′ of the sphere below 60° altitude, 12′ to 75°, 30′-82′ above 75°",
+     "where": "ss-chaya.test.js:253",
+     "verbatim": "assert.ok(band['<60'] < 6.2 && band['60-75'] < 12 && band['>75'] > 30 && band['>75'] < 82, JSON.stringify(band));"
+    },
+    {
+     "claim": "SS 3.35's worked example (φ 30°, δ 20°, H 30°): the śaṅku by the table is within 0.0012 R of the edition's 0.8758 R",
+     "where": "ss-chaya.test.js:259",
+     "verbatim": "assert.ok(Math.abs(s.shanku / R - 0.8758) < 0.0012, `${(s.shanku / R).toFixed(4)}`);"
+    },
+    {
+     "claim": "Time from a shadow (3.37-3.39): within 3.1 asus at 8-15 ghaṭī from noon, 6.8 at 4-8, 15.6 at 2-4, 33.2 at 1-2, over 100 within 1",
+     "where": "ss-chaya.test.js:285",
+     "verbatim": "assert.ok(band['8-15'] < 3.1 && band['4-8'] < 6.8 && band['2-4'] < 15.6 && band['1-2'] < 33.2 && band['0-1'] > 100, JSON.stringify(band));"
+    },
+    {
+     "claim": "Synthetic noon records with the text's ayanāṃśa shifted by 0.4° reduce back to that shift within 2.2′ per record",
+     "where": "ss-chaya.test.js:357",
+     "verbatim": "assert.ok(Math.abs(r.ayanamsha - r.textAyanamsha - SHIFT) * 60 < 2.2, `${r.id}: ${((r.ayanamsha - r.textAyanamsha - SHIFT) * 60).toFixed(2)}′`);"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured"
+   ],
+   "sourceFiles": [
+    "ss-chaya.js",
+    "ss-chaya.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The sphere appears only in the tests, to measure distance; the module computes nothing with it. Every vedha record is synthetic: no real observation is reduced. The quadrant (season) is not in the shadow and must be recorded. Within 1 ghaṭī of noon the time from a shadow is off by over 100 asus."
+  },
+  {
+   "id": "ss-grahana",
+   "title": "Eclipses of Sūrya-Siddhānta ch. 4-6: contacts, parallax, grāsa, valana",
+   "titleSa": "ग्रहण (सूर्यसिद्धान्त ४–६)",
+   "derives": "From the text's yojana sizes (Sun 6500, Moon 480, Earth 1600), its sine table on R = 3438, the Moon's greatest latitude 270′ (1.68), the R-sine 1397 (2.28) and the true motions of 2.47-2.49, it derives the discs and shadow (4.1-4.5), the parva at the exact syzygy (4.6-4.8), channa, sthityardha and vimardārdha (4.9-4.15), contacts and grāsa at a time (4.16-4.23), valana (4.24-4.26), the Sun's lambana and nati (5.1-5.17) and the seen span (6.13), with no spherical trigonometry. It feeds the eclipse list and the vedha against Parameśvara's and Nīlakaṇṭha's recorded eclipses (Jyotirmīmāṃsā).",
+   "fromText": [
+    "SS 4.1: 6500 and 480 yojanas, the diameters of the Sun and the Moon",
+    "SS 1.59: the Earth 1600 yojanas (eight hundred, doubled)",
+    "SS 4.3, 5.10: tithi = 15 (fifteen yojanas of the Moon's orbit are one minute)",
+    "SS 4.13, 4.14, 4.18: sixty (ṣaṣṭi), the nāḍīs of a day",
+    "SS 1.68: the Moon's greatest latitude 270′ (21600 ÷ 80)",
+    "SS 2.28: R-sine of the greatest declination 1397",
+    "SS 12.85-12.86: orbits of the Moon 324,000 and of the Sun 4,331,500 yojanas",
+    "SS 4.25, 5.11: seventy (saptati)",
+    "SS 5.11: seven sevens = 49",
+    "SS 5.7: jyā of one sign (ekajyā) = 1719 = R ÷ 2",
+    "SS 6.13: a twelfth of the Moon eclipsed is seen; three minutes of the Sun are not",
+    "SS 6.2: the valana circle of seven-squared (49) aṅgulas",
+    "SS 1.29-1.37: revolutions 4,320,000 (Sun) and 57,753,336 (Moon) for the mean motions",
+    "R = 3438, the 24-entry sine table (sphuta.js)"
+   ],
+   "method": "The text's own arithmetic: the sine table on R = 3438, text square roots, no spherical trigonometry. The parva is spanda-ganita's exact syzygy; half-durations, contact places and the Sun's lambana iterate until fixed (4.14-4.15, 5.9, 5.14). Tests check verse words in the edition, text identities, round trips, 2026 at Ujjayinī and the Jyotirmīmāṃsā eclipses at Parameśvara's village.",
+   "figures": [
+    {
+     "claim": "Mean discs from the text's numbers: Moon 32′, Sun 32′24.8″, the Earth's shadow 82′32.6″.",
+     "where": "ss-grahana.test.js:82",
+     "verbatim": "test('[theorem] the mean discs: Moon 32′, Sun 6500·4,320,000/57,753,336/15 = 32′24.8″, shadow (1600 − 4900·480/6500)/15 = 82′32.6″', () => {"
+    },
+    {
+     "claim": "Reading 5.7 as ekajyā squared, the greatest lambana is exactly 4 ghaṭikās; the text's own Earth and orbits give 4.05.",
+     "where": "ss-grahana.test.js:119",
+     "verbatim": "test('[theorem] 5.7-5.8 read \"ekajyā-varga\": the greatest lambana is R² ÷ 1719² = 4 ghaṭikās — what the text\\'s own Earth, orbits and motions give (4.05)', () => {"
+    },
+    {
+     "claim": "Greatest nati: 48.76′ by 5.10, 49.11′ by 5.11 (÷70) and 49′ by 5.11b (×49÷R); the three agree within 0.8%.",
+     "where": "ss-grahana.test.js:130",
+     "verbatim": "assert.ok(Math.abs(n510 - 48.76) < 0.01 && Math.abs(n511 - 49.11) < 0.01 && n511b === 49);"
+    },
+    {
+     "claim": "2026 at Ujjayinī by the text: two lunar eclipses, both total, 3 March and 28 August; no solar eclipse.",
+     "where": "ss-grahana.test.js:273",
+     "verbatim": "assert.deepEqual(ecl.map((E) => [E.kind, E.clock.madhya.date, E.total]), [['lunar', '2026-03-03', true], ['lunar', '2026-08-28', true]]);"
+    },
+    {
+     "claim": "Middles of the two 2026 lunar eclipses at Ujjayinī: 16:21:31 LMT (3 March) and 08:26:25 LMT (28 August).",
+     "where": "ss-grahana.test.js:278",
+     "verbatim": "assert.equal(m.clock.madhya.lmt, '16:21:31'); assert.equal(a.clock.madhya.lmt, '08:26:25');"
+    },
+    {
+     "claim": "Five recorded solar eclipses (SDip-72, 74, 77, 79, 80) fall on the recorded civil day at Parameśvara's village on the Nilā.",
+     "where": "ss-grahana.test.js:304",
+     "verbatim": "for (const id of ['SDip-72', 'SDip-74', 'SDip-77', 'SDip-79', 'SDip-80']) assert.ok(out[id].E.possible && out[id].inDay, id);"
+    },
+    {
+     "claim": "SDip-77 first contact: recorded 'avama' = 5;40 nāḍikās after sunrise; the text gives between 3.8 and 4.8 ghaṭikās.",
+     "where": "ss-grahana.test.js:321",
+     "verbatim": "assert.ok(Math.abs(dyugata - 5 - 40 / 60) < 1e-12 && sp > 3.8 && sp < 4.8, `SDip-77 contact: recorded ${dyugata.toFixed(2)}, the text ${sp.toFixed(2)}`);"
+    },
+    {
+     "claim": "Applying 5.14 once instead of until fixed moves the solar contacts by between 1 and 30 minutes.",
+     "where": "ss-grahana.test.js:339",
+     "verbatim": "assert.ok(worst > 1 && worst < 30, `${worst}`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "text",
+    "measured",
+    "reading"
+   ],
+   "sourceFiles": [
+    "ss-grahana.js",
+    "ss-grahana.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The text's eclipse, not the sky's: no modern ephemeris is a referee; sky agreement is left to the vedha. SDip-82 stays unexplained; Nīlakaṇṭha's two eclipses fall a civil day before their printed ahargaṇas; SDip-72 \"clearly seen\" gets under 3′. 4.26's phala and 5.7's \"ekajyā-varga\" are readings."
+  },
+  {
+   "id": "ss-drishya",
+   "title": "Dṛśya: heliacal rising and setting, the first crescent, the horns (SS 9-10)",
+   "titleSa": "दृश्य: उदयास्त, चन्द्रदर्शन, शृङ्गोन्नति",
+   "derives": "From the Sūrya-Siddhānta's own arithmetic — its rising-times, its sine table on R = 3438, its dṛkkarma (7.8-7.10), its sunrise (2.46, 2.61-2.63) — the module derives the heliacal rising and setting of the five planets and the junction stars (9.2-9.18), the Moon's last morning and first evening at 12 kālāṃśa (10.1), moonrise in the dark half (10.5), and the horns' elevation with the bright part (10.6-10.15). The planet limits (9.6-9.8) and star limits (9.12-9.15) are the verse words; star places come from ch.8 (yogatara.json). It gives the calendar its visibility dates and unseen days.",
+   "fromText": [
+    "SS 9.5: kālāṃśa = the asus between the two lagnas ÷ 60 (ṣaṣṭi-bhājitāḥ); in the west both advanced six signs",
+    "SS 9.6: kālāṃśa of setting — Jupiter 11 (ekādaśa), Saturn 15 (tithi-saṅkhyā), Mars 17 (daśa saptādhikāḥ)",
+    "SS 9.7: Venus 8 (aṣṭābhiḥ) retrograde, 10 (daśabhiḥ) direct",
+    "SS 9.8: Mercury 12 (dvādaśabhiḥ) retrograde, 14 (caturdaśabhiḥ) direct",
+    "SS 9.11, 9.16: 1800 minutes of arc in a sign (aṣṭādaśa-śata); kālagati = daily motion × rising asus of the sign ÷ 1800",
+    "SS 9.12-9.15: the stars' kālāṃśas 13, 14, 15, 21 (triḥ-saptaka), 17 (the rest); the 27 nakṣatras fall 4 + 9 + 7 + 3 + 4",
+    "SS 9.18: Abhijit, Brahmahṛdaya, Svātī, Śravaṇa, Dhaniṣṭhā, Uttarabhādrapadā not lost in the Sun's rays",
+    "SS 10.1: the Moon seen with 12 kālāṃśa (bhāgair dvādaśabhiḥ)",
+    "SS 10.5: the Sun advanced half a revolution (bhagaṇārdhaṃ, 180°) for moonrise in the dark half",
+    "SS 10.7-10.8: the gnomon of 12 aṅgulas (arka-ghna, koṭiḥ śaṅkuḥ); śruti = √(bāhu² + koṭi²)",
+    "SS 10.9: bright part = (Moon − Sun) in minutes ÷ 900 (nava-śata), in twelfths of the disc",
+    "SS 3.13-3.14: akṣajyā and lambajyā from the palabhā over √(144 + palabhā²)",
+    "SS 3.42-3.45: the Laṅkā risings, e.g. Meṣa 1670 asus (the edition's example of 9.11: 59′ → 54.74 asus a day)",
+    "SS 1.29-1.32 (test's SYNTHETIC planet only): yuga 1,577,917,828 days; revolutions Sun 4,320,000, Mars 2,296,832, Jupiter 364,220, Saturn 146,568, Venus 7,022,376, Mercury 17,937,060"
+   ],
+   "method": "Every longitude is made sāyana (3.10) and put on the horizon by the text's risings and dṛkkarma, or by each body's own declination and cara (default); the asus between the Sun's and the body's rising or setting ÷ 60 is the kālāṃśa (9.5), set against the verse limits; days to the event by 9.10-9.11. Horns by bāhu, koṭi 12, śruti (10.6-10.14) on the sine table. The sphere only measures.",
+   "figures": [
+    {
+     "claim": "The text's sunrise and sunset (2.46 + cara) are within 10.5 minutes of the sphere's across 2026 at Ujjayinī, never under 5.",
+     "where": "ss-drishya.test.js:186",
+     "verbatim": "assert.ok(worst < 10.5 && worst > 5, `${worst.toFixed(2)} min: the obliquity part of the day's inequality, which the text omits (§7.20)`);"
+    },
+    {
+     "claim": "Chapter 9's linear kālāṃśa, body 8°-20° from the Sun: under 0.4 at Laṅkā (0.6 at |β| 5°); at Ujjayinī under 0.7, 0.9 at 2°, 1.5 at 5°.",
+     "where": "ss-drishya.test.js:201",
+     "verbatim": "assert.ok(r.lanka0 < 0.4 && r.lanka5 < 0.6 && r.uj0 < 0.7 && r.uj2 < 0.9 && r.uj5 < 1.5, JSON.stringify(r));"
+    },
+    {
+     "claim": "By each star's own declination and cara (default) every junction star is within 0.5 kālāṃśa of the sphere, its dates within 2 days.",
+     "where": "ss-drishya.test.js:304",
+     "verbatim": "assert.ok(x.maxDk < 0.5, `${x.name}: |text − sphere| ${x.maxDk.toFixed(2)} kālāṃśa`);"
+    },
+    {
+     "claim": "By the literal ākṣa rule at Ujjayinī, Agastya's heliacal rising falls on 2026-09-04; Mṛgavyādha rises 2026-08-06, sets 2026-06-06.",
+     "where": "ss-drishya.test.js:292",
+     "verbatim": "assert.equal(ymd(by.Agastya.rising.N), '2026-09-04');"
+    },
+    {
+     "claim": "9.18 holds from latitude 12 (Abhijit), 20 (Svātī), 22 (Dhaniṣṭhā, Brahmahṛdaya), 25 (Śravaṇa), 40 (Uttarabhādrapadā) by the ākṣa rule.",
+     "where": "ss-drishya.test.js:330",
+     "verbatim": "assert.deepEqual(from, { Abhijit: 12, 'Svātī': 20, 'Dhaniṣṭhā': 22, 'Brahmahṛdaya': 22, 'Śravaṇa': 25, 'Uttarabhādrapadā': 40 });"
+    },
+    {
+     "claim": "In 2026 at Ujjayinī the Moon is unseen 1 to 4 days around each of the 12 amāvāsyās, last morning and first evening both at 12 kālāṃśa.",
+     "where": "ss-drishya.test.js:346",
+     "verbatim": "assert.ok(r.unseenDays > 1 && r.unseenDays < 4, `unseen ${r.unseenDays}`);"
+    },
+    {
+     "claim": "Moonrise in the dark half by 10.5, iterated, is within 15 minutes of the geometric moonrise over 100+ nights of 2026 at Ujjayinī.",
+     "where": "ss-drishya.test.js:377",
+     "verbatim": "assert.ok(worst < 15 && worstAsc < worst, `${worst.toFixed(1)} min (text sunset), ${worstAsc.toFixed(1)} min (sunset by the right ascension)`);"
+    },
+    {
+     "claim": "With the karṇa of the moment the horn tilt over 60+ crescents of 2026 is under 5° on average, under 20° at most, never the wrong horn.",
+     "where": "ss-drishya.test.js:423",
+     "verbatim": "assert.ok(st.dT / st.n < 5 && st.wrongT === 0 && st.maxT < 20, `tatkāla: mean ${(st.dT / st.n).toFixed(2)}°, max ${st.maxT.toFixed(1)}°, wrong horn ${st.wrongT}`);"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "reading"
+   ],
+   "sourceFiles": [
+    "ss-drishya.js (header, lines 1-58)",
+    "ss-drishya.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§16.4 and §16.6; §11 is on the calendar and pātas, not visibility)"
+   ],
+   "caveats": "Planets in the tests are a SYNTHETIC callback (mean motions + śīghra only), not ss-graha.js or the sky; stars and Moon are real. The sphere only measures the text's arithmetic. Readings flagged: star āyana, tatkāla karṇa, 10.15's left hand, relative motion. Design-doc figures are not cited."
+  },
+  {
+   "id": "ss-ahargana-parilekha",
+   "title": "The ahargaṇa day-count, its lords, and the chedyaka eclipse drawing",
+   "titleSa": "अहर्गण-परिलेख (छेद्यक)",
+   "derives": "From the Sūrya-Siddhānta's yuga integers (1.29-1.39: 1,577,917,828 civil days, 1,593,336 adhimāsas, 25,082,252 kṣaya-days), 1.45-1.52 derive the civil day-count (ahargaṇa) of a lunisolar date at Laṅkā midnight and the lords of day, month and year; 12.78-79's orbit sequences give the same lords. exactDay and yearOfKali date a true lunisolar date and lay out the amānta year by panchanga.js, feeding the 100,000-year calendar. Chapter 6 derives the chedyaka from ss-grahana.js's eclipse: the 49-aṅgula valana circle, samāsa circle, latitude tips, fish arc, rods and colours, drawn as SVG.",
+   "fromText": [
+    "SS 1.29-1.39: 1,577,917,828 civil days, 51,840,000 solar months, 1,593,336 adhimāsas, 1,603,000,080 lunar days, 25,082,252 kṣaya-days in the yuga",
+    "SS 1.45-1.47: 1,955,880,000 years from creation to the Kali epoch = 452¾ yugas = 714,402,296,627 civil days",
+    "SS 1.48-1.50: years gone × 12 + months since Caitra śukla; × adhimāsas ÷ solar months (quotient); × 30 + tithis; × kṣaya-days ÷ lunar days, subtracted: civil days at Laṅkā midnight",
+    "SS 1.51-1.52: ÷ 7, remainder from the Sun (Sunday = 0) is the day lord; (days ÷ 30) × 2 + 1 and (days ÷ 360) × 3 + 1, ÷ 7, remainders from the Sun as 1, the month and year lords",
+    "SS 12.78-79: orbit order downward Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon; day lords every fourth, year lords every third, month lords upward from the Moon, horā lords one a horā",
+    "SS 6.2: a circle of seven-squared (49) aṅgulas for the valana (सप्तवर्गाङ्गुलेनादौ मण्डलं वलनाश्रितम्)",
+    "SS 6.3: the samāsa circle, half the sum of the measures; the third circle, half the eclipsed",
+    "SS 6.23: less than half smoky, more than half black, while releasing dark copper, whole tawny (अर्धादूने सधूम्रं स्यात्; विमुञ्चतः कृष्णताम्रं)"
+   ],
+   "method": "BigInt integer quotients of 1.48-1.50 from the yuga counts (kala-dvara.js, mana 'surya'); lords by remainders mod 7; a weekday check and an exactDay search (0, ±1, ±a month, then ±40 days) against panchanga.js; the lunisolar year from true new moons and saṅkrāntis. Chedyaka: ruler-and-cord points (square roots, four operations, no trigonometry) from ss-grahana.js's eclipse; an SVG of the points.",
+   "figures": [
+    {
+     "claim": "452¾ yugas from creation to the Kali epoch are 714,402,296,627 civil days",
+     "where": "ss-ahargana.test.js:14",
+     "verbatim": "assert.equal(A.DAYS_TO_KALI, 714402296627n);"
+    },
+    {
+     "claim": "The Kali epoch (day 0) is a Friday (Śukra), creation being a Sunday",
+     "where": "ss-ahargana.test.js:15",
+     "verbatim": "assert.equal(A.lordsOfKaliDay(0).day, 'Śukra');"
+    },
+    {
+     "claim": "The text's count hits the exact day on more than 65% of the days 2024-2026",
+     "where": "ss-ahargana.test.js:50",
+     "verbatim": "assert.ok(hist[0] / n > 0.65, JSON.stringify(hist));"
+    },
+    {
+     "claim": "The count runs a month ahead only in Vaiśākha and adhika Jyeṣṭha of 2026",
+     "where": "ss-ahargana.test.js:52",
+     "verbatim": "assert.deepEqual([...monthOff].sort(), ['2026 Jyeṣṭha (adhika)', '2026 Vaiśākha']);"
+    },
+    {
+     "claim": "With the weekday check (and the month shift) every day of 2024-2026 is recovered",
+     "where": "ss-ahargana.test.js:53",
+     "verbatim": "assert.equal(fixed, n, 'with the weekday (and the month shift where the mean adhimāsa is ahead) every day is recovered');"
+    },
+    {
+     "claim": "Kali year 5127 runs from 2026-03-19 to 2027-04-07 by the nija Caitra new moon",
+     "where": "ss-ahargana.test.js:110",
+     "verbatim": "assert.equal(ymd(y.start), '2026-03-19'); assert.equal(ymd(y.end), '2027-04-07');"
+    },
+    {
+     "claim": "The valana circle is seven-squared, 49 aṅgulas (6.2)",
+     "where": "ss-parilekha.test.js:24",
+     "verbatim": "assert.equal(Pl.TEXT.valanaCircle, 7 * 7);"
+    },
+    {
+     "claim": "The three-point arc stays within 1.0′ of the instants path for every eclipse case",
+     "where": "ss-parilekha.test.js:109",
+     "verbatim": "assert.ok(gapMin < 1.0, `arc gap ${gapMin}′`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "text",
+    "measured",
+    "reading",
+    "standard",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "ss-ahargana.js",
+    "ss-ahargana.test.js",
+    "ss-parilekha.js",
+    "ss-parilekha.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Equal horās, the weekday check and 6.12's east-west mirror are readings; unequal horās and which Caitra opens a year are unverified. Śaka = Kali − 3179, Vikrama = Kali − 3044 are standard, not the text's. Design-doc run figures (760/1095 exact; arc gaps 0.92′-0.12′) are diagnostics, not asserted."
+  },
+  {
+   "id": "panchanga-calendar",
+   "title": "The pañcāṅga, months, daśā, muhūrta and festivals on the text's wheel",
+   "titleSa": "पञ्चाङ्ग, मास, दशा, मुहूर्त, उत्सव",
+   "derives": "From the Sūrya-Siddhānta's true Sun and Moon on the dhruva frame: the five limbs by their spans (SS 2.64-2.69), the civil day sunrise to sunrise (14.18), the month named by saṅkrānti with the 14.15-14.16 full-moon name beside it, adhika and kṣaya months, lagna (3.42), the nāḍī as 1/60 of the turn (1.11-1.12). On these stand Vimśottarī daśā from the BPHS verse words (46.12-46.16), the thirty muhūrtas with gaṇḍānta and pāta windows (SS 11.1-11.2, 11.21-11.22; BPHS 92.2-92.4), and saṅkrānti, ṣaḍaśītimukha, puṇya time and pitṛ days (SS 4.1-4.3, 14.4-14.11), which feed the festival days.",
+   "fromText": [
+    "SS 1.37 ÷ 1.38: 1,577,917,828 civil days ÷ 53,433,336 lunar months, the mean month",
+    "SS 1.38-1.39: 30 × 1,593,336 ÷ 4,320,000 adhimāsas in thirty years",
+    "SS 1.11-1.12, 1.34-1.37: one nāḍī = 1,577,917,828 ÷ (60 × 1,582,237,828) civil days",
+    "SS 2.64-2.68: tithi 12°, nakṣatra and yoga 800′, karaṇa 6°, pāda 200′",
+    "SS 14.4-14.6: four steps of 86° from Tulā 0°, 16 remaining; 4 × 86 + 16 = 360",
+    "SS 4.1-4.3, 14.11: puṇya = 6500 × 1,577,917,828 ÷ (57,753,336 × 10,800) = 16.4436 nāḍī each side; the Sun's disc 32′25″",
+    "SS 11.21: the Moon from 116°40′ to 123°20′, two pādas of 200′",
+    "BPHS 46.14-46.15: viṃśottaraśataṃ = 120 years; ṣaḍ daśā 'śvā gajendavaḥ nṛpālā navacandrā nagā nakhāḥ = 6, 10, 7, 18, 16, 19, 7, 20",
+    "BPHS 92.2: nāḍīcatuṣṭayam, four nāḍīs at the tithi junction"
+   ],
+   "method": "End times by bisection on the text's true places (SS 2.65-2.66 without the linear approximation); sunrise where the Sun's centre meets the horizon on the turn about the dhruva, no refraction; the month by the saṅkrāntis inside it (none: adhika; two: kṣaya); daśā in exact rationals to the spanda; windows and festival days checked against the verse words and a 68905b9 fixture, bit for bit.",
+   "figures": [
+    {
+     "claim": "Sunrise to sunrise at Ujjayinī is 60 × 1,582,237,828 ÷ 1,577,917,828 nāḍīs of the turn (60.16), within 0.1",
+     "where": "panchanga.test.js:83",
+     "verbatim": "assert.ok(Math.abs(q.dayGhati + q.nightGhati - 60 * 1582237828 / 1577917828) < 0.1, `turn nāḍīs ${q.dayGhati + q.nightGhati}`);"
+    },
+    {
+     "claim": "Over 2000–2030 the mean lunar month is within 0.002 day of the text's 1,577,917,828 ÷ 53,433,336 (SS 1.37 ÷ 1.38)",
+     "where": "panchanga.test.js:49",
+     "verbatim": "assert.ok(Math.abs((last - first) / n - meanText) < 0.002, `mean month ${(last - first) / n} vs ${meanText}`);"
+    },
+    {
+     "claim": "Adhika months in thirty years are within 1.5 of the text's rate, 30 × 1,593,336 ÷ 4,320,000 (SS 1.38-1.39)",
+     "where": "panchanga.test.js:51",
+     "verbatim": "assert.ok(Math.abs(adhika - expected) <= 1.5, `${adhika} adhika vs ${expected.toFixed(2)}`);"
+    },
+    {
+     "claim": "Sunrise at Ujjayinī on 7 October 2026 is 06:22:23 IST, so 06:00 IST on 8 October is still budhavāra (measured)",
+     "where": "panchanga.test.js:148",
+     "verbatim": "assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:23');            // [measured]"
+    },
+    {
+     "claim": "Of the corpus's recorded eclipses only SDip-82 lies more than a day from its syzygy; every one has the Moon under 14° from a node",
+     "where": "panchanga.test.js:74",
+     "verbatim": "assert.deepEqual(far, ['SDip-82']);"
+    },
+    {
+     "claim": "The Vimśottarī years are 6, 10, 7, 18, 16, 19, 17, 7, 20: Budha's 17 is forced by BPHS 46.14's total of 120",
+     "where": "dasha.test.js:34",
+     "verbatim": "assert.deepEqual(Dh.YEARS.map(Number), [6, 10, 7, 18, 16, 19, 17, 7, 20]);"
+    },
+    {
+     "claim": "At every computed pāta the Sun's and Moon's declinations agree to 1e-4 degree, the Moon's latitude included",
+     "where": "muhurta.test.js:81",
+     "verbatim": "assert.ok(Math.abs(g) < 1e-4, `${p.kind}: ${g}`);"
+    },
+    {
+     "claim": "At Ujjayinī on 17 August 2026 moonset comes 176.0 minutes after sunset, within half a minute (measured)",
+     "where": "utsava.test.js:153",
+     "verbatim": "assert.ok(Math.abs(late - 176.0) < 0.5, `moonset − sunset ${late.toFixed(2)} min`);"
+    }
+   ],
+   "tags": [
+    "measured",
+    "theorem",
+    "text",
+    "standard",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "panchanga.js",
+    "panchanga.test.js",
+    "dasha.test.js",
+    "muhurta.test.js",
+    "utsava.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Festival rules are common practice, tested only for consistency, never against a printed calendar ('unverified'); tithi, 26 yoga and six karaṇa names are standard lists no local text states; no refraction at sunrise; the SS 14.16 full-moon month name is shown beside the saṅkrānti name, not used."
+  },
+  {
+   "id": "gurutva",
+   "title": "The Moon by gravitation, seeded only from the Sūrya-Siddhānta's numbers",
+   "titleSa": "गुरुत्व / गुरुत्व-पूर्ण",
+   "derives": "From the text's numbers alone — n, n′ (SS 1.29-1.30 over 1.37), e′ from the Sun's manda equation (2.34-2.39), epoch places (1.41-1.47), the Moon's equation and 270′ latitude (2.34-2.39, 1.68) read as syzygy values — Newton's law in the tidal limit, integrated by Gauss–Radau, derives the apogee and node rates (set beside the text's 488,203 and 232,238 of 1.33) and every periodic term the text lacks: evection, variation, annual equation, latitude terms. The complete tier (gurutva-purna.js, all eight blocks) adds the parallactic term. The series feed gurutva-candra.js and the pañcāṅga.",
+   "fromText": [
+    "SS 1.29-1.30 over 1.37: the Moon's and Sun's revolutions in a yuga over its civil days (n, n′); the test holds the Moon's at 57,753,336",
+    "SS 1.33: 488,203 revolutions of the Moon's apogee and 232,238 of its node in a yuga (the rates predicted are set beside these)",
+    "SS 2.34-2.39: the Sun's and Moon's manda equations; e′ from the Sun's first harmonic 2e′ − e′³/4",
+    "SS 1.68: 270′ (4°30′), the Moon's greatest latitude, read as a syzygy value [reading]",
+    "SS 1.41-1.47: the Sun's apogee and the Moon's mean place, apogee and node at the Kali epoch (via sphuta.js)",
+    "Complete tier (§13.4): the planets from SS 1.30-1.32, 1.41-1.44 (nodes westward), 2.35 and 1.68-1.70 (greatest latitudes read as heliocentric inclinations [reading])"
+   ],
+   "method": "The Moon's elements are fitted so (sin M)−(sin 2D−M) equals the text's equation and (sin F)−(sin 2D−F) equals 4°30′ at syzygy; the orbit is integrated under −μr/r³ + n′²(a′/R)³[3(R̂·r)R̂ − r] by radau.js (Gauss–Radau), then reduced by least squares to mean rates and a sine/cosine series in D, M, M′, F over 18.6–74.4 years. The complete tier runs dop853-nbody.js's full law.",
+   "figures": [
+    {
+     "claim": "Text-only tier, 18.6 years: Newton turns the Moon's apogee at the text's SS 1.33 rate within 0.3%",
+     "where": "gurutva.test.js:47",
+     "verbatim": "assert.ok(Math.abs(d.rates.apogeeRatio - 1) < 0.003, `apogee ${d.rates.apogeePerYuga}`);"
+    },
+    {
+     "claim": "Text-only tier, 18.6 years: Newton turns the Moon's node at the text's SS 1.33 rate within 0.15%",
+     "where": "gurutva.test.js:48",
+     "verbatim": "assert.ok(Math.abs(d.rates.nodeRatio - 1) < 0.0015, `node ${d.rates.nodePerYuga}`);"
+    },
+    {
+     "claim": "In the tidal limit the parallactic term (argument D) is absent: its amplitude is below 0.002°",
+     "where": "gurutva.test.js:50",
+     "verbatim": "assert.ok(Math.hypot(D.sin, D.cos) < 0.002, 'no parallactic term in the tidal limit');"
+    },
+    {
+     "claim": "The text's own apogee rate implies a mean inclination of the Moon's orbit between 5.1° and 5.2°",
+     "where": "gurutva.test.js:59",
+     "verbatim": "assert.ok(imp.meanInclinationDeg > 5.1 && imp.meanInclinationDeg < 5.2);"
+    },
+    {
+     "claim": "In the pañcāṅga the gravitational Moon differs from the text's Moon at the quarters by more than 1.5°",
+     "where": "gurutva.test.js:83",
+     "verbatim": "assert.ok(maxQuarter > 1.5, `at the quarters the Moons differ by up to ${maxQuarter.toFixed(2)}°`);"
+    },
+    {
+     "claim": "Block 8 of the full law (T = −ṅa/3) gives a lunar recession of 3.82 cm a year, within 0.01 cm",
+     "where": "gurutva-purna.test.js:20",
+     "verbatim": "assert.ok(Math.abs(adot * NB.AU_KM * 1e5 * 365.25 - 3.82) < 0.01, 'cm per year');"
+    },
+    {
+     "claim": "Complete law, 20 years from the stored start: the apogee rate is within 0.4% of the text's",
+     "where": "gurutva-purna.test.js:50",
+     "verbatim": "assert.ok(Math.abs(full.apogeeRatio - 1) < 0.004, `apogee ${full.apogeePerYuga}`);"
+    },
+    {
+     "claim": "The complete law's stored series carries the parallactic term (sin D) the tidal limit lacks, above 0.02°",
+     "where": "gurutva-purna.test.js:70",
+     "verbatim": "assert.ok(Math.abs(D.sin) > 0.02, `parallactic ${D.sin}°`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured",
+    "reading"
+   ],
+   "sourceFiles": [
+    "gurutva.js",
+    "gurutva.test.js",
+    "gurutva-purna.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Not claimed: which Moon is nearer the sky (§13.7). The complete tier borrows the law's own constants (GM, J2, lunar figure, ṅ, c, AU), not the text's. Syzygy values for 2.34-2.39 and 1.68 are a [reading]. The 2.2% excess in recovered ṅ is not separated; the 2PN sign is left to the owner."
+  },
+  {
+   "id": "gurutva-candra",
+   "title": "Amāvāsyā to the spanda on the 108 lattice: the Moon under the law",
+   "titleSa": "गुरुत्व-चन्द्र: स्पन्द पर अमावास्या",
+   "derives": "From the text's numbers — 1,577,917,828 civil days to the yuga; bhagaṇas of Moon 57,753,336, apogee 488,203, node 232,238; SS 1.57-58's epoch places — time and arc are one lattice of 328,050,000,000 spandas per ahorātra, whose integer cells include the 108 pādas. The end of amāvāsyā (SS 4.7) is the first spanda at which Sun and Moon are equal, certified to one spanda, where SS 4.8's iteration also lands. gurutva-candra.js adds to the text's mean Moon the terms Newton's law yields from its elements; gurutva-purna-candra.js the owner's complete law's. Both feed Panchanga.withPlaces and §14.4.",
+   "fromText": [
+    "SS yugaDays (lattice-invariants.test.js:215): 1,577,917,828 integer civil days = one mahāyuga",
+    "SS 1.11-1.12, 1.34-1.37 (design §14.1): sixty nāḍīs are one turn; days ÷ yuga-days = turns ÷ 1,582,237,828",
+    "SS bhagaṇa of the Moon (gurutva-candra.js RATES.text): 57,753,336 revolutions per yuga",
+    "SS bhagaṇa of the Moon's apogee, chandra mandocca (gurutva-candra.js RATES.text; lattice-invariants.test.js:209): 488,203 revolutions per yuga, anchored +90° at the Kali epoch",
+    "SS bhagaṇa of the node (gurutva-candra.js RATES.text): 232,238 revolutions per yuga",
+    "SS 1.57-1.58 (design §14.1): at the end of the Kṛta the Moon's apogee at Makara 0, its node at Tulā 0 — carried to the Kali epoch as apogee 90°, node 180°",
+    "SS 2.43 (design §14.5): the text's Moon has a single equation",
+    "SS 2.64-2.69 (design §14.1): nakṣatra 800′, tithi 720′; yoga, karaṇa",
+    "SS 4.7 (design §14.1): the end of amāvāsyā is Sun and Moon equal in sign, degree, minute and so on; of pūrṇimā, half a circle apart",
+    "SS 4.8 (design §14.1): reach it by repeated correction, with the node of that moment"
+   ],
+   "method": "Every step of the text's true place is rational, so Sun and Moon are exact fractions on the spanda lattice; a limb's end is the first spanda at which its argument reaches the cell edge, by BigInt bisection, certified one spanda either side. The gurutva tables are generated (scripts/derive-gurutva*.cjs) by fitting each law's Moon over 74.4 years to sine/cosine terms in the text's mean arguments.",
+   "figures": [
+    {
+     "claim": "One ahorātra is exactly 328,050,000,000 spandas, factoring as 2^7·3^8·5^8 (BigInt equality).",
+     "where": "lattice-invariants.test.js:23",
+     "verbatim": "test(\"ahorātra = 328,050,000,000 spandas = 2⁷·3⁸·5⁸ exactly\", () => {"
+    },
+    {
+     "claim": "One arcsecond is exactly 253,125 spandas (3^4·5^5), with zero remainder on dividing the day by 1,296,000.",
+     "where": "lattice-invariants.test.js:29",
+     "verbatim": "test(\"one arcsecond = 253,125 spandas = 3⁴·5⁵ with zero remainder\", () => {"
+    },
+    {
+     "claim": "One spanda is exactly 1/3,796,875 of a second, held as a rational num/den, not a float.",
+     "where": "lattice-invariants.test.js:35",
+     "verbatim": "test(\"spandaSeconds: one spanda = 1/3,796,875 s exactly (rational, not float)\", () => {"
+    },
+    {
+     "claim": "The float pin of one spanda is 263.374485 nanoseconds (the picosecond mislabel was fixed, AUDIT30 D5-08).",
+     "where": "lattice-invariants.test.js:43",
+     "verbatim": "assert.equal(s.approxNs, 263.374485);"
+    },
+    {
+     "claim": "Every graha's mean residue returns to its epoch value after one mahāyuga (SPD × 1,577,917,828 days), and after 7 and −1.",
+     "where": "lattice-invariants.test.js:53",
+     "verbatim": "assert.equal(M.meanRawExact(k, MAHAYUGA_SPANDAS), at0, `${k}: mahāyuga closure`);"
+    },
+    {
+     "claim": "Greenwich midnight of Kali day 0 is 69,062,270,625 spandas after Laṅkā's midnight (75.7885/360 day).",
+     "where": "lattice-invariants.test.js:117",
+     "verbatim": "assert.equal(M.jdToAharganaSpandas(588465.5), 69062270625n, \"Greenwich midnight of Kali day 0 is 75.7885/360 day after Laṅkā's\");"
+    },
+    {
+     "claim": "The Moon's apogee (chandra mandocca) bhagaṇa is 488,203 revolutions per mahāyuga, anchored +90° at the Kali epoch.",
+     "where": "lattice-invariants.test.js:213",
+     "verbatim": "assert.equal(M.SS.bhagana.chandraMandocca, 488203);"
+    },
+    {
+     "claim": "The served Moon apogee is a pure bhagaṇa residue, within one spanda, at 8 sampled instants across ±5 mahāyuga.",
+     "where": "lattice-invariants.test.js:239",
+     "verbatim": "assert.ok(d < SPANDA_DEG, `chandra mandocca is a pure residue at t=${t} (|Δ| = ${d}° = ${(d * 253125 * 3600).toFixed(3)} spandas)`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "gurutva-candra.js",
+    "gurutva-purna-candra.js",
+    "lattice-invariants.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§14, lines 563-619)"
+   ],
+   "caveats": "lattice-invariants.test.js tests the spanda lattice, not gurutva-candra.js: no test read asserts the 108 pāda cells, the 2026 amāvāsyā spandas or the −28 to +38 min gap to the complete law (design §14.4-14.5, [measured] there only). The spanda is the model's precision, not the sky's [unverified]."
+  },
+  {
+   "id": "integrators",
+   "title": "The integrators: DOP853 n-body, IAS15 and the 15th-order Gauss–Radau",
+   "titleSa": "गुरुत्व-पूर्ण गणकाः",
+   "derives": "Three integrators advance the owner's n-body law — eight blocks: Newtonian, EIH 1PN, 2PN + Lense–Thirring, Earth J2, 2.5PN, lunar J2m/C22m, tide T = −ṅa/3 — from starting states the text gives (the Sun's orbit; the planets from SS 1.30-1.32, 1.41-1.44, 2.35, 1.68-1.70) plus borrowed constants. DOP853 is the n-body engine; IAS15 the Gauss–Radau under test; radau.js the owner's 15th-order Gauss–Radau, nodes the roots of P₇+P₈, force a parameter. §13 runs the complete law 74.4 years and feeds the yuga revolutions of apogee and node (§13.5), the Moon's terms (§13.6) and the calendar (§13.7).",
+   "fromText": [
+    "SS 1.33: 488,203 revolutions of the Moon's apogee in a yuga (design doc §13.5)",
+    "SS 1.33: 232,238 revolutions of the Moon's node in a yuga (design doc §13.5)",
+    "SS 1.30-1.32, 1.41-1.44, 2.35, 1.68-1.70: the five planets' starting states, nodes westward, greatest latitudes read as inclinations (§13.4; the numbers are not restated there)",
+    "The text's lunar inclination 4°30′ (§13.5; verse not named there)"
+   ],
+   "method": "DOP853 test: circular Sun–Earth 2-body orbit at 1 AU in the CM frame, rtol 1e-6, maxStep 10 days, relativity off, run to half and one period and compared with ±1 AU. IAS15 test: an e = 0.2, a = 1 orbit about a unit mass run 100 orbits, energy before and after compared. radau.js: nodes by Newton on the Legendre recurrence, degree-7 acceleration polynomial, fixed-point b_k, ε = max|b₆|/max|a|.",
+   "figures": [
+    {
+     "claim": "The DOP853 n-body instantiates with 11 standard bodies (its name and GM lists both have length 11).",
+     "where": "dop853-nbody.test.js:7",
+     "verbatim": "assert.equal(Dop853.BODY_NAMES.length, 11);"
+    },
+    {
+     "claim": "After half a period the Earth–Sun relative x is within 1e-4 AU of −1 (circular 2-body orbit, rtol 1e-6, maxStep 10 days).",
+     "where": "dop853-nbody.test.js:43",
+     "verbatim": "assert.ok(Math.abs(relXMid - (-1.0)) < 1e-4, `Expected relX near -1.0, got ${relXMid}`);"
+    },
+    {
+     "claim": "After one full period (~365.256898 days, the test's comment) the Earth–Sun relative x returns within 1e-4 AU of +1.",
+     "where": "dop853-nbody.test.js:49",
+     "verbatim": "assert.ok(Math.abs(relXEnd - 1.0) < 1e-4, `Expected relX near 1.0, got ${relXEnd}`);"
+    },
+    {
+     "claim": "After one full period the Earth's y coordinate is within 1e-4 AU of zero.",
+     "where": "dop853-nbody.test.js:51",
+     "verbatim": "assert.ok(Math.abs(pEnd[1]) < 1e-4, `Expected y near 0, got ${pEnd[1]}`);"
+    },
+    {
+     "claim": "IAS15: over 100 orbits of an e = 0.2, a = 1 Kepler orbit the relative total-energy drift is below 1e-6 (the pass condition).",
+     "where": "ias15.test.js:34",
+     "verbatim": "console.log(\"\\n[PASS] IAS15 JS Energy Conservation Verified: Relative Drift < 10^-6\");"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured",
+    "reading"
+   ],
+   "sourceFiles": [
+    "dop853-nbody.test.js",
+    "ias15.test.js",
+    "radau.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The test files state no Sūrya-siddhānta numbers; fromText comes from §13 only. radau.js header read, its tests not. Open in §13.2: the 2PN sign differs between the two copies of the law (for the owner); the 2.2% excess in ṅ is not separated; which Moon is nearer the sky is not claimed (§7.16)."
+  },
+  {
+   "id": "pn2-schwarzschild",
+   "title": "The 2PN term and its sign, derived from the harmonic Schwarzschild metric",
+   "titleSa": "उत्तरन्यूटनीय द्वितीयपदचिह्नम्",
+   "derives": "The 2PN term of the engine's force law (dop853-nbody.js, block 3) is computed, not chosen. The only input is the Schwarzschild metric in harmonic coordinates, the gauge of the EIH 1PN block: g_tt = −(r−m)/(r+m), g_ij = (1+m/r)²δ_ij + ((r+m)/(r−m))(m²/r²)n_i n_j. The geodesic equation, with Christoffels taken numerically from that metric, gives the exact coordinate acceleration; its expansion in m/r gives A₂ = 9(m/r)² − 2(m/r)ṙ², B₂ = 2(m/r)ṙ, whose static part is −9m³/r⁴, an attraction. It replaces the old ±3(GM)²/(c⁴r⁴), which is not an acceleration, and feeds the force law and the regenerated corpus (§15.1).",
+   "fromText": [],
+   "method": "Christoffels by central differences (h = 1e-6·|x|) of the harmonic Schwarzschild metric; geodesic equation d²xⁱ/dt² = −Γⁱ_αβuᵅuᵝ + Γᵗ_αβuᵅuᵝvⁱ with u = (1, v); compared with the PN series at orders 0, 1, 2 for m/r = 0.02 down to 0.001 with radial and tangential velocity; a unit-scaling test with λ = AU in km; block 3 of dop853-nbody.js evaluated via evalRhs at m/r = 0.01 and 0.005.",
+   "figures": [
+    {
+     "claim": "The 1PN error against the exact geodesic falls by a factor between 3.5 and 4.5 when m/r halves, i.e. ∝ (m/r)², for m/r = 0.02, 0.01, 0.005",
+     "where": "pn2-schwarzschild.test.js:85",
+     "verbatim": "assert.ok(r1 > 3.5 && r1 < 4.5, `1PN error falls ×4 when m/r halves (got ${r1})`);"
+    },
+    {
+     "claim": "The 2PN error against the exact geodesic falls by a factor between 7 and 9 when m/r halves, i.e. ∝ (m/r)³, for m/r = 0.02, 0.01, 0.005",
+     "where": "pn2-schwarzschild.test.js:86",
+     "verbatim": "assert.ok(r2 > 7 && r2 < 9, `2PN error falls ×8 when m/r halves (got ${r2})`);"
+    },
+    {
+     "claim": "At each m/r tested the 2PN error is less than one twentieth of the 1PN error",
+     "where": "pn2-schwarzschild.test.js:87",
+     "verbatim": "assert.ok(errs[i][1] < errs[i][0] / 20, '2PN is much closer than 1PN');"
+    },
+    {
+     "claim": "At m/r = 0.005 the 2PN series differs from the exact geodesic by less than 3e-6 of the Newtonian acceleration",
+     "where": "pn2-schwarzschild.test.js:89",
+     "verbatim": "assert.ok(errs[2][1] < 3e-6, `2PN error at m/r = 0.005 is ${errs[2][1]}`);"
+    },
+    {
+     "claim": "For a body at rest, what Newton + 1PN leave is inward and within 8·(m/r) relatively of −9m³/r⁴, at m/r = 0.004, 0.002, 0.001",
+     "where": "pn2-schwarzschild.test.js:99",
+     "verbatim": "assert.ok(Math.abs(radial / expect - 1) < 8 * eps, `m/r ${eps}: residual ${radial} vs −9m³/r⁴ ${expect}`);"
+    },
+    {
+     "claim": "Changing the unit of length by λ = AU in km, the old 3(GM)²/(c⁴r⁴) scales as length⁻² and the derived 9(GM)³/(c⁴r⁴) as length¹, each exponent to 1e-9",
+     "where": "pn2-schwarzschild.test.js:110",
+     "verbatim": "assert.ok(Math.abs(power(old) + 2) < 1e-9, 'old term scales as length⁻²: not an acceleration');"
+    },
+    {
+     "claim": "Block 3 of dop853-nbody.js, evaluated through evalRhs, equals the derived 2PN term to 1e-9 relative at m/r = 0.01 and 0.005",
+     "where": "pn2-schwarzschild.test.js:129",
+     "verbatim": "assert.ok(norm(diff(lawTerm, term)) < 1e-9 * norm(term), `block 3 = the derived 2PN term (m/r ${eps})`);"
+    },
+    {
+     "claim": "The full force law differs from the exact geodesic by less than 1.5 × 2e-4 × (m/r ÷ 0.02)³ of the Newtonian acceleration at m/r = 0.01 and 0.005",
+     "where": "pn2-schwarzschild.test.js:130",
+     "verbatim": "assert.ok(norm(diff(law, exact)) / aN < 2e-4 * (eps / 0.02) ** 3 * 1.5, `law vs exact geodesic at m/r ${eps}`);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured"
+   ],
+   "sourceFiles": [
+    "pn2-schwarzschild.test.js",
+    "_public/pn2-schwarzschild.test.js (diffed only; identical to the root copy)",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§15.1, lines 620–654)"
+   ],
+   "caveats": "No text verse enters: the metric is the only input, so fromText is empty. Test-body limit about one static mass; the Sun's Lense–Thirring (~1e-15 of a_N) is not separated out. The 2.1e-6 figure, the spanda shifts (0.022/0.042) and ṅ −26.418→−26.426″/cy² are stated in §15.1 only, not asserted by the tests."
+  },
+  {
+   "id": "lunar-euler-libration",
+   "title": "The Moon's physical libration by Euler's equations",
+   "titleSa": "चन्द्र-भौतिक-दोलन",
+   "derives": "From the Moon's inertia ratios β=(C−A)/B=6.315e-4, γ=(B−A)/C=2.278e-4, α=4.037e-4, the polar moment C=0.392·M·R² (M=7.342e22 kg, R=1737.4 km), a mean spin of 2π/27.321661 rad/day, and Earth and Sun positions with their GM, the module integrates Euler's rigid-body equations with quaternion kinematics under the gravitational torques of Earth and Sun on the triaxial Moon, giving the physical librations τ (longitude), ρ (latitude), σ (node) in arcseconds and the PA→ME rotation matrix. No text verse is its starting point; no page loads it yet (END-TO-END-REVIEW §4.2).",
+   "fromText": [],
+   "method": "RK4 at 0.05-day steps advances ω by Euler's equations (torques from Earth and Sun on the A,B,C tensor, positions turned into the body frame by the quaternion) and q by q̇=½q⊗ω, renormalising q each step; τ, ρ, σ are read from q against the mean spin angle; R_PA2ME=R_z(−τ)·R_x(−ρ)·R_z(−σ). The test drives it with circular Earth and Sun orbits for 30 days and checks R·Rᵀ=I.",
+   "figures": [
+    {
+     "claim": "β = (C−A)/B is exported as a positive number; the module sets it to 6.315e-4",
+     "where": "lunar-euler-libration.test.js:9",
+     "verbatim": "assert.ok(BETA_LUNAR > 0);"
+    },
+    {
+     "claim": "Seven evaluation epochs (days 0, 5, 10, 15, 20, 25, 30) each return a libration state",
+     "where": "lunar-euler-libration.test.js:16",
+     "verbatim": "assert.equal(results.length, 7);"
+    },
+    {
+     "claim": "At day 0 the longitude libration τ is below 1 arcsecond in magnitude",
+     "where": "lunar-euler-libration.test.js:17",
+     "verbatim": "assert.ok(Math.abs(results[0].tauArcsec) < 1.0);"
+    },
+    {
+     "claim": "After 30 days of RK4 integration τ is still a number (not NaN): the integration did not blow up",
+     "where": "lunar-euler-libration.test.js:18",
+     "verbatim": "assert.ok(!Number.isNaN(results[6].tauArcsec));"
+    },
+    {
+     "claim": "For τ, ρ, σ = 0.05, −0.02, 0.01 rad, every element of R_PA2ME·R_ME2PA differs from the identity by less than 1e-12",
+     "where": "lunar-euler-libration.test.js:31",
+     "verbatim": "assert.ok(Math.abs(dot - expected) < 1e-12, `Matrix orthogonality failed at (${i},${j}): dot=${dot}`);"
+    }
+   ],
+   "tags": [],
+   "sourceFiles": [
+    "lunar-euler-libration.test.js",
+    "lunar-euler-libration.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md",
+    "END-TO-END-REVIEW-2026-10-09.md"
+   ],
+   "caveats": "No verse or text number underlies it; no test compares τ, ρ, σ with any external libration series, only stability and frame orthogonality are checked; the files carry none of the ledger's tags; the design doc §13–§15 has no section on it; its inertia constants are stated, not derived."
+  },
+  {
+   "id": "eop-first-principles",
+   "title": "Earth orientation from first principles (ERA, polar motion, ΔUT1, CIP)",
+   "titleSa": "भूभ्रमण-अयनचलन (मूलतः)",
+   "derives": "Earth orientation in closed form, no tables, from modern (IAU-style) constants typed in the module — not from any Sūrya-Siddhānta verse: Earth Rotation Angle = 0.7790572732640 + 1.00273781191135448·du turns; polar motion = 433-day Chandler wobble (150 mas) + 365.25-day annual term (100 mas); ΔUT1 quadratic from a tidal LOD rate of 1.7e-3 s per 36525 days, LOD = −dΔUT1/dt; CIP X, Y from a precession polynomial plus Ω and 2L☉ nutation terms ('based on IAU 2006/2000A'), s ≈ −XY/2; M(ITRF→GCRS) = Q(X,Y,s)·R(θ)·W(xp,yp). Feeds no page or tier; the dṛk tier has its own Earth orientation.",
+   "fromText": [],
+   "method": "Closed-form synthesis: ERA linear in UT1 days from J2000; polar motion as two fixed-amplitude sinusoids (433 d, 365.25 d); ΔUT1 = −½·(1.7e-3/36525)·days², LOD = −dΔUT1/dt; CIP X, Y as a cubic in Julian centuries plus nutation in Ω and 2L☉; W(xp,yp), R(θ), Q(X,Y,s) multiplied into one 3×3 matrix and its transpose. One test asserts loose bounds and M·Mᵀ = I to 1e-12; no referee comparison.",
+   "figures": [
+    {
+     "claim": "Earth Rotation Angle at J2000.0 is within 0.1 rad of 4.89496 rad",
+     "where": "eop-first-principles.test.js:18",
+     "verbatim": "assert.ok(Math.abs(era - 4.89496) < 0.1);"
+    },
+    {
+     "claim": "Polar motion 1000 days after J2000 stays under 300 mas in both xp and yp",
+     "where": "eop-first-principles.test.js:21-22",
+     "verbatim": "assert.ok(Math.abs(pm.xpMas) < 300.0); assert.ok(Math.abs(pm.ypMas) < 300.0);"
+    },
+    {
+     "claim": "ΔUT1 one Julian century (36525 days) after J2000 is negative: the secular tidal deceleration",
+     "where": "eop-first-principles.test.js:25",
+     "verbatim": "assert.ok(dut1 < 0.0); // Secular deceleration"
+    },
+    {
+     "claim": "Length-of-day anomaly 1000 days after J2000 is positive",
+     "where": "eop-first-principles.test.js:28",
+     "verbatim": "assert.ok(lod > 0.0); // positive LOD anomaly"
+    },
+    {
+     "claim": "CIP coordinates X and Y 1000 days after J2000 are each under 1e-3 rad in magnitude",
+     "where": "eop-first-principles.test.js:31-32",
+     "verbatim": "assert.ok(Math.abs(cip.X) < 1.0e-3); assert.ok(Math.abs(cip.Y) < 1.0e-3);"
+    },
+    {
+     "claim": "ITRF→GCRS matrix times its transpose equals the identity to 1e-12 at J2000 + 500 days",
+     "where": "eop-first-principles.test.js:45",
+     "verbatim": "assert.ok(Math.abs(dot - expected) < 1e-12, `EOP matrix orthogonality failed at (${i},${j}): dot=${dot}`);"
+    }
+   ],
+   "tags": [
+    "measured",
+    "standard",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "eop-first-principles.test.js",
+    "eop-first-principles.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md",
+    "END-TO-END-REVIEW-2026-10-09.md"
+   ],
+   "caveats": "No comparison with IERS/SOFA values; the suite asserts only loose bounds and orthogonality. Starts from no SS verse. END-TO-END-REVIEW-2026-10-09.md §4.2 records 'CIP off by 7.5″: not usable, say so'; no test in the repo reproduces that figure. Loaded by no page; the files carry no [tags]."
+  },
+  {
+   "id": "variational-stm-solver",
+   "title": "Variational state-transition matrix solver for N-body fitting",
+   "titleSa": "स्थिति-संक्रमण-आव्यूह (गुरुत्व-विचलन)",
+   "derives": "Along an N-body trajectory the solver integrates, by RK4, the 6N×6N state-transition matrix Φ(t,t0) = ∂Y(t)/∂Y(t0) together with the state, using the exact analytical Jacobian of Newtonian point-mass gravity (the pairwise tidal tensor ∂a_i/∂r_j, with zero-mass tracer bodies guarded). Φ is the sensitivity of later positions and velocities to the starting state, the quantity a fit needs to correct initial conditions from residuals. It starts from no verse or number of a text, and feeds nothing yet: the end-to-end review lists it among the research modules that are tested but loaded by no page.",
+   "fromText": [],
+   "method": "Pure JavaScript, no dependencies. computeGravityJacobian builds the 3N×3N ∂a/∂r from pairwise tidal tensors, each from its own gm so a zero-mass tracer gives no NaN. evalVariationalRhs returns dP/dt=V, dV/dt=A, dΦ/dt=J·Φ. propagateSTM steps Y and Φ by fixed-step RK4 (dt = 0.1 day) from Φ(0)=I to each requested day, returning pos, vel, Φ and its Frobenius norm per sample.",
+   "figures": [
+    {
+     "claim": "The gravity Jacobian for two bodies comes back with 36 entries, i.e. the 6 × 6 matrix ∂a/∂r for 3N = 6 coordinates.",
+     "where": "variational-stm-solver.test.js:12",
+     "verbatim": "assert.equal(da_dp.length, 36);"
+    },
+    {
+     "claim": "Propagating two bodies (second at distance 1.0, speed 0.0172) to the sample days 0, 5 and 10 returns three samples, one per day.",
+     "where": "variational-stm-solver.test.js:18",
+     "verbatim": "assert.equal(res.length, 3);"
+    },
+    {
+     "claim": "At the last sample (day 10) the Frobenius norm of the state-transition matrix Φ exceeds 1.0: Φ has grown from the identity.",
+     "where": "variational-stm-solver.test.js:19",
+     "verbatim": "assert.ok(res[2].phiNorm > 1.0);"
+    }
+   ],
+   "tags": [
+    "measured"
+   ],
+   "sourceFiles": [
+    "variational-stm-solver.test.js",
+    "variational-stm-solver.js",
+    "_public/variational-stm-solver.js and _public/variational-stm-solver.test.js (diffed against the root copies: identical)",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§13-§15 headings grepped; §13 read in full; no section on this solver)",
+    "END-TO-END-REVIEW-2026-10-09.md (§4.2 and the module table, lines 51-60 and 89-96)",
+    "scripts/test-all.cjs (lines 8-12, the test list)"
+   ],
+   "caveats": "No text source, no design-doc section (§13-§15 do not mention it) and no tag in the files. The tests check only array sizes and that ‖Φ‖ grows past 1.0: no accuracy against a reference, no finite-difference check of the Jacobian. Newtonian only, fixed RK4 step. Required by no page or module."
+  },
+  {
+   "id": "metric-time-integrator",
+   "title": "Metric time: TCB−TT and TDB−TT by integrating Earth's proper-time rate",
+   "titleSa": "गुरुत्व-कालविलम्ब समाकलक",
+   "derives": "From Earth's heliocentric position and velocity along its trajectory and the GM of the attracting bodies, the module forms the metric clock-rate d(TCB)/dt − 1 = −U/c² − v²/(2c²), integrates it by the trapezoidal rule from Δτ(t₀) ≡ 0 to give TCB−TT in seconds, and subtracts L_B·t to give TDB−TT. It starts from the IAU constants written in the module (c = 299792458 m/s, AU = 149597870.700 km, L_B = 1.550519768e-8), not from any siddhānta verse. It feeds no page: the end-to-end review lists it among the tested research modules awaiting the गणित-शाला page.",
+   "fromText": [
+    "No siddhānta verse is cited; the derivation starts from constants in metric-time-integrator.js",
+    "metric-time-integrator.js:15: L_B = 1.550519768e-8",
+    "metric-time-integrator.js:12: c = 299792458.0 m/s",
+    "metric-time-integrator.js:10: 1 AU = 149597870.700 km",
+    "metric-time-integrator.js:7: d(TCB)/dt = 1 − U(r_Earth(t))/c² − v_Earth(t)²/(2c²)"
+   ],
+   "method": "computeMetricDilationRate sums GM/r over bodies with r > 0, GM > 0 and returns −(U/c²) − v²/(2c²) with c in AU/day. integrateProperTime scales by 86400 s, accumulates by the trapezoidal rule at step evalDays[1]−evalDays[0] (TCB−TT), then TDB−TT = TCB−TT − L_B·t·86400. The test holds Earth at 1 AU, v = 0.0172 AU/day, GM☉ = 0.0002959122082855911, at days 0, 10, 20, 30.",
+   "figures": [
+    {
+     "claim": "The IAU rate constant L_B exported by the module is a positive number",
+     "where": "metric-time-integrator.test.js:9",
+     "verbatim": "assert.ok(L_B > 0);"
+    },
+    {
+     "claim": "For Earth at 1 AU moving 0.0172 AU/day about the Sun, the metric clock-rate offset is negative (the clock runs slow)",
+     "where": "metric-time-integrator.test.js:17",
+     "verbatim": "assert.ok(rate < 0); // Gravitational time dilation reduces clock rate relative to infinity"
+    },
+    {
+     "claim": "Integrating over four epochs (days 0, 10, 20, 30) returns four TCB−TT values",
+     "where": "metric-time-integrator.test.js:25",
+     "verbatim": "assert.equal(res.tcbMinusTtSec.length, 4);"
+    },
+    {
+     "claim": "The same call returns four TDB−TT values",
+     "where": "metric-time-integrator.test.js:26",
+     "verbatim": "assert.equal(res.tdbMinusTtSec.length, 4);"
+    }
+   ],
+   "tags": [
+    "standard",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "/home/user/bharat-ephemeris-offline/metric-time-integrator.test.js",
+    "/home/user/bharat-ephemeris-offline/metric-time-integrator.js",
+    "/home/user/bharat-ephemeris-offline/VEDHA-YANTRA-DESIGN-2026-10-07.md",
+    "/home/user/bharat-ephemeris-offline/END-TO-END-REVIEW-2026-10-09.md"
+   ],
+   "caveats": "The test asserts only a sign and array lengths: no numeric TCB−TT or TDB−TT value is measured or compared with a reference series. Uniform-step trapezoid assumed. No design-document section (§13–§15 never mention it); no siddhānta verse. Loaded by no page."
+  },
+  {
+   "id": "sovereign-master-physics",
+   "title": "Sovereign master physics: four added force and deflection terms, sign-checked",
+   "titleSa": "सार्वभौम मुख्य-भौतिकी",
+   "derives": "Not a derivation from a text. The module ('Master Physics Engine v6.0') adds four standalone terms from modern constants it states: a Kuiper-belt disk pull (0.02 Earth masses, 30–50 AU, three radial regimes), a Yarkovsky transverse recoil on an asteroid, an 11-year solar-cycle modulation of the Sun's J2 (base 2.2e-7, relative amplitude 0.001), and a light-deflection angle 4GM/(c²b) + (15π/4)(GM/(c²b))². Nothing composes them; only the test and scripts/test-all.cjs reference the module, so it feeds nothing served. END-TO-END-REVIEW-2026-10-09 lists it as 'Research (tested, no page)'.",
+   "fromText": [],
+   "method": "One test; each function is called once with fixed inputs and only a sign or inequality is checked: belt constant > 0; at 35 AU on the x-axis the belt pull's x-component < 0 (toward the Sun); at 2.5 AU, radius 10 km, the Yarkovsky y-component > 0; J2 at day 0 ≠ J2 at day 2008.875 ('half cycle'); a ray along x past a point 0.005 off-axis is bent with y-component > 0. No magnitude is checked.",
+   "figures": [
+    {
+     "claim": "The Kuiper-belt gravitational parameter is positive (0.02 Earth masses in the module); only its sign is tested.",
+     "where": "sovereign-master-physics.test.js:14",
+     "verbatim": "assert.ok(GM_KUIPER_BELT > 0);"
+    },
+    {
+     "claim": "A body at 35 AU on the x-axis (inside the 30–50 AU belt) is pulled toward the Sun: x-component negative; no magnitude checked.",
+     "where": "sovereign-master-physics.test.js:17",
+     "verbatim": "assert.ok(accKbo[0] < 0); // Attractive force toward Sun"
+    },
+    {
+     "claim": "An asteroid at 2.5 AU, radius 10 km, gets a Yarkovsky recoil with positive y-component (transverse); no magnitude checked.",
+     "where": "sovereign-master-physics.test.js:20",
+     "verbatim": "assert.ok(accYark[1] > 0); // Transverse recoil acceleration"
+    },
+    {
+     "claim": "Solar-cycle J2 at day 0 differs from J2 at day 2008.875 (the file's 'half cycle'); the size of the difference is not checked.",
+     "where": "sovereign-master-physics.test.js:24",
+     "verbatim": "assert.notEqual(j2_0, j2_half);"
+    },
+    {
+     "claim": "Ray along x, target 0.005 (AU, the module's unit) off the Sun's line: the deflection's y-component is positive; the angle's size is not checked.",
+     "where": "sovereign-master-physics.test.js:27",
+     "verbatim": "assert.ok(defl[1] > 0);"
+    }
+   ],
+   "tags": [
+    "reading",
+    "standard",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "sovereign-master-physics.test.js",
+    "sovereign-master-physics.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§13–§15, lines 491–770; tag legend lines 8–16; §7.19 line 386; lines 1585–1600)",
+    "END-TO-END-REVIEW-2026-10-09.md (lines 50–58, 85–100)",
+    "AI_Archive_2026_09_16/antigravity_outputs/antigravity_log.md (lines 2225–2242, 3316–3352)"
+   ],
+   "caveats": "No text is used (fromText empty); the tests check signs only, no figure is measured. Design §13–15 concern dop853-nbody/gurutva-purna and the 2PN force sign, not this file (its 2PN is a deflection angle). The header's plasma-dispersion delay is not implemented. Agent-written, 2026-09-16 archive."
+  },
+  {
+   "id": "candravakya",
+   "title": "Candravākya: the Moon's 248 vākyas regenerated from a canon's integers",
+   "titleSa": "चन्द्रवाक्य",
+   "derives": "From a canon's integers — Moon and apogee revolutions per yuga and the yuga's civil days (Āryabhaṭīya Gītikā 3; SS 1.33, 1.37; JM pp.11, 35) — and its manda equation (SS 2.29-2.45) on a sine (SS table 2.17-2.22 or Mādhava's polynomial), the true Moon's advance after n days from the apogee is computed exactly; V(1)…V(248) are the candravākyas, rounded to the second (Mādhava) or minute (Vararuci), written as Kaṭapayādi words. Closure of 248/3031/12,372 days is measured by the canon; vakyaMoon rebuilds the Moon on a Kali day from khaṇḍa, cycle dhruvas and vākya, against the direct sphuṭa.",
+   "fromText": [
+    "Āryabhaṭīya Gītikā 3: Moon 57,753,336 revolutions in 1,577,917,500 civil days",
+    "Āryabhaṭīya apogee: 488,219 revolutions, certified only through Parameśvara's epoch (parahita-madhyama.js), not a printed Gītikā",
+    "SS 1.37: 1,577,917,828 civil days",
+    "SS 1.33: Moon 57,753,336 revolutions, apogee 488,203",
+    "SS 1.45-1.47: 452¾ yugas gone at the Kali start",
+    "SS 2.34: epicycle 32° at the even ends, 31°40′ at the odd; SS 2.38: varying with the R-sine",
+    "SS 2.17-2.22: the 24 R-sines on R = 3438; SS 2.31-2.33: linear interpolation",
+    "SS 2.29-2.45: manda-phala = arc(R-sine(bhuja of the kendra) × epicycle ÷ 360), added in the kendra's first half-circle, subtracted in the second",
+    "Jyotirmīmāṃsā pp.11, 35: the Śakābda-saṃskāra and Parameśvara's 1/5 (parahita canon)",
+    "Mādhava's sine polynomial on R = 3437′44″48‴ (spanda-ganita.js; coefficients decoded in katapayadi.test.js [MJ])",
+    "Epicycle 31.5/360 at both ends for Āryabhaṭa [unverified: attributed by the research, design doc §8; no local edition gives it]"
+   ],
+   "method": "Start at anomaly 0 (mean Moon at apogee). V(n) = m·n + manda-phala(kendra = −a·n) mod 360°, m the mean daily motion, a the anomalistic (Moon − apogee); phala = arc(R-sine(bhuja) × epicycle ÷ 360), signed by the kendra's half-circle (SS 2.45). Exact BigInt rationals; Mādhava's arc is the first arc-spanda (1/15,187,500′) whose sine reaches it. Round, split to rāśi/°/′/″, encode via katapayadi.js.",
+   "figures": [
+    {
+     "claim": "Default model (Āryabhaṭa integers, Mādhava sine) gives day 1 as 12°03′ and 12°02′35″: the Vararuci and Mādhava first vākyas exactly",
+     "where": "candravakya.test.js:81",
+     "verbatim": "'default/Vararuci: 12°03′ 0′', 'default/Mādhava: 12°02′35″ 0″',"
+    },
+    {
+     "claim": "The default model's exact day-1 value lies 0.28″ below Mādhava's 12°02′35″",
+     "where": "candravakya.test.js:86",
+     "verbatim": "assert.equal(record[1].exactDiffArcsec, '-0.28');           // the default's exact day-1 value lies 0.28″ below 12°02′35″"
+    },
+    {
+     "claim": "The Sūrya-Siddhānta canon gives day 1 as 12°01′41″, 54″ short of Mādhava's value and 1′ short of Vararuci's",
+     "where": "candravakya.test.js:84",
+     "verbatim": "'surya/Vararuci: 12°02′ -1′', 'surya/Mādhava: 12°01′41″ -54″',"
+    },
+    {
+     "claim": "Nine of Āryabhaṭa's anomalistic months come to 247.99 days, so 248 days nearly close the anomaly",
+     "where": "candravakya.test.js:175",
+     "verbatim": "assert.equal((9 * c248.monthDays).toFixed(2), '247.99');                                // design doc §8 [theorem]"
+    },
+    {
+     "claim": "After 248 days the anomaly is 6.728′ past its start by Āryabhaṭa's integers (491,516/1,577,917,500 of a revolution)",
+     "where": "candravakya.test.js:176",
+     "verbatim": "assert.equal(c248.residualArcmin.toFixed(3), '6.728');                                 // 491,516/1,577,917,500 rev"
+    },
+    {
+     "claim": "The 12,372-day cycle leaves −12.730′ of anomaly by Āryabhaṭa's integers",
+     "where": "candravakya.test.js:180",
+     "verbatim": "assert.equal(c12372.residualArcmin.toFixed(3), '-12.730');"
+    },
+    {
+     "claim": "Over the first 248 days from the khaṇḍa the vākya Moon differs from the direct true Moon by at most 0.33′",
+     "where": "candravakya.test.js:232",
+     "verbatim": "assert.equal(first.toFixed(2), '0.33');"
+    },
+    {
+     "claim": "Over two great cycles (24,744 days, every 7th day) the vākya method errs at most 13.86′ (day +3017), rms 3.62′",
+     "where": "candravakya.test.js:233",
+     "verbatim": "assert.equal(full.max.toFixed(2), '13.86'); assert.equal(full.at, 3017); assert.equal(full.rms.toFixed(2), '3.62');"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "reading",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "candravakya.js",
+    "candravakya.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "The first vākyas 12°03′/12°02′35″ and the 248, 3031, 12,372-day cycles are known only as web [snippet]s; nothing is fitted to them. Āryabhaṭa's 31.5/360 epicycle is unverified in print. The generated words are digit-encodings, not the traditional sentences; sunrise reckoning is left open."
+  },
+  {
+   "id": "parahita-madhyama",
+   "title": "Parahita madhyama: Āryabhaṭa's integers, Śakābda-saṃskāra, Parameśvara's epoch",
+   "titleSa": "परहित-मध्यम: शकाब्द-संस्कार",
+   "derives": "From Āryabhaṭīya Gītikāpāda 3 (4,320,000 Sun and 57,753,336 Moon revolutions, 1,582,237,500 rotations) the civil-day count 1,577,917,500 follows as a theorem; apogee 488,219 and node 232,226 are from the standard editions. Mean places are exact residues on the civil-day wheel (SS 14.19). The Śakābda-saṃskāra (JM p.11: Śaka year −444, ×9/65/13 ÷85/134/32 minutes, subtracted from Moon, apogee, node) and Parameśvara's fractions (JM p.35: Moon less 1/5, node less 1/12) reproduce his four stated values at ahargaṇa 16,51,700 to the minute. Feeds the mean-syzygy gate on the JM eclipse corpus.",
+   "fromText": [
+    "Āryabhaṭīya Gītikāpāda 3: 4,320,000 Sun revolutions in a yuga (khyughṛ)",
+    "Āryabhaṭīya Gītikāpāda 3: 57,753,336 Moon revolutions in a yuga (cayagiyiṅśuchlṛ)",
+    "Āryabhaṭīya Gītikāpāda 3: 1,582,237,500 rotations in a yuga (ṅiśibuṇḷṣkhṛ)",
+    "Āryabhaṭīya Gītikāpāda 3 (standard editions only, no local edition): 488,219 apogee revolutions, 232,226 node revolutions (retrograde)",
+    "Jyotirmīmāṃsā p.11, Śakābda-saṃskāra verse: vāgbhāva = 444; dhana, śata, laya = 9, 65, 13; manda, vailakṣya, rāga = 85, 134, 32 (minutes, subtracted from Moon, apogee, node)",
+    "Jyotirmīmāṃsā p.11: planets' multipliers śobhā, nīrūḍha, saṃvid, gaṇaka, nara = 45, 420, 47, 153, 20; divisor māgara = 235",
+    "Jyotirmīmāṃsā p.35: Parameśvara's fractions — the Moon's minutes less one fifth, the node's less one twelfth, the apogee's whole",
+    "Jyotirmīmāṃsā p.34 vv.87-92, p.35: Parameśvara's epoch at ahargaṇa 16,51,700; stated Sun Meṣa 0°15′, Moon Kumbha 4°6′, apogee Karkaṭa 9°57′, node Siṃha 23°55′ (design §3.2)",
+    "Haridatta's Parahita cycle: dhījagannūpura = 210,389 days = 576 years; 7500 such cycles are one yuga",
+    "SS 14.19: mean motions are counted by the civil day"
+   ],
+   "method": "Exact BigInt rational arithmetic on the wheel ℤ/(1,577,917,500 days × 328,050,000,000 spandas); no float on the path, no modern source. Kali start at ¾ yuga. Śakābda minutes from n = Kali years − 3179 − 444, scaled by Parameśvara's fractions, subtracted. Tests decode every Kaṭapayādi word, compare with the corpus, and run negative controls (no saṃskāra, no fractions, one integer ±1).",
+   "figures": [
+    {
+     "claim": "Civil days in a yuga are rotations minus Sun revolutions: 1,582,237,500 − 4,320,000 = 1,577,917,500 (the module's YUGA_DAYS)",
+     "where": "parahita-madhyama.test.js:23",
+     "verbatim": "assert.equal(1582237500n - 4320000n, P.YUGA_DAYS);"
+    },
+    {
+     "claim": "Haridatta's cycle word dhījagannūpura decodes to 210,389 days (576 years); 7500 such cycles make the yuga exactly",
+     "where": "parahita-madhyama.test.js:26",
+     "verbatim": "assert.equal(210389n * 7500n, P.YUGA_DAYS);"
+    },
+    {
+     "claim": "The Kali start lies at ¾ of the yuga: 1,183,438,125 days elapsed, a whole number of days",
+     "where": "parahita-madhyama.test.js:27",
+     "verbatim": "assert.equal(KALI_START(), 1183438125n);                           // ¾ of the yuga, an integer number of days"
+    },
+    {
+     "claim": "Moon's Śakābda rate is 16.941 revolutions a yuga (200 × 9/85 × 4/5); apogee 97.015 and node 74.479 (lines 63–64); none is whole",
+     "where": "parahita-madhyama.test.js:62",
+     "verbatim": "assert.equal(f(P.sakabdaRevPerYuga('moon')).toFixed(3), '16.941');      // 200 × 9/85 × 4/5"
+    },
+    {
+     "claim": "At Parameśvara's epoch the Śakābda year count n lies between 899 and 899.01 (n = 899.0007: Śaka 1343 elapsed, the Meṣa saṅkrānti)",
+     "where": "parahita-madhyama.test.js:96",
+     "verbatim": "Number(P.sakabdaYears(AT).den) < 899.01, true, 'Śaka 1343 elapsed: n = 899.0007 (his epoch is the Meṣa saṅkrānti)');"
+    },
+    {
+     "claim": "At ahargaṇa 16,51,700 all four computed places round to Parameśvara's stated minute; worst difference < 0.5′ (line 103)",
+     "where": "parahita-madhyama.test.js:101",
+     "verbatim": "assert.equal(Math.round(got), stated[b], `${b}: computed ${got.toFixed(2)}′ vs stated ${stated[b]}′`);"
+    },
+    {
+     "claim": "Without Parameśvara's 1/5 the full Parahita minutes miss the Moon by ~19′ (>15′ asserted); without the 1/12 the node by ~30′ (line 112)",
+     "where": "parahita-madhyama.test.js:111",
+     "verbatim": "assert.ok(Math.abs(minutesOf('moon', { parameshvara: false }) - stated.moon) > 15, 'the full Parahita minutes miss the Moon by ~19′ — the 1/5 is needed');"
+    },
+    {
+     "claim": "Six eclipse records lie beyond the 0.588-day epicycle bound from the mean syzygy; the largest offset is SDip-82 at 1.834 d (line 134)",
+     "where": "parahita-madhyama.test.js:145",
+     "verbatim": "assert.equal(offs.filter(([, d]) => Math.abs(d) > bound).length, 6);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured"
+   ],
+   "sourceFiles": [
+    "parahita-madhyama.js",
+    "parahita-madhyama.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§3.2)"
+   ],
+   "caveats": "Shows how Parameśvara's numbers were built, not that they match the sky. Apogee 488,219 and node 232,226 are in no local edition; certified only by the epoch test. Planets are not built. Per-body differences (0.42′, 0.29′, 0.16′, 0.43′) are in design §3.2, not asserted by the test."
+  },
+  {
+   "id": "parameshvara-samskara",
+   "title": "Parameśvara's saṃskāra: Moon and node fitted from his recorded eclipses",
+   "titleSa": "परमेश्वर-संस्कार",
+   "derives": "From the dated eclipses of Parameśvara and Nīlakaṇṭha in the Jyotirmīmāṃsā glosses (corpus/jyotirmimamsa/eclipses.json, readings.json) — six timed solar contacts read through the text's śaṅku-shadow clock (SS 3.37-3.39) and sunset, plus twelve seen/not-seen rows on SS 6.13's limit — the robust saṃskāra (samskara.js) fits the Sūrya-Siddhānta's moon.epoch and node.epoch at Kali 16,52,000 (1422-01-23 Julian), the Sun held. scripts/parampara-samskara.cjs writes corpus/parampara/samskara.json; parampara.js samskaraParameshvara() serves it as the default text-tier choice ss-tier.js applies.",
+   "fromText": [
+    "JM p.34: Parameśvara's mean places at Kali 16,51,700 — Sun 0°15′, Moon 10s 4°6′, node 4s 23°55′",
+    "JM p.36: the village's palabhā 'duṣkarā' 2;18 and deśāntara 'nakha' 20 vināḍī (2° west): 18 yojanas on the parallel of akṣajyā 647, circumference 3299 yojanas",
+    "SS 3.37-3.39: the śaṅku's shadow clock, through which the timed readings become contact times",
+    "SS 6.13: the visible-eclipse limit (a twelfth of the Moon; three minutes of the Sun) for the seen/not-seen rows",
+    "SS 4.11 with 5.12: the eclipse-possible inequality",
+    "Readings (eclipses.json glosses): a shadow 'of n padas' = n × 12 ÷ 7 aṅgula of the 12-aṅgula śaṅku [unverified: a man = 7 padas]",
+    "Parameśvara's ayanāṃśa: 15° complete in Kali 4536 (PAR-ayanamsha-4536); Nīlakaṇṭha's 14°26′ at Kali day 16,43,524"
+   ],
+   "method": "Each reading's shadow (n padas = n×12÷7 aṅgula of the 12-aṅgula śaṅku) or sunset is turned into a contact time at the village (palabhā 2;18, 2° west); samskara.js's robust least squares fits moon.epoch and node.epoch, Sun held, with a wild record set aside and named; 6.5 and 7.5 padas as sensitivity; each timed eclipse held out whole and predicted by the rest (leave-one-out).",
+   "figures": [
+    {
+     "claim": "Moon's mean place minus the text's at Kali 16,52,000: −8.37 ± 1.04′, pinned and re-run byte for byte",
+     "where": "parampara.test.js:365",
+     "verbatim": "assert.equal(s.moonArcmin, -8.37); assert.equal(s.sigma.moon, 1.04);"
+    },
+    {
+     "claim": "Node (Rāhu) minus the text's at the same epoch: −73.54 ± 6.72′",
+     "where": "parampara.test.js:366",
+     "verbatim": "assert.equal(s.nodeArcmin, -73.54); assert.equal(s.sigma.node, 6.72);"
+    },
+    {
+     "claim": "The robust fit sets aside one timed record, SDip-81, at 4.33σ",
+     "where": "parampara.test.js:367",
+     "verbatim": "assert.deepEqual(s.setAside, [{ id: 'SDip-81-timed', sigma: 4.33 }]);"
+    },
+    {
+     "claim": "Sensitivity to a man's height: 7 padas −8.37/−73.54′; 6.5 padas −6.78/−76.52′; 7.5 padas −10.65/−70.78′ (Moon/node)",
+     "where": "parampara.test.js:369",
+     "verbatim": "assert.deepEqual(s.sensitivity.map((x) => [x.padas, x.moonArcmin, x.nodeArcmin]), [[7, -8.37, -73.54], [6.5, -6.78, -76.52], [7.5, -10.65, -70.78]]);"
+    },
+    {
+     "claim": "Leave-one-out: mean |text − record| falls from 1.08 to 0.67 ghaṭikā when each timed eclipse is predicted by the rest",
+     "where": "parampara.test.js:374",
+     "verbatim": "assert.equal(s.leaveOneOut.meanTextGhati, 1.08); assert.equal(s.leaveOneOut.meanCorrectedGhati, 0.67);"
+    },
+    {
+     "claim": "5 of the 6 held-out contacts improve on the plain text",
+     "where": "parampara.test.js:376",
+     "verbatim": "assert.equal(s.leaveOneOut.improved, 5); assert.equal(s.leaveOneOut.n, 6);"
+    },
+    {
+     "claim": "Parameśvara's published epoch (JM p.34) differs from the text by elongation −8.0′ and Moon − node +61.3′, within 0.1′",
+     "where": "parampara.test.js:40",
+     "verbatim": "assert.ok(Math.abs(elong + 8.0) < 0.1 && Math.abs(argLat - 61.3) < 0.1, `Parameśvara: elongation ${elong.toFixed(2)}′, Moon − node ${argLat.toFixed(2)}′`);"
+    },
+    {
+     "claim": "The fitted Moon correction agrees with Parameśvara's own elongation within 2σ",
+     "where": "parampara.test.js:44",
+     "verbatim": "assert.ok(Math.abs(mo.delta - elong) < 2 * mo.sigma, `elongation: fit ${mo.delta} ± ${mo.sigma}′, Parameśvara ${elong.toFixed(1)}′`);"
+    }
+   ],
+   "tags": [
+    "paramparā",
+    "measured",
+    "text",
+    "reading",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "samskara.test.js",
+    "parampara.test.js",
+    "corpus/parampara/README.md",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "A check of the method and the reading of the records, not a measurement of today's sky: the correction belongs to the 1400s and carries no rate. A man = 7 padas is an unverified convention (6.5/7.5 reported); forenoon and sunrise day-origin are readings; two seen/not-seen rows stay violated."
+  },
+  {
+   "id": "yantra",
+   "title": "The instruments: śaṅku, bowl, gola, and Jai Singh's ten, from the sphere",
+   "titleSa": "यन्त्र: शङ्कु, कपालक, गोलयन्त्र",
+   "derives": "Each instrument is a factory on the owner's place (palabhā 3.16b-3.17a; akṣajyā, lambajyā 3.13): construction, graduation, the reading the text predicts for a Kali day, and the inverse to nata, declination, altitude and azimuth. The SS śaṅku (13.20; ch. 3 via ss-chaya.js), the kapālaka bowl (13.21, 13.23; a sinking is a nāḍī of the turn, 1.11-1.12) and the gola (13.3-13.17) are the text's; Jai Singh's ten are derived from the sphere. The Sun is sphuta.js's, sāyana (3.9-3.10), declination 2.28, ascension 3.42. Readings feed vedha-lekha.js's kinds madhyahna, kapala, yamyottara, yantra.",
+   "fromText": [
+    "SS 13.23: a copper vessel with a hole beneath sinks sixty times in an ahorātra",
+    "SS 1.11-1.12: a sinking is one nāḍī of the turn; the turn is 21,600 asus, 360 asus a ghaṭī",
+    "SS 13.5: rings of 180 aṅgulas — the degrees of a revolution as aṅgulas, halved (half an aṅgula a degree)",
+    "SS 2.17-2.22: R = 3438, the 24th sine is the radius",
+    "SS 2.28: sin δ = sin λ × 1397 ÷ 3438 (the krānti rule on 1397)",
+    "SS 3.12b-3.13: the equinoctial shadow triangle 12 : palabhā : akṣakarṇa",
+    "SS 3.42: the right ascension at the Sun's own point",
+    "SS 1.34-1.37: one turn of the stars = sāvana ÷ nakṣatra days (the māna's ratio; no number typed in)",
+    "Mādhava: ρ = 3437′44″48‴, the radius in minutes of its own arc (with his sine)"
+   ],
+   "method": "Only the text's tiers: sphuta.js's R-sine on R = 3438 (Mādhava's, or the 24-entry table), its arc (2.33) and the mūla; angles by bhuja-koṭi-karṇa, arc lengths by ρ, chords by 2r·jyā(half). The horizon frame is 3.34b-3.36, 3.27b, 3.23b-3.24. The test ray-traces each shadow on the sphere (trigonometry in the test only), 8 latitudes × 24 days × 9 hours, against where the module reads it.",
+   "figures": [
+    {
+     "claim": "ρ (the radius in minutes of its own arc) gives a whole circle's arc length as 2πr to within 4 parts in 10^8; no π is typed in.",
+     "where": "yantra.test.js:133",
+     "verbatim": "assert.ok(Math.abs(rhoRel) < 4e-8, `${rhoRel}`);"
+    },
+    {
+     "claim": "Horizon frame by 3.34b-3.36, 3.27b, 3.23b-3.24 vs the sphere: components under 2e-4 R-units, altitude and azimuth under 0.01 arcsec.",
+     "where": "yantra.test.js:158",
+     "verbatim": "assert.ok(m['components (R-units)'] < 2e-4 && m['altitude (″)'] < 0.01 && m['azimuth (″)'] < 0.01, fmt(m));"
+    },
+    {
+     "claim": "A true kapālaka sinks 60 times between two transits of one star (Citrā, Revatī, Maghā, Śravaṇa; 3 days, 3 latitudes), to 1e-5.",
+     "where": "yantra.test.js:241",
+     "verbatim": "assert.ok(Math.abs(sinks - 60) < 1e-5, `${name} ${N} ${lat}: ${sinks}`);"
+    },
+    {
+     "claim": "The gola's radius is 180 ÷ 2π aṅgula to 4e-8 (relative); its diurnal radii r cos δ and offsets δ ÷ 2 aṅgula to 1e-6.",
+     "where": "yantra.test.js:295",
+     "verbatim": "assert.ok(m['radius vs 180 ÷ 2π (relative)'] < 4e-8 && m['diurnal radius vs r cos δ'] < 1e-6 && m['from the equator vs δ ÷ 2 (aṅgula)'] < 1e-6, fmt(m));"
+    },
+    {
+     "claim": "The samrāṭ gnomon is the equinoctial shadow triangle 12 : palabhā : akṣakarṇa and rises at the latitude, both to 1e-6.",
+     "where": "yantra.test.js:342",
+     "verbatim": "for (const k of ['gnomon angle (″)', 'base : height : hypotenuse = 12 : palabhā : akṣakarṇa']) assert.ok(m[k] < 1e-6, fmt(m));"
+    },
+    {
+     "claim": "Nāḍīvalaya and samrāṭ read one hour angle: alike and equal to the engine's to 1e-4 asus, to the sphere's to 1e-3 asus.",
+     "where": "yantra.test.js:379",
+     "verbatim": "assert.ok(m['nāḍīvalaya vs samrāṭ hour angle (asus)'] < 1e-4 && m['nāḍīvalaya vs the engine (asus)'] < 1e-4 && m['nāḍīvalaya vs the sphere\\'s hour angle (asus)'] < 1e-3, fmt(m));"
+    },
+    {
+     "claim": "A synthetic samrāṭ reading made 2′ north and 30 asus west is measured back by the ledger reduction as 2′ and 30 asus, to 1e-4.",
+     "where": "yantra.test.js:640",
+     "verbatim": "assert.ok(Math.abs(by['samrat-off'].antara.krantiArcmin - 2) < 1e-4 && Math.abs(by['samrat-off'].antara.natAsus - 30) < 1e-4, JSON.stringify(by['samrat-off'].antara));"
+    },
+    {
+     "claim": "On the text's 24-sine table (withSine('table')) the same frame is off the sphere by under 3′ in altitude and 10′ in azimuth.",
+     "where": "yantra.test.js:672",
+     "verbatim": "assert.ok(m['altitude (′)'] < 3 && m['azimuth (′)'] < 10, fmt(m));"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem",
+    "measured",
+    "reading",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "yantra.js",
+    "yantra.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "NO OBSERVATION EXISTS YET: every ledger record is synthetic (the text's forward model). Jai Singh's attribution and purposes are [unverified]; no real Jantar Mantar dimension is known (DEMO: 'demo, not a measurement'). Figures are asserted test bounds; printed [measured] values are in design §20."
+  },
+  {
+   "id": "vedha-lekha",
+   "title": "Vedha-lekha: the sealed observation ledger, its certifier and its reduction",
+   "titleSa": "वेध-लेख",
+   "derives": "From observations in the text's own units (ghaṭī-vināḍī-prāṇa bowl counts from sunrise, aṅgula-vyaṅgula shadows, aṃśa-kalā-vikalā arcs), hash-chained and sealed, the reduction derives each record's antara against the Sūrya-Siddhānta's prediction: the bowl's rate (1.12, 13.23), stars on the meridian (2.63, 3.42), the dhruva from a circumpolar star's two transits (12.72-12.73), eclipse contacts (4.16-4.17), the crescent against 10.1's twelve kālāṃśa, the Moon on a junction star (8.14-8.15), and, as a preview only, true north and ε. It feeds the saṃskāra (§18.5 fromLedger) and vedha.html (§19).",
+   "fromText": [
+    "SS 1.34-1.37: one civil day = 21,600 × 1,582,237,828 ÷ 1,577,917,828 asus of the turn",
+    "SS 1.11-1.12: 6 prāṇa = 1 vināḍī, 60 vināḍī = 1 ghaṭī, 60 ghaṭī = one turn (21,600 asus); one return of a star to the meridian is one turn",
+    "SS 13.23, 1.12: the kapāla (water bowl) calibrated by two transits of one star",
+    "SS 2.28: ε = arc of 1397/3438, the text's obliquity, kept as the default",
+    "SS 10.1: twelve kālāṃśa, the crescent's limit of visibility",
+    "SS 12.72-12.73: the dhruva's elevation from a circumpolar star's two meridian transits",
+    "SS 2.58, 2.63, 3.42: a star's declination and ascension from its dhruvaka and vikṣepa",
+    "SS 3.20b-3.21a: the noon nata applied to a star's meridian altitude",
+    "SS 3.11: the solstice and equinox noons check the computed place against what is seen",
+    "SS 3.1-3.3: the north–south line drawn by the shadow circle and the fish",
+    "SS 4.16-4.17: the five eclipse contacts (sparśa, nimīlana, madhya, unmīlana, mokṣa); 3.37-3.39 the śaṅku's shadow clock",
+    "SS 8.14-8.15: the Moon's conjunction with a junction star judged by the dhruvaka",
+    "SS 2.61-2.63: sunrise is the instant the true Sun's hour angle is minus its half-day",
+    "Jyotirmīmāṃsā p.36: an eclipse's day is the civil day of the sunrise before it",
+    "Jyotirmīmāṃsā §14: prāṇas × motion ÷ 21,600 turns a time difference into the Moon's arc"
+   ],
+   "method": "Each entry {seq, prev, at, record} is SHA-256 hashed (written out, not a library) and chained; a seal fixes count and head. The certifier refuses modern fields, names and time stamps, bad order and unsourced synthetic records. reduce() converts bowl counts by the bowl's own rate, predicts by the text at the same instant and reports observed − text; frame kinds are exact in half vikalā, σ/√2.",
+   "figures": [
+    {
+     "claim": "The module's civil day is 21,600 × 1,582,237,828 ÷ 1,577,917,828 asus of the turn, built from kala-dvara's māna (SS 1.34-1.37)",
+     "where": "vedha-lekha.test.js:286",
+     "verbatim": "assert.equal(L.ASUS_PER_DAY, 21600 * Number(M.nakshatra) / Number(M.savana));"
+    },
+    {
+     "claim": "A circumpolar star 40′ from the pole, by its two meridian transits in the ledger, gives latitude 23.18° and polar distance 40′ exactly",
+     "where": "vedha-lekha.test.js:433",
+     "verbatim": "assert.ok(dh.exact && Math.abs(dh.latitudeDeg - 23.18) < 1e-12 && Math.abs(dh.polarDistanceDeg * 60 - 40) < 1e-9 && Math.abs(dh.antaraArcmin) < 1e-9, JSON.stringify(dh));"
+    },
+    {
+     "claim": "A bowl made to run 22 asus fast per turn is found: drift 22/360 ghaṭī, and its rate times 21,622 asus is one turn of 21,600",
+     "where": "vedha-lekha.test.js:412",
+     "verbatim": "assert.ok(Math.abs(out.kapala.driftGhati - 22 / 360) < 1e-12 && Math.abs(out.kapala.rate * BOWL - 21600) < 1e-9);"
+    },
+    {
+     "claim": "Every star on the meridian reduces back to the text within 1e-6 asus in time and 1e-6′ in meridian altitude",
+     "where": "vedha-lekha.test.js:428",
+     "verbatim": "for (const r of yam) assert.ok(Math.abs(r.antara.asus) < 1e-6 && Math.abs(r.antara.unnataArcmin) < 1e-6, `${r.id}: ${r.antara.asus}, ${r.antara.unnataArcmin}`);"
+    },
+    {
+     "claim": "The 6′ put on the synthetic Moon comes back from the junction-star yoga records within 0.01′ (JM §14: prāṇas × motion ÷ 21,600)",
+     "where": "vedha-lekha.test.js:459",
+     "verbatim": "for (const r of yo) assert.ok(r.antara.asus < 0 && Math.abs(r.antara.moonArcmin - MOON_SHIFT) < 0.01, `${r.id}: ${r.antara.moonArcmin}′`);"
+    },
+    {
+     "claim": "An eclipse contact made 3 vināḍī late is reported as an antara of 3 vināḍī, not repaired",
+     "where": "vedha-lekha.test.js:491",
+     "verbatim": "assert.ok(Math.abs(late.antara.vinadi - 3) < 1e-9, `${late.antara.vinadi}`);"
+    },
+    {
+     "claim": "ε from the two solstice noons, 23°26′15″, sits −32.26′ (within 0.01′) from the text's ε of 23°58′30.65″ (SS 2.28)",
+     "where": "vedha-lekha.test.js:636",
+     "verbatim": "assert.ok(Math.abs(r.antara.epsilonArcmin + 32.26) < 0.01, `${r.antara.epsilonArcmin}`);     // 23°26′15″ against the text's 23°58′30.65″"
+    },
+    {
+     "claim": "The crescent records bracket the text's twelve kālāṃśa: every unseen evening below 12, every seen one at or above",
+     "where": "vedha-lekha.test.js:454",
+     "verbatim": "assert.ok(cd.limit.consistent && cd.limit.unseenAtMost < 12 && cd.limit.seenAtLeast >= 12, JSON.stringify(cd.limit));"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "measured",
+    "reading",
+    "standard"
+   ],
+   "sourceFiles": [
+    "vedha-lekha.js",
+    "vedha-lekha.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "No observation exists yet: every record in the tests is synthetic, generated from the text's own forward model. The frame kinds (true north, ε, latitude) are a preview, never applied; refraction is not removed. LEDGER.md's frame-kind docs are a TODO test."
+  },
+  {
+   "id": "drik-bharatiya",
+   "title": "Modern Bhāratīya (dṛk) series: 12,901 terms fitted to the owner's N-body",
+   "titleSa": "आधुनिक भारतीय (दृक्)",
+   "derives": "The dṛk tier's positions come from the owner's chain: an N-body (DOP853; Newton + EIH 1PN + Earth J2 + lunar figure + LLR tide) restarted from NASA-JPL DE440s states every 720 days; 12,901 periodic + 157 slow terms fitted to its daily samples 1800.12–2199.91, evaluated in the Sūrya-Siddhānta's order (madhyama, manda, śīghra) with Mādhava's sine; light-time, deflection and aberration reduction; IAU 2006/2000B Earth orientation; the Citrā-pakṣa ayanāṃśa applied true. It feeds every 'drik' row of math-core (grahas, end times, sunrise, lagna) and drik-grahana.js's eclipse search (DK-3).",
+   "fromText": [
+    "NASA-JPL DE440s (external input): states restarted every 720 days, 154 anchors each integrated ±360 d",
+    "IAE epoch 1956-03-21 = JD 2435553.5 TT (chart.cjs:53-75): Citrā-pakṣa ayanāṃśa 23°15′00.658″, true equinox",
+    "Swiss Ephemeris SE_SIDM_LAHIRI realisation +0.138235″; Δψ(t0) = 0.004660222°"
+   ],
+   "method": "Referee tests, not derivations: the tier is compared with (A) DE440s apparent (180 TT epochs) and geometric (every 100 d, 1096 epochs) fixtures, (B) VSOP87B + ELP/MPP02 through math-core, and (AE) Astronomy Engine 2.1.19 for sunrise, lagna and eclipses; each test prints what it measured and asserts the design's tolerances. The raw series is reached only through siddhanta-tier.js's guarded gate.",
+   "figures": [
+    {
+     "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.81″, as PROVENANCE labels",
+     "where": "drik-bharatiya.test.js:76",
+     "verbatim": "assert.ok(all <= 0.81, `PROVENANCE says 0.81″ at the 180 fixture epochs; measured ${all}`);"
+    },
+    {
+     "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame): λ ≤ 0.9″, as LABEL.range claims",
+     "where": "drik-bharatiya.test.js:108",
+     "verbatim": "assert.ok(all <= 0.9, `LABEL.range claims λ ≤ 0.9″; measured ${all}″`);"
+    },
+    {
+     "claim": "400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″; Rāhu within 10″ of the Meeus mean node",
+     "where": "drik-bharatiya.test.js:115",
+     "verbatim": "test('[B] 400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″ (planets < 1° from the Sun ≤ 15″); Rāhu is the mean node', () => {"
+    },
+    {
+     "claim": "2026 end times vs referee B: tithi, nakṣatra, yoga within 2.5 s, saṅkrānti within 5 s; none missing or extra",
+     "where": "drik-bharatiya.test.js:145",
+     "verbatim": "test('[B] end times over 2026 (0.25-d tables, the same crossing code, the same Citrā-pakṣa): tithi, nakṣatra, yoga ≤ 2.5 s, saṅkrānti ≤ 5 s; none missing or extra', () => {"
+    },
+    {
+     "claim": "Sunrise/sunset at Ujjain and Delhi, 52 days of 2026: within 3 s of Astronomy Engine; referee B's Sun at −50′ within 0.05 s",
+     "where": "drik-bharatiya.test.js:404",
+     "verbatim": "test('[sunrise] Ujjain and Delhi, 52 weekly days of 2026: referee B\\'s Sun sits at −50′ at our instants (≤ 0.05 s); within 3 s of Astronomy Engine SearchRiseSet', () => {"
+    },
+    {
+     "claim": "Lagna at 500 instants, five sites: within 2″ of the same formula on Astronomy Engine's GAST; the lagna point within 2″ of the horizon",
+     "where": "drik-bharatiya.test.js:447",
+     "verbatim": "assert.ok(mx <= 2, `${mx}″`); assert.ok(alt <= 2, `${alt}″`);"
+    },
+    {
+     "claim": "Eclipses 1900–2100 on the own series: 457 lunar and 452 solar, each paired one-to-one with Astronomy Engine's",
+     "where": "drik-bharatiya.test.js:562",
+     "verbatim": "assert.equal(oL.length, 457); assert.equal(oS.length, 452);"
+    },
+    {
+     "claim": "Lunar and solar eclipse peaks 1900–2100 within 9 s of Astronomy Engine, as labelled",
+     "where": "drik-bharatiya.test.js:569",
+     "verbatim": "assert.ok(Math.abs(m['lunar peak s']) <= 9 && Math.abs(m['solar peak s']) <= 9, 'peaks within 9 s, as labelled');"
+    }
+   ],
+   "tags": [
+    "measured",
+    "standard"
+   ],
+   "sourceFiles": [
+    "drik-bharatiya.test.js",
+    "siddhanta-tier.js",
+    "drik-grahana.js",
+    "full-vsop.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Agreement with DE440s is not independence from JPL: the N-body restarts from DE440s states every 720 days. ΔT after 2027 is a prediction. Rāhu is the mean node. Eclipse-geometry citations are recalled, not checked. No Sanskrit verse is a source; the Swiss houses check (2.70″) is not run here."
+  },
+  {
+   "id": "deep-time-tiers",
+   "title": "The 100,000-year calendars of the text tiers and one code path per tier",
+   "titleSa": "लक्ष-वर्ष-पञ्चाङ्ग: स्तर-ऐक्य",
+   "derives": "Per text tier (ss+parameshvara, ss, kerala) a lunisolar calendar for Kali −46,897 … 53,099 (99,997 years) is built by SSAhargana.yearOfKali, the code a page's year panel calls: civil days from Laṅkā midnight (SS 1.45-1.47), the Meṣa saṅkrānti (SS 14.10), adhika/kṣaya by the saṅkrāntis a month holds, the saṃvatsara by SS 1.55 reading A, Σadhika − Σkṣaya against the SS 1.37-1.39 rate. Tier unity: math-core's 'ss' equals the sovereign modules bit for bit; the default and Kerala tiers are ss-tier.js on the paramparā record, never typed. Feeds the corpus/calendar manifests and the tier labels.",
+   "fromText": [
+    "SS 1.37-1.39 (the test's referee list): 1,577,917,828 civil days ÷ 4,320,000 years = 365.2587565 days, the text's sidereal year",
+    "SS 1.37-1.39: 1,593,336 ÷ 4,320,000 adhimāsas a year, the text's mean rate for the Σadhika − Σkṣaya check",
+    "SS 1.45-1.47: t = jd − 588465.5 + 75.7885/360, civil days from midnight at Laṅkā, no ΔT",
+    "SS 1.50-1.51: the vāra by the midnight count of the Kali day",
+    "SS 1.52: the lord of the 360-day year",
+    "SS 1.55 reading A: saṃvatsara = (12 × mean Jupiter's revolutions + signs gone) mod 60, remainder 0 = Vijaya; sign changes 1,577,917,828 ÷ (364,220 × 12) = 361.0267 days apart [theorem]",
+    "SS 2.28: the greatest declination is the arc whose sine is 1397 on R = 3438",
+    "SS 3.9-3.10: the ayanāṃśa libration, with Parameśvara's zero in the default tier",
+    "SS 14.10: the Meṣa saṅkrānti; SS 14.15-14.16: full-moon-nakṣatra month names (recorded beside each month, not used)",
+    "BPHS 46.16: the birth nakṣatra by time (Vimśottarī of the text tier)",
+    "Registry PAR-epoch-1651700: Parameśvara's epoch Kali day 1,651,700 read at sunrise (+0.25 day), Sun's apogee 78° (Kerala tier)",
+    "Registry NIL-ayanamsha-rate and PAR-ayanamsha-4536: Nīlakaṇṭha's 14°26′ and 0.9′ a year (54″), Parameśvara's 15° met within 1.5′ (Kerala tier)"
+   ],
+   "method": "deep-time.test.js rebuilds 109 sampled Kali years per tier (every 1,000th Gregorian year, JDN 0, the Kali epoch, ±2^23 Kali days, 2026, 2028) with the generator's own buildYear/checkYear, checks the invariants and the first day's pañcāṅga, and hashes each year line against the manifest; tier-unity.test.js checks math-core's tiers against the sovereign modules at 200 instants over ±50,000 years.",
+   "figures": [
+    {
+     "claim": "The span of every text tier is Kali −46,897 to 53,099: every year that meets proleptic Gregorian −50000-01-01 … 50000-12-31",
+     "where": "deep-time.test.js:64",
+     "verbatim": "assert.equal(range.kaliFrom, -46897); assert.equal(range.kaliTo, 53099);"
+    },
+    {
+     "claim": "109 sampled years per tier: 101 thousand-year marks plus 8 more, the span's ends coinciding with two of the marks",
+     "where": "deep-time.test.js:77",
+     "verbatim": "assert.equal(samples.length, 109, '101 thousand-year marks, 8 more years, the span\\'s ends coincide with two of the marks');"
+    },
+    {
+     "claim": "The first year of the span opens −50001-12-20 in both text tiers and −50001-12-18 in the Kerala tier [measured]",
+     "where": "deep-time.test.js:27",
+     "verbatim": "const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };"
+    },
+    {
+     "claim": "The last year of the span opens 50000-05-24 in both text tiers and 50000-05-26 in the Kerala tier: Caitra drifts from December to May [measured]",
+     "where": "deep-time.test.js:28",
+     "verbatim": "const LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-05-26' };"
+    },
+    {
+     "claim": "Each tier's full-run manifest records 99,997 years and 0 failures",
+     "where": "deep-time.test.js:133",
+     "verbatim": "assert.equal(man.years, 99997); assert.equal(man.failures, 0);"
+    },
+    {
+     "claim": "Over the full run, adhika minus kṣaya months is within 2 of the count the text's adhimāsa rate predicts",
+     "where": "deep-time.test.js:136",
+     "verbatim": "assert.ok(Math.abs(man.adhikaMinusKshaya - man.expectedByTextRate) <= 2, 'adhika − kṣaya at the text\\'s rate');"
+    },
+    {
+     "claim": "math-core's plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years",
+     "where": "tier-unity.test.js:89",
+     "verbatim": "test(\"(1) the plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years\", () => {"
+    },
+    {
+     "claim": "Every text tier serves finite values every 1,000 years from −50,000 to +50,000, the heavier panels every 5,000",
+     "where": "tier-unity.test.js:505",
+     "verbatim": "test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and the heavier panels every 5,000)', () => {"
+    }
+   ],
+   "tags": [
+    "measured",
+    "theorem",
+    "text",
+    "standard",
+    "reading",
+    "unverified",
+    "paramparā"
+   ],
+   "sourceFiles": [
+    "deep-time.test.js",
+    "tier-unity.test.js",
+    "corpus/calendar/README.md",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§23, lines 1527-1558)"
+   ],
+   "caveats": "Year start (which Caitra opens a year) is [unverified convention]; month names a [standard rule; no local text]; equal hashes on other JS engines is [reasoning], not measured; the manifest-hash test skips without a manifest; dṛk is not generated (refused outside 1850–2150)."
+  },
+  {
+   "id": "granthas-editions",
+   "title": "Granthas: the small editions corrected from their own arithmetic",
+   "titleSa": "ग्रन्थाः — ऋषि-पाठ · सत्य",
+   "derives": "Āryabhaṭa's Gītikā 3 yuga numbers are decoded from his own letter-numerals and must equal the page's anvaya, the dataset and kala-dvara.js CANON; two one-letter misprints found this way (ṇlṛ→ṇḷ, a stray d in ḍhuṅvighva) are kept out. Mādhava's paridhi verse (bhūtasaṃkhyā) yields the circumference integer and π; the Pāṇini-Rahasya π-verse is kaṭapayādi-decoded against Machin's π. Every SS śloka in library.html, the datasets and the bundles must be one of the edition's 500 verses (satya P0-1); RP-01/02/06/07 hold corrected readings and Devanāgarī–IAST agreement. Feeds the library reader and downloads.",
+   "fromText": [
+    "Āryabhaṭa Gītikā 3 (edition १.१): khyughṛ = 4,320,000 (sun)",
+    "Āryabhaṭa Gītikā 3: cayagiyiṅśuchlṛ = 57,753,336 (moon)",
+    "Āryabhaṭa Gītikā 3: ṅiśibuṇḷṣkhṛ = 1,582,237,500 risings (Earth rotations)",
+    "Āryabhaṭa Gītikā 3: ḍhuṅvighva = 146,564 (Saturn)",
+    "Āryabhaṭa Gītikā 3: khricyubha = 364,224; bhadlijhnukhṛ = 2,296,824",
+    "Āryabhaṭa 3.9: anulomagatirnausthaḥ (the boat)",
+    "Mādhava 1.1: vyāsasāgarābhihate … triśarādiviṣama (3, 5, …; śara = 5)",
+    "Brahmagupta 12.21: bhujayogārdhacatuṣṭayabhujonaghātāt — (s−a)(s−b)(s−c)(s−d)",
+    "Mādhava paridhi verse (bhūtasaṃkhyā, 11 words): netra 2, gaja 8, hutāśana 3, guṇa 3, veda 4, nava 9 attested in the SS's own verse words",
+    "Pāṇini Rahasya ch. 6, गोपीभाग्यमधुव्रात…: 32 kaṭapayādi digits",
+    "SS 13.23: tāmrapātraṃ (corrected from tāṃrapātraṃ)",
+    "SS ch. 13 (library formula): 1 ghaṭī = 60 pala × 6 prāṇa = 360 prāṇa",
+    "SS 2.20–21 (design §12): 3177; versed sine 261 = 3438 − 3177",
+    "SS 2.17 (design §12): tattva-aśvin, rūpa-bhūmidhara-ṛtu → 225 and 671; versed sines 3213 and 2767"
+   ],
+   "method": "Decode each edition IAST word with katapayadi.js decodeAryabhata, and bhūtasaṃkhyā values via samskara.js lexiconFromVerses over the SS corpus numbers.json; compare with the anvaya, the dataset JSON and kala-dvara.js CANON; π by Machin's formula in BigInt. Parse editions/*.html verse blocks and library.html granthaCorpus; check sources, pādas and stale phrases by regex; transliterate Devanāgarī to IAST and compare letter for letter.",
+   "figures": [
+    {
+     "claim": "Āryabhaṭa Gītikā 3: six revolution words decode to 4,320,000; 57,753,336; 1,582,237,500; 146,564; 364,224; 2,296,824",
+     "where": "granthas.test.js:40",
+     "verbatim": "const words = { khyughṛ: 4320000n, cayagiyiṅśuchlṛ: 57753336n, 'ṅiśibuṇḷṣkhṛ': 1582237500n, 'ḍhuṅvighva': 146564n, khricyubha: 364224n, bhadlijhnukhṛ: 2296824n };"
+    },
+    {
+     "claim": "Civil days in Āryabhaṭa's yuga: rotations 1,582,237,500 minus sun revolutions 4,320,000 = 1,577,917,500",
+     "where": "granthas.test.js:54",
+     "verbatim": "assert.equal(K.decodeAryabhata('ṅiśibuṇḷṣkhṛ') - K.decodeAryabhata('khyughṛ'), 1577917500n);"
+    },
+    {
+     "claim": "Mādhava's paridhi verse, digits read right to left (aṅkānāṃ vāmato gatiḥ), gives the circumference integer 2,827,433,388,233",
+     "where": "granthas.test.js:90",
+     "verbatim": "assert.equal(C, 2827433388233n);"
+    },
+    {
+     "claim": "That circumference over 9×10¹¹ gives π = 3.141592653592 (12 places) from the verse's own number-words",
+     "where": "granthas.test.js:92",
+     "verbatim": "assert.equal(q, 3141592653592n);"
+    },
+    {
+     "claim": "The Sūrya-Siddhānta edition holds 500 verses; every SS śloka in the reader, dataset and bundles must be one of them",
+     "where": "granthas.test.js:114",
+     "verbatim": "assert.equal(byId.size, 500);"
+    },
+    {
+     "claim": "At least 120 reader ślokas are located pāda by pāda in a named edition; at least 20 are marked 'source unverified'",
+     "where": "granthas.test.js:177",
+     "verbatim": "assert.ok(located >= 120 && unverified >= 20, `${located} located, ${unverified} unverified`);"
+    },
+    {
+     "claim": "The kaṭapayādi π-verse (गोपीभाग्य…) decodes to the 32 digits 31415926535897932384626433832792",
+     "where": "library-pi-verse.test.js:56",
+     "verbatim": "assert.equal(decoded, '31415926535897932384626433832792');"
+    },
+    {
+     "claim": "Exactly the first 31 of those 32 digits agree with π computed by Machin's formula; the 32nd differs",
+     "where": "library-pi-verse.test.js:61",
+     "verbatim": "assert.equal(agree, 31);"
+    }
+   ],
+   "tags": [
+    "theorem",
+    "text",
+    "unverified"
+   ],
+   "sourceFiles": [
+    "granthas.test.js",
+    "library-pi-verse.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md (§12, §15.3, Appendix C)"
+   ],
+   "caveats": "§12's SS-edition corrections (2.17, 2.20–21, 2.27, 8.8, 14.5, 14.11) are guarded by ss-numbers.test.js, not read here. Mādhava 1.2, Brahmagupta 18.30–32, 18.64–65, Bhāskara 1.1, 2.1 stay flagged unverified; the π-verse's Mādhava attribution is traditional only. Tests not run."
+  },
+  {
+   "id": "ss-chapters",
+   "title": "The remaining Sūrya-Siddhānta chapters, checked against the text's own numbers",
+   "titleSa": "सूर्यसिद्धान्त-शेषाध्यायाः",
+   "derives": "Checks every correction of the 2026-10-07 chapter review against the text's own numbers (numbers.json) and its 24-entry sine table, with no ephemeris: the Moon's orbit 324,000 (kha-traya) and the sky-orbit of 12.90; the stars' orbit as 60 × the Sun's; bhūkarṇa as the Earth's diameter (12.84); the Laṅkā risings of 3.44 from 1397; 600 librations behind 3.10's 54″; the weekday rule of 1.52; the śīghra stations of 2.53-2.55; the sine recursion of 2.15-2.16; the lines of 12.63 and 12.65; 7.13's diameters. Each finding has a dated note in the edition and feeds the chapters built in §16.",
+   "fromText": [
+    "SS 2.28: 1397, the sine of the greatest declination, on the table's R = 3438",
+    "SS 12.85: the Moon's orbit 324,000 yojanas (kha-traya = three zeros)",
+    "SS 12.90: the sky-orbit 18,712,080,864,000,000 yojanas = the Moon's kalpa revolutions × 324,000",
+    "SS 12.89 (12.80): the stars' orbit 259,890,012 yojanas = 60 × the Sun's",
+    "SS 1.59: the Earth's diameter 1600 yojanas; circumference 1600√10",
+    "SS 3.44: the Laṅkā risings 1670, 1795, 1935 asus",
+    "SS 3.9-3.10: thirty kṛtis = 600 librations a yuga; 54″ a year",
+    "SS 1.52: month and year N + 1 begin on weekdays (2N + 1) and (3N + 1) counted from Sunday = 1",
+    "SS 2.53: stations at 164, 144, 130, 83, 115 degrees (Mars, Mercury, Jupiter, Venus, Saturn)",
+    "SS 2.17-2.22: the sine table, 225 first, 1719 eighth, 3438 twenty-fourth",
+    "SS 7.13: thirty increased by quarters of thirty, 30, 37½, 45, 52½, and Venus's 60"
+   ],
+   "method": "Every input is a number decoded from the verse words (numbers.json) or the text's own sine table (sphuta.js withSine('table'); R = 3438, 1397). BigInt products check the orbits exactly; risings, stations, declination lines and the sine recursion are recomputed by the text's own rules and compared with the printed numbers. No ephemeris; the sphere appears only in the §16 tests.",
+   "figures": [
+    {
+     "claim": "SS 12.85: the Moon's orbit is 324,000 yojanas (kha-traya = three zeros), not the 32,430 once printed",
+     "where": "ss-chapters.test.js:21",
+     "verbatim": "assert.equal(moonOrbit, 324000n);"
+    },
+    {
+     "claim": "SS 12.83: 324,000 ÷ 15 = 21,600, so the Moon's linear motion over its own orbit is its mean daily motion in minutes",
+     "where": "ss-chapters.test.js:35",
+     "verbatim": "assert.equal(moonOrbit / 15n, 21600n);"
+    },
+    {
+     "claim": "SS 3.44: from 1397 with the day-radius of three signs, each Laṅkā rising comes within 1 asu of the text's 1670, 1795, 1935",
+     "where": "ss-chapters.test.js:51",
+     "verbatim": "for (let i = 0; i < 3; i++) assert.ok(Math.abs(risings[i] - item('3.44', i)) < 1, `${item('3.44', i)} vs ${risings[i].toFixed(1)}`);"
+    },
+    {
+     "claim": "SS 3.9-3.10: thirty kṛtis = 600 librations a yuga give exactly 54″ a year (thirty alone would give 2.7″)",
+     "where": "ss-chapters.test.js:59",
+     "verbatim": "assert.equal(rate(30 * 20), 54);"
+    },
+    {
+     "claim": "SS 2.53: the text's own śīghra model gives stations within 1° of Mars's 164, 3° of Mercury's 144 and Saturn's 115, 7° of Jupiter's 130",
+     "where": "ss-chapters.test.js:98",
+     "verbatim": "assert.ok(Math.abs(station.mars - 164) < 1 && Math.abs(station.mercury - 144) < 3 && Math.abs(station.saturn - 115) < 3 && Math.abs(station.jupiter - 130) < 7);"
+    },
+    {
+     "claim": "Venus's station by the text's own śīghra model is within 1.5° of 167°, not the transmitted 83° (the tenth sign, against 2.55's seventh)",
+     "where": "ss-chapters.test.js:99",
+     "verbatim": "assert.ok(Math.abs(station.venus - 167) < 1.5, `Venus ${station.venus}`);"
+    },
+    {
+     "claim": "SS 2.15-2.16: the literal recursion gives 3375 for the 24th sine, 63′ short of the table's 3438 (and 1717 for the 8th, not 1719)",
+     "where": "ss-chapters.test.js:109",
+     "verbatim": "assert.ok(Math.abs(J[23] - 3375) < 1 && S.JYA[24] === 3438, `the 24th is ${J[23].toFixed(1)}, 63′ short`);"
+    },
+    {
+     "claim": "SS 12.63, 12.65: the declinations of two signs and of one sign put the lines at 69.37° and 78.28° (within 0.01°), not 42°",
+     "where": "ss-chapters.test.js:115",
+     "verbatim": "assert.ok(Math.abs(lat(2) - 69.37) < 0.01 && Math.abs(lat(1) - 78.28) < 0.01);"
+    }
+   ],
+   "tags": [
+    "text",
+    "theorem"
+   ],
+   "sourceFiles": [
+    "ss-chapters.test.js",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Venus's 2.53 word guṇa-aṣṭa (83°) is flagged, not changed; Jupiter's 130 is reproduced by neither method (§16.3). Text-vs-text checks with no ephemeris; the sphere-measured figures of the built slices (ss-chaya, ss-grahana, ss-graha, ss-drishya) are in their own suites, not here."
+  },
+  {
+   "id": "anchors",
+   "title": "Canonical regression anchors (BE-S08/BE-S08b) and the triveṇī envelope",
+   "titleSa": "स्थिर-स्फुट एवं त्रिवेणी-सीमा",
+   "derives": "Nine sidereal longitudes at JD 2461269.4375 (2026-08-17 04:00 IST), frozen from the text tier: the Sūrya-Siddhānta's own day count from midnight at Laṅkā (t = jd − 588465.5 + 75.7885/360), no ΔT, no modern lunar terms, Mādhava's sine, through sphuta.js/ss-graha.js plus the empirical-2026-08-29 bīja; re-pinned under BE-S08b after a cross-check against an independent arithmetic (max |Δ| 1.07e-6°). The triveṇī gate (BE-S09) measures the same model at J2000.0, Ujjain, against the repository's own dṛk tier (VSOP87B/ELP, Lahiri). Both guard every later change to the sealed engine.",
+   "fromText": [
+    "SS i.41-44: Śukra apsisKalpa 535 (was 635) — kernel-regression.test.js:63",
+    "Candra mandocca bhagaṇa: 488,203 rev/mahāyuga — kernel-regression.test.js:66 (no verse cited there)",
+    "SS day count from midnight at Laṅkā: t = jd − 588465.5 + 75.7885/360 — kernel-regression.test.js:73",
+    "SS 3.9-3.10: the tier's ayanāṃśa; sāyana = sidereal + ayanāṃśa exactly — triveni.test.js:120",
+    "Sū.Si. 1.11-12: the text's own day 86,164.10120 s — SANKALP BE-S04; triveni.test.js:60",
+    "HYP 2.4-5 / GS 5.88-90: ajapa 21,600 śvāsa/day, 972-laya — SANKALP BE-S06; triveni.test.js:26-45"
+   ],
+   "method": "Tests compute canonicalGrahaModel at the anchor and assert each longitude equal to its frozen value; compareKernels rows must be finite, < 60″, Rāhu/Ketu deltas exactly 0, Ketu = Rāhu + 180° to 1e-12. The triveṇī gate recomputes the dṛk referee (REF sun 256.5072, moon 199.4539, lagna 72.2015), then pins the text-tier offsets to ±0.01° inside Sun < 1°, Moon < 3.5°, lagna nakṣatra exact (Ārdrā).",
+   "figures": [
+    {
+     "claim": "The anchor instant 2026-08-17 04:00 IST (+5.5) resolves to JD 2461269.4375.",
+     "where": "kernel-regression.test.js:93",
+     "verbatim": "assert.equal(ANCHOR_JD, 2461269.4375);"
+    },
+    {
+     "claim": "Sūrya at the anchor, with the empirical-2026-08-29 bīja, is 120.06344647404876° sidereal, held to 1e-9°.",
+     "where": "triveni.test.js:186",
+     "verbatim": "assert.ok(Math.abs(gg[0].longitude - 120.06344647404876) < 1e-9);"
+    },
+    {
+     "claim": "Candra at the anchor is frozen at 175.78451220752964° and asserted exactly equal (line 129).",
+     "where": "kernel-regression.test.js:82",
+     "verbatim": "candra: 175.78451220752964,"
+    },
+    {
+     "claim": "Re-pinned anchors agree with the independent arithmetic to max |Δ| 1.07e-6° (stated in the file's comment, not asserted).",
+     "where": "kernel-regression.test.js:75",
+     "verbatim": "// 1.07e-6° over the fixture epochs and this anchor. Owner seal: SANKALP BE-S08 lets anchors change only byte-identically;"
+    },
+    {
+     "claim": "compareKernels float-vs-rational delta for Rāhu (and Ketu, line 119) is exactly 0 arcseconds.",
+     "where": "kernel-regression.test.js:118",
+     "verbatim": "assert.equal(parseFloat(rahuRow.deltaArcsec), 0);"
+    },
+    {
+     "claim": "At J2000.0, Ujjain, the text-tier Moon sits −1.197° from the dṛk referee, pinned to 0.01° and inside the 3.5° envelope.",
+     "where": "triveni.test.js:116",
+     "verbatim": "assert.ok(Math.abs(moonOff - -1.197) < 0.01, `Moon offset ${moonOff.toFixed(3)}° changed from the measured −1.197°`);"
+    },
+    {
+     "claim": "At the same instant the text-tier Sun sits −0.238° from the dṛk referee, pinned to 0.01° and inside the 1° envelope.",
+     "where": "triveni.test.js:117",
+     "verbatim": "assert.ok(Math.abs(signed(sun - REF.sun) - -0.238) < 0.01, \"Sun offset changed from the measured −0.238°\");"
+    },
+    {
+     "claim": "At the same instant the text-tier lagna sits +0.105° from the referee, pinned to 0.01°, with the nakṣatra (Ārdrā) exact.",
+     "where": "triveni.test.js:118",
+     "verbatim": "assert.ok(Math.abs(signed(asc - REF.lagna) - 0.105) < 0.01, \"lagna offset changed from the measured +0.105°\");"
+    }
+   ],
+   "tags": [
+    "measured",
+    "text"
+   ],
+   "sourceFiles": [
+    "kernel-regression.test.js",
+    "triveni.test.js",
+    "SANKALP.md",
+    "VEDHA-YANTRA-DESIGN-2026-10-07.md"
+   ],
+   "caveats": "Anchors are numerical regression pins, not observational accuracy evidence (the files say so). The envelope is measured against the repository's own dṛk tier, not the sky. BE-S03's older envelope (Sun<5°, Moon<8°, 1993) is not the current gate. Design-doc §18 does not cover the anchors."
+  },
+  {
+   "id": "mcra-tail",
+   "title": "The Mādhava-Chebyshev rational approximator: the geometric tail of a Chebyshev series in closed form (the owner's derivation, from the SSEA engine)",
+   "titleSa": "माधव-चेबिशेव परिमेय सन्निकटन · शेष-श्रेणी का बन्द रूप",
+   "derives": "For a Chebyshev series Σ c_n T_n(x) whose coefficients beyond degree N fall geometrically, c_n = c_{N+1} β^(n−N−1), the infinite tail Σ_{n>N} c_n T_n(x) equals c_{N+1} (T_{N+1}(x) − β T_N(x)) / (1 − 2βx + β²), with β = c_{N+2}/c_{N+1} read off the first two coefficients past the cut. The uploaded SSEA engine (src/math/chebyshev.ts, madhavaChebyshevApproximator) and the web substrate (planet-helpers.ts mcraEval) carry this as the owner's own construction and use it to evaluate fitted planetary corrections.",
+   "fromText": "none — a theorem of the owner's engine, named for Mādhava's series; not a text of the library",
+   "method": "With t = β the tail is c_{N+1} Σ_{k≥0} t^k T_{N+1+k}(x). The three-term recurrence T_{k+1} = 2x T_k − T_{k−1} applied term by term gives (1 − 2tx + t²) Σ_{k≥0} t^k T_{m+k}(x) = T_m(x) − t T_{m−1}(x) for any m, the shifted generating function of the Chebyshev polynomials (m = 0: Σ t^k T_k = (1 − tx)/(1 − 2tx + t²)); |β| < 1 for convergence. mcra.test.js checks the identity to 1e-11 over β ∈ (−1, 1), x ∈ [−1, 1], N up to 11, against 2,000 summed terms, and shows on e^x (a tail that is not geometric) that the rational tail improves on plain truncation but is not exact.",
+   "figures": {
+    "identityWorstErrorOver800Checks": "below 1e-11",
+    "convergence": "|β| < 1"
+   },
+   "caveats": "Exact only when the tail is geometric; on a real series it is an estimate of the tail from two coefficients. The text tiers of this engine do not use it (they carry no fitted series); it is recorded as the owner's verified derivation. 'Mādhava' is the name the owner gave it: the identity is the Chebyshev generating function, not a result of the Kerala texts.",
+   "sourceFiles": [
+    "mcra.test.js"
+   ],
+   "tags": [
+    "theorem",
+    "owner-derivation",
+    "from the SSEA engine (2026-10-12)"
+   ]
+  }
+ ],
+ "notYetInLedger": {
+  "note": "derivations the design document describes that no entry covers yet (a completeness reader's list; to be added)",
+  "items": [
+   {
+    "name": "Complete n-body law seeded from the text (gurutva-purna tier)",
+    "section": "§13 The owner's n-body law, given only the text's numbers (§13.3–13.7)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/gurutva-purna.js",
+     "/home/user/bharat-ephemeris-offline/gurutva-purna-candra.js",
+     "/home/user/bharat-ephemeris-offline/gurutva-purna.test.js",
+     "/home/user/bharat-ephemeris-offline/scripts/derive-gurutva-purna.cjs",
+     "/home/user/bharat-ephemeris-offline/corpus/gurutva/purna.json"
+    ],
+    "derives": "All eight blocks of the owner's force law run from SS starting states (Sun, the text's five planets at Kepler-III distances 0.396–9.36 AU): yuga revolutions (apogee 489,268 / node 232,469 at 4°30′; 488,203 / 232,291 at the implied 5.161°), each block's share of apogee/node motion, the parallactic inequality −0.0349° sin D that the tidal limit cannot have, the gravitational Moon's term table, and the calendar shifts (tithi ends ≤114 min, Rāma Navamī 27→26 March). The gurutva/gurutva-candra ids name the text-only tidal-limit tier; covered only if 'gurutva' is meant to span both tiers."
+   },
+   {
+    "name": "Force-law block checks: tide T = −ṅa/3, J2 gradient, C22, live ṅ, 2PN sign",
+    "section": "§13.1–13.2 What the owner had already derived / Checked",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/dop853-nbody.js",
+     "/home/user/bharat-ephemeris-offline/gurutva-purna.test.js",
+     "/home/user/bharat-ephemeris-offline/radau.js"
+    ],
+    "derives": "Gauss's equations (da/dt = 2T/n, n ∝ a^−3/2) give T = −ṅa/3, returning ṅ = −25.858″/cy² exactly and 3.820 cm/yr recession; the J2 force equals −∇ of its potential to 5e-11 and the C22 term equals the (2,2) potential's axial pull exactly; block 8 alone moves the Moon by ½ṅt² with ṅ = −26.42″/cy² (2.2% over the input); the two force-law copies differ only in the 2PN sign (commit b8444c4). pn2-schwarzschild covers the 2PN sign alone; no id covers the tidal/J2/C22 derivations."
+   },
+   {
+    "name": "samskara.js — the general saṃskāra fitter (median, LSQ with freeze, robust)",
+    "section": "§17.8 Saṃskāra; §18.5 Saṃskāra (decisions 36-37)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/samskara.js",
+     "/home/user/bharat-ephemeris-offline/samskara.test.js"
+    ],
+    "derives": "Corrects the text's own parameters by bīja and dhruva only: the median path in whole kalā with Δbhagaṇa/Śakābda rates from two epochs ≥10 years apart; Gauss-Newton weighted least squares with an identifiability freeze by Jacobi rotations (unseen/degenerate/weak, named); the robust 4σ default; inequalities (first crescents, eclipse-free pūrṇimās); fromLedger; synthetic closed loops (χ²/dof 0.99, dhruvas +4/−12 kalā exact, Δbhagaṇa 248 ± 7.8) and the Parahita replay recovering 36/425, 65/134, 143/384 exactly. parameshvara-samskara covers §21's application, not the fitter."
+   },
+   {
+    "name": "Mādhava's sine carried to R = 3438 in every SS module (ss-madhava)",
+    "section": "§15.2 Mādhava and Bhāskara; §17.3 Mādhava's sine in every SS module; §18.2 The sine: Mādhava's, everywhere",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/sphuta.js",
+     "/home/user/bharat-ephemeris-offline/spanda-ganita.js",
+     "/home/user/bharat-ephemeris-offline/ss-madhava.test.js",
+     "/home/user/bharat-ephemeris-offline/katapayadi.test.js"
+    ],
+    "derives": "The five Kaṭapayādi coefficients are exact to the third (5400′ − c₁ + c₂ − c₃ + c₄ − c₅ = 12,375,888‴ = his radius); the radius cancels (places on 3438 equal exact Mādhava places on 3437′44″48‴ to 2e-7°); what table→Mādhava moves (Sun ≤4.8″, Moon ≤14.8″, planets ≤2.6′, own-horizon lagna 0.25°→0.05″, Sun RA rms 3.6→0.00003 asus, 2026 amāvāsyās −27.6…+32.0 s; Mars's double stations vanish; the 15 recorded eclipses keep their verdicts). Spread over katapayadi/spanda-ganita/sphuta; no id names the sine tier itself."
+   },
+   {
+    "name": "vedha.html — the observation companion and the first season plan",
+    "section": "§19 The observations begin: vedha.html (twelfth revision)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/vedha.html",
+     "/home/user/bharat-ephemeris-offline/vedha-page.js",
+     "/home/user/bharat-ephemeris-offline/scripts/vedha-ui.test.cjs",
+     "/home/user/bharat-ephemeris-offline/sw.js"
+    ],
+    "derives": "An offline page running the sovereign engine on the owner's device: the place (the Dhruva star's two meridian altitudes, palabhā, deśāntara from a timed lunar eclipse), the text's predictions in the owner's units (noon shadow, junction-star transits as bowl counts, crescent evenings, Moon on a star, every eclipse of 400 days) written into the ledger before the day, recording of the six kinds, the chained ledger kept/exported/imported and certified byte for byte; the first-season table at Ujjayinī (crescent 2026-10-11/12 at 5.4/14.6 kālāṃśa, lunar eclipse 2027-02-21 mag 0.72, solar 2027-08-02 total). vedha-lekha covers the ledger module, not the page."
+   },
+   {
+    "name": "siddhanta-panchanga.html — the public pañcāṅga on the sovereign engine",
+    "section": "§22.3 What was done (commit b1d5122)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/siddhanta-panchanga.html",
+     "/home/user/bharat-ephemeris-offline/siddhanta-panchanga-page.js",
+     "/home/user/bharat-ephemeris-offline/scripts/siddhanta-panchanga-ui.test.cjs"
+    ],
+    "derives": "The public pañcāṅga in clock time for any place: month, festivals, eclipses, daśā and the year panel at ±49,000 years with adhika/kṣaya months on the text tiers through ss-tier.js, and the dṛk tier through math-core's tier API with its span refusal; every label from M.TIERS; checked against the same modules in node. Possibly intended under panchanga-calendar."
+   },
+   {
+    "name": "ss-tier.js adapter and tier-unity: math-core equals the sovereign modules bit for bit",
+    "section": "§23 The three choices (2026-10-08 → 2026-10-09)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/ss-tier.js",
+     "/home/user/bharat-ephemeris-offline/tier-unity.test.js",
+     "/home/user/bharat-ephemeris-offline/math-core.js",
+     "/home/user/bharat-ephemeris-offline/siddhanta-tier.js"
+    ],
+    "derives": "One gate-clean adapter from a Julian day (t = jd − 588465.5 + 75.7885/360, no ΔT) to the text's quantities computed only by sovereign modules; math-core's classical path delegates to it and equals sphuta/ss-graha/panchanga/ss-ahargana/dasha/muhurta/utsava/ss-chaya/ss-grahana bit for bit at 200 instants over ±50,000 years; the vendored VSOP87/ELP and Astronomy Engine demoted to test referees. deep-time-tiers may be meant to cover it."
+   },
+   {
+    "name": "The paramparā registry as data (records, time-units, graha names)",
+    "section": "§23.2 The paramparā as data",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/corpus/parampara/registry.json",
+     "/home/user/bharat-ephemeris-offline/corpus/sources/time-units.json",
+     "/home/user/bharat-ephemeris-offline/corpus/parampara/graha.json",
+     "/home/user/bharat-ephemeris-offline/corpus/parampara/etext-lines.json",
+     "/home/user/bharat-ephemeris-offline/parampara.js",
+     "/home/user/bharat-ephemeris-offline/parampara-record.js",
+     "/home/user/bharat-ephemeris-offline/parampara.test.js",
+     "/home/user/bharat-ephemeris-offline/corpus/parampara/README.md"
+    ],
+    "derives": "59 historical records (20 observations, 12 determinations, 9 rules, 9 doctrines, 7 owner-statements, 2 instrument operations), each with its Sanskrit line, edition, page and locus; every time unit with the text that states its ratio (pala = 1/60 ghaṭī); the BPHS naming layer; loaded, validated and served to pages by parampara.js / parampara-record.js. parameshvara-samskara covers only the one determination that is applied."
+   },
+   {
+    "name": "The 108 lattice as a tested property (lattice-invariants)",
+    "section": "§14.2–14.3 The 108 lattice / What is exact, and how it was checked",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/lattice-invariants.test.js",
+     "/home/user/bharat-ephemeris-offline/spanda-ganita.js",
+     "/home/user/bharat-ephemeris-offline/math-core.js"
+    ],
+    "derives": "The ahorātra is 328,050,000,000 = 2⁷·3⁸·5⁸ spandas and one arcsecond 253,125 = 3⁴·5⁵; tithi, karaṇa, nakṣatra, yoga and pāda are integer cells (108² divides N, 108³ does not); meanRawExact residues return to zero at one mahāyuga and equal the served mean places by an independent BigInt path; a limb's end is the first spanda past its cell edge with a one-spanda certificate. Probably under spanda-ganita; listed because the suite and theorem are separate."
+   },
+   {
+    "name": "Mādhava's paridhi verse and the Kaṭapayādi π-verse (library)",
+    "section": "§18.1 The three other sessions (PR #4 merged)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/library-pi-verse.test.js",
+     "/home/user/bharat-ephemeris-offline/granthas.test.js",
+     "/home/user/bharat-ephemeris-offline/math-core.js",
+     "/home/user/bharat-ephemeris-offline/editions/madhava-full-edition.html",
+     "/home/user/bharat-ephemeris-offline/library.html"
+    ],
+    "derives": "The paridhi verse's bhūtasaṃkhyā word values checked against the Sūrya-Siddhānta's own word-numerals (six attested, two by synonym, three absent) and its integer giving π = 3.141592653592…; the π-verse decodes to 32 digits of which exactly 31 agree with π (Machin's formula in exact integers), read left to right as the exception to vāmato gatiḥ; the stale Mādhava attribution guarded out. Possibly under katapayadi or granthas-editions."
+   },
+   {
+    "name": "What in the repositories is an observation (khagola review finding)",
+    "section": "§21.1 What in the repositories is an observation",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/corpus/jyotirmimamsa/eclipses.json",
+     "/home/user/bharat-ephemeris-offline/corpus/jyotirmimamsa/readings.json"
+    ],
+    "derives": "Across seven repositories the only sightings are the fifteen dated eclipses of Parameśvara and Nīlakaṇṭha, Parameśvara's ayanāṃśa and Tycho's 1563 conjunction; every festival/tithi dataset is engine-made; the engine reproduces 17 of 19 kept festival days while missing the ancestors' eclipse contacts by up to 3 ghaṭikā (the median deciding tithi boundary 13 ghaṭī from its window edge), so festival days carry almost no information about the sky. A council measurement; its report is kept outside the repository, no module holds it."
+   },
+   {
+    "name": "The ṛtu by SS 14.9-14.10 and the five time-upagrahas by BPHS 3.66-3.70",
+    "section": "§22.3 What was done (commit f9f385f, the legacy pages)",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/math-core.js",
+     "/home/user/bharat-ephemeris-offline/math-core.test.js",
+     "/home/user/bharat-ephemeris-offline/corpus/bphs/canon.json"
+    ],
+    "derives": "rituOfSauraMasa: the season of a nirayaṇa saura month, two months each from the Makara saṅkrānti (SS 14.9-10); JY-04: Gulika, Kāla, Mṛtyu, Ardhaprahara and Yamaghaṇṭaka as the lagna at the planet's part of day or night cut into eight (BPHS 3.66-70 from the repository's own text). Small text rules on the legacy pages with no ledger id."
+   },
+   {
+    "name": "Āryabhaṭa's 24 sines in math-core.js: the text's numbers, not rounded R·sin",
+    "section": "§15.2 Mādhava and Bhāskara (error left for the owner); §17.7 The edition and the old code",
+    "files": [
+     "/home/user/bharat-ephemeris-offline/math-core.js",
+     "/home/user/bharat-ephemeris-offline/math-core.test.js"
+    ],
+    "derives": "aryabhataSineTable() rounded R·sin and printed 1316, 1521, 2977, 3083, 3176 at 22.5°, 26.25°, 60°, 63.75°, 67.5° where the text's table (and the same file's ARYABHATA_JYA_24) has 1315, 1520, 2978, 3084, 3177; it now serves the text's 24 sines. A measured correction rather than a derivation; may belong under granthas-editions."
+   }
+  ]
+ }
+}

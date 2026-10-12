@@ -4,19 +4,22 @@ every verse of editions/parashara-rahasya-full-edition.html that carries the "co
 
   --list            write corpus/bphs/pending-verses.md (chapter, id, witness, Devanāgarī) — the worklist
   --grok            generate treatments with the book's Grok pipeline (same prompt as tribev2/bphs-book/bdriver.py:
-                    style-prompt.md + dossier.md, batches of 7) into corpus/bphs/treatments/; needs `grok login`
+                    style-prompt.md + dossier.md, batches of 7) into corpus/bphs/treatments/; needs `grok login`,
+                    $BPHS_PIPELINE_DIR (the directory holding style-prompt.md and dossier.md) and the grok CLI
+                    ($GROK_BIN, or `grok` on PATH)
   --inject          read corpus/bphs/treatments/*.md ("#### VERSE c.n" sections, the pipeline's markdown format),
-                    validate (every pending verse present, the four mandatory labels, no preamble/refusal), convert
+                    validate (every pending verse present, the four mandatory labels, no preamble/refusal, no
+                    working-note or agent-report phrase), convert
                     with the assembler's markdown rules (tribev2/bphs-book/bassemble.py) and replace the pending
                     blocks; update chapter notices and the preface count. Idempotent.
 
 Treatments live in corpus/bphs/treatments/ and are part of the repository (provenance of every commentary).
 """
-import re, os, sys, json, glob, html, subprocess, time
+import re, os, sys, json, glob, html, subprocess, time, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ED = os.path.join(ROOT, 'editions', 'parashara-rahasya-full-edition.html')
 CB = os.path.join(ROOT, 'corpus', 'bphs'); TR = os.path.join(CB, 'treatments'); os.makedirs(TR, exist_ok=True)
-PIPE = os.path.expanduser('~/Projects/tribev2/bphs-book')
+PIPE = os.environ.get('BPHS_PIPELINE_DIR')   # the bphs-book pipeline directory; needed only by --grok
 DATE = '2026-09-21'
 CANON = json.load(open(os.path.join(CB, 'canon.json'), encoding='utf-8'))['chapters']
 
@@ -59,6 +62,9 @@ def md_to_html(md):
     return "\n".join(out)
 
 MANDATORY = ["**पदच्छेद-अन्वय (शब्दार्थ):**", "**हिन्दी भावार्थ:**", "**English rendering:**", "**गणित / "]
+# working notes and agent-report text that must never reach the edition (each phrase is written so this line does not match itself)
+SCRATCH = re.compile(r"let me (?:redo|recompute|output)|i need to clean[ ]up|task complete\.|batch[ ]complete:|rendered[ ]per style-prompt"
+                     r"|CLAUDE\.md|OPERATORS[-]BOOTED|CLAUDE[-]VRAT", re.I)
 def load_treatments():
     tr = {}
     for f in sorted(glob.glob(os.path.join(TR, '*.md'))):
@@ -70,6 +76,8 @@ def load_treatments():
 def validate(vid, body):
     probs = [l for l in MANDATORY if l not in body]
     if re.search(r"\b(I cannot|I can't|As an AI|I'm sorry)\b", body): probs.append('refusal/preamble')
+    m = SCRATCH.search(body)
+    if m: probs.append('working-note phrase (%s)' % m.group(0))
     if len(body) < 300: probs.append('too short (%d chars)' % len(body))
     if '$' in body: probs.append('LaTeX $ present')
     return ['%s: %s' % (vid, p) for p in probs]
@@ -86,7 +94,10 @@ def cmd_list():
     print('pending:', len(P), 'verses →', os.path.join(CB, 'pending-verses.md'))
 
 def cmd_grok():
-    GROK = os.path.expanduser('~/.grok/bin/grok'); STYLE = open(os.path.join(PIPE, 'style-prompt.md'), encoding='utf-8').read(); DOSSIER = open(os.path.join(PIPE, 'dossier.md'), encoding='utf-8').read()
+    GROK = os.environ.get('GROK_BIN') or shutil.which('grok')
+    if not PIPE or not os.path.isdir(PIPE): sys.exit('--grok needs BPHS_PIPELINE_DIR: the directory holding style-prompt.md and dossier.md')
+    if not GROK: sys.exit('--grok needs the grok CLI: set GROK_BIN or put grok on PATH')
+    STYLE = open(os.path.join(PIPE, 'style-prompt.md'), encoding='utf-8').read(); DOSSIER = open(os.path.join(PIPE, 'dossier.md'), encoding='utf-8').read()
     SYS = ("You are a bilingual book-writing engine. You write the requested document content directly, completely, and in full in one response. "
            "You never write plans, acknowledgments, preambles, or closing remarks — only the deliverable content. You have NO tools and NO files to consult: everything needed is in the prompt; write immediately.")
     _, P = pending(); tr = load_treatments(); todo = [v for v in P if '%d.%d' % (v['ch'], v['n']) not in tr]

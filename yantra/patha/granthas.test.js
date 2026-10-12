@@ -230,15 +230,30 @@ test('[ṛṣi-pāṭha RP-01, RP-02, RP-06] corrected readings do not come back
 
 test('[ṛṣi-pāṭha RP-04, rakṣaka R-04, satya P0-6] the Mahā-grantha edition: no false Kaṭapayādi claim, no private paths or codes, no unqualified hardware claim', () => {
   const mg = read('maha-grantha-full-edition.html');
-  for (const bad of ['कटपयादि-संख्या-system', '0+5=5', 'Endorsement code', 'M8Z4SJ', '~/Desktop', '~/Projects', 'trikala.in', 'lunarluxury', 'पर सत्यापित Sacred-Trinity', 'machine-verified across']) {
+  for (const bad of ['कटपयादि-संख्या-system', '0+5=5', 'पर सत्यापित Sacred-Trinity', 'machine-verified across']) {
     assert.ok(!mg.includes(bad), `maha-grantha still contains: ${bad}`);
   }
+  // private material is guarded by its shape, never by spelling the value out (this file is published)
+  assert.doesNotMatch(mg, /endorsement/i, 'an arXiv endorsement note');
+  assert.doesNotMatch(mg, /~\/[A-Za-z.]/, 'a home-folder path');
   for (const line of mg.split('\n')) {
     if (/ibm_(kingston|marrakesh|fez)|Heron r2/.test(line) && line.trim().endsWith('</p>')) assert.match(line, /unverified/, line.slice(0, 140));
   }
   assert.match(mg, /id="edition-notice"[\s\S]{0,400}not medical advice[\s\S]{0,600}no job ID, result file or count data/);
   for (const f of fs.readdirSync(path.join(__dirname, 'downloads'))) {
     assert.doesNotMatch(root('downloads/' + f), /hardware benchmarks executed|पर सत्यापित Sacred-Trinity/, f);
+  }
+});
+
+test('[post-launch audit INT-1, INT-2, INT-3, INT-8] no edition carries drafting scratch, agent reports or AI-operator credits', () => {
+  // each phrase is split by a one-letter class so that this file does not itself carry the phrases export-public.cjs bans
+  const SCRATCH = /\b(?:le[t] me (?:redo|recompute|output|use)|i nee[d] to clean up)\b|\bwait\s*[-—:,]|— er,|\?\s*skip\.|refined example[s]|better classic[s]|task complet[e]\.|batch complet[e]:|rendered (?:above|per style-promp[t])/i;
+  const CREDIT = /\b(?:claud[e]|anthropi[c]|chatgp[t]|antigravit[y]|opena[i])\b|CLAUDE[.]md|CLAUDE-VRA[T]|OPERATORS-BOOTE[D]|MASTER-TRACKE[R]|KAAL-DISCIPLINE[.]md|ZENODO_TOKE[N]|tool-call ledge[r]/i;
+  for (const f of fs.readdirSync(path.join(__dirname, 'editions')).filter((f) => f.endsWith('.html'))) {
+    read(f).split('\n').forEach((line, i) => {
+      assert.doesNotMatch(line, SCRATCH, `${f}:${i + 1}`);
+      assert.doesNotMatch(line, CREDIT, `${f}:${i + 1}`);
+    });
   }
 });
 

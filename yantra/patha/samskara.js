@@ -1,7 +1,9 @@
-/* samskara.js — संस्कार: correcting the text's OWN numbers from the owner's OWN observations, the way the tradition did —
- * by bīja (a small change to a revolution number) and dhruva (a new mean place at a declared epoch) — and never by
- * borrowing a number. Every observation enters through the text's own forward model; every correction is a change to one
- * of the text's own parameters; nothing is computed, seeded or refereed by any modern ephemeris or table.
+/* samskara.js — संस्कार: correcting the text's OWN numbers from recorded observations, the way the tradition did — the
+ * paramparā's own records first (the dated eclipses of Parameśvara and Nīlakaṇṭha, corpus/parampara/registry.json →
+ * corpus/jyotirmimamsa/readings.json), the owner's own when he gives them — by bīja (a small change to a revolution
+ * number) and dhruva (a new mean place at a declared epoch) — and never by borrowing a number. Every observation enters
+ * through the text's own forward model; every correction is a change to one of the text's own parameters; nothing is
+ * computed, seeded or refereed by any modern ephemeris or table.
  *
  * THE PARAMETERS (each switchable by name; the fit moves only those named in opts.params):
  *   <body>.rev          revolutions in a yuga: sun 4,320,000, moon 57,753,336, moonApogee 488,203, node 232,238 (westward)
@@ -60,9 +62,13 @@
  * as bhūtasaṅkhyā words from a lexicon the caller builds from the text's own verse words (lexiconFromVerses), so no word
  * here is invented.
  *
- * Tags: a result is "[synthetic]" whenever any record says synthetic (and every synthetic record must name its generator);
- * "[measured]" only when every record is the owner's. The model fitted is the text's, not the sky's: the corrections
- * describe how the owner's sky differs from the text within the text's own form of motion.
+ * Tags, from each record's `source` (owner 2026-10-08: "use those observations as data"): a result is "[synthetic]"
+ * whenever any record says synthetic (and every synthetic record must name its generator); "[paramparā]" when every record
+ * is a historical one (source "parampara": the ancestors' recorded sightings, each with its locus); "[measured]" only when
+ * every record is the owner's (source "owner", or no source — the ledger's records); "[paramparā+measured]" when both are
+ * pooled, which happens only on request (opts.pool: true) — by default the two are never mixed. The model fitted is the
+ * text's, not the sky's: the corrections describe how the recorded sky differs from the text within the text's own form
+ * of motion.
  * THE DEFAULT PATH (owner, 2026-10-07: "use everything that aligns with 100% accuracy"): `correct(observations)` runs
  * `robust` — the least-squares fit, with any record beyond 4σ set aside one at a time and named — which uses every record
  * as the fit does and, like the median, is not moved by one wild record. `method: "median"` runs `dhruvaMedian` —
@@ -124,6 +130,7 @@
     def(`${b}.epoch`, { kind: "epoch", body: b, unit: "arcmin", scale: fast ? 60 : 600, step: fast ? 0.05 : 0.5 });
   }
   def("sunApogee.epoch", { kind: "epoch", body: "sunApogee", unit: "arcmin", scale: 600, step: 0.5 });
+  def("sunApogee.rev", { kind: "rev", body: "sunApogee", unit: "revolutions a yuga", scale: 1000, step: 10 });
   for (const b of ["sun", "moon"]) for (const end of ["even", "odd"]) def(`${b}.paridhi.${end}`, { kind: "paridhi", body: b, end, unit: "degrees of the epicycle", scale: 1, step: 0.01 });
   def("moon.latitude", { kind: "latitude", body: "moon", unit: "arcmin", scale: 30, step: 0.1 });
   def("ayanamsha.phase", { kind: "ayanamsha", unit: "degrees of the libration arc", scale: 2, step: 0.01 });
@@ -202,7 +209,7 @@
     const d = (k) => x[k] || 0;
     const L = {};
     for (const b of BODIES) L[b] = { e: d(`${b}.epoch`) / 60, n: (RETRO[b] ? -1 : 1) * d(`${b}.rev`) * perDay };
-    const sunApogeeE = d("sunApogee.epoch") / 60;
+    const sunApogeeE = d("sunApogee.epoch") / 60, sunApogeeN = d("sunApogee.rev") * perDay;
     const pairSun = [S.PARIDHI.sun[0] + d("sun.paridhi.even"), S.PARIDHI.sun[1] + d("sun.paridhi.odd")];
     const pairMoon = [S.PARIDHI.moon[0] + d("moon.paridhi.even"), S.PARIDHI.moon[1] + d("moon.paridhi.odd")];
     const incl = S.MOON_MAX_LATITUDE_ARCMIN + d("moon.latitude");
@@ -211,7 +218,7 @@
     function mean(t) {
       const b = base(t), tau = t - tRef, out = {};
       for (const k of BODIES) out[k] = mod(b[k] + L[k].e + L[k].n * tau, 360);
-      if (b.sunApogee !== undefined) out.sunApogee = mod(b.sunApogee + sunApogeeE, 360);
+      if (b.sunApogee !== undefined) out.sunApogee = mod(b.sunApogee + sunApogeeE + sunApogeeN * tau, 360);
       return out;
     }
     /** True Sun and Moon (sidereal degrees), the node, and the Moon's latitude (arcmin): SS 2.29-2.45, 2.57. */
@@ -224,6 +231,7 @@
     }
     /** SS 3.9-3.10 with the libration's phase, amplitude and rate moved. */
     function ayanamsha(t) {
+      if (ctx.ayanamshaFn) return ctx.ayanamshaFn(t);                                 // the tier's own rule (see model)
       needTrue();
       const b = S.bhuja(base(t).theta + ay.phase + ay.rate * (t - tRef));
       return -b.sign * ay.amp / 90 * b.bhuja;
@@ -244,13 +252,15 @@
     }
     return { x, ctx, mean, places, ayanamsha, sayanaSun, motion, planet };
   }
-  function contextOf(canonName, epoch) {
+  function contextOf(canonName, epoch, ayanamshaFn = null) {
     const canon = canonOf(canonName);
     if (!Number.isFinite(epoch)) throw new TypeError("samskara: the epoch is a Kali day");
-    return { canon, epoch, base: baseOf(canon), planetBase: planetBaseOf() };
+    if (ayanamshaFn !== null && typeof ayanamshaFn !== "function") throw new TypeError("samskara: opts.ayanamsha is a function of the day count (degrees)");
+    return { canon, epoch, base: baseOf(canon), planetBase: planetBaseOf(), ayanamshaFn };
   }
-  /** The model at the text's values moved by `deltas`, about a declared epoch (Kali day). */
-  function model(deltas, opts = {}) { return buildModel(contextOf(opts.canon, opts.epoch ?? 0), deltas || {}); }
+  /** The model at the text's values moved by `deltas`, about a declared epoch (Kali day). opts.ayanamsha: a tier's own
+   *  ayanāṃśa rule (a function of t, degrees) in place of the text's libration — ss-tier.js gives the Kerala tier's. */
+  function model(deltas, opts = {}) { return buildModel(contextOf(opts.canon, opts.epoch ?? 0, opts.ayanamsha ?? null), deltas || {}); }
 
   // ── events on the model: opposition, conjunction, the lunar eclipse, the crescent ───────────────────
   /** The instant near t0 at which Moon − Sun = target degrees (Newton on the model's own places). */
@@ -327,12 +337,19 @@
     const geom = (MM, t) => {
       const b = { sun: MM.motion(t, "sun"), moon: MM.motion(t, "moon") }, d = GH.discsFrom(b);
       const beta = MM.places(t).latitude - nati(t - (MM === M0 ? 0 : shift));
-      return { beta, halfSum: (d.sun + d.moon) / 2, sthiti: GH.ardhas(d.sun, d.moon, beta, b.moon - b.sun).sthiti, grahya: d.sun };
+      const halves = GH.ardhas(d.sun, d.moon, beta, b.moon - b.sun);
+      return { beta, halfSum: (d.sun + d.moon) / 2, sthiti: halves.sthiti, vimarda: halves.vimarda, grahya: d.sun };
     };
     const at = (c) => {
-      if (c === "madhya" || E0.contacts[c] === null || E0.contacts[c] === undefined) return E0.middle + shift;
-      const s = c === "sparsha" ? -1 : 1, t0 = E0.contacts[c], g0 = geom(M0, t0), g = geom(M, t0 + shift);
-      const d = (g.sthiti > 0 ? g.sthiti : 0) - (g0.sthiti > 0 ? g0.sthiti : 0);     // nāḍīs
+      if (!["madhya", "sparsha", "nimilana", "unmilana", "moksha"].includes(c))
+        throw new RangeError(`samskara: unknown solar contact ${c}`);
+      if (c === "madhya") return tm;
+      if (!E0.contacts || !Number.isFinite(E0.contacts[c])) return null;
+      const s = (c === "sparsha" || c === "nimilana") ? -1 : 1;
+      const t0 = E0.contacts[c], g0 = geom(M0, t0), g = geom(M, t0 + shift);
+      const duration = (c === "nimilana" || c === "unmilana") ? "vimarda" : "sthiti";
+      if (!(g[duration] > 0) || !(g0[duration] > 0)) return null;
+      const d = g[duration] - g0[duration];     // nāḍīs; inner contacts use vimarda (SS 6.20–22)
       return t0 + shift + s * d / 60;
     };
     const g = geom(M, tm);
@@ -348,7 +365,25 @@
   }
 
   // ── observations → equations ────────────────────────────────────────────────────────────────────────
-  const COMMON = ["id", "kind", "synthetic", "generator", "observer", "note"];
+  const COMMON = ["id", "kind", "synthetic", "generator", "observer", "note", "source", "locus"];
+  // where a record comes from: the paramparā's recorded sightings (with a locus in a text) or the owner's own ledger
+  const SOURCES = Object.freeze(["parampara", "owner"]);
+  const sourceOf = (o) => (o && o.source !== undefined ? o.source : "owner");
+  /** The tag of a set of records (see the header): synthetic overrides; then paramparā, owner, or both pooled. */
+  function tagOf(observations) {
+    if (observations.some((o) => o.synthetic)) return "[synthetic]";
+    const s = new Set(observations.map(sourceOf));
+    return s.size === 2 ? "[paramparā+measured]" : s.has("parampara") ? "[paramparā]" : "[measured]";
+  }
+  /** The paramparā's records and the owner's are fitted together only when the caller asks (opts.pool: true). */
+  function checkSources(observations, opts) {
+    for (const o of observations) {
+      if (!o || o.source === undefined) continue;
+      if (!SOURCES.includes(o.source)) throw new RangeError(`samskara: ${o.id}.source is "parampara" or "owner"`);
+      if (o.source === "parampara" && !(typeof o.locus === "string" && o.locus)) throw new RangeError(`samskara: ${o.id} is a paramparā record and must name its locus in a text`);
+    }
+    if (new Set(observations.map(sourceOf)).size === 2 && opts.pool !== true) throw new RangeError("samskara: the paramparā's records and the owner's are pooled only on request (opts.pool: true); by default each is fitted on its own");
+  }
   const FIELDS = Object.freeze({
     chaya: ["t", "day", "site", "palabha", "chaya", "dir", "ayana", "sigmaVyangula"],
     "surya-sayana": ["t", "lambda", "sigma"],
@@ -631,6 +666,7 @@
    *  shared), scales ({ name: scale }), freezeAbove (1), conditionMax (1e12), maxIter (20), bija (true: both forms). */
   function samskara(observations, opts = {}) {
     const canon = canonOf(opts.canon);
+    if (Array.isArray(observations)) checkSources(observations, opts);
     const eqs = equationsOf(observations, canon);
     const times = eqs.map((e) => e.t).filter(Number.isFinite);
     const epoch = opts.epoch ?? Math.round(times.reduce((a, b) => a + b, 0) / times.length);
@@ -698,7 +734,7 @@
     }
     const nEq = rows.filter((r) => !r.ineq).length, dof = nEq - free.length;
     const out = {
-      tag: synthetic ? "[synthetic]" : "[measured]", synthetic, canon: canon.name, canonSource: canon.source, epoch,
+      tag: tagOf(observations), synthetic, canon: canon.name, canonSource: canon.source, epoch,
       observations: observations.length, rows: rows.length, iterations: iter, chi2: after.chi2, dof, chi2PerDof: dof > 0 ? after.chi2 / dof : null,
       params: {}, free: free.slice(), frozen: F.frozen, spectrum: F.spectrum, residuals: { before, after },
       covariance: { params: free.slice(), matrix: cov }, deltas: { ...x },
@@ -898,6 +934,8 @@
       out.push(...fromVedha(file, { sigmaVyangula: opts.sigmaVyangula ?? 1 }));
     }
     for (const r of chayaRecs) if (r.kind !== "madhyahna") skipped.push({ id: r.id, why: `${r.kind}: reduced by ss-chaya.js for the site and the clock (tier a), not a parameter of the motion` });
+    for (const e of Lf.entries) if ((V.FRAME_KINDS || ["uttara-rekha", "ayananta-yugma"]).includes(e.record.kind))
+      skipped.push({ id: e.record.id, why: `${e.record.kind}: a frame record (true north, or ε and the latitude from the solstice noons), reduced by vedha-lekha.js and shown beside the text's values; not a parameter of the motion` });
     const ecl = new Map();
     for (const x of red.records) {
       const r = src.get(x.id);
@@ -941,6 +979,7 @@
    *  least ten years apart (opts.epochs [[from, to], [from, to]], or the records split at their middle time): then
    *  Δbhagaṇa = the medians' slope × the yuga's civil days ÷ 21,600, whole (form a), and the Śakābda form (b). */
   function dhruvaMedian(observations, opts = {}) {
+    if (Array.isArray(observations)) checkSources(observations, opts);
     const canon = canonOf(opts.canon), eqs = equationsOf(observations, canon);
     const times = eqs.map((e) => e.t).filter(Number.isFinite);
     const epoch = opts.epoch ?? Math.round(median(times));
@@ -1000,7 +1039,7 @@
       } else entry.rate = { determined: false, why: "a rate needs two epochs at least ten years apart, with three records in each (design §4.5)" };
       bodies[b] = entry;
     }
-    return { method: "median", tag: observations.some((o) => o.synthetic) ? "[synthetic]" : "[measured]", canon: canon.name, epoch, bodies, unused,
+    return { method: "median", tag: tagOf(observations), canon: canon.name, epoch, bodies, unused,
       note: "the dhruva is the median residual in whole kalā (sky − text) at the epoch; the true-place residual is applied to the mean place [reading]" };
   }
   /** The robust fit: the least-squares fit, then the one record whose residual is worst beyond opts.reject σ (4) is set
@@ -1149,5 +1188,6 @@
     wholeMeanArcsec, sakabdaMinutes, sakabdaArcsec, chainOf, simplestBetween, ratEq,
     katapayadiOf, lexiconFromVerses, bhutasankhya,
     fromVedha, synthesize, prng, daysOf, fromLedger, dhruvaMedian, robust, correct,
+    SOURCES, tagOf,
   });
 });
