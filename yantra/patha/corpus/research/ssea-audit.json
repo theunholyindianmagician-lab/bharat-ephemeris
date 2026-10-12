@@ -5718,7 +5718,7 @@
      "quote": "(±15' Sun, ±15' Moon, ±5' Rāhu mean, ±20' Rāhu true, ±1' Lahiri)",
      "kind": "constant",
      "provenance": "owner-framework",
-     "textCitation": "none (owner tolerance envelope, CLAUDE.md / SOVEREIGNTY-MANIFEST §6 as cited in file)",
+     "textCitation": "none (owner tolerance envelope, the engine's own discipline file / SOVEREIGNTY-MANIFEST §6 as cited in file)",
      "summary": "The header envelope (Sun ±15', Moon ±15') contradicts the envelopes the suites actually assert: drik-cross-check.test.ts L85/L87 uses Sun ±3.5° and Moon ±12°, and SOVEREIGNTY-DEVIATION-REPORT.md L12-13 uses Sun ±1.5° and Moon ±6°. Three different envelopes for the same quantity.",
      "equation": "",
      "candidateForOurEngine": "Make one tolerance table the single source; generate the header and report envelope text from it.",
