@@ -39,7 +39,7 @@ PYVER = subprocess.run([PY, '-c', 'import platform; print(platform.python_versio
 CHECK = '--check' in sys.argv
 FILES = {'surya': 'Surya_Siddhanta_Rahasya', 'parashara': 'Parashara_Rahasya', 'grantha': 'Paramanu_Bija_Ganita', 'panini': 'Panini_Rahasya',
          'aryabhata': 'Aryabhata', 'brahmagupta': 'Brahmagupta', 'bhaskara': 'Bhaskara', 'madhava': 'Madhava', 'pingala': 'Pingala', 'sulba': 'Sulba',
-         'shunya_quantum': 'ShunyaQuantum', 'rasayana_dhatu': 'RasayanaDhatu'}
+         'shunya_quantum': 'ShunyaQuantum', 'rasayana_dhatu': 'RasayanaDhatu', 'mahabhashya': 'Mahabhashya'}
 BUNDLES = {'Tri': ['surya', 'parashara', 'grantha'], 'Quad': ['surya', 'parashara', 'grantha', 'panini'],
            'Deca': ['surya', 'parashara', 'grantha', 'panini', 'aryabhata', 'brahmagupta', 'bhaskara', 'madhava', 'pingala', 'sulba'],
            'Dodeca': ['surya', 'parashara', 'grantha', 'panini', 'aryabhata', 'brahmagupta', 'bhaskara', 'madhava', 'pingala', 'sulba', 'shunya_quantum', 'rasayana_dhatu']}
@@ -59,6 +59,10 @@ ANNEX_DEMOS = {
     ('rasayana_dhatu', 1): (['ashta_dhatu_resonance()'], 'returns the constants stated in the snippet (8 metal names, 43); the "status" field is a hardcoded label'),
     ('rasayana_dhatu', 2): (['pushpaka_lift_coef()'], 'returns the constants stated in the snippet; no aerodynamics is computed'),
     ('rasayana_dhatu', 3): (['sacred_geodesy_stats()'], 'total_sites = 51 + 12 + 5 is computed; berry_phase_rad is a constant stated in the snippet'),
+    ('mahabhashya', 1): (['count(GAUH_MARKS)', 'count(PRAYOJANA)', 'SABDA_DOMAINS'],
+                         'counts of the items the Paspaśāhnika itself enumerates (5 gavaya-marks, 5 prayojanas); no claim is derived from the counts'),
+    ('mahabhashya', 2): (["pratyahara('अ','ण्')", "pratyahara('अ','च्')", 'hal_slots()', 'hal_distinct()', 'adhyaya_padas()'],
+                         'pratyāhāras and the 32-pāda frame are generated from the 14 Śiva-sūtras encoded above; the ~1700-sūtra figure below is the traditional count of sūtras the Bhāṣya discusses, stated not computed'),
 }
 
 def load_corpus():
@@ -448,7 +452,7 @@ def dossier(D):
 
 def main():
     s, m, C = load_corpus(); C = corrections(C)
-    annex = annex_corrections({k: json.load(open(os.path.join(DL, FILES[k] + '_Full_Dataset.json'), encoding='utf-8')) for k in ('shunya_quantum', 'rasayana_dhatu')})
+    annex = annex_corrections({k: json.load(open(os.path.join(DL, FILES[k] + '_Full_Dataset.json'), encoding='utf-8')) for k in ('shunya_quantum', 'rasayana_dhatu', 'mahabhashya')})
     for k, D in annex.items():
         for ch in D['chapters']: regen_annex(k, ch)
     problems = []
