@@ -33,9 +33,10 @@ for c in range(1, 98):
     arts = [(m.group(0), m.group(1)) for m in re.finditer(r'<article class="verse" id="v%d-(\d+)">.*?</article>' % c, body, re.S)]
     existing = []
     for html_, n in arts:
-        sa = re.search(r'<div class="sa">(.*?)</div>', html_, re.S); tr = re.search(r'<div class="treatment">.*?</div></article>', html_, re.S)
+        sa = re.search(r'<div class="sa"[^>]*>(.*?)</div>', html_, re.S); tr = re.search(r'<div class="treatment">.*?</div></article>', html_, re.S)
         ia = re.search(r'<div class="iast">(.*?)</div>', html_, re.S)
-        existing.append({'n': int(n), 'deva': deva(sa.group(1)) if sa else '', 'iast': ia.group(1) if ia else '', 'treatment': tr.group(0)[:-len('</article>')] if tr else '', 'used': False})
+        pv = re.search(r'<div class="provenance">.*?</div>', html_, re.S)
+        existing.append({'n': int(n), 'deva': deva(sa.group(1)) if sa else '', 'iast': ia.group(1) if ia else '', 'treatment': tr.group(0)[:-len('</article>')] if tr else '', 'prov': pv.group(0) if pv else '', 'used': False})
     canon = CANON['chapters'][str(c)]; rep = REPORT[str(c)]
     out = []
     for v in canon['verses']:
@@ -49,27 +50,28 @@ for c in range(1, 98):
         sa_html = '<br>'.join(esc(x.strip()) for x in v['sa'].split('\n') if x.strip())
         prov = ''
         if match:
-            match['used'] = True; treatment = match['treatment']; iast_html = match['iast'] if sim(deva(match['iast']) or '', '') == 0 and match['iast'] else '<br>'.join(esc(x) for x in v['iast'].split('\n'))
+            match['used'] = True; treatment = match['treatment']; prov = match.get('prov', '')  # keep the per-verse provenance line on rerun (idempotent)
+            iast_html = match['iast'] if sim(deva(match['iast']) or '', '') == 0 and match['iast'] else '<br>'.join(esc(x) for x in v['iast'].split('\n'))
             iast_html = match['iast'] or '<br>'.join(esc(x.strip()) for x in v['iast'].split('\n') if x.strip())
         else:
             stats['pending'] += 1
             iast_html = '<br>'.join(esc(x.strip()) for x in v['iast'].split('\n') if x.strip())
-            if v['source'] == 'sanskritdocuments.org':
-                treatment = pending('लिया गया है (Wikisource पृष्ठ पर यह अध्याय दूसरे अध्याय का पाठ दोहराता था)।', 'taken', 'sanskritdocuments.org')
+            if v['source'] == 'witness-b':
+                treatment = pending('लिया गया है (witness-a प्रति में यह अध्याय दूसरे अध्याय का पाठ दोहराता था)।', 'taken', 'witness-b')
             else:
-                treatment = pending('पुनर्स्थापित किया गया है (पूर्व-निर्माण में इस क्रमांक पर अध्याय-शीर्षक पंक्ति आ गई थी)।', 'restored (the earlier build had placed the chapter-title line at this number)', 'sa.wikisource.org')
+                treatment = pending('पुनर्स्थापित किया गया है (पूर्व-निर्माण में इस क्रमांक पर अध्याय-शीर्षक पंक्ति आ गई थी)।', 'restored (the earlier build had placed the chapter-title line at this number)', 'witness-a')
             prov = '<div class="provenance">पाठ-स्रोत / text source: ' + esc(v['source']) + ' · ' + DATE + '</div>'
-        out.append('<article class="verse" id="v%d-%d"><div class="vnum">%d.%d</div><div class="sa">%s</div><div class="iast">%s</div>%s%s</article>' % (c, v['n'], c, v['n'], sa_html, iast_html, prov, treatment))
+        out.append('<article class="verse" id="v%d-%d"><div class="vnum">%d.%d</div><div class="sa" lang="sa">%s</div><div class="iast">%s</div>%s%s</article>' % (c, v['n'], c, v['n'], sa_html, iast_html, prov, treatment))
     stats['dropped_titles'] += sum(1 for e in existing if not e['used'] and 'ध्याय' in e['deva'] and len(e['deva']) < 45)
     unused = [e for e in existing if not e['used'] and not ('ध्याय' in e['deva'] and len(e['deva']) < 45)]
     intro = head.group(2)
     intro = re.sub(r'<p class="ch-notice">.*?</p>', '', intro, flags=re.S)
-    if canon['source'] == 'sanskritdocuments.org':
+    if canon['source'] == 'witness-b':
         dup = rep['wiki_duplicates_chapter']
         why = ('अध्याय %d का पाठ दोहराता था' % dup) if dup else 'अध्याय 24 के 34 श्लोक दोहराता था'
         why_en = ('repeated the text of chapter %d' % dup) if dup else 'repeated 34 verses of chapter 24'
-        note = ('<p class="ch-notice"><strong>पाठ-टिप्पणी (audit %s):</strong> इस अध्याय का Sanskrit-Wikisource पृष्ठ (2026-08-11) %s; यहाँ पाठ sanskritdocuments.org साक्षी से लिया गया है (%d श्लोक)। '
-                'जिन श्लोकों का पाठ पूर्व-संस्करण से मेल खाता है उनकी टिप्पणियाँ रखी गई हैं; शेष की टिप्पणियाँ लंबित हैं। / The Wikisource page for this chapter %s; the text below is from the sanskritdocuments.org witness (%d verses). Commentary is kept where the verse text matches the previous edition and pending elsewhere.</p>'
+        note = ('<p class="ch-notice"><strong>पाठ-टिप्पणी (audit %s):</strong> इस अध्याय की witness-a प्रति %s; यहाँ पाठ witness-b (स्वतन्त्र डिजिटल प्रति) से लिया गया है (%d श्लोक)। '
+                'जिन श्लोकों का पाठ पूर्व-संस्करण से मेल खाता है उनकी टिप्पणियाँ रखी गई हैं; शेष की टिप्पणियाँ लंबित हैं। / The witness-a copy of this chapter %s; the text below is from witness-b, an independent digital copy (%d verses). Commentary is kept where the verse text matches the previous edition and pending elsewhere.</p>'
                 % (DATE, why, len(canon['verses']), why_en, len(canon['verses'])))
         intro = note + intro
         chapter_notes.append((c, len(canon['verses'])))
@@ -85,11 +87,11 @@ for c in range(1, 98):
 s = re.sub(r'(97 अध्याय\s*[/,·]?\s*)3,?\d{3}( श्लोक)', lambda m: m.group(1) + '{:,}'.format(total_new) + m.group(2), s)
 s = re.sub(r'97 adhyāya · 3,?\d{3} verses', '97 adhyāya · %d verses' % total_new, s)
 if 'id="audit-note-2026-09-21"' not in s:
-    note = ('<div class="ch-intro" id="audit-note-2026-09-21"><p class="ch-notice"><strong>पाठ-संशोधन (audit %s):</strong> दो स्वतन्त्र साक्षियों (Sanskrit Wikisource, 2026-08-11; sanskritdocuments.org, %s) की श्लोक-दर-श्लोक तुलना में पाया गया कि Wikisource के अध्याय 16, 18, 20, 22, 23, 35 दूसरे अध्यायों का पाठ दोहराते थे और अध्याय 25 में अध्याय 24 के 34 श्लोक जुड़े थे; इन सात अध्यायों का पाठ अब sanskritdocuments.org से है। पूर्व-निर्माण में 39 अध्यायों में अध्याय-शीर्षक पंक्ति एक श्लोक के स्थान पर आ गई थी — वे श्लोक पुनर्स्थापित हैं, और 47 शीर्षक-पंक्तियाँ श्लोक-गणना से हटाई गईं। इस संस्करण की पिन: 97 अध्याय / %s श्लोक; हर श्लोक का स्रोत corpus/bphs/canon.json में दर्ज है। / Verse-by-verse comparison of two independent witnesses showed that the Wikisource pages of chapters 16, 18, 20, 22, 23 and 35 repeated other chapters and chapter 25 carried 34 verses of chapter 24; those seven chapters now follow sanskritdocuments.org. In 39 chapters the earlier build had put the chapter-title line in place of a verse (restored), and 47 title lines were removed from the verse count. This edition is pinned at 97 chapters / %s verses; every verse\'s source is recorded in corpus/bphs/canon.json.</p></div>'
+    note = ('<div class="ch-intro" id="audit-note-2026-09-21"><p class="ch-notice"><strong>पाठ-संशोधन (audit %s):</strong> दो स्वतन्त्र डिजिटल प्रतियों (witness-a, witness-b; मिलान-तिथि %s) की श्लोक-दर-श्लोक तुलना में पाया गया कि witness-a प्रति में अध्याय 16, 18, 20, 22, 23, 35 दूसरे अध्यायों का पाठ दोहराते थे और अध्याय 25 में अध्याय 24 के 34 श्लोक जुड़े थे; इन सात अध्यायों का पाठ अब witness-b से है। पूर्व-निर्माण में 39 अध्यायों में अध्याय-शीर्षक पंक्ति एक श्लोक के स्थान पर आ गई थी — वे श्लोक पुनर्स्थापित हैं, और 47 शीर्षक-पंक्तियाँ श्लोक-गणना से हटाई गईं। मूल पाठ प्राचीन सार्वजनिक-धरोहर शास्त्र है। इस संस्करण की पिन: 97 अध्याय / %s श्लोक; हर श्लोक का witness corpus/bphs/canon.json में दर्ज है। / Verse-by-verse comparison of two independent digital copies (witness-a, witness-b) of this public-domain classical text showed that witness-a of chapters 16, 18, 20, 22, 23 and 35 repeated other chapters and chapter 25 carried 34 verses of chapter 24; those seven chapters now follow witness-b. In 39 chapters the earlier build had put the chapter-title line in place of a verse (restored), and 47 title lines were removed from the verse count. This edition is pinned at 97 chapters / %s verses; every verse\'s witness is recorded in corpus/bphs/canon.json.</p></div>'
             % (DATE, DATE, '{:,}'.format(total_new), '{:,}'.format(total_new)))
     i = s.find('<section class="chapter" id="ch1">'); s = s[:i] + note + s[i:]
 if '.lbl.pending' not in s:
     s = s.replace('</style>', '.lbl.pending{background:#7a1f12;color:#fff2d8}.provenance{font-size:.78rem;color:#8a7a60;text-align:center;margin:-.4em 0 .8em}.ch-notice{border:1px solid #c9a25a;padding:.8em 1em;border-radius:4px;background:rgba(201,162,90,.08);font-size:.92rem}\n</style>', 1)
 open(ED, 'w', encoding='utf-8').write(s)
 n_articles = len(re.findall(r'<article class="verse" id="v\d+-\d+">', s))
-print('rebuilt:', stats, '| articles now', n_articles, '| canon total', total_new, '| chapters from sanskritdocuments', [c for c, _ in chapter_notes])
+print('rebuilt:', stats, '| articles now', n_articles, '| canon total', total_new, '| chapters from witness-b', [c for c, _ in chapter_notes])

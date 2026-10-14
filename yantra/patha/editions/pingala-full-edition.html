@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>पिङ्गल-छन्दःशास्त्र-रहस्यम् · Piṅgala Chandaḥśāstra · Full Critical Edition</title>
+<title>पिङ्गल-छन्दःशास्त्र-रहस्यम् · Piṅgala Chandaḥśāstra · Research Digest</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
 :root{--paper:#faf6ee;--ink:#211c15;--soft:#6b5f4e;--verm:#992d22;--gold:#a8781a;--indigo:#2c3e66;--rule:#d9cdb4;
@@ -38,17 +38,17 @@ pre{background:#1a1610;color:#e8e0d0;padding:14px 16px;overflow:auto;font-size:.
 <body>
 <nav class="top">
   <a href="../library.html">← Library</a>
-  <span style="color:#f4eedf;font:600 .85rem system-ui">Piṅgala Chandaḥśāstra · Full Critical Edition · Binary Arithmetic &amp; Meru</span>
+  <span style="color:#f4eedf;font:600 .85rem system-ui">Piṅgala Chandaḥśāstra · Research Digest · Binary Arithmetic &amp; Meru</span>
   <button onclick="window.print()" style="background:#eac97b;border:0;padding:6px 12px;font-weight:700;cursor:pointer">Print / PDF</button>
 </nav>
 <div class="pad"></div>
 <section class="cover">
   <h1>पिङ्गल-छन्दःशास्त्र-रहस्यम्</h1>
   <div class="subtitle-en">Piṅgala Chandaḥśāstra Rahasya</div>
-  <div class="badge-honest">FULL CRITICAL EDITION · MERU PRASTARA · BINARY NUMERATION</div>
+  <div class="badge-honest">सारांश-संस्करण (digest) · २ श्लोक प्रस्तुत · पूर्ण ग्रन्थ नहीं</div>
   <div class="tagline">
     c. 300–200 ई.पू. में आचार्य पिङ्गल द्वारा रचित द्विआधारी गणित (Binary System), मेरुप्रास्तार (Pascal's Triangle), 
-    तथा मात्राकांचन (Fibonacci Series) का विश्व का सबसे प्राचीन ऐतिहासिक ग्रन्थ।
+    तथा मात्रामेरु (Fibonacci Series) का विश्व का सबसे प्राचीन ऐतिहासिक ग्रन्थ।
   </div>
   <p style="margin-top:28px;color:var(--soft)">Pardeep Sehrawat · KAAL Publications · MMXXVI</p>
 </section>
@@ -74,18 +74,18 @@ pre{background:#1a1610;color:#e8e0d0;padding:14px 16px;overflow:auto;font-size:.
   </article>
 
   <article class="verse">
-    <div class="vnum">१.२ (छन्दःशास्त्र ८.२३-२५)</div>
-    <div class="sa">द्विरर्धे । रूपे शून्यम् । द्विर्द्विने तु ॥</div>
-    <div class="iast">dvirardhe | rūpe śūnyam | dvirdvine tu ||</div>
+    <div class="vnum">१.२ (छन्दःशास्त्र ८.२८-३१)</div>
+    <div class="sa">द्विः अर्धे । रूपे शून्यम् । द्विः शून्ये । तावदर्धे तद्गुणितम् ॥</div>
+    <div class="iast">dviḥ ardhe | rūpe śūnyam | dviḥ śūnye | tāvad ardhe tadguṇitam ||</div>
     <div class="treatment">
-      <p><span class="lbl">द्विआधारी रूपान्तरण (Binary Conversion Algorithm - Naṣṭa/Udggiṣṭa)</span></p>
-      <p><span class="lbl">English</span> Pingala's algorithm for converting decimal numbers into binary strings of Laghu (0) and Guru (1): If divisible by 2, divide by 2 and write 0 (rūpe śūnyam). If odd, subtract 1, divide by 2 and write 1. This is the exact modern binary arithmetic algorithm.</p>
+      <p><span class="lbl">द्विआधारी रूपान्तरण (Binary Conversion Algorithm - Naṣṭa/Uddiṣṭa)</span></p>
+      <p><span class="lbl">English</span> Piṅgala's rule for building the mark-string of a count n (Chandaḥśāstra 8.28–31): if the count is halvable (<em>dviḥ ardhe</em>), halve it and write "two" (dvi); if not, subtract one (<em>rūpe</em>) and write "zero" (śūnya). Reading the marks back — double at a zero (<em>dviḥ śūnye</em>), square at a two (<em>tāvad ardhe tadguṇitam</em>) — recovers 2ⁿ: Piṅgala's fast-exponentiation. The halve/subtract sequence is exactly the binary expansion of n (modern reading: 0 ↔ halved, 1 ↔ one subtracted).</p>
     </div>
   </article>
 </section>
 
 <footer class="colophon">
-  <p><strong>Piṅgala Chandaḥśāstra Rahasya · Full Critical Edition</strong> — Unabridged decode.</p>
+  <p><strong>Piṅgala Chandaḥśāstra Rahasya · Research Digest</strong> — a decoded research digest, not the full critical edition of the classical text.</p>
   <p>Source dataset: <code>downloads/Pingala_Full_Dataset.json</code> · Engine: <code>math-core.js</code></p>
   <p>KAAL PUBLICATIONS · MMXXVI</p>
 </footer>

@@ -47,7 +47,7 @@
   const FROM = Object.freeze({
     etext: /^etext:([^:]+):(\d+)$/,
     file: /^((?:[\w.-]+\/)*[\w.-]+\.(?:html|js|cjs|json|md)):(\d+)$/,
-    verse: /^corpus\/bphs\/(canon|sanskritdocuments|wikisource)\.json#(\d+)\.(\d+)$/,
+    verse: /^corpus\/bphs\/(canon|witness-a|witness-b)\.json#(\d+)\.(\d+)$/,
   });
   const NEEDS_WHY = Object.freeze(["excluded", "gate", "cross-check"]);
   const isStr = (s) => typeof s === "string" && s.length > 0;

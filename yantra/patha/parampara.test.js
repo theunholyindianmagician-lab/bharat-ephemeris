@@ -343,7 +343,7 @@ test('[text] the BPHS graha layer: japa counts decode units first × 1000 (Ketu 
   for (const v of N.verses) for (const it of v.items || []) { if (!it.words || !it.values) continue; const w = it.words.split('-'); if (w.length === it.values.length) w.forEach((x, i) => reg.set(x, it.values[i])); }
   for (const n of J.numerals) n.words.forEach((w, i) => { if (reg.has(w)) assert.equal(reg.get(w), n.values[i], w); else assert.ok(['nanda', 'nṛpa', 'pakṣa'].includes(w), `${w} is neither in the register nor marked`); });
   // both BPHS witnesses read 84.19 the same
-  assert.equal(verseOf('canon', 84, 19), verseOf('sanskritdocuments', 84, 19));
+  assert.equal(verseOf('canon', 84, 19), verseOf('witness-b', 84, 19));
   assert.deepEqual(GR.layers.timeMeasure.values, { surya: 'ayana', candra: 'kṣaṇa', mangala: 'vāra', budha: 'ṛtu', guru: 'māsa', shukra: 'pakṣa', shani: 'samā' });
   assert.equal(GR.navagrahaStotra.status, 'awaiting edition'); assert.equal(GR.navagrahaStotra.record, 'OWNER-navagraha-units');
   const L = P.loadParampara();

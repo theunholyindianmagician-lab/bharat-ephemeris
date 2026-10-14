@@ -3,7 +3,7 @@
 Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छेद-अन्वय · हिन्दी भावार्थ · English rendering · गणित/तकनीक · उदाहरण (if computation) · हमारा डिकोड (only if genuine)). "We" claims only from dossier.md.
 
 
-## Adhyāya 3 · अथ ग्रहगुणस्वरूपाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 3 · अथ ग्रहगुणस्वरूपाध्यायः (1 pending; witness-a)
 
 [VERSE 3.31]
 स्नायूनांं तान्तवी प्रकृतिः
@@ -11,7 +11,7 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 स्नायुरेषामधीशाश्च क्रमात्‌ सूर्यादयो द्विज
 
 
-## Adhyāya 6 · अथ षोडशवर्गाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 6 · अथ षोडशवर्गाध्यायः (1 pending; witness-a)
 
 [VERSE 6.6]
 पितरश्चन्द्रहोरेशा देवाः सूर्यस्य कीर्तिताः।
@@ -19,56 +19,56 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 मेषादि तासां होराणां परिवृत्तिद्वयं भवेत्‌
 
 
-## Adhyāya 7 · अथ वर्गविवेकाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 7 · अथ वर्गविवेकाध्यायः (1 pending; witness-a)
 
 [VERSE 7.7]
 तत्र नाशो न सन्दे हो गर्गादीनां वचो यथा।
 यत्र कुत्रापि सम्प्राप्तः कलांशाधिपतिः शुभः
 
 
-## Adhyāya 8 · अथ राशिदृष्टिकथनाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 8 · अथ राशिदृष्टिकथनाध्यायः (1 pending; witness-a)
 
 [VERSE 8.8]
 ईशकोणे तु मिथुनं वायव्ये कन्यकां तथा।
 नौरृर्त्यां चापमालिख्य वह्निकोणे छषं लिखेत्‌
 
 
-## Adhyāya 9 · अथारिष्टाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 9 · अथारिष्टाध्यायः (1 pending; witness-a)
 
 [VERSE 9.9]
 लग्ने भास्करपुत्रश्च निधने चन्द्रमा यदि।
 तृतीयस्थो यदा जीवः स याति यममन्दिरम्‌
 
 
-## Adhyāya 11 · अथ भावविवेकाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 11 · अथ भावविवेकाध्यायः (1 pending; witness-a)
 
 [VERSE 11.11]
 राज्यं चाकाशंवृत्तिं च मानं चैव पितुस्तथा।
 प्रवासस्य ऋणस्यापि व्योमस्थानान्निरीक्षणम्‌
 
 
-## Adhyāya 12 · अथ तनुभावफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 12 · अथ तनुभावफलाध्यायः (1 pending; witness-a)
 
 [VERSE 12.12]
 शिरो नेत्रे तथ कर्णौ नासिके च कपोलकौ।
 हनूर्मुखं च लग्नाद्या तनावाद्यदृकाणके
 
 
-## Adhyāya 13 · अथ धनभावफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 13 · अथ धनभावफलाध्यायः (1 pending; witness-a)
 
 [VERSE 13.13]
 धनेशे पापसंयुक्ते धने पापसमन्विते।
 पिशुनोऽसत्यवादी च वातव्याधिसमन्वितः
 
 
-## Adhyāya 14 · अथ सहजभावफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 14 · अथ सहजभावफलाध्यायः (1 pending; witness-a)
 
 [VERSE 14.14]
 अग्रे जातं रविर्हन्ति पृष्ठे जातं शनैश्चरः।
 अग्रजं पृष्ठजं हन्ति सहजस्थो धरासुतः
 
 
-## Adhyāya 16 · अथ पञ्चमभावफलाध्यायः (32 pending; witness sanskritdocuments.org)
+## Adhyāya 16 · अथ पञ्चमभावफलाध्यायः (32 pending; witness-b)
 
 [VERSE 16.1]
 अथ पञ्चमभावस्य कथयामि फलं द्विज ।
@@ -199,14 +199,14 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 जातं जातं शिशुंहन्ति दीर्घायुश्च स्वयं भवेत्
 
 
-## Adhyāya 17 · अथ षष्ठभावफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 17 · अथ षष्ठभावफलाध्यायः (1 pending; witness-a)
 
 [VERSE 17.17]
 लग्नेशे नाशराशिस्थे षड्‌विंशे क्षयरोगता।
 व्ययेशे रोगराशिस्थे तदीशे व्ययराशिगे
 
 
-## Adhyāya 18 · अथ जायाभावफलाध्यायः (42 pending; witness sanskritdocuments.org)
+## Adhyāya 18 · अथ जायाभावफलाध्यायः (42 pending; witness-b)
 
 [VERSE 18.1]
 जायाभावफलं वक्ष्ये श‍ृणु त्वं द्विजसत्तम ।
@@ -377,7 +377,7 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 अष्टमे च यदा सौरिस्तस्य भार्या न जीवति
 
 
-## Adhyāya 20 · अथ भाग्यभावफलाध्यायः (32 pending; witness sanskritdocuments.org)
+## Adhyāya 20 · अथ भाग्यभावफलाध्यायः (32 pending; witness-b)
 
 [VERSE 20.1]
 अथ भाग्यभावं विप्र फलं वक्ष्ये तवाऽग्रतः ।
@@ -508,14 +508,14 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 लग्नेशभाग्यभावेशस्थित्याऽन्यदपि निर्दिशेत्
 
 
-## Adhyāya 21 · अथ कर्मभावफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 21 · अथ कर्मभावफलाध्यायः (1 pending; witness-a)
 
 [VERSE 21.21]
 कर्मस्थानाधिपे भाग्ये लग्नेशे कर्मसंयुते।
 लग्नात्‌ पञ्चमगे चन्द्रे ख्यातनामा नरो भवेत्‌
 
 
-## Adhyāya 22 · अथ लाभभावफलाध्यायः (11 pending; witness sanskritdocuments.org)
+## Adhyāya 22 · अथ लाभभावफलाध्यायः (11 pending; witness-b)
 
 [VERSE 22.1]
 लाभभावफलञ्चाथ कथयामि द्विजोत्तम ।
@@ -562,7 +562,7 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 कृते भूरिप्रयत्नेऽपि नैव लाभः कदाचन
 
 
-## Adhyāya 23 · अथ व्ययभावफलाध्यायः (14 pending; witness sanskritdocuments.org)
+## Adhyāya 23 · अथ व्ययभावफलाध्यायः (14 pending; witness-b)
 
 [VERSE 23.1]
 अथाह व्ययभावस्य कथयामि फलं द्विज ।
@@ -621,63 +621,63 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 भृगुपुत्रेण संयुक्ते धर्ममूलाद्धनव्ययः
 
 
-## Adhyāya 24 · अथ भावेशफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 24 · अथ भावेशफलाध्यायः (1 pending; witness-a)
 
 [VERSE 24.24]
 धनेशे व्ययभावस्थे साहमी धनवर्जितः।
 परभाग्यरतस्तस्य ज्येष्ठापत्यसुखं नहि
 
 
-## Adhyāya 25 · अथाऽप्रकाशग्रहफलाध्यायः (1 pending; witness sanskritdocuments.org)
+## Adhyāya 25 · अथाऽप्रकाशग्रहफलाध्यायः (1 pending; witness-b)
 
 [VERSE 25.25]
 कोपी च बहुकर्माढयो व्यंगो धर्मस्य दूषकः ।
 व्ययस्थाने गते पाते विद्वेषी निजबन्धुषु
 
 
-## Adhyāya 27 · अथ स्पष्टबलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 27 · अथ स्पष्टबलाध्यायः (1 pending; witness-a)
 
 [VERSE 27.27]
 गोऽजसिंहमृगाद्यार्धचापान्त्यार्धात्‌ सुखं त्यजेत्‌।
 कर्कवृश्चिकतो लग्नं मृगात्यार्धाज्झषाश्च खम्‌
 
 
-## Adhyāya 29 · अथ पदाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 29 · अथ पदाध्यायः (1 pending; witness-a)
 
 [VERSE 29.29]
 ये योगाश्च पदे लग्ने यथावद्‌ गदिता मया।
 ते योगाः कारकांशेऽपि विज्ञेया बांधवर्जिताः
 
 
-## Adhyāya 30 · अथोपपदाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 30 · अथोपपदाध्यायः (1 pending; witness-a)
 
 [VERSE 30.30]
 सुतभावनवांशाच्च स्थिरसन्ततिकारकात्‌।
 एवं त्रिशांशकुण्डल्यामपि योगं विचिन्तयेत्‌
 
 
-## Adhyāya 32 · अथ कारकाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 32 · अथ कारकाध्यायः (1 pending; witness-a)
 
 [VERSE 32.32]
 धनभावं विजानीयाद्‌ दारकारकमेव हि।
 एकादशेऽग्रजातस्य तृतीये तु कनीयसः
 
 
-## Adhyāya 33 · अथ कारकांशफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 33 · अथ कारकांशफलाध्यायः (1 pending; witness-a)
 
 [VERSE 33.33]
 स्वांशाच्चतुर्थभावे तु चन्द्रशुक्रयुतेक्षिते।
 तत्र वा स्वोच्चगे खेटे जातः प्रासादवान्‌ भवेत्‌
 
 
-## Adhyāya 34 · अथ योगकारकाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 34 · अथ योगकारकाध्यायः (1 pending; witness-a)
 
 [VERSE 34.34]
 कुजो निहन्ति जीवाद्याः पापा मारकलक्षणाः।
 शुक्रः समः फलान्येवं विज्ञेयानि तुलोद्‌भवे
 
 
-## Adhyāya 35 · अथ नाभसयोगाध्यायः (50 pending; witness sanskritdocuments.org)
+## Adhyāya 35 · अथ नाभसयोगाध्यायः (50 pending; witness-b)
 
 [VERSE 35.1]
 अधुना नाभसा योगाः कथ्यन्ते द्विजसत्तम ।
@@ -880,126 +880,126 @@ Treatment format: tribev2/bphs-book/style-prompt.md (sections: पदच्छ�
 प्राणिनामिति विज्ञेयाः प्रवदन्ति तवाग्रजाः
 
 
-## Adhyāya 36 · अथ विविधयोगाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 36 · अथ विविधयोगाध्यायः (1 pending; witness-a)
 
 [VERSE 36.36]
 लग्नेशाद्‌ बन्धुकर्मायस्थितैर्ब्रह्माह्वयः स्मृतः।
 एषु जातः सुखी विद्वान्‌ धनपुत्रादिसंयुतः
 
 
-## Adhyāya 39 · अथ राजयोगाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 39 · अथ राजयोगाध्यायः (1 pending; witness-a)
 
 [VERSE 39.39]
 धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते।
 पंचमाधिपयुक्ते वा जातश्चेदिह राजभाक्‌
 
 
-## Adhyāya 43 · अथायुर्दायाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 43 · अथायुर्दायाध्यायः (1 pending; witness-a)
 
 [VERSE 43.43]
 अल्पे योगत्रयेणाऽत्रद्वात्रिंशन्मितवत्सराः |
 योगद्वयेन षट्त्रिंशात् योगैकेन च खाब्धयः
 
 
-## Adhyāya 44 · अथ मारकभेदाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 44 · अथ मारकभेदाध्यायः (1 pending; witness-a)
 
 [VERSE 44.44]
 अथ तत्र ग्रहभावे रन्ध्रारित्र्यंशनाथयोः |
 यो बली स निजं लोकं नयत्यन्ते द्विजोत्तम
 
 
-## Adhyāya 45 · अथ ग्रहावस्थाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 45 · अथ ग्रहावस्थाध्यायः (1 pending; witness-a)
 
 [VERSE 45.45]
 परदाररतो जनतारहितो बहुधागमने गमनाभिरुचिः |
 खलताकुशलो मलिनो दिवसाधिपतौ मनुजः कुमतिः कृपणः
 
 
-## Adhyāya 46 · अथ दशाध्याय (1 pending; witness sa.wikisource.org)
+## Adhyāya 46 · अथ दशाध्याय (1 pending; witness-a)
 
 [VERSE 46.46]
 निशायाः मुग्धसंज्ञाश्च घटिका विंशतिश्च याः |
 सूर्योदये च या सन्ध्या खण्डाख्या द/सनाडिका
 
 
-## Adhyāya 50 · अथ चरादिदशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 50 · अथ चरादिदशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 50.50]
 यत्र क्वापि च भे राहौ दशारम्भे विनाशनम् |
 गृहभ्रंशः समुद्दिष्टो धने राहुधनार्तिकृत्
 
 
-## Adhyāya 52 · अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 52 · अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 52.52]
 धनधान्यादिसंयुक्तो विवाहः पुत्रसम्भवः |
 दायेशाच्छुभराशिस्थे सौम्ययुक्ते महत्सुखम्
 
 
-## Adhyāya 53 · अथ चन्द्रान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 53 · अथ चन्द्रान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 53.53]
 चन्द्रस्यान्तर्गते शुक्रे केन्द्रलाभत्रिकोणगे |
 स्वोच्चे स्वक्षेत्रगे वापि राज्यलाभं करोति च
 
 
-## Adhyāya 54 · अथ कुजदशान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 54 · अथ कुजदशान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 54.54]
 द्वितीयसप्तमस्थाने देहे व्याधिर्भविष्यति |
 अपमानमनस्तापो धनधान्यादिप्रच्युतिम्
 
 
-## Adhyāya 55 · अथ रह्वन्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 55 · अथ रह्वन्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 55.55]
 लाभे वा कर्मराशिस्थे क्षेत्रपालमहत्सुखम् |
 सुगन्धवस्त्रशय्यादि गानवाद्यसुखं भवेत्
 
 
-## Adhyāya 56 · अथ जीवान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 56 · अथ जीवान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 56.56]
 अकस्मात्कलहश्चैव जीवस्यान्तर्गते रवौ |
 द्वितीयद्यूननाथे तु देहपीडा भविष्यति
 
 
-## Adhyāya 57 · अथ शन्यन्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 57 · अथ शन्यन्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 57.57]
 सेनापत्यं नृपप्रीतिः कृषिगोधान्यसम्पदः |
 नूतनस्थाननिर्माणं भ्रातृवर्गेष्टसौख्यकृत्
 
 
-## Adhyāya 58 · अथ बुधान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 58 · अथ बुधान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 58.58]
 गोमहिष्यादिलाभश्च पुराणस्र्/अवणादिकम् |
 देवतागुरुभक्तिश्च दानधर्ममखादिकम्
 
 
-## Adhyāya 59 · अथ केत्वन्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 59 · अथ केत्वन्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 59.59]
 अन्ते तु स्थानचलनमकस्मात्कलहो भवेत् ।
 द्वितीयद्यूननाथे तु ह्यपमृत्युर्भविष्यति
 
 
-## Adhyāya 60 · अथ शुक्रान्तर्दशाफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 60 · अथ शुक्रान्तर्दशाफलाध्यायः (1 pending; witness-a)
 
 [VERSE 60.60]
 शुक्रस्यान्तर्गते सौम्ये केन्द्रे लाभत्रिकोणगे ।
 स्वोच्चे वा स्वर्क्षगे वापि राजप्रीतिकरं शुभम्
 
 
-## Adhyāya 81 · अथ अंगलक्षणफलाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 81 · अथ अंगलक्षणफलाध्यायः (1 pending; witness-a)
 
 [VERSE 81.81]
 शिराविरहितो भालः निर्लोमाऽर्धशशिप्रभः ।
 अनिम्नस्त्र्यङ्गुलस्त्रोणां सुतसौभाग्यसौख्यदः
 
 
-## Adhyāya 83 · अथ पूर्वजन्मशापद्योतनाध्यायः (1 pending; witness sa.wikisource.org)
+## Adhyāya 83 · अथ पूर्वजन्मशापद्योतनाध्यायः (1 pending; witness-a)
 
 [VERSE 83.83]
 नाशसंस्थे कलत्रेशे पुत्रेशे नाशराशिगे ।

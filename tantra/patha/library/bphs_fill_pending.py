@@ -88,7 +88,7 @@ def cmd_list():
     cur = None
     for v in P:
         if v['ch'] != cur:
-            cur = v['ch']; L += ['', '## Adhyāya %d · %s (%d pending; witness %s)' % (cur, CANON[str(cur)]['title'] or '', sum(1 for x in P if x['ch'] == cur), v['source']), '']
+            cur = v['ch']; L += ['', '## Adhyāya %d · %s (%d pending; %s)' % (cur, CANON[str(cur)]['title'] or '', sum(1 for x in P if x['ch'] == cur), v['source']), '']
         L += ['[VERSE %d.%d]' % (v['ch'], v['n']), v['sa'], '']
     open(os.path.join(CB, 'pending-verses.md'), 'w', encoding='utf-8').write('\n'.join(L))
     print('pending:', len(P), 'verses →', os.path.join(CB, 'pending-verses.md'))

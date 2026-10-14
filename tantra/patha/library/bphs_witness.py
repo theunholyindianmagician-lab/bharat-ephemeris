@@ -2,13 +2,13 @@
 """bphs_witness.py — parse the two independent witnesses of the Bṛhat Parāśara Horā Śāstra text
 and compare them chapter by chapter.
 
-  witness A: Sanskrit Wikisource wikitext (fetched 2026-08-11 by tribev2/bphs-book/fetch_bphs.py)
-  witness B: sanskritdocuments.org par0110 … par9197 HTML pages (fetched 2026-09-21)
+  witness-a: one independent digital copy of the public-domain text, wikitext (fetched 2026-08-11 by tribev2/bphs-book/fetch_bphs.py)
+  witness-b: a second independent digital copy, par0110 … par9197 HTML pages (fetched 2026-09-21)
 
 Outputs (all under corpus/bphs/):
-  wikisource.json          {chapter: {title, verses:[{n, sa}]}}   — chapter-title lines are NOT verses,
+  witness-a.json           {chapter: {title, verses:[{n, sa}]}}   — chapter-title lines are NOT verses,
                            <ref>/URL junk stripped, first occurrence of a verse number wins
-  sanskritdocuments.json   same shape
+  witness-b.json           same shape
   witness-report.json      per chapter: counts in both witnesses, verses agreeing (similarity ≥ 0.8),
                            and the verdict used by bphs_canon.py
 
@@ -79,10 +79,10 @@ def main():
     for f in wiki_files:
         ch = int(re.search(r'adhyaya-(\d+)', f).group(1)); wiki[ch] = parse_wiki(f)
     sd = parse_sd(sorted(sd_files, key=lambda p: int(re.search(r'par(\d\d)', p).group(1))))
-    json.dump({str(k): v for k, v in sorted(wiki.items())}, open(os.path.join(OUT, 'wikisource.json'), 'w'), ensure_ascii=False, indent=1)
-    json.dump({str(k): v for k, v in sorted(sd.items())}, open(os.path.join(OUT, 'sanskritdocuments.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump({str(k): v for k, v in sorted(wiki.items())}, open(os.path.join(OUT, 'witness-a.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump({str(k): v for k, v in sorted(sd.items())}, open(os.path.join(OUT, 'witness-b.json'), 'w'), ensure_ascii=False, indent=1)
     report = {}
-    # duplicate detection inside Wikisource: chapter c whose verses largely repeat another chapter
+    # duplicate detection inside witness-a: chapter c whose verses largely repeat another chapter
     wnorm = {c: [norm(v['sa']) for v in w['verses']] for c, w in wiki.items()}
     for c in range(1, 98):
         wv = wiki.get(c, {'verses': []})['verses']; sv = sd.get(c, {'verses': []})['verses']
@@ -100,7 +100,7 @@ def main():
                      'wiki_title': wiki.get(c, {}).get('title'), 'sd_title': sd.get(c, {}).get('title')}
     json.dump(report, open(os.path.join(OUT, 'witness-report.json'), 'w'), ensure_ascii=False, indent=1)
     tw = sum(r['wiki'] for r in report.values()); ts = sum(r['sd'] for r in report.values())
-    print(f'wikisource: 97 chapters, {tw} verses (titles excluded) | sanskritdocuments: {len(sd)} chapters, {ts} verses')
+    print(f'witness-a: 97 chapters, {tw} verses (titles excluded) | witness-b: {len(sd)} chapters, {ts} verses')
     print('ch | wiki | sd | agree | note')
     for c, r in report.items():
         note = []
