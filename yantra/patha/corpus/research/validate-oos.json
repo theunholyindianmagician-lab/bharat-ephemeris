@@ -5,57 +5,57 @@
   "grid": "JD 2401190 + 97 d × 1038 (1862-2138), midway between the fit samples",
   "sun": {
    "n": 1038,
-   "mean": 0,
-   "rms": 0.026,
-   "max": 0.07
+   "mean": -0.001,
+   "rms": 0.012,
+   "max": 0.04
   },
   "moon": {
    "n": 1038,
    "mean": 0,
-   "rms": 0.006,
-   "max": 0.03
+   "rms": 0.005,
+   "max": 0.02
   },
   "el": {
    "n": 1038,
-   "mean": 0,
-   "rms": 0.026,
-   "max": 0.07
+   "mean": 0.001,
+   "rms": 0.013,
+   "max": 0.04
   },
   "rahu": {
    "n": 1038,
    "mean": 0,
-   "rms": 0.002,
-   "max": 0.01
+   "rms": 0.001,
+   "max": 0
   },
   "mangala": {
    "n": 1038,
    "mean": 0.002,
-   "rms": 0.091,
-   "max": 0.61
+   "rms": 0.055,
+   "max": 0.19
   },
   "budha": {
    "n": 1038,
-   "mean": 0,
-   "rms": 0.023,
-   "max": 0.12
+   "mean": -0.001,
+   "rms": 0.024,
+   "max": 0.1
   },
   "guru": {
    "n": 1038,
-   "mean": 0,
+   "mean": 0.001,
    "rms": 0.019,
-   "max": 0.07
+   "max": 0.06
   },
   "shukra": {
    "n": 1038,
-   "mean": 0.001,
-   "rms": 0.064,
-   "max": 0.37
+   "mean": 0.002,
+   "rms": 0.057,
+   "max": 0.23
   },
   "shani": {
    "n": 1038,
    "mean": 0,
-   "rms": 0.012,
-   "max": 0.08
+   "rms": 0.011,
+   "max": 0.07
   },
   "moonLat": {
    "n": 1038,
@@ -68,126 +68,126 @@
   "grid": "1850-1862 every 7 d (outside the fit span)",
   "sun": {
    "n": 626,
-   "mean": 0.073,
-   "rms": 0.075,
-   "max": 0.11
+   "mean": 0.012,
+   "rms": 0.016,
+   "max": 0.04
   },
   "moon": {
    "n": 626,
-   "mean": 0.062,
-   "rms": 0.077,
-   "max": 0.19
+   "mean": 0,
+   "rms": 0.006,
+   "max": 0.02
   },
   "el": {
    "n": 626,
-   "mean": -0.011,
-   "rms": 0.05,
-   "max": 0.13
+   "mean": -0.012,
+   "rms": 0.017,
+   "max": 0.04
   },
   "rahu": {
    "n": 626,
-   "mean": 0.002,
-   "rms": 0.003,
-   "max": 0.01
+   "mean": 0,
+   "rms": 0.001,
+   "max": 0
   },
   "mangala": {
    "n": 626,
-   "mean": -0.059,
-   "rms": 0.175,
-   "max": 0.68
+   "mean": -0.005,
+   "rms": 0.044,
+   "max": 0.16
   },
   "budha": {
    "n": 626,
-   "mean": 0.065,
-   "rms": 0.095,
-   "max": 0.28
+   "mean": 0.012,
+   "rms": 0.025,
+   "max": 0.09
   },
   "guru": {
    "n": 626,
-   "mean": -0.092,
-   "rms": 0.24,
-   "max": 0.52
+   "mean": -0.01,
+   "rms": 0.019,
+   "max": 0.05
   },
   "shukra": {
    "n": 626,
-   "mean": 0.032,
-   "rms": 0.214,
-   "max": 0.96
+   "mean": 0.005,
+   "rms": 0.037,
+   "max": 0.15
   },
   "shani": {
    "n": 626,
-   "mean": -0.386,
-   "rms": 0.483,
-   "max": 1.5
+   "mean": 0,
+   "rms": 0.01,
+   "max": 0.03
   },
   "moonLat": {
    "n": 626,
    "mean": 0,
-   "rms": 0.014,
-   "max": 0.04
+   "rms": 0.005,
+   "max": 0.02
   }
  },
  "holdoutAfter": {
   "grid": "2138-2150 every 7 d (outside the fit span)",
   "sun": {
    "n": 626,
-   "mean": -0.043,
-   "rms": 0.045,
-   "max": 0.08
+   "mean": -0.002,
+   "rms": 0.011,
+   "max": 0.03
   },
   "moon": {
    "n": 626,
-   "mean": -0.154,
-   "rms": 0.168,
-   "max": 0.32
+   "mean": 0,
+   "rms": 0.006,
+   "max": 0.02
   },
   "el": {
    "n": 626,
-   "mean": -0.11,
-   "rms": 0.128,
-   "max": 0.28
+   "mean": 0.002,
+   "rms": 0.012,
+   "max": 0.04
   },
   "rahu": {
    "n": 626,
-   "mean": 0.003,
-   "rms": 0.004,
-   "max": 0.01
+   "mean": 0,
+   "rms": 0.001,
+   "max": 0
   },
   "mangala": {
    "n": 626,
-   "mean": -0.001,
-   "rms": 0.236,
-   "max": 1.51
+   "mean": 0,
+   "rms": 0.047,
+   "max": 0.15
   },
   "budha": {
    "n": 626,
-   "mean": -0.061,
-   "rms": 0.091,
-   "max": 0.29
+   "mean": -0.001,
+   "rms": 0.021,
+   "max": 0.08
   },
   "guru": {
    "n": 626,
-   "mean": -0.206,
-   "rms": 0.273,
-   "max": 0.59
+   "mean": 0.001,
+   "rms": 0.015,
+   "max": 0.05
   },
   "shukra": {
    "n": 626,
-   "mean": -0.02,
-   "rms": 0.206,
-   "max": 1.12
+   "mean": 0.002,
+   "rms": 0.038,
+   "max": 0.14
   },
   "shani": {
    "n": 626,
-   "mean": 1.873,
-   "rms": 2.166,
-   "max": 3.71
+   "mean": 0,
+   "rms": 0.009,
+   "max": 0.02
   },
   "moonLat": {
    "n": 626,
    "mean": 0,
-   "rms": 0.008,
-   "max": 0.03
+   "rms": 0.006,
+   "max": 0.02
   }
  },
  "plainTierOnHoldout": {
@@ -260,9 +260,9 @@
    "matched": 359,
    "keralaDefaultMinusDrikMinutes": {
     "n": 359,
-    "mean": 0.05,
-    "rms": 0.053,
-    "max": 0.1
+    "mean": 0.016,
+    "rms": 0.021,
+    "max": 0.06
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 359,
@@ -277,9 +277,9 @@
    "matched": 359,
    "keralaDefaultMinusDrikMinutes": {
     "n": 359,
-    "mean": -0.052,
-    "rms": 0.141,
-    "max": 0.3
+    "mean": 0.026,
+    "rms": 0.034,
+    "max": 0.07
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 359,
@@ -294,9 +294,9 @@
    "matched": 358,
    "keralaDefaultMinusDrikMinutes": {
     "n": 358,
-    "mean": -0.001,
-    "rms": 0.022,
-    "max": 0.05
+    "mean": -0.006,
+    "rms": 0.018,
+    "max": 0.04
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 358,
@@ -314,9 +314,9 @@
    "matched": 283,
    "keralaMinusDrikMiddleMinutes": {
     "n": 283,
-    "mean": -0.178,
-    "rms": 6.001,
-    "max": 11.02
+    "mean": -0.18,
+    "rms": 6,
+    "max": 11.01
    },
    "magnitudeDifference": {
     "n": 283,
@@ -338,9 +338,9 @@
    "matched": 47,
    "keralaMinusDrikMiddleMinutes": {
     "n": 47,
-    "mean": -0.701,
-    "rms": 18.846,
-    "max": 51.51
+    "mean": -0.702,
+    "rms": 18.841,
+    "max": 51.56
    },
    "drikSeenNotInKerala": [
     2416053.861374905,

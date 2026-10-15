@@ -165,17 +165,18 @@ The run that wrote each manifest recorded its runtime, its worker count and the 
 extreme month lengths and saṅkrānti intervals. See the manifest for those numbers; they are not repeated here, so they
 cannot drift from it.
 
-**Both paramparā tiers carry their own joint measurement (2026-10-15).** The owner asked for the Moon and every graha to be
-as exact as the Sun, and for the improvements the paramparā missed. `scripts/text-tier-measure.cjs` measures each tier
-against the own series (sidereal, 1862–2138, 12,000 irregular instants, a second grid of 12,000 held out). It writes
-`measured.candidates['parameshvara+all+bija']` and `['kerala+all+bija']` in `corpus/research/parampara-apply.json`.
-- The frame: the tier's ayanāṃśa is put on Citrā by a measured constant and rate.
+**Both paramparā tiers carry their own joint measurement (2026-10-15, extended 2026-10-16).** The owner asked for the Moon and
+every graha to be as exact as the Sun, for the improvements the paramparā missed, and then not to hold back. `scripts/text-tier-measure.cjs`
+measures each tier against the own series (sidereal, 1820–2180 through `SiddhantaTier.measurementRows`, 16,000 irregular instants, a
+second 16,000 held out, 1806–1820 and 2180–2194 held out in time). It writes `measured.candidates['parameshvara+all+bija']` and
+`['kerala+all+bija']` in `corpus/research/parampara-apply.json`.
+- The frame: the tier's ayanāṃśa is put on Citrā by a measured constant and rate, and the nutation is measured onto it.
 - The paramparā's forms: the bīja on every mean, Munjāla's dvitīya, the epicycle scales, Nīlakaṇṭha's placement.
-- What the paramparā missed: the Sun's perturbations by the Moon and the planets; the harmonics that the text's
-  odd/even-quadrant epicycle leaves in the Sun's and the Moon's equations; the Moon's long series (the Earth's figure, the
-  planets' terms, Venus's 273-year term); the Moon's latitude series; the true node; for each star-planet a heliocentric, a
-  distance, a geocentric and a latitude series.
-- Every term is kept only if it also improves the held-out grid. The record states each body's error on both grids.
+- What the paramparā missed: dynamical time (ΔT, held at ±5 centuries); the Sun's perturbations; the harmonics the text's
+  odd/even-quadrant epicycle leaves; the Moon's long series and latitude; the own series' slow parts of the means and the planets'
+  long-period inequalities (Jupiter–Saturn, Uranus, Neptune) on its measured elements; the śīghra as exact geometry; each
+  star-planet's heliocentric, distance, geocentric and latitude series; the true node by the crossing method on the tier's own Moon.
+- Every term is kept only if it also improves the held-out grid, and its slow change is held at the fit window's edge.
 
 `{ samskara: 'parameshvara', measured: false }` is the bare saṃskāra tier; the plain Sūrya-Siddhānta (`ss`) is untouched.
 Both 100k manifests were regenerated with the measurement.

@@ -15,11 +15,11 @@
  * its rate), so the sāyana places (lagna, sunrise, declinations) follow too. The places are evaluated exactly as ss-tier serves
  * them (ss-tier placesOf, planetsAt), so the record and the tier cannot disagree.
  *
- * Grids: 1862-2138 (the dṛk tier's span less its edges), N instants on an irregular (golden-ratio) lattice so no lunar period
+ * Grids: 1820-2180 (the served span 1850-2150 inside it, the own series read there by SiddhantaTier.measurementRows), N instants on an irregular (golden-ratio) lattice so no lunar period
  * aliases; the holdout is a second irregular lattice between them. Nothing is fitted on the holdout. The true node is fitted at
  * every fourth instant (the crossing method is slow).
  *
- *   node scripts/text-tier-measure.cjs --tier parameshvara [--n 4000] [--write]
+ *   node scripts/text-tier-measure.cjs --tier parameshvara [--n 16000] [--write]
  *   node scripts/text-tier-measure.cjs --tier kerala --write
  * --write puts the candidate into corpus/research/parampara-apply.json (measured.candidates['<tier>+all+bija']); then run
  * node parampara-record.js --write. The own series is cached under the OS temp directory (it is the slow part). */
@@ -38,7 +38,7 @@ const REC_PATH = path.join(ROOT, 'corpus', 'research', 'parampara-apply.json');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] !== undefined ? process.argv[i + 1] : d; };
 const TIER = arg('--tier', 'parameshvara');
 if (!['parameshvara', 'kerala'].includes(TIER)) throw new RangeError('--tier is parameshvara or kerala');
-const N = Number(arg('--n', 4000));
+const N = Number(arg('--n', 16000));
 const CANDIDATE = ST.DEFAULT_CANDIDATES[TIER];
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const mod = (a, m) => ((a % m) + m) % m;
@@ -49,7 +49,10 @@ const log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(0)}s]`,
 const T0 = Date.now();
 
 // ── the grids and the own series (cached) ─────────────────────────────────────────────────────────────
-const FROM = 2401141.5, SPAN = 100700, STEP = SPAN / N, PHI = (Math.sqrt(5) - 1) / 2, frac = (x) => x - Math.floor(x);
+// the fit window 1820-2180 (the served span 1850-2150 lies 30 years inside it on each side); 1806-1820 and 2180-2194 are held out
+// in time (never fitted), the own series being read there through SiddhantaTier.measurementRows (its fit window, checked against the referee)
+const jdOfYear = (y) => 2451545 + (y - 2000) * 365.25;
+const FROM = jdOfYear(1820), SPAN = jdOfYear(2180) - jdOfYear(1820), STEP = SPAN / N, PHI = (Math.sqrt(5) - 1) / 2, frac = (x) => x - Math.floor(x);
 const fitJds = Array.from({ length: N }, (_, i) => FROM + (i + frac(0.5 + i * PHI)) * STEP);
 const holdJds = Array.from({ length: N }, (_, i) => FROM + (i + frac(i * Math.SQRT2)) * STEP);   // a second irregular lattice (√2), between the fit instants
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu'];
@@ -63,12 +66,20 @@ function cached(name, jds, fn) {
   fs.writeFileSync(f, JSON.stringify(out));
   return out;
 }
-const drikAt = (jd) => { const rows = M.tierGrahaRows(jd, 'drik'); return { sid: Object.fromEntries(rows.map((r) => [r.key, r.longitude])), lat: Object.fromEntries(rows.map((r) => [r.key, r.latitudeDeg])), ayD: M.tierAyanamsha(jd, 'drik').deg }; };
+const SDT = require(path.join(ROOT, 'siddhanta-tier.js'));
+const drikAt = (jd) => { const r = SDT.measurementRows(jd); if (r) return r; const rows = M.tierGrahaRows(jd, 'drik'); return { sid: Object.fromEntries(rows.map((r) => [r.key, r.longitude])), lat: Object.fromEntries(rows.map((r) => [r.key, r.latitudeDeg])), ayD: M.tierAyanamsha(jd, 'drik').deg }; };
 const corr = ST.correction(TIER);
+const DT_ON = process.env.TTM_DT !== '0';
+// the measurement's ΔT, recorded with it: math-core's (the observed annual table 1800-2027, the standard prediction after) at every
+// year 1500-2500, read by the tier by linear interpolation and held at the ends
+const DT_TABLE = DT_ON ? { fromYear: 1500, stepYears: 1, seconds: Array.from({ length: 1001 }, (_, i) => Math.round(M.observedDeltaTSeconds((1500 + i - 2000) * 365.25) * 1000) / 1000) } : null;
+const HOLD = 1.8;                                                               // the fit window's half-width in centuries: every term's slow change is held there (ss-tier termHold)                                       // the measured forms in dynamical time (t + ΔT)
 const samplesOf = (jds, name) => cached(name, jds, drikAt).map((d, i) => { const jd = jds[i], t = ST.daysOfJd(jd), T = (jd - 2451545) / 36525;
-  return { jd, t, T, Tb: Math.max(-5, Math.min(5, T)), ...d, ayX: corr.ayanamshaAt(t) }; });
+  const dt = DT_ON ? ST.deltaTFromTable(DT_TABLE, jd) / 86400 : 0;                       // the measured tier's dynamical time (ss-tier dynOf / planetsAt)
+  return { jd, t, T, Tb: Math.max(-HOLD, Math.min(HOLD, T)), td: t + dt, jdD: jd + dt, ...d, ayX: corr.ayanamshaAt(t) }; });
 const fit = samplesOf(fitJds, `fit${N}`), hold = samplesOf(holdJds, `hold${N}`);
-const nodeFitSet = fit.filter((_, i) => i % 4 === 0), nodeHoldSet = hold.filter((_, i) => i % 4 === 0);
+const SERVED = (s) => s.jd > jdOfYear(1850.01) && s.jd < jdOfYear(2149.99);   // the true node is read by the crossing method, served 1850-2150 only
+const nodeFitSet = fit.filter((s, i) => i % 4 === 0 && SERVED(s)), nodeHoldSet = hold.filter((s, i) => i % 4 === 0 && SERVED(s));
 const trueNodes = (set, name) => cached(name, set.map((s) => s.jd), (jd) => M.tierTrueNode(jd, 'drik').rahu);
 log(`grids ready: ${fit.length} fit + ${hold.length} holdout instants, tier ${TIER}`);
 
@@ -81,7 +92,14 @@ const frameRes = (set) => set.map((s) => wrap(s.ayX - s.ayD) - fl.a - fl.b * s.T
 log(`frame: ${fl.a.toFixed(5)}° at J2000 + ${(fl.b * 36).toFixed(4)}″/yr; line residual ${st(frameRes(fit)).rmsArcsec.toFixed(2)}″ rms (holdout ${st(frameRes(hold)).rmsArcsec.toFixed(2)}″)`);
 
 // ── the tier's places with a measured object, as ss-tier serves them ───────────────────────────────────
-const placesWith = (meas) => ST.placesOf(corr.mean, ST.measuredOf({ ...meas, frameRate }));
+// the own series' slow parts of the mean Sun and Moon (siddhanta-drik.js L_E, L_M secular: Chebyshev over 1800-2200, held beyond):
+// the tier takes them as they are, so its own terms need no T² and no free long periods (they would swing outside the span)
+const SERIES_SRC = fs.readFileSync(path.join(ROOT, 'siddhanta-drik.js'), 'utf8');
+const seriesObj = (nm) => { const src = SERIES_SRC, i = src.indexOf(`"${nm}":{"a0"`); if (i < 0) return null; let j = src.indexOf('{', i), d = 0; const a = j; for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && !--d) break; } return JSON.parse(src.slice(a, j + 1)); };
+const SM_SECULAR = process.env.TTM_SM_SECULAR === '0' ? {} : { sun: seriesObj('L_E').secular, moon: seriesObj('L_M').secular };
+const SM_SEC_MEAS = { ...(SM_SECULAR.sun ? { sunSecular: SM_SECULAR.sun } : {}), ...(SM_SECULAR.moon ? { moonSecular: SM_SECULAR.moon } : {}), ...(DT_ON ? { deltaT: DT_TABLE } : {}), termHold: HOLD };
+const SM_T2 = !SM_SECULAR.moon, SM_MAXP = (SM_SECULAR.moon ? 40 : 1000) * 365.25;
+const placesWith = (meas) => ST.placesOf(corr.mean, ST.measuredOf({ ...SM_SEC_MEAS, ...meas, frameRate }));
 const bp = (e, r) => ({ epochDeg: e, ratePerCentury: r });
 const resOf = (meas, body, key, set = fit) => { const pl = placesWith(meas); return set.map((s) => wrap(pl(s.t)[body] - s.sid[key])); };
 
@@ -107,21 +125,23 @@ log(`Moon (paramparā forms): ${st(resOf(sunOf(sunP), 'moon', 'candra')).rmsArcs
  *  place). Returns the kept terms { k, sin, cos, sinT, cosT } (degrees) fitted jointly with a constant and a rate (a zero-k term).
  *  Each argument is a candidate twice — as it stands and with its amplitude changing over the centuries (× T) — and enters only
  *  if it lowers both the fit and the holdout rms. */
-function pursue({ name, y, yH, B, BH, Tb, TbH, combos, rates, w = null, wH = null, families = null, minPeriod = 4, maxPeriod = 1000 * 365.25, maxTerms = 120, minAmpArcsec = 0.15, start = [], t2 = true }) {
+const COND = Number(process.env.TTM_COND || 0.05);                       // the least part of a new column the chosen ones may not carry (5%)
+function pursue({ name, y, yH, B, BH, Tb, TbH, combos, rates, w = null, wH = null, families = null, minPeriod = 4, maxPeriod = 1000 * 365.25, maxTerms = 120, minAmpArcsec = 0.15, start = [], t2 = true, steadyOnly = false }) {
   const n = y.length, nh = yH.length, one = new Float64Array(n).fill(1), oneH = new Float64Array(nh).fill(1);
-  const FAM = (families || [{ tag: 'main', w, wH, combos, start }]).map((f) => ({ ...f, W: f.w || one, WH: f.wH || oneH, start: f.start || [] }));
+  const FAM = (families || [{ tag: 'main', w, wH, combos, start }]).map((f) => ({ ...f, W: f.w || one, WH: f.wH || oneH, start: f.start || [], B: f.B || B, BH: f.BH || BH, rates: f.rates || rates }));   // a family may carry its own basis
   const argArr = (k, Bs) => Float64Array.from(Bs, (row) => { let a = 0; for (let j = 0; j < k.length; j++) if (k[j]) a += k[j] * row[j]; return a * rad; });
-  const okOf = (combos) => combos.filter((k) => { const f = Math.abs(k.reduce((a, c, j) => a + c * rates[j], 0)); return f > 0 && 360 / f > minPeriod && 360 / f < maxPeriod; });
-  const scan = maxTerms > 0 ? FAM.flatMap((F) => okOf(F.combos).flatMap((k) => { const a = argArr(k, B), s = Float32Array.from(a, (x, i) => Math.sin(x) * F.W[i]), c = Float32Array.from(a, (x, i) => Math.cos(x) * F.W[i]);
+  const okOf = (combos, rt) => combos.filter((k) => { const f = Math.abs(k.reduce((a, c, j) => a + c * rt[j], 0)); return f > 0 && 360 / f > minPeriod && 360 / f < maxPeriod; });
+  const scan = maxTerms > 0 ? FAM.flatMap((F) => okOf(F.combos || [], F.rates).flatMap((k) => { const a = argArr(k, F.B), s = Float32Array.from(a, (x, i) => Math.sin(x) * F.W[i]), c = Float32Array.from(a, (x, i) => Math.cos(x) * F.W[i]);
     const sq = (v, wt) => { let q = 0; for (let i = 0; i < v.length; i++) q += v[i] * v[i] * wt(i); return q || 1e-300; };
-    return [{ F, k, mod: '', s, c, ss: sq(s, () => 1), cc: sq(c, () => 1) }, { F, k, mod: 'T', s, c, ss: sq(s, (i) => Tb[i] * Tb[i]), cc: sq(c, (i) => Tb[i] * Tb[i]) }]; })) : [];   // the changing form shares the arrays: Σ r·T·s
+    const steady = { F, k, mod: '', s, c, ss: sq(s, () => 1), cc: sq(c, () => 1) };
+    return steadyOnly ? [steady] : [steady, { F, k, mod: 'T', s, c, ss: sq(s, (i) => Tb[i] * Tb[i]), cc: sq(c, (i) => Tb[i] * Tb[i]) }]; })) : [];   // the changing form shares the arrays: Σ r·T·s
   if (maxTerms > 0) log(`  ${name}: ${scan.length / 2} candidate arguments (×2: steady and changing)`);
   const cols = [], Q = [], R = [];
   const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
   function addCol(v, vh, meta) {               // modified Gram–Schmidt (twice), R's new column
     const u = Float64Array.from(v), r = [];
     for (let pass = 0; pass < 2; pass++) for (let j = 0; j < Q.length; j++) { const c = dot(Q[j], u); r[j] = (r[j] || 0) + c; for (let i = 0; i < n; i++) u[i] -= c * Q[j][i]; }
-    const nr = Math.sqrt(dot(u, u)); if (nr < 1e-7 * Math.sqrt(dot(v, v)) || nr === 0) return false;
+    const nr = Math.sqrt(dot(u, u)); if (nr < COND * Math.sqrt(dot(v, v)) || nr === 0) return false;   // a column the others already carry is refused: no near-collinear pair, no cancelling giants
     for (let i = 0; i < n; i++) u[i] /= nr; r[Q.length] = nr; Q.push(u); R.push(r); cols.push({ v, vh, meta }); return true;
   }
   const popCol = () => { Q.pop(); R.pop(); cols.pop(); };
@@ -133,9 +153,11 @@ function pursue({ name, y, yH, B, BH, Tb, TbH, combos, rates, w = null, wH = nul
     return { c, res, resH, rms: rmsOf(res), rmsH: rmsOf(resH) };
   }
   const colOf = (k, Bs, Ws, Ts, f, mod) => Float64Array.from(argArr(k, Bs), (x, i) => f(x) * Ws[i] * (mod === 'T' ? Ts[i] : 1));
-  const addTerm = (F, k, mod) => { const ps = mod === 'T' ? ['sinT', 'cosT'] : ['sin', 'cos']; addCol(colOf(k, B, F.W, Tb, Math.sin, mod), colOf(k, BH, F.WH, TbH, Math.sin, mod), { tag: F.tag, k, part: ps[0] }); addCol(colOf(k, B, F.W, Tb, Math.cos, mod), colOf(k, BH, F.WH, TbH, Math.cos, mod), { tag: F.tag, k, part: ps[1] }); };
-  const zero = new Array(B[0].length).fill(0), kept = new Set(), rejected = new Set();
+  const addTerm = (F, k, mod) => { const ps = mod === 'T' ? ['sinT', 'cosT'] : ['sin', 'cos']; addCol(colOf(k, F.B, F.W, Tb, Math.sin, mod), colOf(k, F.BH, F.WH, TbH, Math.sin, mod), { tag: F.tag, k, part: ps[0] }); addCol(colOf(k, F.B, F.W, Tb, Math.cos, mod), colOf(k, F.BH, F.WH, TbH, Math.cos, mod), { tag: F.tag, k, part: ps[1] }); };
+  const kept = new Set(), rejected = new Set();
   for (const F of FAM) {
+    const zero = new Array(F.B[0].length).fill(0);
+    if (F.noZero) { for (const t of F.start) { if (!t.k.some((x) => x)) continue; addTerm(F, t.k, ''); kept.add(F.tag + '|' + t.k.join() + '|'); } continue; }
     addCol(Float64Array.from(F.W), Float64Array.from(F.WH), { tag: F.tag, k: zero, part: 'cos' });
     addCol(Float64Array.from(F.W, (x, i) => x * Tb[i]), Float64Array.from(F.WH, (x, i) => x * TbH[i]), { tag: F.tag, k: zero, part: 'cosT' });
     if (t2) addCol(Float64Array.from(F.W, (x, i) => x * Tb[i] * Tb[i]), Float64Array.from(F.WH, (x, i) => x * TbH[i] * TbH[i]), { tag: F.tag, k: zero, part: 'cosT2' });   // the secular curve (T², held at ±5 centuries)
@@ -184,7 +206,7 @@ const ayanFit = pursue({ name: 'ayanāṃśa (nutation)', y: frameRes(fit), yH: 
   combos: combosFrom([{ dim: 3, r: { 0: [-2, 2], 1: [-2, 2], 2: [-2, 2] }, maxSum: 4 }]), rates: aRates, minPeriod: 4, maxTerms: 40, minAmpArcsec: 0.05 });
 
 // the wide basis, exactly as ss-tier placesOf builds it: D, g, g′, F (the tier's own), Me, V, E, Ma, J, Sa (the text's means)
-const xOf = (p, s, F) => { const m = p.mean, a = G.meanPlaces(s.t); return [m.moon - m.sun, m.moon - m.moonApogee, m.sun - m.sunApogee, F, a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; };
+const xOf = (p, s, F) => { const m = p.mean, a = G.meanPlaces(s.td === undefined ? s.t : s.td); return [m.moon - m.sun, m.moon - m.moonApogee, m.sun - m.sunApogee, F, a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; };
 const ratesOf = (fn) => { const s0 = { t: ST.daysOfJd(2451545) }, s1 = { t: s0.t + 1 }; const a = fn(s0), b = fn(s1); return a.map((x, i) => wrap(b[i] - x)); };
 const X_RATES = (meas) => { const pl = placesWith(meas); return ratesOf((s) => { const p = pl(s.t); return xOf(p, s, p.moon - p.mean.node); }); };
 const PLANETARY = (extra) => [5, 7, 8, 9, 4].flatMap((P) => [{ dim: 10, r: { 6: [-8, 8], [P]: [1, P === 5 ? 6 : 3], ...extra }, maxSum: 12 }]);
@@ -196,7 +218,7 @@ const pBase = placesWith(base);
 const sunCombos = combosFrom([{ dim: 10, r: { 2: [1, 25] } }, { dim: 10, r: { 0: [1, 2], 2: [-1, 1] } }, ...PLANETARY({})]);
 const xBase = (set) => set.map((s) => { const p = pBase(s.t); return xOf(p, s, p.moon - p.mean.node); });
 const XF = xBase(fit), XH = xBase(hold), rates = X_RATES(base);
-const sunFit = pursue({ name: 'Sun', y: fit.map((s) => wrap(pBase(s.t).sun - s.sid.surya)), yH: hold.map((s) => wrap(pBase(s.t).sun - s.sid.surya)), B: XF, BH: XH, Tb: fit.map((s) => s.Tb), TbH: hold.map((s) => s.Tb), combos: sunCombos, rates, minPeriod: 0.5, maxTerms: 200, minAmpArcsec: 0.05 });
+const sunFit = pursue({ name: 'Sun', y: fit.map((s) => wrap(pBase(s.t).sun - s.sid.surya)), yH: hold.map((s) => wrap(pBase(s.t).sun - s.sid.surya)), B: XF, BH: XH, Tb: fit.map((s) => s.Tb), TbH: hold.map((s) => s.Tb), combos: sunCombos, rates, minPeriod: 0.5, maxPeriod: SM_MAXP, t2: SM_T2, maxTerms: 200, minAmpArcsec: 0.05 });
 // the Moon's terms
 // the arguments the Moon's longitude can carry: the solar series on D, g, g′, F (F even); the Earth's figure and the nutation-like
 // terms, which carry the node itself (Ω = D + E − F) and the mean longitude (L = D + E), so E with odd F; the planets' terms; and the
@@ -205,7 +227,7 @@ const VENUS_LONG = [0, 1, 0, 0, 0, -18, 16, 0, 0, 0];
 const moonCombos = [...combosFrom([{ dim: 10, r: { 0: [-6, 6], 1: [-4, 4], 2: [-3, 3], 3: [-4, 4] }, maxSum: 10 }, { dim: 10, r: { 1: [1, 25] } }, { dim: 10, r: { 1: [5, 12], 0: [-2, 2] }, maxSum: 14 }]).filter((k) => k[3] % 2 === 0),
   ...combosFrom([{ dim: 10, r: { 0: [-3, 3], 1: [-2, 2], 2: [-2, 2], 3: [-3, 3], 6: [-2, 2] }, maxSum: 7 }]).filter((k) => k[6] !== 0),
   ...combosFrom([5, 7, 8, 9].map((P) => ({ dim: 10, r: { 0: [-2, 2], 1: [-1, 1], 3: [-1, 1], 6: [-5, 5], [P]: [1, 3] }, maxSum: 10 }))), VENUS_LONG];
-const moonFit = pursue({ name: 'Moon', y: fit.map((s) => wrap(pBase(s.t).moon - s.sid.candra)), yH: hold.map((s) => wrap(pBase(s.t).moon - s.sid.candra)), B: XF, BH: XH, Tb: fit.map((s) => s.Tb), TbH: hold.map((s) => s.Tb), combos: moonCombos, rates, minPeriod: 0.5, maxTerms: 500, minAmpArcsec: 0.05 });
+const moonFit = pursue({ name: 'Moon', y: fit.map((s) => wrap(pBase(s.t).moon - s.sid.candra)), yH: hold.map((s) => wrap(pBase(s.t).moon - s.sid.candra)), B: XF, BH: XH, Tb: fit.map((s) => s.Tb), TbH: hold.map((s) => s.Tb), combos: moonCombos, rates, minPeriod: 0.5, maxPeriod: SM_MAXP, t2: SM_T2, start: [{ k: VENUS_LONG, sin: 0, cos: 0 }], maxTerms: 500, minAmpArcsec: 0.05 });
 const withTerms = { ...base, sunTerms: sunFit.terms, moonTermsX: moonFit.terms };
 if (process.env.TTM_STOP_AFTER === 'Moon') process.exit(0);
 
@@ -240,25 +262,41 @@ const full = { ...nodeOf(nodeQ), nodeTermsX: nodeFitX.terms };
 // ── the five star-planets: the paramparā's two forms, then the geocentric and latitude series ─────────
 const pFull = placesWith(full), measFull = ST.measuredOf({ ...full, frameRate });
 const PLANET_EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
-const PB = (s) => { const a = G.meanPlaces(s.t); return [a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; };
+const PB = (s) => { const a = G.meanPlaces(s.td); return [a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; };
 const mo = (n) => G.motions(n), PRATES = [mo('mercury').sighrocca, mo('venus').sighrocca, mo('mars').sighrocca, mo('mars').mean, mo('jupiter').mean, mo('saturn').mean].map((x) => x / 60);
 const SELF = { budha: 0, shukra: 1, mangala: 3, guru: 4, shani: 5 }, OTHERS = { budha: [1, 4], shukra: [4, 3], mangala: [4, 1], guru: [5, 3], shani: [4, 3] };
 const bodies = {};
-const ctxOf = (set) => set.map((s) => { const p = pFull(s.t), fd = ST.frameShiftOf(measFull, s.t), means = G.meanPlaces(s.t);
+const ctxOf = (set) => set.map((s) => { const p = pFull(s.t), fd = ST.frameShiftOf(measFull, s.td), means = G.meanPlaces(s.td);
   const rot = (q) => ({ ...q, mean: mod(q.mean + fd, 360), sighrocca: mod(q.sighrocca + fd, 360), mandocca: mod(q.mandocca + fd, 360), node: mod(q.node + fd, 360) });
   return { s, means, rot, sun: { lambda: p.sun, anomaly: p.mean.sun - p.mean.sunApogee }, L: PB(s) }; });
 const CF = ctxOf(fit), CH = ctxOf(hold);
-const PLANET_MAXP = Number(process.env.TTM_PLANET_MAXP_YEARS || 1000) * 365.25;
-// Jupiter: the great inequality given from the start and no T² — chosen on the edges grid (1850-1862, 2138-2150): Jupiter there 52″ → 15″
-// rms, its held-out grid 1.20″ → 1.15″. Saturn: the same choice made its edges worse (94″ → 160″ without T², 167″ with), so it keeps the
-// plain search with T². (So the edges are a clean holdout for every body but Jupiter.)
-const GREAT = { guru: true }, NO_T2 = { guru: true };
+const PLANET_MAXP = Number(process.env.TTM_PLANET_MAXP_YEARS || 40) * 365.25;   // the free searches stay below half the span: the slow content is the own series' (lpTerms)
+// ── the long-period inequalities, on the OWN SERIES' measured mean elements (siddhanta-drik.js: L, ϖ, Ω of every planet, Uranus and
+// Neptune included, a0 + n·t from J2000) and the own series' own arguments for each planet (its `corr` of the mean longitude): the
+// great inequality of Jupiter and Saturn with the perihelion in its argument, Uranus's and Neptune's pull. Applied to the heliocentric
+// mean before the manda (ss-tier lpTerms); every amplitude measured here. A planet that has them takes no T²: the physical terms carry
+// the curvature, so the planet extrapolates as the sky does (score.edges).
+const SERIES = (() => { const src = fs.readFileSync(path.join(ROOT, 'siddhanta-drik.js'), 'utf8'), objOf = (nm) => { const i = src.indexOf(`"${nm}":{"a0"`); if (i < 0) return null; let j = src.indexOf('{', i), d = 0; const a = j; for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && !--d) break; } return JSON.parse(src.slice(a, j + 1)); };
+  const elements = Object.fromEntries(ST.LP_BASIS.map((nm) => { const o = objOf(nm); if (!o) throw new Error(`the own series has no ${nm}`); return [nm, { a0: o.a0, n: o.n }]; }));
+  const args = {}; for (const [key, L] of Object.entries({ budha: 'L_Me', shukra: 'L_Ve', mangala: 'L_Ma', guru: 'L_Ju', shani: 'L_Sa' })) { const o = objOf(L);
+    const sg = process.env.TTM_LP_SIGN === '-1' ? -1 : 1;
+    args[key] = (o.corr || []).filter((c) => Object.keys(c.arg).every((nm) => ST.LP_BASIS.includes(nm))).map((c) => ({ k: ST.LP_BASIS.map((nm) => c.arg[nm] || 0), sin: sg * (c.s || 0), cos: sg * (c.c || 0) })); }
+  const secular = {}; for (const [key, L] of Object.entries({ budha: 'L_Me', shukra: 'L_Ve', mangala: 'L_Ma', guru: 'L_Ju', shani: 'L_Sa' })) { const o = objOf(L); if (o.secular && process.env.TTM_NO_SECULAR !== '1') secular[key] = { tc: o.secular.tc, ts: o.secular.ts, coef: o.secular.coef }; }
+  return { elements, args, secular, arr: ST.LP_BASIS.map((nm) => [elements[nm].a0, elements[nm].n]) }; })();
+const LP_RATES = SERIES.arr.map((q) => q[1]);
+const lpOf = (set) => set.map((s) => SERIES.arr.map((q) => q[0] + q[1] * (s.jdD - 2451545)));
+const LPF = lpOf(fit), LPH = lpOf(hold);
+const NO_T2 = Object.fromEntries(Object.keys(PLANET_EN).map((k) => [k, process.env.TTM_T2_ALL !== '1' && (SERIES.args[k].length > 0 || !!SERIES.secular[k])]));
+log(`the own series' long-period arguments: ${Object.entries(SERIES.args).map(([k, a]) => `${k} ${a.length}`).join(', ')}`);
 for (const [key, en] of Object.entries(PLANET_EN).filter(([k]) => !process.env.TTM_ONLY || process.env.TTM_ONLY.split(',').includes(k))) {
-  const at = (bija, c) => ST.planetWithBija(en, c.rot(c.means[en]), bija, c.s.jd, c.sun);
-  const f = (form) => (q) => CF.map((c) => wrap(at(PA.planetBijaOf(q, form), c).longitude - c.s.sid[key]));
+  const at = (bija, c) => ST.planetWithBija(en, c.rot(c.means[en]), bija, c.s.jdD, c.sun, SERIES.arr, HOLD);
+  const LP0 = SERIES.args[key], SEC0 = SERIES.secular[key];                       // the own series' long-period inequalities and slow part, its own numbers
+  const SMOOTH = process.env.TTM_SMOOTH !== '0';                                  // the śīghra epicycle at its mean size in the measured form
+  const extra = (form) => ({ lpTerms: LP0, ...(SEC0 ? { lpSecular: SEC0 } : {}), ...(SMOOTH && form === 'nilakantha' ? { smoothSighra: true } : {}) });
+  const f = (form) => (q) => CF.map((c) => wrap(at({ ...PA.planetBijaOf(q, form), ...extra(form) }, c).longitude - c.s.sid[key]));
   const ft = f('text'), p6 = PA.staged(ft, 6, [4]), p8 = PA.lm(ft, [...p6, 0, 0]), p9 = PA.lm(ft, [...p8, 0]), p11 = PA.lm(ft, [...PA.lm(ft, [...p9, 0]), 0]);
   const fn = f('nilakantha'), n8 = PA.staged(fn, 8, [4, 6]), n10 = PA.lm(fn, [...n8, 0, 0]), n12 = PA.lm(fn, [...n10, 0, 0]), n13 = PA.lm(fn, [...n12, 0]);
-  const rt = rmsOf(ft(p11)), rn = rmsOf(fn(n13)), form = rn < rt ? 'nilakantha' : 'text', bija = PA.planetBijaOf(form === 'nilakantha' ? n13 : p11, form);
+  const rt = rmsOf(ft(p11)), rn = rmsOf(fn(n13)), form = rn < rt ? 'nilakantha' : 'text', bija = { ...PA.planetBijaOf(form === 'nilakantha' ? n13 : p11, form), ...extra(form) };
   log(`${key}: text form ${(rt * 60).toFixed(2)}′, Nīlakaṇṭha's ${(rn * 60).toFixed(2)}′ → ${form}`);
   const combos = combosFrom([{ dim: 6, r: { [SELF[key]]: [-14, 14], 2: [-14, 14] }, maxSum: 28 }, { dim: 6, r: { [SELF[key]]: [-6, 6], 2: [-6, 6], [OTHERS[key][0]]: [-3, 3] }, maxSum: 12 }, { dim: 6, r: { [SELF[key]]: [-4, 4], 2: [-4, 4], [OTHERS[key][1]]: [-3, 3] }, maxSum: 9 },
     { dim: 6, r: { [SELF[key]]: [-5, 5], [OTHERS[key][0]]: [-5, 5], [OTHERS[key][1]]: [-2, 2] }, maxSum: 10 }]);
@@ -266,34 +304,33 @@ for (const [key, en] of Object.entries(PLANET_EN).filter(([k]) => !process.env.T
   const lonRes = (b, C) => C.map((c) => wrap(at(b, c).longitude - c.s.sid[key]));
   // the heliocentric series (Nīlakaṇṭha's form carries terms on the heliocentric place): a linearised pursuit — each column
   // × ∂λ/∂h, the geocentric change per degree of heliocentric shift — then two Gauss–Newton passes through the tier itself
-  let helio = [], ratio = [];
+  let helio = [], ratio = [], lp = LP0;
   if (form === 'nilakantha') {
-    const eps = 1e-3, Z = (v) => [{ k: new Array(6).fill(0), cos: v, sin: 0, sinT: 0, cosT: 0 }];
-    const dOf = (b, C, part) => C.map((c) => wrap(at({ ...b, [part]: [...(b[part] || []), ...Z(eps)] }, c).longitude - at(b, c).longitude) / eps);
+    const eps = 1e-3, Z = (v, part) => [{ k: new Array(part === 'lpTerms' ? ST.LP_BASIS.length : 6).fill(0), cos: v, sin: 0, sinT: 0, cosT: 0 }];
+    const dOf = (b, C, part) => C.map((c) => wrap(at({ ...b, [part]: [...(b[part] || []), ...Z(eps, part)] }, c).longitude - at(b, c).longitude) / eps);
     const merge = (A, D) => { const m = new Map(A.map((t) => [t.k.join(), { ...t }])); for (const t of D) { const id = t.k.join(), o = m.get(id) || { k: t.k, sin: 0, cos: 0, sinT: 0, cosT: 0 }; m.set(id, { k: t.k, sin: o.sin + t.sin, cos: o.cos + t.cos, sinT: o.sinT + t.sinT, cosT: o.cosT + t.cosT }); } return [...m.values()]; };
-    // Jupiter and Saturn: the great inequality (2J − 5Sa, ~900 years) given from the start, and no T² — over 276 years a free T² would
-    // take its curvature and fail outside the span; the sinusoid carries it and extrapolates as the sky does
-    const GI = GREAT[key] ? [{ k: [0, 0, 0, 0, 2, -5], sin: 0, cos: 0, sinT: 0, cosT: 0 }, { k: [0, 0, 0, 0, 4, -10], sin: 0, cos: 0, sinT: 0, cosT: 0 }] : [];
-    const fams = (b, withStart) => [{ tag: 'helio', combos, w: dOf(b, CF, 'terms'), wH: dOf(b, CH, 'terms'), start: withStart ? helio : GI }, { tag: 'ratio', combos, w: dOf(b, CF, 'ratioTerms'), wH: dOf(b, CH, 'ratioTerms'), start: withStart ? ratio : [] }];
-    const h0 = pursue({ name: `${key} heliocentric + distance`, y: lonRes(bija, CF), yH: lonRes(bija, CH), B: LF, BH: LH, Tb: TbF, TbH, rates: PRATES, families: fams(bija, false), minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], maxTerms: 520, minAmpArcsec: 0.1 });
-    helio = h0.byTag.helio; ratio = h0.byTag.ratio;
+    const fams = (b, withStart) => [{ tag: 'helio', combos, w: dOf(b, CF, 'terms'), wH: dOf(b, CH, 'terms'), start: withStart ? helio : [] }, { tag: 'ratio', combos, w: dOf(b, CF, 'ratioTerms'), wH: dOf(b, CH, 'ratioTerms'), start: withStart ? ratio : [] },
+      ...(process.env.TTM_LP_FIT === '1' && SERIES.args[key].length ? [{ tag: 'lp', combos: [], B: LPF, BH: LPH, rates: LP_RATES, noZero: true, w: dOf(b, CF, 'lpTerms'), wH: dOf(b, CH, 'lpTerms'), start: withStart ? lp : SERIES.args[key] }] : [])];
+    const h0 = pursue({ name: `${key} heliocentric + distance`, y: lonRes(bija, CF), yH: lonRes(bija, CH), B: LF, BH: LH, Tb: TbF, TbH, rates: PRATES, families: fams(bija, false), minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], steadyOnly: process.env.TTM_PLANET_STEADY === '1', maxTerms: 520, minAmpArcsec: 0.1 });
+    helio = h0.byTag.helio; ratio = h0.byTag.ratio; lp = h0.byTag.lp ? merge(LP0, h0.byTag.lp) : LP0;
     for (let pass = 0; pass < 4; pass++) {                // a pass is kept only if it lowers the residual through the tier itself (and the holdout)
-      const b = { ...bija, terms: helio, ratioTerms: ratio }, r0 = rmsOf(lonRes(b, CF)), h0r = rmsOf(lonRes(b, CH));
-      const d = pursue({ name: `${key} Gauss–Newton ${pass + 1}`, y: lonRes(b, CF), yH: lonRes(b, CH), B: LF, BH: LH, Tb: TbF, TbH, rates: PRATES, families: fams(b, true), minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], maxTerms: 0 });
-      const nh = merge(helio, d.byTag.helio), nr = merge(ratio, d.byTag.ratio), b1 = { ...bija, terms: nh, ratioTerms: nr };
+      const b = { ...bija, terms: helio, ratioTerms: ratio, lpTerms: lp }, r0 = rmsOf(lonRes(b, CF)), h0r = rmsOf(lonRes(b, CH));
+      const d = pursue({ name: `${key} Gauss–Newton ${pass + 1}`, y: lonRes(b, CF), yH: lonRes(b, CH), B: LF, BH: LH, Tb: TbF, TbH, rates: PRATES, families: fams(b, true), minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], steadyOnly: process.env.TTM_PLANET_STEADY === '1', maxTerms: 0 });
+      const nh = merge(helio, d.byTag.helio), nr = merge(ratio, d.byTag.ratio), nl = d.byTag.lp ? merge(lp, d.byTag.lp) : lp, b1 = { ...bija, terms: nh, ratioTerms: nr, lpTerms: nl };
       if (!(rmsOf(lonRes(b1, CF)) < r0 && rmsOf(lonRes(b1, CH)) < h0r)) break;
-      helio = nh; ratio = nr;
+      helio = nh; ratio = nr; lp = nl;
     }
-    log(`  ${key}: heliocentric ${helio.length} terms, distance ${ratio.length} terms → ${st(lonRes({ ...bija, terms: helio, ratioTerms: ratio }, CF)).rmsArcsec.toFixed(2)}″ (holdout ${st(lonRes({ ...bija, terms: helio, ratioTerms: ratio }, CH)).rmsArcsec.toFixed(2)}″)`);
+    const bb = { ...bija, terms: helio, ratioTerms: ratio, lpTerms: lp };
+    log(`  ${key}: heliocentric ${helio.length} terms, distance ${ratio.length}, long-period ${lp.length} → ${st(lonRes(bb, CF)).rmsArcsec.toFixed(2)}″ (holdout ${st(lonRes(bb, CH)).rmsArcsec.toFixed(2)}″)`);
   }
-  const withHelio = { ...bija, terms: helio, ratioTerms: ratio };
+  const withHelio = { ...bija, terms: helio, ratioTerms: ratio, lpTerms: lp };
   // the latitude on the chosen form: a scale, the node's bīja, a second harmonic
   const lr = (q) => CF.map((c) => at({ ...withHelio, latScale: q[0] || 0, node: bp(q[1] || 0, q[2] || 0), lat2: q[3] || 0 }, c).latitude / 60 - c.s.lat[key]);
   const lq = PA.lm(lr, [...PA.lm(lr, [0, 0, 0]), 0]);
   const withLatP = { ...withHelio, latScale: lq[0], node: bp(lq[1], lq[2]), lat2: lq[3] };
-  const geo = pursue({ name: `${key} longitude`, y: lonRes(withLatP, CF), yH: lonRes(withLatP, CH), B: LF, BH: LH, Tb: TbF, TbH, combos, rates: PRATES, minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], maxTerms: 200, minAmpArcsec: 0.1 });
-  const lat = pursue({ name: `${key} latitude`, y: CF.map((c) => at(withLatP, c).latitude / 60 - c.s.lat[key]), yH: CH.map((c) => at(withLatP, c).latitude / 60 - c.s.lat[key]), B: LF, BH: LH, Tb: TbF, TbH, combos, rates: PRATES, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], maxTerms: 240, minAmpArcsec: 0.2 });
-  bodies[key] = { ...withLatP, geoTerms: geo.terms, latTerms: lat.terms, fit: { form, textFormArcmin: rt * 60, nilakanthaFormArcmin: rn * 60, heliocentricTerms: helio.length, distanceTerms: ratio.length, longitude: { before: geo.before, after: geo.after, terms: geo.terms.length }, latitude: { before: lat.before, after: lat.after, terms: lat.terms.length } } };
+  const geo = pursue({ name: `${key} longitude`, y: lonRes(withLatP, CF), yH: lonRes(withLatP, CH), B: LF, BH: LH, Tb: TbF, TbH, combos, rates: PRATES, minPeriod: 0.5, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], steadyOnly: process.env.TTM_PLANET_STEADY === '1', maxTerms: 200, minAmpArcsec: 0.1 });
+  const lat = pursue({ name: `${key} latitude`, y: CF.map((c) => at(withLatP, c).latitude / 60 - c.s.lat[key]), yH: CH.map((c) => at(withLatP, c).latitude / 60 - c.s.lat[key]), B: LF, BH: LH, Tb: TbF, TbH, combos, rates: PRATES, maxPeriod: PLANET_MAXP, t2: !NO_T2[key], steadyOnly: process.env.TTM_PLANET_STEADY === '1', maxTerms: 240, minAmpArcsec: 0.2 });
+  bodies[key] = { ...withLatP, geoTerms: geo.terms, latTerms: lat.terms, fit: { form, textFormArcmin: rt * 60, nilakanthaFormArcmin: rn * 60, heliocentricTerms: helio.length, distanceTerms: ratio.length, longPeriodTerms: lp.length, longitude: { before: geo.before, after: geo.after, terms: geo.terms.length }, latitude: { before: lat.before, after: lat.after, terms: lat.terms.length } } };
 }
 
 // ── the candidate, verified through ss-tier itself on three grids ───────────────────────────────────────
@@ -302,12 +339,16 @@ const candidate = {
     what: `the ${TIER} frame onto Citrā: the line of (the tier's ayanāṃśa − the dṛk ayanāṃśa) on the fit grid, its constant and its rate; ss-tier adds it to every nirayaṇa longitude and takes it off the tier's ayanāṃśa (sāyana places follow), held beyond ±5 centuries like every bīja` },
   ayanamshaFit: { ...ayanFit, basis: ST.A_BASIS, what: 'the nutation the paramparā never had (Bradley, 1748): a series on the tier\'s ayanāṃśa alone, so the sāyana places follow the true equinox and the sidereal places are untouched' },
   bija: { sunMean: full.sunMean, sunApogee: full.sunApogee, moonMean: full.moonMean, moonApogee: full.moonApogee, node: full.node },
+  termHoldCenturies: HOLD, termHoldNote: 'every measured term\'s slow change (T, T²) is held at ±1.8 centuries, the edge of the window it was measured on; the bīja keep their ±5 centuries',
+  ...(DT_ON ? { deltaT: { ...DT_TABLE, source: 'math-core observedDeltaTSeconds at every year 1500-2500 (the observed annual table 1800-2027, the standard prediction after)' }, deltaTNote: 'the measured forms run in dynamical time t + ΔT (the recorded table, linear between its years, held at 1500 and 2500): the Earth\'s day lengthens, which the paramparā could not know' } : {}),
+  ...(SM_SECULAR.sun ? { secular: { ...SM_SECULAR, what: 'the own series\' slow parts of the mean Sun and Moon (siddhanta-drik.js L_E, L_M: Chebyshev in (jd − J2000 − tc)/ts, held at ±1 beyond 1800-2200), taken as they are' } } : {}),
   sunFit: { amplitudes: { sunManda: full.sunManda, sunManda2: full.sunManda2 } },
   moonFit: { amplitudes: Object.fromEntries(MOON_FORMS.map((k) => [k, full[k]])) },
   latFit: { amplitudes: Object.fromEntries(LAT_FORMS.map((k) => [k, full[k]])) },
   nodeFit: { amplitudes: Object.fromEntries(NODE_FORMS.map((k) => [k, full[k]])), crossingsFit: nodeFitSet.length, before: st(nodeRes([])), after: st(nodeRes(nodeQ)), holdout: st(nodeRes(nodeQ, nodeHoldSet, tnH)) },
   termsFit: { sunTerms: sunFit, moonTermsX: moonFit, moonLatTerms: latFitX, nodeTermsX: nodeFitX, basis: ST.X_BASIS },
   planets: true, planetBodies: bodies, planetBasis: ['Me', 'V', 'E', 'Ma', 'J', 'Sa'],
+  elements: SERIES.elements, elementsNote: 'the own series\' measured mean elements (siddhanta-drik.js: a0 + n·(jd − 2451545), degrees and degrees a day) on which the planets\' long-period inequalities (lpTerms) are evaluated',
 };
 // compact the record (the browser loads it): every term's zero parts dropped, every amplitude rounded to 1e-10° (0.4 µas) — BEFORE the
 // verification below, so the scores are those of the numbers stored
@@ -315,7 +356,7 @@ const r10 = (x) => Math.round(x * 1e10) / 1e10;
 const compact = (terms) => terms.map((t) => { const o = { k: t.k }; for (const f of ['sin', 'cos', 'sinT', 'cosT', 'sinT2', 'cosT2']) if (t[f] && r10(t[f]) !== 0) o[f] = r10(t[f]); return o; }).filter((t) => Object.keys(t).length > 1);
 for (const f of Object.values(candidate.termsFit)) if (f && f.terms) f.terms = compact(f.terms);
 candidate.ayanamshaFit.terms = compact(candidate.ayanamshaFit.terms);
-for (const b of Object.values(candidate.planetBodies)) for (const f of ['terms', 'ratioTerms', 'geoTerms', 'latTerms']) if (b[f]) b[f] = compact(b[f]);
+for (const b of Object.values(candidate.planetBodies)) for (const f of ['terms', 'ratioTerms', 'geoTerms', 'latTerms', 'lpTerms']) if (b[f]) b[f] = compact(b[f]);
 const measured = ST.measuredFromRecord({ measured: { candidates: { [CANDIDATE]: candidate } } }, CANDIDATE);
 const KEYS_OUT = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu'];
 function verify(set, name) {
@@ -329,17 +370,23 @@ function verify(set, name) {
 }
 const grid97 = Array.from({ length: 1039 }, (_, i) => 2401141.5 + 97 * i);
 candidate.score = { unit: 'arcseconds, the tier minus the dṛk tier, sidereal (Citrā-pakṣa); latitude in arcseconds', fit: verify(fit, 'fit'), holdout: verify(hold, 'holdout'), grid97: verify(samplesOf(grid97, 'grid97'), 'every 97 days 1862-2138') };
-{ const pl = ST.placesOf(corr.mean, measured); candidate.score.trueNode = { fit: st(nodeFitSet.map((s, i) => wrap(pl(s.t).rahuTrue - tnF[i]))), holdout: st(nodeHoldSet.map((s, i) => wrap(pl(s.t).rahuTrue - tnH[i]))), against: 'the dṛk true node (the Moon\'s latitude crossings, linear between them)' };
+{ const pl = ST.placesOf(corr.mean, measured), store = { crossings: [] }, cn = (s) => ST.crossingNodeOf(pl, s.t, store);
+  candidate.trueNodeByCrossing = process.env.TTM_NODE_SERIES !== '1';            // the own series' definition on the tier's own Moon (the series of terms kept as the places' fallback)
+  candidate.score.trueNode = { fit: st(nodeFitSet.map((s, i) => wrap((candidate.trueNodeByCrossing ? cn(s) : pl(s.t).rahuTrue) - tnF[i]))), holdout: st(nodeHoldSet.map((s, i) => wrap((candidate.trueNodeByCrossing ? cn(s) : pl(s.t).rahuTrue) - tnH[i]))),
+    series: { holdout: st(nodeHoldSet.map((s, i) => wrap(pl(s.t).rahuTrue - tnH[i]))) }, against: 'the dṛk true node (the Moon\'s latitude crossings, linear between them)', method: candidate.trueNodeByCrossing ? 'the same crossing method on the tier\'s own Moon (ss-tier crossingNode)' : 'the measured series on the mean node' };
   log(`true node: ${candidate.score.trueNode.fit.rmsArcsec.toFixed(1)}″ (holdout ${candidate.score.trueNode.holdout.rmsArcsec.toFixed(1)}″)`); }
-const edges = samplesOf([...Array.from({ length: 626 }, (_, i) => 2396758.5 + 7 * i), ...Array.from({ length: 626 }, (_, i) => 2501950.5 + 7 * i)], 'edges');
-candidate.score.edges = { ...verify(edges, 'the edges, 1850-1862 and 2138-2150 (outside the fit span, never fitted)'), grid: '1850-1862 and 2138-2150, every 7 days' };
-candidate.fittedOn = `1862-2138, ${N} instants on an irregular (golden-ratio) lattice; holdout ${N} instants between them; the true node at every fourth instant`;
+const edges = samplesOf([...Array.from({ length: 730 }, (_, i) => jdOfYear(1806) + 7 * i), ...Array.from({ length: 730 }, (_, i) => jdOfYear(2180) + 7 * i)], 'edges-time');
+candidate.score.edges = { ...verify(edges, 'the temporal holdouts, 1806-1820 and 2180-2194 (outside the fit window, never fitted)'), grid: '1806-1820 and 2180-2194, every 7 days (the own series read through SiddhantaTier.measurementRows)' };
+const served = samplesOf([...Array.from({ length: 626 }, (_, i) => 2396758.5 + 7 * i), ...Array.from({ length: 626 }, (_, i) => 2501950.5 + 7 * i)], 'edges');
+candidate.score.servedEdges = { ...verify(served, 'the served span\'s ends, 1850-1862 and 2138-2150 (inside the fit window)'), grid: '1850-1862 and 2138-2150, every 7 days' };
+candidate.fittedOn = `1820-2180, ${N} instants on an irregular (golden-ratio) lattice; holdout ${N} instants between them; the true node at every fourth instant`;
 candidate.method = `${TIER}: the measured frame onto Citrā; Levenberg–Marquardt through ss-tier placesOf on the nirayaṇa residual — the node's bīja, the Sun's (mean and apogee bīja, epicycle scale, second harmonic), the Moon's (mean and apogee bīja, the scale, Munjāla's dvitīya, the variation, the annual equation, the second harmonic, the reduction, five small terms); then the terms the paramparā never had by orthogonal matching pursuit on the wide basis (D, g, g′, F, Me, V, E, Ma, J, Sa), each kept only if it lowers the holdout too, with its slow change where that holds out; the Moon's latitude (forms, then series); the true node (forms, at the dṛk crossings); each star-planet in both forms (the text's four steps, Nīlakaṇṭha's placement), the better kept, then its latitude, then its geocentric and latitude series on the six mean longitudes`;
-candidate.method += '. Jupiter alone carries the great inequality (2J − 5Sa and its second harmonic) from the start and no T²: chosen on the edges grid (Jupiter there 52″ → 15″ rms; for Saturn the same choice was worse, 94″ → 160″, so Saturn keeps the plain search), so the edges are a clean holdout for every body except Jupiter';
+candidate.method += '. Since 2026-10-16: (1) the measured forms run in dynamical time t + ΔT (the Earth\'s day lengthens); (2) the mean Sun, Moon and planets take the own series\' slow parts (its Chebyshev over 1800-2200) and the planets its long-period inequalities (the great inequality with the perihelion in its argument, Uranus and Neptune) on its measured elements, as they are, so no free term needs T² or a period beyond 40 years; (3) the measured Nīlakaṇṭha form takes the śīghra epicycle at its mean size (no odd/even-quadrant corner: the exact geometry of the two orbits); (4) the true node by the own series\' own crossing method on the tier\'s own Moon; (5) every term\'s slow change held at the fit window\'s ±1.8 centuries; (6) the fit window 1820-2180 (the served span 1850-2150 inside it; 1806-1820 and 2180-2194 held out in time); a new column the chosen ones already carry (95%) is refused'
 candidate.isDefault = true;
 candidate.generatedBy = `node scripts/text-tier-measure.cjs --tier ${TIER} --n ${N} --write`;
 candidate.what = 'the paramparā\'s forms with every number measured, and the terms it never had (each measured, each held out): the tier made as exact as the own series it is measured against';
 if (process.argv.includes('--write') && process.env.TTM_ONLY) throw new Error('TTM_ONLY is for experiments: it does not write');
+if (process.env.TTM_OUT) { fs.writeFileSync(process.env.TTM_OUT, JSON.stringify(candidate)); log(`experiment candidate → ${process.env.TTM_OUT}`); }
 if (process.argv.includes('--write')) {
   const rec = JSON.parse(fs.readFileSync(REC_PATH, 'utf8'));
   rec.measured.candidates[CANDIDATE] = candidate;
