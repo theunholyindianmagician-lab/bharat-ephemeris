@@ -244,6 +244,19 @@
     "planets": true
    },
    "kerala+all+bija": {
+    "frameRate": {
+     "epochDeg": 0,
+     "ratePerCentury": 0.20659802461675567,
+     "constantAtJ2000Deg": 0.2055712998580205,
+     "anchor": "J2000.0",
+     "arcsecPerYear": 7.437528886203204,
+     "holdoutRatePerCentury": 0.20659516728643512,
+     "residualRatePerCenturyAfter": {
+      "fit": -1.1776017324634319e-15,
+      "holdout": -0.000002857330319412547
+     },
+     "what": "the Kerala frame's rotation against the dṛk (Citrā-pakṣa) frame: the slope of (Kerala ayanāṃśa − dṛk ayanāṃśa) on the fit grid; ss-tier adds rate·T to every nirayaṇa longitude and takes it from the tier's ayanāṃśa (a pure rotation; sāyana places unchanged), held beyond ±5 centuries like every bīja; the constant at J2000 is kept, not applied"
+    },
     "moonTerms": [
      "dvitiya",
      "variation",

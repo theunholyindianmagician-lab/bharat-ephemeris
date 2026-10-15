@@ -78,7 +78,7 @@ test('the joint candidate (kerala+all+bija): the record\'s scores are what the t
   // the tier reproduces the record's scores on the record's own grid (the measurement is of the tier, not of a copy)
   const M = require('./math-core.js'), KER = ST.correction('kerala'), tOf = (jd) => jd - 588465.5 + 75.7885 / 360, wrap = (x) => ((x + 540) % 360) - 180;
   const r = { sun: [], moon: [], rahu: [] };
-  for (let i = 0; i < 1039; i++) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', measured: m }), ayK = KER.ayanamshaAt(tOf(jd));
+  for (let i = 0; i < 1039; i++) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', measured: m }), ayK = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m });   // the tier's own ayanāṃśa (the frame rate is in it)
     for (const [k, key] of [['sun', 'surya'], ['moon', 'candra'], ['rahu', 'rahu']]) r[k].push(wrap(g[key] + ayK - rows.find((x) => x.key === key).longitude - ayD)); }
   for (const k of ['sun', 'moon', 'rahu']) { const rms = Math.sqrt(r[k].reduce((x, y) => x + y * y, 0) / r[k].length) * 60; assert.ok(Math.abs(rms - c.score.after[k].rms) < 0.02, `${k}: tier ${rms} vs record ${c.score.after[k].rms}`); }
   // the plain candidate is untouched by the new keys
@@ -152,7 +152,7 @@ test('the generic measured terms: the Moon\'s on [D, g, g′, F] and each planet
   const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.moonTerms.length === c.moonTermsFit.terms.length && m.planets.shani.terms.length === b.shani.terms.length);
   // the tier reproduces the record's Moon score on the record's grid with the terms
   const M = require('./math-core.js'), KER = ST.correction('kerala'), tOf = (jd) => jd - 588465.5 + 75.7885 / 360, wrap = (x) => ((x + 540) % 360) - 180, r = [];
-  for (let i = 0; i < 1039; i += 3) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala' }); r.push(wrap(g.candra + KER.ayanamshaAt(tOf(jd)) - rows.find((x) => x.key === 'candra').longitude - ayD)); }
+  for (let i = 0; i < 1039; i += 3) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala' }); r.push(wrap(g.candra + ST.ayanamshaDeg(jd, { samskara: 'kerala' }) - rows.find((x) => x.key === 'candra').longitude - ayD)); }   // the tier's own ayanāṃśa (the frame rate is in it)
   const rms = Math.sqrt(r.reduce((x, y) => x + y * y, 0) / r.length) * 60; assert.ok(rms < 1.2, `the default tier's Moon on a third of the grid: ${rms.toFixed(2)}′`);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { moonTerms: [{ k: [1, 0, 0], sin: 1 }] } }), /4 integers/);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { planets: { guru: { terms: [{ k: [1, 0, 0, 0, 0, 0.5], sin: 1 }] } } } }), /6 integers/);
@@ -167,4 +167,28 @@ test('out of sample (the owner\'s audit point): every measured term was kept onl
   assert.ok(b.shani.termsFit.holdout.after.rms < 3.6, `Saturn out of sample ${b.shani.termsFit.holdout.after.rms.toFixed(2)}′ (it was 10′ before the holdout rule)`);
   const V = require('./corpus/research/validate-oos.json'); assert.ok(V.tithiEnds.length === 3 && V.tithiEnds.every((t) => t.matched > 350 && t.keralaDefaultMinusDrikMinutes.rms < 3), 'tithi ends by root-finding within 3 min rms in 1880, 2026 and 2120');
   for (const k of ['holdoutInterleaved', 'holdoutBefore', 'holdoutAfter']) { assert.ok(V[k].sun.rms < 1 && V[k].moon.rms < 1.2 && V[k].rahu.rms < 0.5, `${k}`); for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V[k][g].rms < 12, `${k} ${g} ${V[k][g].rms}`); }
+});
+
+test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana places, elongation and kendras unchanged), and it stops the Kerala frame drifting against the stars', () => {
+  const c = REC.measured.candidates['kerala+all+bija'], fr = c.frameRate;
+  assert.ok(fr && Math.abs(fr.arcsecPerYear - 7.44) < 0.2, `frame rate ${fr && fr.arcsecPerYear}″/yr`);
+  assert.ok(Math.abs(fr.holdoutRatePerCentury - fr.ratePerCentury) < 0.002, 'the holdout grid gives the same rate');
+  assert.ok(Math.abs(fr.residualRatePerCenturyAfter.holdout) < 0.001, 'no drift left on the holdout grid');
+  const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.frameRate && m.frameRate.ratePerCentury === fr.ratePerCentury);
+  const noFrame = Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'frameRate'));
+  const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  for (const jd of [2415020.5, 2451545.0, 2461327.5, 2488070.5]) {
+    const a = ST.grahas(jd, { samskara: 'kerala', measured: m }), b = ST.grahas(jd, { samskara: 'kerala', measured: noFrame });
+    const A = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m }), B = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: noFrame });
+    for (const k of ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) {
+      assert.ok(d(a[k] + A, b[k] + B) < 1e-9, `${k} sāyana unchanged at ${jd}`);
+    }
+    assert.ok(d(a.candra - a.surya, b.candra - b.surya) < 1e-9, 'the elongation (tithi) is unchanged');
+    assert.ok(Math.abs(a.latitudeDeg.candra - b.latitudeDeg.candra) < 1e-9, 'the latitudes are unchanged');
+  }
+  // the served Kerala Sun no longer drifts against the own series' nirayaṇa Sun (year-averaged, 1900 → 2100)
+  const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
+  const avg = (y) => { let s2 = 0, n = 0; for (let i = 0; i < 365; i += 7) { const jd = 2451545 + (y - 2000) * 365.25 + i; s2 += w(ST.grahas(jd, { samskara: 'kerala' }).surya - D.grahas(jd).surya); n++; } return s2 / n; };
+  const drift = (avg(2100) - avg(1900)) / 200 * 3600;
+  assert.ok(Math.abs(drift) < 0.5, `Kerala nirayaṇa Sun drift ${drift.toFixed(3)}″/yr (was −7.45″/yr before the frame rate)`);
 });

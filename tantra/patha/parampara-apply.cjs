@@ -370,7 +370,22 @@ function jointMeasured(from, step, n) {
     const terms = termsTo(sel, q);
     bodies[key] = { ...b, terms, termBasis: PB, termsFit: { before: stat(res0), after: stat(resWith(terms)), holdout: { before: stat(resWithH([])), after: stat(resWithH(terms)), grid: 'midway between the fit samples, 1038 instants, no amplitude fitted on it' }, terms: terms.map((t) => ({ ...t, amplitudeArcmin: Math.hypot(t.sin, t.cos) * 60 })), note: 'the residual after the form above; terms kept by a greedy scan of integer arguments of the six mean longitudes (5 d < period < 60 y), fitted jointly through the tier; applied to the heliocentric place' }, after: stat(resWith(terms)), afterNoTerms: b.after };
   }
-  return { candidate: { moonTerms: MOON_TERMS, sunTerms: SUN_TERMS, latTerms: LAT_TERMS, nodeTerms: NODE_TERMS, moonFit: { amplitudes: Object.fromEntries(MOON_TERMS.map((k) => [k, full[k]])) }, sunFit: { amplitudes: Object.fromEntries(SUN_TERMS.map((k) => [k, full[k]])) },
+  // ── the nirayaṇa frame rate (2026-10-15): the fit above is on the SĀYANA residual, so it makes the tropical places right and leaves the
+  // tier's ayanāṃśa to carry the frame; the paramparā line turns faster than the stars, so the nirayaṇa places drift. Measured as the
+  // slope of (Kerala ayanāṃśa − dṛk ayanāṃśa) over the fit grid; applied by ss-tier as a pure rotation (+rate·T on every nirayaṇa
+  // longitude, −rate·T on the tier's ayanāṃśa; the constant at J2000, the ayanāṃśa's own business, is kept and not applied).
+  const ayDOf = (q) => M.tierAyanamsha(q.jd, 'drik').deg;            // the dṛk ayanāṃśa itself (bit-identical to the committed frameRate)
+  const line = (set) => { const xs = set.map((q) => q.T), ys = set.map((q) => wrap(q.ayK - ayDOf(q))), n = xs.length;
+    const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    const m = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+    return { slope: m, intercept: my - m * mx }; };
+  const fl = line(samples), fh = line(holdout);
+  const driftAfter = (set) => line(set.map((q) => ({ ...q, ayK: q.ayK - fl.slope * Math.max(-5, Math.min(5, q.T)) }))).slope;
+  const frameRate = { epochDeg: 0, ratePerCentury: fl.slope, constantAtJ2000Deg: fl.intercept, anchor: 'J2000.0',
+    arcsecPerYear: fl.slope * 36, holdoutRatePerCentury: fh.slope, residualRatePerCenturyAfter: { fit: driftAfter(samples), holdout: driftAfter(holdout) },
+    what: "the Kerala frame's rotation against the dṛk (Citrā-pakṣa) frame: the slope of (Kerala ayanāṃśa − dṛk ayanāṃśa) on the fit grid; ss-tier adds rate·T to every nirayaṇa longitude and takes it from the tier's ayanāṃśa (a pure rotation; sāyana places unchanged), held beyond ±5 centuries like every bīja; the constant at J2000 is kept, not applied" };
+  console.log(`  nirayaṇa frame rate: ${(fl.slope * 36).toFixed(3)}″/yr (holdout ${(fh.slope * 36).toFixed(3)}″/yr); after the rotation ${(driftAfter(samples) * 36).toFixed(4)}″/yr fit, ${(driftAfter(holdout) * 36).toFixed(4)}″/yr holdout`);
+  return { candidate: { frameRate, moonTerms: MOON_TERMS, sunTerms: SUN_TERMS, latTerms: LAT_TERMS, nodeTerms: NODE_TERMS, moonFit: { amplitudes: Object.fromEntries(MOON_TERMS.map((k) => [k, full[k]])) }, sunFit: { amplitudes: Object.fromEntries(SUN_TERMS.map((k) => [k, full[k]])) },
     latFit: { amplitudes: Object.fromEntries(LAT_TERMS.map((k) => [k, fullAll[k]])), before: stLat(latRes([])), after: stLat(latRes(latQ)), note: 'the Moon\'s latitude against the dṛk latitude, 1862-2138 (arcmin)' },
     nodeFit: { amplitudes: Object.fromEntries(NODE_TERMS.map((k) => [k, fullAll[k]])), crossings: crossings.length, before: stLat(nodeRes([])), after: stLat(nodeRes(nodeQ)), note: 'the tier\'s Rāhu (mean node; before) and its true node (the mean with the forms; after) against the node read at the dṛk Moon\'s latitude crossings (arcmin)' },
     moonTermsFit,

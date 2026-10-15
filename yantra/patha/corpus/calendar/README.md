@@ -39,6 +39,12 @@ the Parahita + Dṛggaṇita mean places (exact, `parahita-madhyama.js`, counted
 differs from the text's, so its saṅkrāntis move, and its Moon, so its new moons; mean Jupiter and every rule are the text's. Measured on the
 109 sampled years: the first year opens −50001-12-18, the last 50000-05-26 (the text's tiers: −12-20 and −05-24); 2028-29 ends with
 Phālguna, not an adhika Caitra. The manifest records the sha256 of `ss-tier.js`, `parahita-madhyama.js`, `parampara.js` and the registry.
+Since 2026-10-15 the Kerala default also carries the measured nirayaṇa frame rate (`frameRate` in
+`corpus/research/parampara-apply.json`, 7.44″ a year): the paramparā ayanāṃśa line turns faster than the stars, so the
+sāyana-fitted tier's nirayaṇa frame drifted; the rate is a pure rotation (+rate·T on every nirayaṇa longitude, −rate·T on
+the tier's ayanāṃśa), held beyond ±5 centuries like every bīja. Regenerated with it: 99,997 years, 0 failures; adhika
+38,031 and kṣaya 1,150 (13 more of each than before, all in deep time where the held shift moves a saṅkrānti across a new
+moon), adhika − kṣaya 36,881 as the text's rate requires.
 
 Any other tier is refused with an explanation; `calibrated` was retired on 2026-10-08.
 
