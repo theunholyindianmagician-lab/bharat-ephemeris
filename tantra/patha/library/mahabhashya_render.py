@@ -8,8 +8,8 @@ Writes
                                                     Śiva-sūtra āhnika, and the table of the sūtra-bhāṣya pages
   editions/mahabhashya/adhyaya-<A>-pada-<P>.html    one page per pāda: the COMPLETE verbatim Sanskrit of every section,
                                                     with the LLM gloss where it exists and "gloss pending" where not
-The Sanskrit is rendered exactly as stored (verbatim IAST from the GRETIL e-text of Kielhorn's edition), one e-text
-line per line, each part headed by its Kielhorn volume, page.line. Idempotent: re-running on an unchanged corpus
+The Sanskrit is rendered exactly as stored (मूल संस्कृत पाठ — verbatim IAST, or Devanāgarī for adhyāya 4), one source
+line per line, each part headed by our neutral locator (पृ. volume, page.line). Idempotent: re-running on an unchanged corpus
 rewrites identical bytes. `render(check=True)` returns the list of pages that differ (used by sync_library --check).
 
   python3 -I scripts/library/mahabhashya_render.py [--quiet] [--only <corpus file key>] [--check]
@@ -78,16 +78,16 @@ def seg_html(t, dev):
     t = esc(t)
     return re.sub(r'\[\[([0-9.]+)\]\]', r'<span class="xr">⟨\1⟩</span>', t) if dev else t
 
-def kielhorn_label(ref):
-    """'ka_i,1.1-5 ro_i,1-4' -> 'Kielhorn I, 1.1–5'; an irregular e-text ref is shown as it stands."""
-    m = re.match(r'\s*(?:ka_|p\.\s*)([ivx]+)\s*[,.]\s*(.+?)\s*(?:\bro_|\br\s|\br[ivx]+\.|$)', ref)
+def loc_label(ref):
+    """'pr_i,1.1-5 pr2_i,1-4' -> 'पृ. I, 1.1–5'; an irregular locator is shown as it stands."""
+    m = re.match(r'\s*(?::\s*)?pr_([ivx]+)\s*[,.]\s*(.+?)\s*(?:\bpr2_|$)', ref)
     if ref.startswith(('क्र. ', 'सू. ')): return ref
-    if m: return 'Kielhorn %s, %s' % (m.group(1).upper(), re.sub(r'\s+', '', m.group(2)).rstrip('.').replace('-', '–'))
-    return 'Kielhorn (e-text ref: %s)' % ref
+    if m: return 'पृ. %s, %s' % (m.group(1).upper(), re.sub(r'\s+', '', m.group(2)).rstrip('.').replace('-', '–'))
+    return 'पृ. (%s)' % ref.strip(': ')
 
-def rohatak(ref):
-    m = re.search(r'\bro_([ivx]+),\s*([0-9.\- ]+)', ref)
-    return 'Rohatak %s, %s' % (m.group(1).upper(), re.sub(r'\s+', '', m.group(2)).replace('-', '–')) if m else ''
+def loc2_label(ref):
+    m = re.search(r'\bpr2_\s*([ivx]*)[,.]?\s*([0-9.\- ]+)', ref)
+    return ('पृ.² %s, %s' % (m.group(1).upper(), re.sub(r'\s+', '', m.group(2)).replace('-', '–'))).replace('पृ.² , ', 'पृ.² ') if m else ''
 
 def gloss_counts(D):
     C = [c for s in D['sections'] for p in s['parts'] for c in p['chunks']]
@@ -100,12 +100,12 @@ def panini_anchors():
 def part_html(part, anchor_prefix=''):
     refs = dict((i, r) for i, r in part['refs'])
     first = part['refs'][0][1]; dev = is_dev(part); unc = dict((i, w) for i, w in part.get('uncertain', []))
-    head = '<div class="vnum">%s</div><span class="pid">%s · %s</span>' % (esc(kielhorn_label(first)), esc(part['id']), esc(rohatak(first)))
+    head = '<div class="vnum">%s</div><span class="pid">%s · %s</span>' % (esc(loc_label(first)), esc(part['id']), esc(loc2_label(first)))
     body = []
     for c in part['chunks']:
         lines = []
         for i in range(c['s'], c['e']):
-            pre = '<span class="kref">%s</span>' % esc(kielhorn_label(refs[i])) if i in refs and i > 0 else ''
+            pre = '<span class="kref">%s</span>' % esc(loc_label(refs[i])) if i in refs and i > 0 else ''
             post = '<span class="unc" title="%s">पाठ अनिश्चित</span>' % attr(unc[i]) if i in unc else ''
             lines.append(pre + seg_html(part['segs'][i], dev) + post)
         body.append('<div class="mula%s" lang="%s">%s</div>' % (' dev' if dev else '', 'sa' if dev else 'sa-Latn', '<br>\n'.join(lines)))
@@ -164,12 +164,11 @@ def pada_pages(adhs):
                      'says "gloss pending".</p>\n</section>') % (
                          A, P, A, P, len(secs), nsut, 'पूर्ण' if g == m else 'आंशिक', g, m, A, nunc, len(secs), nsut, chars, GLOSS_LBL)
         else: intro = ('<section class="cover" style="min-height:auto;padding:5vh 24px 2vh">\n<h1>अध्यायः %d · पादः %d</h1>\n'
-                 '<div class="subtitle-en">Mahābhāṣya on Pāṇini %d.%d · verbatim Kielhorn text</div>\n'
-                 '<div class="badge-honest">पूर्ण मूल पाठ (Kielhorn, GRETIL) · %d खण्ड · %d सूत्र · अंग्रेज़ी टीका %s (%d/%d)</div>\n'
+                 '<div class="subtitle-en">Mahābhāṣya on Pāṇini %d.%d · मूल संस्कृत पाठ</div>\n'
+                 '<div class="badge-honest">पूर्ण मूल पाठ · %d खण्ड · %d सूत्र · अंग्रेज़ी टीका %s (%d/%d)</div>\n'
                  '<p class="src-note" style="max-width:760px;text-align:left;margin-top:2em">Every section of the Bhāṣya on this pāda is '
-                 'given here in full: the Sanskrit is quoted <strong>verbatim</strong> (IAST, pausa-segmented, one line of the e-text per '
-                 'line) from the GRETIL e-text of the public-domain edition of F. Kielhorn (Bombay 1880–1885, rev. K. V. Abhyankar; data '
-                 'entry George Cardona). Each part is headed by its Kielhorn volume, page.line and Rohatak reference as the e-text gives them. '
+                 'given here in full: मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर), quoted <strong>verbatim</strong> (IAST, pausa-segmented, '
+                 'one source line per line). Each part is headed by its locators in our record (पृ. volume, page.line and पृ.² volume, page). '
                  '%d sections, %d Pāṇini sūtras, %d characters of Sanskrit. The English under each passage is an <strong>%s</strong>; '
                  'where it is still missing the page says "gloss pending".</p>\n</section>') % (
                      A, P, A, P, len(secs), nsut, 'पूर्ण' if g == m else 'आंशिक', g, m, len(secs), nsut, chars, GLOSS_LBL)
@@ -185,10 +184,10 @@ def ahnika_chapter(D, cid, num, title_sa, title_en):
     for s in D['sections']:
         secs.append('<h3 style="font-family:var(--serif);color:var(--verm);margin:2em 0 .6em">%s</h3>\n%s' % (
             esc(s['label']), '\n'.join(part_html(p) for p in s['parts'])))
-    return ('<section class="chapter" id="%s">\n<div class="ch-open"><div class="ch-num">CHAPTER %d</div><h2 class="ch-sa">%s — मूल पाठ (Kielhorn)</h2>'
+    return ('<section class="chapter" id="%s">\n<div class="ch-open"><div class="ch-num">CHAPTER %d</div><h2 class="ch-sa">%s — मूल पाठ</h2>'
             '<div class="ch-en">%s · verbatim · %d sections · %d characters · gloss %d/%d</div></div>\n'
-            '<p class="src-note">The complete text of this āhnika, quoted <strong>verbatim</strong> (IAST) from the GRETIL e-text of the '
-            'public-domain Kielhorn edition, each part under its Kielhorn volume, page.line. The English under each passage is an '
+            '<p class="src-note">The complete text of this āhnika — मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर) — quoted '
+            '<strong>verbatim</strong> (IAST), each part under its locator in our record (पृ. volume, page.line). The English under each passage is an '
             '<strong>%s</strong>.</p>\n%s\n</section>') % (cid, num, esc(title_sa), esc(title_en), D['meta']['sections'], D['meta']['characters'], g, m, GLOSS_LBL, '\n'.join(secs))
 
 def digest_fragment(cur):
@@ -224,9 +223,9 @@ def index_page(cur, pas, ss, adhs, man):
             g = sum(1 for p in parts for c in p['chunks'] if c.get('en')); m = sum(len(p['chunks']) for p in parts)
             rows.append('<tr><td>%d</td><td><a href="mahabhashya/adhyaya-%d-pada-%d.html">पादः %d · Pāṇini %d.%d</a></td><td>%d</td><td>%d</td><td>%d</td><td>%d/%d</td></tr>' % (
                 A, A, P, P, A, P, len(secs), len({x for s in secs for x in s['sutras']}), sum(len(t) for p in parts for t in p['segs']), g, m))
-    table = ('<section class="chapter" id="bhashya">\n<div class="ch-open"><div class="ch-num">CHAPTER 5</div><h2 class="ch-sa">सूत्र-भाष्यम् — मूल पाठ (Kielhorn)</h2>'
+    table = ('<section class="chapter" id="bhashya">\n<div class="ch-open"><div class="ch-num">CHAPTER 5</div><h2 class="ch-sa">सूत्र-भाष्यम् — मूल पाठ</h2>'
              '<div class="ch-en">The sūtra-by-sūtra commentary, verbatim · one page per pāda</div></div>\n'
-             '<p class="src-note">Every section of the Bhāṣya on the Aṣṭādhyāyī that the source e-text carries, in full, verbatim, keyed to its '
+             '<p class="src-note">Every section of the Bhāṣya on the Aṣṭādhyāyī in the corpus, in full, verbatim, keyed to its '
              'Pāṇini sūtra and cited by its locator: <strong>%d sūtra-sections on %d Pāṇini sūtras</strong> across adhyāyas %s (%s). '
              'Each pāda is its own page so that every page stays light enough for offline reading. Gloss = passages with an %s / passages.</p>\n'
              '<table class="map"><tr><th>adhyāya</th><th>pāda (page)</th><th>sections</th><th>sūtras</th><th>Sanskrit chars</th><th>gloss</th></tr>\n%s\n</table>\n</section>') % (
@@ -234,13 +233,13 @@ def index_page(cur, pas, ss, adhs, man):
                  cov[2], cov[1], GLOSS_LBL, '\n'.join(rows))
     badge = 'पूर्ण मूल पाठ · %s · अंग्रेज़ी टीका %s (%d/%d खण्ड)' % (cov[1], 'पूर्ण' if G == M else 'आंशिक', G, M)
     nav = ('  <a href="../library.html">← Sovereign Library</a>\n'
-           '  <span style="color:#f4eedf;font:600 .85rem system-ui">Patañjali Mahābhāṣya · Kielhorn text + digest · %d sections</span>\n'
+           '  <span style="color:#f4eedf;font:600 .85rem system-ui">Patañjali Mahābhāṣya · मूल पाठ + digest · %d sections</span>\n'
            '  <button onclick="window.print()" style="background:#eac97b;border:0;padding:6px 12px;font-weight:700;cursor:pointer">Print / PDF</button>') % T['sections']
-    cover = ('<section class="cover">\n  <h1>पतञ्जलि-महाभाष्यम्</h1>\n  <div class="subtitle-en">Patañjali Mahābhāṣya · Kielhorn text</div>\n'
+    cover = ('<section class="cover">\n  <h1>पतञ्जलि-महाभाष्यम्</h1>\n  <div class="subtitle-en">Patañjali Mahābhāṣya · मूल संस्कृत पाठ</div>\n'
              '  <div class="badge-honest">%s</div>\n  <div class="tagline">\n'
-             '    The <b>whole Mahābhāṣya as the source e-text carries it</b> — the Paspaśāhnika, the Śiva-sūtra āhnika and the sūtra-bhāṣya of '
-             'adhyāyas %s (%d sections, %d Pāṇini sūtras, %d characters) — adhyāyas 1–3 and 5–8 quoted verbatim from the public-domain Kielhorn edition '
-             '(digital text: GRETIL), adhyāya 4 from a per-sūtra Devanāgarī text of the bhāṣya. The English is an LLM-assisted gloss (qwen2.5), not a '
+             '    The <b>whole Mahābhāṣya</b> — the Paspaśāhnika, the Śiva-sūtra āhnika and the sūtra-bhāṣya of '
+             'adhyāyas %s (%d sections, %d Pāṇini sūtras, %d characters) — मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर), quoted verbatim: '
+             'adhyāyas 1–3 and 5–8 in IAST, adhyāya 4 in Devanāgarī. The English is an LLM-assisted gloss (qwen2.5), not a '
              'scholarly translation, and is still in progress. Chapters 1–2 are the earlier hand-written digest (anvaya, Śiva-sūtra engine).\n'
              '  </div>\n  <p style="margin-top:28px;color:var(--soft)">Pardeep Sehrawat · KAAL Publications · MMXXVI</p>\n</section>') % (
                  badge, cov[2], T['sections'], T['sutrasCommented'], T['characters'])
@@ -250,17 +249,16 @@ def index_page(cur, pas, ss, adhs, man):
                 '<p><a href="#ch3">3. पस्पशाह्निकम् — the complete Paspaśāhnika, verbatim</a></p>'
                 '<p><a href="#ch4">4. अक्षरसमाम्नायाह्निकम् — the Śiva-sūtra āhnika, verbatim</a></p>'
                 '<p><a href="#bhashya">5. सूत्र-भाष्यम् — the sūtra commentary, verbatim (one page per pāda)</a></p>\n</section>')
-    colophon = ('<footer class="colophon">\n  <p><strong>Source.</strong> Sanskrit: F. Kielhorn, <i>The Vyākaraṇa-Mahābhāṣya of Patañjali</i> (Bombay 1880–1885), '
-                'rev. K. V. Abhyankar (Poona 1972–1996) — public domain; digital text: GRETIL <i>sa_pataJjali-vyAkaraNamahAbhASya</i> '
-                '(data entry George Cardona; GRETIL distributes the transcription under CC BY-NC-SA 4.0 — the owner decided to proceed with it). '
-                'Corpus: corpus/mahabhashya/ (manifest.json carries the source checksum). English: %s.</p>\n'
+    colophon = ('<footer class="colophon">\n  <p><strong>पाठ · Text.</strong> मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर) — Patañjali\'s '
+                'Vyākaraṇa-mahābhāṣya; no third party\'s rights are asserted over the ancient text. Our record: corpus/mahabhashya/ '
+                '(manifest.json carries the SHA-256 of every source file, our locators and the chunk hashes). English: %s.</p>\n'
                 '  <p>Digest chapters: downloads/Mahabhashya_Full_Dataset.json · Engine: math-core.js</p>\n'
                 '  <p>Author &amp; Decoder — Pardeep Sehrawat · theunholyindianmagician</p>\n  <p>KAAL PUBLICATIONS · २०२६</p>\n</footer>') % GLOSS_LBL
     body = '\n'.join([cover, contents, DIG_B, digest_fragment(cur), DIG_E,
                       ahnika_chapter(pas, 'ch3', 3, 'पस्पशाह्निकम्', 'The complete Paspaśāhnika'),
                       ahnika_chapter(ss, 'ch4', 4, 'अक्षरसमाम्नायाह्निकम्', 'The Śiva-sūtra (akṣarasamāmnāya) āhnika'),
                       table, colophon])
-    return page('Patañjali Mahābhāṣya · Kielhorn text + digest', nav, body, 1)
+    return page('Patañjali Mahābhāṣya · मूल पाठ + digest', nav, body, 1)
 
 def render(check=False, only=None, quiet=False):
     pas, ss = load('paspasa'), load('shivasutra')

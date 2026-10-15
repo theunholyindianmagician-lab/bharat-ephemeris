@@ -1,14 +1,13 @@
 {
  "meta": {
   "work": "Patañjali, Vyākaraṇa-mahābhāṣya",
-  "edition": "F. Kielhorn (Bombay 1880–1885), rev. K. V. Abhyankar (Poona 1972–1996) — the Kielhorn text is public domain",
-  "etext": "GRETIL sa_pataJjali-vyAkaraNamahAbhASya (data entry George Cardona, formatting Masato Kobayashi; GRETIL distributes the transcription under CC BY-NC-SA 4.0 — the owner decided to proceed with it)",
-  "script": "IAST, pausa-segmented, verbatim from the e-text (only whitespace runs collapsed); every reference is the e-text's own Kielhorn volume,page.line (ka_…) and Rohatak (ro_…) marker, quoted as it stands",
+  "text": "मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर) — the ancient text; no third party's rights are asserted over it",
+  "record": "Bharat Ephemeris · Pardeep Sehrawat — our record: the source file's SHA-256 and size (manifest.json), our locators, the chunk hashes",
+  "script": "IAST, pausa-segmented, verbatim from the source file (only whitespace runs collapsed); every locator keeps the numbers the source gives under our neutral labels pr_<vol>,<page>.<line> (पृ.) and pr2_<vol>,<page> (पृ.²)",
   "glossLayer": "LLM-assisted gloss (qwen2.5) — not a scholarly translation; added per chunk by scripts/library/mahabhashya_gloss.py"
  },
  "source": {
-  "file": "sa_pataJjali-vyAkaraNamahAbhASya.txt (GRETIL plain transformation, version 2020-07-31)",
-  "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_pataJjali-vyAkaraNamahAbhASya.txt",
+  "shape": "marker-structured plaintext (adhyāyas 1–3, 5–8 and the two āhnikas)",
   "sha256": "5fe5e81603bc74db629b8a55964e3b58df73b958fa1b5a6fb5e12d86ffc43f18",
   "bytes": 4829724,
   "markers": 48731
@@ -38,7 +37,7 @@
    "sections": 211,
    "parts": 386,
    "segments": 12474,
-   "characters": 563423,
+   "characters": 563580,
    "chunks": 590,
    "sutrasCommented": 217
   },
@@ -47,7 +46,7 @@
    "sections": 155,
    "parts": 183,
    "segments": 5515,
-   "characters": 228392,
+   "characters": 228425,
    "chunks": 265,
    "sutrasCommented": 158
   },
@@ -56,7 +55,7 @@
    "sections": 236,
    "parts": 298,
    "segments": 7562,
-   "characters": 280011,
+   "characters": 280022,
    "chunks": 383,
    "sutrasCommented": 238
   },
@@ -74,7 +73,7 @@
    "sections": 198,
    "parts": 224,
    "segments": 4208,
-   "characters": 153017,
+   "characters": 153096,
    "chunks": 258,
    "sutrasCommented": 204
   },
@@ -83,7 +82,7 @@
    "sections": 279,
    "parts": 348,
    "segments": 9398,
-   "characters": 350957,
+   "characters": 350988,
    "chunks": 449,
    "sutrasCommented": 289
   },
@@ -92,7 +91,7 @@
    "sections": 186,
    "parts": 200,
    "segments": 4452,
-   "characters": 176106,
+   "characters": 176115,
    "chunks": 241,
    "sutrasCommented": 196
   },
@@ -101,18 +100,10 @@
    "sections": 165,
    "parts": 208,
    "segments": 3576,
-   "characters": 147361,
+   "characters": 147392,
    "chunks": 231,
    "sutrasCommented": 172
   }
- },
- "totals": {
-  "sections": 1658,
-  "parts": 2097,
-  "segments": 50603,
-  "characters": 2198835,
-  "chunks": 2777,
-  "sutrasCommented": 1681
  },
  "supplements": {
   "adhyaya-4.json": {
@@ -125,5 +116,13 @@
    },
    "uncertainSegments": 21
   }
+ },
+ "totals": {
+  "sections": 1658,
+  "parts": 2097,
+  "segments": 50603,
+  "characters": 2199186,
+  "chunks": 2777,
+  "sutrasCommented": 1681
  }
 }

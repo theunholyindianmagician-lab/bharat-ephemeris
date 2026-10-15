@@ -1,16 +1,16 @@
 {
  "meta": {
   "work": "Patañjali, Vyākaraṇa-mahābhāṣya",
-  "edition": "F. Kielhorn (Bombay 1880–1885), rev. K. V. Abhyankar (Poona 1972–1996) — the Kielhorn text is public domain",
-  "etext": "GRETIL sa_pataJjali-vyAkaraNamahAbhASya (data entry George Cardona, formatting Masato Kobayashi; GRETIL distributes the transcription under CC BY-NC-SA 4.0 — the owner decided to proceed with it)",
-  "script": "IAST, pausa-segmented, verbatim from the e-text (only whitespace runs collapsed); every reference is the e-text's own Kielhorn volume,page.line (ka_…) and Rohatak (ro_…) marker, quoted as it stands",
+  "text": "मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर) — the ancient text; no third party's rights are asserted over it",
+  "record": "Bharat Ephemeris · Pardeep Sehrawat — our record: the source file's SHA-256 and size (manifest.json), our locators, the chunk hashes",
+  "script": "IAST, pausa-segmented, verbatim from the source file (only whitespace runs collapsed); every locator keeps the numbers the source gives under our neutral labels pr_<vol>,<page>.<line> (पृ.) and pr2_<vol>,<page> (पृ.²)",
   "glossLayer": "LLM-assisted gloss (qwen2.5) — not a scholarly translation; added per chunk by scripts/library/mahabhashya_gloss.py",
   "unit": "Adhyāya 8 — the bhāṣya on Pāṇini 8.1–8.4",
   "unitSa": "अध्यायः 8",
   "sections": 165,
   "parts": 208,
   "segments": 3576,
-  "characters": 147361,
+  "characters": 147392,
   "chunks": 231,
   "sutrasCommented": 172,
   "numberingAnomalies": [
@@ -37,7 +37,7 @@
      "refs": [
       [
        0,
-       "ka_iii,361.1-364.12 ro_v,279-288"
+       "pr_iii,361.1-364.12 pr2_v,279-288"
       ]
      ],
      "segs": [
@@ -191,7 +191,7 @@
      "refs": [
       [
        0,
-       "ka_iii,363.28-364.13 ro_v,288-292"
+       "pr_iii,363.28-364.13 pr2_v,288-292"
       ]
      ],
      "segs": [
@@ -234,7 +234,7 @@
      "refs": [
       [
        0,
-       "ka_iii,364.14-21 ro_v,292-294"
+       "pr_iii,364.14-21 pr2_v,292-294"
       ]
      ],
      "segs": [
@@ -276,7 +276,7 @@
      "refs": [
       [
        0,
-       "ka_iii,364.22-26 ro_v,294-296"
+       "pr_iii,364.22-26 pr2_v,294-296"
       ]
      ],
      "segs": [
@@ -303,7 +303,7 @@
      "refs": [
       [
        0,
-       "ka_iii,365.1-21 ro_v,297-300"
+       "pr_iii,365.1-21 pr2_v,297-300"
       ]
      ],
      "segs": [
@@ -353,7 +353,7 @@
      "refs": [
       [
        0,
-       "ka_iii,365.22-366.11 ro_v,300-302"
+       "pr_iii,365.22-366.11 pr2_v,300-302"
       ]
      ],
      "segs": [
@@ -398,7 +398,7 @@
      "refs": [
       [
        0,
-       "ka_iii,366.12-366.23 ro_v,302-304"
+       "pr_iii,366.12-366.23 pr2_v,302-304"
       ]
      ],
      "segs": [
@@ -447,7 +447,7 @@
      "refs": [
       [
        0,
-       "ka_iii,366.24-367.5 ro_v,304-305"
+       "pr_iii,366.24-367.5 pr2_v,304-305"
       ]
      ],
      "segs": [
@@ -487,7 +487,7 @@
      "refs": [
       [
        0,
-       "ka_iii,367.6-13 ro_v,305-306"
+       "pr_iii,367.6-13 pr2_v,305-306"
       ]
      ],
      "segs": [
@@ -526,11 +526,11 @@
      "refs": [
       [
        0,
-       "ka_iii,367.14-22 ro_v,306-307"
+       "pr_iii,367.14-22 pr2_v,306-307"
       ],
       [
        11,
-       "ka_iii,367.22-368.11 ro_v,307-309"
+       "pr_iii,367.22-368.11 pr2_v,307-309"
       ]
      ],
      "segs": [
@@ -591,7 +591,7 @@
      "refs": [
       [
        0,
-       "ka_iii,368.12-368.15 ro_v,310"
+       "pr_iii,368.12-368.15 pr2_v,310"
       ]
      ],
      "segs": [
@@ -627,7 +627,7 @@
      "refs": [
       [
        0,
-       "ka_iii,368.16-369.8 ro_v,310-312"
+       "pr_iii,368.16-369.8 pr2_v,310-312"
       ]
      ],
      "segs": [
@@ -663,7 +663,7 @@
      "refs": [
       [
        0,
-       "ka_iii,369.9-10-370.19 ro_v,312-318"
+       "pr_iii,369.9-10-370.19 pr2_v,312-318"
       ]
      ],
      "segs": [
@@ -741,11 +741,11 @@
      "refs": [
       [
        0,
-       "ka_iii,370.20-371.2 ro_v,319"
+       "pr_iii,370.20-371.2 pr2_v,319"
       ],
       [
        8,
-       "ka_iii,371.2-7 ro_v,319"
+       "pr_iii,371.2-7 pr2_v,319"
       ]
      ],
      "segs": [
@@ -786,7 +786,7 @@
      "refs": [
       [
        0,
-       "ka_iii,371.8-372.7 ro_v,320-322"
+       "pr_iii,371.8-372.7 pr2_v,320-322"
       ]
      ],
      "segs": [
@@ -836,7 +836,7 @@
      "refs": [
       [
        0,
-       "ka_iii,372.8-373.9 ro_v,322-324"
+       "pr_iii,372.8-373.9 pr2_v,322-324"
       ]
      ],
      "segs": [
@@ -893,7 +893,7 @@
      "refs": [
       [
        0,
-       "ka_iii,373.10-19 ro_v,324-325"
+       "pr_iii,373.10-19 pr2_v,324-325"
       ]
      ],
      "segs": [
@@ -933,7 +933,7 @@
      "refs": [
       [
        0,
-       "ka_iii,373.20-374.6 ro_v,326"
+       "pr_iii,373.20-374.6 pr2_v,326"
       ]
      ],
      "segs": [
@@ -987,7 +987,7 @@
      "refs": [
       [
        0,
-       "ka_iii,374.7-20 ro_v,327"
+       "pr_iii,374.7-20 pr2_v,327"
       ]
      ],
      "segs": [
@@ -1026,7 +1026,7 @@
      "refs": [
       [
        0,
-       "ka_iii,374.21-25 ro_v,327-328"
+       "pr_iii,374.21-25 pr2_v,327-328"
       ]
      ],
      "segs": [
@@ -1061,7 +1061,7 @@
      "refs": [
       [
        0,
-       "ka_iii,375.1-6 ro_v,328"
+       "pr_iii,375.1-6 pr2_v,328"
       ]
      ],
      "segs": [
@@ -1092,7 +1092,7 @@
      "refs": [
       [
        0,
-       "ka_iii,375.7-9 ro_v,329"
+       "pr_iii,375.7-9 pr2_v,329"
       ]
      ],
      "segs": [
@@ -1126,7 +1126,7 @@
      "refs": [
       [
        0,
-       "ka_iii,375.10-13 ro_v,329"
+       "pr_iii,375.10-13 pr2_v,329"
       ]
      ],
      "segs": [
@@ -1162,7 +1162,7 @@
      "refs": [
       [
        0,
-       "ka_iii,375.14-19 ro_v,330"
+       "pr_iii,375.14-19 pr2_v,330"
       ]
      ],
      "segs": [
@@ -1196,7 +1196,7 @@
      "refs": [
       [
        0,
-       "ka_iii,375.20-22 ro_v,330"
+       "pr_iii,375.20-22 pr2_v,330"
       ]
      ],
      "segs": [
@@ -1229,7 +1229,7 @@
      "refs": [
       [
        0,
-       "ka_iii,376.1-10 ro_v,331"
+       "pr_iii,376.1-10 pr2_v,331"
       ]
      ],
      "segs": [
@@ -1280,7 +1280,7 @@
      "refs": [
       [
        0,
-       "ka_iii,377.1-17 ro_v,332-333"
+       "pr_iii,377.1-17 pr2_v,332-333"
       ]
      ],
      "segs": [
@@ -1325,7 +1325,7 @@
      "refs": [
       [
        0,
-       "ka_iii,377.18-378.7 ro_v,334-336"
+       "pr_iii,377.18-378.7 pr2_v,334-336"
       ]
      ],
      "segs": [
@@ -1375,7 +1375,7 @@
      "refs": [
       [
        0,
-       "ka_iii,378.8-19 ro_v,336-338"
+       "pr_iii,378.8-19 pr2_v,336-338"
       ]
      ],
      "segs": [
@@ -1420,7 +1420,7 @@
      "refs": [
       [
        0,
-       "ka_iii,378.20-379.4 ro_v,338"
+       "pr_iii,378.20-379.4 pr2_v,338"
       ]
      ],
      "segs": [
@@ -1457,7 +1457,7 @@
      "refs": [
       [
        0,
-       "ka_iii,379.5-13 ro_v,339"
+       "pr_iii,379.5-13 pr2_v,339"
       ]
      ],
      "segs": [
@@ -1498,7 +1498,7 @@
      "refs": [
       [
        0,
-       "ka_iii,379.14-19 ro_v,340"
+       "pr_iii,379.14-19 pr2_v,340"
       ]
      ],
      "segs": [
@@ -1533,7 +1533,7 @@
      "refs": [
       [
        0,
-       "ka_iii,379.20-380.10 ro_v,340-341"
+       "pr_iii,379.20-380.10 pr2_v,340-341"
       ]
      ],
      "segs": [
@@ -1570,7 +1570,7 @@
      "refs": [
       [
        0,
-       "ka_iii,380.11-16 ro_v,341-342"
+       "pr_iii,380.11-16 pr2_v,341-342"
       ]
      ],
      "segs": [
@@ -1612,7 +1612,7 @@
      "refs": [
       [
        0,
-       "ka_iii,380.17-25 ro_v,342-344"
+       "pr_iii,380.17-25 pr2_v,342-344"
       ]
      ],
      "segs": [
@@ -1653,7 +1653,7 @@
      "refs": [
       [
        0,
-       "ka_iii,381.1-23 ro_v,344-347"
+       "pr_iii,381.1-23 pr2_v,344-347"
       ]
      ],
      "segs": [
@@ -1725,7 +1725,7 @@
      "refs": [
       [
        0,
-       "ka_iii,381.24-382.15 ro_v,347-349"
+       "pr_iii,381.24-382.15 pr2_v,347-349"
       ]
      ],
      "segs": [
@@ -1777,7 +1777,7 @@
      "refs": [
       [
        0,
-       "ka_iii,382.16-382.18 ro_v,349"
+       "pr_iii,382.16-382.18 pr2_v,349"
       ]
      ],
      "segs": [
@@ -1798,7 +1798,7 @@
      "refs": [
       [
        0,
-       "ka_iii,382.19-382.25 ro_v,349-350"
+       "pr_iii,382.19-382.25 pr2_v,349-350"
       ]
      ],
      "segs": [
@@ -1826,7 +1826,7 @@
      "refs": [
       [
        0,
-       "ka_iii,383.1-383.20 ro_v,350-352"
+       "pr_iii,383.1-383.20 pr2_v,350-352"
       ]
      ],
      "segs": [
@@ -1876,7 +1876,7 @@
      "refs": [
       [
        0,
-       "ka_iii,383.21-24 ro_v,352"
+       "pr_iii,383.21-24 pr2_v,352"
       ]
      ],
      "segs": [
@@ -1909,7 +1909,7 @@
      "refs": [
       [
        0,
-       "ka_iii,384.1-8 ro_v,353"
+       "pr_iii,384.1-8 pr2_v,353"
       ]
      ],
      "segs": [
@@ -1951,7 +1951,7 @@
      "refs": [
       [
        0,
-       "ka_iii,385.1-21 ro_v,354-356"
+       "pr_iii,385.1-21 pr2_v,354-356"
       ]
      ],
      "segs": [
@@ -1993,7 +1993,7 @@
      "refs": [
       [
        0,
-       "ka_iii,386.1-11 ro_v,356-357"
+       "pr_iii,386.1-11 pr2_v,356-357"
       ]
      ],
      "segs": [
@@ -2021,7 +2021,7 @@
      "refs": [
       [
        0,
-       "ka_iii,386.12-21 ro_v,357-358"
+       "pr_iii,386.12-21 pr2_v,357-358"
       ]
      ],
      "segs": [
@@ -2063,7 +2063,7 @@
      "refs": [
       [
        0,
-       "ka_iii,386.22-387.3 ro_v,358"
+       "pr_iii,386.22-387.3 pr2_v,358"
       ]
      ],
      "segs": [
@@ -2085,7 +2085,7 @@
      "refs": [
       [
        0,
-       "ka_iii,387.4-18 ro_v,359-361"
+       "pr_iii,387.4-18 pr2_v,359-361"
       ]
      ],
      "segs": [
@@ -2137,7 +2137,7 @@
      "refs": [
       [
        0,
-       "ka_iii,387.19 ro_v,361-362"
+       "pr_iii,387.19 pr2_v,361-362"
       ]
      ],
      "segs": [
@@ -2194,7 +2194,7 @@
      "refs": [
       [
        0,
-       "ka_iii,388.16-389.6 ro_v,362-364"
+       "pr_iii,388.16-389.6 pr2_v,362-364"
       ]
      ],
      "segs": [
@@ -2248,7 +2248,7 @@
      "refs": [
       [
        0,
-       "ka_iii,389.7-15 ro_v,364-365"
+       "pr_iii,389.7-15 pr2_v,364-365"
       ]
      ],
      "segs": [
@@ -2280,7 +2280,7 @@
      "refs": [
       [
        0,
-       "ka_iii,389.16-394.4 ro_v,365-375"
+       "pr_iii,389.16-394.4 pr2_v,365-375"
       ]
      ],
      "segs": [
@@ -2541,7 +2541,7 @@
      "refs": [
       [
        0,
-       "ka_iii,394.5-9 ro_v,375"
+       "pr_iii,394.5-9 pr2_v,375"
       ]
      ],
      "segs": [
@@ -2569,7 +2569,7 @@
      "refs": [
       [
        0,
-       "ka_iii,394.10-19 ro_v,375-376"
+       "pr_iii,394.10-19 pr2_v,375-376"
       ]
      ],
      "segs": [
@@ -2617,7 +2617,7 @@
      "refs": [
       [
        0,
-       "ka_iii,394.20-395.18 ro_v,377-378"
+       "pr_iii,394.20-395.18 pr2_v,377-378"
       ]
      ],
      "segs": [
@@ -2656,7 +2656,7 @@
       "katham anucyamānam gaṃsyate .",
       "iha samānārthena vākyena bhavitavyam samāsena ca yaḥ ca iha arthaḥ vākyena gamyate na asau jātu cit samāsena gamyate .",
       "avayavasambodhanam vākyena gamyate samudāyasambodhanam samāsena .",
-      "vā napuṃsakānām iti etat vaktavyam eva (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {1/10} anantyayoḥ api niṣṭhāmatupoḥ ādeśaḥ . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {2/10} niṣṭhāmatupoḥ ādeśaḥ anantyayoḥ api iti vaktavyam . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {3/10} bhinnavantau bhinnavantaḥ . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {4/10} vṛkṣavantau vṛkṣavantaḥ . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {5/10} na vaktavyam . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {6/10} vacanāt bhaviṣyati . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {7/10} asti vacane prayojanam . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {8/10} kim . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {9/10} bhinnavān chinnavān . (p_8,2.9, 42) ka_iii,395.19-24 ro_v,378 {10/10} vṛkṣavān plakṣavān"
+      "vā napuṃsakānām iti etat vaktavyam eva (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {1/10} anantyayoḥ api niṣṭhāmatupoḥ ādeśaḥ . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {2/10} niṣṭhāmatupoḥ ādeśaḥ anantyayoḥ api iti vaktavyam . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {3/10} bhinnavantau bhinnavantaḥ . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {4/10} vṛkṣavantau vṛkṣavantaḥ . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {5/10} na vaktavyam . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {6/10} vacanāt bhaviṣyati . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {7/10} asti vacane prayojanam . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {8/10} kim . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {9/10} bhinnavān chinnavān . (p_8,2.9, 42) pr_iii,395.19-24 pr2_v,378 {10/10} vṛkṣavān plakṣavān"
      ],
      "chunks": [
       {
@@ -2667,7 +2667,7 @@
       {
        "s": 35,
        "e": 36,
-       "h": "52462a5f9b84"
+       "h": "bcb803a4dce2"
       }
      ]
     }
@@ -2686,7 +2686,7 @@
      "refs": [
       [
        0,
-       "ka_iii,396.1-5 ro_v,378-379"
+       "pr_iii,396.1-5 pr2_v,378-379"
       ]
      ],
      "segs": [
@@ -2720,7 +2720,7 @@
      "refs": [
       [
        0,
-       "ka_iii,396.6-13 ro_v,379"
+       "pr_iii,396.6-13 pr2_v,379"
       ]
      ],
      "segs": [
@@ -2760,7 +2760,7 @@
      "refs": [
       [
        0,
-       "ka_iii,396.14-397.2 ro_v,379-380"
+       "pr_iii,396.14-397.2 pr2_v,379-380"
       ]
      ],
      "segs": [
@@ -2816,7 +2816,7 @@
      "refs": [
       [
        0,
-       "ka_iii,397.3-398.10 ro_v,380-382"
+       "pr_iii,397.3-398.10 pr2_v,380-382"
       ]
      ],
      "segs": [
@@ -2895,7 +2895,7 @@
      "refs": [
       [
        0,
-       "ka_iii,398.11-15 ro_v,382"
+       "pr_iii,398.11-15 pr2_v,382"
       ]
      ],
      "segs": [
@@ -2928,7 +2928,7 @@
      "refs": [
       [
        0,
-       "ka_iii,398.16-23 ro_v,382-383"
+       "pr_iii,398.16-23 pr2_v,382-383"
       ]
      ],
      "segs": [
@@ -2971,7 +2971,7 @@
      "refs": [
       [
        0,
-       "ka_iii,399.1-19 ro_v,383-384"
+       "pr_iii,399.1-19 pr2_v,383-384"
       ]
      ],
      "segs": [
@@ -3027,7 +3027,7 @@
      "refs": [
       [
        0,
-       "ka_iii,399.20-400.2 ro_v,385"
+       "pr_iii,399.20-400.2 pr2_v,385"
       ]
      ],
      "segs": [
@@ -3068,7 +3068,7 @@
      "refs": [
       [
        0,
-       "ka_iii,400.3-4 ro_v,385"
+       "pr_iii,400.3-4 pr2_v,385"
       ]
      ],
      "segs": [
@@ -3089,7 +3089,7 @@
      "refs": [
       [
        0,
-       "ka_iii,400.5-24 ro_v,385-387"
+       "pr_iii,400.5-24 pr2_v,385-387"
       ]
      ],
      "segs": [
@@ -3144,7 +3144,7 @@
      "refs": [
       [
        0,
-       "ka_iii,401.1-9 ro_v,387-388"
+       "pr_iii,401.1-9 pr2_v,387-388"
       ]
      ],
      "segs": [
@@ -3172,7 +3172,7 @@
      "refs": [
       [
        0,
-       "ka_iii,401.10-402.2 ro_v,388-389"
+       "pr_iii,401.10-402.2 pr2_v,388-389"
       ]
      ],
      "segs": [
@@ -3234,7 +3234,7 @@
      "refs": [
       [
        0,
-       "ka_iii,402.3-403.24 ro_v,389-391"
+       "pr_iii,402.3-403.24 pr2_v,389-391"
       ]
      ],
      "segs": [
@@ -3329,7 +3329,7 @@
      "refs": [
       [
        0,
-       "ka_iii,403.25-404.2 ro_v,392"
+       "pr_iii,403.25-404.2 pr2_v,392"
       ]
      ],
      "segs": [
@@ -3355,7 +3355,7 @@
      "refs": [
       [
        0,
-       "ka_iii,404.3-8 ro_v,392-393"
+       "pr_iii,404.3-8 pr2_v,392-393"
       ]
      ],
      "segs": [
@@ -3387,7 +3387,7 @@
      "refs": [
       [
        0,
-       "ka_iii,404.9-11 ro_v,393"
+       "pr_iii,404.9-11 pr2_v,393"
       ]
      ],
      "segs": [
@@ -3421,7 +3421,7 @@
      "refs": [
       [
        0,
-       "ka_iii,404.12-24 ro_v,393"
+       "pr_iii,404.12-24 pr2_v,393"
       ]
      ],
      "segs": [
@@ -3461,7 +3461,7 @@
      "refs": [
       [
        0,
-       "ka_iii,405.1-2 ro_v,394"
+       "pr_iii,405.1-2 pr2_v,394"
       ]
      ],
      "segs": [
@@ -3482,7 +3482,7 @@
      "refs": [
       [
        0,
-       "ka_iii,405.3-7 ro_v,394"
+       "pr_iii,405.3-7 pr2_v,394"
       ]
      ],
      "segs": [
@@ -3515,7 +3515,7 @@
      "refs": [
       [
        0,
-       "ka_iii,405.8-12 ro_v,394"
+       "pr_iii,405.8-12 pr2_v,394"
       ]
      ],
      "segs": [
@@ -3555,7 +3555,7 @@
      "refs": [
       [
        0,
-       "ka_iii,406.1-10 ro_v,395"
+       "pr_iii,406.1-10 pr2_v,395"
       ]
      ],
      "segs": [
@@ -3586,7 +3586,7 @@
      "refs": [
       [
        0,
-       "ka_iii,406.11-407.7 ro_v,396-397"
+       "pr_iii,406.11-407.7 pr2_v,396-397"
       ]
      ],
      "segs": [
@@ -3651,7 +3651,7 @@
      "refs": [
       [
        0,
-       "ka_iii,407.8-18 ro_v,397-398"
+       "pr_iii,407.8-18 pr2_v,397-398"
       ]
      ],
      "segs": [
@@ -3693,7 +3693,7 @@
      "refs": [
       [
        0,
-       "ka_iii,407.19-408.10 ro_v,398-399"
+       "pr_iii,407.19-408.10 pr2_v,398-399"
       ]
      ],
      "segs": [
@@ -3745,7 +3745,7 @@
      "refs": [
       [
        0,
-       "ka_iii,408.11-409.2 ro_v,400-401"
+       "pr_iii,408.11-409.2 pr2_v,400-401"
       ]
      ],
      "segs": [
@@ -3801,7 +3801,7 @@
      "refs": [
       [
        0,
-       "ka_iii,409.3-6 ro_v,401-402"
+       "pr_iii,409.3-6 pr2_v,401-402"
       ]
      ],
      "segs": [
@@ -3834,7 +3834,7 @@
      "refs": [
       [
        0,
-       "ka_iii,409.7-16 ro_v,402-403"
+       "pr_iii,409.7-16 pr2_v,402-403"
       ]
      ],
      "segs": [
@@ -3863,7 +3863,7 @@
      "refs": [
       [
        0,
-       "ka_iii,409.17-24 ro_v,403"
+       "pr_iii,409.17-24 pr2_v,403"
       ]
      ],
      "segs": [
@@ -3899,7 +3899,7 @@
      "refs": [
       [
        0,
-       "ka_iii,410.1-11 ro_v,403-404"
+       "pr_iii,410.1-11 pr2_v,403-404"
       ]
      ],
      "segs": [
@@ -3952,7 +3952,7 @@
      "refs": [
       [
        0,
-       "ka_iii,410.12-411.2 ro_v,404-405"
+       "pr_iii,410.12-411.2 pr2_v,404-405"
       ]
      ],
      "segs": [
@@ -3993,7 +3993,7 @@
      "refs": [
       [
        0,
-       "ka_iii,411.3-8 ro_v,405-406"
+       "pr_iii,411.3-8 pr2_v,405-406"
       ]
      ],
      "segs": [
@@ -4028,7 +4028,7 @@
      "refs": [
       [
        0,
-       "ka_iii,411.9-18 ro_v,407"
+       "pr_iii,411.9-18 pr2_v,407"
       ]
      ],
      "segs": [
@@ -4071,7 +4071,7 @@
      "refs": [
       [
        0,
-       "ka_iii,411.19-22 ro_v,408"
+       "pr_iii,411.19-22 pr2_v,408"
       ]
      ],
      "segs": [
@@ -4102,7 +4102,7 @@
      "refs": [
       [
        0,
-       "ka_iii,412.1-9 ro_v,408-409"
+       "pr_iii,412.1-9 pr2_v,408-409"
       ]
      ],
      "segs": [
@@ -4142,7 +4142,7 @@
      "refs": [
       [
        0,
-       "ka_iii,412.10-15 ro_v,409"
+       "pr_iii,412.10-15 pr2_v,409"
       ]
      ],
      "segs": [
@@ -4178,7 +4178,7 @@
      "refs": [
       [
        0,
-       "ka_iii,412.16-413.10 ro_v,409-410"
+       "pr_iii,412.16-413.10 pr2_v,409-410"
       ]
      ],
      "segs": [
@@ -4234,7 +4234,7 @@
      "refs": [
       [
        0,
-       "ka_iii,413.11-19 ro_v,411"
+       "pr_iii,413.11-19 pr2_v,411"
       ]
      ],
      "segs": [
@@ -4267,7 +4267,7 @@
      "refs": [
       [
        0,
-       "ka_iii,413.20-414.7 ro_v,411-412"
+       "pr_iii,413.20-414.7 pr2_v,411-412"
       ]
      ],
      "segs": [
@@ -4316,7 +4316,7 @@
      "refs": [
       [
        0,
-       "ka_iii,414.8-19 ro_v,412-413"
+       "pr_iii,414.8-19 pr2_v,412-413"
       ]
      ],
      "segs": [
@@ -4362,7 +4362,7 @@
      "refs": [
       [
        0,
-       "ka_iii,414.20-24 ro_v,413"
+       "pr_iii,414.20-24 pr2_v,413"
       ]
      ],
      "segs": [
@@ -4387,7 +4387,7 @@
      "refs": [
       [
        0,
-       "ka_iii,415.1-4 ro_v,414"
+       "pr_iii,415.1-4 pr2_v,414"
       ]
      ],
      "segs": [
@@ -4420,7 +4420,7 @@
      "refs": [
       [
        0,
-       "ka_iii,415.5-10 ro_v,414"
+       "pr_iii,415.5-10 pr2_v,414"
       ]
      ],
      "segs": [
@@ -4460,7 +4460,7 @@
      "refs": [
       [
        0,
-       "ka_iii,415.11-416.6 ro_v,414-416"
+       "pr_iii,415.11-416.6 pr2_v,414-416"
       ]
      ],
      "segs": [
@@ -4510,7 +4510,7 @@
      "refs": [
       [
        0,
-       "ka_iii,416.7-15 ro_v,416-417"
+       "pr_iii,416.7-15 pr2_v,416-417"
       ]
      ],
      "segs": [
@@ -4542,7 +4542,7 @@
      "refs": [
       [
        0,
-       "ka_iii,416.16-22 ro_v,417"
+       "pr_iii,416.16-22 pr2_v,417"
       ]
      ],
      "segs": [
@@ -4576,7 +4576,7 @@
      "refs": [
       [
        0,
-       "ka_iii,416.23-417.5 ro_v,417-418"
+       "pr_iii,416.23-417.5 pr2_v,417-418"
       ]
      ],
      "segs": [
@@ -4622,7 +4622,7 @@
      "refs": [
       [
        0,
-       "ka_iii,417.6-14 ro_v,419"
+       "pr_iii,417.6-14 pr2_v,419"
       ]
      ],
      "segs": [
@@ -4664,7 +4664,7 @@
      "refs": [
       [
        0,
-       "ka_iii,417.15-24 ro_v,419-420"
+       "pr_iii,417.15-24 pr2_v,419-420"
       ]
      ],
      "segs": [
@@ -4706,7 +4706,7 @@
      "refs": [
       [
        0,
-       "ka_iii,418.1-10 ro_v,420-421"
+       "pr_iii,418.1-10 pr2_v,420-421"
       ]
      ],
      "segs": [
@@ -4739,7 +4739,7 @@
      "refs": [
       [
        0,
-       "ka_iii,418.10-24 ro_v,421-422"
+       "pr_iii,418.10-24 pr2_v,421-422"
       ]
      ],
      "segs": [
@@ -4795,7 +4795,7 @@
      "refs": [
       [
        0,
-       "ka_iii,419.1-5 ro_v,422"
+       "pr_iii,419.1-5 pr2_v,422"
       ]
      ],
      "segs": [
@@ -4830,7 +4830,7 @@
      "refs": [
       [
        0,
-       "ka_iii,419.6-9 ro_v,423"
+       "pr_iii,419.6-9 pr2_v,423"
       ]
      ],
      "segs": [
@@ -4864,7 +4864,7 @@
      "refs": [
       [
        0,
-       "ka_iii,519.13-16 ro_v,424"
+       "pr_iii,519.13-16 pr2_v,424"
       ]
      ],
      "segs": [
@@ -4895,7 +4895,7 @@
      "refs": [
       [
        0,
-       "ka_iii,419.17-420.4 ro_v,424"
+       "pr_iii,419.17-420.4 pr2_v,424"
       ]
      ],
      "segs": [
@@ -4925,7 +4925,7 @@
      "refs": [
       [
        0,
-       "ka_iii,420.5-8 ro_v,424-425"
+       "pr_iii,420.5-8 pr2_v,424-425"
       ]
      ],
      "segs": [
@@ -4963,7 +4963,7 @@
      "refs": [
       [
        0,
-       "ka_iii,420.9-12 ro_v,425"
+       "pr_iii,420.9-12 pr2_v,425"
       ]
      ],
      "segs": [
@@ -4997,7 +4997,7 @@
      "refs": [
       [
        0,
-       "ka_iii,420.13-16 ro_v,425"
+       "pr_iii,420.13-16 pr2_v,425"
       ]
      ],
      "segs": [
@@ -5031,7 +5031,7 @@
      "refs": [
       [
        0,
-       "ka_iii,420.17-421.14 ro_v,426-427"
+       "pr_iii,420.17-421.14 pr2_v,426-427"
       ]
      ],
      "segs": [
@@ -5086,7 +5086,7 @@
      "refs": [
       [
        0,
-       "ka_iii,421.15-422.2 ro_v,427-428"
+       "pr_iii,421.15-422.2 pr2_v,427-428"
       ]
      ],
      "segs": [
@@ -5125,7 +5125,7 @@
      "refs": [
       [
        0,
-       "ka_iii,422.3-5 ro_v,428"
+       "pr_iii,422.3-5 pr2_v,428"
       ]
      ],
      "segs": [
@@ -5156,7 +5156,7 @@
      "refs": [
       [
        0,
-       "ka_iii,422.6-10 ro_v,428-429"
+       "pr_iii,422.6-10 pr2_v,428-429"
       ]
      ],
      "segs": [
@@ -5183,7 +5183,7 @@
      "refs": [
       [
        0,
-       "ka_iii,422.11-423.4 ro_v,429-430"
+       "pr_iii,422.11-423.4 pr2_v,429-430"
       ]
      ],
      "segs": [
@@ -5242,7 +5242,7 @@
      "refs": [
       [
        0,
-       "ka_iii,424.1-6 ro_v,431"
+       "pr_iii,424.1-6 pr2_v,431"
       ]
      ],
      "segs": [
@@ -5267,7 +5267,7 @@
      "refs": [
       [
        0,
-       "ka_iii,424.6-10 ro_v,431-432"
+       "pr_iii,424.6-10 pr2_v,431-432"
       ]
      ],
      "segs": [
@@ -5278,7 +5278,7 @@
       "na eṣaḥ doṣaḥ .",
       "avyayam eṣaḥ bhoḥśabdaḥ na eṣā bhavataḥ pravṛttiḥ .",
       "katham avyayatvam .",
-      "vibhaktisvarapratirūpakāḥ ca nipātāḥ bhavanti iti nipātasañjñā nipātaḥ avyayam iti avyayasañjñā (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {1/21} sampuṅkānām satvam . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {2/21} sampuṅkānām satvam vaktavyam . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {3/21} saṃskartā puṃskāmā kāṃs kān iti . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {4/21} ruvidhau hi aniṣṭaprasaṅgaḥ . ruvidhau hi sati aniṣṭam prasajyeta . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {5/21} iha tāvat saṃskartā iti vā śari iti prasajyeta . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {6/21} puṃskāmā iti idudupadhasya iti ṣatvam prasajyeta . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {7/21} kāṃs kān iti kupvoḥ hkaḥ prasajyeta . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {8/21} tat tarhi vaktavyam . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {9/21} na vaktavyam . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {10/21} kriyate nyāse eva . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {11/21} samaḥ suṭi iti dvisakārakaḥ nirdeśaḥ : samaḥ suṭi sakāraḥ bhavati . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {12/21} tat prakṛtam uttaratra anuvartiṣyate . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {13/21} yadi tat anuvartate naśchavyapraśān iti atra api prāpnoti . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {14/21} sambandham anuvartiṣyate . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {15/21} samaḥsuṭi . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {16/21} pumaḥ khayi ampare saḥ bhavati . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {17/21} naḥ chavi apraśān ruḥ bhavati pumaḥ khayi ampare sakāraḥ . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {18/21} ubhayatharkṣu dīrghādaṭisamānapāde nṝnpe svatavānpāyau ruḥ bhavati pumaḥ khayi ampare sakāraḥ . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {19/21} kān āmreḍite sakāraḥ . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {20/21} pumaḥ khayi ampare iti nivṛttam . (p_8,3.5-6, 12) ka_iii,424.11-416.8 ro_v,432-434 {21/21} samaḥ vā lopam eke icchanti : saṃskartā saṃskartā"
+      "vibhaktisvarapratirūpakāḥ ca nipātāḥ bhavanti iti nipātasañjñā nipātaḥ avyayam iti avyayasañjñā (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {1/21} sampuṅkānām satvam . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {2/21} sampuṅkānām satvam vaktavyam . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {3/21} saṃskartā puṃskāmā kāṃs kān iti . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {4/21} ruvidhau hi aniṣṭaprasaṅgaḥ . ruvidhau hi sati aniṣṭam prasajyeta . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {5/21} iha tāvat saṃskartā iti vā śari iti prasajyeta . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {6/21} puṃskāmā iti idudupadhasya iti ṣatvam prasajyeta . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {7/21} kāṃs kān iti kupvoḥ hkaḥ prasajyeta . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {8/21} tat tarhi vaktavyam . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {9/21} na vaktavyam . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {10/21} kriyate nyāse eva . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {11/21} samaḥ suṭi iti dvisakārakaḥ nirdeśaḥ : samaḥ suṭi sakāraḥ bhavati . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {12/21} tat prakṛtam uttaratra anuvartiṣyate . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {13/21} yadi tat anuvartate naśchavyapraśān iti atra api prāpnoti . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {14/21} sambandham anuvartiṣyate . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {15/21} samaḥsuṭi . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {16/21} pumaḥ khayi ampare saḥ bhavati . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {17/21} naḥ chavi apraśān ruḥ bhavati pumaḥ khayi ampare sakāraḥ . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {18/21} ubhayatharkṣu dīrghādaṭisamānapāde nṝnpe svatavānpāyau ruḥ bhavati pumaḥ khayi ampare sakāraḥ . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {19/21} kān āmreḍite sakāraḥ . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {20/21} pumaḥ khayi ampare iti nivṛttam . (p_8,3.5-6, 12) pr_iii,424.11-416.8 pr2_v,432-434 {21/21} samaḥ vā lopam eke icchanti : saṃskartā saṃskartā"
      ],
      "chunks": [
       {
@@ -5289,7 +5289,7 @@
       {
        "s": 7,
        "e": 8,
-       "h": "df262638aaaf"
+       "h": "f8f5f25ec424"
       }
      ]
     }
@@ -5308,7 +5308,7 @@
      "refs": [
       [
        0,
-       "ka_iii,425.9-23 ro_v,434-435"
+       "pr_iii,425.9-23 pr2_v,434-435"
       ]
      ],
      "segs": [
@@ -5358,7 +5358,7 @@
      "refs": [
       [
        0,
-       "ka_iii,426.1-19 ro_v,435-439"
+       "pr_iii,426.1-19 pr2_v,435-439"
       ]
      ],
      "segs": [
@@ -5415,7 +5415,7 @@
      "refs": [
       [
        0,
-       "ka_iii,426.20-22 ro_v,439"
+       "pr_iii,426.20-22 pr2_v,439"
       ]
      ],
      "segs": [
@@ -5448,7 +5448,7 @@
      "refs": [
       [
        0,
-       "ka_iii,427.1-12 ro_v,440-441"
+       "pr_iii,427.1-12 pr2_v,440-441"
       ]
      ],
      "segs": [
@@ -5500,7 +5500,7 @@
      "refs": [
       [
        0,
-       "ka_iii,427.13-16 ro_v,442"
+       "pr_iii,427.13-16 pr2_v,442"
       ]
      ],
      "segs": [
@@ -5532,7 +5532,7 @@
      "refs": [
       [
        0,
-       "ka_iii,427.17-21 ro_v,442"
+       "pr_iii,427.17-21 pr2_v,442"
       ]
      ],
      "segs": [
@@ -5567,7 +5567,7 @@
      "refs": [
       [
        0,
-       "ka_iii,428.1-4 ro_v,443"
+       "pr_iii,428.1-4 pr2_v,443"
       ]
      ],
      "segs": [
@@ -5600,7 +5600,7 @@
      "refs": [
       [
        0,
-       "ka_iii,428.5-429.6 ro_v,443-444"
+       "pr_iii,428.5-429.6 pr2_v,443-444"
       ]
      ],
      "segs": [
@@ -5662,7 +5662,7 @@
      "refs": [
       [
        0,
-       "ka_iii,429.6-10 ro_v,444"
+       "pr_iii,429.6-10 pr2_v,444"
       ]
      ],
      "segs": [
@@ -5688,7 +5688,7 @@
      "refs": [
       [
        0,
-       "ka_iii,429.11-24 ro_v,444-446"
+       "pr_iii,429.11-24 pr2_v,444-446"
       ]
      ],
      "segs": [
@@ -5744,7 +5744,7 @@
      "refs": [
       [
        0,
-       "ka_iii,430.1-6 ro_v,446"
+       "pr_iii,430.1-6 pr2_v,446"
       ]
      ],
      "segs": [
@@ -5781,7 +5781,7 @@
      "refs": [
       [
        0,
-       "ka_iii,430.7-431.6 ro_v,447-450"
+       "pr_iii,430.7-431.6 pr2_v,447-450"
       ]
      ],
      "segs": [
@@ -5845,7 +5845,7 @@
      "refs": [
       [
        0,
-       "ka_iii,431.7-9 ro_v,450"
+       "pr_iii,431.7-9 pr2_v,450"
       ]
      ],
      "segs": [
@@ -5877,7 +5877,7 @@
      "refs": [
       [
        0,
-       "ka_iii,431.10-432.7 ro_v,450-453"
+       "pr_iii,431.10-432.7 pr2_v,450-453"
       ]
      ],
      "segs": [
@@ -5937,7 +5937,7 @@
      "refs": [
       [
        0,
-       "ka_iii,432.8-23 ro_v,453-454"
+       "pr_iii,432.8-23 pr2_v,453-454"
       ]
      ],
      "segs": [
@@ -5999,7 +5999,7 @@
      "refs": [
       [
        0,
-       "ka_iii,432.24-433.28 ro_v,454-456"
+       "pr_iii,432.24-433.28 pr2_v,454-456"
       ]
      ],
      "segs": [
@@ -6073,7 +6073,7 @@
      "refs": [
       [
        0,
-       "ka_iii,434.1-10 ro_v,456-457"
+       "pr_iii,434.1-10 pr2_v,456-457"
       ]
      ],
      "segs": [
@@ -6103,7 +6103,7 @@
      "refs": [
       [
        0,
-       "ka_iii,434.10-16 ro_v,457-458"
+       "pr_iii,434.10-16 pr2_v,457-458"
       ]
      ],
      "segs": [
@@ -6140,7 +6140,7 @@
      "refs": [
       [
        0,
-       "ka_iii,434.17-18 ro_v,458-460"
+       "pr_iii,434.17-18 pr2_v,458-460"
       ]
      ],
      "segs": [
@@ -6212,7 +6212,7 @@
      "refs": [
       [
        0,
-       "ka_iii,435.20-436.24 ro_v,460-462"
+       "pr_iii,435.20-436.24 pr2_v,460-462"
       ]
      ],
      "segs": [
@@ -6274,7 +6274,7 @@
      "refs": [
       [
        0,
-       "ka_iii,436.25-437.6 ro_v,463"
+       "pr_iii,436.25-437.6 pr2_v,463"
       ]
      ],
      "segs": [
@@ -6314,7 +6314,7 @@
      "refs": [
       [
        0,
-       "ka_iii,438.1-19 ro_v,464-465"
+       "pr_iii,438.1-19 pr2_v,464-465"
       ]
      ],
      "segs": [
@@ -6369,7 +6369,7 @@
      "refs": [
       [
        0,
-       "ka_iii,438.20-439.9 ro_v,465-466"
+       "pr_iii,438.20-439.9 pr2_v,465-466"
       ]
      ],
      "segs": [
@@ -6422,7 +6422,7 @@
      "refs": [
       [
        0,
-       "ka_iii,439.10-18 ro_v,466-467"
+       "pr_iii,439.10-18 pr2_v,466-467"
       ]
      ],
      "segs": [
@@ -6451,7 +6451,7 @@
      "refs": [
       [
        0,
-       "ka_iii,439.19-441.5 ro_v,467-469"
+       "pr_iii,439.19-441.5 pr2_v,467-469"
       ]
      ],
      "segs": [
@@ -6531,7 +6531,7 @@
      "refs": [
       [
        0,
-       "ka_iii,441.6-21 ro_v,470-471"
+       "pr_iii,441.6-21 pr2_v,470-471"
       ]
      ],
      "segs": [
@@ -6594,7 +6594,7 @@
      "refs": [
       [
        0,
-       "ka_iii,441.22-442.8 ro_v,472"
+       "pr_iii,441.22-442.8 pr2_v,472"
       ]
      ],
      "segs": [
@@ -6635,7 +6635,7 @@
      "refs": [
       [
        0,
-       "ka_iii,442.9-21 ro_v,473-474"
+       "pr_iii,442.9-21 pr2_v,473-474"
       ]
      ],
      "segs": [
@@ -6676,7 +6676,7 @@
      "refs": [
       [
        0,
-       "ka_iii,442.21-443.4 ro_v,474"
+       "pr_iii,442.21-443.4 pr2_v,474"
       ]
      ],
      "segs": [
@@ -6704,7 +6704,7 @@
      "refs": [
       [
        0,
-       "ka_iii,443.5-443.12 ro_v,474-475"
+       "pr_iii,443.5-443.12 pr2_v,474-475"
       ]
      ],
      "segs": [
@@ -6748,7 +6748,7 @@
      "refs": [
       [
        0,
-       "ka_iii,443.13-18 ro_v,475"
+       "pr_iii,443.13-18 pr2_v,475"
       ]
      ],
      "segs": [
@@ -6788,7 +6788,7 @@
      "refs": [
       [
        0,
-       "ka_iii,443.19-23 ro_v,475"
+       "pr_iii,443.19-23 pr2_v,475"
       ]
      ],
      "segs": [
@@ -6823,7 +6823,7 @@
      "refs": [
       [
        0,
-       "ka_iii,444.1-4 ro_v,476"
+       "pr_iii,444.1-4 pr2_v,476"
       ]
      ],
      "segs": [
@@ -6856,7 +6856,7 @@
      "refs": [
       [
        0,
-       "ka_iii,444.5-9 ro_v,476"
+       "pr_iii,444.5-9 pr2_v,476"
       ]
      ],
      "segs": [
@@ -6889,7 +6889,7 @@
      "refs": [
       [
        0,
-       "ka_iii,444.10-445.14 ro_v,476-478"
+       "pr_iii,444.10-445.14 pr2_v,476-478"
       ]
      ],
      "segs": [
@@ -6967,7 +6967,7 @@
      "refs": [
       [
        0,
-       "ka_iii,445.15-23 ro_v,478-479"
+       "pr_iii,445.15-23 pr2_v,478-479"
       ]
      ],
      "segs": [
@@ -7011,7 +7011,7 @@
      "refs": [
       [
        0,
-       "ka_iii,446.1-6 ro_v,480"
+       "pr_iii,446.1-6 pr2_v,480"
       ]
      ],
      "segs": [
@@ -7048,7 +7048,7 @@
      "refs": [
       [
        0,
-       "ka_iii,446.7-18 ro_v,480-481"
+       "pr_iii,446.7-18 pr2_v,480-481"
       ]
      ],
      "segs": [
@@ -7096,7 +7096,7 @@
      "refs": [
       [
        0,
-       "ka_iii,446.19-447.20 ro_v,481-483"
+       "pr_iii,446.19-447.20 pr2_v,481-483"
       ]
      ],
      "segs": [
@@ -7149,7 +7149,7 @@
      "refs": [
       [
        0,
-       "ka_iii,447.21-448.2 ro_v,483-484"
+       "pr_iii,447.21-448.2 pr2_v,483-484"
       ]
      ],
      "segs": [
@@ -7188,7 +7188,7 @@
      "refs": [
       [
        0,
-       "ka_iii,448.3-9 ro_v,484"
+       "pr_iii,448.3-9 pr2_v,484"
       ]
      ],
      "segs": [
@@ -7227,7 +7227,7 @@
      "refs": [
       [
        0,
-       "ka_iii,448.10-11 ro_v,485"
+       "pr_iii,448.10-11 pr2_v,485"
       ]
      ],
      "segs": [
@@ -7256,7 +7256,7 @@
      "refs": [
       [
        0,
-       "ka_iii,448.12-14 ro_v,485"
+       "pr_iii,448.12-14 pr2_v,485"
       ]
      ],
      "segs": [
@@ -7287,7 +7287,7 @@
      "refs": [
       [
        0,
-       "ka_iii,448.15-18 ro_v,485"
+       "pr_iii,448.15-18 pr2_v,485"
       ]
      ],
      "segs": [
@@ -7320,7 +7320,7 @@
      "refs": [
       [
        0,
-       "ka_iii,449.1-13 ro_v,485-486"
+       "pr_iii,449.1-13 pr2_v,485-486"
       ]
      ],
      "segs": [
@@ -7368,7 +7368,7 @@
      "refs": [
       [
        0,
-       "ka_iii,449.14-20 ro_v,486"
+       "pr_iii,449.14-20 pr2_v,486"
       ]
      ],
      "segs": [
@@ -7407,7 +7407,7 @@
      "refs": [
       [
        0,
-       "ka_iii,450.1-8 ro_v,486-487"
+       "pr_iii,450.1-8 pr2_v,486-487"
       ]
      ],
      "segs": [
@@ -7444,7 +7444,7 @@
      "refs": [
       [
        0,
-       "ka_iii,450.9-11 ro_v,487"
+       "pr_iii,450.9-11 pr2_v,487"
       ]
      ],
      "segs": [
@@ -7476,7 +7476,7 @@
      "refs": [
       [
        0,
-       "ka_iii,450.12-16 ro_v,487"
+       "pr_iii,450.12-16 pr2_v,487"
       ]
      ],
      "segs": [
@@ -7510,7 +7510,7 @@
      "refs": [
       [
        0,
-       "ka_iii,450.17-21 ro_v,487"
+       "pr_iii,450.17-21 pr2_v,487"
       ]
      ],
      "segs": [
@@ -7547,7 +7547,7 @@
      "refs": [
       [
        0,
-       "ka_iii,451.1-3 ro_v,487"
+       "pr_iii,451.1-3 pr2_v,487"
       ]
      ],
      "segs": [
@@ -7578,7 +7578,7 @@
      "refs": [
       [
        0,
-       "ka_iii,452.1-20 ro_v,488-490"
+       "pr_iii,452.1-20 pr2_v,488-490"
       ]
      ],
      "segs": [
@@ -7650,7 +7650,7 @@
      "refs": [
       [
        0,
-       "ka_iii,452.21-453.8 ro_v,490-491"
+       "pr_iii,452.21-453.8 pr2_v,490-491"
       ]
      ],
      "segs": [
@@ -7688,7 +7688,7 @@
      "refs": [
       [
        0,
-       "ka_iii,453.9-17 ro_v,491"
+       "pr_iii,453.9-17 pr2_v,491"
       ]
      ],
      "segs": [
@@ -7725,7 +7725,7 @@
      "refs": [
       [
        0,
-       "ka_iii,453.18-454.7 ro_v,491-492"
+       "pr_iii,453.18-454.7 pr2_v,491-492"
       ]
      ],
      "segs": [
@@ -7775,7 +7775,7 @@
      "refs": [
       [
        0,
-       "ka_iii,454.8-16 ro_v,493"
+       "pr_iii,454.8-16 pr2_v,493"
       ]
      ],
      "segs": [
@@ -7804,7 +7804,7 @@
      "refs": [
       [
        0,
-       "ka_iii,454.17-455.9 ro_v,493-494"
+       "pr_iii,454.17-455.9 pr2_v,493-494"
       ]
      ],
      "segs": [
@@ -7857,7 +7857,7 @@
      "refs": [
       [
        0,
-       "ka_iii,455.10-12 ro_v,494"
+       "pr_iii,455.10-12 pr2_v,494"
       ]
      ],
      "segs": [
@@ -7890,7 +7890,7 @@
      "refs": [
       [
        0,
-       "ka_iii,455.13-16 ro_v,494-495"
+       "pr_iii,455.13-16 pr2_v,494-495"
       ]
      ],
      "segs": [
@@ -7927,7 +7927,7 @@
      "refs": [
       [
        0,
-       "ka_iii,455.17-21 ro_v,495"
+       "pr_iii,455.17-21 pr2_v,495"
       ]
      ],
      "segs": [
@@ -7961,7 +7961,7 @@
      "refs": [
       [
        0,
-       "ka_iii,456.1-4 ro_v,495"
+       "pr_iii,456.1-4 pr2_v,495"
       ]
      ],
      "segs": [
@@ -7993,11 +7993,11 @@
      "refs": [
       [
        0,
-       "ka_iii,456.5-14 ro_v,495-496"
+       "pr_iii,456.5-14 pr2_v,495-496"
       ],
       [
        13,
-       "ka_iii,456.15-17 ro_v,496"
+       "pr_iii,456.15-17 pr2_v,496"
       ]
      ],
      "segs": [
@@ -8041,7 +8041,7 @@
      "refs": [
       [
        0,
-       "ka_iii,456.18-457.2 ro_v,496-497"
+       "pr_iii,456.18-457.2 pr2_v,496-497"
       ]
      ],
      "segs": [
@@ -8074,7 +8074,7 @@
      "refs": [
       [
        0,
-       "ka_iii,457.3-14 ro_v,497-498"
+       "pr_iii,457.3-14 pr2_v,497-498"
       ]
      ],
      "segs": [
@@ -8112,7 +8112,7 @@
      "refs": [
       [
        0,
-       "ka_iii,457.15-458.2 ro_v,498"
+       "pr_iii,457.15-458.2 pr2_v,498"
       ]
      ],
      "segs": [
@@ -8157,7 +8157,7 @@
      "refs": [
       [
        0,
-       "ka_iii,458.3-10 ro_v,499"
+       "pr_iii,458.3-10 pr2_v,499"
       ]
      ],
      "segs": [
@@ -8198,7 +8198,7 @@
      "refs": [
       [
        0,
-       "ka_iii,458.11-22 ro_v,499"
+       "pr_iii,458.11-22 pr2_v,499"
       ]
      ],
      "segs": [
@@ -8243,7 +8243,7 @@
      "refs": [
       [
        0,
-       "ka_iii,459.1-10 ro_v,500"
+       "pr_iii,459.1-10 pr2_v,500"
       ]
      ],
      "segs": [
@@ -8284,7 +8284,7 @@
      "refs": [
       [
        0,
-       "ka_iii,459.11-22 ro_v,500-501"
+       "pr_iii,459.11-22 pr2_v,500-501"
       ]
      ],
      "segs": [
@@ -8331,7 +8331,7 @@
      "refs": [
       [
        0,
-       "ka_iii,460.1-3 ro_v,501"
+       "pr_iii,460.1-3 pr2_v,501"
       ]
      ],
      "segs": [
@@ -8362,7 +8362,7 @@
      "refs": [
       [
        0,
-       "ka_iii,460.4-7 ro_v,501"
+       "pr_iii,460.4-7 pr2_v,501"
       ]
      ],
      "segs": [
@@ -8395,7 +8395,7 @@
      "refs": [
       [
        0,
-       "ka_iii,460.8-16 ro_v,502"
+       "pr_iii,460.8-16 pr2_v,502"
       ]
      ],
      "segs": [
@@ -8435,7 +8435,7 @@
      "refs": [
       [
        0,
-       "ka_iii,460.17-19 ro_v,503"
+       "pr_iii,460.17-19 pr2_v,503"
       ]
      ],
      "segs": [
@@ -8466,7 +8466,7 @@
      "refs": [
       [
        0,
-       "ka_iii,461.1-7 ro_v,503"
+       "pr_iii,461.1-7 pr2_v,503"
       ]
      ],
      "segs": [
@@ -8500,7 +8500,7 @@
      "refs": [
       [
        0,
-       "ka_iii,461.8-462.6 ro_v,503-504"
+       "pr_iii,461.8-462.6 pr2_v,503-504"
       ]
      ],
      "segs": [
@@ -8565,7 +8565,7 @@
      "refs": [
       [
        0,
-       "ka_iii,462.7-12 ro_v,505"
+       "pr_iii,462.7-12 pr2_v,505"
       ]
      ],
      "segs": [
@@ -8602,7 +8602,7 @@
      "refs": [
       [
        0,
-       "ka_iii,462.13-17 ro_v,505"
+       "pr_iii,462.13-17 pr2_v,505"
       ]
      ],
      "segs": [
@@ -8641,7 +8641,7 @@
      "refs": [
       [
        0,
-       "ka_iii,462.18-22 ro_v,505"
+       "pr_iii,462.18-22 pr2_v,505"
       ]
      ],
      "segs": [
@@ -8677,7 +8677,7 @@
      "refs": [
       [
        0,
-       "ka_iii,463.1-5 ro_v,506"
+       "pr_iii,463.1-5 pr2_v,506"
       ]
      ],
      "segs": [
@@ -8714,7 +8714,7 @@
      "refs": [
       [
        0,
-       "ka_iii,463.6-7 ro_v,506"
+       "pr_iii,463.6-7 pr2_v,506"
       ]
      ],
      "segs": [
@@ -8743,7 +8743,7 @@
      "refs": [
       [
        0,
-       "ka_iii,463.8-11 ro_v,506"
+       "pr_iii,463.8-11 pr2_v,506"
       ]
      ],
      "segs": [
@@ -8776,7 +8776,7 @@
      "refs": [
       [
        0,
-       "ka_iii,463.12-15 ro_v,507"
+       "pr_iii,463.12-15 pr2_v,507"
       ]
      ],
      "segs": [
@@ -8809,7 +8809,7 @@
      "refs": [
       [
        0,
-       "ka_iii,463.16-18 ro_v,507"
+       "pr_iii,463.16-18 pr2_v,507"
       ]
      ],
      "segs": [
@@ -8841,7 +8841,7 @@
      "refs": [
       [
        0,
-       "ka_iii,464.1-4 ro_v,507"
+       "pr_iii,464.1-4 pr2_v,507"
       ]
      ],
      "segs": [
@@ -8873,7 +8873,7 @@
      "refs": [
       [
        0,
-       "ka_iii,464.5-17 ro_v,507-508"
+       "pr_iii,464.5-17 pr2_v,507-508"
       ]
      ],
      "segs": [
@@ -8920,15 +8920,15 @@
      "refs": [
       [
        0,
-       "ka_iii,464.18-20 ro_v,508"
+       "pr_iii,464.18-20 pr2_v,508"
       ],
       [
        3,
-       "ka_iii,464.21-22 ro_v,508"
+       "pr_iii,464.21-22 pr2_v,508"
       ],
       [
        7,
-       "ka_iii,465.1-3 ro_v,508"
+       "pr_iii,465.1-3 pr2_v,508"
       ]
      ],
      "segs": [
@@ -8966,11 +8966,11 @@
      "refs": [
       [
        0,
-       "ka_iii,465.4-6 ro_v,509"
+       "pr_iii,465.4-6 pr2_v,509"
       ],
       [
        3,
-       "ka_iii,465.7 ro_v,509"
+       "pr_iii,465.7 pr2_v,509"
       ]
      ],
      "segs": [
@@ -9003,7 +9003,7 @@
      "refs": [
       [
        0,
-       "ka_iii,465.8-10 ro_v,509"
+       "pr_iii,465.8-10 pr2_v,509"
       ]
      ],
      "segs": [
@@ -9036,7 +9036,7 @@
      "refs": [
       [
        0,
-       "ka_iii,465.11-15 ro_v,509"
+       "pr_iii,465.11-15 pr2_v,509"
       ]
      ],
      "segs": [
@@ -9071,7 +9071,7 @@
      "refs": [
       [
        0,
-       "ka_iii,465.16-467.3 ro_v,509-512"
+       "pr_iii,465.16-467.3 pr2_v,509-512"
       ]
      ],
      "segs": [

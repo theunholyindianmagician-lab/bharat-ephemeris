@@ -1,7 +1,7 @@
 {
   "format": "graha-names/1",
   "_provenance": {
-    "what": "The naming layer of the nine grahas from the one local source edition that carries it, the Bṛhat Parāśara Horāśāstra (corpus/bphs/canon.json, sa.wikisource witness; corpus/bphs/witness-b.json, the second witness): colours, deities, avatāras, iconography, Vedic mantra pratīkas, japa counts, and the time measures and seasons the text gives each graha. Built 2026-10-08 (the owner: 'add the Purāṇas and Upaniṣads from which the time ladder and names were built').",
+    "what": "The naming layer of the nine grahas from the one local source edition that carries it, the Bṛhat Parāśara Horāśāstra (corpus/bphs/canon.json, witness-a; corpus/bphs/witness-b.json, the second witness): colours, deities, avatāras, iconography, Vedic mantra pratīkas, japa counts, and the time measures and seasons the text gives each graha. Built 2026-10-08 (the owner: 'add the Purāṇas and Upaniṣads from which the time ladder and names were built').",
     "order": "Every list in these verses runs 'sūryādīnām krameṇa' / 'kramād arkādi-kheṭānām': Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rāhu, Ketu. Where a verse gives a list without naming each graha, the assignment by that order is the verse's own rule.",
     "quotes": "'sa' is verbatim from the verse named in 'from' (corpus/bphs/canon.json#chapter.verse, or …/witness-b.json#chapter.verse for the second witness). Words are the verse's; the IAST stems in the per-graha fields are this repository's reading of them [reading]; no translation of an edition is copied.",
     "navagrahaStotra": "The Navagraha Stotra has no edition in any repository: it is recorded only as the owner's statement (registry OWNER-navagraha-units) with its derived witnesses, awaiting edition.",
@@ -40,7 +40,7 @@
         { "sa": "केतोर्मीनावतारश्च ये चान्ये तेऽपि खेटजाः।", "from": "corpus/bphs/canon.json#2.7" }
       ],
       "values": { "surya": "Rāma", "candra": "Yadunāyaka", "mangala": "Nṛsiṃha (second witness only)", "budha": "Buddha", "guru": "Vāmana", "shukra": "Bhārgava", "shani": "Kūrma", "rahu": "Sūkara", "ketu": "Mīna" },
-      "witnesses": "the sa.wikisource witness (canon.json) lacks Mars's avatāra word in 2.5; the sanskritdocuments witness reads 'नृसिंहो भूमिपुत्रस्य'",
+      "witnesses": "witness-a (canon.json) lacks Mars's avatāra word in 2.5; witness-b reads 'नृसिंहो भूमिपुत्रस्य'",
       "note": "the verses name the grahas (sūrya, candra, bhūmiputra, somasuta, vibudhejya, bhārgava, bhāskaraputra, saiṃhikeya, ketu)"
     },
     "iconography": {

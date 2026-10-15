@@ -2058,7 +2058,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> The line that rests on the east–west is spoken of as belonging to the samamaṇḍala; and it is likewise proclaimed in connection with the unmaṇḍala and the viṣuvan-maṇḍala (equinoctial circle).</p>
 <p><span class="lbl math">गणित / The Mathematics</span> निर्देश-तंत्र की पहचान — प्राक्-पश्चिम रेखा ≡ सममण्डल का भूमि-अक्ष; ऊन्मण्डल = क्षितिज पर पूर्व-पश्चिम से गुज़रता हुआ वृत्त (ध्रुव-ऊंचाई φ पर झुका); विषुवन्मण्डल = खगोलीय विषुवत् (ध्रुव से ९०°)। अक्षांश φ पर ऊन्मण्डल का ध्रुव-झुकाव φ से जुड़ा है; भूमि-EW इन तीनों के लिए साझा निर्देश-रेखा है। संख्यात्मक नियतांक इस श्लोक में नहीं।</p>
 <p>---</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “उनण्डले” → “उन्मण्डले” (उन्मण्डल), जैसा इसका टिप्पण भी पढ़ता है; दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050) भी यही। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “उनण्डले” → “उन्मण्डले” (उन्मण्डल), जैसा इसका टिप्पण भी पढ़ता है; दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b) भी यही। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v3-07">
 <div class="vnum">3.7</div>
@@ -2195,7 +2195,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p>मध्याह्न-नत z_meridian: if dig(φ) = dig(δ) then |φ − δ|; if opposite, φ + δ. (Exact coupling of φ with solar declination is completed in 3.18–3.20.)</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> Input: φ = 28° (approx. दिल्ली अक्षांश), Ś = 12, R cancel in tan form. tan 28° ≈ 0.5317 → विषुवद्भा ≈ 12 × 0.5317 ≈ 6.38 aṅgula. If at some date δ = +20° (both north), noon zenith distance framework uses |28 − 20| = 8° as the same-direction remainder before further jyā work.</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> यह श्लोक छाया-ज्यामिती का द्वार है — count correspondence नहीं, किन्तु R-scaled jyā/कोटि से tan φ निकालने का शुद्ध अनुपात-शास्त्र। math-core और sphuṭa-chain में हम mean longitudes को integer bhagaṇa से जोड़ते हैं; यहाँ spot-geometry उसी jyā-कोटि भाषा में है। tolerance band नहीं — exact fraction (akṣajyā × 12)/lambajyā ही fixture है।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p>
 <p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> शब्द (3.17b-3.18a) अक्षांश और नत से क्रान्ति देते हैं; गणित-खण्ड उलटा (φ, δ से z) गिनता है, और “दोनों उत्तर” कहता है जबकि अक्ष 3.14 से सदा दक्षिण है। Correction (rendering).</p></div>
 </article>
 <article class="verse" id="v3-18">
@@ -2241,7 +2241,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl ex">उदाहरण (worked example)</span> Suppose noon sphuṭa Sun λ = 40°, mandocca_☉ ≈ 78° (illustrative). First trial madhya = 40°: κ = 78° − 40° = 38° (2.29), epicycle 14° − 20′·sin 38° = 13.795°, phala = arcsin(13.795/360 · sin 38°) = +1.352° (additive, 2.45) → madhya = 40° − 1.352° = 38.648°. Again: κ = 39.352°, phala 1.392° → 38.608°; again: 1.393° → 38.607°, and it stays there. That is “asakṛt vāmam”: the phala taken away repeatedly.</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> kaal_surya_siddhanta_sphuta.py में सूर्य/चन्द्र केवल manda-chain चलाते हैं — यही ३.२० का “मान्दं असकृत्”। 4-step outer-planet iteration यहाँ लागू नहीं; Sun = manda only, sealed 2026-05-17। Oracle discipline: phala और madhya fixtures पर `==`, ±band नहीं — पुरानी ±3 पट्टी ने कभी −1 छुपाया था।</p>
 <p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> पहले सूर्य की परिधि 13°40′ को “माध्य” कहा गया था (वह ओज-अन्त है; माध्य 13°50′) और केन्द्र L − मन्दोच्च लिया गया था (2.29: मन्दोच्च − ग्रह)। उदाहरण पाठ की विधि से फिर से गिना गया। Correction: odd-end vs mean epicycle; kendra = apex − planet.</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v3-21">
 <div class="vnum">3.21</div>
@@ -2323,7 +2323,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl math">गणित / The Mathematics</span> With products from 3.25:<br>- k₁ = [R_sin(co-lat) × c₀] / R_sin δ<br>- k₂ = [R_sin(φ) × 12] / R_sin δ<br>These are the two karmas (shadow-triangle hypotenuses) for the Sun on the sama-maṇḍala.<br>When δ is “saumya-akṣa-ūna” (declination smaller than northern latitude, classical condition), the midday hypotenuse is obtained from the same family of ratios.<br>Units: aṅgula for linear shadow measures; R-sines dimensionless within a common R.</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> Continue 3.25 numbers; take δ = 16°, R_sin 16° ≈ 947 (R = 3438′).<br>- k₁ ≈ 16,642 / 947 ≈ 17.57 aṅgula<br>- k₂ ≈ 16,764 / 947 ≈ 17.70 aṅgula<br>(Illustrative only; actual site needs measured c₀ and exact R-sine table of the chosen recension.)</p>
 <p>---</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “कान्तिः” → “क्रान्तिः” (दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050))। अर्थ: (इस रचना में) मध्याह्न-कर्ण × पलभा ÷ मध्याह्न-अग्रा सम-मण्डल-कर्ण का तीसरा रूप है (3.27a), मध्याह्न-कर्ण स्वयं नहीं। Correction: spelling; the construction gives the prime-vertical hypotenuse.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “कान्तिः” → “क्रान्तिः” (दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b))। अर्थ: (इस रचना में) मध्याह्न-कर्ण × पलभा ÷ मध्याह्न-अग्रा सम-मण्डल-कर्ण का तीसरा रूप है (3.27a), मध्याह्न-कर्ण स्वयं नहीं। Correction: spelling; the construction gives the prime-vertical hypotenuse.</p></div>
 </article>
 <article class="verse" id="v3-27">
 <div class="vnum">3.27</div>
@@ -2803,7 +2803,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><strong>मेट्रोलॉजी (dossier):</strong> १ दिन = ६० घटी/नाडिका = ३,६०० पल = २,१६,००० विपल। षष्टि (साठ) का गुणन इसी ६०-नाडिका दिन से बँधा है।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> `p_sthiti = 32′`, मान लें `|Δv| = 12′` प्रति नाडिका-तुल्य इकाई में (यहाँ सरलीकृत: यदि भुक्ति-अन्तर = ७२०′/दिन = १२′/नाडिका)।  <br>`स्थित्यर्ध = (32 × 60) / 720 = 1920/720 = 2;40 नाडिका` (२ नाडिका ४० विनाडिका) — अर्थात् मध्य से संपर्क तक ~२⅔ घटी।</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> नाडिका/घटी की ६०-भाग मेट्रोलॉजी `vedic-ghadi` और `MATHEMATICAL-AUDIT §1` में ज्यों-की-त्यों बैठी है — १ दिन = ६० घटी। ग्रहण-काल का यह रूपांतरण उसी दिन-विभाजन पर चलता है; दिन-गणना (SS १,५७७,९१७,८२८ बनाम आर्यभटीय १,५७७,९१७,५००) मध्यम भुक्ति को छूती है, इसलिए स्थित्यर्ध का संख्यात्मक फल canon-choice के प्रति संवेदनशील है।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “षष्ठ्या” (छठे से) → “षष्ट्या” (साठ से): पद × 60 ÷ भुक्त्यन्तर से नाडिकाएँ; यही इस संस्करण का 4.18 और दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050) पढ़ते हैं। Correction: sixty, not sixth.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “षष्ठ्या” (छठे से) → “षष्ट्या” (साठ से): पद × 60 ÷ भुक्त्यन्तर से नाडिकाएँ; यही इस संस्करण का 4.18 और दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b) पढ़ते हैं। Correction: sixty, not sixth.</p></div>
 </article>
 <article class="verse" id="v4-14">
 <div class="vnum">4.14</div>
@@ -2818,7 +2818,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><strong>मोक्ष (end):</strong> `λ_mokṣa = λ_madhya + Δλ`  <br>`पुनः पुनः` = अद्यतन `β`, मान, `Δv` से `p_sthiti` और `sthityardha` फिर गिनो, `Δλ` फिर लगाओ — अभिसरण तक। सूर्य–चन्द्र दोनों की गतयः अलग-अलग प्रयुक्त होती हैं (संबंधित छाद्य/छादक)।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> चन्द्र-भुक्ति `v_c = 790′/दिन`, स्थित्यर्ध = २.५ नाडिका।  <br>दिन = ६० नाडिका ⇒ `Δλ_c = (790 × 2.5) / 60 = 1975/60 ≈ 32.92′`।  <br>मध्य-चन्द्र से प्रग्रह पर ~३२.९′ पीछे, मोक्ष पर ~३२.९′ आगे — फिर नए स्थान पर विक्षेप गिनकर स्थित्यर्ध दोहराएँ।</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> “पुनः पुनः” वही पुनरावृत्त अनुशासन है जो SS अध्याय-२ स्फुट में चार-चरण मन्द–शीघ्र iteration (`kaal_surya_siddhanta_sphuta.py`) सिखाता है — एक-शॉट रेखीय अनुमान नहीं, स्थिर फल तक लूप। `kaal-verification-oracle` की सीख यहाँ भी लागू: सहिष्णुता-पट्टी से छिपा अंतर नहीं; अंतिम स्पर्श/मोक्ष pinned fixture पर `==` से जाँचने योग्य होना चाहिए।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “षष्ठि” → “षष्टि” (साठ), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। “अन्यथा” (4.8, 4.15) = उलटी दिशा में — पात पश्चिमगामी है (1.33), “otherwise” नहीं। Correction: sixty; anyathā = the contrary way.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “षष्ठि” → “षष्टि” (साठ), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। “अन्यथा” (4.8, 4.15) = उलटी दिशा में — पात पश्चिमगामी है (1.33), “otherwise” नहीं। Correction: sixty; anyathā = the contrary way.</p></div>
 </article>
 <article class="verse" id="v4-15">
 <div class="vnum">4.15</div>
@@ -2909,7 +2909,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> From half the sum of the diameters subtract the desired immersion-minutes; from the square of that remainder subtract the square of the contemporaneous latitude and take the square root — that root is the koṭi for the sought grāsa.</p>
 <p><span class="lbl math">गणित / The Mathematics</span>  <br>श्रवस्_इष्ट = मानयोगार्ध − छन्न-लिप्ता_इष्ट  <br>कोटि = √(श्रवस्_इष्ट² − विक्षेप_तत्काल²)  <br>(वास्तविक तभी जब |श्रवस्_इष्ट| ≥ |विक्षेप| और 0 ≤ छन्न ≤ 2·min(R₁,R₂) सीमा में)।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span>  <br>मानयोगार्ध = 40′, छन्न_इष्ट = 15′, विक्षेप = 15′।  <br>श्रवस् = 25′; कोटि = √(625 − 225) = √400 = 20′  <br>(4.20 का उल्टा — वही त्रिभुज)।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “ताद्वर्गात्” → “तद्वर्गात्”, दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “ताद्वर्गात्” → “तद्वर्गात्”, दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v4-23">
 <div class="vnum">4.23</div>
@@ -2946,7 +2946,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <ul><li>पहले बिंदु: λ′ = λ_grāhya + 90° (राशि-त्रय = 3 × 30°)</li><li>δ = उस बिंदु की क्रान्ति (अंशों में)</li><li>तर्क α: समान दिशा → योग; भिन्न दिशा → अन्तर (श्लोक “दिक्षमैः युताः / भेदे अन्तरात्”)</li><li>ज्या(α) ÷ 70 = वलना (अङ्गुल)</li></ul>
 <p>यहाँ “ज्या” सूर्यसिद्धान्त की ज्या-सारणी (R-sin) का मान है; 70 अङ्गुल भाजक है — रेखाचित्र की इकाई-रूपांतरण। `+अन्तरात्` पाठ-चिह्न दिशा-भेद वाली शाखा को स्पष्ट करता है।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span>  <br>मान लें α = 30° (योग/अन्तर के बाद का तर्क), और ज्या-सारणी में ज्या(30°) = R/2।  <br>यदि R = 3438′ (क्लासिकल ज्या-त्रिज्या), तो ज्या(30°) = 1719′।  <br>वलना = 1719 ÷ 70 ≈ 24.56 अङ्गुल।  <br>(वास्तविक α ग्राह्य+90° की क्रान्ति और दिशा-नियम से बने; यहाँ केवल भाजन-चरण दिखाया गया।)</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षमैः” → “दिक्समैः” (समान दिशा वाले), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षमैः” → “दिक्समैः” (समान दिशा वाले), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v4-26">
 <div class="vnum">4.26</div>
@@ -2962,7 +2962,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p>यहाँ “छिन्द्यात्” = भाग देना — विक्षेप को रेखाचित्र की अङ्गुल-सीढ़ी पर उतारना।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span>  <br>मान लें: विक्षेप = 48′, दिनमध्यार्ध+उन्नत = 16 ghaṭī, दिनार्ध = 15 ghaṭī।  <br>फल = 16/15 = 1.066…  <br>अङ्गुल = 48 ÷ (16/15) = 45 अङ्गुल।  <br>(वास्तविक फल और उन्नत-संयोजन पूर्व श्लोकों तथा स्थानीय दिनामान पर निर्भर; यह केवल अनुपात-चरण का संख्यात्मक प्रदर्शन है।)</p>
 <p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> पहले विक्षेप को फल से गुणा किया गया था (48′ → 51.2 अङ्गुल)। “फलेन … छिन्द्यात्” = फल से भाग दो: 48′ → 45 अङ्गुल। Correction: chindyāt means divide.</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050) “दिनमध्यर्धं” पढ़ता है (अध्यर्ध = 1½); “मध्य + अर्ध” के लिए दीर्घ आ चाहिए। उस पठन में फल = 1½ + उन्नत ÷ दिनार्ध, और केवल यही 6.2 के समास-वृत्त को 49-अङ्गुल वृत्त के भीतर रखता है (ss-grahana.test.js) [reading]। ऊपर का “16/15” किसी पठन से नहीं बैठता। Reading from the second witness.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b) “दिनमध्यर्धं” पढ़ता है (अध्यर्ध = 1½); “मध्य + अर्ध” के लिए दीर्घ आ चाहिए। उस पठन में फल = 1½ + उन्नत ÷ दिनार्ध, और केवल यही 6.2 के समास-वृत्त को 49-अङ्गुल वृत्त के भीतर रखता है (ss-grahana.test.js) [reading]। ऊपर का “16/15” किसी पठन से नहीं बैठता। Reading from the second witness.</p></div>
 </article>
 </section>
 <section class="chapter" id="ch5">
@@ -3028,7 +3028,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl math">गणित / The Mathematics</span>  <br>L_मध्य = लग्न(लङ्कोदय)  <br>S = { δ + φ    यदि d(δ) = d(φ)  <br>    { |δ − φ|  यदि d(δ) ≠ d(φ)  <br>जहाँ δ = तत्क्रान्ति, φ = अक्षांश, d(·) = उत्तर/दक्षिण दिशा।  <br>यह राशि नति/अवगति की अगली कड़ी में प्रयुक्त होती है (δ और φ का signed combination)।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> δ = +18° (उत्तर), φ = +28° (उत्तर) ⇒ दिशा-साम्य ⇒ S = 18 + 28 = 46°।  <br>δ = −10° (दक्षिण), φ = +28° (उत्तर) ⇒ दिशा विपरीत ⇒ योग नहीं, अन्तर (अन्यथा-पक्ष)।  <br>(चिह्न-परंपरा: उत्तर धनात्मक — घोषित convention।)</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> “मध्य” लग्न और क्रान्ति-अक्ष योग/अन्तर वही meridian/nonagesimal ज्यामिति है जिस पर bhāva-madhya layer (lagna/MC/IC/DSC anchors, RA(MC) ≡ LST को 1e-9°) टिका है। लङ्कोदय vs स्व-उदय का भेद local vs equatorial rising tables का canon-choice है — day-count के 328-दिन वाले dual-canon की तरह: कौन-सी उदय-तालिका चुनोगे, मध्य और नति दोनों खिसकेंगे।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v5-05">
 <div class="vnum">5.5</div>
@@ -3067,7 +3067,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl ex">उदाहरण (worked example)</span> Take <em>n</em> = 30°, <em>R</em> symbolic.<br>asphuṭa dṛkkṣepa = <em>R</em> · sin 30° = <em>R</em>/2<br>asphuṭa dṛggati = <em>R</em> · cos 30° = <em>R</em> · √3⁄2 ≈ 0.8660 <em>R</em><br>cheda = (<em>R</em>/2)² ⁄ (0.8660 <em>R</em>) ≈ 0.2887 <em>R</em> (on <em>R</em> = 3438: 1719² ⁄ 2977.4 ≈ 992.5)<br>(With the refined dṛggati ≈ 0.8827 <em>R</em> from 5.06: cheda ≈ 0.2832 <em>R</em>. The largest lambana, jyā = <em>R</em> over the smallest cheda (<em>R</em>/2)² ⁄ <em>R</em> = <em>R</em>/4, is 4 ghaṭikās [theorem].)</p>
 <p><span class="lbl decode">हमारा डिकोड (Our Decode)</span> “अस्फुट → स्फुट” की यह भाषा अध्याय-२ के मन्द–शीघ्र चार-पद अनुक्रम से ध्वनि-साम्य रखती है: पहले स्थूल कोण, फिर परिष्कृत फल। हमारे `kaal_surya_siddhanta_sphuta.py` में half-manda → half-śīghra → full-manda → full-śīghra वही अनुशासन है — यहाँ दृक्क्षेप/दृग्गति के अस्फुट–स्फुट युग्म पर। पश्चिमी प्रमेय श्रृंखला में नहीं; पाठ की ही पुनरावृत्ति-विधि में।</p>
 <p>---</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “एकज्यार्धगतः” → “एकज्यावर्गतः” (दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050))। छेद = (एक राशि की ज्या)² ÷ दृग्गति = 1719² ÷ दृग्गति; तभी लम्बन घटिकाओं में आता है और उसका अधिकतम R² ÷ 1719² = ठीक 4 घटिका होता है (ss-grahana.test.js)। ऊपर का “cheda = R/2” इससे भिन्न है। Correction: the square of the sine of one sign.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “एकज्यार्धगतः” → “एकज्यावर्गतः” (दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b))। छेद = (एक राशि की ज्या)² ÷ दृग्गति = 1719² ÷ दृग्गति; तभी लम्बन घटिकाओं में आता है और उसका अधिकतम R² ÷ 1719² = ठीक 4 घटिका होता है (ss-grahana.test.js)। ऊपर का “cheda = R/2” इससे भिन्न है। Correction: the square of the sine of one sign.</p></div>
 </article>
 <article class="verse" id="v5-08">
 <div class="vnum">5.8</div>
@@ -3126,7 +3126,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> Assign the nati north or south by the direction of the madhya-jyā. Add it to the Moon’s latitude when the directions agree; subtract when they oppose. The signed sum is the latitude used in the eclipse contacts.</p>
 <p><span class="lbl math">गणित / The Mathematics</span><br>Let β = candravikṣepa (signed lunar latitude), ν = nati (signed from madhya-jyā direction).<br>β′ = β + ν   if sign(β) = sign(ν) (दिक्षाम्य)<br>β′ = β − ν   if signs oppose (अन्यथा)<br>(Equivalently β′ = β + ν with ν already signed in the madhya-jyā frame.) No new constant — pure signed composition for later sthiti / vimarda / grāsa.</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> β = +32′ (north), ν = +8′ (north, same dig) → β′ = 40′. If ν = −8′ (south) → β′ = 32 − 8 = 24′ (or 32 + (−8)). Use β′ in the contact formulas of the preceding eclipse verses.</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v5-13">
 <div class="vnum">5.13</div>
@@ -3148,7 +3148,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> From the tithi-end diminished and increased by half the duration, recompute lambana as before for immersion and release. That yields the mid-to-horizon interval (madhya-harija-antara) at grāsa and at mokṣa. The parenthetical tiṭhyā(?)nta flags a possible apparatus uncertainty; the operational epoch remains tiṭhyanta.</p>
 <p><span class="lbl math">गणित / The Mathematics</span><br>t_grāsa = t_madhya − sthityardha<br>t_mokṣa = t_madhya + sthityardha<br>λ_g = lambana(t_grāsa), λ_m = lambana(t_mokṣa)   [same algorithm as 5.09’s family]<br>madhya-harija-antara from those λ values vs mid-eclipse lambana — the chapter’s contact-time shift between mid-eclipse and the horizon-referenced contacts.<br>No new numerical constant in the verse itself.</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> t_madhya = 15.50 ghaḍī, sthityardha = 1.20 ghaḍī → t_grāsa = 14.30, t_mokṣa = 16.70. Suppose λ at those times are 0.35 and 0.28 ghaḍī (sign per east/west capola rules of 5.15–16). The madhya–harija intervals are the signed differences of those lambanas from the mid-eclipse lambana, then applied to the contact half-durations in the next two verses.</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “तिथ्यान्तलाल्” क्षत e-text है; दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050): “तिथ्यन्तात्” — तिथि-अन्त से (स्थित्यर्ध घटाकर/जोड़कर) फिर लम्बन। “हरिज” यहाँ लम्बन है (5.1, 5.16); अन्तर मध्य-लम्बन से लिया जाता है। Correction: from the witness.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “तिथ्यान्तलाल्” क्षत e-text है; दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b): “तिथ्यन्तात्” — तिथि-अन्त से (स्थित्यर्ध घटाकर/जोड़कर) फिर लम्बन। “हरिज” यहाँ लम्बन है (5.1, 5.16); अन्तर मध्य-लम्बन से लिया जाता है। Correction: from the witness.</p></div>
 </article>
 <article class="verse" id="v5-15">
 <div class="vnum">5.15</div>
@@ -3464,7 +3464,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> When less than half is obscured, the appearance is smoky-reddish (sadhūmra); when more than half, it becomes black. While it is being released (vimuñcataḥ) it is dark copper-red (kṛṣṇatāmra); when wholly eclipsed (sakalagrahe) it is tawny (kapila).</p>
 <p><span class="lbl math">गणित / The Mathematics</span>  <br>वर्ण-सीमाएँ ग्रास-अनुपात g ⁄ m_grāhya से:  <br>- g &lt; m_grāhya ⁄ 2 → सधूम्र  <br>- g &gt; m_grāhya ⁄ 2 → कृष्ण  <br>- विमोचन के समय (विमुञ्चतः) → कृष्ण-ताम्र  <br>- g ≥ m_grāhya (सकल-ग्रह) → कपिल  <br>यह श्रेणी-नियम है, न कि स्पेक्ट्रमी सूत्र; संख्यात्मक रंग-मापक पाठ में नहीं दिया।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span>  <br>m_grāhya = 32 अङ्गुल।  <br>g = 12 (&lt; 16) → सधूम्र; g = 20 (&gt; 16) → कृष्ण; g = 32 (पूर्ण) → कपिल; मोक्ष के समय → कृष्ण-ताम्र। (केवल वर्गीकरण; प्रकाश-भौतिकी का दावा नहीं।)</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> पहले सकल-ग्रहण को काला और मोक्ष को कपिल बताया था। “विमुञ्चतः कृष्णताम्रं, कपिलं सकलग्रहे” = छूटते समय काला-ताँबई, सम्पूर्ण ग्रहण में कपिल। Correction: as the words say.</p><p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “सधूंरं” → “सधूम्रं”, “कृष्णतांरं” → “कृष्णताम्रं” (धूम्र, ताम्र: म्र, अनुस्वार नहीं), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। ss-parilekha.js `varna`; check: ss-parilekha.test.js. Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> पहले सकल-ग्रहण को काला और मोक्ष को कपिल बताया था। “विमुञ्चतः कृष्णताम्रं, कपिलं सकलग्रहे” = छूटते समय काला-ताँबई, सम्पूर्ण ग्रहण में कपिल। Correction: as the words say.</p><p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “सधूंरं” → “सधूम्रं”, “कृष्णतांरं” → “कृष्णताम्रं” (धूम्र, ताम्र: म्र, अनुस्वार नहीं), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। ss-parilekha.js `varna`; check: ss-parilekha.test.js. Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v6-24">
 <div class="vnum">6.24</div>
@@ -4078,7 +4078,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> Jupiter, Mars, and Saturn, when greater in longitude than the Sun, set in the west; when less, they rise in the east. Venus and Mercury, when retrograde, follow the same rule. The verse gives the first geometric filter for outer-planet heliacal behaviour by solar elongation sign.</p>
 <p><span class="lbl math">गणित / The Mathematics</span> दिशा-नियम (बाह्य ग्रह + वक्री शुक्र/बुध):<br>- यदि λ_graha &gt; λ_Sūrya → पश्चिम-अस्त (heliacal setting, west)<br>- यदि λ_graha &lt; λ_Sūrya → पूर्व-उदय (heliacal rising, east)<br>- शुक्र, बुध: यही नियम <strong>वक्र</strong> दशा में लागू<br>कोई अंश-सीमा यहाँ नहीं — केवल सूर्य-सापेक्ष देशान्तर की चिह्न-परीक्षा। (स्पष्ट देशान्तर के लिए अध्याय २ का स्फुट-क्रम आवश्यक; सीमा-अंश ९.०६–९.०८ में।)</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> मान लें स्पष्ट सूर्य λ_S = 40°, स्पष्ट मंगल λ_Ma = 55° → λ_Ma &gt; λ_S → पश्चिम-अस्त पक्ष। यदि λ_Ma = 25° &lt; 40° → पूर्व-उदय पक्ष। (दोनों ही बाद में अस्तांश-सीमा और दृक्कर्म से जाँचे जाएँगे।)</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “आर्जजाः” → “आर्कजाः” (शनि, जैसे 9.6 “अर्कजस्य”); दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050) भी यही। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “आर्जजाः” → “आर्कजाः” (शनि, जैसे 9.6 “अर्कजस्य”); दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b) भी यही। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v9-03">
 <div class="vnum">9.3</div>
@@ -4365,7 +4365,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl math">गणित / The Mathematics</span> δ_☉, δ_☽ = क्रान्तियाँ (चिह्न: उत्तर +, दक्षिण −, या शास्त्रीय “दिशा” से)।  <br>Δ = { | |δ_☽| − |δ_☉| |  यदि समान दिशा (विश्लेष);  <br>      |δ_☽| + |δ_☉|  यदि भिन्न दिशा (युति) }  <br>ज्या(Δ) → अगले श्लोकों में प्रभा-कर्ण और अक्ष-ज्या से बाहु/शङ्कु।  <br>(convention: क्रान्ति ε·sin λ से, obliquity SS-परम्परा या घोषित ε।)</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> δ_☉ = +12°, δ_☽ = +18° (दोनों उत्तर) ⇒ Δ = 18° − 12° = 6°, jyā(6°) = 359.4 (SS-ज्या सारणी, R = 3438)। यदि δ_☉ = +12°, δ_☽ = −5° ⇒ Δ = 17°, jyā उसी सारणी से।</p>
 <p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> पहले समान दिशा में योग और भिन्न में अन्तर लिखा था। “क्रान्तिविश्लेषो दिक्साम्ये युतिरन्यथा” = समान दिशा में अन्तर, अन्यथा योग; उदाहरण का दूसरा भाग (12° + 5° = 17°) पहले से इसी नियम पर था। Correction: difference when same, sum otherwise.</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: ebharatisampat का सूर्यसिद्धान्त e-text (Maharishi University of Management Vedic Literature Collection, Ebharati-5050)। Correction: spelling.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> “दिक्षाम्ये” → “दिक्साम्ये” (दिक्-साम्य = एक ही दिशा), दूसरा साक्षी: सूर्यसिद्धान्त की द्वितीय डिजिटल प्रति (witness-b)। Correction: spelling.</p></div>
 </article>
 <article class="verse" id="v10-07">
 <div class="vnum">10.7</div>
@@ -4739,7 +4739,7 @@ svg .t-big{font-size:16px;font-weight:600}
 <p><span class="lbl eng">English rendering</span> When the Sun’s and Moon’s declinations are equal near the equinox, the pāta may occur twice; from the reverse condition, there is non-occurrence. One geometric test yields both presence and absence.</p>
 <p><span class="lbl math">गणित / The Mathematics</span> शर्त (क्रान्ति-साम्य): |δ_☉| और |δ_☽| की तुल्यता, विशेषतः विषुव-समीप (λ ≈ 0°/180° क्षेत्र)।  <br>δ = arcsin(sin ε · sin λ) — जहाँ ε = क्रान्तिवृत्त का झुकाव, λ = देशान्तर (मध्य/स्फुट—परम्परा-निर्भर)।  <br>पाठ: विषुव-सन्निधि में यह साम्य → पात “द्विः”; विपर्यय → अभाव। यह द्वैत-घटना की गुणात्मक शर्त है, पूर्ण संख्यात्मक एल्गोरिथ्म नहीं।</p>
 <p><span class="lbl ex">उदाहरण (worked example)</span> मान लें ε = 24° (सिद्धान्त-सन्निकट), λ_☉ = 10°, λ_☽ = 170°।  <br>sin δ_☉ = sin 24° · sin 10° ≈ 0.4067 × 0.1736 ≈ 0.0706 → δ_☉ ≈ +4.05°।  <br>sin δ_☽ = sin 24° · sin 170° ≈ 0.4067 × 0.1736 ≈ 0.0706 → δ_☽ ≈ +4.05°।  <br>क्रान्ति-तुल्यता लगभग सिद्ध; विषुव-समीप होने से 11.19 की “द्विः पात” वाली चर्चा का यह एक सम्भाव्य ज्यामितीय प्रसंग है (वास्तविक पात-निर्णय अध्याय के पूर्ण नियमों—योग/व्यतीपात-लक्षण—से जोड़ना आवश्यक)।</p>
-<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> दूसरा साक्षी (ebharatisampat e-text, Ebharati-5050) भी “विषुवत्सन्निधौ” पढ़ता है — अतः यह पाठ है, मुद्रण-दोष नहीं। पर पाठ का अपना मॉडल (muhurta.js, 1990-2025 के 1,108 पात) हर द्विपात और हर अभाव सूर्य को अयनान्त के 33° भीतर रखता है, विषुव के पास एक भी नहीं। यह व्याख्या का प्रश्न खुला है [reading]। Witness: the second e-text reads the same; the conflict with the text's own computed pātas stands as an open question of interpretation.</p></div>
+<p><span class="lbl decode fix">सुधार · correction (2026-10-07)</span> दूसरा साक्षी (द्वितीय डिजिटल प्रति, witness-b) भी “विषुवत्सन्निधौ” पढ़ता है — अतः यह पाठ है, मुद्रण-दोष नहीं। पर पाठ का अपना मॉडल (muhurta.js, 1990-2025 के 1,108 पात) हर द्विपात और हर अभाव सूर्य को अयनान्त के 33° भीतर रखता है, विषुव के पास एक भी नहीं। यह व्याख्या का प्रश्न खुला है [reading]। Witness: the second e-text reads the same; the conflict with the text's own computed pātas stands as an open question of interpretation.</p></div>
 </article>
 <article class="verse" id="v11-20">
 <div class="vnum">11.20</div>

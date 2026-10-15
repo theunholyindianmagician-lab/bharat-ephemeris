@@ -67,7 +67,7 @@ for c in range(1, 98):
     intro = head.group(2)
     intro = re.sub(r'<p class="ch-notice">.*?</p>', '', intro, flags=re.S)
     if canon['source'] == 'witness-b':
-        dup = rep['wiki_duplicates_chapter']
+        dup = rep['a_duplicates_chapter']
         why = ('अध्याय %d का पाठ दोहराता था' % dup) if dup else 'अध्याय 24 के 34 श्लोक दोहराता था'
         why_en = ('repeated the text of chapter %d' % dup) if dup else 'repeated 34 verses of chapter 24'
         note = ('<p class="ch-notice"><strong>पाठ-टिप्पणी (audit %s):</strong> इस अध्याय की witness-a प्रति %s; यहाँ पाठ witness-b (स्वतन्त्र डिजिटल प्रति) से लिया गया है (%d श्लोक)। '

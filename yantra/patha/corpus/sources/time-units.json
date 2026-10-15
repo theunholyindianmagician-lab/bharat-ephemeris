@@ -8,11 +8,11 @@
     "tags": "[text] stated by a local source edition or e-text; [reading] this repository's reading of it; [standard] a convention of the tradition no local text states; [claim-only] stated in code or derived prose with no local source; [owner-statement] the owner's attribution, no local edition; [theorem] exact arithmetic on the stated numbers."
   },
   "sources": {
-    "SS": { "edition": "Sūrya-Siddhānta, Sanskrit Wikisource text as carried in this repository's edition", "file": "editions/surya-siddhanta-full-edition.html" },
+    "SS": { "edition": "Sūrya-Siddhānta, मूल संस्कृत पाठ as carried in this repository's edition", "file": "editions/surya-siddhanta-full-edition.html" },
     "SS-gloss": { "edition": "the same edition's own Hindi/English glosses (the editor's words, not the verse)", "file": "editions/surya-siddhanta-full-edition.html" },
-    "BPHS": { "edition": "Bṛhat Parāśara Horāśāstra, sa.wikisource witness, sanskritdocuments.org second witness", "file": "corpus/bphs/canon.json" },
-    "ABh1931": { "edition": "Āryabhaṭīya, Kālakriyāpāda with Nīlakaṇṭha's bhāṣya, Trivandrum 1931 (e-text; see corpus/parampara/registry.json sources.ABh1931)", "file": "etext:jm/abh2.md" },
-    "JM": { "edition": "Jyotirmīmāṃsā, ed. K. V. Sarma 1977 (e-text; see corpus/parampara/registry.json sources.JM)", "file": "etext:jm/mulam.md" },
+    "BPHS": { "edition": "Bṛhat Parāśara Horāśāstra, witness-a with witness-b as the second witness (corpus/bphs/README.md)", "file": "corpus/bphs/canon.json" },
+    "ABh1931": { "edition": "Āryabhaṭīya, Kālakriyāpāda with Nīlakaṇṭha's bhāṣya, 1931 printed text (e-text; see corpus/parampara/registry.json sources.ABh1931)", "file": "etext:jm/abh2.md" },
+    "JM": { "edition": "Jyotirmīmāṃsā, 1977 printed text (e-text; see corpus/parampara/registry.json sources.JM)", "file": "etext:jm/mulam.md" },
     "code": { "edition": "this repository's code and derived editions", "file": "the file named in each entry" },
     "other-repos": { "edition": "the owner's other repositories (sphuta, mangalkaalyantra, kaal-sacred-discovery, vedic-ghadi); not in this repository and not checked by its tests", "file": null },
     "owner": { "edition": "the owner's statements of 2026-10-08 (corpus/parampara/registry.json, class owner-statement)", "file": null }

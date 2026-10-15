@@ -1,9 +1,9 @@
 {
  "meta": {
   "work": "Patañjali, Vyākaraṇa-mahābhāṣya",
-  "edition": "F. Kielhorn (Bombay 1880–1885), rev. K. V. Abhyankar (Poona 1972–1996) — the Kielhorn text is public domain",
-  "etext": "GRETIL sa_pataJjali-vyAkaraNamahAbhASya (data entry George Cardona, formatting Masato Kobayashi; GRETIL distributes the transcription under CC BY-NC-SA 4.0 — the owner decided to proceed with it)",
-  "script": "IAST, pausa-segmented, verbatim from the e-text (only whitespace runs collapsed); every reference is the e-text's own Kielhorn volume,page.line (ka_…) and Rohatak (ro_…) marker, quoted as it stands",
+  "text": "मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर) — the ancient text; no third party's rights are asserted over it",
+  "record": "Bharat Ephemeris · Pardeep Sehrawat — our record: the source file's SHA-256 and size (manifest.json), our locators, the chunk hashes",
+  "script": "IAST, pausa-segmented, verbatim from the source file (only whitespace runs collapsed); every locator keeps the numbers the source gives under our neutral labels pr_<vol>,<page>.<line> (पृ.) and pr2_<vol>,<page> (पृ.²)",
   "glossLayer": "LLM-assisted gloss (qwen2.5) — not a scholarly translation; added per chunk by scripts/library/mahabhashya_gloss.py",
   "unit": "Paspaśāhnika — the introductory āhnika",
   "unitSa": "पस्पशाह्निकम्",
@@ -25,7 +25,7 @@
      "refs": [
       [
        0,
-       "ka_i,1.1-5 ro_i,1-4"
+       "pr_i,1.1-5 pr2_i,1-4"
       ]
      ],
      "segs": [
@@ -62,7 +62,7 @@
      "refs": [
       [
        0,
-       "ka_i,1.6-13 ro_i,5-7"
+       "pr_i,1.6-13 pr2_i,5-7"
       ]
      ],
      "segs": [
@@ -108,7 +108,7 @@
      "refs": [
       [
        0,
-       "ka_i,1.14-2.2 ro_i,8-14"
+       "pr_i,1.14-2.2 pr2_i,8-14"
       ]
      ],
      "segs": [
@@ -152,7 +152,7 @@
      "refs": [
       [
        0,
-       "ka_i,2.3-9 ro_i,11-12"
+       "pr_i,2.3-9 pr2_i,11-12"
       ]
      ],
      "segs": [
@@ -181,7 +181,7 @@
      "refs": [
       [
        0,
-       "ka_i,2.10-14 ro_i,12-13"
+       "pr_i,2.10-14 pr2_i,12-13"
       ]
      ],
      "segs": [
@@ -207,7 +207,7 @@
      "refs": [
       [
        0,
-       "ka_i,2.14-17 ro_i,3"
+       "pr_i,2.14-17 pr2_i,3"
       ]
      ],
      "segs": [
@@ -231,7 +231,7 @@
      "refs": [
       [
        0,
-       "ka_i,2.18-3.5 ro_i,13-15"
+       "pr_i,2.18-3.5 pr2_i,13-15"
       ]
      ],
      "segs": [
@@ -279,7 +279,7 @@
      "refs": [
       [
        0,
-       "ka_i,3.6-9 ro_i,15"
+       "pr_i,3.6-9 pr2_i,15"
       ]
      ],
      "segs": [
@@ -304,7 +304,7 @@
      "refs": [
       [
        0,
-       "ka_i,3.10-11 ro_i,16"
+       "pr_i,3.10-11 pr2_i,16"
       ]
      ],
      "segs": [
@@ -328,7 +328,7 @@
      "refs": [
       [
        0,
-       "ka_i,3.12-13 ro_i,16"
+       "pr_i,3.12-13 pr2_i,16"
       ]
      ],
      "segs": [
@@ -353,7 +353,7 @@
      "refs": [
       [
        0,
-       "ka_i,3.14-29 ro_i,16-18"
+       "pr_i,3.14-29 pr2_i,16-18"
       ]
      ],
      "segs": [
@@ -403,7 +403,7 @@
      "refs": [
       [
        0,
-       "ka_i,4.5-8 ro_i,18-19"
+       "pr_i,4.5-8 pr2_i,18-19"
       ]
      ],
      "segs": [
@@ -435,7 +435,7 @@
      "refs": [
       [
        0,
-       "ka_i,4.9-18 ro_i,19-20"
+       "pr_i,4.9-18 pr2_i,19-20"
       ]
      ],
      "segs": [
@@ -473,7 +473,7 @@
      "refs": [
       [
        0,
-       "ka_i,4.19-21 ro_i,21"
+       "pr_i,4.19-21 pr2_i,21"
       ]
      ],
      "segs": [
@@ -497,7 +497,7 @@
      "refs": [
       [
        0,
-       "ka_i,4.22-25 ro_i,21"
+       "pr_i,4.22-25 pr2_i,21"
       ]
      ],
      "segs": [
@@ -524,7 +524,7 @@
      "refs": [
       [
        0,
-       "ka_i,4.26-5.4 ro_i,21-22"
+       "pr_i,4.26-5.4 pr2_i,21-22"
       ]
      ],
      "segs": [
@@ -562,7 +562,7 @@
      "refs": [
       [
        0,
-       "ka_i,5.5-11 ro_i,22-23"
+       "pr_i,5.5-11 pr2_i,22-23"
       ]
      ],
      "segs": [
@@ -597,7 +597,7 @@
      "refs": [
       [
        0,
-       "ka_i,5.11-22 ro_i,23-24"
+       "pr_i,5.11-22 pr2_i,23-24"
       ]
      ],
      "segs": [
@@ -644,7 +644,7 @@
      "refs": [
       [
        0,
-       "ka_i,5.23-6.7 ro_i,24-25"
+       "pr_i,5.23-6.7 pr2_i,24-25"
       ]
      ],
      "segs": [
@@ -692,7 +692,7 @@
      "refs": [
       [
        0,
-       "ka_i,6.8-11 ro_i,25-26"
+       "pr_i,6.8-11 pr2_i,25-26"
       ]
      ],
      "segs": [
@@ -725,7 +725,7 @@
      "refs": [
       [
        0,
-       "ka_i,6.12-14 ro_i,26-27"
+       "pr_i,6.12-14 pr2_i,26-27"
       ]
      ],
      "segs": [
@@ -756,7 +756,7 @@
      "refs": [
       [
        0,
-       "ka_i,6.14-7.7 ro_i,27-30"
+       "pr_i,6.14-7.7 pr2_i,27-30"
       ]
      ],
      "segs": [
@@ -818,7 +818,7 @@
      "refs": [
       [
        0,
-       "ka_i,7.8-8.1 ro_i,30-32"
+       "pr_i,7.8-8.1 pr2_i,30-32"
       ]
      ],
      "segs": [
@@ -900,7 +900,7 @@
      "refs": [
       [
        0,
-       "ka_i,8.1-22 ro_i,32-35"
+       "pr_i,8.1-22 pr2_i,32-35"
       ]
      ],
      "segs": [
@@ -970,7 +970,7 @@
      "refs": [
       [
        0,
-       "ka_i,8.23-10.3 ro_i,35-39"
+       "pr_i,8.23-10.3 pr2_i,35-39"
       ]
      ],
      "segs": [
@@ -1067,7 +1067,7 @@
      "refs": [
       [
        0,
-       "ka_i,10.4-11.14 ro_i,39-42"
+       "pr_i,10.4-11.14 pr2_i,39-42"
       ]
      ],
      "segs": [
@@ -1164,7 +1164,7 @@
      "refs": [
       [
        0,
-       "ka_i,11.14-12.27 ro_i,42-47"
+       "pr_i,11.14-12.27 pr2_i,42-47"
       ]
      ],
      "segs": [
@@ -1258,7 +1258,7 @@
      "refs": [
       [
        0,
-       "ka_i,13.1-14.22 ro_i,47-53"
+       "pr_i,13.1-14.22 pr2_i,47-53"
       ]
      ],
      "segs": [

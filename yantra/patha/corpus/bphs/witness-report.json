@@ -1,9 +1,9 @@
 {
  "1": {
-  "wiki": 24,
-  "sd": 24,
+  "a": 24,
+  "b": 24,
   "agree": 23,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.267,
    1.0,
@@ -30,14 +30,14 @@
    1.0,
    0.993
   ],
-  "wiki_title": null,
-  "sd_title": "सृष्टिक्रमकथनाध्यायः"
+  "a_title": null,
+  "b_title": "सृष्टिक्रमकथनाध्यायः"
  },
  "2": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.978,
    1.0,
@@ -53,14 +53,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": null,
-  "sd_title": "अथावतारकथनाध्यायः"
+  "a_title": null,
+  "b_title": "अथावतारकथनाध्यायः"
  },
  "3": {
-  "wiki": 74,
-  "sd": 74,
+  "a": 74,
+  "b": 74,
   "agree": 74,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.992,
    0.988,
@@ -137,14 +137,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": null,
-  "sd_title": "अथ ग्रहगुणस्वरूपाध्यायः"
+  "a_title": null,
+  "b_title": "अथ ग्रहगुणस्वरूपाध्यायः"
  },
  "4": {
-  "wiki": 30,
-  "sd": 30,
+  "a": 30,
+  "b": 30,
   "agree": 30,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    0.987,
@@ -177,14 +177,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": null,
-  "sd_title": "अथ राशिस्वरूपाध्यायः"
+  "a_title": null,
+  "b_title": "अथ राशिस्वरूपाध्यायः"
  },
  "5": {
-  "wiki": 24,
-  "sd": 24,
+  "a": 24,
+  "b": 24,
   "agree": 24,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.979,
    0.977,
@@ -211,14 +211,14 @@
    1.0,
    0.986
   ],
-  "wiki_title": null,
-  "sd_title": "अथ विशेषलग्नाध्यायः"
+  "a_title": null,
+  "b_title": "अथ विशेषलग्नाध्यायः"
  },
  "6": {
-  "wiki": 53,
-  "sd": 53,
+  "a": 53,
+  "b": 53,
   "agree": 53,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.986,
@@ -274,14 +274,14 @@
    1.0,
    0.977
   ],
-  "wiki_title": "अथ षोडशवर्गाध्यायः",
-  "sd_title": "अथ षोडशवर्गाध्यायः"
+  "a_title": "अथ षोडशवर्गाध्यायः",
+  "b_title": "अथ षोडशवर्गाध्यायः"
  },
  "7": {
-  "wiki": 43,
-  "sd": 43,
+  "a": 43,
+  "b": 43,
   "agree": 43,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    0.988,
@@ -327,14 +327,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ वर्गविवेकाध्यायः",
-  "sd_title": "अथ वर्गविवेकाध्यायः"
+  "a_title": "अथ वर्गविवेकाध्यायः",
+  "b_title": "अथ वर्गविवेकाध्यायः"
  },
  "8": {
-  "wiki": 9,
-  "sd": 9,
+  "a": 9,
+  "b": 9,
   "agree": 9,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.986,
    1.0,
@@ -346,14 +346,14 @@
    0.986,
    1.0
   ],
-  "wiki_title": "अथ राशिदृष्टिकथनाध्यायः",
-  "sd_title": "अथ राशिदृष्टिकथनाध्यायः"
+  "a_title": "अथ राशिदृष्टिकथनाध्यायः",
+  "b_title": "अथ राशिदृष्टिकथनाध्यायः"
  },
  "9": {
-  "wiki": 45,
-  "sd": 45,
+  "a": 45,
+  "b": 45,
   "agree": 45,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    0.994,
@@ -401,14 +401,14 @@
    0.996,
    1.0
   ],
-  "wiki_title": "अथारिष्टाध्यायः",
-  "sd_title": "अथारिष्टाध्यायः"
+  "a_title": "अथारिष्टाध्यायः",
+  "b_title": "अथारिष्टाध्यायः"
  },
  "10": {
-  "wiki": 9,
-  "sd": 9,
+  "a": 9,
+  "b": 9,
   "agree": 9,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.988,
    1.0,
@@ -420,14 +420,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथाऽरिष्टभंगाध्यायः",
-  "sd_title": "अथाऽरिष्टभङ्गाध्यायः"
+  "a_title": "अथाऽरिष्टभंगाध्यायः",
+  "b_title": "अथाऽरिष्टभङ्गाध्यायः"
  },
  "11": {
-  "wiki": 16,
-  "sd": 16,
+  "a": 16,
+  "b": 16,
   "agree": 16,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -446,14 +446,14 @@
    0.987,
    1.0
   ],
-  "wiki_title": "अथ भावविवेकाध्यायः",
-  "sd_title": "अथ भावविवेकाध्यायः"
+  "a_title": "अथ भावविवेकाध्यायः",
+  "b_title": "अथ भावविवेकाध्यायः"
  },
  "12": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -471,14 +471,14 @@
    0.98,
    1.0
   ],
-  "wiki_title": "अथ तनुभावफलाध्यायः",
-  "sd_title": "अथ तनुभावफलाध्यायः"
+  "a_title": "अथ तनुभावफलाध्यायः",
+  "b_title": "अथ तनुभावफलाध्यायः"
  },
  "13": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.968,
    1.0,
@@ -494,14 +494,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ धनभावफलाध्यायः",
-  "sd_title": "अथ धनभावफलाध्यायः"
+  "a_title": "अथ धनभावफलाध्यायः",
+  "b_title": "अथ धनभावफलाध्यायः"
  },
  "14": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    0.975,
@@ -519,14 +519,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ सहजभावफलाध्यायः",
-  "sd_title": "अथ सहजभावफलाध्यायः"
+  "a_title": "अथ सहजभावफलाध्यायः",
+  "b_title": "अथ सहजभावफलाध्यायः"
  },
  "15": {
-  "wiki": 14,
-  "sd": 14,
+  "a": 14,
+  "b": 14,
   "agree": 14,
-  "wiki_duplicates_chapter": 16,
+  "a_duplicates_chapter": 16,
   "sims": [
    0.975,
    1.0,
@@ -543,14 +543,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ सुखभावफलाध्यायः",
-  "sd_title": "अथ सुखभावफलाध्यायः"
+  "a_title": "अथ सुखभावफलाध्यायः",
+  "b_title": "अथ सुखभावफलाध्यायः"
  },
  "16": {
-  "wiki": 14,
-  "sd": 32,
+  "a": 14,
+  "b": 32,
   "agree": 0,
-  "wiki_duplicates_chapter": 15,
+  "a_duplicates_chapter": 15,
   "sims": [
    0.356,
    0.416,
@@ -567,14 +567,14 @@
    0.382,
    0.411
   ],
-  "wiki_title": "अथ पञ्चमभावफलाध्यायः",
-  "sd_title": "अथ पञ्चमभावफलाध्यायः"
+  "a_title": "अथ पञ्चमभावफलाध्यायः",
+  "b_title": "अथ पञ्चमभावफलाध्यायः"
  },
  "17": {
-  "wiki": 28,
-  "sd": 28,
+  "a": 28,
+  "b": 28,
   "agree": 28,
-  "wiki_duplicates_chapter": 18,
+  "a_duplicates_chapter": 18,
   "sims": [
    1.0,
    0.993,
@@ -605,14 +605,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ षष्ठभावफलाध्यायः",
-  "sd_title": "अथ षष्ठभावफलाध्यायः"
+  "a_title": "अथ षष्ठभावफलाध्यायः",
+  "b_title": "अथ षष्ठभावफलाध्यायः"
  },
  "18": {
-  "wiki": 28,
-  "sd": 42,
+  "a": 28,
+  "b": 42,
   "agree": 0,
-  "wiki_duplicates_chapter": 17,
+  "a_duplicates_chapter": 17,
   "sims": [
    0.356,
    0.362,
@@ -643,14 +643,14 @@
    0.473,
    0.544
   ],
-  "wiki_title": "अथ जायाभावफलाध्यायः",
-  "sd_title": "अथ जायाभावफलाध्यायः"
+  "a_title": "अथ जायाभावफलाध्यायः",
+  "b_title": "अथ जायाभावफलाध्यायः"
  },
  "19": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": 20,
+  "a_duplicates_chapter": 20,
   "sims": [
    1.0,
    1.0,
@@ -668,14 +668,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ आयुर्भावफलाध्यायः",
-  "sd_title": "अथ आयुर्भावफलाध्यायः"
+  "a_title": "अथ आयुर्भावफलाध्यायः",
+  "b_title": "अथ आयुर्भावफलाध्यायः"
  },
  "20": {
-  "wiki": 15,
-  "sd": 32,
+  "a": 15,
+  "b": 32,
   "agree": 0,
-  "wiki_duplicates_chapter": 19,
+  "a_duplicates_chapter": 19,
   "sims": [
    0.364,
    0.378,
@@ -693,14 +693,14 @@
    0.476,
    0.348
   ],
-  "wiki_title": "अथ भाग्यभावफलाध्यायः",
-  "sd_title": "अथ भाग्यभावफलाध्यायः"
+  "a_title": "अथ भाग्यभावफलाध्यायः",
+  "b_title": "अथ भाग्यभावफलाध्यायः"
  },
  "21": {
-  "wiki": 22,
-  "sd": 22,
+  "a": 22,
+  "b": 22,
   "agree": 22,
-  "wiki_duplicates_chapter": 22,
+  "a_duplicates_chapter": 22,
   "sims": [
    1.0,
    1.0,
@@ -725,14 +725,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ कर्मभावफलाध्यायः",
-  "sd_title": "अथ कर्मभावफलाध्यायः"
+  "a_title": "अथ कर्मभावफलाध्यायः",
+  "b_title": "अथ कर्मभावफलाध्यायः"
  },
  "22": {
-  "wiki": 22,
-  "sd": 11,
+  "a": 22,
+  "b": 11,
   "agree": 0,
-  "wiki_duplicates_chapter": 21,
+  "a_duplicates_chapter": 21,
   "sims": [
    0.419,
    0.365,
@@ -757,14 +757,14 @@
    0.438,
    0.265
   ],
-  "wiki_title": "अथ लाभभावफलाध्यायः",
-  "sd_title": "अथ लाभभावफलाध्यायः"
+  "a_title": "अथ लाभभावफलाध्यायः",
+  "b_title": "अथ लाभभावफलाध्यायः"
  },
  "23": {
-  "wiki": 22,
-  "sd": 14,
+  "a": 22,
+  "b": 14,
   "agree": 0,
-  "wiki_duplicates_chapter": 21,
+  "a_duplicates_chapter": 21,
   "sims": [
    0.357,
    0.382,
@@ -789,14 +789,14 @@
    0.416,
    0.261
   ],
-  "wiki_title": "अथ व्ययभावफलाध्यायः",
-  "sd_title": "अथ व्ययभावफलाध्यायः"
+  "a_title": "अथ व्ययभावफलाध्यायः",
+  "b_title": "अथ व्ययभावफलाध्यायः"
  },
  "24": {
-  "wiki": 148,
-  "sd": 148,
+  "a": 148,
+  "b": 148,
   "agree": 148,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -947,14 +947,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ भावेशफलाध्यायः",
-  "sd_title": "अथ भावेशफलाध्यायः"
+  "a_title": "अथ भावेशफलाध्यायः",
+  "b_title": "अथ भावेशफलाध्यायः"
  },
  "25": {
-  "wiki": 121,
-  "sd": 87,
+  "a": 121,
+  "b": 87,
   "agree": 87,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1078,14 +1078,14 @@
    0.36,
    0.333
   ],
-  "wiki_title": "अथाऽप्रकाशग्रहफलाध्यायः",
-  "sd_title": "अथाऽप्रकाशग्रहफलाध्यायः"
+  "a_title": "अथाऽप्रकाशग्रहफलाध्यायः",
+  "b_title": "अथाऽप्रकाशग्रहफलाध्यायः"
  },
  "26": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1101,14 +1101,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ ग्रहस्फुटदृष्टिकथनाध्ययाः",
-  "sd_title": "अथे ग्रहस्फुटदृष्टिकथनाध्ययाः"
+  "a_title": "अथ ग्रहस्फुटदृष्टिकथनाध्ययाः",
+  "b_title": "अथे ग्रहस्फुटदृष्टिकथनाध्ययाः"
  },
  "27": {
-  "wiki": 40,
-  "sd": 40,
+  "a": 40,
+  "b": 40,
   "agree": 40,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1151,14 +1151,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ स्पष्टबलाध्यायः",
-  "sd_title": "अथ स्पष्टबलाध्यायः"
+  "a_title": "अथ स्पष्टबलाध्यायः",
+  "b_title": "अथ स्पष्टबलाध्यायः"
  },
  "28": {
-  "wiki": 20,
-  "sd": 20,
+  "a": 20,
+  "b": 20,
   "agree": 20,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1181,14 +1181,14 @@
    1.0,
    0.977
   ],
-  "wiki_title": "अथेष्टकष्टाध्यायः",
-  "sd_title": "अथेष्टकष्टाध्यायः"
+  "a_title": "अथेष्टकष्टाध्यायः",
+  "b_title": "अथेष्टकष्टाध्यायः"
  },
  "29": {
-  "wiki": 37,
-  "sd": 37,
+  "a": 37,
+  "b": 37,
   "agree": 37,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1228,14 +1228,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ पदाध्यायः",
-  "sd_title": "अथ पदाध्यायः"
+  "a_title": "अथ पदाध्यायः",
+  "b_title": "अथ पदाध्यायः"
  },
  "30": {
-  "wiki": 43,
-  "sd": 43,
+  "a": 43,
+  "b": 43,
   "agree": 43,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1281,14 +1281,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथोपपदाध्यायः",
-  "sd_title": "अथोपपदाध्यायः"
+  "a_title": "अथोपपदाध्यायः",
+  "b_title": "अथोपपदाध्यायः"
  },
  "31": {
-  "wiki": 18,
-  "sd": 18,
+  "a": 18,
+  "b": 18,
   "agree": 18,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1309,14 +1309,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथाऽर्गलाध्यायः",
-  "sd_title": "अथाऽर्गलाध्यायः"
+  "a_title": "अथाऽर्गलाध्यायः",
+  "b_title": "अथाऽर्गलाध्यायः"
  },
  "32": {
-  "wiki": 37,
-  "sd": 37,
+  "a": 37,
+  "b": 37,
   "agree": 37,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1356,14 +1356,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ कारकाध्यायः",
-  "sd_title": "अथ कारकाध्यायः"
+  "a_title": "अथ कारकाध्यायः",
+  "b_title": "अथ कारकाध्यायः"
  },
  "33": {
-  "wiki": 99,
-  "sd": 99,
+  "a": 99,
+  "b": 99,
   "agree": 99,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1465,14 +1465,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ कारकांशफलाध्यायः",
-  "sd_title": "अथ कारकांशफलाध्यायः"
+  "a_title": "अथ कारकांशफलाध्यायः",
+  "b_title": "अथ कारकांशफलाध्यायः"
  },
  "34": {
-  "wiki": 46,
-  "sd": 46,
+  "a": 46,
+  "b": 46,
   "agree": 46,
-  "wiki_duplicates_chapter": 35,
+  "a_duplicates_chapter": 35,
   "sims": [
    1.0,
    1.0,
@@ -1521,14 +1521,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ योगकारकाध्यायः",
-  "sd_title": "अथ योगकारकाध्यायः"
+  "a_title": "अथ योगकारकाध्यायः",
+  "b_title": "अथ योगकारकाध्यायः"
  },
  "35": {
-  "wiki": 46,
-  "sd": 50,
+  "a": 46,
+  "b": 50,
   "agree": 0,
-  "wiki_duplicates_chapter": 34,
+  "a_duplicates_chapter": 34,
   "sims": [
    0.324,
    0.373,
@@ -1577,14 +1577,14 @@
    0.356,
    0.403
   ],
-  "wiki_title": "अथ नाभसयोगाध्यायः",
-  "sd_title": "अथ नाभसयोगाध्यायः"
+  "a_title": "अथ नाभसयोगाध्यायः",
+  "b_title": "अथ नाभसयोगाध्यायः"
  },
  "36": {
-  "wiki": 39,
-  "sd": 39,
+  "a": 39,
+  "b": 39,
   "agree": 39,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1626,14 +1626,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ विविधयोगाध्यायः",
-  "sd_title": "अथ विविधयोगाध्यायः"
+  "a_title": "अथ विविधयोगाध्यायः",
+  "b_title": "अथ विविधयोगाध्यायः"
  },
  "37": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1649,28 +1649,28 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ चन्द्रयोगाध्यायः",
-  "sd_title": "अथ चन्द्रयोगाध्यायः"
+  "a_title": "अथ चन्द्रयोगाध्यायः",
+  "b_title": "अथ चन्द्रयोगाध्यायः"
  },
  "38": {
-  "wiki": 4,
-  "sd": 4,
+  "a": 4,
+  "b": 4,
   "agree": 4,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
    1.0,
    1.0
   ],
-  "wiki_title": "अथ रवियोगाध्यायः",
-  "sd_title": "अथ रवियोगाध्यायः"
+  "a_title": "अथ रवियोगाध्यायः",
+  "b_title": "अथ रवियोगाध्यायः"
  },
  "39": {
-  "wiki": 48,
-  "sd": 48,
+  "a": 48,
+  "b": 48,
   "agree": 48,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1721,14 +1721,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ राजयोगाध्यायः",
-  "sd_title": "अथ राजयोगाध्यायः"
+  "a_title": "अथ राजयोगाध्यायः",
+  "b_title": "अथ राजयोगाध्यायः"
  },
  "40": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -1746,14 +1746,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ राजसम्बन्धयोगाध्यायः",
-  "sd_title": "अथ राजसम्बन्धयोगाध्यायः"
+  "a_title": "अथ राजसम्बन्धयोगाध्यायः",
+  "b_title": "अथ राजसम्बन्धयोगाध्यायः"
  },
  "41": {
-  "wiki": 34,
-  "sd": 34,
+  "a": 34,
+  "b": 34,
   "agree": 34,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.973,
    0.993,
@@ -1790,14 +1790,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ विशेषधनयोगाऽध्यायः",
-  "sd_title": "अथ विशेषधनयोगाऽध्यायः"
+  "a_title": "अथ विशेषधनयोगाऽध्यायः",
+  "b_title": "अथ विशेषधनयोगाऽध्यायः"
  },
  "42": {
-  "wiki": 18,
-  "sd": 18,
+  "a": 18,
+  "b": 18,
   "agree": 18,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.992,
@@ -1818,14 +1818,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ दारिद्रय्योगाध्यायः",
-  "sd_title": "अथ दारिद्र्ययोगाध्यायः"
+  "a_title": "अथ दारिद्रय्योगाध्यायः",
+  "b_title": "अथ दारिद्र्ययोगाध्यायः"
  },
  "43": {
-  "wiki": 78,
-  "sd": 78,
+  "a": 78,
+  "b": 78,
   "agree": 78,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.991,
    0.993,
@@ -1906,14 +1906,14 @@
    0.994,
    0.994
   ],
-  "wiki_title": "अथायुर्दायाध्यायः",
-  "sd_title": "अथायुर्दायाध्यायः"
+  "a_title": "अथायुर्दायाध्यायः",
+  "b_title": "अथायुर्दायाध्यायः"
  },
  "44": {
-  "wiki": 46,
-  "sd": 46,
+  "a": 46,
+  "b": 46,
   "agree": 46,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.992,
    0.993,
@@ -1962,14 +1962,14 @@
    0.994,
    0.993
   ],
-  "wiki_title": "अथ मारकभेदाध्यायः",
-  "sd_title": "अथ मारकभेदाध्यायः"
+  "a_title": "अथ मारकभेदाध्यायः",
+  "b_title": "अथ मारकभेदाध्यायः"
  },
  "45": {
-  "wiki": 155,
-  "sd": 155,
+  "a": 155,
+  "b": 155,
   "agree": 155,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2127,14 +2127,14 @@
    0.992,
    0.993
   ],
-  "wiki_title": "अथ ग्रहावस्थाध्यायः",
-  "sd_title": "अथ ग्रहावस्थाध्यायः"
+  "a_title": "अथ ग्रहावस्थाध्यायः",
+  "b_title": "अथ ग्रहावस्थाध्यायः"
  },
  "46": {
-  "wiki": 210,
-  "sd": 210,
+  "a": 210,
+  "b": 210,
   "agree": 210,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.992,
    0.992,
@@ -2347,14 +2347,14 @@
    0.993,
    0.992
   ],
-  "wiki_title": "अथ दशाध्याय",
-  "sd_title": "अथ दशाध्याय"
+  "a_title": "अथ दशाध्याय",
+  "b_title": "अथ दशाध्याय"
  },
  "47": {
-  "wiki": 89,
-  "sd": 89,
+  "a": 89,
+  "b": 89,
   "agree": 88,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.992,
    0.993,
@@ -2446,14 +2446,14 @@
    0.993,
    0.994
   ],
-  "wiki_title": null,
-  "sd_title": "अथ दशाफलाद्यायः"
+  "a_title": null,
+  "b_title": "अथ दशाफलाद्यायः"
  },
  "48": {
-  "wiki": 20,
-  "sd": 20,
+  "a": 20,
+  "b": 20,
   "agree": 20,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2476,14 +2476,14 @@
    0.991,
    0.992
   ],
-  "wiki_title": "अथ विशेषनक्षत्रदशाफलाध्यायः",
-  "sd_title": "अथ विशेषनक्षत्रदशाफलाध्यायः"
+  "a_title": "अथ विशेषनक्षत्रदशाफलाध्यायः",
+  "b_title": "अथ विशेषनक्षत्रदशाफलाध्यायः"
  },
  "49": {
-  "wiki": 37,
-  "sd": 37,
+  "a": 37,
+  "b": 37,
   "agree": 37,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2523,14 +2523,14 @@
    0.994,
    0.993
   ],
-  "wiki_title": "अथ कालचक्रदशाफलाध्यायः",
-  "sd_title": "अथ कालचक्रदशाफलाध्यायः"
+  "a_title": "अथ कालचक्रदशाफलाध्यायः",
+  "b_title": "अथ कालचक्रदशाफलाध्यायः"
  },
  "50": {
-  "wiki": 97,
-  "sd": 97,
+  "a": 97,
+  "b": 97,
   "agree": 97,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2630,14 +2630,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ चरादिदशाफलाध्यायः",
-  "sd_title": "अथ चरादिदशाफलाध्यायः"
+  "a_title": "अथ चरादिदशाफलाध्यायः",
+  "b_title": "अथ चरादिदशाफलाध्यायः"
  },
  "51": {
-  "wiki": 16,
-  "sd": 16,
+  "a": 16,
+  "b": 16,
   "agree": 16,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2656,14 +2656,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथाऽन्तर्दशाध्यायः",
-  "sd_title": "अथाऽन्तर्दशाध्यायः"
+  "a_title": "अथाऽन्तर्दशाध्यायः",
+  "b_title": "अथाऽन्तर्दशाध्यायः"
  },
  "52": {
-  "wiki": 73,
-  "sd": 73,
+  "a": 73,
+  "b": 73,
   "agree": 73,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.994,
    0.993,
@@ -2739,14 +2739,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः"
+  "a_title": "अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः",
+  "b_title": "अथ विंशोत्तरीमतेन सूर्यदशान्तर्दशाफलाध्यायः"
  },
  "53": {
-  "wiki": 70,
-  "sd": 70,
+  "a": 70,
+  "b": 70,
   "agree": 70,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.994,
    0.993,
@@ -2819,14 +2819,14 @@
    0.992,
    0.993
   ],
-  "wiki_title": "अथ चन्द्रान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ चन्द्रान्तर्दशाफलाध्यायः"
+  "a_title": "अथ चन्द्रान्तर्दशाफलाध्यायः",
+  "b_title": "अथ चन्द्रान्तर्दशाफलाध्यायः"
  },
  "54": {
-  "wiki": 76,
-  "sd": 76,
+  "a": 76,
+  "b": 76,
   "agree": 76,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.994,
    0.993,
@@ -2905,14 +2905,14 @@
    0.993,
    0.994
   ],
-  "wiki_title": "अथ कुजदशान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ कुजदशान्तर्दशाफलाध्यायः"
+  "a_title": "अथ कुजदशान्तर्दशाफलाध्यायः",
+  "b_title": "अथ कुजदशान्तर्दशाफलाध्यायः"
  },
  "55": {
-  "wiki": 83,
-  "sd": 83,
+  "a": 83,
+  "b": 83,
   "agree": 83,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -2998,14 +2998,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ रह्वन्तर्दशाफलाध्यायः",
-  "sd_title": "अथ रह्वन्तर्दशाफलाध्यायः"
+  "a_title": "अथ रह्वन्तर्दशाफलाध्यायः",
+  "b_title": "अथ रह्वन्तर्दशाफलाध्यायः"
  },
  "56": {
-  "wiki": 80,
-  "sd": 80,
+  "a": 80,
+  "b": 80,
   "agree": 80,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.994,
    0.993,
@@ -3088,14 +3088,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ जीवान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ जीवान्तर्दशाफलाध्यायः"
+  "a_title": "अथ जीवान्तर्दशाफलाध्यायः",
+  "b_title": "अथ जीवान्तर्दशाफलाध्यायः"
  },
  "57": {
-  "wiki": 82,
-  "sd": 82,
+  "a": 82,
+  "b": 82,
   "agree": 82,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -3180,14 +3180,14 @@
    0.992,
    0.993
   ],
-  "wiki_title": "अथ शन्यन्तर्दशाफलाध्यायः",
-  "sd_title": "अथ शन्यन्तर्दशाफलाध्यायः"
+  "a_title": "अथ शन्यन्तर्दशाफलाध्यायः",
+  "b_title": "अथ शन्यन्तर्दशाफलाध्यायः"
  },
  "58": {
-  "wiki": 72,
-  "sd": 72,
+  "a": 72,
+  "b": 72,
   "agree": 72,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.993,
    0.993,
@@ -3262,14 +3262,14 @@
    0.993,
    0.993
   ],
-  "wiki_title": "अथ बुधान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ बुधान्तर्दशाफलाध्यायः"
+  "a_title": "अथ बुधान्तर्दशाफलाध्यायः",
+  "b_title": "अथ बुधान्तर्दशाफलाध्यायः"
  },
  "59": {
-  "wiki": 79,
-  "sd": 79,
+  "a": 79,
+  "b": 79,
   "agree": 79,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -3351,14 +3351,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ केत्वन्तर्दशाफलाध्यायः",
-  "sd_title": "अथ केत्वन्तर्दशाफलाध्यायः"
+  "a_title": "अथ केत्वन्तर्दशाफलाध्यायः",
+  "b_title": "अथ केत्वन्तर्दशाफलाध्यायः"
  },
  "60": {
-  "wiki": 74,
-  "sd": 69,
+  "a": 74,
+  "b": 69,
   "agree": 69,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -3435,14 +3435,14 @@
    0.853,
    0.384
   ],
-  "wiki_title": "अथ शुक्रान्तर्दशाफलाध्यायः",
-  "sd_title": "अथ शुक्रान्तर्दशाफलाध्यायः"
+  "a_title": "अथ शुक्रान्तर्दशाफलाध्यायः",
+  "b_title": "अथ शुक्रान्तर्दशाफलाध्यायः"
  },
  "61": {
-  "wiki": 82,
-  "sd": 82,
+  "a": 82,
+  "b": 82,
   "agree": 76,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.827,
    0.857,
@@ -3527,14 +3527,14 @@
    0.889,
    0.824
   ],
-  "wiki_title": null,
-  "sd_title": "अथ प्रत्यन्तर्दशाफलाध्यायः"
+  "a_title": null,
+  "b_title": "अथ प्रत्यन्तर्दशाफलाध्यायः"
  },
  "62": {
-  "wiki": 82,
-  "sd": 82,
+  "a": 82,
+  "b": 82,
   "agree": 76,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.835,
    0.938,
@@ -3619,14 +3619,14 @@
    0.795,
    0.84
   ],
-  "wiki_title": null,
-  "sd_title": "अथ सूक्ष्मान्तर्दशाध्यायः"
+  "a_title": null,
+  "b_title": "अथ सूक्ष्मान्तर्दशाध्यायः"
  },
  "63": {
-  "wiki": 83,
-  "sd": 83,
+  "a": 83,
+  "b": 83,
   "agree": 81,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.867,
    0.889,
@@ -3712,14 +3712,14 @@
    0.884,
    0.826
   ],
-  "wiki_title": null,
-  "sd_title": "अथ प्राणदशाफलाध्यायः"
+  "a_title": null,
+  "b_title": "अथ प्राणदशाफलाध्यायः"
  },
  "64": {
-  "wiki": 59,
-  "sd": 58,
+  "a": 59,
+  "b": 58,
   "agree": 58,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.881,
    0.944,
@@ -3781,14 +3781,14 @@
    0.853,
    0.383
   ],
-  "wiki_title": null,
-  "sd_title": "अथ कालचक्रान्तर्दशाफलाध्यायः"
+  "a_title": null,
+  "b_title": "अथ कालचक्रान्तर्दशाफलाध्यायः"
  },
  "65": {
-  "wiki": 33,
-  "sd": 32,
+  "a": 33,
+  "b": 32,
   "agree": 29,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.776,
    0.83,
@@ -3824,14 +3824,14 @@
    0.838,
    0.27
   ],
-  "wiki_title": null,
-  "sd_title": "अथ कालचक्रनवांशदशाफलाध्यायः"
+  "a_title": null,
+  "b_title": "अथ कालचक्रनवांशदशाफलाध्यायः"
  },
  "66": {
-  "wiki": 72,
-  "sd": 72,
+  "a": 72,
+  "b": 72,
   "agree": 68,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.897,
    0.863,
@@ -3906,14 +3906,14 @@
    0.885,
    0.824
   ],
-  "wiki_title": null,
-  "sd_title": "अथाष्टकवर्गाध्यायः"
+  "a_title": null,
+  "b_title": "अथाष्टकवर्गाध्यायः"
  },
  "67": {
-  "wiki": 6,
-  "sd": 5,
+  "a": 6,
+  "b": 5,
   "agree": 5,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.896,
    0.808,
@@ -3922,14 +3922,14 @@
    0.871,
    0.276
   ],
-  "wiki_title": null,
-  "sd_title": "अथ त्रिकोणशोधनाध्यायः"
+  "a_title": null,
+  "b_title": "अथ त्रिकोणशोधनाध्यायः"
  },
  "68": {
-  "wiki": 7,
-  "sd": 6,
+  "a": 7,
+  "b": 6,
   "agree": 4,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.772,
    0.867,
@@ -3939,14 +3939,14 @@
    0.793,
    0.206
   ],
-  "wiki_title": null,
-  "sd_title": "अथैकाधिपत्यशोधनाध्यायः"
+  "a_title": null,
+  "b_title": "अथैकाधिपत्यशोधनाध्यायः"
  },
  "69": {
-  "wiki": 5,
-  "sd": 4,
+  "a": 5,
+  "b": 4,
   "agree": 4,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.865,
    0.9,
@@ -3954,14 +3954,14 @@
    0.93,
    0.167
   ],
-  "wiki_title": null,
-  "sd_title": "अथ पिण्डसाधनाध्यायः"
+  "a_title": null,
+  "b_title": "अथ पिण्डसाधनाध्यायः"
  },
  "70": {
-  "wiki": 45,
-  "sd": 44,
+  "a": 45,
+  "b": 44,
   "agree": 32,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.785,
    0.775,
@@ -4009,28 +4009,28 @@
    0.889,
    0.329
   ],
-  "wiki_title": null,
-  "sd_title": "अथाऽष्टकवर्गफलाध्यायः"
+  "a_title": null,
+  "b_title": "अथाऽष्टकवर्गफलाध्यायः"
  },
  "71": {
-  "wiki": 4,
-  "sd": 4,
+  "a": 4,
+  "b": 4,
   "agree": 4,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
    1.0,
    1.0
   ],
-  "wiki_title": "अथाऽष्टवर्गायुर्दायाध्यायः",
-  "sd_title": "अथाऽष्टवर्गायुर्दायाध्यायः"
+  "a_title": "अथाऽष्टवर्गायुर्दायाध्यायः",
+  "b_title": "अथाऽष्टवर्गायुर्दायाध्यायः"
  },
  "72": {
-  "wiki": 31,
-  "sd": 31,
+  "a": 31,
+  "b": 31,
   "agree": 31,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4064,14 +4064,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ समुदायाष्टकवर्गाध्यायः",
-  "sd_title": "अथ समुदायाष्टकवर्गाध्यायः"
+  "a_title": "अथ समुदायाष्टकवर्गाध्यायः",
+  "b_title": "अथ समुदायाष्टकवर्गाध्यायः"
  },
  "73": {
-  "wiki": 23,
-  "sd": 23,
+  "a": 23,
+  "b": 23,
   "agree": 23,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4097,14 +4097,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ रश्मिफलाध्यायः",
-  "sd_title": "अथ रश्मिफलाध्यायः"
+  "a_title": "अथ रश्मिफलाध्यायः",
+  "b_title": "अथ रश्मिफलाध्यायः"
  },
  "74": {
-  "wiki": 28,
-  "sd": 28,
+  "a": 28,
+  "b": 28,
   "agree": 28,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4135,14 +4135,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ सुदर्शनचक्रफलाध्यायः",
-  "sd_title": "अथ सुदर्शनचक्रफलाध्यायः"
+  "a_title": "अथ सुदर्शनचक्रफलाध्यायः",
+  "b_title": "अथ सुदर्शनचक्रफलाध्यायः"
  },
  "75": {
-  "wiki": 22,
-  "sd": 22,
+  "a": 22,
+  "b": 22,
   "agree": 22,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4167,14 +4167,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ पंचमहापुरुषलक्षणाध्यायः",
-  "sd_title": "अथ पंचमहापुरुषलक्षणाध्यायः"
+  "a_title": "अथ पंचमहापुरुषलक्षणाध्यायः",
+  "b_title": "अथ पंचमहापुरुषलक्षणाध्यायः"
  },
  "76": {
-  "wiki": 18,
-  "sd": 18,
+  "a": 18,
+  "b": 18,
   "agree": 18,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4195,14 +4195,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ पंचमहाभूतफलाध्यायः",
-  "sd_title": "अथ पंचमहाभूतफलाध्यायः"
+  "a_title": "अथ पंचमहाभूतफलाध्यायः",
+  "b_title": "अथ पंचमहाभूतफलाध्यायः"
  },
  "77": {
-  "wiki": 22,
-  "sd": 22,
+  "a": 22,
+  "b": 22,
   "agree": 22,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4227,14 +4227,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ सत्त्वादिगुणफलाध्यायः",
-  "sd_title": "अथ सत्त्वादिगुणफलाध्यायः"
+  "a_title": "अथ सत्त्वादिगुणफलाध्यायः",
+  "b_title": "अथ सत्त्वादिगुणफलाध्यायः"
  },
  "78": {
-  "wiki": 16,
-  "sd": 16,
+  "a": 16,
+  "b": 16,
   "agree": 16,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4253,14 +4253,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ नष्टजातकाध्यायः",
-  "sd_title": "अथ नष्टजातकाध्यायः"
+  "a_title": "अथ नष्टजातकाध्यायः",
+  "b_title": "अथ नष्टजातकाध्यायः"
  },
  "79": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4278,14 +4278,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ प्रव्रज्यायोगाध्यायः",
-  "sd_title": "अथ प्रव्रज्यायोगाध्यायः"
+  "a_title": "अथ प्रव्रज्यायोगाध्यायः",
+  "b_title": "अथ प्रव्रज्यायोगाध्यायः"
  },
  "80": {
-  "wiki": 55,
-  "sd": 55,
+  "a": 55,
+  "b": 55,
   "agree": 55,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4343,14 +4343,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ स्त्रीजातकाध्यायः",
-  "sd_title": "अथ स्त्रीजातकाध्यायः"
+  "a_title": "अथ स्त्रीजातकाध्यायः",
+  "b_title": "अथ स्त्रीजातकाध्यायः"
  },
  "81": {
-  "wiki": 85,
-  "sd": 85,
+  "a": 85,
+  "b": 85,
   "agree": 85,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4438,14 +4438,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ अंगलक्षणफलाध्यायः",
-  "sd_title": "अथ अंगलक्षणफलाध्यायः"
+  "a_title": "अथ अंगलक्षणफलाध्यायः",
+  "b_title": "अथ अंगलक्षणफलाध्यायः"
  },
  "82": {
-  "wiki": 15,
-  "sd": 15,
+  "a": 15,
+  "b": 15,
   "agree": 15,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4463,14 +4463,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ तिलादिलांछनफलाध्यायः",
-  "sd_title": "अथ तिलादिलांछनफलाध्यायः"
+  "a_title": "अथ तिलादिलांछनफलाध्यायः",
+  "b_title": "अथ तिलादिलांछनफलाध्यायः"
  },
  "83": {
-  "wiki": 111,
-  "sd": 111,
+  "a": 111,
+  "b": 111,
   "agree": 111,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4584,14 +4584,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ पूर्वजन्मशापद्योतनाध्यायः",
-  "sd_title": "अथ पूर्वजन्मशापद्योतनाध्यायः"
+  "a_title": "अथ पूर्वजन्मशापद्योतनाध्यायः",
+  "b_title": "अथ पूर्वजन्मशापद्योतनाध्यायः"
  },
  "84": {
-  "wiki": 27,
-  "sd": 27,
+  "a": 27,
+  "b": 27,
   "agree": 27,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4621,28 +4621,28 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ ग्रहशान्त्यध्यायः",
-  "sd_title": "अथ ग्रहशान्त्यध्यायः"
+  "a_title": "अथ ग्रहशान्त्यध्यायः",
+  "b_title": "अथ ग्रहशान्त्यध्यायः"
  },
  "85": {
-  "wiki": 4,
-  "sd": 4,
+  "a": 4,
+  "b": 4,
   "agree": 4,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.98,
    1.0,
    1.0,
    1.0
   ],
-  "wiki_title": "अथऽशुभजन्मकथनाध्यायः",
-  "sd_title": "अथऽशुभजन्मकथनाध्यायः"
+  "a_title": "अथऽशुभजन्मकथनाध्यायः",
+  "b_title": "अथऽशुभजन्मकथनाध्यायः"
  },
  "86": {
-  "wiki": 9,
-  "sd": 9,
+  "a": 9,
+  "b": 9,
   "agree": 9,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4654,14 +4654,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ दर्शजन्मशान्त्यध्यायः",
-  "sd_title": "अथ दर्शजन्मशान्त्यध्यायः"
+  "a_title": "अथ दर्शजन्मशान्त्यध्यायः",
+  "b_title": "अथ दर्शजन्मशान्त्यध्यायः"
  },
  "87": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4677,14 +4677,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ कृष्णचतुर्दशीजन्म शान्त्यध्यायः",
-  "sd_title": "अथ कृष्णचतुर्दशीजन्म शान्त्यध्यायः"
+  "a_title": "अथ कृष्णचतुर्दशीजन्म शान्त्यध्यायः",
+  "b_title": "अथ कृष्णचतुर्दशीजन्म शान्त्यध्यायः"
  },
  "88": {
-  "wiki": 5,
-  "sd": 5,
+  "a": 5,
+  "b": 5,
   "agree": 5,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.978,
    1.0,
@@ -4692,14 +4692,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ भर्दावमदुर्योगशान्त्यध्यायः",
-  "sd_title": "अथ भर्दावमदुर्योगशान्त्यध्यायः"
+  "a_title": "अथ भर्दावमदुर्योगशान्त्यध्यायः",
+  "b_title": "अथ भर्दावमदुर्योगशान्त्यध्यायः"
  },
  "89": {
-  "wiki": 7,
-  "sd": 7,
+  "a": 7,
+  "b": 7,
   "agree": 7,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4709,14 +4709,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथैक नक्षत्र जातशान्त्यध्यायः",
-  "sd_title": "अथैक नक्षत्र जातशान्त्यध्यायः"
+  "a_title": "अथैक नक्षत्र जातशान्त्यध्यायः",
+  "b_title": "अथैक नक्षत्र जातशान्त्यध्यायः"
  },
  "90": {
-  "wiki": 18,
-  "sd": 18,
+  "a": 18,
+  "b": 18,
   "agree": 18,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4737,14 +4737,14 @@
    1.0,
    0.994
   ],
-  "wiki_title": "अथ संक्रान्तिजन्मशान्त्यध्यायः",
-  "sd_title": "अथ संक्रान्तिजन्मशान्त्यध्यायः"
+  "a_title": "अथ संक्रान्तिजन्मशान्त्यध्यायः",
+  "b_title": "अथ संक्रान्तिजन्मशान्त्यध्यायः"
  },
  "91": {
-  "wiki": 14,
-  "sd": 14,
+  "a": 14,
+  "b": 14,
   "agree": 14,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4761,14 +4761,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ ग्रहणजातशान्त्यध्यायः",
-  "sd_title": "अथ ग्रहणजातशान्त्यध्यायः"
+  "a_title": "अथ ग्रहणजातशान्त्यध्यायः",
+  "b_title": "अथ ग्रहणजातशान्त्यध्यायः"
  },
  "92": {
-  "wiki": 11,
-  "sd": 11,
+  "a": 11,
+  "b": 11,
   "agree": 11,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4782,14 +4782,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ गण्डान्तजातशान्त्यध्यायः",
-  "sd_title": "अथ गण्डान्तजातशान्त्यध्यायः"
+  "a_title": "अथ गण्डान्तजातशान्त्यध्यायः",
+  "b_title": "अथ गण्डान्तजातशान्त्यध्यायः"
  },
  "93": {
-  "wiki": 20,
-  "sd": 20,
+  "a": 20,
+  "b": 20,
   "agree": 20,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4812,14 +4812,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ अभुक्तमूलशान्त्यध्यायः",
-  "sd_title": "अथ अभुक्तमूलशान्त्यध्यायः"
+  "a_title": "अथ अभुक्तमूलशान्त्यध्यायः",
+  "b_title": "अथ अभुक्तमूलशान्त्यध्यायः"
  },
  "94": {
-  "wiki": 13,
-  "sd": 13,
+  "a": 13,
+  "b": 13,
   "agree": 13,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4835,14 +4835,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ ज्येष्ठादि गण्डशान्त्यध्यायः",
-  "sd_title": "अथ ज्येष्ठादि गण्डशान्त्यध्यायः"
+  "a_title": "अथ ज्येष्ठादि गण्डशान्त्यध्यायः",
+  "b_title": "अथ ज्येष्ठादि गण्डशान्त्यध्यायः"
  },
  "95": {
-  "wiki": 9,
-  "sd": 9,
+  "a": 9,
+  "b": 9,
   "agree": 9,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    0.98,
    1.0,
@@ -4854,14 +4854,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ त्रीतरजन्मशान्त्यध्यायः",
-  "sd_title": "अथ त्रीतरजन्मशान्त्यध्यायः"
+  "a_title": "अथ त्रीतरजन्मशान्त्यध्यायः",
+  "b_title": "अथ त्रीतरजन्मशान्त्यध्यायः"
  },
  "96": {
-  "wiki": 10,
-  "sd": 10,
+  "a": 10,
+  "b": 10,
   "agree": 10,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4874,14 +4874,14 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथ प्रसवविकारशान्त्यध्यायः",
-  "sd_title": "अथ प्रसवविकारशान्त्यध्यायः"
+  "a_title": "अथ प्रसवविकारशान्त्यध्यायः",
+  "b_title": "अथ प्रसवविकारशान्त्यध्यायः"
  },
  "97": {
-  "wiki": 25,
-  "sd": 25,
+  "a": 25,
+  "b": 25,
   "agree": 25,
-  "wiki_duplicates_chapter": null,
+  "a_duplicates_chapter": null,
   "sims": [
    1.0,
    1.0,
@@ -4909,7 +4909,7 @@
    1.0,
    1.0
   ],
-  "wiki_title": "अथोपसंहाराध्यायः",
-  "sd_title": "अथोपसंहाराध्यायः"
+  "a_title": "अथोपसंहाराध्यायः",
+  "b_title": "अथोपसंहाराध्यायः"
  }
 }

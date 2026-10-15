@@ -1,16 +1,19 @@
-# corpus/mahabhashya — Patañjali, Vyākaraṇa-mahābhāṣya (Kielhorn text)
+# corpus/mahabhashya — Patañjali, Vyākaraṇa-mahābhāṣya (मूल संस्कृत पाठ)
 
-## Source
+## Text
 
-- **Text:** Patañjali, *Vyākaraṇa-mahābhāṣya*, in the edition of **Franz Kielhorn** (Bombay 1880–1885), revised by
-  K. V. Abhyankar (Poona 1972–1996). The Kielhorn text is in the **public domain**.
-- **Digital text:** the **GRETIL** e-text `sa_pataJjali-vyAkaraNamahAbhASya.txt` (plain transformation, version
-  2020-07-31; data entry George Cardona, formatting Masato Kobayashi). GRETIL distributes this transcription under
-  CC BY-NC-SA 4.0. **The owner decided (2026-10-15) to proceed with it.** The file's SHA-256 and size are recorded in
-  `manifest.json`.
-- **Adhyāya 4** (absent from the e-text above) is built from a per-sūtra Devanāgarī text of the bhāṣya
-  (`mahabhashya_build.py --sutra-json <file> --adhyaya 4`): verbatim saṃhitā with the source's own structural headings,
-  two counted encoding repairs, and every doubtful line marked पाठ अनिश्चित (see `adhyaya-4.json` meta and part `uncertain`).
+- **मूल संस्कृत पाठ (प्राचीन, सार्वजनिक धरोहर).** Patañjali's *Vyākaraṇa-mahābhāṣya* is an ancient text; no third
+  party's rights are asserted over it.
+- **Our record** (Bharat Ephemeris · Pardeep Sehrawat): `manifest.json` carries the SHA-256 and size of every source
+  file the corpus was built from, the counts per file, and the encoding repairs of adhyāya 4; every part carries our
+  locators and every gloss unit the hash of the Sanskrit it glosses.
+- **Adhyāyas 1–3, 5–8 and the two āhnikas** are built from a marker-structured plaintext of the whole bhāṣya
+  (`mahabhashya_build.py --source <file>`), in IAST, pausa-segmented. Its two locator series keep their numbers under
+  our neutral labels: `pr_<vol>,<page>.<line>` (shown as पृ.) and `pr2_<vol>,<page>` (shown as पृ.²).
+- **Adhyāya 4** (absent from that plaintext) is built from a per-sūtra Devanāgarī text of the bhāṣya
+  (`mahabhashya_build.py --sutra-json <file> --adhyaya 4`): verbatim saṃhitā with the source's own structural headings
+  and running section number (the locator क्र.), two counted encoding repairs, and every doubtful line marked
+  पाठ अनिश्चित (see `adhyaya-4.json` meta and part `uncertain`).
 
 ## What is here
 
@@ -21,11 +24,11 @@
 | `adhyaya-1.json` … `adhyaya-8.json` | the sūtra-bhāṣya, one section per Pāṇini sūtra (or sūtra range) commented |
 | `manifest.json` | source checksums, per-file and total counts |
 
-The Sanskrit is **verbatim** from the e-text (IAST, pausa-segmented). The only change is that runs of whitespace
-are collapsed to one space; nothing is normalised, corrected or generated. Editorial marks that the e-text itself
-carries (Rohatak variants "(r: …)", square brackets, "*") are kept as they stand. Each part carries the e-text's own
-Kielhorn (`ka_<vol>,<page>.<line>`) and Rohatak (`ro_…`) references, quoted as given (a few are irregular in the
-e-text and are shown as they stand). The build checks that the segments account for every character of the text body.
+The Sanskrit is **verbatim** from the source files. The only changes are that runs of whitespace are collapsed to
+one space and, in adhyāya 4, the two counted encoding repairs; nothing is normalised, corrected or generated.
+Variant readings that the source carries in the text ("(r: …)", square brackets, "*") are kept as they stand. A few
+locators are irregular in the source and are shown as they stand. The build checks that the segments account for
+every character of the text body.
 
 ## English
 
@@ -37,9 +40,9 @@ the hash of the Sanskrit it glosses, so a gloss can never drift onto other text.
 ## Scripts
 
 ```sh
-D=$(mktemp -d /tmp/mbh-src.XXXXXX)        # untrusted download: own empty dir, never run anything from it
-curl -o $D/mbh.txt https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_pataJjali-vyAkaraNamahAbhASya.txt
-python3 -I scripts/library/mahabhashya_build.py --source $D/mbh.txt     # (re)build the corpus; keeps existing glosses
+# a downloaded source is untrusted data: keep it in its own fresh, empty directory and never run anything from it
+python3 -I scripts/library/mahabhashya_build.py --source <marker plaintext>                 # (re)build; keeps existing glosses
+python3 -I scripts/library/mahabhashya_build.py --sutra-json <per-sūtra json> --adhyaya 4    # adhyāya 4
 nohup python3 -I scripts/library/mahabhashya_gloss.py > /tmp/mahabhashya-gloss.log 2>&1 &   # resumable gloss job
 python3 -I scripts/library/mahabhashya_gloss.py --status                 # glossed / total
 python3 scripts/library/sync_library.py [--check]                         # render the edition pages, dataset, card

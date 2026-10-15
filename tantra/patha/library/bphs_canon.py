@@ -12,22 +12,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iast import dev2iast
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = os.path.join(ROOT, 'corpus', 'bphs')
-wiki = json.load(open(os.path.join(D, 'witness-a.json'), encoding='utf-8'))
-sd = json.load(open(os.path.join(D, 'witness-b.json'), encoding='utf-8'))
+wa = json.load(open(os.path.join(D, 'witness-a.json'), encoding='utf-8'))
+wb = json.load(open(os.path.join(D, 'witness-b.json'), encoding='utf-8'))
 rep = json.load(open(os.path.join(D, 'witness-report.json'), encoding='utf-8'))
-canon = {}; total = 0; from_sd = []
+canon = {}; total = 0; from_b = []
 for c in range(1, 98):
     r = rep[str(c)]
-    use_sd = bool(r['wiki_duplicates_chapter']) and r['agree'] == 0          # witness-a copy is another chapter's text
-    if c == 25 and r['wiki'] > r['sd'] and r['agree'] == r['sd']: use_sd = True   # padded with ch.24 verses
-    src = sd if use_sd else wiki
-    if use_sd: from_sd.append(c)
+    use_b = bool(r['a_duplicates_chapter']) and r['agree'] == 0          # witness-a copy is another chapter's text
+    if c == 25 and r['a'] > r['b'] and r['agree'] == r['b']: use_b = True   # padded with ch.24 verses
+    src = wb if use_b else wa
+    if use_b: from_b.append(c)
     verses = [{'n': v['n'], 'sa': v['sa'].replace('\n', ' । ') if False else v['sa'], 'iast': dev2iast(v['sa']),
-               'source': 'witness-b' if use_sd else 'witness-a'} for v in src[str(c)]['verses']]
-    canon[str(c)] = {'title': (wiki[str(c)].get('title') or sd[str(c)].get('title')), 'source': 'witness-b' if use_sd else 'witness-a', 'verses': verses}
+               'source': 'witness-b' if use_b else 'witness-a'} for v in src[str(c)]['verses']]
+    canon[str(c)] = {'title': (wa[str(c)].get('title') or wb[str(c)].get('title')), 'source': 'witness-b' if use_b else 'witness-a', 'verses': verses}
     total += len(verses)
 json.dump({'built': '2026-09-21', 'rule': 'witness-a base; chapters whose witness-a copy repeats/pads another chapter taken from witness-b (two independent digital copies of a public-domain classical text)',
-           'chapters_from_witness_b': from_sd, 'total_verses': total, 'chapters': canon},
+           'chapters_from_witness_b': from_b, 'total_verses': total, 'chapters': canon},
           open(os.path.join(D, 'canon.json'), 'w'), ensure_ascii=False, indent=1)
-print('canon: 97 chapters,', total, 'verses; chapters from witness-b:', from_sd)
+print('canon: 97 chapters,', total, 'verses; chapters from witness-b:', from_b)
 print('per-chapter counts:', {c: len(canon[str(c)]['verses']) for c in range(1, 98)})
