@@ -35,7 +35,7 @@ test('the wiring: the Kerala tier with the measured forms reproduces the measure
   const L = ST.label({ samskara: 'kerala', measured: all }); assert.match(L.label, /measured forms/); assert.equal(L.id, 'kerala'); assert.deepEqual(L.measured, all);
   for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(Math.abs(((ST.grahas(2451545, { samskara: 'kerala', measured: all })[g] - ST.grahas(2451545, { samskara: 'kerala', measured: false })[g] + 540) % 360) - 180) > 0.01, `${g} moves`);
   assert.equal(ST.label({ samskara: 'kerala', measured: false }).measured, null); assert.ok(ST.label({ samskara: 'kerala' }).measuredDefault && /joint measurement/.test(ST.label({ samskara: 'kerala' }).label), 'the default is the joint candidate');
-  assert.throws(() => ST.grahas(2451545, { samskara: 'parameshvara', measured: all }), /Kerala tier only/);
+  assert.throws(() => ST.grahas(2451545, { samskara: null, measured: all }), /paramparā tiers/);   // since 2026-10-15 both paramparā tiers take the measured forms; the plain text never
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { bogus: 1 } }), /unknown measured form/);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { dvitiya: NaN } }), /finite/);
   assert.equal(ST.measuredOf({}), null); assert.equal(ST.measuredOf(undefined), null);
@@ -67,29 +67,30 @@ test('the planets\' bīja on the means (the paramparā\'s form through the text\
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { planets: { guru: { mean: { epochDeg: NaN } } } } }), /finite/);
 });
 
-test('the joint candidate (kerala+all+bija): the record\'s scores are what the tier itself gives on the same samples; the amplitudes are the sky\'s own series term by term; the bīja are small', () => {
-  const c = REC.measured.candidates['kerala+all+bija']; assert.ok(c && c.bija && c.planets === true);
-  const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.planets && m.sunMean && m.moonApogee && m.node);
-  const a = c.moonFit.amplitudes;
-  assert.ok(Math.abs(Math.abs(a.dvitiya) - 1.274) < 0.01 && Math.abs(a.variation - 0.658) < 0.01 && Math.abs(a.annual - 0.186) < 0.01, 'evection, variation, annual');
-  assert.ok(Math.abs(a.moonManda2 - 0.2136) < 0.01, `second harmonic ${a.moonManda2} (the sky: 0.2136°)`); assert.ok(Math.abs(a.reduction + 0.1143) < 0.01, `reduction ${a.reduction} (the sky: −0.1143°)`);
-  for (const k of ['sunMean', 'moonMean', 'node']) assert.ok(Math.abs(c.bija[k].epochDeg) < 0.5 && Math.abs(c.bija[k].ratePerCentury) < 0.5, `${k} bīja small`);
-  assert.ok(c.score.after.sun.rms < 1.2 && c.score.after.moon.rms < 6 && c.score.after.rahu.rms < 0.5, JSON.stringify(c.score.after));
-  // the tier reproduces the record's scores on the record's own grid (the measurement is of the tier, not of a copy)
-  const M = require('./math-core.js'), KER = ST.correction('kerala'), tOf = (jd) => jd - 588465.5 + 75.7885 / 360, wrap = (x) => ((x + 540) % 360) - 180;
-  const r = { sun: [], moon: [], rahu: [] };
-  for (let i = 0; i < 1039; i++) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', measured: m }), ayK = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m });   // the tier's own ayanāṃśa (the frame rate is in it)
-    for (const [k, key] of [['sun', 'surya'], ['moon', 'candra'], ['rahu', 'rahu']]) r[k].push(wrap(g[key] + ayK - rows.find((x) => x.key === key).longitude - ayD)); }
-  for (const k of ['sun', 'moon', 'rahu']) { const rms = Math.sqrt(r[k].reduce((x, y) => x + y * y, 0) / r[k].length) * 60; assert.ok(Math.abs(rms - c.score.after[k].rms) < 0.02, `${k}: tier ${rms} vs record ${c.score.after[k].rms}`); }
-  // the plain candidate is untouched by the new keys
+test('the joint candidates (both paramparā tiers, 2026-10-15): the record\'s scores are what the tier itself gives on the same instants; the forms\' amplitudes are the sky\'s own series term by term; the bīja are small', () => {
+  const M = require('./math-core.js'), wrap = (x) => ((x + 540) % 360) - 180;
+  const drik = Array.from({ length: 1039 }, (_, i) => { const jd = 2401141.5 + i * 97; return { jd, rows: Object.fromEntries(M.tierGrahaRows(jd, 'drik').map((x) => [x.key, x.longitude])) }; });
+  for (const tier of ['parameshvara', 'kerala']) {
+    const key = ST.DEFAULT_CANDIDATES[tier], c = REC.measured.candidates[key]; assert.ok(c && c.bija && c.planets === true && c.isDefault === true, key);
+    const m = ST.measuredFromRecord(REC, key); assert.ok(m.planets && m.sunMean && m.moonApogee && m.node && m.moonTermsX && m.sunTerms && m.frameRate);
+    const a = c.moonFit.amplitudes;
+    assert.ok(Math.abs(Math.abs(a.dvitiya) - 1.274) < 0.01 && Math.abs(a.variation - 0.658) < 0.01 && Math.abs(a.annual - 0.186) < 0.01, `${tier}: evection, variation, annual`);
+    assert.ok(Math.abs(a.moonManda2 - 0.2136) < 0.01 && Math.abs(a.reduction + 0.1143) < 0.01, `${tier}: second harmonic ${a.moonManda2}, reduction ${a.reduction}`);
+    for (const k of ['sunMean', 'moonMean', 'node']) assert.ok(Math.abs(c.bija[k].ratePerCentury) < 1, `${tier} ${k} bīja rate small`);
+    // the tier reproduces the record's scores on the record's own every-97-days grid (the measurement is of the tier, not of a copy)
+    const r = Object.fromEntries(['surya', 'candra', 'rahu', 'mangala', 'budha', 'guru', 'shukra', 'shani'].map((k) => [k, []]));
+    for (const d of drik) { const g = ST.grahas(d.jd, { samskara: tier }); for (const k of Object.keys(r)) r[k].push(wrap(g[k] - d.rows[k]) * 3600); }
+    for (const k of Object.keys(r)) { const rms = Math.sqrt(r[k].reduce((x, y) => x + y * y, 0) / r[k].length); assert.ok(Math.abs(rms - c.score.grid97[k].rmsArcsec) < 0.01, `${tier} ${k}: the tier ${rms.toFixed(3)}″ vs the record ${c.score.grid97[k].rmsArcsec.toFixed(3)}″`); }
+    // the default tier IS the joint candidate; measured:false is the bare tier; the eclipse model runs on the measured places
+    const g0 = ST.grahas(2461041.5, { samskara: tier }), g1 = ST.grahas(2461041.5, { samskara: tier, measured: m }), g2 = ST.grahas(2461041.5, { samskara: tier, measured: false });
+    for (const k of ['surya', 'candra', 'rahu', 'budha', 'shani']) { assert.equal(g0[k], g1[k], `${tier} ${k}: the default is the joint candidate`); assert.notEqual(g0[k], g2[k], `${tier} ${k}: measured:false is the bare tier`); }
+    const model = ST.model({ samskara: tier }), t = 1870000.3, q = ST.places(t, { samskara: tier }); assert.ok(Math.abs(model.places(t).moon - q.moon) < 1e-12 && Math.abs(model.places(t).sun - q.sun) < 1e-12, `${tier}: the eclipse model carries the measured places`);
+  }
   const plain = ST.measuredFromRecord(REC, 'kerala+all'); assert.equal(plain.moonManda2, undefined); assert.equal(plain.sunMean, undefined);
-  // the default tier IS the joint candidate; measured:false is the bare paramparā; the eclipse model runs on the measured places
-  const g0 = ST.grahas(2461041.5, { samskara: 'kerala' }), g1 = ST.grahas(2461041.5, { samskara: 'kerala', measured: m }), g2 = ST.grahas(2461041.5, { samskara: 'kerala', measured: false });
-  for (const k of ['surya', 'candra', 'rahu', 'budha', 'shani']) { assert.equal(g0[k], g1[k], `${k}: the default is the joint candidate`); assert.notEqual(g0[k], g2[k], `${k}: measured:false is the plain tier`); }
-  const model = ST.model({ samskara: 'kerala' }), t = 1870000.3, q = ST.places(t, { samskara: 'kerala' }); assert.ok(Math.abs(model.places(t).moon - q.moon) < 1e-12 && Math.abs(model.places(t).sun - q.sun) < 1e-12, 'the eclipse model carries the measured places');
-  assert.equal(ST.DEFAULT_CANDIDATE, 'kerala+all+bija'); assert.ok(c.isDefault === true);
+  assert.equal(ST.DEFAULT_CANDIDATE, 'kerala+all+bija'); assert.equal(ST.DEFAULT_CANDIDATES.parameshvara, 'parameshvara+all+bija');
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { sunMean: { epochDeg: 'x' } } }), /finite/);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { node: 3 } }), /epochDeg, ratePerCentury/);
+  assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { sunTerms: [{ k: [1, 2], sin: 1 }] } }), /10 integers/);
 });
 
 test('a bīja is epoch-bound: its rate is held at ±5 Julian centuries from J2000 (continuous), so the 100,000-year calendar never sees a linear extrapolation', () => {
@@ -102,17 +103,19 @@ test('a bīja is epoch-bound: its rate is held at ±5 Julian centuries from J200
   for (const k of ['surya', 'candra', 'rahu', 'budha', 'shani']) assert.ok(d(g[k], h[k]) < 30, `${k} at +400 centuries: the measured tier stays within 30° of the bare paramparā (${d(g[k], h[k]).toFixed(2)}°)`);
 });
 
-test('the latitudes and the true node: the planets\' latitudes on the heliocentric argument with the node\'s bīja, the Moon\'s latitude with the sky\'s inclination, the true node at the latitude crossings — measured, and the plain tier keeps the text\'s', () => {
-  const c = REC.measured.candidates['kerala+all+bija'], b = REC.measured.planets.bodies;
-  for (const g of Object.keys(b)) { assert.ok(b[g].latitudeFit.after.rms < b[g].latitudeFit.text.rms / 3, `${g}: latitude ${b[g].latitudeFit.text.rms.toFixed(1)}′ → ${b[g].latitudeFit.after.rms.toFixed(1)}′`); assert.ok(b[g].latitudeFit.after.rms < 10); }
-  assert.ok(Math.abs(c.latFit.amplitudes.moonLatScale - (5.145 / 4.5 - 1)) < 0.02, `the Moon's latitude scale ${c.latFit.amplitudes.moonLatScale} (the sky's 5.145° over the text's 4.5°)`);
-  assert.ok(c.latFit.after.rms < 1.5 && c.latFit.before.rms > 20, `Moon latitude ${c.latFit.before.rms} → ${c.latFit.after.rms}`);
-  assert.ok(c.nodeFit.crossings > 700 && c.nodeFit.after.rms < 20 && c.nodeFit.before.rms > 60, `true node ${c.nodeFit.before.rms} → ${c.nodeFit.after.rms}`);
-  assert.ok(Math.abs(c.nodeFit.amplitudes.nodeTrue2SF - 1.62) < 0.1, `the principal term ${c.nodeFit.amplitudes.nodeTrue2SF} (the sky's 1.498° + 0.123° folded)`);
-  const jd = 2461041.5, g = ST.grahas(jd, { samskara: 'kerala' }), h = ST.grahas(jd, { samskara: 'kerala', measured: false }), G = require('./ss-graha.js');
-  assert.notEqual(g.rahuTrue, g.rahu); assert.equal(h.rahuTrue, h.rahu); assert.equal(h.ketuTrue, h.ketu); assert.ok(Math.abs(((g.ketuTrue - g.rahuTrue + 360) % 360) - 180) < 1e-9, 'Ketu opposite the true Rāhu');
-  assert.notEqual(g.latitudeDeg.candra, h.latitudeDeg.candra); assert.ok(Math.abs(h.latitudeDeg.guru * 60 - G.truePlaces(jd - 588465.5 + 75.7885 / 360).jupiter.latitude) < 1e-9, 'the plain tier keeps the text\'s latitude');
-  const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.moonLatScale !== undefined && m.nodeTrue2SF !== undefined && m.planets.guru.node && typeof m.planets.guru.latScale === 'number');
+test('the latitudes and the true node: the planets\' latitudes on the heliocentric argument with the node\'s bīja and a measured series, the Moon\'s latitude with the sky\'s inclination and its series, the true node at the latitude crossings — measured, held out, and the plain tier keeps the text\'s', () => {
+  for (const tier of ['parameshvara', 'kerala']) {
+    const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
+    for (const [g, b] of Object.entries(c.planetBodies)) { const L = b.fit.latitude; assert.ok(L.after.holdout.rmsArcsec < L.before.holdout.rmsArcsec / 20 && L.after.holdout.rmsArcsec < 5, `${tier} ${g}: latitude ${L.before.holdout.rmsArcsec.toFixed(1)}″ → ${L.after.holdout.rmsArcsec.toFixed(2)}″ held out`); }
+    assert.ok(Math.abs(c.latFit.amplitudes.moonLatScale - (5.145 / 4.5 - 1)) < 0.02, `the Moon's latitude scale ${c.latFit.amplitudes.moonLatScale} (the sky's 5.145° over the text's 4.5°)`);
+    assert.ok(c.score.holdout.candraLat.rmsArcsec < 1, `${tier}: the Moon's latitude ${c.score.holdout.candraLat.rmsArcsec}″ held out`);
+    assert.ok(c.nodeFit.crossingsFit > 2000 && c.nodeFit.before.rmsArcsec > 3000 && c.score.trueNode.holdout.rmsArcsec < 60, `${tier}: true node ${c.nodeFit.before.rmsArcsec} → ${c.score.trueNode.holdout.rmsArcsec}″`);
+    assert.ok(Math.abs(c.nodeFit.amplitudes.nodeTrue2SF - 1.6) < 0.1, `the principal term ${c.nodeFit.amplitudes.nodeTrue2SF} (the sky's 1.498° + 0.123° folded)`);
+    const jd = 2461041.5, g = ST.grahas(jd, { samskara: tier }), h = ST.grahas(jd, { samskara: tier, measured: false }), G = require('./ss-graha.js');
+    assert.notEqual(g.rahuTrue, g.rahu); assert.equal(h.rahuTrue, h.rahu); assert.equal(h.ketuTrue, h.ketu); assert.ok(Math.abs(((g.ketuTrue - g.rahuTrue + 360) % 360) - 180) < 1e-9, 'Ketu opposite the true Rāhu');
+    assert.notEqual(g.latitudeDeg.candra, h.latitudeDeg.candra); assert.ok(Math.abs(h.latitudeDeg.guru * 60 - G.truePlaces(jd - 588465.5 + 75.7885 / 360).jupiter.latitude) < 1e-9, 'the plain tier keeps the text\'s latitude');
+    const m = ST.measuredFromRecord(REC, ST.DEFAULT_CANDIDATES[tier]); assert.ok(m.moonLatScale !== undefined && m.nodeTrue2SF !== undefined && m.moonLatTerms && m.nodeTermsX && m.planets.guru.node && typeof m.planets.guru.latScale === 'number' && m.planets.guru.latTerms.length);
+  }
 });
 
 test('the dṛk tier\'s own true node by the crossing method: the latitude is zero at the crossings it finds, the node is the Moon\'s longitude there, it agrees with the Kerala tier\'s measured true node to the record\'s rms, and the API serves all tiers', () => {
@@ -143,37 +146,39 @@ test('the registry carries the Tantrasaṅgraha: source TS held privately (the s
   const PA = require('./parampara.js'); assert.doesNotThrow(() => PA.load({ registry: R, samskara: require('./corpus/parampara/samskara.json') }));
 });
 
-test('the generic measured terms: the Moon\'s on [D, g, g′, F] and each planet\'s on the six mean longitudes, kept by the scan, fitted through the tier; the gains are in the record and the tier reproduces them; bad terms are refused', () => {
-  const c = REC.measured.candidates['kerala+all+bija'], b = REC.measured.planets.bodies;
-  assert.ok(c.moonTermsFit && c.moonTermsFit.terms.length >= 3 && c.moonTermsFit.after.rms < 1.0 && c.moonTermsFit.after.rms < c.moonTermsFit.before.rms, `Moon terms ${c.moonTermsFit.before.rms} → ${c.moonTermsFit.after.rms}`);
-  assert.ok(c.score.after.moon.rms < 1.0 && c.score.after.el.rms < 1.2, `Moon ${c.score.after.moon.rms}, elongation ${c.score.after.el.rms}`);
-  for (const g of Object.keys(b)) { assert.ok(b[g].termsFit && b[g].after.rms <= b[g].afterNoTerms.rms + 1e-9, `${g}: terms keep the gain`); assert.deepEqual(b[g].termBasis, ['mercury', 'venus', 'sun', 'mars', 'jupiter', 'saturn']); }
-  assert.ok(b.budha.after.rms < 3.6 && b.shukra.after.rms < 3 && b.shani.after.rms < 3.6 && b.mangala.after.rms < 5 && b.guru.after.rms < 4, Object.entries(b).map(([k, v]) => `${k} ${v.after.rms.toFixed(2)}`).join(', '));
-  const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.moonTerms.length === c.moonTermsFit.terms.length && m.planets.shani.terms.length === b.shani.terms.length);
-  // the tier reproduces the record's Moon score on the record's grid with the terms
-  const M = require('./math-core.js'), KER = ST.correction('kerala'), tOf = (jd) => jd - 588465.5 + 75.7885 / 360, wrap = (x) => ((x + 540) % 360) - 180, r = [];
-  for (let i = 0; i < 1039; i += 3) { const jd = 2401141.5 + i * 97, rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala' }); r.push(wrap(g.candra + ST.ayanamshaDeg(jd, { samskara: 'kerala' }) - rows.find((x) => x.key === 'candra').longitude - ayD)); }   // the tier's own ayanāṃśa (the frame rate is in it)
-  const rms = Math.sqrt(r.reduce((x, y) => x + y * y, 0) / r.length) * 60; assert.ok(rms < 1.2, `the default tier's Moon on a third of the grid: ${rms.toFixed(2)}′`);
+test('the terms the paramparā never had (2026-10-15): each series of each tier lowered both the fit and the held-out residual; the tier carries exactly the record\'s terms; bad terms are refused', () => {
+  assert.deepEqual(ST.X_BASIS, ['D', 'g', 'gp', 'F', 'Me', 'V', 'E', 'Ma', 'J', 'Sa']);
+  for (const tier of ['parameshvara', 'kerala']) {
+    const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]], m = ST.measuredFromRecord(REC, ST.DEFAULT_CANDIDATES[tier]);
+    for (const k of ['sunTerms', 'moonTermsX', 'moonLatTerms', 'nodeTermsX']) { const f = c.termsFit[k]; assert.ok(f.terms.length > 5 && f.after.holdout.rmsArcsec < f.before.holdout.rmsArcsec / 5, `${tier} ${k}: ${f.before.holdout.rmsArcsec.toFixed(2)}″ → ${f.after.holdout.rmsArcsec.toFixed(2)}″ held out`); assert.equal(m[k].length, f.terms.length); assert.ok(f.terms.every((t) => t.k.length === 10)); }
+    assert.ok(c.termsFit.moonTermsX.after.holdout.rmsArcsec < 1, `${tier}: the Moon ${c.termsFit.moonTermsX.after.holdout.rmsArcsec}″ held out`);
+    for (const [g, b] of Object.entries(c.planetBodies)) { assert.equal(m.planets[g].geoTerms.length, b.geoTerms.length); assert.equal(m.planets[g].ratioTerms.length, (b.ratioTerms || []).length); assert.equal(m.planets[g].terms.length, (b.terms || []).length);
+      for (const f of ['terms', 'ratioTerms', 'geoTerms', 'latTerms']) assert.ok((b[f] || []).every((t) => t.k.length === 6), `${g} ${f}`); }
+  }
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { moonTerms: [{ k: [1, 0, 0], sin: 1 }] } }), /4 integers/);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { planets: { guru: { terms: [{ k: [1, 0, 0, 0, 0, 0.5], sin: 1 }] } } } }), /6 integers/);
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { moonTerms: { k: [1, 0, 0, 0] } } }), /array/);
+  assert.throws(() => ST.grahas(2451545, { samskara: 'parameshvara', measured: { sunTerms: [{ k: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], sinT: 'x' }] } }), /finite/);
 });
 
-test('out of sample (the owner\'s audit point): every measured term was kept only if it also lowered the residual on the holdout grid midway between the fit samples; the holdout rms of every body is within 1.5× its in-sample rms, and the record carries both', () => {
-  const c = REC.measured.candidates['kerala+all+bija'], b = REC.measured.planets.bodies;
-  assert.ok(c.holdout && c.holdout.after && c.moonTermsFit.holdout, 'holdout scores recorded');
-  for (const k of ['sun', 'moon', 'el', 'rahu']) assert.ok(c.holdout.after[k].rms < Math.max(1.5 * c.score.after[k].rms, c.score.after[k].rms + 0.1), `${k}: holdout ${c.holdout.after[k].rms} vs in-sample ${c.score.after[k].rms}`);
-  for (const g of Object.keys(b)) { const h = b[g].termsFit.holdout; assert.ok(h.after.rms <= h.before.rms + 1e-9, `${g}: the terms do not worsen the holdout`); assert.ok(h.after.rms < 1.5 * b[g].after.rms + 0.3, `${g}: holdout ${h.after.rms.toFixed(2)} vs in-sample ${b[g].after.rms.toFixed(2)}`); }
-  assert.ok(b.shani.termsFit.holdout.after.rms < 3.6, `Saturn out of sample ${b.shani.termsFit.holdout.after.rms.toFixed(2)}′ (it was 10′ before the holdout rule)`);
-  const V = require('./corpus/research/validate-oos.json'); assert.ok(V.tithiEnds.length === 3 && V.tithiEnds.every((t) => t.matched > 350 && t.keralaDefaultMinusDrikMinutes.rms < 3), 'tithi ends by root-finding within 3 min rms in 1880, 2026 and 2120');
-  for (const k of ['holdoutInterleaved', 'holdoutBefore', 'holdoutAfter']) { assert.ok(V[k].sun.rms < 1 && V[k].moon.rms < 1.2 && V[k].rahu.rms < 0.5, `${k}`); for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V[k][g].rms < 12, `${k} ${g} ${V[k][g].rms}`); }
+test('out of sample (the owner\'s audit point): every term was kept only if it also lowered the residual on the held-out grid; each body\'s held-out rms is within 1.25× its in-sample rms (+0.1″); the Kerala default validated on separate grids and by tithi ends', () => {
+  for (const tier of ['parameshvara', 'kerala']) {
+    const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
+    for (const [k, f] of Object.entries(c.score.fit)) assert.ok(c.score.holdout[k].rmsArcsec < 1.25 * f.rmsArcsec + 0.1, `${tier} ${k}: held out ${c.score.holdout[k].rmsArcsec.toFixed(2)}″ vs in-sample ${f.rmsArcsec.toFixed(2)}″`);
+  }
+  const V = require('./corpus/research/validate-oos.json'); assert.ok(V.tithiEnds.length === 3 && V.tithiEnds.every((t) => t.matched > 350 && t.keralaDefaultMinusDrikMinutes.rms < 1), 'tithi ends by root-finding within a minute rms in 1880, 2026 and 2120');
+  // inside the span (interleaved) every body within arcseconds; at the edges (1850-1862, 2138-2150, never fitted) the Sun and Moon stay
+  // within seconds of arc, the planets within 3′ (Saturn's great inequality is the one that grows outside the span)
+  assert.ok(V.holdoutInterleaved.sun.rms < 0.1 && V.holdoutInterleaved.moon.rms < 0.1 && V.holdoutInterleaved.el.rms < 0.05 && V.holdoutInterleaved.rahu.rms < 0.1, 'interleaved: Sun, Moon, elongation, Rāhu');
+  for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V.holdoutInterleaved[g].rms < 0.2, `interleaved ${g} ${V.holdoutInterleaved[g].rms}′`);
+  for (const k of ['holdoutBefore', 'holdoutAfter']) { assert.ok(V[k].sun.rms < 0.5 && V[k].moon.rms < 0.5 && V[k].el.rms < 0.3 && V[k].rahu.rms < 0.5, `${k}`); for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V[k][g].rms < 3, `${k} ${g} ${V[k][g].rms}′`); }
+  for (const tier of ['parameshvara', 'kerala']) { const e = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]].score.edges; assert.ok(e && e.surya.rmsArcsec < 6 && e.candra.rmsArcsec < 15 && e.guru.rmsArcsec < 30 && e.shani.rmsArcsec < 180, `${tier}: the edges ${JSON.stringify(Object.fromEntries(Object.entries(e).filter(([, v]) => v.rmsArcsec).map(([k, v]) => [k, +v.rmsArcsec.toFixed(1)])))}`); }
 });
 
 test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana places, elongation and kendras unchanged), and it stops the Kerala frame drifting against the stars', () => {
   const c = REC.measured.candidates['kerala+all+bija'], fr = c.frameRate;
   assert.ok(fr && Math.abs(fr.arcsecPerYear - 7.44) < 0.2, `frame rate ${fr && fr.arcsecPerYear}″/yr`);
-  assert.ok(Math.abs(fr.holdoutRatePerCentury - fr.ratePerCentury) < 0.002, 'the holdout grid gives the same rate');
-  assert.ok(Math.abs(fr.residualRatePerCenturyAfter.holdout) < 0.001, 'no drift left on the holdout grid');
+  assert.ok(Math.abs(fr.lineResidualArcsec.holdout - fr.lineResidualArcsec.fit) < 0.5, 'the held-out grid gives the same line');
   const m = ST.measuredFromRecord(REC, 'kerala+all+bija'); assert.ok(m.frameRate && m.frameRate.ratePerCentury === fr.ratePerCentury);
   const noFrame = Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'frameRate'));
   const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
@@ -193,22 +198,28 @@ test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana
   assert.ok(Math.abs(drift) < 0.5, `Kerala nirayaṇa Sun drift ${drift.toFixed(3)}″/yr (was −7.45″/yr before the frame rate)`);
 });
 
-test("the Sun's bīja (2026-10-15, the paramparā gave none): the default text tier's Sun sits on the own series' Sun; the bare tier and the plain text are untouched; only the Sun's sāyana moves", () => {
-  const b = REC.measured.sauraBija && REC.measured.sauraBija.parameshvara;
-  assert.ok(b && b.frame && b.sunShape, "the record carries the Sun's bīja");
-  assert.ok(b.before.fit.rmsArcmin > 20 && b.after.fit.rmsArcmin < 1 && b.after.holdout.rmsArcmin < 1, JSON.stringify({ before: b.before.fit, after: b.after }));
-  assert.ok(Math.abs(b.frame.arcsecPerYear - 8.5) < 0.3, `frame ${b.frame.arcsecPerYear}″/yr`);
-  assert.ok(REC.measured.candidates['kerala+all+bija'].frameRate.epochDeg > 0.15, "the Kerala zero is applied (on Citrā)");
+test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon and every graha as exact as the Sun, and the terms the paramparā never had): each default sits on the own series to arcseconds, out of sample too; the bare tier and the plain text are untouched", () => {
   const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
-  const avg = (y, opts) => { let s2 = 0, n = 0; for (let i = 0; i < 365; i += 7) { const jd = 2451545 + (y - 2000) * 365.25 + i; s2 += w(ST.grahas(jd, opts).surya - D.grahas(jd).surya); n++; } return s2 / n; };
-  const par = { samskara: 'parameshvara' }, bare = { samskara: 'parameshvara', measured: false };
-  const d0 = avg(1900, par), d1 = avg(2100, par);
-  assert.ok(Math.abs((d1 - d0) / 200 * 3600) < 0.5 && Math.abs(avg(2026, par)) < 0.02, `default text tier Sun: drift ${((d1 - d0) / 200 * 3600).toFixed(3)}″/yr, 2026 ${avg(2026, par).toFixed(4)}°`);
-  assert.ok(Math.abs((avg(2100, bare) - avg(1900, bare)) / 200 * 3600 + 8.5) < 0.3, "the bare tier keeps the text's −8.5″/yr");
-  assert.match(ST.label(par).label, /Sun's bīja/); assert.doesNotMatch(ST.label(bare).label, /bīja/);
-  const jd = 2461327.5, A = ST.grahas(jd, par), B = ST.grahas(jd, bare), aA = ST.ayanamshaDeg(jd, par), aB = ST.ayanamshaDeg(jd, bare);
-  for (const k of ['candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) assert.ok(Math.abs(w((A[k] + aA) - (B[k] + aB))) < 1e-9, `${k}: sāyana unchanged`);
-  assert.ok(Math.abs(w((A.surya + aA) - (B.surya + aB))) > 0.01, "the Sun's sāyana carries its manda shape");
-  const plain = ST.grahas(jd, { samskara: null }); assert.equal(ST.label({ samskara: null }).sauraBija, undefined);
-  assert.ok(Math.abs(w(plain.surya - D.grahas(jd).surya)) > 0.2, "the plain text stays the text");
+  const LIM = { surya: 5, candra: 2, mangala: 15, budha: 12, guru: 10, shukra: 12, shani: 6 };   // rms, arcseconds, on the record's holdout grid
+  for (const tier of ['parameshvara', 'kerala']) {
+    const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
+    assert.ok(c && c.isDefault && c.termsFit && c.planetBodies && c.frameRate, `${tier}: the record carries the joint candidate`);
+    for (const [k, lim] of Object.entries(LIM)) assert.ok(c.score.holdout[k].rmsArcsec < lim, `${tier} ${k}: ${c.score.holdout[k].rmsArcsec}″ on the holdout`);
+    assert.ok(c.score.holdout.candraLat.rmsArcsec < 2 && c.score.holdout.rahu.rmsArcsec < 1 && c.score.trueNode.holdout.rmsArcsec < 60, `${tier}: latitude, Rāhu, true node`);
+    assert.ok(c.ayanamshaFit && c.ayanamshaFit.after.holdout.rmsArcsec < 0.5 && c.ayanamshaFit.before.holdout.rmsArcsec > 8, `${tier}: the measured nutation ${c.ayanamshaFit.before.holdout.rmsArcsec}″ → ${c.ayanamshaFit.after.holdout.rmsArcsec}″ held out`);
+    const MC = require('./math-core.js');
+    for (const jd of [2410000.6, 2440000.2, 2465000.8]) {                                   // the sāyana frame: the tier's places + its ayanāṃśa against the own series' true equinox
+      const g = ST.grahas(jd, { samskara: tier }), A = ST.ayanamshaDeg(jd, { samskara: tier }), ayD = MC.tierAyanamsha(jd, 'drik').deg, rows = Object.fromEntries(MC.tierGrahaRows(jd, 'drik').map((x) => [x.key, x.longitude]));
+      for (const k of ['surya', 'candra']) assert.ok(Math.abs(w((g[k] + A) - (rows[k] + ayD))) * 3600 < 12, `${tier} ${k} sāyana at ${jd}: ${(w((g[k] + A) - (rows[k] + ayD)) * 3600).toFixed(2)}″`);
+    }
+    for (const jd of [2405000.3, 2430000.7, 2451545.1, 2461327.5, 2475000.9]) {          // fresh instants, in neither grid: the served tier itself
+      const g = ST.grahas(jd, { samskara: tier }), d = D.grahas(jd);
+      for (const [k, lim] of Object.entries(LIM)) assert.ok(Math.abs(w(g[k] - d[k])) * 3600 < lim * 6, `${tier} ${k} at ${jd}: ${(w(g[k] - d[k]) * 3600).toFixed(2)}″`);
+    }
+  }
+  const bare = { samskara: 'parameshvara', measured: false }, jd = 2461327.5;
+  const bareMoon = Array.from({ length: 20 }, (_, i) => { const j = 2415020.5 + i * 3650.3; return w(ST.grahas(j, bare).candra - D.grahas(j).candra); });
+  assert.ok(Math.sqrt(bareMoon.reduce((x, y) => x + y * y, 0) / 20) > 0.5, 'the bare tier stays the saṃskāra alone (its Moon about a degree off)');
+  assert.match(ST.label({ samskara: 'parameshvara' }).label, /joint measurement/); assert.doesNotMatch(ST.label(bare).label, /measure/);
+  assert.ok(Math.abs(w(ST.grahas(jd, { samskara: null }).surya - D.grahas(jd).surya)) > 0.2, 'the plain text stays the text');
 });

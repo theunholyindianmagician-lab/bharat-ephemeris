@@ -10,7 +10,7 @@ const stat = (a) => ({ n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.len
 const KER = ST.correction('kerala');
 function residuals(jds, opts) {
   const r = { sun: [], moon: [], el: [], rahu: [], mangala: [], budha: [], guru: [], shukra: [], shani: [], moonLat: [] };
-  for (const jd of jds) { const rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', ...opts }), ayK = KER.ayanamshaAt(tOf(jd)), R = Object.fromEntries(rows.map((x) => [x.key, x]));
+  for (const jd of jds) { const rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', ...opts }), ayK = ST.ayanamshaDeg(jd, { samskara: 'kerala', ...opts })   /* the tier's own ayanāṃśa, its measured frame onto Citrā in it */, R = Object.fromEntries(rows.map((x) => [x.key, x]));
     r.sun.push(wrap(g.surya + ayK - R.surya.longitude - ayD) * 60); r.moon.push(wrap(g.candra + ayK - R.candra.longitude - ayD) * 60); r.el.push(wrap((g.candra - g.surya) - (R.candra.longitude - R.surya.longitude)) * 60);
     r.rahu.push(wrap(g.rahu + ayK - R.rahu.longitude - ayD) * 60); r.moonLat.push((g.latitudeDeg.candra - R.candra.latitudeDeg) * 60);
     for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) r[k].push(wrap(g[k] - R[k].longitude) * 60); }

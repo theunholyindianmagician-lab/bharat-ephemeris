@@ -27,10 +27,10 @@
   "ss-graha.js": "04e8aada697e9ab17eff64e8ea0a2e158e884a883e7fc279d280c4df6c0859c0",
   "ss-ahargana.js": "c9905976e4653f2ea3b65d4474d47edf918b3e8068cb15a7d235dd2c96224cbf",
   "scripts/calendar-100k.cjs": "ba08975ea30c52b413001c1309de6b2e07138d1e7517c8c1d122c4ffb3326d30",
-  "ss-tier.js": "f4c4473be5b4677dbfa2258081ca402209c5e4f25d30806478a5ce6eb5a3132b",
+  "ss-tier.js": "b8a4e1346a2f09e252d8e34fb9535123ccb69b691759a2977bc925948f3eb383",
   "parampara.js": "a4f14a8601197904cbadb43abe2a668b33b1c149196cf94f36eed1e822d39300",
-  "corpus/parampara/samskara.json": "05bf268e8117a087f42754bd60fa736351240178b2148d9d1f7e477ccbe3365d",
-  "corpus/parampara/registry.json": "373e41e577817bbc567299d4040239fcb9855b7cb94d6ed40d895d45c780a6ed"
+  "corpus/parampara/samskara.json": "349f95d85dd908d44909498dd338e6a16e235195eb86342f25333dfead36155b",
+  "corpus/parampara/registry.json": "b7f5242b23b8f45f1ce1f8de17b52889b3c9b6ed6d4765b6ef2cfe8d01eb3f85"
  },
  "node": "v22.23.0",
  "sine": "madhava",
@@ -44,22 +44,22 @@
  },
  "years": 99997,
  "months": 1236845,
- "adhika": 37972,
- "kshaya": 1091,
+ "adhika": 37959,
+ "kshaya": 1078,
  "adhikaMinusKshaya": 36881,
  "expectedByTextRate": 36881.671,
  "years13": 36881,
- "finalAdhikaCaitra": 2786,
+ "finalAdhikaCaitra": 2769,
  "monthLengthDays": {
-  "min": 29.288797,
-  "max": 29.82667
+  "min": 29.270895,
+  "max": 29.834526
  },
  "sankrantiIntervalDays": {
-  "min": 29.429888,
-  "max": 31.472488
+  "min": 29.429555,
+  "max": 31.472218
  },
- "minMarginMinutes": 0.022,
- "samvatsaraSkips": 2337,
+ "minMarginMinutes": 0.007,
+ "samvatsaraSkips": 2338,
  "samvatsaraSkipsMeaning": "Kali years holding two mean-Jupiter sign changes, so one saṃvatsara name is current at no year start",
  "yearStartRule": "nija Caitra new moon (the amānta month holding the Meṣa saṅkrānti); an adhika Caitra closes the previous year [unverified convention: no local text says which Caitra opens the year]",
  "failures": 0,
@@ -68,823 +68,823 @@
    "kaliFrom": -46897,
    "kaliTo": -46001,
    "file": "kali_-46897_-46001.ndjson.gz",
-   "sha256": "fa7eed398a8286095eacc4a91c723e59ea3e66e8a904e3912a2d061513e954bf",
+   "sha256": "c2c08168ed4aeb7da4bf5847f60d6745b6561cf44e77f71514112380497d9a43",
    "lines": 897
   },
   {
    "kaliFrom": -46000,
    "kaliTo": -45001,
    "file": "kali_-46000_-45001.ndjson.gz",
-   "sha256": "c8e4b0662be6e3d96ebaf92ef87194a8390749f05305ccd2bf14c5983f9f9a34",
+   "sha256": "d8c65909841342041f875460e114cdc9239f85eb87b3a91fefc3777a5cb07c8a",
    "lines": 1000
   },
   {
    "kaliFrom": -45000,
    "kaliTo": -44001,
    "file": "kali_-45000_-44001.ndjson.gz",
-   "sha256": "1aad96d7c0cad8da4b45f2ad33ab62a02219c5c7706565223f3c21028fd5905f",
+   "sha256": "536545cbb8491fbd3d630d73780611981282b8e0e7517305c8bde8e3eccd6be6",
    "lines": 1000
   },
   {
    "kaliFrom": -44000,
    "kaliTo": -43001,
    "file": "kali_-44000_-43001.ndjson.gz",
-   "sha256": "dd5688bcb8ff8c68b6e0d3df0ba752a049c8a04d22c8c1c27a32062c628a816f",
+   "sha256": "dd79c57b3446d51a477ea4d8e764cf2a067c1a1c0f86c3aa12dfdac329223c29",
    "lines": 1000
   },
   {
    "kaliFrom": -43000,
    "kaliTo": -42001,
    "file": "kali_-43000_-42001.ndjson.gz",
-   "sha256": "84b84e90e2bad52af1ffb7dc2ab9c07df5c44f4cba7adea4fd233af5a89590d5",
+   "sha256": "a790a4a602bc2201164aede32a0ed1f4e4bf5093e712f10aaec3781aa38ea290",
    "lines": 1000
   },
   {
    "kaliFrom": -42000,
    "kaliTo": -41001,
    "file": "kali_-42000_-41001.ndjson.gz",
-   "sha256": "891247222183977d63ffd571cd5d631999e936cd11faa4dce48e01b80db4740b",
+   "sha256": "1d6ea4276197f5c4af7aad97d145dc3033b9392dbdd40ca3dc907ecb1878a747",
    "lines": 1000
   },
   {
    "kaliFrom": -41000,
    "kaliTo": -40001,
    "file": "kali_-41000_-40001.ndjson.gz",
-   "sha256": "48d3a6d3affc8046d33baf4ba991b535df1b9b51e2e25bfc16319823a1d30004",
+   "sha256": "f238c7278b82249d55c91b98852206d7db18871a0b3837698d1de88d445182bb",
    "lines": 1000
   },
   {
    "kaliFrom": -40000,
    "kaliTo": -39001,
    "file": "kali_-40000_-39001.ndjson.gz",
-   "sha256": "24ff0fbb788c22b95f8312117c3240bad0be14441449973132b335dc2ad5d1e0",
+   "sha256": "679e8869a64f3105d79ad5b16e5dcd9938159679399230f183703a214a30fcc6",
    "lines": 1000
   },
   {
    "kaliFrom": -39000,
    "kaliTo": -38001,
    "file": "kali_-39000_-38001.ndjson.gz",
-   "sha256": "e7d7f3bd5aa94dc206a6e6fbaf4076a1a86f39c1c41240fa6c774f89a6a135cd",
+   "sha256": "5a986285678224045bfa3ad544f9920b13ade2beb6558d9c43f154cdade72e72",
    "lines": 1000
   },
   {
    "kaliFrom": -38000,
    "kaliTo": -37001,
    "file": "kali_-38000_-37001.ndjson.gz",
-   "sha256": "32fcaa2508ac12668b807865345b3e085b22ebf9e80504f7a4ce5907d9091cb4",
+   "sha256": "4a758a3c6f5a8e78bf716b91a86579336066ac119a4612b25c4fffae391b8598",
    "lines": 1000
   },
   {
    "kaliFrom": -37000,
    "kaliTo": -36001,
    "file": "kali_-37000_-36001.ndjson.gz",
-   "sha256": "8d9184c7741a0ce6c49b8f7b0f9a65db594ab83793cd9a6f3d8b6f95726d9859",
+   "sha256": "bd1ac214d3f32048d936763607c263a075b1bf36f787a09fb898256e8fe39c2b",
    "lines": 1000
   },
   {
    "kaliFrom": -36000,
    "kaliTo": -35001,
    "file": "kali_-36000_-35001.ndjson.gz",
-   "sha256": "b6eafeaebbd97b55bb229cf3fdf82ae3c7cea1f43ce62dccb3a51a3c66d5bb80",
+   "sha256": "9e879ec1260b7624dfe9d9800778fe91a410f21f56dd513bca866b255cac1333",
    "lines": 1000
   },
   {
    "kaliFrom": -35000,
    "kaliTo": -34001,
    "file": "kali_-35000_-34001.ndjson.gz",
-   "sha256": "262674c84afe25ac31171845eafdd851374a5e800af79d6207e729c6e9d0384d",
+   "sha256": "e19e3792dc34de50fadd51441e116c59375f2a1c59b94b15229eb48862acd4a3",
    "lines": 1000
   },
   {
    "kaliFrom": -34000,
    "kaliTo": -33001,
    "file": "kali_-34000_-33001.ndjson.gz",
-   "sha256": "cc2625a4ace2caa07c8adcd9b1fb7216d9cac624aa4ad0cccf9db861c94b034f",
+   "sha256": "25624fa33e0d548ddd592af165ccaadbf70fa12d9966e01c616e4fdff7899eb9",
    "lines": 1000
   },
   {
    "kaliFrom": -33000,
    "kaliTo": -32001,
    "file": "kali_-33000_-32001.ndjson.gz",
-   "sha256": "4f88bd8e103dd2528d1766d5cd5e423fe6bad85652edccbec5d120bc0747848d",
+   "sha256": "a32bb31d9c4bd1098f0a0d784169c3a1db1103bbd4323a0b56c0c023849d720c",
    "lines": 1000
   },
   {
    "kaliFrom": -32000,
    "kaliTo": -31001,
    "file": "kali_-32000_-31001.ndjson.gz",
-   "sha256": "9ea18976b70f675a9391b13fa2565489f75fd972bc1048edc3d6949486a4fee5",
+   "sha256": "62a511585a31c8d3693f20c14e0e5991c57a36ebe0e4df81e36fb9325b08fe7e",
    "lines": 1000
   },
   {
    "kaliFrom": -31000,
    "kaliTo": -30001,
    "file": "kali_-31000_-30001.ndjson.gz",
-   "sha256": "72a0feba2388188556be155707a528a4f49e07a2eb99dd25dfa0d6bc6e0419f6",
+   "sha256": "be008ab0cd21f19f1bdda1ac90787e1d361bbba337ff40715dfc10ca3c89aec6",
    "lines": 1000
   },
   {
    "kaliFrom": -30000,
    "kaliTo": -29001,
    "file": "kali_-30000_-29001.ndjson.gz",
-   "sha256": "4d8930caafe99e572b83be0f24fc78b3dd70770bd17f4dea413cee6583ad413b",
+   "sha256": "ff858e07e3e793950e32ed532c67509e36cd5e315ccf0f4e1c8c83acbde8b4fc",
    "lines": 1000
   },
   {
    "kaliFrom": -29000,
    "kaliTo": -28001,
    "file": "kali_-29000_-28001.ndjson.gz",
-   "sha256": "83b99155eeb58650900f5911f4bf151cffd10ced3ea88f3afef10f2e6c73e39e",
+   "sha256": "760c0de1e3b96e0a98e0567fac6c0dbba429b5de85e82938c699e4d0a8a50318",
    "lines": 1000
   },
   {
    "kaliFrom": -28000,
    "kaliTo": -27001,
    "file": "kali_-28000_-27001.ndjson.gz",
-   "sha256": "2fda2d8f6fcd565950167135b2348182ff96f1b676dbf714fe30e77ee15cd6b7",
+   "sha256": "b904972baad3cbcd035ae27baa608f394d762ad4cd4b24268e850bbec7bfb8a1",
    "lines": 1000
   },
   {
    "kaliFrom": -27000,
    "kaliTo": -26001,
    "file": "kali_-27000_-26001.ndjson.gz",
-   "sha256": "64855418402e3170f5be6b741f66a1e6d97d791e925747e05cfa58cc6508ab6c",
+   "sha256": "d9b49b9cf7af2c930058be306a6c260ce0886cd38e879392064c7b1442620578",
    "lines": 1000
   },
   {
    "kaliFrom": -26000,
    "kaliTo": -25001,
    "file": "kali_-26000_-25001.ndjson.gz",
-   "sha256": "641ed47568e33c624fc7cf2fc59f4ab799bfeb1cbd01c44411c56eb1f2a5a20c",
+   "sha256": "57b0a4c38a0e3bb07ac46a5f8768c0598f27c46d60e5752cbdee4ce3eb69b68e",
    "lines": 1000
   },
   {
    "kaliFrom": -25000,
    "kaliTo": -24001,
    "file": "kali_-25000_-24001.ndjson.gz",
-   "sha256": "31c725b1ff604c93d6d5eaa5ab480b6fb74528066af979a402b6bff4078bfbc9",
+   "sha256": "5d5fcd4ee82f4bf1b393b188e84b6e8ea76f2d3ee1963050ea1f4a87bcd7167a",
    "lines": 1000
   },
   {
    "kaliFrom": -24000,
    "kaliTo": -23001,
    "file": "kali_-24000_-23001.ndjson.gz",
-   "sha256": "c926aff570a8b6b09f5dd50f9b34f05ca51662dada1081bba7e3e096f51f6193",
+   "sha256": "e92b4f075d75154f0935657c23152b091721a41cef88cb3f67fde346211347b8",
    "lines": 1000
   },
   {
    "kaliFrom": -23000,
    "kaliTo": -22001,
    "file": "kali_-23000_-22001.ndjson.gz",
-   "sha256": "e591127dba440b9644f54743fb5d054472ab21d1b16a207ffa7e45da9630db17",
+   "sha256": "d3089306790d68cabbfe7259d70e1b2683990ac9aeff5ef796c1682827a4ba3b",
    "lines": 1000
   },
   {
    "kaliFrom": -22000,
    "kaliTo": -21001,
    "file": "kali_-22000_-21001.ndjson.gz",
-   "sha256": "4f4d89e28c8be8d6aaf01a0997420fc346ffbdb01503b59597fdc715e53c1c4c",
+   "sha256": "a113a511af6ceb87b04042ac6b56abdb72a55a1a2ebb542033fdf801c8422caa",
    "lines": 1000
   },
   {
    "kaliFrom": -21000,
    "kaliTo": -20001,
    "file": "kali_-21000_-20001.ndjson.gz",
-   "sha256": "c93e3adaf5e681397d507ecd1510fdf456c070cd68117ced12ca0fcb0d5b8b05",
+   "sha256": "a7f5043d2083eaa6c63cae3a9da3576d35264ab0deffbc88bf25e2eebb8c56b2",
    "lines": 1000
   },
   {
    "kaliFrom": -20000,
    "kaliTo": -19001,
    "file": "kali_-20000_-19001.ndjson.gz",
-   "sha256": "9ab27f12533080a231bfba17c930cbf6852eabb5d07cc2cf851b4cce86174666",
+   "sha256": "dcf6f6917b28baab4f7451038acc282189da002dac78a0f6076708f1d275bcff",
    "lines": 1000
   },
   {
    "kaliFrom": -19000,
    "kaliTo": -18001,
    "file": "kali_-19000_-18001.ndjson.gz",
-   "sha256": "c8bf6f41f8e0b69e192c29c830362d07401b021f41040fa594639d0bdba5310b",
+   "sha256": "03af3afd0e37556b4d9cf599a424580e230ebf825307bfa5c79fc0cfcff2323b",
    "lines": 1000
   },
   {
    "kaliFrom": -18000,
    "kaliTo": -17001,
    "file": "kali_-18000_-17001.ndjson.gz",
-   "sha256": "f2bb3d6e9a15b83a66ab4fb411137909488b9e41dc35a0291c42ac3a0d32a0b2",
+   "sha256": "d5d6444592ac5e3eca7f52e303f3f4a4b0493c8a902e62edf6dbb0c1eb1a70fb",
    "lines": 1000
   },
   {
    "kaliFrom": -17000,
    "kaliTo": -16001,
    "file": "kali_-17000_-16001.ndjson.gz",
-   "sha256": "1e55652c017cca617bc734150f6e6d01e1b491318270c3820865aa755e8d67a8",
+   "sha256": "724d8efe035b8339d03d1d5ef7fb1b9c04459428109a09a234e721c6fe9c2edb",
    "lines": 1000
   },
   {
    "kaliFrom": -16000,
    "kaliTo": -15001,
    "file": "kali_-16000_-15001.ndjson.gz",
-   "sha256": "ed2eb44e237620480bfc98eb577d7246b21e980db37270c37210714906d6c52c",
+   "sha256": "4fe701787050290b5f035896a96a74a496f40bd195f5f365b541ec4be9050b2c",
    "lines": 1000
   },
   {
    "kaliFrom": -15000,
    "kaliTo": -14001,
    "file": "kali_-15000_-14001.ndjson.gz",
-   "sha256": "1a9e64f4b21b018244d09bfb7d084c71a95eeea6d05f6f25b126e1e6981aad05",
+   "sha256": "259f21b17c53421adaa06885896dffdbd17a919037afc49cde8b645530a1a6af",
    "lines": 1000
   },
   {
    "kaliFrom": -14000,
    "kaliTo": -13001,
    "file": "kali_-14000_-13001.ndjson.gz",
-   "sha256": "e3f7032d189c63ea29dc2da74fee93e99378ce577bb870bd5e3d32fb5aeb7ded",
+   "sha256": "c449212b148aad7df949b9c6827940c24762ac4be9b0eea6c1238f148a3157ee",
    "lines": 1000
   },
   {
    "kaliFrom": -13000,
    "kaliTo": -12001,
    "file": "kali_-13000_-12001.ndjson.gz",
-   "sha256": "05804f586c2d82e9a8edace37909a4b2857e511a7d953237e58e678286836763",
+   "sha256": "78ee3f1ed23e333f8fbb88b91a9c53211a8a2afcfee1ffd7e53bc9ff5ff91a92",
    "lines": 1000
   },
   {
    "kaliFrom": -12000,
    "kaliTo": -11001,
    "file": "kali_-12000_-11001.ndjson.gz",
-   "sha256": "644919396e3585bf05537ae423edbd1da59dff052712d61c4ac678d8a5ce64f2",
+   "sha256": "c12ae129b6bdc66559b1583196875168e094227670cef914e81169a2a41d64a7",
    "lines": 1000
   },
   {
    "kaliFrom": -11000,
    "kaliTo": -10001,
    "file": "kali_-11000_-10001.ndjson.gz",
-   "sha256": "22eb4ce43fa3ccc996817f1137eba3e245331bf82b37bb5d646c08d616b6dc57",
+   "sha256": "5eda4d71a48d9f2c90d68a83ff6abadc38cb7edcc5be888e9b611a5ebae9d9d7",
    "lines": 1000
   },
   {
    "kaliFrom": -10000,
    "kaliTo": -9001,
    "file": "kali_-10000_-9001.ndjson.gz",
-   "sha256": "2701cfbced03dbe05935caca1e6bdf07652c26cf3e80ef632a69cbf19d0643f0",
+   "sha256": "67fc4cd65db0c5ca8ab7ae5cd9f0fc7a1c7d18ed386dc19fd31dba268890fb01",
    "lines": 1000
   },
   {
    "kaliFrom": -9000,
    "kaliTo": -8001,
    "file": "kali_-9000_-8001.ndjson.gz",
-   "sha256": "d5ed6c8ba0b76e1a94bca16721a7f14030207e97b128ed4a0ac2b716840a7b51",
+   "sha256": "507f92500b5df6b083f38606587b764fd1af558ad03ebb52cc6d90aa575b3f3a",
    "lines": 1000
   },
   {
    "kaliFrom": -8000,
    "kaliTo": -7001,
    "file": "kali_-8000_-7001.ndjson.gz",
-   "sha256": "2bba2b5eca46c71268b42216da5b906d15aa63f7f0a8d6f0d5c78766a6cc8865",
+   "sha256": "9e45c3837afb7a071dd5cd2962e815049d80de8ec46779c1e215652197ef4ba5",
    "lines": 1000
   },
   {
    "kaliFrom": -7000,
    "kaliTo": -6001,
    "file": "kali_-7000_-6001.ndjson.gz",
-   "sha256": "465abd571fe2bdedacd3e18c23bc2fc1866044b6f95c923082abd40c06afce34",
+   "sha256": "0a16a6d3ccda31073ea1ef8e3b09707feb292b602201368b251b8967d13bb204",
    "lines": 1000
   },
   {
    "kaliFrom": -6000,
    "kaliTo": -5001,
    "file": "kali_-6000_-5001.ndjson.gz",
-   "sha256": "b12ff7936e8d5698a3146f0e8ade6103115d93e7b770dee3b245e27743c51a8d",
+   "sha256": "e3b2bcab115a75e94c385fbfd0fe181fc6527c216b8a4055939227e431aaba3a",
    "lines": 1000
   },
   {
    "kaliFrom": -5000,
    "kaliTo": -4001,
    "file": "kali_-5000_-4001.ndjson.gz",
-   "sha256": "58ef51dd761056ab35f735c7fb25ddc6a7e70398757c8b94833c3adde0521551",
+   "sha256": "b9fcac7cd5f5659cbb5088fee47e0168112a2b26c77013d1bc241b0512280b6c",
    "lines": 1000
   },
   {
    "kaliFrom": -4000,
    "kaliTo": -3001,
    "file": "kali_-4000_-3001.ndjson.gz",
-   "sha256": "6ca44b1d4e1b309b975d800c04a52ab80146a57e26046afbbd28ce251d069953",
+   "sha256": "05503729d896f1985cef7e4db4ed0e0b1b6114879bb638d55aba9bd3e329244d",
    "lines": 1000
   },
   {
    "kaliFrom": -3000,
    "kaliTo": -2001,
    "file": "kali_-3000_-2001.ndjson.gz",
-   "sha256": "8f071c689693fd89ac1479acf044eb9912398b7df4332d243de90f2587d1e1bc",
+   "sha256": "16da8ca9c1aa85e41c5ab3641c27decca7cd4260492b99b7e322376f5bb5f6bb",
    "lines": 1000
   },
   {
    "kaliFrom": -2000,
    "kaliTo": -1001,
    "file": "kali_-2000_-1001.ndjson.gz",
-   "sha256": "043f8ab1027ac9d1ed9c6e87fab789f05a058d0db02fc7f4dbced03015a56123",
+   "sha256": "d969f9852ed75239a0b28555b71648d619d578f3ae414811c4f8071251a505f2",
    "lines": 1000
   },
   {
    "kaliFrom": -1000,
    "kaliTo": -1,
    "file": "kali_-1000_-1.ndjson.gz",
-   "sha256": "8f61a97e693bb6b39912e5451547f20202004b23cddb78708d9cb6a071a774f0",
+   "sha256": "27f2d8ffe0d5ac2a3eb65ca0ef60491d0545916d798d3531345057edde6c1451",
    "lines": 1000
   },
   {
    "kaliFrom": 0,
    "kaliTo": 999,
    "file": "kali_0_999.ndjson.gz",
-   "sha256": "be038586d029a0922996ff4bfe4ae7d08c790199d807c5cd18782f2d44d6efbf",
+   "sha256": "9d301fc31c1786213523912e60d63f2a1690cb1f9fa94b86c4dc5587e7d3f079",
    "lines": 1000
   },
   {
    "kaliFrom": 1000,
    "kaliTo": 1999,
    "file": "kali_1000_1999.ndjson.gz",
-   "sha256": "d3ada0fa6b4508abc02d4a88493006c4378399cb4f6e400922be9b697cf9747a",
+   "sha256": "f4c3c02bcb4693b54198666e99ee4af66d0691d46d81fe7f701c2a8d07af2018",
    "lines": 1000
   },
   {
    "kaliFrom": 2000,
    "kaliTo": 2999,
    "file": "kali_2000_2999.ndjson.gz",
-   "sha256": "75cdd64d18adc5ba6a66ecaa38cd35cf8b959e4e935babadb4d0d11a3cbd70a6",
+   "sha256": "fddaa18b8ae336dccf389e15ca7223c7df226dd3147416fb6b8fe2bb0180b424",
    "lines": 1000
   },
   {
    "kaliFrom": 3000,
    "kaliTo": 3999,
    "file": "kali_3000_3999.ndjson.gz",
-   "sha256": "1e3cd8cea062f2c59ca18a1d4fa131329a1d9cbb1cb89655ba62aa67d0084fe6",
+   "sha256": "c6f9ff228a65b13e54ffa7458be3cd8afdec8576b59a1909f2d16fd0c797f94a",
    "lines": 1000
   },
   {
    "kaliFrom": 4000,
    "kaliTo": 4999,
    "file": "kali_4000_4999.ndjson.gz",
-   "sha256": "90d7da1f4124ac048e5de70ef01afa5a5f0ae9a327f7a14afc5a2ec8838cb705",
+   "sha256": "46639baae5d83fe27696fd2e32ba51241f722c1ed43ce978edd0e81b6634f1f3",
    "lines": 1000
   },
   {
    "kaliFrom": 5000,
    "kaliTo": 5999,
    "file": "kali_5000_5999.ndjson.gz",
-   "sha256": "8dcaa45842d689d1cb2df7e896b64bf71ea69a4fbe0b51a6bc0191bddc37906c",
+   "sha256": "455d47cc3ea7ae9a29b0894e6a39afc3013e48ac205e299c258bf30284739e4f",
    "lines": 1000
   },
   {
    "kaliFrom": 6000,
    "kaliTo": 6999,
    "file": "kali_6000_6999.ndjson.gz",
-   "sha256": "4c4bc31d383f949c262d8153e699d6c53a37b09b3af5beaf8f0adce755ea25dd",
+   "sha256": "ca470da865150d3b86dba16ac650520679e5db147fe062f7958436fa0101507a",
    "lines": 1000
   },
   {
    "kaliFrom": 7000,
    "kaliTo": 7999,
    "file": "kali_7000_7999.ndjson.gz",
-   "sha256": "8a3ba2fa047dacd1c68d446d5e02a66ac9736f07bdfabca0b41dcc1137421c9d",
+   "sha256": "fd0d2b0c59a6f4ec80b54690cf7edfbfc73b860df1289fe966dc078cef72b668",
    "lines": 1000
   },
   {
    "kaliFrom": 8000,
    "kaliTo": 8999,
    "file": "kali_8000_8999.ndjson.gz",
-   "sha256": "de50f5affaf940c2b1875d5c53a6a772a195bec43a5acf4a6c1af4d94828ae58",
+   "sha256": "7ba9e107da0b3cc7428884424b09155f77d8efdb6f3cb52cfeb89dc8b5ec556a",
    "lines": 1000
   },
   {
    "kaliFrom": 9000,
    "kaliTo": 9999,
    "file": "kali_9000_9999.ndjson.gz",
-   "sha256": "51b116773554827c3c63029d85c4c87e9b1ab5ea159f2b2d606a6d6877556e00",
+   "sha256": "f40153f2f27b28b737a7e6088dac7d756f29329782b099beee41c5f8a02caf72",
    "lines": 1000
   },
   {
    "kaliFrom": 10000,
    "kaliTo": 10999,
    "file": "kali_10000_10999.ndjson.gz",
-   "sha256": "6bace2665df96c4ee2ad70a9ede8c39fac75cd78ea94002f1b0c86dae2eb9503",
+   "sha256": "a4574eed8e064418b1e02a7a7887ec6606ce79db4d56623eb022c9bef6826650",
    "lines": 1000
   },
   {
    "kaliFrom": 11000,
    "kaliTo": 11999,
    "file": "kali_11000_11999.ndjson.gz",
-   "sha256": "bd55fa430db23220e78de5d2560ad9c7a5d22ce29e7669e76100394b5ce06f05",
+   "sha256": "1c15b6a6025d0e6baf6847e76ce67307a2abf111efef61ea29eb4e9b4aa965c6",
    "lines": 1000
   },
   {
    "kaliFrom": 12000,
    "kaliTo": 12999,
    "file": "kali_12000_12999.ndjson.gz",
-   "sha256": "957003e2472d934fa401fd2254555cbe67967f184c9bed3acfd0ff952272850c",
+   "sha256": "3640f3e47c8e185e78fabdbfec3e84ba1f0decf26312bbfe8962c5f34d2ac793",
    "lines": 1000
   },
   {
    "kaliFrom": 13000,
    "kaliTo": 13999,
    "file": "kali_13000_13999.ndjson.gz",
-   "sha256": "d4ffaaa767d981c870c3568646db7d5f6877cda1b34f0aed593228a7df8cdb01",
+   "sha256": "1e79b201e846ac7dfa06275943bdc2be831a2873ad54b2c07f902919b358f7ab",
    "lines": 1000
   },
   {
    "kaliFrom": 14000,
    "kaliTo": 14999,
    "file": "kali_14000_14999.ndjson.gz",
-   "sha256": "32376b84e2078d2222eccb793d3661ae85dc07e175d745cecadfac43a88d8ae8",
+   "sha256": "b13933a6cf64661db0cb1f35eaa4db8b48c6a945f58e0813523c1c47ccb04f83",
    "lines": 1000
   },
   {
    "kaliFrom": 15000,
    "kaliTo": 15999,
    "file": "kali_15000_15999.ndjson.gz",
-   "sha256": "235f8187f56bb7a4114f9bbe0d3f2d32d3a18dfc93918da62f755625eb356226",
+   "sha256": "3e613d8a098429b1d4e8ab350b2dcff7084c913a3a9f5d7ba53085b8fbe7aed8",
    "lines": 1000
   },
   {
    "kaliFrom": 16000,
    "kaliTo": 16999,
    "file": "kali_16000_16999.ndjson.gz",
-   "sha256": "5eff8a29ee3e8a8341a43efd6c30cc80d74a10b15bf375168558be043e9de70c",
+   "sha256": "fd62711aa07cf4aaf2c14e0e9227830b46067e348587185b38b5de67743fa807",
    "lines": 1000
   },
   {
    "kaliFrom": 17000,
    "kaliTo": 17999,
    "file": "kali_17000_17999.ndjson.gz",
-   "sha256": "90fb5da5a7a1fc378e22ca409b64267bd31fb33009ee0387b154273f1213551c",
+   "sha256": "5edd22c841b6f344b324352042705eb19ad160b853ac5c587dc9e7ff5b7d88b9",
    "lines": 1000
   },
   {
    "kaliFrom": 18000,
    "kaliTo": 18999,
    "file": "kali_18000_18999.ndjson.gz",
-   "sha256": "cb7e26ce95fa051f376fbf9b9342502602a5cbc8c0b2c128a7c30516dcaab510",
+   "sha256": "04da6e9fec89160e7b510527f8d085940f989152a4f515553de9da59fa7b8592",
    "lines": 1000
   },
   {
    "kaliFrom": 19000,
    "kaliTo": 19999,
    "file": "kali_19000_19999.ndjson.gz",
-   "sha256": "44fded5622a0ecfb5d803ffce36cf188e5f9127ae186cd77a1cba5388c98099b",
+   "sha256": "4fa9840a785e4d736e8217e71b7479a33e2ef7cd4e4f80f3c4f9b28d63a2ca62",
    "lines": 1000
   },
   {
    "kaliFrom": 20000,
    "kaliTo": 20999,
    "file": "kali_20000_20999.ndjson.gz",
-   "sha256": "4b056e29c67e286d0fe469faaf2577a2bcb2fbcec475a31ea93219c76f8b7d74",
+   "sha256": "b2bf3a1bc6c047911bdb6f4d26b17f59791a3d6d61a4b11ba13ff96b1e513e8d",
    "lines": 1000
   },
   {
    "kaliFrom": 21000,
    "kaliTo": 21999,
    "file": "kali_21000_21999.ndjson.gz",
-   "sha256": "1d55401e140c074e052dc0df5c46d755c4b2c04f249e91c6cd20d58499eb3067",
+   "sha256": "399164d0a5c632e0fd33dd373381dd893cfe01a7777bcfd5351fa28ee8816d4c",
    "lines": 1000
   },
   {
    "kaliFrom": 22000,
    "kaliTo": 22999,
    "file": "kali_22000_22999.ndjson.gz",
-   "sha256": "84c4f99723df98e50589b92fb711f1a8b855061736942dd48aaf4ec4849f184c",
+   "sha256": "2155599a7e24821c4d26dd966800a83fc7b3a5dba7d4a1f33cdbbc9823dcc760",
    "lines": 1000
   },
   {
    "kaliFrom": 23000,
    "kaliTo": 23999,
    "file": "kali_23000_23999.ndjson.gz",
-   "sha256": "c0d587917dcdc112fad6fca93df16a5ebffbb9cc8c75465af89798caf7b1cafa",
+   "sha256": "5a8c17f11b3b4bdfda4b7006ec0fee4c88410f163e9a7cb763963d6310813b4c",
    "lines": 1000
   },
   {
    "kaliFrom": 24000,
    "kaliTo": 24999,
    "file": "kali_24000_24999.ndjson.gz",
-   "sha256": "9d9b7170e6384782af9c6237f36493dca37a953b46d14cd5d98fb63f8670692d",
+   "sha256": "13fed4f26d2b28f993ce6c3307da2eedfb858bdfc5e0ec017f41669ce70cabb2",
    "lines": 1000
   },
   {
    "kaliFrom": 25000,
    "kaliTo": 25999,
    "file": "kali_25000_25999.ndjson.gz",
-   "sha256": "5ac8817bac9f19138295b560b57fc3361ef981f13b2cdee90a9e9683664a7f94",
+   "sha256": "7be68a6fb18edbac5b184f50716e1e8cae303eb39d78d391464844f80d6d2c21",
    "lines": 1000
   },
   {
    "kaliFrom": 26000,
    "kaliTo": 26999,
    "file": "kali_26000_26999.ndjson.gz",
-   "sha256": "0851914e9dc184d8faec73c94d8ca23c94d4313d5bc61e189e33c712001f57d2",
+   "sha256": "9bf42e839eee0a2688d37aa76ae1f272caec8f629b63c4605e0015590cf4832b",
    "lines": 1000
   },
   {
    "kaliFrom": 27000,
    "kaliTo": 27999,
    "file": "kali_27000_27999.ndjson.gz",
-   "sha256": "d1d76515b6a20916f25d101430c966ff00437f69a0c5e38c81af040095b5ccb2",
+   "sha256": "ba61cbc36c8a2e1be4f847c05ec4969b2b28ea79350cc2abcaa7e4ed05429b3d",
    "lines": 1000
   },
   {
    "kaliFrom": 28000,
    "kaliTo": 28999,
    "file": "kali_28000_28999.ndjson.gz",
-   "sha256": "820dae2ccab4c5d6cde49ae59b02496d45a074670e4e23c27b10c1dec526e2a0",
+   "sha256": "6a38b3270a77f776b03019ce6bafe32ef2d0154463c07016a1141171075936e9",
    "lines": 1000
   },
   {
    "kaliFrom": 29000,
    "kaliTo": 29999,
    "file": "kali_29000_29999.ndjson.gz",
-   "sha256": "0379dc9ca1b7086eb634c200a53608dda38a903d1ff8df871b3af60cdbe9fef1",
+   "sha256": "80fa302a0624bafa89b8dbc42f8647f90c9663256306ecd8737a84cf42ea86fb",
    "lines": 1000
   },
   {
    "kaliFrom": 30000,
    "kaliTo": 30999,
    "file": "kali_30000_30999.ndjson.gz",
-   "sha256": "7b1cebdaed9ab0aa0945498747d2a71829778d3ff33dfc55d9561102194aa029",
+   "sha256": "01b398ba7bf4ae1d288575a4c191ce8ce55966ab178d5cafd4fd45dc3ee49099",
    "lines": 1000
   },
   {
    "kaliFrom": 31000,
    "kaliTo": 31999,
    "file": "kali_31000_31999.ndjson.gz",
-   "sha256": "c611a6927a3dcf09a817f42c6f7e643d5aab36da7fbf9f3ccaf764685bcbef77",
+   "sha256": "27681908c3563956e31d5ba28e1e2cf8fc8cd35e70f5ae5aab6a667b08979396",
    "lines": 1000
   },
   {
    "kaliFrom": 32000,
    "kaliTo": 32999,
    "file": "kali_32000_32999.ndjson.gz",
-   "sha256": "67db0434a343f30308876e0d0658ff59c4e95cf7dfe8ad54daa5c4bbd5a55398",
+   "sha256": "3b57c7c0da6b3355e4921f012fb7133ce9718b4cd285a159b5412bdacd5668ae",
    "lines": 1000
   },
   {
    "kaliFrom": 33000,
    "kaliTo": 33999,
    "file": "kali_33000_33999.ndjson.gz",
-   "sha256": "3cde1b6e30993dfe03a3e10cc8753e28ec48f3c9edae8f33931554183282ad75",
+   "sha256": "a56dc16d9c87344725b093ba23c0a83cd567f3e615995e932f36c600fea7ea87",
    "lines": 1000
   },
   {
    "kaliFrom": 34000,
    "kaliTo": 34999,
    "file": "kali_34000_34999.ndjson.gz",
-   "sha256": "01a7c0421e150a4fc4362a598338e869584f17d2400ad0ab8eaea54c23681f3c",
+   "sha256": "66704b67dc3140adebc12277bdeb4f4064f06c477397e1aee239db33b039b141",
    "lines": 1000
   },
   {
    "kaliFrom": 35000,
    "kaliTo": 35999,
    "file": "kali_35000_35999.ndjson.gz",
-   "sha256": "cee43e6de72eb75321338087afd73c5c79a0102e1862fce9183016b7a5cff225",
+   "sha256": "02a6199da401119fa28a256c640f19abd144b1787f27d3e42a6ea57d7050f265",
    "lines": 1000
   },
   {
    "kaliFrom": 36000,
    "kaliTo": 36999,
    "file": "kali_36000_36999.ndjson.gz",
-   "sha256": "c4d6efab3b29583cefdd899ce9428452c127586ea0911ae7b805a2847f2cd59c",
+   "sha256": "54eb08fb9b9d191c2e14ffa1210a57145cc9ed7b21304a9ed4673238f76fa3b3",
    "lines": 1000
   },
   {
    "kaliFrom": 37000,
    "kaliTo": 37999,
    "file": "kali_37000_37999.ndjson.gz",
-   "sha256": "39ae4e934331a314e85ceae9e2a2b6f01d6242b0ee733db893c6679a6436bb05",
+   "sha256": "ad7e1a546d0229c1c8f3d2b1e75d38b5393d8a5147792736cd3d4246d7be714a",
    "lines": 1000
   },
   {
    "kaliFrom": 38000,
    "kaliTo": 38999,
    "file": "kali_38000_38999.ndjson.gz",
-   "sha256": "0a303e7e3344e43d771ca24b812d8a3afe0893875c842ca05592fb1c2af85f97",
+   "sha256": "51ce81b4ffcc69383c01c4b17fd3ce3596433c92511b6b231ab04a75b281caa2",
    "lines": 1000
   },
   {
    "kaliFrom": 39000,
    "kaliTo": 39999,
    "file": "kali_39000_39999.ndjson.gz",
-   "sha256": "35b813d8aa99bfc1e2d77755c638a6862260cd60d1e1014c1a06e1fb47327fad",
+   "sha256": "f6bac82649c77655d0c946e90f841c6cabea60c5a0cb307be4e10bf3dfa59e5f",
    "lines": 1000
   },
   {
    "kaliFrom": 40000,
    "kaliTo": 40999,
    "file": "kali_40000_40999.ndjson.gz",
-   "sha256": "5db409c21be16640c20cda4fc0a564bf97d7697f38ace9fb80f92c2b6055daa0",
+   "sha256": "9dcd2c0c2945646585f1f7f10d5d13b299b775cf33c3debdacb64aea09838529",
    "lines": 1000
   },
   {
    "kaliFrom": 41000,
    "kaliTo": 41999,
    "file": "kali_41000_41999.ndjson.gz",
-   "sha256": "24bb994dc54d0a95c354e898c4155287ff83703c31deb264b5ee188d64ba4f45",
+   "sha256": "a5e15d0d27c23c65a6697a849b38aa36fbae05f9041af1819b1dd96e826348ef",
    "lines": 1000
   },
   {
    "kaliFrom": 42000,
    "kaliTo": 42999,
    "file": "kali_42000_42999.ndjson.gz",
-   "sha256": "7eb6d29708e23c5d18ffdbd5345756b02552258f58fc2898412f05e596f7031c",
+   "sha256": "17a963555f8481e4539e287dd3446137198e6acc9621807ce5a35f420b23f08d",
    "lines": 1000
   },
   {
    "kaliFrom": 43000,
    "kaliTo": 43999,
    "file": "kali_43000_43999.ndjson.gz",
-   "sha256": "6a964b117e54b61bcb929c22aded09605fd6b5dc50ced5c0611c4617c1d5c9ab",
+   "sha256": "4c35a60c601e1b9bbe6301473e613bd64688ea02d1a50e39116dbf0fe7800d6e",
    "lines": 1000
   },
   {
    "kaliFrom": 44000,
    "kaliTo": 44999,
    "file": "kali_44000_44999.ndjson.gz",
-   "sha256": "d570f686e76db6ade7836098e82a134805c553f3bd6993a992d8767d5a044dc8",
+   "sha256": "7e75d26a3e1f72dc443aef26e141ba2500c112dbbba75a7d2d1b60b16ffc8ca8",
    "lines": 1000
   },
   {
    "kaliFrom": 45000,
    "kaliTo": 45999,
    "file": "kali_45000_45999.ndjson.gz",
-   "sha256": "05f77fffbf10c76d39ce6d7b07482ee0f23ac2bbffea3b6af8f8a7649316bd22",
+   "sha256": "fdd0e5ed110d7bce83227df112597547246bef6ab4edcae52cb89b9a2076f198",
    "lines": 1000
   },
   {
    "kaliFrom": 46000,
    "kaliTo": 46999,
    "file": "kali_46000_46999.ndjson.gz",
-   "sha256": "443a25ba8d0c9617151121d131979cf9eadedded6d063fd9ed4425e33539ab59",
+   "sha256": "e0c195543dc72e79f8af3da71d358f6df8c984f6b20e9b27e93ed2c6c6381549",
    "lines": 1000
   },
   {
    "kaliFrom": 47000,
    "kaliTo": 47999,
    "file": "kali_47000_47999.ndjson.gz",
-   "sha256": "38ef63d6f8e5922dfb8de496e64621e20d026d5a342677dee829d79495219e59",
+   "sha256": "05108f14eae81599ce21968586ea897db9f837ce10b199d21e1a289307a1ad30",
    "lines": 1000
   },
   {
    "kaliFrom": 48000,
    "kaliTo": 48999,
    "file": "kali_48000_48999.ndjson.gz",
-   "sha256": "030aa830f9389bb58c08100eb66a3b3c4d70080fb0de8f3c2d963dfdc3f958e3",
+   "sha256": "b305edc1e54e8a42547e160f40ac144da05d7efaf5a0bdd1810d049ec15958e7",
    "lines": 1000
   },
   {
    "kaliFrom": 49000,
    "kaliTo": 49999,
    "file": "kali_49000_49999.ndjson.gz",
-   "sha256": "e811e82ff05c33cda48d89d902fa8712804a90d7e7275c364f05efb7ba8d8558",
+   "sha256": "5f2d09242cbf1ba99f62ed78b1800fe73b8201c4b3f3d32ac576c174c01348ac",
    "lines": 1000
   },
   {
    "kaliFrom": 50000,
    "kaliTo": 50999,
    "file": "kali_50000_50999.ndjson.gz",
-   "sha256": "1f2dc6db7365e94ee37cc09ebc790e480a069342b70214bc6a54077471b6a733",
+   "sha256": "48f0fb7213f3fa262e3cf5d99254bba9b73ff4e333feba9541ff90554c23fc35",
    "lines": 1000
   },
   {
    "kaliFrom": 51000,
    "kaliTo": 51999,
    "file": "kali_51000_51999.ndjson.gz",
-   "sha256": "0e1c0624c8afeeb580d957e476df91641975b7f2d1473505c4897fb710fcb6c5",
+   "sha256": "0fca77d9b6763f82cf8f061cc27b6b09fd539d53ac18f914ba51766a752b5bbe",
    "lines": 1000
   },
   {
    "kaliFrom": 52000,
    "kaliTo": 52999,
    "file": "kali_52000_52999.ndjson.gz",
-   "sha256": "fb022aec9b4fd3b4d289da6b64b5b5303279c21404a257602c7440987433fd61",
+   "sha256": "a3de8af48a21f34acc24f67e1ba4c4eebcafe34da501d8be8f938e8f96d5c549",
    "lines": 1000
   },
   {
    "kaliFrom": 53000,
    "kaliTo": 53099,
    "file": "kali_53000_53099.ndjson.gz",
-   "sha256": "b52f9858510a39adbf4c3a5a5aeff71abee5796c229cb4316c62eeb21902480e",
+   "sha256": "25c6fd46accb42f4c3bffab0ffca6713e43e82b8276647b702ec12b5da53a02e",
    "lines": 100
   }
  ],
  "sampleHashes": {
-  "0": "adaf9b62063458297aec455e350bf55102935c22e55bf61d1624c307f068bde7",
-  "101": "137340b57c537248ee8e7f1ca64d16036b31afa5e0caac59c5da0846af4b0824",
-  "1101": "da77e888a3b05badbc9d6b3808a6b22d4248c8ef52b62893bf02989c2388db7d",
-  "2101": "b58de0a17b39a4eed5bcd13638a30168faf549b21091c5c62957c42c2cfc4912",
-  "3101": "d2cea67eb17bc07f014adf3c0e079afd4d125f92698576b487e60e5e2c3734a3",
-  "4101": "68f4443024fa724c041d1efed8d1af3eb6c078661628bbcc2208529dfdc28a86",
-  "4683": "39f2b3a5e7bfafd0b463b31670fd832d6e1978b4127a119e17ff7c835dafadab",
-  "5101": "4f55619de5099e43abe3512b7a9109161337b3d7551bb785b2b3f111ff7e9db3",
-  "5127": "a77de2442352425c7c0a65b81e0d6c1a7ecfc46c73dcfc59833d0316d40cba04",
-  "5129": "ee46dbeaffeaa5b37297d4a736ed86453180640f8ae83af8d0440ca5c0876aef",
-  "6101": "4b9dcd7e2bb4dcdecd33e46b27694db9b0e2e1d839352e06170f212fc8a4a12f",
-  "7101": "98da34528e8d0b04eafa4c4fde63ae1eed272234c4fe85b711a188143b9bf28e",
-  "8101": "a44d406c23e9d1d895d7607b5f29e39838f39e40e9db3d5b64660e15e00e272e",
-  "9101": "3d9e531a3968fbdcd1f794249cfe089c621e19d1b982cd3cd5b07854fbf5e4c8",
-  "10100": "6261265960c69cc1a0ecc949c5d6b8093a2f26e9ae3da2df5c358ae1508f1c3a",
-  "11100": "d84a4cc82ed8049dbeec987325d19d0743558c919965cf2a1eaa655923fb0ae0",
-  "12100": "73877e33b4b6e0d1003efbd4d624f5f87edab9df2368f1d763283329b573db80",
-  "13100": "20d84facebc7c613c79c7a523c0e7a3f32ebccba3be7142ec3b04925dd57d7fe",
-  "14100": "ef8c50eb94e16d481be3eecbe7a398b48e25f6f50448ded20c2a0a02d353484b",
-  "15100": "2ffcf7320a3859866fc8ad3e0b2a0d1d35908445fdf4dda3b325f22c275e032a",
-  "16100": "49817f15e7fbc65c1a5110c23815dda29b37e9ed8ad7d1c8dcaa5ed8553efa0d",
-  "17100": "0e9d1a4dfded4db459edea1c97f46ea1e767e9b2f0046f21913b6eab885b1ac2",
-  "18100": "a5470ea78e8e581a5c3f7dfd795aef231ee5eaf78f50d3be4281fc517d3adae4",
-  "19100": "a78b4d682c616a7a32ea694ff2f4719710a53dd048fd7ae3618a5e1e981c9499",
-  "20100": "50edb3c19fe182ce10ef9c77adfc0063d5e75bb5480ae666d8df2993e6713645",
-  "21100": "89bdcf9dfbba9c99c0d48eb69ba80b9431e55591137b7bd525fb9565fa1944f3",
-  "22100": "f5aa49f86499c2420c4c41cda6486d7ac0d837397fd2676b2c253964966759e6",
-  "22966": "11de46ca3352c4eccefd7769d4e254e6cade1305e2687f8287e7beb9757c3f61",
-  "23100": "6daaa0d3c65c7e392180f4861b15ccbf77004773daa1ab8bb929a6040b8619a9",
-  "24100": "6b50a32cded3921d415b517173f6884632fe7bce73b6fbc7ec56ed88ce71c2ec",
-  "25100": "87ab7bbf6ef1ff477628a5050cde9c5bf3042a97ba8addd66969b9e4a9a9806c",
-  "26100": "49bbf2372d238f539ea9a4bd1e8c3695dd3ca0c9fa9694f21e02b104bc30558a",
-  "27100": "94628f52979fde51da6779039d50623c39d7603196e866b333f1798698c49412",
-  "28100": "2ea3f94e89b45a50a562d2897bd1a04310c4bc529cd407e32cac6075209254be",
-  "29100": "99ce899bdc1d30cddf624d12e978b438edc325d7ddc2830704d9a339278fb811",
-  "30100": "6221fa60ce0cfcd79f007df27ddb1acba648e36678a3ae64607891dbfca8e405",
-  "31100": "5ee7d05299de7e1635b4d413d66e0fa1579c3929e61bcf985be86a2b711d6911",
-  "32100": "caa75a9ffd4c9b9d1d9ec53a4ee4fffab91d413d4bc35838210c70fd82f76845",
-  "33099": "0da8ac55ea332af632dac145d99705bcadcbe245065e069200441dd112982d5e",
-  "34099": "84a038280f0bb95f8e7bfc5ec4006f08ef2b1570756e77559efbf29183e9da63",
-  "35099": "48d1dd9de43a3edc80f2470f18d32b35fac0a46fb33c896348a71b3726f7b71b",
-  "36099": "3d3863825caa7e363af4a38b34e13d60ac086a6f76f02b6dc3625aff9bebb8f8",
-  "37099": "58607e8a8168398914542e009c8106e308d41d53556f2d274c994db289cbda25",
-  "38099": "746590c71c37426c1ad1e0c71d78ae2a615e3135d6f45f895d02cddb79753fa3",
-  "39099": "b6fd4e1bab5916944e23f21573aef60c869ba7bb193ad628c9e2b359bc0f7f92",
-  "40099": "9a1ad0071058184d673ef347b949d61c29759ed42c6c910f4a6a45dc9b4e3744",
-  "41099": "ffade03fee359dc4397465c707cf015c4745d4120b7f4084ce4be371f7a0d331",
-  "42099": "3a2db54ac4818463f2c5f92bdd1b2c7b4c542635bdb7d68cefec69079b6d4920",
-  "43099": "9bd7adeff16ed39b60cbea6923455b1338ba5edeb4a8ffa4213789bcc0e590b4",
-  "44099": "ca03704d459bba83d6b297163cd04976c30ef55fabb2187b6d9fcc6b03cf3d09",
-  "45099": "d051c6b47d4270f384acc810409f187bdb5a2b0b1572926cd05ed1570fd4aa55",
-  "46099": "3efaad9d55ea827fac5940446c5c0ad86f335516b4b4fc39220da2c7d7c83b17",
-  "47099": "9797c5d0d3b5d1c5a7c0bcf6215e42973bb946fca804caa4a27e374ba414a64c",
-  "48099": "88d0be94f417a0cc3bf4553ebb45477d20bed8c65c0d6ea5e050800ef2013cab",
-  "49099": "fb1ea6a3d8b1a8bdd8da896e7ce29c416c51ff6e3fc38d42aad58dfd507d81f8",
-  "50099": "dc0170db717600bdc6c45ac06029faf5a769c0de03539106e86dc8e384b74428",
-  "51099": "c7e61c68981725ea23de5d6944ae9aa091a10d60a38dddf6592a84851dfef02d",
-  "52099": "7397b10ce9e11c90e8222b98b578269fb16169dd77aa07f73dd08956edc04fd2",
-  "53099": "0d83acfe1369be8abf6b158ca1397ac78fd0d453d627f18e0035955cbab4b5aa",
-  "-46897": "ef24c378e063cbf35601b6672633e73d9dfe65a644f1478b5dcfeab921a1e752",
-  "-45897": "1179ff6c98a9c089a957f03e2506b8dadaaedabda13ad7146d3623e5938cff8a",
-  "-44897": "5469437bfd3ae04c2d2f8387429cac90b1293bf10618ad3ab9d5822ef2160943",
-  "-43897": "aca2f4efdaa76fe3a034ac8c7d39fc77ed5ff2c32d00e45a9751e791c082b9a8",
-  "-42897": "1a93aad283112ba2120d7216da5f76b1ef2333f4fed90d11bf8ba5c1fa81ed70",
-  "-41897": "fe7e38ce926da6911750db1327c7898de1cd7a72695a0532f04878549f0f5918",
-  "-40897": "2bc5e11d25b5d49ac3fd37e78a1a312e5a1fb56cca9179f76dbd3369e89ae7dc",
-  "-39897": "903b1303cb599d4e67438e2dff4ed2e8a66d76ecb0a1a1d7685fb948c707d701",
-  "-38897": "72c6175399e2fdab1888b9027b3a6ffe124edfbbe46322d66abfb367ff446658",
-  "-37897": "e4117bedaff157898e97f91258652ad7c1f9a684cb1f7269fc4c968d3c139706",
-  "-36897": "95f00ecbed10a3af8c7c0cdce59e69d1e109efb453c315c70f7d1d73c2c52983",
-  "-35897": "9206573c01e42f9400b817eb2431283acea3567139c42b1851a25a50eff84f42",
-  "-34898": "8a3a6bd48cb97fc63acbc351184e38bdf2a85eda67df932119965cddbdbd5fa6",
-  "-33898": "d5ebd66eaffa7f1899c0b536385adcf4a0fba354ab4e49518a6db6343a0999c9",
-  "-32898": "bf5a25bbe97a16e2f83ecde731ed6e8421fae3cedf151aa440a75e9943283298",
-  "-31898": "77cbd5859e26b2f13e765bb436b434a3a329133e9630c44cfbf7c751bb7238ed",
-  "-30898": "238796616b50dcff4d994771b275380d171dcc57f13214f55968f3ab6701e818",
-  "-29898": "d9afdcffeeeb3b2f5abc057feff3ebd53ffc32b9f483d045e21ed51db16db87e",
-  "-28898": "be680ed91f1ee8805e6e819df8ed62a162fc52e39df36ecdde7d2076fd9a05cf",
-  "-27898": "d9f8639e91632fd3b00726a1516530ddb1ccdb5dc7e049ddc768017b60f1e4c5",
-  "-26898": "f8fa85289af5cfcfcd61826726bc76bc2c79fb9bcd2781d24d953fb990cf38e7",
-  "-25898": "cdcbf5c52c5758a608ed8d7aa3a874332f71cec5d0d2dd6c3c8f88418fab9f58",
-  "-24898": "92e07f089b411784af6b48c57bffe740c17336de68ff1f1aa60149d887e9cd8c",
-  "-23898": "746e21a5084b2c7f09be1bcfe36ce90f12b5acb6a332c22366e8999127d5a867",
-  "-22966": "4996b0eab488fa19bb8a04e277039817b0c2ad0ee7ec80ff73b48ec0af9f308a",
-  "-22898": "a0322b6bc6a1fe4f36f3c56aea5501fea4a7726a275ecca445aa07d43da267af",
-  "-21898": "aea492d669a397cb9df887e1526a36ae5a566c804361368e69dd1e2473362141",
-  "-20898": "3385744186761b23e5af937a50ab93d0bb1af961d71ddcd3edc5ee3005095f67",
-  "-19898": "831661f81c3463a173689242a1f492f0e8d8aa9c3fac6e8eb0e93a324fcf77a0",
-  "-18898": "92b0ba50363f14afc77f71a1ec3de812beae610b64a1b5e0b5dea7ad1a499c81",
-  "-17898": "320c7da71dd447e2163e5dcf9c1a0e9ee4c731d5db48195bc9dfa8bea214c980",
-  "-16898": "bc5ac930e0d4738bb3024688179df2f32ac3bdcef6ec59993b298d2f14c9c413",
-  "-15898": "80264b4e50d1786fffcfb7c98a24705adce1bff779eb6199ad75b8169462e47d",
-  "-14898": "0de34a9aee6a28eef0d64b32a499f6246b613712ee3e75056b557e9f7235a458",
-  "-13898": "aeb001f2d6cfb3e8a85d9f0408979ce63be46e8f06764f885b8f054eea077ac9",
-  "-12898": "27552d7d9e53dbc95fab0d63d9afe78764c4a5b0538a9e1fda124ff3c3b90d0c",
-  "-11899": "cd13b010ee6f8e0befec2210a077500d87521f856922509949cd7cd7a9e2410a",
-  "-10899": "3179c5e9cef69a6a53a839883f6fe64d1dfcf8a02e093712d3f427d89cf84de3",
-  "-9899": "57d0353566f4afcf1823eac827e0393bc0b884a51863414fb265d600cedb090f",
-  "-8899": "a7f12c3a564e9255a2639085b7bd7eca244e51d048675b7e574e664cefbb4d75",
-  "-7899": "666c4e71feb50b602c52ece0dd7c4e47a7fd831b9bcb8c2def44f15bdb23378e",
-  "-6899": "0be6d764225298ab26058b294ec0a6e81a49eb7b0c469b76bb9ffa619b49c1b0",
-  "-5899": "b6ec65aaf1f908543ffcf7eab7f49b775528982b58151b36eb51d5af2c528054",
-  "-4899": "a754184b0d49a32cee17db31813c863ddf32d8067d81eaf5c31d0fc1fc5bdd36",
-  "-3899": "ca9d2c54a942d889f85a1d25f188fed3016d0278cc32b7bef30d4fa2897e5cb9",
-  "-2899": "8b6269aff0bb73d1847543ef1227dd61b4212b98e05faf407c3cfede7f356725",
-  "-1899": "8e943ac89df9fdd6a1630c830efb325af30769f647bfd1dbfe639a23f344ca9f",
-  "-1612": "9e60c6f91d281163eec5af44bb5e6044473d489be3d177a9ec5114e409969b76",
-  "-1611": "05dae17b630442711ecb39222d5bed2d3916c3782427a4f2798c76c561f2cd61",
-  "-899": "ecd61c558e1bff91c660a0f770d9ab6c8ca64a1ac8cb6fc8de749910331402b5"
+  "0": "078a68d7b9604fa90039306c7a889af4c2262120aecfa916389325352a833624",
+  "101": "acfae8fe8875cbc35f425f542e777a37b36c4009f6382cbb043b17b4e3c9c2a1",
+  "1101": "7b98bd2eda454a41b278bd31a99a973d5d6f656d15b51ca61e3d1687ad165ce5",
+  "2101": "eb8b4dc029e8fcbb35f36a31b0cddd14afd49a8308bb75a72f4810155ff457a0",
+  "3101": "323fe581f3c129921aeff6ca31968f88a9b6b81a82cd1b032379943f91962565",
+  "4101": "3e0cce00695729d2f2438a6687ff8109ea806784614573cd4b2adc8dc36f11e5",
+  "4683": "83a67866210134f5ed4da51fc7057dbed8e40659dd55fbb3d83d036439f77e66",
+  "5101": "dbe749d3783955f89f72ee20c5bd3067344513334228de6900a7848b3cd658e4",
+  "5127": "c5f72bbaaeb02fde3220210dd05f10a487593df351737da6a578f08e447ad1c9",
+  "5129": "57767585e20a91de285386c48bb18082fb9da61ae8d5d1f0e0be176deffe0d1d",
+  "6101": "12d9c81ddcab333637ebce758cbe1e6c5418fda6f19fede80bbde5324f093c05",
+  "7101": "09aeea08700d14fbfe57209c6d01ac7ee62e17a9288032c01c689c4c8b18999b",
+  "8101": "b016ba179e62724c8565321c44427412df167d6414e2d2ba3b97dd022926c55a",
+  "9101": "879adf5191452c4fe95cdbb13a428a3a86b0b9e627af2a826f6ad4e6c2fcb5d2",
+  "10100": "047c201af89ffced4dbf736fb98c0066a282442aea2ed6f3d5a2f4990778698c",
+  "11100": "7006e957be077b399f95528c23632eab234754573c503b508adbf2f6b4e08621",
+  "12100": "cd0f2af238cf5e6f1622d437675b60b4a9399c9fc04381b867047ad3e348e4b7",
+  "13100": "c0e74c6c5b43d3740d742bd51074e07d88e1a5cd1233d57274fa5cc3e159dcb3",
+  "14100": "259461ba8a408c246703f001b3391b24e55e38b43929c2acfa7420c307d1e0ef",
+  "15100": "0b3855625ebcda48435cbf16d203b9acabc6013e21c7aecac0a37fb23d9e1f4a",
+  "16100": "68ada5fb388f17e2e90546e18b3cf66357557eb7b8de888b5e908950fcbd7c26",
+  "17100": "a92c0f682fa964b582bf95aff34b2b6d325876d7ee51445d7f4ca0c1dc82c01d",
+  "18100": "6ef597c7462212f63e3b9f10176d2b4aa2670eab431527bb9c47c4fb29496ff5",
+  "19100": "2ce3220b94a8a6dab75a2c5001818e3236032b5405a2411c8adc2a34afffba8a",
+  "20100": "0dadaf2bad0a6219db7cbb6d7ecd69812a7922f5139ead3a4ccae95eefb04644",
+  "21100": "9048e24710197ffeb89d04fd0464773602eb1c5addf653f92cbb051df8d1160d",
+  "22100": "208d42d3299f3bd43ac9354c3e03d19bf043929a2efee7aa9b6a52e76360fc61",
+  "22966": "f2282ea8cb6a538d699043d02754d429208f1648a578f777cc028e5216bf49cf",
+  "23100": "54b5e6f518595ffd21d17a08effe5c103fbb048a88f1f3b92a93a6e5f8babb16",
+  "24100": "59fb383398867254470d841b4aa3e797eea06f52b07a27d2eee0a658b2ad62ed",
+  "25100": "355c1a50837f9e3dc8b6de9ad80daf7046e95da728513ef750c08b5deea41c47",
+  "26100": "3ee83487643a3458119e0fc3944197729393c6629c5f61b0879003c48bd2888a",
+  "27100": "03776e9035c1e60aafdb921d57d22804af26bc2bb3a62ee86abed3f9efd2c252",
+  "28100": "a734995fa18a4d84911baf6c34fdb7de7a992053ca88631fa4edfe515f251dba",
+  "29100": "6520d88dedf8bbc4b20b3e96d03096709baa894e519bb5573ddb3a460c0ecad4",
+  "30100": "5378fe9dbe87b6b0a9a7157288270fd52ad844707bfd51527268a1b03ddd805e",
+  "31100": "c3eb8cc236970da60f751808d1f0dc72117b069169696bce5dda75c8e957f1a8",
+  "32100": "d2697ad1fc56731b4bf93a0a390b3b1b089d982792dcf173dc40c22cbf8960ee",
+  "33099": "0238d49bc5921a14468f01b22caaaba682330f0ff060456beb46e5a681a2938a",
+  "34099": "b1718dff488716d22c8cdabaae52d84a94d77e69b2c32cd80812b51307f00f78",
+  "35099": "164f26a455683913f6363ba9b8c1bef763e03a94faaf0f84fa4a56c341cb4e51",
+  "36099": "cdbc52877932d07d5e9babc2753cfbcbb6e91f0f6466bfd7fb3b44f2d6d343bb",
+  "37099": "14aefb1275261b29e33ff5b123db512de8857b71004b9976c5eadc4a1ed0975f",
+  "38099": "1f448006226043e60d363a9c909523efc84c26776a0cebec824f6e47025930c2",
+  "39099": "ec7f43d6169211c721061864cfe351fe5eaf0c55304822d69504cdaf87c32fb4",
+  "40099": "90f59d9936eafdaec0722418ea40e2d10f6018e72aab4477142dda9f26747230",
+  "41099": "8df3738063cf341bf882806060e898980f20bf3b0e2e6c696c438684a2915d73",
+  "42099": "e48a938ba474f908ecbb85c58411728915af02f9bace5d793fd6ce770b96d820",
+  "43099": "1837d20bac4529adcdd9125c4909478f11486be6a0875e5852a6a9d224ef9d06",
+  "44099": "f0bb4a8080925bf0b8dd11132d1c4caa6c0ef06712573b866bad61ae833f7bee",
+  "45099": "20c6044ce4773760c184319fb78f770fb28e41f92ccbcf9b5f64c2efe2941113",
+  "46099": "eb268fccc636148ac3c487935dd2a903200f02b5483a69e425d63a893b3a5e97",
+  "47099": "1d1a259ec6da6a32d6124a7e28fe776bf2d0d288eda415a215ce40b00a9bd1ba",
+  "48099": "527fea6459de81fa1ede4dc4da01a98b26d33320f57beb16c9fdc960ec15ad72",
+  "49099": "53e3be2e90ba24d30e8bdc5c061ea0ec955b8b31bb2840c07fdcf7a5087e6d01",
+  "50099": "f95490a0fc31256dc3258f0e0f341457c2e49dfb5650d413ed5bf41ff3f0d31c",
+  "51099": "86cf3a6fe4ce504774815e37d706af23ce66e89467680dbc5d5f341e210ac203",
+  "52099": "f904755060aa26c067975342012b79454d9e2495752fbd0da9d5773103145e4f",
+  "53099": "999ea2040aa5606343481e5cd57668990d1836c21100537f8a779e724b0d7592",
+  "-46897": "7dba698b711c1aa4dd8e1328762b02680051f26ed0247cb2cb8b0208d5f70027",
+  "-45897": "26c9f7f61245baa7c40a6c53582869e697039944bbc69d6e5ee9d7a51d64e5c9",
+  "-44897": "df7fd6e426cb3f7d60aedd38b04e0afc42a92324dd6bcd0fdeeded0dc5047919",
+  "-43897": "71d9cf427b17eab051ed59bab1b5badf8b22d41c8d2f86c467fe9923a5729517",
+  "-42897": "54199cbff1b965c4f3ae1005332732fa6ce134edb25bf381209ba66d461b0fad",
+  "-41897": "eed889a9ff8e8b55a60fe5c732c3f7d95cc957a896e671873e0ecf189ed57654",
+  "-40897": "19fdd830ae9a269eeba40da8937c7e7fa771369a810735de18459823ad5d5c67",
+  "-39897": "fe52ae5f00185fc08d86ded1d7aaacfb24e83aa75d5240850b5701ae101147e0",
+  "-38897": "5f89f7a78973aa90ca732a996cb55d2677ceb0b307e2293cdcb79dbee8289ecd",
+  "-37897": "2d698028ead4caa317baf5f4de746a6ff9526ab2a37e8505f5353fa5191a3173",
+  "-36897": "ec587eca9c22eba7378a265d6564e38a8c9c3b09636b28230a69f033d3502ce8",
+  "-35897": "00e032030d6e1de4c0e05b4b0281ddcd3c4e3ac19e1e21876ded135ae8698745",
+  "-34898": "9ebb675675045637da6d0c6ffcbc2c9f61d3c83007d346a83807258144d5ee60",
+  "-33898": "69fe108da8f6615b9f1027d152172e8eae040e30a82d3ce567d7e640fbafa19a",
+  "-32898": "5df915c3df95f1977dd57fbd3a21bf68347c306e85489054dfa75dd29b912636",
+  "-31898": "24cd198ed995306c6df9f42b076485a234b72c38502a63485fec11fae5eac13e",
+  "-30898": "c58cd97025186ed6d1ad5b23074666286898dbf948098a08be9b17800f495b67",
+  "-29898": "fc7c3fe5f60257b20d42860c9ed1c4fd09fd77e7f433a41c8f78cef71a5f8eeb",
+  "-28898": "d56f864e7b1ab1d85dbc23a07cadb5cca986be4a41104b3bf945d3eb08e1a99d",
+  "-27898": "a379b1526947e7f0c8d0b790ad1f69a0ff49036bbeeab3ea266aaf1ee80c5dc0",
+  "-26898": "d6a88dfb9a837c3ae47ef69a0e0fd9b7f458d60fcb3ce3599fcf3e7cbe9ec521",
+  "-25898": "f1276ce952af21625e5a69c62ea352abed281567be8c0b1fec0f86b919ad8c0f",
+  "-24898": "8455fbb8a62e6527d8ec4000fba01394a6abae86a2de48fa6ab9a1ac109f4ffd",
+  "-23898": "5241689860a772b4ebefdacb111d8291544d414569fcc99d31b7b761add9b12d",
+  "-22966": "f59e10b6069bbcb64b040a4f78c0c80de2eb7ce5e3b27aaf20bb45e80a9d4a9d",
+  "-22898": "f7d3c7fd15a52fa3e1e4ce7d76d318b3b7a078b28087628a07571e3858d2bd74",
+  "-21898": "d6db017c7d2a78008b7e2a04a6879b62c5ca3347c4751cf2b8dc6561b374e5d7",
+  "-20898": "9d12ba6d0a02d86fe4064aa57ceca4989a051b13d7788adda027d6f788034599",
+  "-19898": "4d09da1d6bb634e77283aa986acdbbc0a37142865f79d1cd6f668136b47e0d6b",
+  "-18898": "0b10790a5b293fcaa691f66007f23c76bbc5705f579a35cbf67965159a5ed955",
+  "-17898": "f98c73b3efbf3da12a04a664ce86485a9b67862666e4273cd4e7cf62fde3401c",
+  "-16898": "63fad3388c2f6886dacccbce882a2f5e87da4a45c81ed8347c3bf25001893dfb",
+  "-15898": "e68a20577601cd6436e26f21f7e2aa9da4fb1ca9b474c53cfbac95fb5e2256e2",
+  "-14898": "ddc8550d25b8bd204567c685034075d5c9d0d83a8db27487a1de09aa0db6f8ff",
+  "-13898": "c92303edb30173705d3f2e5a07aa1beb300fa9d056526b3a4028f18dadeac2a3",
+  "-12898": "deb95623fb75a96153519200e13ac8c9c0affb2b613959938997760181b88d00",
+  "-11899": "a46972cf22241808c697d20b2a686c08956a9774b4ae7f600a86cde9d77c5042",
+  "-10899": "f75f36e60c7460883ab7195fec2a5b725c2ea018fe25c6bbd3c877ecc5188f15",
+  "-9899": "b8243a622c81fd8accc5b8a2f624c8bb4183ba37ea8c577778159d153ec82bcc",
+  "-8899": "43b9321d26cb7acd8b2d5514080f2bd3b53ad489aec7f573209464e6821b4b9d",
+  "-7899": "aba8ab2368d5cbdaf8fe93a59a5c446b163814dafdd1235d6c6607b75a9877f0",
+  "-6899": "fa9e49776795e73409467a7b0d039e76277c0429ee59cbde33fe69b8d065adb5",
+  "-5899": "76ffffbba23474fd8a57eb7eed9c1283a5f12e8eb4a4e96d673eeb41eaaec556",
+  "-4899": "6c51e015949ffa25ec50ed67b056474af5e374f42ed78ecd72e1f1568effa4f7",
+  "-3899": "0b0c80b194460893eb24aea1f6f3e2f3f48fea0edbfe848a3540eabb62a50de9",
+  "-2899": "81b5109ac3a9ac71739990d501875c2619f5559c3ce6da37fd9300fbbb156257",
+  "-1899": "1d95a4af8412b33c8de8bedf93c548a6c586cf02bb1da3f8461f4f5600956d83",
+  "-1612": "22bfd6f22450392d3a16c6af9445bc57bd83cd54f3e3bea69871cd177c4cc503",
+  "-1611": "0969278543eef0e4b698284dcd8704fc6a9fa5f94987f6cb54098079c127277d",
+  "-899": "42aa4c395b4b43ff2889873a1f06789a306a4d7fecf8439f4437ad5fb382d7fc"
  },
  "hashOf": "sha256 of the uncompressed UTF-8 text: a shard is its year lines joined by \\n with a final \\n; a sample is one year line without the \\n",
- "runtimeSeconds": 172.3,
- "workers": 12,
- "msPerYearPerWorker": 20.68
+ "runtimeSeconds": 1288.1,
+ "workers": 8,
+ "msPerYearPerWorker": 103.05
 }

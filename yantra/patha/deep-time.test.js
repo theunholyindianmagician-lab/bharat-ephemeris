@@ -139,7 +139,7 @@ for (const TIER of TIERS) {
   });
 }
 
-test("the two tiers differ as the record says: the saṃskāra's Moon is behind the text's, so its new moons come later by the shift over the elongation rate (the bare saṃskāra; the default's Sun's bīja moves the saṅkrāntis by design)", { timeout: 180000 }, () => {
+test("the two tiers differ as the record says: the saṃskāra's Moon is behind the text's, so its new moons come later by the shift over the elongation rate (the bare saṃskāra; the default's joint measurement moves the saṅkrāntis by design)", { timeout: 180000 }, () => {
   const corr = SST.correction('parameshvara');
   assert.ok(corr.moonArcmin < 0, 'the record moves the Moon back');
   const lo = -corr.moonArcmin / 60 / 15 * 1440, hi = -corr.moonArcmin / 60 / 10 * 1440;   // minutes; the elongation runs 10-15° a day
@@ -154,7 +154,7 @@ test("the two tiers differ as the record says: the saṃskāra's Moon is behind 
     assert.equal(b.mesha, a.mesha, "the saṅkrāntis are the Sun's, which no saṃskāra moves");
   }
   assert.ok(same >= samples.length - 3, `${same} of ${samples.length} sampled years open at the same new moon in both tiers`);
-  // the default (with the Sun's bīja, 2026-10-15) moves the Sun, so its Meṣa saṅkrānti is not the text's
+  // the default (its joint measurement, 2026-10-15) moves the Sun, so its Meṣa saṅkrānti is not the text's
   const k0 = 5127, dflt = year(k0, 'ss+parameshvara').y, txt = year(k0, 'ss').y;
-  assert.ok(Math.abs(dflt.mesha - txt.mesha) * 1440 > 30, `Kali ${k0}: the Sun's bīja moves the Meṣa saṅkrānti (${((dflt.mesha - txt.mesha) * 1440).toFixed(1)} min)`);
+  assert.ok(Math.abs(dflt.mesha - txt.mesha) * 1440 > 30, `Kali ${k0}: the measured Sun moves the Meṣa saṅkrānti (${((dflt.mesha - txt.mesha) * 1440).toFixed(1)} min)`);
 });
