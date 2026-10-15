@@ -42,7 +42,8 @@ Phālguna, not an adhika Caitra. The manifest records the sha256 of `ss-tier.js`
 Since 2026-10-15 the Kerala default also carries the measured nirayaṇa frame rate (`frameRate` in
 `corpus/research/parampara-apply.json`, 7.44″ a year): the paramparā ayanāṃśa line turns faster than the stars, so the
 sāyana-fitted tier's nirayaṇa frame drifted; the rate is a pure rotation (+rate·T on every nirayaṇa longitude, −rate·T on
-the tier's ayanāṃśa), held beyond ±5 centuries like every bīja. Regenerated with it: 99,997 years, 0 failures; adhika
+the tier's ayanāṃśa), held beyond ±5 centuries like every bīja. Since the same day the Kerala frame's zero is Citrā's too (the
+constant at J2000, 0.2056°, applied; owner). Regenerated with it: 99,997 years, 0 failures; adhika
 38,031 and kṣaya 1,150 (13 more of each than before, all in deep time where the held shift moves a saṅkrānti across a new
 moon), adhika − kṣaya 36,881 as the text's rate requires.
 
@@ -163,3 +164,11 @@ The run that wrote each manifest recorded its runtime, its worker count and the 
 `workers`, `msPerYearPerWorker`). It also recorded the counts of months, adhika, kṣaya and 13-month years, and the
 extreme month lengths and saṅkrānti intervals. See the manifest for those numbers; they are not repeated here, so they
 cannot drift from it.
+
+**The default text tier carries the Sun's bīja (2026-10-15, owner: the paramparā never gave the Sun one).**
+`measured.sauraBija.parameshvara` in `corpus/research/parampara-apply.json` (scripts/surya-bija-measure.cjs, on the bare tier
+against the own series' sidereal Sun, 1862–2138 with a holdout): a frame — the Sun and the Moon drift together, so the
+constant and the rate (8.51″ a year) rotate every nirayaṇa longitude of the tier and come off its ayanāṃśa — and the Sun's
+own manda shape (four harmonics of its mean anomaly; the text's 14° epicycle makes the equation ~0.27° too large) on the Sun
+alone. The Sun's residual falls from 24′ to 0.45′ rms (holdout the same). `{ samskara: 'parameshvara', measured: false }` is
+the bare tier; the plain Sūrya-Siddhānta (`ss`) is untouched. `manifest-100k-ss-parameshvara.json` was regenerated with it.

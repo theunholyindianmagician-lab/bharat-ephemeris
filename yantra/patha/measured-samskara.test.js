@@ -192,3 +192,23 @@ test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana
   const drift = (avg(2100) - avg(1900)) / 200 * 3600;
   assert.ok(Math.abs(drift) < 0.5, `Kerala nirayaṇa Sun drift ${drift.toFixed(3)}″/yr (was −7.45″/yr before the frame rate)`);
 });
+
+test("the Sun's bīja (2026-10-15, the paramparā gave none): the default text tier's Sun sits on the own series' Sun; the bare tier and the plain text are untouched; only the Sun's sāyana moves", () => {
+  const b = REC.measured.sauraBija && REC.measured.sauraBija.parameshvara;
+  assert.ok(b && b.frame && b.sunShape, "the record carries the Sun's bīja");
+  assert.ok(b.before.fit.rmsArcmin > 20 && b.after.fit.rmsArcmin < 1 && b.after.holdout.rmsArcmin < 1, JSON.stringify({ before: b.before.fit, after: b.after }));
+  assert.ok(Math.abs(b.frame.arcsecPerYear - 8.5) < 0.3, `frame ${b.frame.arcsecPerYear}″/yr`);
+  assert.ok(REC.measured.candidates['kerala+all+bija'].frameRate.epochDeg > 0.15, "the Kerala zero is applied (on Citrā)");
+  const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
+  const avg = (y, opts) => { let s2 = 0, n = 0; for (let i = 0; i < 365; i += 7) { const jd = 2451545 + (y - 2000) * 365.25 + i; s2 += w(ST.grahas(jd, opts).surya - D.grahas(jd).surya); n++; } return s2 / n; };
+  const par = { samskara: 'parameshvara' }, bare = { samskara: 'parameshvara', measured: false };
+  const d0 = avg(1900, par), d1 = avg(2100, par);
+  assert.ok(Math.abs((d1 - d0) / 200 * 3600) < 0.5 && Math.abs(avg(2026, par)) < 0.02, `default text tier Sun: drift ${((d1 - d0) / 200 * 3600).toFixed(3)}″/yr, 2026 ${avg(2026, par).toFixed(4)}°`);
+  assert.ok(Math.abs((avg(2100, bare) - avg(1900, bare)) / 200 * 3600 + 8.5) < 0.3, "the bare tier keeps the text's −8.5″/yr");
+  assert.match(ST.label(par).label, /Sun's bīja/); assert.doesNotMatch(ST.label(bare).label, /bīja/);
+  const jd = 2461327.5, A = ST.grahas(jd, par), B = ST.grahas(jd, bare), aA = ST.ayanamshaDeg(jd, par), aB = ST.ayanamshaDeg(jd, bare);
+  for (const k of ['candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) assert.ok(Math.abs(w((A[k] + aA) - (B[k] + aB))) < 1e-9, `${k}: sāyana unchanged`);
+  assert.ok(Math.abs(w((A.surya + aA) - (B.surya + aB))) > 0.01, "the Sun's sāyana carries its manda shape");
+  const plain = ST.grahas(jd, { samskara: null }); assert.equal(ST.label({ samskara: null }).sauraBija, undefined);
+  assert.ok(Math.abs(w(plain.surya - D.grahas(jd).surya)) > 0.2, "the plain text stays the text");
+});

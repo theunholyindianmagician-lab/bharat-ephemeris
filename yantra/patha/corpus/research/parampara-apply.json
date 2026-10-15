@@ -245,7 +245,7 @@
    },
    "kerala+all+bija": {
     "frameRate": {
-     "epochDeg": 0,
+     "epochDeg": 0.2055712998580205,
      "ratePerCentury": 0.20659802461675567,
      "constantAtJ2000Deg": 0.2055712998580205,
      "anchor": "J2000.0",
@@ -255,7 +255,8 @@
       "fit": -1.1776017324634319e-15,
       "holdout": -0.000002857330319412547
      },
-     "what": "the Kerala frame's rotation against the dṛk (Citrā-pakṣa) frame: the slope of (Kerala ayanāṃśa − dṛk ayanāṃśa) on the fit grid; ss-tier adds rate·T to every nirayaṇa longitude and takes it from the tier's ayanāṃśa (a pure rotation; sāyana places unchanged), held beyond ±5 centuries like every bīja; the constant at J2000 is kept, not applied"
+     "what": "the Kerala frame's rotation against the dṛk (Citrā-pakṣa) frame: the slope of (Kerala ayanāṃśa − dṛk ayanāṃśa) on the fit grid; ss-tier adds rate·T to every nirayaṇa longitude and takes it from the tier's ayanāṃśa (a pure rotation; sāyana places unchanged), held beyond ±5 centuries like every bīja; the constant at J2000 is kept, not applied",
+     "zero": "applied (owner, 2026-10-15): the Kerala frame's zero is Citrā's — epochDeg = the constant at J2000"
     },
     "moonTerms": [
      "dvitiya",
@@ -3800,6 +3801,44 @@
      "form": "λ + (epoch + rate·T), T in Julian centuries from J2000, on the true longitude",
      "provenance": "bīja-saṃskāra form [paramparā]; the numbers measured here against the dṛk tier [measured]"
     }
+   }
+  },
+  "sauraBija": {
+   "parameshvara": {
+    "frame": {
+     "epochDeg": 0.29430105836114306,
+     "ratePerCentury": 0.2364574933301545,
+     "arcsecPerYear": 8.512469759885562
+    },
+    "sunShape": {
+     "sin1": 0.2696304277873024,
+     "cos1": 0.04976073912307289,
+     "sin2": 0.019974721634469145,
+     "cos2": -0.0010568687825509367,
+     "argument": "g = the tier's mean Sun − its mean solar apogee"
+    },
+    "before": {
+     "fit": {
+      "rmsArcmin": 23.986563856230138,
+      "maxArcmin": 54.12043511043521
+     },
+     "holdout": {
+      "rmsArcmin": 23.966415159277208,
+      "maxArcmin": 53.8312995904289
+     }
+    },
+    "after": {
+     "fit": {
+      "rmsArcmin": 0.4457415371548762,
+      "maxArcmin": 1.1339854865858645
+     },
+     "holdout": {
+      "rmsArcmin": 0.44506998504275946,
+      "maxArcmin": 1.230523088860438
+     }
+    },
+    "fittedOn": "1862-2138, every 97 days (1039 samples); holdout midway (1038)",
+    "what": "the Sun's bīja (the paramparā gave none): frame = −(c + rate·T) rotates every nirayaṇa longitude of the tier (the Sun and Moon drift together) and comes off the tier's ayanāṃśa; sunShape corrects the Sun's manda equation alone (the text's epicycle makes it ~0.27° too large). Held beyond ±5 centuries like every bīja. Measured on the bare tier against the dṛk tier's (own series) sidereal Sun."
    }
   }
  },

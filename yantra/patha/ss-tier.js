@@ -338,6 +338,29 @@
   }
   /** The Kerala tier's default measured option: the joint candidate of the record. */
   const defaultMeasured = () => measuredFromRecord(measuredRecord(), DEFAULT_CANDIDATE);
+  /** The Sun's bīja of the text tier's default (owner 2026-10-15: the paramparā never gave the Sun one): the record's
+   *  measured.sauraBija.parameshvara — a frame (the Sun and Moon drift together; rotated on every nirayaṇa longitude, taken off the
+   *  ayanāṃśa) and the Sun's own manda shape (four harmonics of its mean anomaly). null without a record, or for another tier. */
+  function sauraBijaOf(s) {
+    if (s !== "parameshvara") return null;
+    let rec = null; try { rec = measuredRecord(); } catch (e) { return null; }
+    const b = rec && rec.measured && rec.measured.sauraBija && rec.measured.sauraBija[s];
+    if (!b || !b.frame || !b.sunShape) return null;
+    const sh = b.sunShape;
+    return Object.freeze({ frameRate: bijaOf(b.frame, "sauraBija.frame"),
+      sunShape: Object.freeze({ sin1: finite(sh.sin1, "sunShape.sin1"), cos1: finite(sh.cos1, "sunShape.cos1"), sin2: finite(sh.sin2, "sunShape.sin2"), cos2: finite(sh.cos2, "sunShape.cos2") }) });
+  }
+  /** The places with the Sun's bīja: every nirayaṇa longitude rotated by the frame, the Sun's manda shape added to the Sun alone. */
+  function withSaura(placesFn, saura) {
+    if (!saura) return placesFn;
+    return function places(t) {
+      const p = placesFn(t), d = frameShiftOf(saura, t), r = (v) => (v === undefined ? v : mod(v + d, 360)), m = p.mean;
+      const g = m.sun - m.sunApogee, k = saura.sunShape;                       // degrees; the text's own sine (sinD/cosD), as everywhere in the tier
+      const shape = k.sin1 * sinD(g) + k.cos1 * cosD(g) + k.sin2 * sinD(2 * g) + k.cos2 * cosD(2 * g);
+      return { ...p, sun: mod(p.sun + d + shape, 360), moon: r(p.moon), rahu: r(p.rahu), ketu: r(p.ketu), rahuTrue: r(p.rahuTrue), ketuTrue: r(p.ketuTrue),
+        mean: { ...m, sun: r(m.sun), moon: r(m.moon), moonApogee: r(m.moonApogee), sunApogee: r(m.sunApogee), node: r(m.node) }, sauraShapeDeg: shape };
+    };
+  }
   /** The text's four steps (ss-graha fourSteps, 2.43-2.44, 2.56-2.57), the same arithmetic, on means shifted by a graha's bīja, with
    *  each epicycle scaled by (1 + scale) and a second manda harmonic manda2·sin 2(mandocca − place) at the third step [measured].
    *  With a zero bīja it is fourSteps to the last digit (measured-samskara.test.js). */
@@ -432,14 +455,16 @@
     const s = resolveSamskara(name), isDefault = measuredOpt === undefined && s === "kerala";
     const given = isDefault ? null : measuredOf(measuredOpt);
     if (given && s !== "kerala") throw new RangeError("ss-tier: the measured forms are an option of the Kerala tier only (opts.samskara 'kerala')");
-    const key = isDefault ? "kerala" : given ? `${s}+measured:${JSON.stringify(given)}` : s === "kerala" ? "kerala+plain" : s;
+    const saura = s === "parameshvara" && measuredOpt !== false ? sauraBijaOf(s) : null;      // the Sun's bīja (measured:false = the bare tier)
+    const key = isDefault ? "kerala" : given ? `${s}+measured:${JSON.stringify(given)}` : s === "kerala" ? "kerala+plain" : saura ? `${s}+saura` : s;
     if (tiers.has(key)) return tiers.get(key);
     const corr = correction(s);                                              // first: a missing module is named before the measurement record is asked for
     const meas = isDefault ? defaultMeasured() : given;
-    const places = corr ? placesOf(corr.mean, meas) : S.sphutaAtDays;
-    const ayanamsha = corr ? (meas && meas.frameRate ? (t) => corr.ayanamshaAt(t) - frameShiftOf(meas, t) : corr.ayanamshaAt) : textAyanamsha;
-    const cal = corr ? P.withPlaces(places, meas ? `${corr.calendarName}${isDefault ? " + the joint measurement" : " + measured forms"}` : corr.calendarName, ayanamsha) : P;
-    const T = { samskara: s, correction: corr, measured: meas, measuredDefault: isDefault, places, ayanamsha, calendar: cal, months: [], years: [],
+    const places = corr ? withSaura(placesOf(corr.mean, meas), saura) : S.sphutaAtDays;
+    const frame = meas && meas.frameRate ? meas : saura;                     // the measured nirayaṇa frame (Kerala) or the Sun's bīja's frame (default text tier)
+    const ayanamsha = corr ? (frame ? (t) => corr.ayanamshaAt(t) - frameShiftOf(frame, t) : corr.ayanamshaAt) : textAyanamsha;
+    const cal = corr ? P.withPlaces(places, meas ? `${corr.calendarName}${isDefault ? " + the joint measurement" : " + measured forms"}` : saura ? `${corr.calendarName} + the Sun's bīja` : corr.calendarName, ayanamsha) : P;
+    const T = { samskara: s, correction: corr, measured: meas, measuredDefault: isDefault, frame: saura, places, ayanamsha, calendar: cal, months: [], years: [],
       dasha: corr ? DA.withPanchanga(cal) : DA, muhurta: corr ? MU.withPanchanga(cal) : MU, utsava: corr ? UT.withPanchanga(cal) : UT,
       model: null, last: { t: NaN, g: null } };
     tiers.set(key, T);
@@ -455,8 +480,9 @@
   function grahas(jd, opts) {
     const T = T_(opts), t = daysOfJd(jd);
     if (T.last.t === t) return T.last.g;
-    const fd = frameShiftOf(T.measured, t), p = T.places(t), means = fd ? rotateMeans(G.meanPlaces(t), fd) : G.meanPlaces(t);
+    const fd = frameShiftOf(T.measured && T.measured.frameRate ? T.measured : T.frame, t), p = T.places(t), means = fd ? rotateMeans(G.meanPlaces(t), fd) : G.meanPlaces(t);
     const planets = T.measured && T.measured.planets ? Object.fromEntries(Object.entries(PLANET_EN).map(([g, en]) => [en, Object.assign({ name: en, days: t, bija: g }, T.measured.planets[g] ? planetWithBija(en, means[en], T.measured.planets[g], jd, { lambda: p.sun, anomaly: p.mean.sun - p.mean.sunApogee }) : G.fourSteps(en, means[en]))])) : G.truePlaces(t);
+    if (fd && !(T.measured && T.measured.planets)) for (const en of Object.keys(planets)) planets[en] = { ...planets[en], longitude: mod(planets[en].longitude + fd, 360) };   // the text's planets in the rotated frame
     const out = { t, jd, samskara: T.samskara, surya: p.sun, candra: p.moon };
     const latitudeDeg = { candra: p.moonLatitude };
     const mean = { surya: p.mean.sun, candra: p.mean.moon, candraApogee: p.mean.moonApogee, suryaApogee: p.mean.sunApogee, rahu: p.mean.node };
@@ -484,12 +510,12 @@
    *  [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]; the record's 0.9′ a year for the Kerala tier. */
   function ayanamshaRateArcsecPerYear(jd, opts) {
     const T = T_(opts), t = daysOfJd(jd);
-    const fr = T.measured && T.measured.frameRate, held = Math.abs(centuriesOf(t)) >= BIJA_SPAN_CENTURIES;
+    const fr = (T.measured && T.measured.frameRate) || (T.frame && T.frame.frameRate), held = Math.abs(centuriesOf(t)) >= BIJA_SPAN_CENTURIES;
     const frameArcsec = fr && !held ? fr.ratePerCentury * 3600 / 100 : 0;              // the measured frame rate, ″ a Julian year
     return T.correction ? T.correction.ayanamshaRateArcsecPerYear(t) - frameArcsec : librationRate(textAyanamsha)(t);
   }
   /** The rule the tier's ayanāṃśa follows, in words (for the pages' labels). */
-  const ayanamshaRule = (opts) => { const T = T_(opts); if (T.correction && T.measured && T.measured.frameRate) return `${T.correction.ayanamshaRule}; less the measured nirayaṇa frame rate ${(T.measured.frameRate.ratePerCentury * 36).toFixed(3)}″ a year (a rotation: sāyana places unchanged; held beyond ±5 centuries)`; return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
+  const ayanamshaRule = (opts) => { const T = T_(opts); const FR = T.correction && ((T.measured && T.measured.frameRate) || (T.frame && T.frame.frameRate)); if (FR) return `${T.correction.ayanamshaRule}; less the measured nirayaṇa frame (${FR.epochDeg.toFixed(4)}° at J2000 + ${(FR.ratePerCentury * 36).toFixed(3)}″ a year; a rotation: sāyana places unchanged; held beyond ±5 centuries)`; return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
 
   // ── the limbs, the day, the lagna ──────────────────────────────────────────────────────────────────────
   /** Panchanga.limbsAt at jd (tithi 1-30, nakṣatra 1-27, pada, yoga 1-27, karaṇa 1-60) with the text's names (IAST). */
@@ -664,7 +690,7 @@
     if (!T.model) {
       const c = T.correction;
       T.model = SK.model(c.modelDeltas, c.modelAyanamsha ? { epoch: c.modelEpoch, ayanamsha: c.modelAyanamsha } : { epoch: c.modelEpoch });
-      if (T.measured) {                                                        // the eclipse search runs on the tier's measured places, not the bare canon
+      if (T.measured || T.frame) {                                             // the eclipse search runs on the tier's measured places, not the bare canon
         const base = T.model, wrapArcmin = (x) => ((x + 10800) % 21600 + 21600) % 21600 - 10800;
         const places = (t) => { const q = T.places(t); return { sun: q.sun, moon: q.moon, node: q.rahu, latitude: q.moonLatitude * 60, mean: q.mean }; };
         const motion = (t, body) => { const a = places(t - 0.5), b = places(t + 0.5); return wrapArcmin((b[body] - a[body]) * 60); };
@@ -682,7 +708,7 @@
   /** The labels a page shows for a text tier. */
   function label(opts) {
     const T = T_(opts);
-    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATE}, the tier's default)` : ""} (amplitudes fitted against the sky, never typed)` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault }
+    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.frame ? `${T.correction.label} + the Sun's bīja (measured)` : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATE}, the tier's default)` : ""} (amplitudes fitted against the sky, never typed)` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault, sauraBija: !!T.frame }
       : { id: "ss", label: "Sūrya-Siddhānta", labelSa: "सूर्य-सिद्धान्त", caption: "the text exactly as it stands" };
   }
 

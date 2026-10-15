@@ -98,9 +98,16 @@ test('the text tiers: pañcāṅga, extended pañcāṅga, bhāva rows and veloc
     assert.deepEqual(velocities.map(g => g.longitude), planets.map(g => g.longitude));
     assert.equal(bhava.lagna, M.siderealAscendantDeg(jd, 42.62, 25.39, mode));
   }
-  // the saṃskāra moves the Moon and the node only (as its record says); the Sun and the planets are the text's
+  // the bare saṃskāra moves the Moon and the node only (as its record says); the Sun and the planets are the text's. The default
+  // (2026-10-15, owner) adds the Sun's bīja: one frame rotation δ on every graha, and the Sun's own manda shape on the Sun alone.
+  const SST = require('./ss-tier.js'), w = (x) => ((x + 540) % 360) - 180;
   const a = M.canonicalGrahaModel(jd, { mode: 'ss' }), b = M.canonicalGrahaModel(jd, { mode: 'ss+parameshvara' });
-  for (const i of [0, 2, 3, 4, 5, 6]) assert.equal(b[i].longitude, a[i].longitude, a[i].key);
+  const bare = SST.grahas(jd, { samskara: 'parameshvara', measured: false });
+  for (const i of [0, 2, 3, 4, 5, 6]) assert.ok(Math.abs(w(bare[a[i].key] - a[i].longitude)) < 1e-9, `${a[i].key}: the bare tier keeps the text's`);
+  const delta = w(b[2].longitude - a[2].longitude);
+  for (const i of [3, 4, 5, 6]) assert.ok(Math.abs(w(b[i].longitude - a[i].longitude) - delta) < 1e-9, `${a[i].key}: the same frame rotation`);
+  assert.ok(Math.abs(delta) > 0.1, `the frame δ ${delta}`);
+  assert.ok(Math.abs(w(b[0].longitude - a[0].longitude) - delta) > 0.001, "the Sun carries its manda shape beyond the frame");
   for (const i of [1, 7, 8]) assert.notEqual(b[i].longitude, a[i].longitude, a[i].key);
 });
 
