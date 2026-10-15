@@ -26,10 +26,12 @@ OLLAMA = 'http://127.0.0.1:11434/api/generate'
 MODEL = 'qwen2.5:14b'
 ORDER = ['paspasa', 'shivasutra'] + ['adhyaya-%d' % i for i in range(1, 9)]
 RENDER = os.path.join(ROOT, 'scripts', 'library', 'mahabhashya_render.py')
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'library'))
+from iast import dev2iast                                # deterministic Devanāgarī → IAST, for the prompt only
 
 PROMPT = ("You translate Sanskrit prose into English. Below is a passage of Patañjali's Mahābhāṣya, a commentary on "
-          "Pāṇini's grammar, in IAST (words separated, dialogue of question and answer; quoted rules and vārttikas appear "
-          "inline). Give a plain, literal English rendering of the WHOLE passage, sentence by sentence, in the same order. "
+          "Pāṇini's grammar, in IAST (dialogue of question and answer; quoted rules and vārttikas appear inline; "
+          "structural headings may stand in parentheses). Give a plain, literal English rendering of the WHOLE passage, sentence by sentence, in the same order. "
           "Keep grammatical technical terms and quoted Sanskrit words in IAST where English has no exact word. "
           "Use normal English capitalisation and punctuation. "
           "Output ONLY the English rendering: no introduction, no notes, no explanation, no headings, no Sanskrit "
@@ -66,7 +68,14 @@ def acceptable(r, src):
     if len(r) > 4 * len(src) + 400: return 'far longer than the passage'
     return None
 
+def prompt_text(text):
+    """A Devanāgarī passage (adhyāya 4) is put to the model in IAST; the stored Sanskrit is never changed."""
+    if re.search('[\u0900-\u097F]', text):
+        text = dev2iast(re.sub(r'\[\[[0-9.]+\]\]', '', text))
+    return text
+
 def gloss(text):
+    text = prompt_text(text)
     for strict in (False, True):
         r = clean(ask(text, strict))
         why = acceptable(r, text)

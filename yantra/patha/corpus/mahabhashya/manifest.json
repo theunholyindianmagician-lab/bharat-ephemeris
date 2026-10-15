@@ -13,12 +13,7 @@
   "bytes": 4829724,
   "markers": 48731
  },
- "gaps": [
-  {
-   "adhyaya": 4,
-   "note": "the GRETIL e-text carries no segment of adhyāya 4: its markers run from p_3,4.114 directly to p_5,1.1 (Kielhorn vol. II ≈ pp. 189–335 absent). Not supplied from any other source."
-  }
- ],
+ "gaps": [],
  "files": {
   "paspasa.json": {
    "unit": "Paspaśāhnika — the introductory āhnika",
@@ -65,6 +60,15 @@
    "chunks": 383,
    "sutrasCommented": 238
   },
+  "adhyaya-4.json": {
+   "unit": "Adhyāya 4 — the bhāṣya on Pāṇini 4.1–4.4",
+   "sections": 207,
+   "parts": 207,
+   "segments": 1872,
+   "characters": 228714,
+   "chunks": 286,
+   "sutrasCommented": 207
+  },
   "adhyaya-5.json": {
    "unit": "Adhyāya 5 — the bhāṣya on Pāṇini 5.1–5.4",
    "sections": 198,
@@ -103,11 +107,23 @@
   }
  },
  "totals": {
-  "sections": 1451,
-  "parts": 1890,
-  "segments": 48731,
-  "characters": 1970121,
-  "chunks": 2491,
-  "sutrasCommented": 1474
+  "sections": 1658,
+  "parts": 2097,
+  "segments": 50603,
+  "characters": 2198835,
+  "chunks": 2777,
+  "sutrasCommented": 1681
+ },
+ "supplements": {
+  "adhyaya-4.json": {
+   "sha256": "6ce286c683dadaf8d88891699add7c0f3139095c782adb799c6d198e7e49f954",
+   "bytes": 6213939,
+   "entries": 207,
+   "encodingRepairs": {
+    "ञ्ञ → ञ": 703,
+    "Cि्C… → C्C…ि": 22
+   },
+   "uncertainSegments": 21
+  }
  }
 }

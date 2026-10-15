@@ -12,9 +12,9 @@ Cardona, formatting Masato Kobayashi). GRETIL distributes its transcription unde
 owner decided (2026-10-15) to proceed with it. Editorial notes that the e-text itself carries — Rohatak
 variants "(r: …)", square brackets — are part of the e-text and are kept as they stand.
 
-KNOWN GAP OF THE SOURCE: the GRETIL e-text carries no segment of adhyāya 4 (its markers run from
-p_3,4.114 straight to p_5,1.1, i.e. Kielhorn II ≈ pp. 189–335 are absent). No adhyaya-4.json is written;
-the gap is recorded in manifest.json and stated on the edition pages. Nothing is filled in.
+ADHYĀYA 4: the e-text carries no segment of adhyāya 4 (its markers run from p_3,4.114 straight to p_5,1.1).
+Adhyāya 4 is built separately from a per-sūtra Devanāgarī text of the bhāṣya: --sutra-json <file> --adhyaya 4 (see
+build_sutra_json below); a later full re-build keeps it (manifest "supplements").
 
 STRUCTURE OF THE E-TEXT: every thematic line is preceded by a marker
     (<id>) <Kielhorn ref> <Rohatak ref> {n/N}
@@ -25,7 +25,7 @@ The build fails if any "(pas_|śs_|p_" token is not a well-formed marker, or if 
 for every character of the text body.
 
 OUTPUT (corpus/mahabhashya/ — the single source of truth for the edition pages):
-    paspasa.json, shivasutra.json, adhyaya-1.json … adhyaya-8.json (no adhyaya-4.json — see above),
+    paspasa.json, shivasutra.json, adhyaya-1.json … adhyaya-8.json,
     manifest.json (source checksum, counts, gaps).
 Each file: {"meta": {...}, "sections": [{"id", "label", "sutras": [...], "parts": [
     {"id": <GRETIL id>, "refs": [[<first segment index>, <ref string as in the e-text>], ...],
@@ -155,10 +155,126 @@ def build(segs):
         part['segs'].append(sg['text']); part['numbering'].append((sg['n'], sg['of']))
     return files, order
 
+# ── a per-sūtra source (JSON object {"<a><p><sss>": "<bhāṣya on that sūtra, Devanāgarī>", ...}) for one adhyāya ──────────
+# Used for an adhyāya the main source lacks. The text is kept as the source gives it (Devanāgarī, saṃhitā, with the
+# source's own structural headings in parentheses — "(आक्षेपभाष्यम्)", "(5094 प्रयोजनवार्तिकम्॥ 1 ॥)" — and its running
+# section number "(1275)"), with exactly two deterministic, counted encoding repairs that are validated against the
+# adhyāyas both sources share: "ञ्ञ" → "ञ" (the source doubles every ñ) and the legacy i-mātrā order "Cि्C…" → "C्C…ि".
+# Nothing else is changed. A segment that still carries a visible data-entry fault is flagged "पाठ अनिश्चित" in our
+# record (part["uncertain"]) and on the page — it is kept, never guessed at.
+DEVC = '[क-हक़-य़]'
+I_REORDER = re.compile('(%s)ि्((?:%s्)*%s)' % (DEVC, DEVC, DEVC))
+MATRA = '\u093E-\u094C\u0962\u0963'
+MALFORMED = re.compile('[%s]्|्[%s]|[%s][%s]|््' % (MATRA, MATRA, MATRA, MATRA))
+SEG_MAX = 1200
+
+def repair(t):
+    n1 = t.count('ञ्ञ'); t = t.replace('ञ्ञ', 'ञ')
+    t, n2 = I_REORDER.subn(lambda m: m.group(1) + '्' + m.group(2) + 'ि', t)
+    return t, n1, n2
+
+def uncertain_why(seg):
+    why = []
+    if re.search(r'[A-Za-z]', seg): why.append('Latin letters in the Sanskrit')
+    if '?B' in seg or 'ढ़द्य;' in seg: why.append('garbled characters')
+    if '(ः' in seg: why.append('a heading begins with a stray visarga')
+    if seg.count('(') != seg.count(')'): why.append('unbalanced parentheses — a heading may run into the text')
+    if MALFORMED.search(seg): why.append('malformed Devanāgarī sequence')
+    return '; '.join(why)
+
+def segment_dev(t):
+    """Split at the source's own headings: a new segment starts at a "(" once the current one holds text beyond headings;
+    a segment longer than SEG_MAX is further cut after a daṇḍa. Every non-space character is kept, in order."""
+    cuts = [0]
+    for m in re.finditer(r'\(', t):
+        cur = t[cuts[-1]:m.start()]
+        if re.sub(r'\[\[[^\]]*\]\]|\([^()]*\)|[\s\-–—]', '', cur): cuts.append(m.start())
+    pieces = [t[a:b].strip() for a, b in zip(cuts, cuts[1:] + [len(t)])]
+    out = []
+    for p in pieces:
+        while len(p) > SEG_MAX:
+            k = max(p.rfind('॥ ', 0, SEG_MAX), p.rfind('। ', 0, SEG_MAX))
+            if k < SEG_MAX // 3: k = p.rfind(' ', 0, SEG_MAX)
+            out.append(p[:k + 1].strip()); p = p[k + 1:].strip()
+        if p: out.append(p)
+    return out
+
+def build_sutra_json(path, A, sutra_list=None):
+    raw = open(path, encoding='utf-8').read()
+    try: src = json.loads(raw)
+    except ValueError: sys.exit('%s is not a JSON object of per-sūtra texts' % path)
+    if not isinstance(src, dict): sys.exit('%s is not a JSON object of per-sūtra texts' % path)
+    sut_text = {}
+    if sutra_list:
+        L = json.load(open(sutra_list, encoding='utf-8')); L = L.get('data', L) if isinstance(L, dict) else L
+        sut_text = {r['i']: r['s'] for r in L if isinstance(r, dict) and 'i' in r and 's' in r}
+    keys = sorted(k for k in src if re.fullmatch(r'%d[1-4]\d{3}' % A, k) and isinstance(src[k], str) and src[k].strip())
+    if len(keys) < 100: sys.exit('only %d non-empty adhyāya-%d entries in %s' % (len(keys), A, path))
+    keep = old_glosses(); kept = 0
+    sections = []; R1 = R2 = 0; unc = []; pratika_bad = []
+    for k in keys:
+        P, S = int(k[1]), int(k[2:])
+        t = re.sub(r'\s+', ' ', src[k]).strip()
+        t, n1, n2 = repair(t); R1 += n1; R2 += n2
+        if k in sut_text:
+            st, _, _ = repair(re.sub(r'\s+', '', sut_text[k]))
+            if not re.sub(r'\s+', '', t).startswith(st): pratika_bad.append('%d.%d.%d' % (A, P, S))
+        segs = segment_dev(t)
+        if re.sub(r'\s', '', ''.join(segs)) != re.sub(r'\s', '', t): sys.exit('segmentation lost text in %s' % k)
+        num = re.match(r'[^()]*\((\d+)\)', t) or re.match(r'(\d+)\s', t)
+        ref = ('क्र. %s' % num.group(1)) if num else 'सू. %d.%d.%d' % (A, P, S)
+        pid = 'p_%d,%d.%d' % (A, P, S)
+        part = {'id': pid, 'refs': [[0, ref]], 'segs': segs}
+        u = [[i, w] for i, s in enumerate(segs) for w in [uncertain_why(s)] if w]
+        if u: part['uncertain'] = u; unc += [(pid, i, w) for i, w in u]
+        part['chunks'] = chunks_of(segs)
+        for c in part['chunks']:
+            g = keep.get((pid, c['h']))
+            if g: c.update(g); kept += 1
+        sid = '%d.%d.%d' % (A, P, S)
+        sections.append({'id': sid, 'label': 'Pāṇini ' + sid, 'parts': [part], 'sutras': [sid], 'pada': P})
+    parts = [p for s in sections for p in s['parts']]
+    meta = dict(META_COMMON)
+    meta.update({'script': A4_SCRIPT, 'unit': 'Adhyāya %d — the bhāṣya on Pāṇini %d.1–%d.4' % (A, A, A), 'unitSa': 'अध्यायः %d' % A,
+                 'sections': len(sections), 'parts': len(parts), 'segments': sum(len(p['segs']) for p in parts),
+                 'characters': sum(len(x) for p in parts for x in p['segs']), 'chunks': sum(len(p['chunks']) for p in parts),
+                 'sutrasCommented': len(sections), 'numberingAnomalies': [],
+                 'source': {'sha256': hashlib.sha256(raw.encode('utf-8')).hexdigest(), 'bytes': len(raw.encode('utf-8')),
+                            'entries': len(keys)},
+                 'encodingRepairs': {'ञ्ञ → ञ': R1, 'Cि्C… → C्C…ि': R2},
+                 'uncertainSegments': len(unc), 'pratikaDiffersFromSutrapatha': pratika_bad,
+                 'padas': {str(p): sum(1 for s in sections if s['pada'] == p) for p in (1, 2, 3, 4)}})
+    out = {'meta': meta, 'sections': sections}
+    fkey = 'adhyaya-%d' % A; p = os.path.join(OUT_DIR, fkey + '.json'); tmp = p + '.tmp'
+    json.dump(out, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, p)
+    mp = os.path.join(OUT_DIR, 'manifest.json'); man = json.load(open(mp, encoding='utf-8'))
+    man['files'][fkey + '.json'] = {k: meta[k] for k in ('unit', 'sections', 'parts', 'segments', 'characters', 'chunks', 'sutrasCommented')}
+    man['files'] = dict(sorted(man['files'].items(), key=lambda kv: FILE_ORDER.index(kv[0][:-5])))
+    man.setdefault('supplements', {})[fkey + '.json'] = {'sha256': meta['source']['sha256'], 'bytes': meta['source']['bytes'],
+        'entries': len(keys), 'encodingRepairs': meta['encodingRepairs'], 'uncertainSegments': len(unc)}
+    man['gaps'] = [g for g in man.get('gaps', []) if g.get('adhyaya') != A]
+    man['totals'] = {k: sum(v[k] for v in man['files'].values()) for k in ('sections', 'parts', 'segments', 'characters', 'chunks', 'sutrasCommented')}
+    json.dump(man, open(mp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('%s: %d sections (%s), %d segments, %d chars, %d chunks; repairs ञ्ञ→ञ %d, i-mātrā %d; uncertain segments %d; '
+          'pratīka mismatches %d; glosses kept %d' % (fkey, len(sections), meta['padas'], meta['segments'], meta['characters'],
+                                                       meta['chunks'], R1, R2, len(unc), len(pratika_bad), kept))
+    for pid, i, w in unc: print('  पाठ अनिश्चित %s seg %d: %s' % (pid, i, w))
+    if pratika_bad: print('  the bhāṣya\'s pratīka differs from the sūtrapāṭha (kept as the bhāṣya reads it):', ', '.join(pratika_bad))
+
+FILE_ORDER = ['paspasa', 'shivasutra'] + ['adhyaya-%d' % i for i in range(1, 9)]
+A4_SCRIPT = ('Devanāgarī, saṃhitā as the source gives it (with its own structural headings in parentheses and its running section '
+             'number), whitespace runs collapsed and two counted encoding repairs (see meta.encodingRepairs); segments flagged in '
+             'part.uncertain are kept and marked पाठ अनिश्चित')
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--source', required=True, help='path to the GRETIL Mahābhāṣya plaintext e-text')
+    ap.add_argument('--source', help='path to the marker-structured plaintext e-text (adhyāyas 1–3, 5–8 + the two āhnikas)')
+    ap.add_argument('--sutra-json', help='path to a per-sūtra JSON source for one adhyāya (with --adhyaya)')
+    ap.add_argument('--adhyaya', type=int, default=4)
+    ap.add_argument('--sutra-list', help='optional per-sūtra list ({"data":[{"i","s"}]}) to check each pratīka')
     a = ap.parse_args()
+    if a.sutra_json: build_sutra_json(a.sutra_json, a.adhyaya, a.sutra_list); return
+    if not a.source: ap.error('--source or --sutra-json is required')
     raw, segs = parse(a.source)
     files, order = build(segs)
     keep = old_glosses(); kept = 0
@@ -206,7 +322,14 @@ def main():
         print('%-16s %4d sections %5d parts %6d segments %8d chars %5d chunks %4d sūtras%s' % (
             fkey, meta['sections'], meta['parts'], nseg, nchar, nchunk, len(sutras),
             ('  (numbering anomalies in %d parts, kept as in the e-text)' % len(anomalies)) if anomalies else ''))
-    if os.path.exists(os.path.join(OUT_DIR, 'adhyaya-4.json')): sys.exit('adhyaya-4.json exists but the source has no adhyāya 4')
+    old_man = {}
+    try: old_man = json.load(open(os.path.join(OUT_DIR, 'manifest.json'), encoding='utf-8'))
+    except (OSError, ValueError): pass
+    for f, sup in (old_man.get('supplements') or {}).items():     # an adhyāya built from a per-sūtra source is kept as it is
+        if f[:-5] in files or not os.path.exists(os.path.join(OUT_DIR, f)): continue
+        manifest['files'][f] = old_man['files'][f]; manifest.setdefault('supplements', {})[f] = sup
+        manifest['gaps'] = [g for g in manifest['gaps'] if 'adhyaya-%d.json' % g.get('adhyaya') != f]
+    manifest['files'] = dict(sorted(manifest['files'].items(), key=lambda kv: FILE_ORDER.index(kv[0][:-5])))
     tot = {k: sum(v[k] for v in manifest['files'].values()) for k in ('sections', 'parts', 'segments', 'characters', 'chunks', 'sutrasCommented')}
     manifest['totals'] = tot
     json.dump(manifest, open(os.path.join(OUT_DIR, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -8,9 +8,9 @@
   2020-07-31; data entry George Cardona, formatting Masato Kobayashi). GRETIL distributes this transcription under
   CC BY-NC-SA 4.0. **The owner decided (2026-10-15) to proceed with it.** The file's SHA-256 and size are recorded in
   `manifest.json`.
-- **Gap in the source:** the GRETIL e-text carries **no segment of adhyāya 4** (its markers run from p_3,4.114
-  directly to p_5,1.1; Kielhorn vol. II ≈ pp. 189–335). There is therefore no `adhyaya-4.json`, and nothing is
-  supplied in its place.
+- **Adhyāya 4** (absent from the e-text above) is built from a per-sūtra Devanāgarī text of the bhāṣya
+  (`mahabhashya_build.py --sutra-json <file> --adhyaya 4`): verbatim saṃhitā with the source's own structural headings,
+  two counted encoding repairs, and every doubtful line marked पाठ अनिश्चित (see `adhyaya-4.json` meta and part `uncertain`).
 
 ## What is here
 
@@ -18,8 +18,8 @@
 |---|---|
 | `paspasa.json` | the Paspaśāhnika (introductory āhnika) |
 | `shivasutra.json` | the Śiva-sūtra (akṣarasamāmnāya) āhnika |
-| `adhyaya-1.json` … `adhyaya-8.json` (no 4) | the sūtra-bhāṣya, one section per Pāṇini sūtra (or sūtra range) commented |
-| `manifest.json` | source checksum, per-file and total counts, the adhyāya-4 gap |
+| `adhyaya-1.json` … `adhyaya-8.json` | the sūtra-bhāṣya, one section per Pāṇini sūtra (or sūtra range) commented |
+| `manifest.json` | source checksums, per-file and total counts |
 
 The Sanskrit is **verbatim** from the e-text (IAST, pausa-segmented). The only change is that runs of whitespace
 are collapsed to one space; nothing is normalised, corrected or generated. Editorial marks that the e-text itself
