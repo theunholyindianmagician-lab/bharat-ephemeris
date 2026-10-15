@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "work": "Patañjali, Vyākaraṇa-mahābhāṣya",
+  "edition": "F. Kielhorn (Bombay 1880–1885), rev. K. V. Abhyankar (Poona 1972–1996) — the Kielhorn text is public domain",
+  "etext": "GRETIL sa_pataJjali-vyAkaraNamahAbhASya (data entry George Cardona, formatting Masato Kobayashi; GRETIL distributes the transcription under CC BY-NC-SA 4.0 — the owner decided to proceed with it)",
+  "script": "IAST, pausa-segmented, verbatim from the e-text (only whitespace runs collapsed); every reference is the e-text's own Kielhorn volume,page.line (ka_…) and Rohatak (ro_…) marker, quoted as it stands",
+  "glossLayer": "LLM-assisted gloss (qwen2.5) — not a scholarly translation; added per chunk by scripts/library/mahabhashya_gloss.py"
+ },
+ "source": {
+  "file": "sa_pataJjali-vyAkaraNamahAbhASya.txt (GRETIL plain transformation, version 2020-07-31)",
+  "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_pataJjali-vyAkaraNamahAbhASya.txt",
+  "sha256": "5fe5e81603bc74db629b8a55964e3b58df73b958fa1b5a6fb5e12d86ffc43f18",
+  "bytes": 4829724,
+  "markers": 48731
+ },
+ "gaps": [
+  {
+   "adhyaya": 4,
+   "note": "the GRETIL e-text carries no segment of adhyāya 4: its markers run from p_3,4.114 directly to p_5,1.1 (Kielhorn vol. II ≈ pp. 189–335 absent). Not supplied from any other source."
+  }
+ ],
+ "files": {
+  "paspasa.json": {
+   "unit": "Paspaśāhnika — the introductory āhnika",
+   "sections": 15,
+   "parts": 28,
+   "segments": 606,
+   "characters": 28251,
+   "chunks": 37,
+   "sutrasCommented": 0
+  },
+  "shivasutra.json": {
+   "unit": "The Śiva-sūtra (akṣarasamāmnāya) āhnika",
+   "sections": 6,
+   "parts": 15,
+   "segments": 940,
+   "characters": 42603,
+   "chunks": 37,
+   "sutrasCommented": 0
+  },
+  "adhyaya-1.json": {
+   "unit": "Adhyāya 1 — the bhāṣya on Pāṇini 1.1–1.4",
+   "sections": 211,
+   "parts": 386,
+   "segments": 12474,
+   "characters": 563423,
+   "chunks": 590,
+   "sutrasCommented": 217
+  },
+  "adhyaya-2.json": {
+   "unit": "Adhyāya 2 — the bhāṣya on Pāṇini 2.1–2.4",
+   "sections": 155,
+   "parts": 183,
+   "segments": 5515,
+   "characters": 228392,
+   "chunks": 265,
+   "sutrasCommented": 158
+  },
+  "adhyaya-3.json": {
+   "unit": "Adhyāya 3 — the bhāṣya on Pāṇini 3.1–3.4",
+   "sections": 236,
+   "parts": 298,
+   "segments": 7562,
+   "characters": 280011,
+   "chunks": 383,
+   "sutrasCommented": 238
+  },
+  "adhyaya-5.json": {
+   "unit": "Adhyāya 5 — the bhāṣya on Pāṇini 5.1–5.4",
+   "sections": 198,
+   "parts": 224,
+   "segments": 4208,
+   "characters": 153017,
+   "chunks": 258,
+   "sutrasCommented": 204
+  },
+  "adhyaya-6.json": {
+   "unit": "Adhyāya 6 — the bhāṣya on Pāṇini 6.1–6.4",
+   "sections": 279,
+   "parts": 348,
+   "segments": 9398,
+   "characters": 350957,
+   "chunks": 449,
+   "sutrasCommented": 289
+  },
+  "adhyaya-7.json": {
+   "unit": "Adhyāya 7 — the bhāṣya on Pāṇini 7.1–7.4",
+   "sections": 186,
+   "parts": 200,
+   "segments": 4452,
+   "characters": 176106,
+   "chunks": 241,
+   "sutrasCommented": 196
+  },
+  "adhyaya-8.json": {
+   "unit": "Adhyāya 8 — the bhāṣya on Pāṇini 8.1–8.4",
+   "sections": 165,
+   "parts": 208,
+   "segments": 3576,
+   "characters": 147361,
+   "chunks": 231,
+   "sutrasCommented": 172
+  }
+ },
+ "totals": {
+  "sections": 1451,
+  "parts": 1890,
+  "segments": 48731,
+  "characters": 1970121,
+  "chunks": 2491,
+  "sutrasCommented": 1474
+ }
+}
