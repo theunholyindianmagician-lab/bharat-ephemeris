@@ -32,7 +32,7 @@ record names, a pointer that resolves to no row, or a row named twice.
   `[theorem]` exact arithmetic on the stated numbers; `[claim-only]` code or derived prose with no local source.
 * **Status:** `row` (a row of a fit, or doctrine the engine follows), `gate` (a must-hold test elsewhere), `cross-check`,
   `excluded` (with `why`), `awaiting edition`.
-* **Licence.** The Trivandrum editions of 1916 (Goladīpikā) and 1931 (Āryabhaṭīya with Nīlakaṇṭha's bhāṣya) are old
+* **Licence.** The printed editions of 1916 (Goladīpikā) and 1931 (Āryabhaṭīya with Nīlakaṇṭha's bhāṣya) are old
   public-domain editions: a quoted line of up to 300 characters is kept whole in `etext-lines.json`. The 1977
   Jyotirmīmāṃsā's apparatus (footnotes, restorations, English, printed figures) is the editor's: only the Sanskrit text
   and the numbers it states are taken, cited by page and line, and only the quoted excerpts are kept.

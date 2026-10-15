@@ -371,7 +371,7 @@
     const m = { ...means, mean: shiftBy(means.mean, bija.mean, T), sighrocca: shiftBy(means.sighrocca, bija.sighrocca, T), mandocca: shiftBy(means.mandocca, bija.mandocca, T) };
     const sunRadial = sun ? 1 + (bija.radialSun || 0) * cosD(sun.anomaly) : 1, sighraPair = (radial) => p.sighra.map((x) => x * (1 + (bija.sighraScale || 0)) * radial);
     if (bija.form === "nilakantha") {
-      // Nīlakaṇṭha's placement — Tantrasaṅgraha 2.68b-74 (registry TS-2-68b-74-budha-shukra, read from the Sarma 1977 scan): Mercury's manda from
+      // Nīlakaṇṭha's placement — Tantrasaṅgraha 2.68b-74 (registry TS-2-68b-74-budha-shukra, read from the 1977 printed edition): Mercury's manda from
       // Mercury's own mean less its own mandocca, the śīghra then applied to the Sun [text]. Here: the manda on the planet's own heliocentric
       // mean (the śīghrocca for Mercury and Venus, the mean for the outer three) as a MEASURED series in its anomaly; the śīghra from the tier's
       // TRUE Sun where the text takes the mean Sun (रविमध्य, 2.70, 2.73-74) — this repository's measured choice, not the text's; the epicycle's

@@ -2,7 +2,7 @@
 /*
  * ss-grahana.test.js — the Sūrya-Siddhānta's eclipses (ss-grahana.js, SS 4, 5 and 6.13) checked against the verse words,
  * against the text's own identities, by round trips, and — as the ancestors' own vedha — against the eclipses Parameśvara
- * and Nīlakaṇṭha recorded (corpus/jyotirmimamsa/eclipses.json, Jyotirmīmāṃsā ed. K. V. Sarma). No modern ephemeris is a
+ * and Nīlakaṇṭha recorded (corpus/jyotirmimamsa/eclipses.json, Jyotirmīmāṃsā, the 1977 edition). No modern ephemeris is a
  * referee here; Math.sin and the sphere appear only where a test measures something, never in the module.
  */
 const assert = require('node:assert/strict');

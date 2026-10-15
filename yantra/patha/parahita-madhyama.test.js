@@ -6,7 +6,7 @@
  * Sources:
  *   [AB]  Āryabhaṭīya, Gītikāpāda 3: 4,320,000 Sun, 57,753,336 Moon, 1,582,237,500 rotations (editions/aryabhata-full-edition.html:67);
  *         apogee 488,219 and node 232,226 as printed in the standard editions (not in a local edition — certified by [PE] below).
- *   [JM]  Nīlakaṇṭha, Jyotirmīmāṃsā (Sarma 1977) p.11 (Śakābda-saṃskāra verse, Kaṭapayādi words), p.34 vv.87-92 and p.35 (Parameśvara's
+ *   [JM]  Nīlakaṇṭha, Jyotirmīmāṃsā (the 1977 edition) p.11 (Śakābda-saṃskāra verse, Kaṭapayādi words), p.34 vv.87-92 and p.35 (Parameśvara's
  *         epoch at ahargaṇa 16,51,700 and his fractions 1/5, 1/12) — corpus/jyotirmimamsa/eclipses.json.
  *   [HD]  Haridatta's Parahita cycle: 576 years = 210,389 days, 'dhījagannūpura'; 7500 of them are a yuga.
  */
@@ -78,7 +78,7 @@ test('[JM] every number of the Śakābda-saṃskāra verse is a Kaṭapayādi wo
   assert.deepEqual(['moon', 'apogee', 'node'].map((b) => [Number(P.SAKABDA[b].mul), Number(P.SAKABDA[b].div)]), [[9, 85], [65, 134], [13, 32]]);
   assert.deepEqual(['śobhā', 'nīrūḍha', 'saṃvid', 'gaṇaka', 'nara'].map(v), [45, 420, 47, 153, 20]);
   assert.equal(v('māgara'), 235);
-  // and the corpus (Sarma's printed digits above the words) says the same
+  // and the corpus (the edition's printed digits above the words) says the same
   const s = corpus.sakabda_samskara;
   assert.deepEqual(s.moon_apogee_node.multipliers, [9, 65, 13]);
   assert.deepEqual(s.moon_apogee_node.divisors, [85, 134, 32]);

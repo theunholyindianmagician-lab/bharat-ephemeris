@@ -13,7 +13,7 @@
  *   [JM]  p.36: Parameśvara's village has deśāntara 'nakha' = 20 vināḍī; the time→arc rule (prāṇas × own motion ÷ 21,600).
  *   [CAL] Kali epoch = Friday 18 Feb 3102 BCE Julian = proleptic Gregorian 23 Jan 3101 BCE (lattice-invariants.test.js:160);
  *         Julian 1582-10-05 = Gregorian 1582-10-15; 1 Jan 2025 is a Wednesday.
- *   [JM]  corpus/jyotirmimamsa/eclipses.json — Nīlakaṇṭha's Jyotirmīmāṃsā (ed. K. V. Sarma, 1977) quoting Parameśvara's eclipse list.
+ *   [JM]  corpus/jyotirmimamsa/eclipses.json — Nīlakaṇṭha's Jyotirmīmāṃsā (the 1977 edition) quoting Parameśvara's eclipse list.
  */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -250,7 +250,7 @@ test('[CROSS-CHECK] this module agrees with the repository\'s existing civil doo
 
 // ── the class-(ii) referee corpus ───────────────────────────────────────────────────────────────
 
-test('[JM] every ahargaṇa Sarma prints is re-derived from the verse\'s own numeral words (units first)', () => {
+test('[JM] every ahargaṇa the edition prints is re-derived from the verse\'s own numeral words (units first)', () => {
   let checked = 0, unchecked = 0;
   for (const r of corpus.records) {
     if (r.katapayadi) continue;                                   // coded as a Kaṭapayādi word; checked in the next test

@@ -3,8 +3,8 @@
  "generatedBy": "node scripts/parampara-samskara.cjs --write (a rerun must reproduce this file byte for byte: parampara.test.js)",
  "tag": "[paramparā]",
  "inputs": {
-  "readings": "d77aaf00de2ece8f3072a33862939b5f149fbfef5ef69595c61a1f38ddcdb383",
-  "eclipses": "30415976202869c3619cb16bb10112b7d09809b03090398e525a6be7c183022b",
+  "readings": "d8f0a4854ec5b41ade9d828679f026f5b09d9150738564cc8d1ccdb7e06476b8",
+  "eclipses": "98299a5e9478094896e779b3d2d493c541021f1ede14cb2d880455cf65c03027",
   "registryRows": "4c76f34a2bab0037aae1ca28c2b6b28dd2fdf2d738ddc3279df27e3a5214f476"
  },
  "epochKali": 1652000,

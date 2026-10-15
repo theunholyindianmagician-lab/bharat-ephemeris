@@ -36,7 +36,7 @@
  },
  "sources": {
   "JM": {
-   "edition": "Jyotirmīmāṃsā of Nīlakaṇṭha Somayājī, ed. K. V. Sarma, Vishveshvaranand Vedic Research Institute, Hoshiarpur, 1977",
+   "edition": "Jyotirmīmāṃsā of Nīlakaṇṭha Somayājī — mūla text, printed edition of 1977 (pages and lines as recorded here)",
    "file": "etext:jm/mulam.md",
    "fileKind": "e-text (OCR level, with annotator markup) of the 1977 edition; not redistributed; the quoted lines are in etext-lines.json",
    "pages": "the e-text's own page markers [[Pn]]",
@@ -47,26 +47,26 @@
    "licence": "The 1977 edition's apparatus (footnotes, restorations, English, printed figures) is the editor's. Only the Sanskrit text and the numbers it states are taken, cited by page and line; every restoration of the editor is marked as such (field 'editorial')."
   },
   "ABh1931": {
-   "edition": "Āryabhaṭīya, part 2 (Kālakriyāpāda and Golapāda) with the bhāṣya of Nīlakaṇṭha Somasutvan, ed. K. Sāmbaśiva Śāstrī, Government Press, Trivandrum, 1931 (e-text Ebharati-5009)",
+   "edition": "Āryabhaṭīya, part 2 (Kālakriyāpāda and Golapāda) with the bhāṣya of Nīlakaṇṭha Somasutvan, printed edition of 1931 (public domain)",
    "file": "etext:jm/abh2.md",
    "fileKind": "e-text of a 1931 printed edition; not redistributed; the quoted lines are in etext-lines.json",
    "pages": "the e-text carries no page markers; cited by verse and line",
    "licence": "an old public-domain edition"
   },
   "GD1916": {
-   "edition": "Goladīpikā of Parameśvara, ed. T. Gaṇapati Śāstrī, Government Press, Trivandrum, 1916 (e-text Ebharati-4945)",
+   "edition": "Goladīpikā of Parameśvara, printed edition of 1916 (public domain)",
    "file": "etext:jm/goladipika.md",
    "fileKind": "e-text of a 1916 printed edition; not redistributed; the quoted lines are in etext-lines.json",
    "pages": "the e-text carries no page markers; cited by verse and line",
    "licence": "an old public-domain edition"
   },
   "SS": {
-   "edition": "Sūrya-Siddhānta, Sanskrit Wikisource text (fetched 2026-08-10) as carried in this repository's edition",
+   "edition": "Sūrya-Siddhānta, the mūla text as carried in this repository (a public-domain digital copy, 2026-08-10)'s edition",
    "file": "editions/surya-siddhanta-full-edition.html",
    "fileKind": "source edition (repository)"
   },
   "BPHS": {
-   "edition": "Bṛhat Parāśara Horāśāstra, sa.wikisource.org witness, with sanskritdocuments.org as the second witness (corpus/bphs/README.md)",
+   "edition": "Bṛhat Parāśara Horāśāstra, witness-a, with witness-b as the second witness (corpus/bphs/README.md)",
    "file": "corpus/bphs/canon.json",
    "fileKind": "source edition (repository), cited as chapter.verse"
   },
@@ -81,7 +81,7 @@
    "fileKind": "owner-statement"
   },
   "TS": {
-   "edition": "Tantrasaṅgraha of Nīlakaṇṭha Somayājī with Yuktidīpikā and Laghuvivṛti of Śaṅkara, ed. K. V. Sarma, Panjab University Indological Series 10, Hoshiarpur 1977 (the 2011 Ramasubramanian–Sriram translation is not held)",
+   "edition": "Tantrasaṅgraha of Nīlakaṇṭha Somayājī with Yuktidīpikā and Laghuvivṛti of Śaṅkara — mūla text, printed edition of 1977 (the 2011 Ramasubramanian–Sriram translation is not held)",
    "file": "corpus/sources/tantrasangraha-transcriptions.md",
    "fileKind": "the 494-page image-only scan is held PRIVATELY by the owner (kaal-sacred-discovery, branch tantrasangraha-upload, commit 09cdc3a, editions/tantrasangraha-sarma-1977.pdf, SHA-256 6ec7555c…97a520), not in this repository and never in the public export; this repository holds only this session's transcriptions of the quoted lines, read from the page images (no OCR), with PDF page, printed page and verse",
    "pages": "printed page = PDF page − 85 (checked at printed 5 = PDF 90); cited by printed page and verse",
@@ -2136,7 +2136,7 @@
     "note": "60 × 60 years and three yugapādas elapsed"
    },
    "source": "ABh1931",
-   "locus": "Āryabhaṭīya, Kālakriyāpāda 10 (Trivandrum 1931, with Nīlakaṇṭha's bhāṣya); also JM pp.13, 20-21",
+   "locus": "Āryabhaṭīya, Kālakriyāpāda 10 (the 1931 edition, with Nīlakaṇṭha's bhāṣya); also JM pp.13, 20-21",
    "quote": [
     {
      "sa": "षष्ट्यब्दानां षष्टिर्यदा व्यतीतास्त्रयश्च युगपादाः।",
@@ -2172,7 +2172,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "d515fb85c6be5c8b97bf0d9c31e31e2744232251acd33b1d379c3d34f3859558"
+   "sha256": "73d43cd92142b14deb89ae9c4d09bcbd85d4139f8d6098f682381f30359a4740"
   },
   {
    "id": "ABH-no-ayanacalana-3600",
@@ -2270,7 +2270,7 @@
     "note": "all systems"
    },
    "source": "ABh1931",
-   "locus": "Nīlakaṇṭha's Āryabhaṭīya-bhāṣya (Trivandrum 1931), after quoting 'bhāpakramo grahāṃśāḥ'",
+   "locus": "Nīlakaṇṭha's Āryabhaṭīya-bhāṣya (the 1931 edition), after quoting 'bhāpakramo grahāṃśāḥ'",
    "quote": [
     {
      "sa": "\"भापक्रमो ग्रहांशाः शशिविक्षेपोऽपमण्डलाज्झार्धम्।",
@@ -2298,7 +2298,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "51cacc69e35d22e263bdabc88806c82a1a797c01fccd6340fcacbd50b3f6773a"
+   "sha256": "2ad1a8db67abf1d4146713d72b50aac22214c32f7dd58337c812e642917e4e1a"
   },
   {
    "id": "PAR-village",
@@ -2573,7 +2573,7 @@
    },
    "assumptions": [
     {
-     "text": "the restored 'दिवि' of the first vākya is the editor's (fn 29_1: from the Grahacāranibandhana, ed. Sarma 1954)",
+     "text": "the restored 'दिवि' of the first vākya is the editor's (fn 29_1: from the Grahacāranibandhana, the 1954 edition)",
      "tag": "[reading]"
     }
    ],
@@ -2604,7 +2604,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "59aad24e12af7981da46dc321135eab998341fb31db24330eb4d5334a6aa5107"
+   "sha256": "9b4f546f95d9a1d2e5295deb59140e4d3a8eb34e9415c32a01f3fa995072a09b"
   },
   {
    "id": "JM-common-node",
@@ -2774,7 +2774,7 @@
     "note": "14th century [standard]"
    },
    "source": "JM",
-   "locus": "Kālanirṇaya prakaraṇa 1 (ed. Benares 1909, pp.16, 26-27), quoted JM pp.22-23",
+   "locus": "Kālanirṇaya prakaraṇa 1 (the 1909 edition, pp.16, 26-27), quoted JM pp.22-23",
    "quote": [
     {
      "sa": "तथा च मण्डल-द्वारा कालस् तैः प्रमीयते [^22_4] ।",
@@ -2797,7 +2797,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "0fe31432ea389e3fa1b366adb14f533290f807bbbb0d728be7daf5c795817a51"
+   "sha256": "2849513696d1cac69f2befb1e25fc8c4e2aca36abcb6771921af2f8498ee78a7"
   },
   {
    "id": "NIL-kalavibhaga-purana",
@@ -2807,7 +2807,7 @@
     "note": "his own time"
    },
    "source": "ABh1931",
-   "locus": "Nīlakaṇṭha's bhāṣya introducing Kālakriyā 1-2 (Trivandrum 1931)",
+   "locus": "Nīlakaṇṭha's bhāṣya introducing Kālakriyā 1-2 (the 1931 edition)",
    "quote": [
     {
      "sa": "तत्र मन्त्रार्थवादेतिहासपुराणेषु लोके च प्रसिद्धः कालविभाग एव क्षेत्रविभागेऽपि मूलं निरूप्यमाणे",
@@ -2825,7 +2825,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "b3669dc8b1a5c177761b37d787affdba054ebd5429096323803dc9830ae863d2"
+   "sha256": "b3faa2ef7bcd2b3b59d78fd9b916858138ae7565d7a619ac12c492f09d9b32b2"
   },
   {
    "id": "JM-lineage-eclipses",
@@ -2971,7 +2971,7 @@
    },
    "assumptions": [
     {
-     "text": "the Wikisource witness ends '…विद'; the sanskritdocuments witness '…विदा'",
+     "text": "witness-a ends '…विद'; witness-b '…विदा'",
      "tag": "[text]"
     }
    ],
@@ -2981,7 +2981,7 @@
     "[text]",
     "[paramparā]"
    ],
-   "sha256": "b8fca477ac04adc2b4635d525a43c11907dd617c6d27b3dc7c0208a8cc2502ab"
+   "sha256": "98a8689342195f7882bcbc58b097fb99cd4ed61eec39fd5650ca4d69fd9d9de6"
   },
   {
    "id": "SS-chayarka-3.11",

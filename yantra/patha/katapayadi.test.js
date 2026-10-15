@@ -7,7 +7,7 @@
  *   [SRM] the rule verse "nañāvacaśca śūnyāni…", commonly attributed to the Sadratnamālā (Śaṅkaravarman, 1819) — [unverified: no printed
  *         witness in this repository; editions/panini-rahasya-full-edition.html gives only the opening words and hedges the attribution].
  *         The table below is checked as the letter-digit map katapayadi.js implements, and against the edition's printed table.
- *   [JM]  Nīlakaṇṭha Somayājī, Jyotirmīmāṃsā (ed. K. V. Sarma, VVRI Hoshiarpur 1977), pp. 1–2, 11, 31–36 (§1, §14):
+ *   [JM]  Nīlakaṇṭha Somayājī, Jyotirmīmāṃsā (the 1977 edition), pp. 1–2, 11, 31–36 (§1, §14):
  *         the Kaṭapayādi ahargaṇas of his own eclipses, the Śakābda constants, the worked eclipse example.
  *   [MJ]  Mādhava's 24 Rsines (Nīlakaṇṭha's Āryabhaṭīya-bhāṣya; Yuktidīpikā) and the "vidvān…" R-sine series (Karaṇapaddhati ch. 6).
  *   [CV]  Candravākyas: Vararuci's "gīrnaḥ śreyaḥ" = 12°03′, Mādhava's "śīlaṃ rājñaḥ śriye" = 12°02′35″ (J. Astrophys. Astr. 46 (2025) art. 4; Sarma 1956/1973).

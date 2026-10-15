@@ -1,6 +1,6 @@
 {
  "format": "parampara-etext-lines/1",
- "what": "Only what the registries quote from the e-texts, copied as data (the e-texts themselves are not redistributed). From the old public-domain editions (Trivandrum 1916, 1931) a quoted line of up to 300 characters is kept whole; a longer line, and every line of the 1977 Jyotirmīmāṃsā (whose apparatus is the editor's), is kept as the quoted excerpts only, with the whole line's length and SHA-256. Each file carries the SHA-256 of the whole e-text it was read from.",
+ "what": "Only what the registries quote from the e-texts, copied as data (the e-texts themselves are not redistributed). From the old public-domain editions (1916, 1931) a quoted line of up to 300 characters is kept whole; a longer line, and every line of the 1977 Jyotirmīmāṃsā (whose apparatus is the editor's), is kept as the quoted excerpts only, with the whole line's length and SHA-256. Each file carries the SHA-256 of the whole e-text it was read from.",
  "files": {
   "etext:jm/abh2.md": {
    "sha256": "a4c6954a16311b7eea1c0d4b2748be94beb3e1cae1482c116b8a328f1a8da31d",
