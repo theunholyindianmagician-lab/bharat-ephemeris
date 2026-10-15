@@ -68,12 +68,18 @@
       {
        "s": 0,
        "e": 25,
-       "h": "a993202af5f0"
+       "h": "a993202af5f0",
+       "en": "What is this word \"vidhiḥ\"? It means the action of prescribing or ordering from a prior state. \"Vidhīyate\" means \"it is prescribed\". What is prescribed? It is the compounding of words and the rule of case endings in the manner of the parāṅgama construction. What is this rule called? It is called a \"adhikāra\" in the paribhāṣā. What is the distinction between an \"adhikāra\" and a \"paribhāṣā\"? An \"adhikāra\" is a rule that stands in relation to an undesignated meaning, and it is established in connection with each other. A \"paribhāṣā\", on the other hand, is like a lamp that lights up the whole house from a single place. What is the special effort here? When there is an \"adhikāra\", it is necessary to be truthful in the \"paribhāṣā\", and to consider everything as true. Thus, there is a dual aspect here. Either there is a state of being concerned with one thing, or there is the ability to do so. In the state of being concerned with one thing and having the ability, and when there is an \"adhikāra\", a compounding is collected, and the rule of case endings in the manner of the parāṅgama construction is not collected. In the state of being unconcerned and having the ability, and when there is an \"adhikāra\", the rule of case endings in the manner of the parāṅgama construction is collected, and the compounding is not collected. In other cases, it is necessary to adopt appropriate and logical measures. In what other cases? When there is the ability but not the appropriate occasion, it is not adopted. In the state of being unconcerned and having the ability, and when there is a \"paribhāṣā\", the entire grammar is collected, and the compounding is not collected. In this case, the state of being concerned with one thing, the ability, and the \"paribhāṣā\" are thus inseparable. However, in some places, what should not be done is done, and in some places, what should be done is not done. What should not be done is done up to a certain point by those who are capable, starting from the first. What should be done is not done in an action by someone who is not capable. It is also understood that there is the ability in this case.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 25,
        "e": 28,
-       "h": "7de9b03e9b12"
+       "h": "7de9b03e9b12",
+       "en": "The potter is a potter, the smith is a smith. This is true when they are produced. But he himself is capable only up to the point of production.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -187,22 +193,34 @@
       {
        "s": 0,
        "e": 42,
-       "h": "db276fcfbd60"
+       "h": "db276fcfbd60",
+       "en": "Now, what is the purpose of the samarthagrahaṇa? It will be explained with the second rule, beginning with \"śrita.\" The rule is \"kaṣṭaśritaḥ narakaśritaḥ,\" meaning \"one who is dependent on hardship, one who is dependent on hell.\" What is the purpose of the samarthagrahaṇa? See, Devadatta is dependent on hardship. Viṣṇumitra is dependent on the gurukula. The third rule applies to the agent of the action with the addition of a quality: \"śaṅkulākhaṇḍaḥ kirikāṇaḥ,\" meaning \"a broken piece of a crooked stick.\" What is the purpose of the samarthagrahaṇa? Stand with the crooked stick. The broken piece runs with a club. The fourth rule applies to the purpose of the purpose, the benefit, the pleasure, and the protection: \"gohitam aśrahitam,\" meaning \"beneficial for the cow, not possessed.\" What is the purpose of the samarthagrahaṇa? It is pleasant for the cow. It is beneficial for Devadatta. The fifth rule applies to fear: \"vṛkabhayam dasyubhayam corabhayam,\" meaning \"fear of the wolf, fear of the thief, fear of the robber.\" What is the purpose of the samarthagrahaṇa? Go, do not fear the wolves. The fear of Devadatta is from Yajñadatta. The sixth rule applies with the use of a subant: \"rājapuruṣaḥ, brāhmaṇakambalaḥ,\" meaning \"a man of the king, a blanket of a Brahmin.\" What is the purpose of the samarthagrahaṇa? The wife of the king. The man of Devadatta. The seventh rule applies with the use of Śauṇḍa: \"akṣaśauṇḍaḥ, strīśauṇḍaḥ,\" meaning \"a dice Śauṇḍa, a woman Śauṇḍa.\" What is the purpose of the samarthagrahaṇa? Devadatta is skillful with dice. Śauṇḍa drinks in the tavern. Now, even when the samarthagrahaṇa is being used, why does it not become \"mahat kaṣṭam\" (great hardship)? Or, why does it not become \"mahākaṣṭaśritaḥ\" (dependent on great hardship)? When the sentence becomes \"mahat kaṣṭam mahākaṣṭam, mahākaṣṭam śritaḥ mahākaṣṭaśritaḥ,\" then it does not become \"mahat kaṣṭam śritaḥ.\" Why does it not become \"mahat kaṣṭam śritaḥ\"? Why does it not become so for someone? Why does it not become so for many? \"Sup supā\" is the rule. Indeed, the word \"bhoḥ\" initiates the rules. As in the case of prātipadikās, the origin of the rules is from different prātipadikās. This is true. However, each rule is complete in itself.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 42,
        "e": 68,
-       "h": "fc67bc77c885"
+       "h": "fc67bc77c885",
+       "en": "As much as this extends up to the noun stem, so much should be considered as the origin. Each of these should be considered up to the noun stem, not in a collective. Thus, here too, as much as this extends up to the noun stem, \"sup supā\" should be considered as a compound. This should be considered up to the noun stem for two, not for many. Why then does it not occur for two? Due to inability. How is it due to inability? It is due to inability in relation to something. If it is said that it is due to inability in relation to something, then \"rājapuruṣaḥ abhirūpaḥ\" and \"rājapuruṣaḥ darśanīyaḥ\" do not receive an explanation here. This is not a flaw. Here, the primary is in relation to something. A compound also occurs for the primary in relation to something. Where then the secondary is in relation to something and not the primary, there it does not receive an explanation: \"devadattasya gurukulam\", \"devadattasya guruputraḥ\", \"devadattasya dāsabhāryā\". This is not a flaw. Here, the sixth case of the collective is dependent on everything, such as \"gurukulam\". Where then the sixth case of the collective is not dependent on everything, there it does not receive an explanation: \"kim odanaḥ śālīnām\", \"saktvāḍhakam āpaṇīyānām\", \"kutaḥ bhavān pāṭaliputrakaḥ\". Here too: \"devadattasya gurukulam\", \"devadattasya guruputraḥ\", \"devadattasya dāsabhāryā\". If this were the sixth case of the collective, it would not be understood as \"devadattasya yaḥ guruḥ tasya yaḥ putraḥ\". What then? It would be understood as \"anyasya api guruputraḥ devadattasya kim cit\". Therefore, we think it is not the sixth case of the collective. In other cases too, when there is the ability to take something into account, even the secondary is applicable. Where else? In the case of the priest's ability. \"brāhamaṇasya sarpiḥ karoti\".",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 68,
        "e": 92,
-       "h": "57d5e50e6147"
+       "h": "57d5e50e6147",
+       "en": "Therefore, it is not possible to say that it is dependent and incapable. The commentary then asks, why is it not possible? It is very difficult to say that it is dependent and incapable. The explanation is that the meaning of words with specific modifiers is not used, or the meaning of the specific modifier is not used. If it is said that the meaning of words with specific modifiers is not used, or the meaning of the specific modifier is not used, then the phrase \"Devadatta's teacher's son\" does not apply. It should be said \"not a son of a teacher's family of Devadatta.\" Therefore, it should be said that the meaning of words with specific modifiers is not used, or the meaning of the specific modifier is not used, for \"not a son of a teacher's family of Devadatta.\" It should not be said. The commentary then asks, why is it not possible? It is because it is not attainable. Here, it should be expressed in a sentence and in a compound that it is very difficult to say that it is dependent and incapable. Whatever meaning is obtained by a sentence, \"it is very difficult to say that it is dependent and incapable,\" cannot be obtained by a compound, \"it is very difficult to say that it is dependent and incapable.\" For this reason, we say it is because it is not attainable. We do not say that it is an unattainable word. Where there is an attainable word, there is an explanation. For example: \"Devadatta's teacher's family,\" \"Devadatta's teacher's son,\" \"Devadatta's servant's wife.\" If the reason is not attainability, then the meaning obtained by a sentence, \"the wife of the king's man is Devadatta's,\" cannot be obtained by a compound, \"the wife of the king's man is Devadatta's.\" Therefore, the meaning is not obtainable by a sentence. This is the purpose here. There is an incapable compound that is not an attainable compound. Its correctness should not be. Not doing anything, not taking anything, not throwing anything out of a deep hole, is not correct. This is also not the purpose. It is essential to say the correctness of an incapable compound and an attainable compound.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 92,
        "e": 96,
-       "h": "d58fb3de9cf5"
+       "h": "d58fb3de9cf5",
+       "en": "The faces without the sun are the verses without a sun, the non-believer is one who does not partake in the sacrifice, the non-salt-eater is a Brahmin who does not eat salt. This \"suṭ\" will be for the purpose of the rule concerning the inability of a eunuch. For this very incapable compound, not for any other, the correctness of the augmentative form is established. Therefore, there is no meaning in taking it as capable.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -329,22 +347,34 @@
       {
        "s": 0,
        "e": 40,
-       "h": "03b4b6bdfe49"
+       "h": "03b4b6bdfe49",
+       "en": "Now, when it is being done, in the case of capable acquisition, it is called 'capable'. What is 'capable'? The expression of one meaning from many meanings is called 'capable'. The expression of one meaning from many words is called 'capable'. In a sentence, 'rājñaḥ puruṣaḥ' (of the king, a man) is used. In a compound, again, 'rājapuruṣaḥ' (king-man) is used. What is meant by 'many meanings'? Until 'rājñaḥ puruṣaḥ ānīyatām' (the man of the king should be brought) is said, 'rājapuruṣaḥ' (king-man) is also used. We do not say that it is brought about by someone else. Then, what is the special feature of the expression of one meaning? The omission of the vowel, the separation, and the connection with another in the most suitable way is the accent. The omission of the vowel occurs in a sentence, 'rājñaḥ puruṣaḥ' (of the king, a man). In a compound, however, it does not occur, 'rājapuruṣaḥ' (king-man). The separation occurs in a sentence, 'rājñaḥ ṛddhasya puruṣaḥ' (of the king, the man of wealth). In a compound, however, it does not occur, 'rājapuruṣaḥ' (king-man). The connection with another in the most suitable way occurs in a sentence, 'rajñaḥ puruṣaḥ puruṣaḥ rājñaḥ' (of the king, a man, of the king). In a compound, however, it does not occur, 'rājapuruṣaḥ' (king-man). Two accents occur in a sentence, 'rajñaḥ puruṣaḥ'. In a compound, however, only one occurs, 'rājapuruṣaḥ' (king-man). These are not the special features of the expression of one meaning. Then, what are they? They are grammatical. The Lord said, 'The accent of the dhātu and prātipadika is lowered first, and then in the compound, the accent is raised'. These are the special features of the expression of one meaning. The number, the specification, the addition of a suffix, and the use of the instrumental case are the special features. The number occurs in a sentence, 'rājñaḥ puruṣaḥ rājñoḥ puruṣaḥ rājñām puruṣaḥ' (of the king, a man, of the kings, a man, of the kings, a man). In a compound, however, it does not occur, 'rājapuruṣaḥ' (king-man). There is a reason why it is so. What is the reason? When that word which specifies is present, the part which is to be pronounced high is lowered. Therefore, it is not so.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 40,
        "e": 74,
-       "h": "aca15a01b454"
+       "h": "aca15a01b454",
+       "en": "For a word to be named after its meaning, it should not be done. For a word to be named after its meaning, it should be done. That is how this should be seen. This is in the form of meaning, and it is species-specific, such that no specific distinction is found here. This must be known as such. Whoever thinks that a word with a specific meaning does not indicate a specific distinction here, should understand that distinction here: apsucaraḥ, goṣucaraḥ, varṣāsujaḥ, etc. The word becomes explicit in a sentence. For example, \"The brāhmaṇa's blanket stands.\" In a condensed form, it becomes implicit. For example, \"The brāhmaṇa-kambala stands.\" There is doubt, but understanding arises, or it could be a sixth form of ellipsis. This is also without distinction. For in a sentence, something is implicit, and in a condensed form, it becomes explicit. In a sentence, it remains implicit. For example, \"Half of Devadatta's animal.\" There is doubt, whether it means \"half of Devadatta's animal\" or \"the animal that is half of Devadatta.\" In a condensed form, it becomes explicit. For example, \"Half-animal of Devadatta.\" In a sentence, there is a postpositive adjective. For example, \"Of the wealthy king, a man.\" In a condensed form, it does not occur. For example, \"King's man.\" This is also without fault. In a condensed form, a postpositive adjective can occur. For example, \"Devadatta's gurukulam,\" \"Devadatta's guruputra,\" \"Devadatta's dāsabhāryā.\" There is a consonant union in a sentence. For example, \"The king's cow and horse and man.\" In a condensed form, it does not occur. For example, \"The king's gavāśvapuruṣāḥ.\" There is a consonant union with the master in a sentence. For example, \"Devadatta's, Yajñadatta's, and Viṣṇumitra's cow.\" In a condensed form, it does not occur. For example, \"The cow of Devadatta, Yajñadatta, and Viṣṇumitra.\" Then, in this specific case of making one word refer to one thing, what is natural with words indicating meaning, or is it artificial?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 74,
        "e": 104,
-       "h": "ddaa19c6e84d"
+       "h": "ddaa19c6e84d",
+       "en": "He says it is natural. Why is this so? Because of the indication of objects. Objects are not indicated. How then can one say, \"Objects are not indicated\"? What you said, \"There are many objects, such as 'anekam', 'anyapadārthe', 'cārthe', 'dvandvaḥ', 'apatye', 'rakte', 'nirvṛtte', etc.\" These are not indications of objects. Naturally, the explanation of these words and their meanings is done in terms of their causes. For example, \"In the well, the path is to the right of the hand, and the moon is seen in the sky.\" Naturally, the explanation of the path and the moon is done in terms of their causes. Similarly, here too, \"The dvandva compound indicates such objects, and the bahuvrīhi compound indicates another object.\" Why then are they not indicated? It is because of the brevity of meaning. Objects with brief meanings are not indicated. It is necessary to indicate the objects with some word. But then, who has made this word? And who has made the maker of this word? This leads to an infinite regress. Indication is also impossible in this case. Who is capable of indicating the meanings of roots, derived nouns, suffixes, and affixes? This is not to be considered that when a meaning is indicated for a suffix, the natural meaning is not indicated. In attributive expressions, the suffix is used to denote the attribute. For example, \"white\" and \"black.\" This is an irregular arrangement. Common words are like this. Common words do not differ from each other in meaning or in special cases. However, when \"vṛkṣa\" is used, naturally it refers to a specific tree. Therefore, we think that these are not common words. If not, common words would be used for their natural meaning, and suffixes for their derived meaning. There is no movement in the indication of objects.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 104,
        "e": 109,
-       "h": "002915482150"
+       "h": "002915482150",
+       "en": "Many words indeed exist whose meanings are not known. [Example words: jarbharī, turpharītū.] However, many meanings are also understood through the use of words, using Pāṇinian rules and exceptions. There is indeed no purpose in explaining the meaning of a word that is already known. If someone were to say, for example, \"Before the sun rises, the sweet gourd is bitter, the ginger is pungent,\" what would be accomplished by that?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -371,7 +401,10 @@
       {
        "s": 0,
        "e": 9,
-       "h": "92603fc1f489"
+       "h": "92603fc1f489",
+       "en": "The purposelessness of omission is also due to inherent sufficiency. The purposelessness of omission. What is the reason? Due to inherent sufficiency. Here there are two sides, the side of usage and the side of non-usage. Inherent in this, the sentence and the compound are both present. In such cases, when dealing with a natural usage of a permanent compound, what else can be done besides relating it? And the existence or non-existence of a term is not sought. Therefore, there is no meaning in omission.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -454,17 +487,26 @@
       {
        "s": 0,
        "e": 28,
-       "h": "d4dd119a72c7"
+       "h": "d4dd119a72c7",
+       "en": "Now, those who follow the interpretation, what do you say? You say that the interpretation is for another's purpose. Now, for those who say this, what do you say about the interpretation that leaves out one's own purpose or does not leave out one's own purpose? What then? If the interpretation that leaves out one's own purpose is said, \"Bring the king,\" it brings only the king, and if it is said, \"Bring the son,\" it brings only the son. Now, for the interpretation that does not leave out one's own purpose, it obtains the dual form when both purposes are present. What then is the correct interpretation? The interpretation that leaves out one's own purpose. It is indeed reasonable that the interpretation called leaving out one's own purpose should be so. This is indeed seen in the world. A person engaged in another's work leaves his own work. For example, a carpenter engaged in the king's work leaves his own work. This is reasonable that when a king is engaged in another's purpose, he should leave his own purpose, and when a son is engaged in another's purpose, he should leave his own purpose. It is also said that when \"Bring the king\" is said, it brings only the king, and when \"Bring the son\" is said, it brings only the son. This is not a flaw. Even though he leaves his own purpose, he does not leave it entirely. He leaves that purpose which is opposed to another's purpose. For example, a carpenter engaged in the king's work leaves his own work but does not leave laughing, coughing, or itching. This purpose is not specifically opposed to another's purpose. Therefore, he does not leave it. Or, the modifier may become specific due to the order. For example, when \"The pot of ghee, the pot of oil\" is said, due to the order, the modifier becomes specific, \"This is the pot of ghee, this is the pot of oil.\" This is an awkward arrangement. For there, whatever is merely a purpose does not become a part. Indeed, it is a part when, having placed the pot of ghee on the fire, one cleans it with a bundle of grass. The modifier does not go away.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 28,
        "e": 57,
-       "h": "6c383fb7cc67"
+       "h": "6c383fb7cc67",
+       "en": "As then, in the case of \"mallikāpuṭaḥ campakapuṭaḥ,\" even among the fragrant flowers, the adjective specifies which one is mallikāpuṭa and which one is campakapuṭa. Alternatively, it could be due to the ability to distinguish. This ability is either a difference or a connection. Another person said: the ability is either a difference or a connection. Who then is the difference or the connection? In the phrase \"iha rājñaḥ,\" everything is attached to the king, meaning everyone is attached to their king. In the phrase \"iha idānīm rājapuruṣaḥ,\" the king separates the person from others, and the person is attached to the king from others. Thus, in this case, if both are separated, if he abandons desire, let him abandon it. Otherwise, it is never the case that a person alone brings about the bringing. Alternatively, there could be a case where abandoning desire is the meaning. It is reasonable that abandoning desire is the meaning. It is unreasonable. This is indeed seen in the world. A beggar, after receiving a second alms, does not abandon the first for accumulation. It is also said that both of their meanings being present, the dual form is obtained. Whose dual form is obtained? Of the first. The king is not capable of being first. Is it then the sixth? The person is not capable of being sixth. Therefore, it is obtained only of the first. It is also said that the king is not capable of being first. The meaning is established as \"he he\" with the meaning of the prātipadika being complete. There, in the meaning of the prātipadika, the dual form is obtained only of the first. Due to the unity of the whole, there is no proper derivation from the enumeration of parts. The unity of the whole is the meaning. Therefore, a proper derivation from the enumeration of parts will not occur. Some seek ability independently of each other. Some seek ability independently of each other, as they wish.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 57,
        "e": 65,
-       "h": "488404f97fb7"
+       "h": "488404f97fb7",
+       "en": "What is the distinction between sounds? We do not say \"sounds.\" What then? Between meanings. When someone says \"the king's man,\" the king refers to the man with \"this is my man.\" The man also refers to the king with \"this is my king.\" The relationship between them is expressed in the sixth person. Similarly, for the relationship between the agent and the verb in \"having taken refuge in hardship,\" it is expressed in the second person.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -573,17 +615,26 @@
       {
        "s": 0,
        "e": 28,
-       "h": "c2b7cdd3a987"
+       "h": "c2b7cdd3a987",
+       "en": "Now, if there is the ability for ekārthībhāva, or if there is the ability to consider something separately, what has become of this in the rule? It has become this, he says. How so? This sameness is with the word meaning, a compound. And sameness is also an upasarga. Upasargas are also like this, wherever a verb-forming word is used, they say it indicates a special action. And here, no verb-forming word is used such that there is sameness of ability. From this usage, this must be understood: here, no verb-forming word is used such that there is sameness of ability. For example, when seeing smoke, one understands there is fire; when seeing the three-storied house, one understands there is a wandering ascetic. What then is the word that is suitable for this usage? It is said: suitable for connection, suitable for derivation, suitable for inference, suitable for combination. When there is the ability for ekārthībhāva, then this construction is made: suitable for connection, suitable for derivation, suitable for combination. For example, ghee is said to be connected, oil is said to be connected. It is understood as having become one. When there is the ability to consider something separately, then this construction is made: suitable for inference, suitable for combination. What then is the meaning of binding here? It is said: combined. For example, these two ropes are said to be combined when tied with iron or a hook. It does not necessarily bind only in combination. What then? It also exists in the morning. For example, in combination, these two ropes are said to be combined when they do not leave each other. Or it exists among those of the same species. For example, we have a connection with the Gārgyas, we have a connection with the Vatsas. The meaning is connection.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 28,
        "e": 70,
-       "h": "efd2f069a8ba"
+       "h": "efd2f069a8ba",
+       "en": "Now, in that context of capability and consideration, the specific case where a single meaning is assigned due to different endings will be explained. There, in the context of capability and consideration, when different endings are used, prohibitions against using certain endings are established. In that context of capability and consideration, when different endings are used, certain endings are obtained. The prohibitions against these endings should be stated. The prohibition is as follows: \"This is a stick.\" \"Take it away.\" By considering the stick and the act of taking it away as separate, the prohibition is established. \"Your rice.\" \"Cook it.\" \"Your rice.\" \"It will be yours.\" \"My rice.\" \"Cook it.\" \"It will be mine.\" By considering the rice and the possession as separate, prohibitions are established. The prohibitions against these should be stated. When it is said, \"Due to different endings,\" it is not said, \"It is taken with another ending.\" What then? We rely on linguistic evidence. What the word says is our evidence. The word here indicates existence. \"This is a stick.\" \"It exists.\" This stick, by becoming the doer and being associated with another word, becomes the instrument. For example, someone asks, \"Who is where?\" \"Where is Devadatta?\" He replies, \"He is on that tree.\" \"Which tree?\" \"The tree where he is standing.\" The tree, by becoming the locus and being associated with another word, becomes the doer. The prohibition against the combination of words is as follows. The prohibition against the combination of words should be stated. \"Of the king, the cow, the horse, and the man, the king's cow, horse, and man\" or \"Of the more capable ones.\" The combination of words of the more capable ones will be formed. Which are the more capable ones? Those that are in a dual relationship. Why is this so? They naturally achieve this form. For example, \"This boy is more capable for study.\" It is understood as \"a capable student.\"",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 70,
        "e": 91,
-       "h": "e1f088dea8db"
+       "h": "e1f088dea8db",
+       "en": "Another person said: The compound will be formed from the more capable words. Which are the more capable ones? Those that are in the dvandva form. Why is this so? These are equally capable, but another word is the king. The king has capability with respect to himself, his brother, and his paternal uncle or son. The king's capability comes from the group, not from the parts. Another person said: From the group capability of the more capable ones. The compound will be formed from the more capable words, from the group capability. Why is this so? Only from the group capability. In this view, this is not supported. But this is supported. How? Not even here does the compound of the king with the horse and man, along with the cow, form a compound. Then what? For the cow that is dependent on the king, the compound with the horse and man does not form a compound. Here the main thing is the cow. And the compound of the main thing, even if it is dependent, is formed.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -680,12 +731,18 @@
       {
        "s": 0,
        "e": 48,
-       "h": "891cf8adc5a8"
+       "h": "891cf8adc5a8",
+       "en": "The sentence is explained as a special case of the savyaya karaka construction. The sentence is explained as a savyaya, a sentence with a single karaka, and a sentence with a karaka qualifier. The word \"savyaya\" is pronounced loudly. It is pronounced softly. The sentence with a single karaka. He cooks rice. The sentence with a karaka qualifier. He cooks soft, unctuous rice. And also the sentence with an action qualifier. He cooks well. He cooks badly. Another person said: It should be explained as a sentence with a qualifier. All these are action qualifiers. The sentence with a single karaka. Ask, ask. In a sentence with identical words, the pronouns should be replaced. In a sentence with identical words, the pronouns should be replaced as usual. What is the purpose? In a sentence with different words, do not replace the pronouns. This is a rule. Take this stick and cook rice. The cooked rice will be yours. Take this stick and cook rice. The cooked rice will be mine. In yoga, there is a prohibition with the initial words. With the initial words, there is a prohibition in yoga. The village is yours and mine. Why is \"icham\" said? Just as the prohibition with the initial words is said in yoga, this is a new sentence construction for sentences with identical words. This is to be known as hateful: All this is subject to variation. The teacher, becoming a friend, teaches that with the initial words, it is just as it is said. In a sentence with identical subjects, the qualification is not possible due to lack of ability. In a sentence with identical subjects, the qualification should be made possible. In a sentence with identical subjects. I will give you rice. I will give you soft rice. In a sentence with identical subjects. In a sentence with identical objects. He stands by the riverbank. The branch of the tree hangs down. I give you rice from the grains. He gives me rice from the grains. Why does the reason not succeed? Due to lack of ability.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 48,
        "e": 79,
-       "h": "f049d9db6a98"
+       "h": "f049d9db6a98",
+       "en": "In the phrase \"rājagavīkṣīre,\" there is a dual-ending relationship because it refers to two sixes. In the phrase \"rājagavīkṣīre,\" there is a dual-ending relationship. Why is this so? Because it refers to two sixes. Here, there are two sixes: \"rājñaḥ goḥ kṣīram\" (the king's cow's milk). Until \"sup saha supā\" (milk together with sugar), it is called a dual-ending relationship. It is not understood as a dual-ending relationship of two neuter-ending nouns. How then? It is a dual-ending relationship of a compound with two forms. Even \"rājagokṣīram\" (the king's cow's milk) is obtained, but it should not be like this. It should be like this when the sentence is \"goḥ kṣīram gokṣīram rājñaḥ gokṣīram rājagokṣīram\" (the cow's milk, the cow's milk, the king's cow's milk, the king's cow's milk). But when the sentence is \"rājñaḥ goḥ kṣīram\" (the king's cow's milk), it should not be like this. Why then is it not like this? Because it is established that the king's cow can produce milk. This is established. How? The king's cow forms a compound with milk, not just any cow. What should be said about this? Not this. How does it not follow? Just as this cow does not become satisfied with just milk, so too the king's cow does not become satisfied with just milk. Here, \"rājñaḥ yā gauḥ tasyāḥ yat kṣīram\" (the king's cow, her milk). Moreover, here, the cow does not form a compound with milk while waiting for the king. Why not? Because it is unable to do so. How is it unable to do so? Something dependent is unable to do so. How then does \"goḥ kṣīram apekṣamāṇāyāḥ rājñā saha samāsaḥ\" (the cow's milk waiting for the king) form a compound? Here, the cow is the main one. And even the dependent one forms a compound with the main one.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -733,12 +790,18 @@
       {
        "s": 0,
        "e": 25,
-       "h": "07d4e68bf146"
+       "h": "07d4e68bf146",
+       "en": "Now, why is the ability to use 'samartha' established in the section on words? In the section on words, the use of 'samartha' is established in the treatise on phonetics due to immediate recognition. In the section on words, the establishment of the ability to use 'samartha' is only necessary for immediate recognition, as it should be understood. \"Stand, yogurt, you should eat,\" \"Stand, girl, take the umbrella, Devadatta,\" are examples. Due to the common application of rules for the ability to use 'samartha', there is no point in specifying it. This ability to use 'samartha' is common to the rules. What then is the rule? It is a compound. As long as the person is capable of saying \"compound,\" he is capable of the rules for words. Also, in this state, with the ability to use 'samartha', it is possible to initiate or stop anything. Due to the common application of rules for the ability to use 'samartha', specifying it is pointless. It is established for those who are capable. This is established. How so? The rules for words of those who are capable should be stated. Even then, it does not apply to dual and singular forms. Or it is due to the specification of a single remainder. Or this is the specification of a single remainder. For those who are capable and for the capable, for the capable, for the capable. Even then, it only applies to forms starting with six. For in forms starting with six, the single remainder is complete. This is not a flaw. For each sentence is seen to be complete for dual and singular forms as well. Even then, it does not apply to forms with distinct endings. From the capable word to the capable word, the rule is: the rule for the capable is capable rule, the rule for the capable is capable rule, the rule from the capable is capable rule, the rule for the capable is capable rule.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 25,
        "e": 30,
-       "h": "81cbd0ad4ee7"
+       "h": "81cbd0ad4ee7",
+       "en": "The rule for a word is word formation, the rule for two words is word formation, the rule for words is word formation, the rule from a word is word formation, the rule in a word is word formation. Also, capability rule, also capability rule, also capability rule, also capability rule, also capability rule, also capability rule. Also word formation, also word formation, also word formation, also word formation, also word formation, also word formation. Also capability rule, also word formation, capable is word formation. The previous compound is a final elision compound with a random division.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -846,17 +909,26 @@
       {
        "s": 0,
        "e": 30,
-       "h": "f7a9e8df7916"
+       "h": "f7a9e8df7916",
+       "en": "In cases with the same subject, the specification is not possible due to incapability. In cases with the same subject, the specification is necessary. A brave person is a man who is brave. Why then does the cause not succeed? Due to incapability. How is it due to incapability? If it is said that the substance is a word-denotation, then if the substance is not a word-denotation, there is no capability. But a quality is a word-denotation, so there is capability. One is bravery as a quality, and another is manhood. There is no difference, so there is capability. Another example is Devadatta being different from horses and cows, but there is no capability for that. What is the distinction that allows capability for qualities but not for substances? This is the distinction. One is the same subject, and another is bravery as a quality, and another is manhood. Even for the same substance and word-denotation, there is capability due to the difference in qualities. It is impossible for a substance to be the cause of a quality. It is also internal. Even if it is internal, it is not perceivable. For example, when saying \"sweet\" for honey, the sweetness is not perceived, or \"pungent\" for ginger. Even for a quality and word-denotation, it is impossible to assert the cause of a quality by a substance. Then, why does the quality and word-denotation assert, while the substance and word-denotation does not? Thus, there is capability or not between these two. Where does this happen with the same subject? Where everything is the same: Indra is Śakra, Puruṣa is Purandara. Kandu is Koṣṭha, Kuśūla is Kuśūla. It is not necessary to form compounds for relatives or to create new words. Why? Because the meaning is conveyed by the use of words. When it is intended to convey the meaning, the word is used. In that case, since it has been said once, it should not be used again for the same meaning.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 30,
        "e": 61,
-       "h": "7333ac9640d5"
+       "h": "7333ac9640d5",
+       "en": "Why is there no use of the words mentioned? It is not the case that now it becomes \"bhṛtyabharaṇīyaḥ\". These two are not of the same meaning. One is applicable to the capable, the other to the one who deserves support: the capable is called \"bhṛtya\", the one who deserves support is called \"bharṇīya\". If there is a general term and a specific term in a certain place, then here too, if there is a general term and a specific term, it is obtained. For example, \"darśanīyāyāḥ mātā\" means \"darśanīyamātā\". Here too, there is a general term and a specific term. What then is that? \"Sadbhāvānyabhāvau\". Nowhere is \"sadbhāvānyabhāvau\" said to be a general term with a specific term. There, the exceptional usage is understood: where the general term and specific term are appropriate, and where the general term and specific term are not appropriate, and where everything is general in terms of \"sadbhāvānyabhāvau\" and the substance. Or, it is said that the general term is adopted where it is general and not general. Nowhere is this general term not adopted. Or, as much as it is said to be with the same substance, it is said to be with the same context. Substance, indeed, is said to be the context in the world. As for example, \"vyuditam\" in one substance, \"vyuditam\" in one context. Similarly, in grammar, it is understood as \"anadhikaraṇavāci\" from \"vipratiṣiddham ca anadhikaraṇavāci\". Thus, it is also necessary that where the same context is not possible, it becomes impossible. What is the purpose? \"Sarpiḥ kālakam yajuḥ pītakam\". For this meaning, if it is said that the same context is not possible, then here, \"ṣatvam\" is not obtained. As said, \"adhātvabhihitam\". Thus, it is also necessary to make a distinction in the same context. \"Vīraḥ pūruṣaḥ vīrapuruṣaḥ\". Why is it impossible due to this?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 61,
        "e": 90,
-       "h": "0b487db8b7b4"
+       "h": "0b487db8b7b4",
+       "en": "It is not, for it is based on the validity of the statement. It is not, for it is a duty. Why is it so? Because it is based on the validity of the statement. Because it is based on the validity of the statement, a compound will be formed here. What is the validity of the statement? \"Samānamadhyamadhyamavīrāḥ\" and so on. And in cases of omission. And in cases of omission, specification is necessary. Niṣkauśāmbiḥ, Nirvārāṇasiḥ. And in cases of omission. What is it? Because it is based on the validity of the statement. What is the validity of the statement? \"Kugatiprādayaḥ\" and so on. There is another purpose for this statement. What is it? \"Surājā, atirājā\" and so on. We do not say that it is based on the validity of the rule. What then? It is based on the validity of the vārttika. But it is established from the statement \"kvāṅksvatidurgativacanāt prādayaḥ ktārthe\". Or it is established because of the purpose. Or it is established again because of the purpose. What is this because of the purpose? Its meaning is \"tadartha\", the meaning of \"tadartha\" is \"tadarthasya gatiḥ\", the movement of \"tadarthasya gatiḥ\" is \"tadarthagatiḥ\", and the purpose of \"tadarthagatiḥ\" is \"tadarthagateḥ\". The one who is capable of Kauśāmbi is called \"nisā\". Or the meaning is \"tadartha\", the meaning of \"tadartha\" is \"tadarthasya gatiḥ\", the movement of \"tadarthasya gatiḥ\" is \"tadarthagatiḥ\", and the purpose of \"tadarthagatiḥ\" is \"tadarthagateḥ\". The one who is capable of Kauśāmbi is called \"nisā\".",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -984,22 +1056,34 @@
       {
        "s": 0,
        "e": 29,
-       "h": "6d20af8d3c46"
+       "h": "6d20af8d3c46",
+       "en": "Now, where there is a connection of many things, what is the dual form of the compound there? It is without distinction. Who is the exception here? If it is a dual form of the compound, it is a dvandva and involves multiple elements. If it is a dual form of the compound, it is a dvandva and multiple elements should be considered. In the sense, it should be said \"multiple.\" For example, \"plakṣa nyagrodha khadirapalāśaḥ\" etc. This is not a flaw. Here too, a dual form of the compound will occur. If it is a dual form of the compound, then no, because there is no duality among many. If it is a dual form of the compound, then that is not so. Why? Because there is no duality among many. It is not necessary to form it in this way: \"plakṣaḥ ca nyagrodhaḥ ca khadiraḥ ca palāśaḥ ca\" etc. Then why would this formation be made: \"plakṣaḥ ca nyagrodhaḥ ca plakṣanyagrodhau khadiraḥ ca palāśaḥ ca khadirapalāśau plakṣanyagrodhau ca khadirapalāśau plakṣanyagrodhakhadirapalāśāḥ\" etc.? The hotṛ potṛ neṣṭodgātāraḥ would not be successful. It would be \"hotā potā neṣṭodgātāraḥ\" etc. This is also not to be done. When such a formation is made, \"hotā ca potā ca hotāpotārau neṣṭā ca udgātā ca neṣṭodgātārau hotāpotārau ca neṣṭodgātārau ca hotāpotāneṣṭodgātāraḥ\" etc., the hotṛ potṛ neṣṭodgātāraḥ would not be successful. There is also a prohibition at the end of the compound. The prohibition at the end of the compound should also be stated. For example, \"vāktvaksrugdṛṣadam\" etc. It would be \"vāktvacasrugdṛṣadam\" etc. This is not a flaw. Here too, a compound with another will occur together. \"sruk ca dṛṣadam ca srugdṛṣadam tvak ca srugdṛṣadam ca tvaksrugdṛṣadam vāk ca tvaksrugdṛṣadam ca vāktvaksrugdṛṣadam\" etc. The hotṛ potṛ neṣṭodgātāraḥ would be successful in this way.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 29,
        "e": 66,
-       "h": "ae9328e90a0c"
+       "h": "ae9328e90a0c",
+       "en": "Here also, with the very fine hair of the bald-headed man wearing white clothes, the two do not fit in the surrounding cold passage. Let there be then without distinction. Without distinction, there is a compound of many words. If without distinction, there is a compound of many words, then what is the fault? Then the fault is in the case-ending of the masculine noun after the elision of a vowel. Then the fault is in the case-ending of the masculine noun after the elision of a vowel. The vowel. The previous room is disliked, the next room is disliked. The vowel. The compound-ending. The five cows are liked. The compound-ending. The masculine noun. The equality of the throat and the rauḍra, or not because of the nature of the compound. Or this is not a fault. What is the reason? Because of the nature of the compound. Here the compound is called tatpuruṣa, and the two case-endings will be in the compound-ending of the masculine noun. What is the vowel? Because of the prohibition of the final vowel, the vowel of the first member should be used, thus the vowel of the first member is used with prohibition. This prohibition is not appropriate. In prohibition, it is said to be beyond. Previously, the final vowel is beyond the vowel of the first member. We do not say beyond prohibition. What then? Beyond the prohibition of the internal member. Because of the strength of the vowel of the internal member, or because of the vowel of the internal member, the vowel of the internal member is stronger. What then is the internal member and what is the internal vowel? The compound is the internal member, and the tatpuruṣa is the internal vowel. Then it should be said that the vowel of the internal member is stronger than the vowel of the internal vowel. It should not be said. However, the use of the singular vowel in the case of the internal vowel indicates the strength of the vowel of the internal member. The teacher indicates that the vowel of the internal member is stronger than the vowel of the internal vowel when the student reads the final vowel in the singular in the cases of yuktārohyādi. Who then is worthy of reading the final vowel in the singular in the cases of yuktārohyādi?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 66,
        "e": 96,
-       "h": "ee1779421be5"
+       "h": "ee1779421be5",
+       "en": "Thus it is said that one recites as follows: \"ekaḥ śitiḥ ekaśitiḥ ekaḥ śitiḥ pādaḥ yasya\" (this is not correct). Thus the construction will be: \"ekaḥ śitiḥ eṣu te ime ekaśitayaḥ ekaśitayaḥ pādāḥ yasya\" (even so, this is not the meaning when recited). \"igante dvigau\" (this is the vowel here that will be obstructed). For this, the bahuvrīhi compound with tatpuruṣa construction would be \"susukṣmajaṭakeśena sunatājivāsanā samantaśitirandhreṇa\" (what is the fault here?). The fault here is that it would not be antodātta due to prohibition. This is not a fault. The characteristic of a bahuvrīhi compound with tatpuruṣa construction is not being taken up here. What then? If there is a characteristic of a bahuvrīhi compound with tatpuruṣa construction, it will be antodātta due to prohibition. But does it not also have a qualifier in excess? Because of the plural form, it will not be so. For this, the bahuvrīhi compound with tatpuruṣa construction would be taken up. \"adhikaṣaṣṭivarṣaḥ\" (what is the fault here?). The fault here is that it would not be antodātta due to prohibition. This is not a fault. \"igante dvigau\" (this vowel will be here). Here also, \"adhikaṣaṣṭivarṣaḥ\" (the compound will be taken up). In the chapter on counting, the tatpuruṣa construction of numbers up to thirty-three is explained. This is not a fault. \"avyayādeḥ\" (thus it is). What then is the reason for \"avyayādeḥ\" (thus it is)? Here, let there not be \"gotriṃśat\" and \"gocatvāriṃśat\". For this, the bahuvrīhi construction would be taken up. \"saṅkhyayā avyayāsannādūrādhikasaṅhyāḥ saṅkhyeye\" (we will not use the number in counting). How then?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 96,
        "e": 110,
-       "h": "3a7d376f3542"
+       "h": "3a7d376f3542",
+       "en": "Thus, the construction will be: \"adhikā ṣaṣṭiḥ varṣāṇām asya\" (meaning \"more than sixty years of his\"). Just as then that yoga is rejected, in the same way it is obtained through the previous construction. How is that yoga rejected? Because the word \"aśiṣyaḥ\" is a number word that comes after a number, like a number itself, it indicates. In that rejected yoga, we will treat the number as a number. Thus, the construction will be: \"adhikā ṣaṣṭiḥ varṣāṇi asya\" (meaning \"more than sixty years of his\"). In all cases, we will not be freed from \"adhikaṣaṣṭivarṣāt\" (meaning \"from more than sixty years\"). How? As long as that yoga is rejected and this construction exists: \"adhikā ṣaṣṭiḥ varṣāṇām asya\" (meaning \"more than sixty years of his\"). But if it is said that \"adhikaṣaṣṭivarṣaḥ\" (meaning \"more than sixty years\") does not succeed, then it is successful. How? As long as that yoga is rejected and this construction exists: \"adhikā ṣaṣṭiḥ varṣāṇi asya\" (meaning \"more than sixty years of his\"). But \"adhikaśatavarṣaḥ\" (meaning \"more than a hundred years\") does not succeed. Effort should be made here.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1107,12 +1191,18 @@
       {
        "s": 0,
        "e": 40,
-       "h": "ad41f1e9fe51"
+       "h": "ad41f1e9fe51",
+       "en": "What is the purpose of this? You say it is not there. It is not there because it is not possible here. How is it not possible? The same subject does not become impossible. This is then. When being beaten, you also give an example of being beaten. But it is also said that it is not there because it is not possible. How is it not possible? The same subject does not become impossible. This is not a flaw. It has been explained in the rules. Therefore, for someone who has been invited, when the action is remote, the verb form should be in the sixth person. For someone who has been invited, when the action is remote, the verb form should also be in the third person for the other. Up to the sixth person. For the king of Madra, the king of Magadha. The verb form for the invited person. With a pot, you say it is not there. There is no difference whether the action is remote or not. This is then. With a goat, with a bull. Taking that as the reason, it should be done. The verb form for the invited person should be in the third person for the other. This should also be clearly stated. Because in the verb form, the ending changes according to the meaning. When being ordered, the verb form for the invited person changes to the third person for the other. This should also be applied here. With the earth, with fire, with the wind, with the sun. What about here? Taking that as the reason, it is the stronger one. This is also established. With the cows, with the horses, with the master. This is neither up to the sixth person nor for the invited person. Because the same subject does not have an endless relationship with the same subject when it is remote. The same subject should have an endless relationship with the same subject when it is remote. With a sharp needle, pierce with a sharp knife. What about the reason? It does not succeed because it is not endless.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 40,
        "e": 80,
-       "h": "7854f7861745"
+       "h": "7854f7861745",
+       "en": "And also, when the distant part of another is being made, the previous one will also become distant. Because of the fixation on vowels. Because of the fixation on vowels, it does not succeed. The fixation on vowels is not done immediately. Even in the meter. Even in the meter, the previous part becomes a distant part. This should be said. \"May your father, the most renowned of the Maruts, bless you.\" \"I address you, daughter of the sky.\" \"Choose, daughter of the sky.\" And also the prohibition of invariable words. The prohibition of invariable words should be said. \"Here, let me not be.\" \"Chant loudly, chant softly.\" Of the state of being invariable. Of the state of being invariable, this should be said. \"Here, let me not be.\" \"Chant near the fire, chant far from the fire.\" Then for what purpose is the fixation on vowels done? The fixation on vowels is done to prevent the loss of the vowel. The fixation on vowels is done to prevent the vowel from being lost, \"Let me not be lost.\" \"With a knife, a sacrifice.\" Not because of the nature of being a subanta ending in a vowel. Not because it is necessary. What is the reason? Because of the nature of being a subanta ending in a vowel. A subanta ending in a vowel becomes a parāṅgavabhāva in the subloka. A prātipadika ending in a vowel becomes a subanta in the subloka when it is made. The characteristic of a pratyaya should indicate subantaikāntatā. Therefore, the fixation on vowels should not be done to prevent the loss of the vowel. When a prātipadika is in the sthāya, supaḥ luk is said. Therefore, by grasping the vowel, there is no meaning. This is then the purpose, \"Let me not be in the ṣatvaṇa state.\" \"Pour water into the well, cover with leather.\" This also does not have a purpose. Here, \"Pour water into the well\" will become the primary word. \"Cover with leather\" will not become the secondary word because of the rule from the primary word. And also, in the samāsa, this happens, the primary word becomes the secondary word. No, he says. Generally, this happens. The primary word becomes the primary word, the secondary word becomes the secondary word.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1172,12 +1262,18 @@
       {
        "s": 0,
        "e": 30,
-       "h": "297af80774d1"
+       "h": "297af80774d1",
+       "en": "What is the purpose of prior specification? Prior specification is for the sake of the cessation of the application of terms. Prior specification is performed so that the term for a compound does not cease to apply. When prior specification does not occur, there are no opportunities for terms like the invariable form to hinder the term for a compound. \"Do not hinder it\" is what prior specification means. But even when prior specification is occurring, why do terms like the invariable form not hinder it? When prior specification is occurring, the terms for the parts truly begin to apply to the term for a compound. Then there will be a convergence of the terms for the forms. The term for a compound will also be without opportunity. The term for a compound will have opportunity from the term for the form. What is opportunity? Clarity and the like are opportunity. Clarity is seen in \"paṭu\" as \"vispaṣṭapaṭu\". There is no opportunity here. This style of the teacher is clearly seen, by which the work of the parts truly becomes the work of the whole. By which the work of the parts, the vowel becomes the work of the whole, the compound will be formed. Clarity and the like in the case of the term for the form. This is then the rule about the crow and palm tree. Here too, the formation of the suffix truly becomes the term for a compound by which the work of the parts is performed. From the compound and also from the subject matter of the compound. This is then the rule about the king and the cow. Here too, it is necessary to state the term for a compound as the dependent of the tatpuruṣa compound as it should be. This is then the rule about the repetition. Here too, it is necessary to state the term for a movement as the movement-forming suffix as it should be. The term for a movement as \"gati\" and \"gatau\" is the derivation as it should be. If that is not there, then again in the meter. If it is there, then it is established by that. Even so, with one term, there is no simultaneous possibility.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 30,
        "e": 32,
-       "h": "5482d18cf15f"
+       "h": "5482d18cf15f",
+       "en": "A substitute should be added. Therefore, the prior statement must be made.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1232,7 +1328,10 @@
       {
        "s": 0,
        "e": 27,
-       "h": "a10ab82b8b04"
+       "h": "a10ab82b8b04",
+       "en": "What is the purpose of sahavacana? Sahavacana is used for separate words that do not form a compound. Sahagrahaṇa is applied to the bhūtā (nouns) that form a compound, such that each should not be considered separately. What then? If each were to be considered separately as a compound, the ṛkpad would be placed at the end. Here, in \"rājāśvaḥ,\" two vowels would be present. How then does it achieve the separate naming of each? Each sentence is seen to be complete. For example, in the case of the vṛddhiguṇasañjña, each is seen to be separate. But is this not also an example of sentence completion in a collection? For example, \"gargāḥ śatam daṇḍyantām,\" where the meaning is that the kings pay with gold, and do not punish each one individually. Given this example, if it is said \"each one\" there, then here too sahagrahaṇa should be applied. But there, the phrase \"each one\" is used separately, and in the case of the vṛddhiguṇasañjña, it is not the case that sahagrahaṇa applies here either. Thus, given that sahagrahaṇa is applied, the purpose of this should be understood as a means to an end, as with the vṛddhiguṇasañjña. And when the means are established, the division of the means is carried out. \"Saha\" is combined with \"sup.\" With what does \"saha\" combine? With samarthena. Anuvyācalat and anuprāviśat are also combined with \"saha.\" From there comes \"supā.\" \"Supā\" is also combined with \"saha sup.\" The authority and the characteristic are also combined. For any compound, if there is no characteristic other than this, this will be its characteristic. For example, \"punarutsyūtam vāsaḥ\" and \"punarniṣkṛtaḥ rathaḥ.\" With this, the elision of the case-ending and the retention of the original vowel of the first member are explained. With this, the compound \"saha\" also explains the elision of the case-ending and the retention of the original vowel of the first member. \"Vāsasīiva\" and \"kanye iva\" are also examples.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1264,7 +1363,10 @@
       {
        "s": 0,
        "e": 4,
-       "h": "0b1018b35725"
+       "h": "0b1018b35725",
+       "en": "Why is the large term used? How should the purpose of the small term be understood? \"The invariable becomes invariable\" means the invariable. And \"the invariable is a compound denoting an invariable\" does not need to be said.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1303,7 +1405,10 @@
       {
        "s": 0,
        "e": 11,
-       "h": "4b5c283e09a0"
+       "h": "4b5c283e09a0",
+       "en": "Here, why does it not happen? [Someone might ask] \"Why are there no examples like sumadrāḥ, sumagadhāḥ, saputraḥ, sacchātraḥ?\" [Patañjali responds] \"It is because they are examples of abundance and friendship.\" This is not a flaw. Here, some compounds are primarily based on the first member, some on the second member, some on another member, and some on both members. The compound that is primarily based on the first member is avyayībhāva, the one based on the second member is tatpuruṣa, the one based on another member is bahuvrīhi, and the one based on both members is dvandva. Also, here, the primacy of the first member is not established. Or perhaps these compound meanings are not indicated. If so, then the meanings of the invariables are indicated. In these meanings, whatever invariable exists, it is compounded with a subant (a word that indicates a part or a member of a whole).",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1344,7 +1449,10 @@
       {
        "s": 0,
        "e": 13,
-       "h": "1c9505700218"
+       "h": "1c9505700218",
+       "en": "What is the purpose of \"asādṛśye\"? As if Devadatta, so if Yajñadatta. \"asādṛśye\" is said. There, this does not succeed: as per ability, as per strength. Why is this so? \"as if\" in this type of expression, \"thāl\" is used and it also applies in cases of similarity. This is not a flaw. This \"as if\" word exists as an un-derived prātipadika. There is an expression \"thāl\" in this type of expression. This is the acceptance of an un-derived prātipadika. But why does the acceptance not occur for one who uses \"thāl\" in this type of expression? He attains the state of similarity through the previous rule. Due to the inability to use prohibitive expressions, it will not happen.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1375,7 +1483,10 @@
       {
        "s": 0,
        "e": 3,
-       "h": "76648274d1c0"
+       "h": "76648274d1c0",
+       "en": "So, what is the purpose of \"sub\" again? Thus, it became \"sub\" only for \"māṣa\" as it should be. For \"māṣa,\" for \"sūpa,\" for \"odana.\"",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1415,7 +1526,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "b2745106f7a7"
+       "h": "b2745106f7a7",
+       "en": "The words ending in the third syllable are not like the previously mentioned ones. It should be said that the words ending in the third syllable agree with the case-ending along with the transformation. The words ending in the third syllable are not like the previously mentioned ones. They are shown in the chapter on irregular formations. With akṣa, it is not as it was before, as in akṣa-pari, śalākā-pari. It should be said that akṣa and śalākā are singular. It should also be said that akṣa and śalākā are in the singular form. Here, it should not be so. With akṣābhyām, it is done with akṣaiḥ. In the context of gambling transactions, it should be said that this is in the context of gambling transactions. Here, it should not be so. This is not done with akṣeṇa as it was before with śakaṭena.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1455,7 +1569,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "3f649a12a06a"
+       "h": "3f649a12a06a",
+       "en": "The division of yoga is to be made. This is the section called vibhāṣā. Then, apaparibahirañcavaḥ pañcamyā, that is, the fifth is to be taken. Is it possible to take the fifth? How? With a subanta, it is stated that with these instrumental, locative, and ablative cases, the fifth is prescribed in yoga. There, even in between, the taking of the fifth will result in a compound ending in the fifth case. What is the purpose of this? The fifth is not prescribed in yoga with an external word. Even there, as it should be. From an external word. And even when the fifth is being taken, how is it that the fifth is not prescribed in yoga with an external word? Because of the possibility of taking the fifth.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1488,7 +1605,10 @@
       {
        "s": 0,
        "e": 4,
-       "h": "dd410dad61a5"
+       "h": "dd410dad61a5",
+       "en": "The determination of limits is possible to do. How? It is stated with the fifth case. And also, the fifth case is prescribed for the verb's object. And for these very meanings, āṅ becomes a marker for the verb's object, not elsewhere.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1524,7 +1644,10 @@
       {
        "s": 0,
        "e": 8,
-       "h": "599693e1562e"
+       "h": "599693e1562e",
+       "en": "What is the example? The example is Hāstinapura following Vārāṇasī, and Pāṭaliputra following Hāstinapura. And it is said, \"Whose length?\" The Ganges is long, and Vārāṇasī is also long. Then, why does this form a compound with the Ganges and not with Vārāṇasī? Therefore, it is explained by the characteristic: the Ganges is indeed the characteristic, not Vārāṇasī. Or, it is said, \"Whose length?\" The Ganges is long, and Vārāṇasī is also long. In this case, the superior course is understood: the better length is that of the Ganges, not of Vārāṇasī.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1564,7 +1687,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "af4d323b7d01"
+       "h": "af4d323b7d01",
+       "en": "Why did the causative affix 'ca' occur? The meaning of the causative affix 'ca' is clear. It applies to verbs like 'tiṣṭhadgu' and others like it. Where should it not be? The most extreme case of the causative is 'tiṣṭhadgu'. 'Tiṣṭhadgu' is used in a specific time context. 'Tiṣṭhadgu' is used in a specific time context, it should be said. Cows stand at this time, 'tiṣṭhadgu'. 'Vahadgu' is used for carrying. 'Khaleyavādīni' and other similar forms are used only with the first person singular. 'Khaleyavādīni' and other similar forms are used only with the first person singular and cause problems with other cases. 'Khaleyavam', 'khalebusam', 'lūnayavam', 'lūyamānayavam', 'pūtayavam', 'pūyamānayavam' are examples of such forms.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1620,7 +1746,10 @@
       {
        "s": 0,
        "e": 28,
-       "h": "9d472438ea56"
+       "h": "9d472438ea56",
+       "en": "What is the purpose of the vocative case? The compound should be according to the Vibhāṣā. Even a sentence released with a compound should be according to the Vibhāṣā. For example, \"pāram gaṅgāyāḥ\" (the shore of the Ganges). This does not have a purpose. The great Vibhāṣā is the original. With this, even a sentence will be formed. Then, the purpose is to release the sentence with the avyayībhāva and the sixth case compound, for example, \"gaṅgāpāram\" (the shore of the Ganges). This also does not have a purpose. This is also a Vibhāṣā, and the sixth case compound as well. Both will be formed from the sentence. Therefore, the answer is given. The sixth case is used for \"pāre madhye\" (on the other side of the middle). One should say \"pāre madhye ṣaṣṭhyā vā\" (on the other side of the middle in the sixth case). In the vocative case, there is no sixth case compound, just as in a case where only one part is emphasized. In an unemphasized vocative case, there is no sixth case compound, just as in a case where only one part is emphasized. Therefore, when a compound is formed with a one-part compound, the sixth case compound does not form. What then is the reason that a sixth case compound does not form when a compound is formed with a one-part compound? The usage of the sixth case compound is according to the Vibhāṣā. In the usage of the sixth case compound, there is an exception for the Vibhāṣā. Here again, in the vocative case, when it is being used, there is one usage of the sixth case compound, and in the usage of the sixth case compound, there is an exception for the Vibhāṣā. The addition of the suffix \"eka\" is also necessary. The addition of the suffix \"eka\" is necessary. For example, \"pāregaṅgam\" (the shore of the Ganges). This is not necessary. The irregularity of the seventh case is established. It is established when the seventh case is used, but when any other cases are used, it is not established.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1675,7 +1804,10 @@
       {
        "s": 0,
        "e": 27,
-       "h": "03f73ef06028"
+       "h": "03f73ef06028",
+       "en": "There is an objection to the use of numbers with river names in a compound when the meaning is different. This objection must be stated. The term \"dvīrāvatīka\" refers to a place, and \"trīrāvatīka\" also refers to a place. \"With rivers and numbers\" is what is reached. It is not to be stated. Here, some compounds are primarily based on the first element, some on the second element, some on a different element, and some on both elements. The compound primarily based on the first element is avyayībhāva, the one primarily based on the second element is tatpuruṣa, the one primarily based on a different element is bahuvrīhi, and the one based on both elements is dvandva. However, it is not possible to determine here that the compound is primarily based on the first element. It is said that when something is said by means of something else, it means that something. Here, we see with these two words that this meaning is being said. We also know that when something is said by means of something else, it means that something. Moreover, it is not appropriate to consider the meaning to be based on a different element. For example, \"citraguḥ śabalaguḥ\". What is the reason? Here too, we see with these two words that this meaning is being said. Even if in this case the meaning is said by these two words, it is also understood to be based on a different element. In that case, the basis for the meaning based on a different element will be bahuvrīhi. Here too, the meaning based on a different element is understood, as well as the meaning based on the word itself. In that case, the basis for the meaning based on the word itself will be avyayībhāva. Thus, it is appropriate here to say that avyayībhāva should be used and bahuvrīhi should be used with prohibition. It will be established in a single term, but it will not be established in a secondary context. Due to the ability to start, avyayībhāva is reached, and due to the secondary context, bahuvrīhi is reached. There is no fault in the secondary context. In the case of a compound with river names and numbers, avyayībhāva must be stated. It must also be stated necessarily. Everything is one river or another.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1706,7 +1838,10 @@
       {
        "s": 0,
        "e": 3,
-       "h": "d80b148ec602"
+       "h": "d80b148ec602",
+       "en": "For the dvigas in the tatpuruṣa relationship, what are the purposes? For the dvigas in the tatpuruṣa relationship, the purposes are in the compound forms. Pañcagavam, daśagavam, pañcarājam, daśarājam.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1784,12 +1919,18 @@
       {
        "s": 0,
        "e": 31,
-       "h": "21df1bb107dd"
+       "h": "21df1bb107dd",
+       "en": "In cases involving words like śrita, upasaṅkhyāna (classification) is necessary for gamigāmyā and similar words. In cases involving words like śrita, upasaṅkhyāna (classification) is necessary for gamigāmyā and similar words. grāmam gamī (going to the village) becomes gramagamī, gramam gāmī (taking the village) becomes grāmagāmī. With words like śrita, since they are bahuvrīhi (possessive compound), there is no need for the second person singular form. With words like śrita, since they are bahuvrīhi (possessive compound), the second person singular form is unnecessary. Why is this so? Because they are bahuvrīhi (possessive compound). Here, if someone is called kaṣṭa (hard), it becomes kaṣṭa-śrita (one who is hard). In this case, it is a bahuvrīhi (possessive compound). Also, there is no need for the second person singular form. In this case, the second person singular form would be in the original form of the word. Therefore, this form is unnecessary. Why is this so? Because they are bahuvrīhi (possessive compound). However, there is a jāti (grammatical rule) involved. The jāti (grammatical rule) is applied. grāma-tataḥ (from the village) becomes araṇyagataḥ (gone to the forest). From jāti (grammatical rule), kta (past participle) and akṛta (unmade) are established. In this case, the jāti (grammatical rule) is applied. I will say either vā jāte or vā jātādiṣu. These jātādayaḥ (words like jāta) will be established. However, there is a difference. Even with a bahuvrīhi (possessive compound), it should be in the original form of the word and in the tatpuruṣa (determinative compound) form, it should also be in the original form of the word. There is no difference. Even if one starts with a tatpuruṣa (determinative compound), there is no bahuvrīhi (possessive compound) to prevent it. In this case, with a tatpuruṣa (determinative compound), there are two samāsa (compounds) and two svaras (accented forms). With a bahuvrīhi (possessive compound), there is one samāsa (compound) and two svaras (accented forms). Therefore, when the teacher explains that in the same meaning, only due to the difference in vigraha (construction), where the tatpuruṣa (determinative compound) is obtained, the tatpuruṣa (determinative compound) is obtained. Why is it necessary to know this? For example, rājñaḥ sakhā (friend of the king) becomes rājasakhaḥ (king's friend). rājā sakhā asya (the king is the friend of him) does not become a bahuvrīhi (possessive compound). This is not a jñāpakasādhyam (rule to be known). Exceptional cases do not contradict the rules.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 31,
        "e": 50,
-       "h": "2e39596b9d63"
+       "h": "2e39596b9d63",
+       "en": "The general rule should be overridden by the specific rule. But if it is not a general rule. What is said, \"because of the nature of bahuvrīhis,\" this is not reasonable. There is indeed a specific rule for bahuvrīhis and tatpuruṣas. Is it word-derived or meaning-derived? It is word-derived or meaning-derived. It is word-derived up to a point. If there is a bahuvrīhi, kapā should be formed. If there is a tatpuruṣa, kapā should not be formed. It is meaning-derived. If there is a tatpuruṣa, the verb form ktaḥ should be used with ruhādīnām, indicating the meaning of the root. \"Devadatta is seated on a tree,\" ārūḍhaḥ vṛkṣam devadattaḥ. If there is a bahuvrīhi, the verb form is separated. \"The tree is seated by Devadatta,\" ārūḍhaḥ vṛkṣaḥ devadattena. Otherwise, it would be a non-native construction, as the meaning is expressed directly. \"Friend of the king\" is rājasakhā because of the relationship. Because of the relationship, indeed, \"the king is also his friend.\" Both are desired: \"May there be well-being for Somasakhā again,\" \"Cow's friend\" gavāṅsakhaḥ.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1824,7 +1965,10 @@
       {
        "s": 0,
        "e": 7,
-       "h": "66547fd9d2a5"
+       "h": "66547fd9d2a5",
+       "en": "What is the example? A person is called khaṭvārūḍha when he climbs onto the khaṭva. What is kṣepa? After studying and bathing with permission from the teachers, one should climb onto the khaṭva. If someone does something else now instead, he is called jālma. He is not a kṣepī.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1864,7 +2008,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "d40fd8903a1e"
+       "h": "d40fd8903a1e",
+       "en": "extreme conjunction of the compound, the general form lacks specificity, therefore using the general form of the compound is unnecessary. extreme conjunction of the compound, the general form lacks specificity, therefore using the infinitive form and the aorist form is unnecessary. using the infinitive form is thus unnecessary. for cases that are not extreme conjunctions, however. for cases that are not extreme conjunctions, then this should be stated. six muhūrtas are day and night. they go at some time during the day and at some time during the night. this is said to be day-passed and night-passed. this is not the case. even with the concept of passing, this is established. in that case, this is stated. day-exceeding and night-exceeding, month-unlimited moons.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1944,12 +2091,18 @@
       {
        "s": 0,
        "e": 38,
-       "h": "845d56c2a876"
+       "h": "845d56c2a876",
+       "en": "What is the purpose of using the instrumental case with the kṛta suffix? For example, \"dadhnā paṭuḥ ghṛtena paṭuḥ.\" This is not correct. Due to inability, it will not occur here. How is it an inability? It is dependent on the context for inability. Indeed, there is no ability for \"paṭuḥ\" with \"dadhnā.\" Then, by what? By \"bhujinā.\" \"Dadhnā bhuṅkte paṭuḥ.\" Even here, it will not be achieved. \"Śaṅkulākhaṇḍaḥ kirikāṇaḥ.\" Even here, there is no ability for \"khaṇḍa\" with \"śaṅkulā.\" Then, by what? By \"karotinā.\" \"Śaṅkulayā kṛtaḥ khaṇḍaḥ.\" From the statement, it will occur. Even here, from the statement, \"dadhnā paṭuḥ ghṛtena paṭuḥ\" will occur. Therefore, the meaning of the kṛta suffix should be taken into account. What is the purpose of using the vocative case with the kṛta suffix? For example, \"gobhiḥ vapāvān dhānyena dhanavān.\" What is an example here? \"Śaṅkulākhaṇḍaḥ devadattaḥ.\" How can a kṛta suffix with a vocative case be used as a noun in the singular? Here, the third meaning of the kṛta suffix with a vocative case is established. He, when this is established, does the act of taking the meaning of the sentence in this way. Thus, when the kṛta suffix is used as a vocative case, it should be understood that it is used with a vocative case. How can this vocative case be used as a noun in the singular? The process begins with the assumption that the vocative case is derived from the kṛta suffixes. For example, \"śuklaguṇaḥ śuklaḥ,\" \"kṛṣṇaguṇaḥ kṛṣṇaḥ,\" and \"khaṇḍaguṇaḥ khaṇḍaḥ.\" If the meaning is not achieved through the kṛta suffix, there is indeed the ability for \"khaṇḍa\" with \"śaṅkulā.\" Due to inability, \"dadhnā paṭuḥ ghṛtena paṭuḥ\" will not occur. Therefore, the meaning is not achieved through the kṛta suffix. In a third compound, taking the meaning is useless because the meaning is not achieved. In a third compound, taking the meaning is useless. What is the reason? The meaning is not achieved. Even with a different case, the meaning will be achieved.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 38,
        "e": 52,
-       "h": "8d63d91ab680"
+       "h": "8d63d91ab680",
+       "en": "It is to be indicated. If it is said that it is not to be indicated, then the indication of the third element is also not to be done. If it is said that even then the indication should be done, then the indication of the third element should also be done. It should be said that the third is the doer of the action for that purpose. Then it should be said. It should not be said. This is not an indication of the meaning. What then? This points to the component of yoga. And the division of yoga among its components will be done. The third is in agreement with that action by means of the attributive form. Then it agrees with the meaning, and also with the word for the meaning. The grasping of the meaning as 'dhānyārtha', 'vasanārtha', and 'pūrvasadṛśasamonārtha' should not be done.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -1984,7 +2137,10 @@
       {
        "s": 0,
        "e": 7,
-       "h": "14e0a5d864ca"
+       "h": "14e0a5d864ca",
+       "en": "previous etc. the later's specification. previous etc. the later's specification. this month is the last, this year is the last. what was said about similar acceptance. what was said? similar acceptance is useless because of the third shaka declension. if it is said for the purpose of the sixth meaning, then it is useless because of the third shaka declension.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2020,7 +2176,10 @@
       {
        "s": 0,
        "e": 8,
-       "h": "21151405786b"
+       "h": "21151405786b",
+       "en": "In the case of kartṛkaraṇa, kṛtā ktena is used. It should be said that in the case of kartṛkaraṇa, kṛtā ktena is used. Ahihataḥ, nakhanirbhinnaḥ, dātralūnaḥ, paraśucchinnaḥ. What is the meaning of \"kṛtā ktena\"? It should not be so here. With dātreṇa, it means lūnavān; with paraśunā, it means chinnavān. Then it should be said. It should not be said. Due to excessive repetition, it is established.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2055,7 +2214,10 @@
       {
        "s": 0,
        "e": 7,
-       "h": "be30a96fcb1d"
+       "h": "be30a96fcb1d",
+       "en": "The use of kṛtrya (a grammatical term) in cases where it is not obligatory is seen. It should be said that the use of kṛtrya in cases where it is not obligatory is seen. This includes busopendhya, tṛṇopendhya, and ghanaghātya. It is said that the action is completed (kṛtā) for the sake of explaining the meaning of pādahāraka and other terms. Or it should be said that the action is completed (kṛtā) along with the problem being resolved. What is the purpose? For the sake of explaining the meaning of pādahāraka and other terms. The pādahāraka is taken by the feet, and the gale is carried on the shoulder.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2120,12 +2282,18 @@
       {
        "s": 0,
        "e": 27,
-       "h": "e51661fe6f58"
+       "h": "e51661fe6f58",
+       "en": "food with condiment is eaten together, this is an incapable compound. food with condiment is eaten together, this is an incapable compound, this should be seen. why is this so? because of the incapability of the agents to perform the action together. the capability of the agents is due to the action, not due to each other. for example, the support of two pieces of wood does not depend on each other. thus it is said, this food with condiment is eaten together, there is no capability. from the statement, the compound will be formed. if it is said that it is based on the validity of the statement, then the prohibition of different agents must be stated. if it is said that it is based on the validity of the statement, then the prohibition of different agents must be stated. Devadatta eats the rice that is cooked. in the case of the same subject, the third member is used and the last member is omitted, this is correct. how? in the case of the same subject, the third member is used and the omission of the last member is used. the curd is added, the curd is added, the curd is added, the rice is curd-rice, with sugar added, sugar-added, sugar-added, rice is sugar-added-rice, the rice is sugar-added-rice. this is a sixth compound and is complete. this is a sixth compound and is complete, the omission of the last member should be stated. the chariot is yoked to horses, horse-yoked, horse-yoked, chariot is horse-chariot. the pot is full of curd, curd-full, curd-full, pot is curd-pot. then much should be stated. or not shown in the compound. or not to be stated. why is this so? because in the compound what is not seen in the non-compound is shown. in the non-compound, the added word, the derived word, or the full word is not seen. how then is the capability obtained? also from the capability of the meaning of the affix.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 27,
        "e": 37,
-       "h": "de2346c16ded"
+       "h": "de2346c16ded",
+       "en": "The meaning of \"dadhnā\" is understood as being appropriate. How is it known that the meaning of \"dadhnā\" is understood as being appropriate? From the appropriateness, the determination of its meaning follows. From the appropriateness, its meaning is determined. This must be clearly understood. If the meanings of words that are being used appropriately are omitted, there is no stability. For whoever thinks that the omission of the meanings of words that are being used appropriately leads to instability, that instability would apply to the omission. When \"dadhi\" is said, many meanings are understood, such as \"slow,\" \"far,\" and \"blue\"; the omission of the words that express these meanings should be stated. Similarly, when \"guḍa\" is said, the omission of the word that expresses sweetness should be stated, and when \"śṛṅgavera\" is said, the omission of the word that expresses pungency should be stated. Even between words, many meanings are understood through the use of akṣinikocai and Pāṇinian constructions; the omission of the words that express these meanings should be stated.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2259,22 +2427,34 @@
       {
        "s": 0,
        "e": 31,
-       "h": "1184598bc6f4"
+       "h": "1184598bc6f4",
+       "en": "What is the purpose of the fourth type of samasa (compounds) being formed solely for its own meaning? It should be formed that way. If the fourth type is formed solely for its own meaning, then it applies universally without exception. If the fourth type is formed solely for its own meaning, then it applies universally, and all fourth types are formed together with their own meaning. This is also achieved. For example, \"sthali\" for cooking and \"ululika\" for winnowing. Why is this so? Because there is no specific exception. Therefore, for the fourth type of compounds of the same category, they are formed together with their own meaning. When a specific exception is not adopted, the universal application holds. The phrase \"balirakshitabhyam\" is meaningless without context. The phrase \"balirakshitabhyam\" as a compound is also meaningless. Indeed, what is given to a great king is for the great king's sake. There, the meaning is established as such. If, on the other hand, the fourth type of compound is formed together with its original form, then this characteristic should be applied. If the derivative form is formed together with its original form, then it applies to examples like \"aśvaghāsa\" (horse-skin). The meaning is always expressed as a compound. The meaning should be expressed as a compound using the term for meaning. For example, \"brāhmaṇārtham\" (for the sake of a Brahmin) and \"kṣatriyārtham\" (for the sake of a Kshatriya). Why is the fourth type of compound formed together with its original form? Therefore, the meaning should always be expressed as a compound. No, it is said that the meaning should always be expressed as a compound in all cases. Why is this so? The term for meaning here is masculine and is a tatpuruṣa compound, which is primarily determined by the subsequent meaning.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 31,
        "e": 56,
-       "h": "d98a864961b4"
+       "h": "d98a864961b4",
+       "en": "Therefore, the designation should be of the masculine gender only, not of the feminine, neuter, or dual gender. Then it would be necessary to say that the derived form is used with its root form. The enumeration of words like aśvaghāsa should be done. The eternal compound should be explained by its meaning. The genderlessness should also be explained. It should not be explained. Only as much should be said as is necessary to say that the derived form is used with its root form. It should not be explained. The teacher's practice is to say that when the derived form ends in the fourth case and is used with the root form, it is Balirakṣitagrahaṇa. How does he make it clear? Just as the meaning of the eternal compound of the jātīya group is made clear by Balirakṣitagrahaṇa, so too is the eternal compound of the jātīya group made clear. If the derived form ends in the fourth case and is used with the root form, it does not become meaningful just for that purpose. What is said about the enumeration of words like aśvaghāsa should not be done. Words like aśvaghāsa will become sixth case compounds. For whatever purpose it becomes so, there is a connection with that. That is, as in the case of the teacher saying, \"This is for the teacher.\" Moreover, there is a difference in pronunciation. When there is a fourth case compound, the initial word should retain its original pronunciation, but in a sixth case compound, there is no such difference. Even when there is a fourth case compound, the initial word should retain its original pronunciation. How? The teacher explains that the derived form ending in the fourth case retains the original pronunciation, not just the fourth case. He makes the meaning clear and the meaning of the word clear. How does he make it clear? Just as the meaning of the eternal compound of the jātīya group is made clear by the meaning and the word, so too is the original pronunciation of the jātīya group made clear.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 56,
        "e": 86,
-       "h": "50ddbf9f31f1"
+       "h": "50ddbf9f31f1",
+       "en": "If the derivative is fourth-ending and is identical to the root, then not only the fourth ending but also the taking of meaning and the taking of the verb become meaningful. It is said that a permanent compound should be spoken of as a meaning. It is not to be spoken of. The verb-forming suffix will be used. What is done then? Never does a split occur. Also, it becomes complete in all genders. If the verb-forming suffix is used, then the specific name is not obtained. Then how can a specific name exist? Thus, for the sake of meaning, it should be said \"bhvartham\" and \"śryartham\". Thus, then, a bahuvrīhi (possessive compound) would be formed. What is done then? Indeed, some word in the original form becomes a bahuvrīhi. For example, \"śobhanam mukham asyāḥ sumukhī\" (beautiful face of this beautiful-faced woman). This is not possible. Here, for a great purpose, it should be said \"mahadartham\". Thus, then, for the meaning of that, the word of the subsequent member is to be substituted. What is done then? Never does a split occur by substitution. Also, it becomes complete in all genders. Thus, then, it should be spoken of. It is not to be spoken of. A division of yoga should be made. The fourth ending with a subant (a kind of suffix) is combined. Then, the meaning of the meaning. The word of the subsequent member of that meaning is to be substituted. Here too, then, the compound obtains beauty, such as \"chātrāya rucitam chātrāya svaditam\" (for the student, beautiful for the student). The practice of the teacher indicates that the fourth ending is combined, not just the fourth ending, when it takes the meaning of benefit and happiness. How is the indication made? As in the case of permanent compounds formed by the jātīya (a kind of suffix) for the taking of meaning, so too, when the fourth ending is combined, not just the fourth ending, then the taking of meaning of benefit and happiness is meaningful. Here too, then, the word of the subsequent member of that meaning is to be substituted.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 86,
        "e": 105,
-       "h": "f77eb480b4ed"
+       "h": "f77eb480b4ed",
+       "en": "about the yupa, the wood of the yupa is called yūpadāru, the wood of the chariot is called rathadāru. here too, then, the distinction arises. for the brahmin, for the kshatriya, thus. thus then, the teacher's practice indicates that for a compound which is a change from the natural form, the word for the second part is a directive, otherwise it is permanent. thus then, the word for water is vīvadha. because of its place, it becomes udāharaṇa. therefore, it is not possible like this. if not, then this permanent compound cannot be stated with all genders. this is not a flaw. this much is what should be asked. now, here, what is this fourth for the brahmins? for those with the same meaning, thus he says. if for those with the same meaning, the use of the word for the fourth meaning should not be made, then the non-use of the previously mentioned meanings should not be made, thus. even then, the compound does not arise. from the statement, the compound will arise. what is said, also, it should be stated with all genders, thus. it should not be stated. the gender should not be added because it is accepted by common usage.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2306,7 +2486,10 @@
       {
        "s": 0,
        "e": 4,
-       "h": "73b126c17732"
+       "h": "73b126c17732",
+       "en": "This is said to be minimal because of fear. It should be said: \"because of fear, because of fear of the wolf, fearing the wolf, afraid of the wolf, because of fear of the wolf, afraid of the wolf.\" Another person says: \"it should be said: because of fear, because of disgust at emerging from the village, because of disgust at unrighteousness.\"",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2340,7 +2523,10 @@
       {
        "s": 0,
        "e": 6,
-       "h": "16f7e96bdae8"
+       "h": "16f7e96bdae8",
+       "en": "It should be said \"śauṇḍādibhiḥ\" (from Śauṇḍa and others). Here too, as it should be. \"akṣadhūrtaḥ strīdhūrtaḥ akṣakitavaḥ strīkitavaḥ\" (a man who has lost his eye, a woman who has lost her eye, a man who has lost his hand, a woman who has lost her hand). Then it should be said. It should not be said. Due to the specification of the many, \"śauṇḍādibhiḥ\" should be understood.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2375,7 +2561,10 @@
       {
        "s": 0,
        "e": 7,
-       "h": "1d5938a429fb"
+       "h": "1d5938a429fb",
+       "en": "Understanding by \"dhvāṅkṣeṇa\" is the comprehension of the meaning. Understanding by \"dhvāṅkṣeṇa\" should be done. Here too, it should be as such. \"tīrthakākaḥ\" is said. What is \"kṣepa\" here? Just as crows do not stay long at a tīrtha, similarly, one who does not stay long in gurukulas is called \"tīrthakākaḥ\".",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2415,7 +2604,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "83b6f4cd8070"
+       "h": "83b6f4cd8070",
+       "en": "The act of taking up is in relation to duties and restrictions. This should be stated as \"in relation to duties and restrictions.\" Here too, it should be as it is. In the morning, the lesson to be studied is the Sāma, the chapter, and the anuvāka. Then it should be stated. It should not be stated. \"In debt\" is thus established. Here, what is to be done due to a restriction becomes a debt. Therefore, \"in debt\" is thus established. The act of taking up should also be done. Do not let it be otherwise. In the morning, alms should be given.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2452,7 +2644,10 @@
       {
        "s": 0,
        "e": 9,
-       "h": "f419c6da037b"
+       "h": "f419c6da037b",
+       "en": "What is the example? The example is \"avataptenakulasthitam te etat.\" \"Kṣepa\" is said. Who is \"kṣepa\" here? Just as in the case of \"avatapta,\" the \"nakulas\" do not stay for long, similarly, one who does not stay for long after starting tasks is said to be \"avataptenakulasthitam te etat.\" \"Kṣepa\" is said to be combined with the seventh case ending in the \"kt\" ending. There, the compound does not reach the \"sagatika\" and \"sanakula\" stages. In \"kṣepa,\" the discussion about the verb preceding the locative is mentioned. What was mentioned? In the case of \"kṛdgrahaṇe,\" the discussion about the verb preceding the locative is also mentioned.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2485,7 +2680,10 @@
       {
        "s": 0,
        "e": 5,
-       "h": "47ae1d397a2c"
+       "h": "47ae1d397a2c",
+       "en": "For what purpose was the ca-kāra used? The meaning of the ca-kāra is clear. It applies only to words like pātra and samitā. Where should it not be used? It should not be used in cases like paramam pātresamitāḥ.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2526,7 +2724,10 @@
       {
        "s": 0,
        "e": 13,
-       "h": "9080e0574c08"
+       "h": "9080e0574c08",
+       "en": "Here, why does the avyayībhāva not occur? For one river is called ekanadī. With rivers, enumeration is achieved. Here, some compound is primarily the meaning of the first member, some is primarily the meaning of the second member, some is primarily the meaning of another member, and some is primarily the meaning of both members. The avyayībhāva is primarily the meaning of the first member, the tatpuruṣa is primarily the meaning of the second member, the bahuvrīhi is primarily the meaning of another member, and the dvandva is primarily the meaning of both members. Also, here the primacy of the meaning of the first member is not achieved. Or let the avyayībhāva be treated as a bahuvrīhi. The bahuvrīhi will become established through prohibition. It becomes established in the case of a single name, but not in the case of secondary purpose. Due to the ability to begin and the secondary purpose, the avyayībhāva is achieved. In the case of secondary purpose, there is no fault. In the case of enumeration with rivers, the avyayībhāva should be spoken of. It should also be necessarily spoken of. All this is in relation to ekanadī.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2586,12 +2787,18 @@
       {
        "s": 0,
        "e": 31,
-       "h": "788a3f826721"
+       "h": "788a3f826721",
+       "en": "What is the word \"samāhāraḥ\"? It is derived from \"samāṅ\" and \"pūrvāt\" with the addition of the \"ghañ\" suffix. \"Samāhriyate\" means \"is taken together,\" and \"samāhāraḥ\" means \"taking together.\" If the action of taking is five boys, it is called \"pañcakumāri\" and \"daśakumāri\" for ten boys, which does not apply to the two cows of the two wives. This must also be stated. Thus, the verb will be in the potential form. \"Samāhāraḥ\" means \"taking together.\" Then, what is indicated by the potential form? That which is the main action. What is the \"samāhāraḥ\" of cows? That which is plowing, buying, protecting, or not taking away. If this does not succeed when the cows are scattered in the fields, then \"samabhyāśīkaraṇam\" is \"taking together.\" Similarly, \"pañcagrāmī,\" \"ṣaṇṇagarī,\" and \"tripurī\" do not succeed. Why is this so? \"Sam\" indicates oneness, and \"āṅ\" indicates facing forward, which is used for moving to another place. It does not necessarily mean moving to another place. Why then? It is used even in similarity. For example, \"anuharati\" for mother and \"anuharati\" for father. Or, \"pañcagrāmī,\" \"ṣaṇṇagarī,\" and \"tripurī\" do not necessarily mean moving to another place. It necessarily means that it requires some action or quality. What it requires is one, and that is \"samāhāraḥ.\" This is then a defect when the potential form is used. When instructed to bring five pools, the action of bringing objects does not occur. This is not a defect. Here, this is the extent of the inquiry. Then, how are the actions of starting, holding, sprinkling, and consecrating performed when instructed to bring a cow that is tied to a goat or a fire sacrifice? It is impossible. Since the starting and other actions do not exist when instructed to bring a cow that is tied to a goat or a fire sacrifice, these actions are performed with the object that is tied to a goat or a fire sacrifice. This is also only for the same kind. Due to impossibility, the action of bringing objects will become the action of bringing objects for the potential form.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 31,
        "e": 32,
-       "h": "4348398a05fc"
+       "h": "4348398a05fc",
+       "en": "or because of the absence of distinction, between substance and attribute.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -2663,12 +2870,18 @@
       {
        "s": 0,
        "e": 35,
-       "h": "61dc24defb65"
+       "h": "61dc24defb65",
+       "en": "What then becomes the dvigusa designation between the suffix and the following word? It should become like this. If the dvigusa designation between the suffix and the following word, due to mutual dependence, it remains unresolved. If the dvigusa designation between the suffix and the following word, due to mutual dependence, it remains unresolved. What is mutual dependence? With the meaning of multiplication, the dvigusa designation applies to the suffix and the following word, and also to the suffix and the next following word. This is what is meant by mutual dependence. Mutual dependence is not established. Therefore, I will speak about the meaning. If it is about the meaning, the formation of taddhitas is like that of bahuvrīhis. If it is about the meaning, the formation of taddhitas does not occur. Examples are pāñcanāpitiḥ, dvimāturaḥ, traimāturaḥ. What is the reason? Because they are mentioned as multiplied, like bahuvrīhis. As in the case of citraguḥ, which is a bahuvrīhi, the meaning of the possessive does not apply. Therefore, I will speak about the rule of samāsa-taddhita formation. If it is about the rule of samāsa-taddhita formation, elsewhere there is no samāsa designation. If it is about the rule of samāsa-taddhita formation, elsewhere the samāsa designation does not occur. Where is elsewhere? In vowels. Examples are pañcāratniḥ, daśāratniḥ. They do not receive the dvigusa designation ending in dvigau. However, it is stated that the dvigusa designation between the suffix and the following word is established. This is established. How? Because it is stated that the dvigusa designation between the suffix and the following word is established. It should be said that the dvigusa designation occurs between the suffix and the following word. It is also said that if the dvigusa designation between the suffix and the following word, due to mutual dependence, it remains unresolved. This is not a flaw. Only mutual dependence is prescribed, and all other mutual dependences are excluded as a single entity due to their permanence. This is not the same as other mutual dependences. For the designation is not permanent. Therefore, the productive designation is understood. For example: someone named Śāṭaka recited this sūtra: \"Of this sūtra, vaya.\" He sees.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 35,
        "e": 54,
-       "h": "8561a863d624"
+       "h": "8561a863d624",
+       "en": "If the śāṭaka is not vātavya, or if the vātavya is not śāṭaka, then it is forbidden to say that the śāṭaka is vātavya. The intention here is to clarify the meaning. I think it should be understood that if the śāṭaka is present, then the vātavya is also present. Similarly, here too, the dvigu is formed where the suffix is the final part of the word. Or, it could be that this is for the sake of meaning. It is indeed said that if it is for the sake of meaning, then the formation of taddhita derivatives is like that of bahuvrīhis. This is not a flaw. The word artha does not necessarily mean only the object of reference. What then? It can also mean for the sake of purpose. For example, we collect pots for the sake of wives, and we beg for the sake of wealth. Wives will be ours, wealth will be ours. Similarly, here too, the dvigu is formed for the sake of the taddhita meaning, it should be taddhita. The meaning of the dvigu is indicated by the lug form, or the teacher explains that the lug of the dvigu is the taddhita, so the dvigu becomes taddhita.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -2757,12 +2970,18 @@
       {
        "s": 0,
        "e": 42,
-       "h": "63f51663e68d"
+       "h": "63f51663e68d",
+       "en": "There is no distinction between samāhāra and samūha, so taking samāhāra is unnecessary because it is already complete with the taddhita suffix. There is no distinction between these two terms, samāhāra and samūha. Since there is no distinction between samāhāra and samūha, taking samāhāra is pointless. Why is this so? Because it is already complete with the taddhita suffix. In this case, it will become a dvigu. If it becomes a dvigu, it will achieve the taddhita formation. Let it be formed. It will become luk. Lukkṛtāni will be achieved. Which ones? Pañcapūlī and daśapūlī. There will not be a prohibition against taddhita luk for blankets of indefinite length and width. Pañcagavam and daśagavam. For cows, there will not be a prohibition against taddhita luk. This is not a flaw. After stating that dvigu becomes ṅīp without distinction, I will speak about samāhāra. This will be for the sake of a rule. It will be only in samāhāra, not elsewhere. After stating that go with akāra becomes dvigu in samāhāra, I will speak about samāhāra. This will be for the sake of a rule. It will be only in samāhāra, not elsewhere. However, for the sake of designation. For the sake of designation, taking samāhāra is necessary. The designation should be with samāhāra, not with the taddhita suffix. What then? The taddhita formation should be applied. Let it be formed. It will become luk. Lukkṛtāni will be achieved. All should be rejected. Not all should be rejected. Pañcakumāri and daśakumāri. Lik should be the taddhita luk. For dvandva and tatpuruṣa compounds, the final member should be in the nityasamāsa form. For dvandva and tatpuruṣa compounds, the final member should be in the nityasamāsa form. Chatropānahapriya, pañcagavapriya, and daśagavapriya. What is the purpose? To prevent the parts from ever reverting to their individual forms when forming a collective. Then it should be stated. It should not be stated.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 42,
        "e": 71,
-       "h": "e57c0540f73e"
+       "h": "e57c0540f73e",
+       "en": "Here there are two sides, the side of usage and the side of non-usage. When it is the side of usage, then the usage is for all. When it is non-usage, then non-usage is for all. With the latter word indicating measurement, the dual of two words should be stated. With the latter word indicating measurement, the dual of two words should be a compound. Two months born, three months born. Why then does the reason not succeed? It is said: sup supā. Thus then this would be: two months are a dvimāsa, a dvimāsa is born. This is not possible. There would be a defect in the vowel. It reaches dvimāsajātaḥ and it is said that it reaches dvimāsajātaḥ. Dvyāhnajātaḥ also does not succeed. It reaches dvyahajāta but it is not like this. It should also be when the dual is in agreement. But dvyahnajātaḥ does not succeed. What is said about measurement elsewhere? Pañcagavapriyaḥ, daśagavapriyaḥ. Elsewhere, due to the collective plural, the latter word is well-known. Elsewhere, due to the collective plural, the latter word is well-known. Elsewhere, due to the collective plural, the latter word is well-known. With the latter word being well-known, the dual will be with the latter word. Everywhere there is opposition to the meaning. In all cases, for the dual, opposition to the meaning should be stated. What is the purpose? Pañcakhaṭvā, daśakhaṭvā. For the dual, the ī should not be used. Pañcaguḥ, daśaguḥ. Goḥ is ataddhitataluki, so ṭa should not be used.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2815,7 +3034,10 @@
       {
        "s": 0,
        "e": 25,
-       "h": "7db43688a2ab"
+       "h": "7db43688a2ab",
+       "en": "What is the meaning when yoga precedes sankhya and it is called dvigusa? It is valid only if it precedes. What then? If yoga precedes and the rule says \"ekaśāṭī dvigoḥ\" (one string of two), the vowel ī does not apply. But if it precedes, akabhikṣā (one meal) applies here. Let it be that it precedes. How then is ekaśāṭī (one string of two)? The compound ekaśāṭī (one string of two) will be formed with the final vowel. Ekā śāṭī (one string) becomes ekaśāṭī (one string of two). Here, then, ekāpūpī (one sweet) does not take the vowel ī. Let it be that it precedes here. How then is ekabhikṣā (one meal)? The compound ekabhikṣā (one meal) will be formed with the final vowel. Ekā bhikṣā (one meal) becomes ekabhikṣā (one meal). Here, then, saptarṣayaḥ (seven sages) takes the vowel ī when they say \"dvigau\" (two of them). Let it be that it precedes here. How then is ekāpūpī (one sweet)? The rule is established as it is. What then is samāhāra here? It is either a case of taddhita formation or sambhrama (confusion). Here, then, pañcahotāraḥ (five hotaras) and daśahotāraḥ (ten hotaras) do not take the vowel ī when they say \"dvigau\" (two of them). Let it be that it precedes here. How then is saptarṣayaḥ (seven sages)? This is established in the antodātta chapter for tricakra and other meters. Or let it be that it precedes here. How then is pañcahotāraḥ (five hotaras) and daśahotāraḥ (ten hotaras)? This is established in the ādyodātta chapter for divodāsa and other meters.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2848,7 +3070,10 @@
       {
        "s": 0,
        "e": 5,
-       "h": "d679b0149765"
+       "h": "d679b0149765",
+       "en": "What is the example? The grammarians' note. What grammar is criticized? The grammar is criticized. The grammarian is criticized. In that criticized [thing], even what is there is criticized.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2939,17 +3164,26 @@
       {
        "s": 0,
        "e": 30,
-       "h": "a503bba025f4"
+       "h": "a503bba025f4",
+       "en": "This is called similes. What then are the similes? What is a simile, that is also the thing being compared, and what is a simile, that is also the thing being compared. What then? If what is a simile is also the thing being compared, then what is the meaning of a simile like cow is a cow. Or if what is a simile is different from the thing being compared, then what is the meaning of a simile like cow is a horse. Thus, wherever there is something general and something specific, there are similes and things being compared. What should be said about this? No, because what is being said cannot be grasped. A measure is taken for the sake of understanding something unknown, as in I will understand this unknown thing. Therefore, near something that is not completely explained, that is a simile. Cow is like a gavaya. Cow is known, gavaya is unknown. Then, for whom is the gavaya known and the cow unknown, it should be said that gavaya is like a cow. This is the rule. What then is an example of this? Shastrishyama. Where is this shyama word used? Shatrya. Why is Devadatta called this now? In summary, if Shastrishyama Devadatta does not work, then there will be a shortening of the word. If even the shortened forms are of the same family, then the i sound does not reach the upasarjanas. Thus, Shastrya alone uses the Shastrish word, and Devadatta uses the Shyama word. Even then, the quality is not specified. Many Shastrya have qualities like sharp, subtle, broad. Even for unspecified qualities, there is recognition in the world. For example, Devadatta with a moon-like face. Many moons have qualities like being pleasing to the eye. Thus, it is also used with the same subject.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 30,
        "e": 58,
-       "h": "19bdaf4ccb81"
+       "h": "19bdaf4ccb81",
+       "en": "Because of the governing relationship, a compound does not attain the status of a common noun. Why would it not be so? Even if it were so, like a capricious deer, the masculine gender would not be attained by a common noun with the same governing relationship. Thus, in that case, both would occur there. This is also appropriate here, where it is said that both occur there. Otherwise, it would depend on many factors. If it is done like this, as in \"śastrī śyāmā\" (the woman of the man who is a teacher), it would depend on \"śyāmā\" being used with \"śastrī\". Similarly, if it is done like this, as in \"śastrī śyāmā\" (the woman of the man who is a teacher), it would also depend on \"śyāmā\" being used with \"devadattā\". Even then, the attribute is not specified. Many common nouns with \"śastrī\" have attributes like \"tīkṣṇā\" (sharp), \"sūkṣmā\" (subtle), \"pṛthu\" (broad). Even an unspecified attribute has a recognized form in the world. For example, \"candramukhī devadattā\" (Devadattā with a moon-like face). Many attributes are associated with the moon, such as beauty. In a metaphorical compound, due to the specification of the attribute, the common noun loses its generality. In a metaphorical compound, due to the specification of the attribute, the common noun does not have a recognized form. \"śastrī śyāmā\". The word \"śyāmā\" when associated with \"śastrī\" becomes a specific noun. There, the compound does not attain the status of a common noun. Or, because of the attribute of being dark, and because it is a specific noun, the word does not have a recognized form as a common noun. Or, this is not a flaw. Why is this the case? Because of the attribute of being dark. In both cases, there is darkness, whether it is \"śastrī\" or \"devadattā\". Because it is a specific noun, the word \"śyāmā\" is used as a specific noun. Or, what is it a specific noun of? It is a specific noun of both. Because of the attribute of being dark in both cases and because it is a specific noun, the common noun form of the word is recognized.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 58,
        "e": 63,
-       "h": "d8137052ce29"
+       "h": "d8137052ce29",
+       "en": "In common usage, \"common usage\" will become a compound word. And it is not necessarily the case that he is the common usage who speaks of many in common. Even if he speaks of two in common, he is also a common usage. Or it is said, \"by common usage.\" And any word that is associated with another word becomes a specific usage. Therefore, we should understand that common usage is due to association.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -2990,7 +3224,10 @@
       {
        "s": 0,
        "e": 13,
-       "h": "113078f92474"
+       "h": "113078f92474",
+       "en": "What is the purpose of \"sāmānyāprayoge\"? Here it should not be so. This man is like a brave tiger. This man is like a powerful tiger. In \"sāmānyāprayoge\", it is possible to act. Why does it not become \"This man is like a brave tiger\"? Why does it not become \"This man is like a powerful tiger\"? Due to inability. How is there inability? Something dependent is impossible. Thus, if this is established, the teacher explains that the prohibition of \"sāmānyāprayoge\" is stated. What is the purpose of knowing this? Here, the meaning is established as \"The king's man is handsome\" and \"The king's man is admirable\".",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3052,12 +3289,18 @@
       {
        "s": 0,
        "e": 26,
-       "h": "d9f8571f7549"
+       "h": "d9f8571f7549",
+       "en": "The mutual relationship of qualifier and qualified, being both qualifiers and both qualified, is not established by abandonment. The mutual relationship of qualifier and qualified, being both qualifiers and both qualified, is not established by abandonment. The word 'kṛṣṇa' when qualifying 'tila' becomes a qualifier. Similarly, the word 'tila' when qualified by 'kṛṣṇa' becomes a qualifier. Both are qualifiers, and both are qualified. The mutual relationship of qualifier and qualified, being both qualifiers and both qualified, is not established by abandonment. Or, it is not established because one is primary and the other is a qualifier of that primary. Or, this is not a flaw. Why is it so? Because one is primary. And the other is a qualifier of that primary. Because one is primary and the other is a qualifier of that primary, the term for abandonment will apply to the other. When 'tila' is intended to be primary and 'kṛṣṇa' is intended to be a qualifier, then 'tila' is primary and 'kṛṣṇa' is a qualifier. If someone wants to express that 'tila' is primary and 'kṛṣṇa' is a qualifier, should they say 'tilakṛṣṇāḥ'? They should not say it. For this is not a dvandva compound like 'tilāḥ and kṛṣṇāḥ'. Nor is it a sixth-class noun like 'tilānām kṛṣṇāḥ'. Then what should be done? These two primary words are immediately restricted to one meaning. And there is no use in immediately restricting two primary words to one meaning. Therefore, this is the way it should be done. Here, indeed, one is primary and the other is a qualifier. But here, there is doubt as to which is primary and which is a qualifier. But there is no doubt.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 26,
        "e": 34,
-       "h": "4d747e434eed"
+       "h": "4d747e434eed",
+       "en": "where both substance and quality words occur. for example, kuñjakhañjaka and khañjakubjaka. where one substance and one quality are present, the substance is the main thing. for example, one might obtain white or black, but not a paste-ball. necessarily, the substance with the quality is desired. how then are these two main words used together in one meaning? for example, vṛkṣaḥ śiṃśipā. there is no necessity for a complete inclusion. for there is no śiṃśipā without a tree.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3099,7 +3342,10 @@
       {
        "s": 0,
        "e": 14,
-       "h": "cf55f54ffe50"
+       "h": "cf55f54ffe50",
+       "en": "Now, why is the subsequent enumeration done in this way, not as a qualifier with many instances? This is already established. Because the plural form is incomplete, the subsequent enumeration is possible. The subsequent enumeration is done because it is incomplete. If it is incomplete, then what is not done by this is not done at all. Thus, we do not say it is incomplete. The complete, the agent, the means, and the negator. What is done by this is done by the doer. Why then is the subsequent enumeration done in this way? Because of the repetition of examples. These rules are easily accepted where there is a description and an expansion. Only a description or only an expansion does not make a qualifier. We must certainly explain this: many instances are in one another or in both ways for some. This is a text for all the Vedas. There, it is not possible to follow a single path.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3138,7 +3384,10 @@
       {
        "s": 0,
        "e": 11,
-       "h": "889163ee0488"
+       "h": "889163ee0488",
+       "en": "They are recited as series. The kṛtādi is a group of ākṛtis. In the series and so on, there is a statement about the use of cvya. In the series and so on, it is necessary to adopt the meaning of cvya. Those who are not in a series are called śreṇikṛtāḥ, those who are in a series are called śreṇayaḥ. When only those in a series are performed, then it should not be so. Elsewhere, this cvya adoption is a prohibition against cvya. Here, it is not so. Why is this? Elsewhere, previously there was a task of cvya, followed by a task of adopting cvya. Here, however, previously there was a task of adopting cvya, followed by a task of cvya.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3215,12 +3464,18 @@
       {
        "s": 0,
        "e": 39,
-       "h": "7a3c154b4768"
+       "h": "7a3c154b4768",
+       "en": "There should be no specification. In cases without specification, the same basic form should be used. This should not be the case. It is established and not consumed. And \"not this\" should be rejected. This should not be the case. It should be something that has not been made. And with a greater suffix. And with a greater suffix, a compound should be spoken. Here too, as it should be. He lives by cooked and uncooked food. He lives by difficult and easy tasks. What is said when it is said that the same basic form should be used without specification? Here, there is no special action just because of \"not.\" What then? Even if it is made according to the basic form, the word \"specified\" is used for indication. That is, for example, Devadatta and Yajnadatta are equally good, equally beautiful, and equally desirable. Devadatta, however, is specified as being more learned than Yajnadatta. It is understood that he is more learned. Other qualities are equal. There is an excess here. That is, for example, Devadatta and Yajnadatta are equally good, equally beautiful, and equally desirable. Devadatta, however, is specified as being more learned than Yajnadatta. Other qualities are not mentioned. When the word \"specified\" is used for indication, it does not mean the same basic form. This should not happen. It is established and not consumed. And \"not this\" should be rejected. This should not be the case. It should be something that has not been made. And even with a greater suffix, the compound does not achieve this. When there is an excess, the word \"specified\" should be used, and the same basic form should be used. This should not be the case. It is established and not consumed. And \"not this\" should be rejected. This should not be the case. It should be something that has not been made. And even with a greater suffix, the compound is complete. In this case, considering the specification with an excess, the same basic form is questioned. If the indication is not \"not,\" it should not be specified with a greater suffix.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 39,
        "e": 49,
-       "h": "ed78613cbcb8"
+       "h": "ed78613cbcb8",
+       "en": "Now if it is necessary to explain in detail, it should be done with something of similar nature. Also, the classification of kṛta and apakṛta and so on. Also, the classification of kṛta and apakṛta and so on. Kṛta and apakṛta, bhukta and vibhukta, pīta and vipīta. But the perfect form is not to be explained with ktena in an incomplete action. This is the perfect form. How? Because the ktānta is to be explained in an incomplete action of the verb. Also, the classification of gata and pratya-gata and so on. Also, the classification of gata and pratya-gata and so on. Gata and pratya-gata, yāta and anuyāta, puṭā and puṭikā, krayā and krayikā, phalā and aphalikā, māna and unmānikā.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3254,7 +3509,10 @@
       {
        "s": 0,
        "e": 6,
-       "h": "ae280724bfaa"
+       "h": "ae280724bfaa",
+       "en": "This is an incomplete instruction. This then follows with samānādhikaraṇa. What relevance is there if the samāsa belongs to different dhātus? Thus then the teacher explains as stated earlier, the subsequent word is combined with the preceding word according to its own class. What is the purpose of understanding this? It is not necessary to use this rule for the adoption of prātipadikas that have liṅgas.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3319,12 +3577,18 @@
       {
        "s": 0,
        "e": 30,
-       "h": "0ed121d6f0ce"
+       "h": "0ed121d6f0ce",
+       "en": "This is being considered: the third compound may be formed by a letter or as a samāsa with the same subject. For example, \"kṛṣṇa\" and \"sāraṅga\" can form \"kṛṣṇasāraṅga\" either by a letter or as a samāsa with the same subject. What is the difference here? When the third compound is not allowed, taking a letter is necessary. When the third compound is not allowed, taking a letter is to be done. The third compound has the original pronunciation of the first word. Without the letter, it should be said. With the second word taking a letter and with this specific word, the meaning is different. If there is a word without a letter that means the same, such as \"ā* itaḥ etaḥ, kṛṣṇetaḥ, lohitetaḥ,\" the meaning is not just by the letter. If it is said that the third compound is formed with this vowel in the verb, it should be said with this vowel. But since it is in the agent case, it should be said with the full vowel. In the case of the same subject, two letters are taken. In the case of the same subject, two letters are to be taken. Without the letter, it should be said. Only one letter should not be taken here. \"paramaśuklaḥ paramakṛṣṇaḥ\" (the first letter should be taken). Only the second letter should not be taken here. \"kṛṣṇatilāḥ\" (the second letter should be taken). Only one letter should be taken here without exception. Why is it not so in the other case? Because it is said that the meaning is the same as the word derived from the characteristic. Thus, these three letter takings occur in the formation of compounds, two in the case of two vowels and one in the case of one vowel. For any third compound, these three letter takings occur, two in the case of two vowels and one in the case of one vowel. In general, my third compound will be formed with the third word in the sense of the verb and in the attributive form. Where a compound with a letter cannot be formed, the compound with the word must be said for that meaning. Where cannot it be formed with a letter? For example, \"śukababhruḥ haritababhruḥ\" (green babru).",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 30,
        "e": 37,
-       "h": "9cf0918af3cf"
+       "h": "9cf0918af3cf",
+       "en": "Thus, even if that is the case, those very three sound-gathering rules remain for compound formation, two for vowel endings and one for the other. Then, the same-referent construction should be established by the general rule. It is established as an exception. How? Because the modifier is more frequent with the modified. Even so, due to the absence of the base word in the vowel-ending case when two sound-gatherings are required. Therefore, this side, the same-referent construction is superior.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -3493,27 +3757,42 @@
       {
        "s": 0,
        "e": 30,
-       "h": "63f8dc8848ee"
+       "h": "63f8dc8848ee",
+       "en": "In a case of the same governing noun, the more important precedes the less important with mutual opposition. In a case of the same governing noun, the more important is the more important with mutual opposition. The more important of the more important is the more important, and the more important of the less important is the less important. The context here is \"vṛdārakanāgakuñjaraiḥ pūjyamānam\" (worshipped by elephants, horses, and men), where \"govṛndāraka\" (cowherd) and \"aśvavṛndāraka\" (horseherd) are used. The context here is \"poṭāyuvatīnām\" (of young women), where \"ibhyayuvatiḥ\" (like these women) and \"āḍhyayuvatiḥ\" (like those women) are used. Here, both are obtained. \"nāgayuvatiḥ\" (like a woman) and \"vṛndārakayuvatiḥ\" (like a cowherd woman) are used. The more important of the more important is the more important with mutual opposition. The more important of the less important is the less important. The context here is \"sanmahatparamotkṛṣṭāḥ\" (the best of the great and the best), where \"sadgavaḥ\" (the best cow) and \"sadaśvaḥ\" (the best horse) are used. The context here is \"kṛtyatulyākhyā ajātyā\" (of the same kind as the work), where \"tulyaśvetaḥ\" (of the same color as the white one) and \"tulyakṛṣṇaḥ\" (of the same color as the black one) are used. Here, both are obtained: the same in number and the same in greatness. The more important of the less important is the less important with mutual opposition. From a compound with the same governing noun, a bahuvrīhi (possessive compound) is derived. From a compound with the same governing noun, a bahuvrīhi is derived with mutual opposition. The context here is \"vīraḥ puruṣaḥ vīrapuruṣaḥ\" (man and hero, manlike hero), where \"vīrapuruṣakaḥ grāmaḥ\" (village of manlike hero) is used. A bahuvrīhi is derived with mutual opposition. Sometimes, karmadhāraya (descriptive compound) has a meaning of a noun in the genitive case. Sometimes, a karmadhāraya has the meaning of a bahuvrīhi. What is the purpose? A noun in the genitive case. \"sarvadhanī\" (possessing all wealth), \"sarvabījī\" (possessing all seeds), \"sarvakeśī\" (possessing all hair), \"naṭaḥ\" (dancer), \"gaurakharavat vanam\" (forest like a white cow), \"gauramṛgavat vanam\" (forest like a white deer), \"kṛṣṇasarpavān valmīkaḥ\" (ant-hill with a black snake), \"lohitaśālimān grāmaḥ\" (village with red leaves). What is the purpose? For the descriptive compound, the meaning should be as if it were a noun in the genitive case. What is the reason? Because it is expressed as a bahuvrīhi. If the reason for being expressed is the descriptive compound, it does not obtain the meaning of a noun in the genitive case. Indeed, it is not a basis for a noun in the genitive case.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 30,
        "e": 57,
-       "h": "3e86bf16b08b"
+       "h": "3e86bf16b08b",
+       "en": "What then is the meaning? He does not become a bahuvrīhi because it has been stated as such, and similarly, he does not become a karmadhāraya because it has been stated as such. Thus, it would be like this: all wealth is sarvadhanāni, sarvadhanāni is his, so it is sarvadhanī. This is not possible. If this is always the case, the karmadhāraya would be like this. What was said, \"sometimes it is a karmadhāraya,\" is not logical. Thus, it is like this: some teachers, after considering what is to be done, read it as \"the words to be done are karmadhāraya.\" Similarly, this is read as \"sometimes it is a karmadhāraya, the meaning of sarvadhanādi is a bahuvrīhi.\" When it is said that a bahuvrīhi arises from a samānādhikaraṇasamāsa in opposition, this is not a logical opposition. A karmadhāraya is an antaraṅga. What is antaraṅgatā? A karmadhāraya is for its own word, a bahuvrīhi is for another word. This is so. The vibhāṣā is a karmadhāraya. When it is not a karmadhāraya, it will be a bahuvrīhi. Even if it is a karmadhāraya here, it will obtain the designation of a karmadhāraya with matvarthīyaiḥ prakṛtibhiḥ. Therefore, let this not be the effort of this meaning with matvarthīyaiḥ prakṛtibhiḥ. Thus, this is not an example of opposition to its use. What then? This iṣṭi is read as \"sometimes it is a karmadhāraya, the meaning of sarvadhanādi is a bahuvrīhi.\" If this iṣṭi is read, it does not convey the meaning. Here, all people desire great wealth with little effort. With one māṣa, a thousand kuddālaka, with one kuddālaka, a thousand khārī. There, let it be a bahuvrīhi with matvarthīyaiḥ prakṛtibhiḥ, it will be a bahuvrīhi due to lightness.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 57,
        "e": 96,
-       "h": "45a90afea9db"
+       "h": "45a90afea9db",
+       "en": "How is \"sarvadhanī\", \"sarvabījī\", \"sarvakeśī\" used for \"naṭa\"? In this context, I will explain about \"sarvādeḥ\". It is also necessary to explain this for the purpose of refutation. How is \"gaurakharavat\" used for \"vanam\", \"gauramṛgavat\" for \"vanam\", \"kṛṣṇasarpavān\" for \"valmīkaḥ\", and \"lohitaśālimān\" for \"grāmaḥ\"? There is a special feature here. Here, the relationship by class is established. The black snake is a class of snakes, and that black snake is present in that anthill. When a class relationship is established between them, it becomes \"kṛṣṇasarpaḥ valmīkaḥ\". In cases of excess in the first member, a bahuvrīhi compound is formed with an excess in the second member, as in \"sūkṣmavastratarādyarthaḥ\". In cases of excess in the first member, a bahuvrīhi compound is formed with an excess in the second member, but with opposition. What is the purpose? For \"sūkṣmavastratarādyarthaḥ\". The scope of the excess in the second member is greater. The scope of the bahuvrīhi is intricate and limited. Here, both are achieved by \"sūkṣmavastratarādyarthaḥ\" and \"tīkṣṇśṛṅgataraḥ\". The bahuvrīhi is formed with opposition. This is not appropriate. In opposition, the second is better. The first is a bahuvrīhi, the second is an excess. The word \"para\" means desired. In opposition, what is desired is better. Even so, it is not appropriate. The excess is an internal excess. What is internal excess? It is an excess derived from the prātipadika of a subant. Even so, it is not an internal excess. How? From the capability, a taddhita is formed, and that capability is also a subant. Even so, it is an internal excess. How? When the excess is in the meaning of the word itself, and the bahuvrīhi is in another meaning, it is not an internal excess. How? In competition, the excess is formed. But there is no competition between them. Or, the excess does not achieve this. What is the reason? Due to lack of capability. How is there a lack of capability? Something dependent is incapable.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 96,
        "e": 125,
-       "h": "74ecabdf5a8e"
+       "h": "74ecabdf5a8e",
+       "en": "As long as the clothes are concerned, they expect the same ending; and while expecting the same ending for the clothes, there is immediate competition among the clothes. It is indeed a case of excessive use, which is prescribed when there is a true expectation. When there is a true expectation, there should not be an immediate expectation without an interval. For the excessive user, there should not be an immediate expectation without an interval. What is an immediate expectation in relation to the counterpart? What is an immediate expectation in relation to the same ending, it should not be there. Even a compound would not then be obtained. Why? Because of inability. How is it due to inability? Because something dependent on expectation is unable. Thus, as long as the clothes are concerned with other clothes, there is a similar relationship. Therefore, this is not an example of the rule in question. Why not? This rule has been explained. In the case of excessive use following a previous form, the excessive use is preferred: for the sake of fine clothes and the like. If this rule has been explained without meaning, how is this reasoning stated: as long as the clothes are concerned with other clothes, there is a similar relationship. When there is immediate competition among the clothes without an interval, and there is a similar relationship, then a compound is not formed. For a compound, there is excessive use. Not then now is it like this: finer than the clothes. It is like this. When there is immediate competition among the clothes without an interval, and there is excessive use, then it is excessive use. How can there be excessive use of another in the excellence of another? Not at all, there should not be excessive use of another in the excellence of another. Just as in things, I wish to have clothes, in the same way in qualities, I wish to have finer ones. There is no excessive use here. Why? Because of the use of an adjective.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 125,
        "e": 151,
-       "h": "dd6b2726c7ad"
+       "h": "dd6b2726c7ad",
+       "en": "Not a compound can be in the guṇa-vacana. A compound can indeed be in the guṇa-vacana. How? The meaning of \"jahatsvārtha\" is not applicable here. But in the case of \"jahatsvārtha,\" there is only a flaw. There is no flaw in \"jahatsvārtha.\" Thus, the understanding of the excellence of such compounds is possible. For example, \"śuklavāsasam ānaya\" (bring the one wearing white clothes). \"Lohitoṣṇīṣāḥ ṛtvijaḥ pracaranti\" (the priests with red headbands are moving about). The excellence of these is brought out, and those with excellence are mentioned. In the case of the excess of the meaning of the latter part, the bahuvrīhi becomes exaggerated, meaning it refers to a greater abundance or fineness. In the case of the excess of the meaning of the latter part, the bahuvrīhi becomes exaggerated due to opposition. What is the use? Greater abundance or fineness. Greater abundance or greater fineness. Who then here has a special characteristic, the bahuvrīhi or the exaggerated one? The special characteristic of the svarakapoḥ. If here the bahuvrīhi is due to exaggeration, the svara should be made more abundant or finer. And it is also said that it becomes \"bahvāḍhyakataraḥ\" and it is also said that it is sought to be \"bahvāḍhyatarakaḥ.\" In the case of the same subject, the enumeration of Śāka and Parthiva and the omission of the latter part is to be done. In the case of the same subject, the enumeration of Śāka and Parthiva and the omission of the latter part is to be spoken of. Śāka-bhojī Parthiva is Śāka-Parthiva. Kutapa-vāsaḥ Sauśruta is Kutapa-sauśruta. Ajā-paṇyaḥ Taulvali is Ajā-taulvali. Yaṣṭi-pradhānaḥ Maudgalyaḥ is Yaṣṭi-maudgalyaḥ.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3544,7 +3823,10 @@
       {
        "s": 0,
        "e": 3,
-       "h": "235c2b02e496"
+       "h": "235c2b02e496",
+       "en": "The category is catuṣpāt jātiḥ, that is what should be said. Here, do not be mistaken. The pregnant woman who is healthy is called garbhiṇī.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3577,7 +3859,10 @@
       {
        "s": 0,
        "e": 5,
-       "h": "f37ce6bc298b"
+       "h": "f37ce6bc298b",
+       "en": "For what purpose was the ca-kāra used? The meaning of the eva-kāra is clear. It refers only to peacocks and the like. Where should it not be used? It should not be used in cases like paramaḥ mayūravyaṃsakaḥ.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3618,7 +3903,10 @@
       {
        "s": 0,
        "e": 13,
-       "h": "f4a31f17ae71"
+       "h": "f4a31f17ae71",
+       "en": "Here why does it not happen: village-half, city-half etc. This is the reception of the word ardha as being of the neuter gender, and this ardha is also of the masculine gender. Where then is the neuter gender and where is the masculine gender? In a complete division, the neuter gender is used, and the masculine gender is used for the parts. Here why does it not happen: half of the pepper-pods? Or it does not happen: half-pepper-pod. When the phrase is a collection of parts: half-pepper-pod and half-pepper-pod and half-pepper-pod and half-pepper-pods, then it does not happen. Then why does it not happen? It is because of the singular construction. It does not then happen now: half-month. It happens. This is the context where that which is called rāśi is one.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3710,12 +3998,18 @@
       {
        "s": 0,
        "e": 40,
-       "h": "3c1c6a4c94ee"
+       "h": "3c1c6a4c94ee",
+       "en": "What is the purpose of one term being dependent on another? What should be the case with one term depending on another? What should be the case with a sentence released by a compound? The second is about alms. There is no purpose for this. This is the original Mahāvibhāṣā. With this, a sentence will also be formed. Then, what is the purpose? What should be the case with a sentence released by a partial compound, so that a sixth compound also appears as it should? Alms and the second. There is no purpose for this either. This is also from the Mahāvibhāṣā concerning the sixth compound. Both will be formed from the statement. Therefore, he writes the response. In the chapter on the Mahāvibhāṣā concerning the second and others, the statement of the Mahāvibhāṣā is informative for the arrangement of parts. In the chapter on the Mahāvibhāṣā concerning the second and others, the statement of the Mahāvibhāṣā is made to inform. What is being informed? The teacher informs this. In the arrangement of parts, there is no general rule. What is the purpose of informing this? It separates and distinguishes. In 'śnami' for 'kṛte', 'śap' does not occur. There is no purpose for this. Words like 'śabā' and 'śyanā' will be used. Then, should 'śapaḥ' be taken? It should not be taken. It follows the original. Where is the original? In the instrumental case, 'śap'. This is indeed the first designation with the sixth designation also here. From 'rudhā' and others, it will be said 'pañcamī śap' to designate the sixth of the first. The rule for suffixes is not that fifth designations are formed. This rule for suffixes is not established. A prescribed suffix follows the original. Thus, the teacher informs where the rule of separation and exclusion is in the Mahāvibhāṣā, the exclusion is released, and the separation does not occur. What is the purpose of informing this? From 'dikpūrvapada', 'ŋīp'. 'Prāṅmukhī' means facing forward, 'prāṅmukhā' means facing forward, 'pratyaṅmukhī' means facing away, 'pratyaṅmukhā' means facing away. In 'ŋīpa', 'ŋīṣ' does not occur. There is no purpose for this. He will say this.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 40,
        "e": 64,
-       "h": "a381ba38fb1d"
+       "h": "a381ba38fb1d",
+       "en": "The anudātta tone of ṅīṣa is established from the preceding word, for in the formation of ṅīṣa, there is an association with ṅī even elsewhere. This is the purpose here. Half-pepper is half-bag, half-cloth. With ekadeśi compound, the ṣaṣṭhī compound does not occur. Mad dog's blood is red dog's blood. With avyayībhāva, the bahuvrīhi does not occur. Right-eye, left-eye. With iñā, aṇ does not occur. If this is known, upago's son is aupagava. With taddhita, upagvapatyam does not occur. There is a special case here. There are two different views here. From daivayajñaśaucivṛkṣisātyamugrikāṇṭheviddhī, either one or the other is possible. There, one view will be established, the other will be the subject of debate on the view. Even when being performed, the ṣaṣṭhī compound does not occur in the possession of one another. Why is this? Because of the prohibition of completion. This is not the completion. This is not the completion either. This too is completion. The word pūraṇa means completion, which is indicated by the tiya suffix. Therefore, pūraṇa. He who is beyond the completion in his own part, he too is completion. Thus, due to the possibility of possession of one another, the ṣaṣṭhī compound will also occur.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3763,7 +4057,10 @@
       {
        "s": 0,
        "e": 20,
-       "h": "a417250d7c1e"
+       "h": "a417250d7c1e",
+       "en": "Why did he use the causative? For the purpose of derivation. \"Anyatarasyām\" is derived accordingly. What is the purpose? So that the compound \"anyatarasyām\" may be formed as it should be. So that the sentence may be released with the compound, as it should be. \"Jīvikām prāptaḥ\" (he has acquired a livelihood). But this is not the purpose. According to the great Mahāvibhāṣā, the sentence will be formed with this. Then what is the purpose? So that even a second compound may be formed as it should be. \"Jīvikāprāptaḥ\" (he has acquired a livelihood). But this is also not the purpose. This is also called a second compound. Then both will be formed according to this statement. Thus, he did not use the causative for the purpose of derivation. Then what? You are prescribed by this. With the second suffix, \"prāpta\", the compound is formed along with \"anyatarasyām\", and you become \"prāptā\" in relation to \"prāpta\" and \"apanna\". \"Prāptā jīvikām prāpta-jīvikā āpannā jīvikām āpanna-jīvikā\".",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3803,7 +4100,10 @@
       {
        "s": 0,
        "e": 12,
-       "h": "748e355055f0"
+       "h": "748e355055f0",
+       "en": "What is the main component of this compound? It is the second component. If it is the second component, it should be treated similarly to other compounds with the same characteristic. In other compounds where the second component is dominant, the case-ending of the first component is retained in the compound: rājñaḥ puruṣaḥ becomes rājapuruṣaḥ. Here again, in the sentence, the first case-ending becomes the first case-ending in the compound. Why is this so? The relationship between months and birth is expressed in the compound. The meaning that is mentioned is contained within the first component, which is a noun-stem. Therefore, the first case-ending becomes the first case-ending in the compound. It does not become: māsajātasya. The external meaning is considered, and the sixth case-ending is used.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
@@ -3857,7 +4157,10 @@
       {
        "s": 0,
        "e": 36,
-       "h": "b0187635e4e3"
+       "h": "b0187635e4e3",
+       "en": "Because of the indefinite nature of time, there is no specific measurement. The time for which there is no specific measurement is indefinite. Because of its indefinite nature, there is no specific measurement. The term \"agamaka\" is a specific measurement of the indefinite. There is no specific measurement of a month that has already occurred. For whom then? For thirty nights. That is as it should be. Droṇa of badarāṇām (a type of fruit) of Devadatta. There is no specific measurement of Droṇa for Devadatta. For whom then? For badarāṇām. The time is established by the specific measurement of it. This is established. How? By saying that the time is established by the specific measurement of it. The sutra is then divided. As it is different from the previous one. It was also said that because of the indefinite nature of time for which there is a combination, there is no specific measurement. Why then did you say, considering time, that because of the indefinite nature of time for which there is a combination, there is no specific measurement? That time in which the forms and accumulations and depletions of things can be observed is called time. For that very reason, with some action, day and night are said to be. With what action? With the movement of the sun. With that very movement, repeatedly turning, a month and a year are said to be. If there is a specific measurement of a month that has already occurred. For the singular and dual, a specific enumeration. For the singular-ending ones, it should be said. Here, it should not be. \"Months\" for the months that have occurred, \"months\" for the dual. It should also be said here as it should be: \"two-month-old,\" \"three-month-old.\" It was also said. What was said? In the singular, it was said up to that point without naming it. What was said for the dual? With the subsequent term as a specific measurement, the dual in the combined form is said.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -3978,22 +4281,34 @@
       {
        "s": 0,
        "e": 24,
-       "h": "1f8c8f1f4861"
+       "h": "1f8c8f1f4861",
+       "en": "What is the primary element of this compound? It is the element that comes second. If it is the second element that is primary, and someone says \"bring a non-Brahman,\" it would bring only a Brahman. Then it would be a compound with another primary element. If it is another primary element, and someone says \"winter after the rainy season,\" the compound would take the gender and case of \"winter.\" Then it would be a compound with the first element as primary. If it is the first element that is primary, it would take the name of an invariable word. For the first element is an invariable word. This is not a flaw. The invariable word is read as such. Moreover, a non-compound is not read here. Even if a non-compound is not read, \"non-\" is read. The invariable word, when read, truly has gender and case. What is expressed here does not have a relationship with gender and number. Is this then a speechless and numberless state? What then? This is natural. As in: some common nouns are used with certain meanings, others are not. And now, who can say that anyone is meaningful? Who can say that anyone is meaningless? Then, can we do anything? Since the relationship of gender and number did not exist before the compound, it is natural here. Or, the gender and case would depend on the base. For the gender and case of words depend on the base. As in: white cloth, white sheet, white blanket, two white blankets, white sheets. Whatever substance a quality is attached to, the gender and case of that substance are the gender and case of the quality.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 24,
        "e": 54,
-       "h": "1f5150e80669"
+       "h": "1f5150e80669",
+       "en": "Thus, here too, when that substance is present, the samāsa (compound) exists, and its gender and number will also exist. Or again, let it be that the subsequent meaning is predominant. It has been said, \"Bring the non-Brahman,\" and it brings only the Brahman. This is not a flaw. This is as far as what should be asked: but here, when it is said, \"Bring the king's man,\" why does it not bring only the man? There is a difference here. The king is used as a qualifier. Therefore, the bringing of the qualified thing takes place. Here too, if no qualifier is used, then the bringing of the unqualified thing will take place. Who then is this? It is the one that reverses the meaning of the word. When its word-meaning is reversed, is it natural or due to usage? And what then? If it is natural, why does it not happen when nañ is not used? If it is due to usage, it should be said: when nañ is used, it reverses the word-meaning. Thus, it is natural. It has been said, \"What does nañ do when used?\" When nañ is used, how does it reverse the word-meaning? Like a nail removing a nail. Just as a nail, when hammered in, removes a nail, if nañ did not have this importance, kings would never carry elephants and horses. They would not say, \"We do not carry elephants and horses.\" Thus, it is natural. It has been said, \"What does nañ do when used?\" It is due to the cause of nañ. Just as in a dark place, when objects are present and a light is brought, the light does not remove the objects. If this is the one that reverses the word-meaning, why is the word Brahman used? Thus, it should be understood that its word-meaning is reversed. If it were said, \"Not this,\" there would be doubt about whose word-meaning is reversed.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 54,
        "e": 75,
-       "h": "6ede821efac9"
+       "h": "6ede821efac9",
+       "en": "There, the word brāhmaṇa is used to remove doubt. Or it is like this: or all these words brāhmaṇa, kṣatriya, vaiśya, śūdra are used in the context of qualities. Tapas, śruti, and birth are the characteristics of a brāhmaṇa. One who is inferior in tapas and śruti but born a brāhmaṇa is still considered a brāhmaṇa. Similarly, fair, clean-living, red-haired, dark-haired are also internal characteristics of a brāhmaṇa. In the context of qualities, these words are used both in the context of compounds and in the context of simple words. For example, the people of eastern and western Pañcāla, after eating oil become white, after eating ghee become yellow, red, black. Thus, in the context of qualities, the word brāhmaṇa is used even in the context of simple words for one who is without birth and without qualities. Without qualities, it is like this: he who urinates while standing is not a brāhmaṇa. He who eats while walking is not a brāhmaṇa. Due to doubt and due to difficulty in instruction, the word brāhmaṇa is used for one who is without birth. Due to doubt: seeing a fair, clean-living person or a red-haired, dark-haired person, one thinks, \"This is a brāhmaṇa.\" Later, it is found, \"This is not a brāhmaṇa.\" Here, due to doubt, the word brāhmaṇa is used and the meaning of birth is negated. Due to difficulty in instruction: in a place where it is difficult to instruct, one says, \"Bring that brāhmaṇa.\" He goes there and sees him and thinks, \"This is a brāhmaṇa.\" Later, it is found, \"This is not a brāhmaṇa.\" Here, due to difficulty in instruction, the word brāhmaṇa is used and the meaning of birth is negated. From this, due to doubt or difficulty in instruction, he does not think, \"This is a brāhmaṇa,\" upon seeing a person with a bean-colored complexion sitting in a market. It is clear to him. This is also collected again in the context of the predominance of the second member of a compound.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 75,
        "e": 93,
-       "h": "2b3327af0cab"
+       "h": "2b3327af0cab",
+       "en": "What is \"anekam\"? What is collected here? \"Ekavacanam\". How then, in opposition to one, can the plural of many be formed? This action first adds the characteristics of action, then later withdraws. For example: \"āsaya\", \"śāyaya\", \"bhojaya\" for \"anekam\". Even if this much can be said here where the characteristics of action are added, where they are not added, how can it be said: \"anekaḥ tiṣṭhati\"? Also, for those of different origins, the plural of many can be formed in opposition to one. For example: \"na naḥ ekam priyam\", \"na naḥ ekam sukham\". Here, the status of being a brāhmaṇa and not being a brāhmaṇa are different from each other, so you have obtained both. In that case, what is the fault? There would be a fault in the vowel. The vowel should be added as \"abrāhmaṇatvam\". \"abrāhmaṇatvam\" is also considered. This is not mentioned in the verb form or in the substantive form. What is mentioned? The negative verb is not mentioned before the prohibition, but for the purpose of vowel addition.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4026,7 +4341,10 @@
       {
        "s": 0,
        "e": 5,
-       "h": "d549366331b9"
+       "h": "d549366331b9",
+       "en": "slightly in the sense of the superlative . slightly in the sense of the superlative should be said . when saying 'uncreated' , here also it should be added . slightly Gārgya . here also it should not be . slightly Kaḍāra .",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4085,7 +4403,10 @@
       {
        "s": 0,
        "e": 31,
-       "h": "3c1cb64dfebd"
+       "h": "3c1cb64dfebd",
+       "en": "The kṛdyoga also is the sixth case. It should be said that the kṛdyoga also is the sixth case. Here, the washing of the mouth and the waving of the palāśa flower are mentioned. Why is this said? It will be said that the sixth case does not apply to the kṛdyoga. This is a pull from what precedes. Which sixth case? Which kṛdyoga? All sixth cases except those that are characteristic of the remainder are excluded. The sixth case that is characteristic of the agent and the object is called the kṛdyoga. This should be said with the characteristics of the sixth case. This should be said with the characteristics of the sixth case, that is, with the characteristics of the sixth case, the sixth case is applied. The Brahmin caste, the scent of sandalwood, the sound of the leaf, the roar of the river. Not with their specific characteristics. Not with their specific characteristics should it be said. Here, it should not be. The sharpness of ghee, the softness of sandalwood. Why is this said? It will be said that it is a prohibition with the characteristic. This is a pull from what precedes. Why is it not said with the characteristic? Why is it not said with the characteristic form? It is not possible like this. Here, it would not be. The blackness of the crow, the sharpness of the thorn, the whiteness of the balāka bird. This is an example in that context. Because the Brahmin's teeth are white and the Vaiśya's teeth are black, it is impossible here. How is it impossible? That which is dependent is impossible here. The thing that is dependent here is the teeth. Therefore, it should be said that it is not with the characteristic. When it is said that it is not with the characteristic, it should be said with the characteristics of the sixth case. When it is said with the characteristics of the sixth case, it should be said not with their specific characteristics.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4117,7 +4438,10 @@
       {
        "s": 0,
        "e": 4,
-       "h": "62cf228f3231"
+       "h": "62cf228f3231",
+       "en": "Also regarding the formation of stems. Also it should be said that the sixth form does not present a problem. Here let it not be so. \"ghee\" from knowledge, \"honey\" from knowledge, thus.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4206,12 +4530,18 @@
       {
        "s": 0,
        "e": 43,
-       "h": "e2c9e31a60ac"
+       "h": "e2c9e31a60ac",
+       "en": "What is an example of this? \"The brāhmaṇa's teeth are white, the vṛṣala's teeth are black.\" This is not necessary. Due to inability, it will not occur here. How is there inability? That which is dependent is unable. Here, the substance being considered is teeth. This then, \"A crow's blackness, a thorn's sharpness, a young girl's whiteness,\" is also an example of \"The brāhmaṇa's teeth are white, the vṛṣala's teeth are black.\" It is also said, \"Due to inability, it will not occur here. How is there inability? That which is dependent is unable. Here, the substance being considered is teeth.\" This is not a flaw. It becomes clear from some context or topic that something is dependent and then it acquires meaning. What is an example of this? \"The brāhmaṇa's enemy is an enemy, the vṛṣala's enemy is an enemy.\" This is not the case. It is opposed here by the absence of the sixth rule in the application of the rule. What is heard is that it becomes dependent on an external meaning. There, due to inability, it will not occur here. How is there inability? That which is dependent is unable. Here, the substance being considered is food. This then, \"A thief's hatred, a vṛṣala's hatred,\" is also opposed here. It is also said, \"It will be said that this is the speech of an enemy or a foe.\" What is an example of this? \"The brāhmaṇa's seat is high, the vṛṣala's seat is low.\" This is not the case. It is opposed here by the absence of the sixth rule in the application of the rule for indeclinables. What is heard is that it becomes dependent on an external meaning. There, due to inability, it will not occur here. How is there inability? That which is dependent is unable. Here, the substance being considered is a seat.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 43,
        "e": 61,
-       "h": "d6b0289d5399"
+       "h": "d6b0289d5399",
+       "en": "This then. Earlier, there was a rule about the sun's rising. Earlier, there was a rule about the feeding of calves. But here, after making the indeclinable word 'avyaya' the object of prohibition, it will be stated: \"In the prohibition of the indeclinable, 'tosunkasun' is not prohibited.\" What is an example of the same governing element? For the king of Pāṭaliputra, Śuka, Mārāvida, Pāṇini the rule-maker. This does not exist. Due to inability, this will not occur here. How is there inability? The same governing element can be unable. This then. \"While drinking ghee, while the Yajur Veda is being recited.\" But here too, due to inability, it will not occur. How is there inability? The same governing element can be unable. This has been explained. Thus, that.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4274,7 +4604,10 @@
       {
        "s": 0,
        "e": 35,
-       "h": "ee0fbc5a9174"
+       "h": "ee0fbc5a9174",
+       "en": "How is this understood: \"The sixth is not appropriate for the action\"? It is said: \"The action that has been done.\" Why is there doubt? Both are natural. There, one can be distinguished from the other. What is the distinction here? \"Action\" indicates the sixth designation. If it is the sixth designation of \"action,\" then the completed form should be used with the sixth case. If it is the sixth designation of \"action,\" then the compound should be used with the sixth case. Examples are \"idhmapravraścana\" and \"palāśaśātana.\" For \"tṛka\" and \"kā,\" there is a prohibition against the unnecessary. For \"tṛka\" and \"kā,\" there is a prohibition against the unnecessary. \"Apām sraṣṭā.\" This is established as \"action.\" Then, \"the action that has been done.\" What is the example? \"The brāhmaṇa has eaten, the vṛṣala has drunk.\" In the designation of \"done,\" there is no prohibition against the unnecessary. In the designation of \"done,\" there is no prohibition against the unnecessary. Unnecessary prohibition, no prohibition. Why does the compound not occur? Due to inability. How is there inability? Something dependent is unable. Here, the dependent thing is food. If it is said that it should be prohibited, even in the agent, prohibition should be stated. Therefore, it appears that prohibition should be stated even in the agent. \"The brāhmaṇa has gone, the brāhmaṇa has come.\" In worship, prohibition is unnecessary. In worship, prohibition is a disadvantage. \"Worshipped by the king.\" This is established as \"action.\" Therefore, in both being obtained, for the sixth of \"action,\" prohibition should be stated. Therefore, in both being obtained, for the sixth of \"action\" which is \"the sixth,\" prohibition should be stated. He should then be stated. Not to be stated for this reason, this is read. \"Action\" also. This is established as \"action\" which is \"the sixth.\"",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4306,7 +4639,10 @@
       {
        "s": 0,
        "e": 4,
-       "h": "c69fcdc5a25b"
+       "h": "c69fcdc5a25b",
+       "en": "What is meant here by constant acceptance is the injunction; it is not the prohibition. The term 'injunction' is used. Why is this so? The injunction is constant in the tradition, but the prohibition is not.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4394,12 +4730,18 @@
       {
        "s": 0,
        "e": 48,
-       "h": "4349c7a67d91"
+       "h": "4349c7a67d91",
+       "en": "In the context of light, there is a prohibition on actions that require verbal expression. In the context of light, there is a prohibition on the verbal expression of actions. A tree is illuminated by lightning. A good man named Devadatta [does something] towards his mother. There is also a prohibition on mutual exclusivity. There is also a prohibition on the mutual exclusivity of certain actions. Go with the weak Indras, with the monkeys, and with the feathers of peacocks. It is established, however, due to the phrase \"kvāṅsvatidurga.\" It is established that this is so. How? Because the phrase \"kvāṅsvatidurga\" is problematic. Bad. A bad Brahmin is a bad Vṛṣala. Weak. A weak person is an Ākaḍāra and an Āpiṅgala. Good. A good Brahmin is a good Vṛṣala. Excessive. An excessive person is an Atibrāhmaṇa and an Ativṛṣala. Bad. A bad person is a Durbrāhmaṇa. Path. A guide, a leader, and an explainer, after arranging in a certain way, arrange it. For giving, the ktārthe form is used. For giving, the ktārthe form is problematic. A teacher who has gone before is a Prācārya, a Prāntevāsī, and a Prapitāmaha. This is also explained in detail by the Saunāgai tradition. For worship, it is \"svatīpūjā.\" For criticism, it is \"duḥnindā.\" For criticism, it is \"duḥnindā.\" For wickedness, it is \"durgava.\" Weak. For desire, it is \"āṅ.\" For desire, it is \"āṅ.\" A weak person is an Ākaḍāra and an Āpiṅgala. Bad. For sin, it is \"kuḥ.\" For sin, it is \"kuḥ.\" A bad Brahmin is a bad Vṛṣala. For going, the prādaya form is used first. For going, the prādaya form is problematic when used first. A teacher who has gone before is a Prācārya, a Prāntevāsī, and a Prapitāmaha. For exceeding, the atyādaya form is used second. For exceeding, the atyādaya form is problematic when used second. For falling short, the avādaya form is used third. For falling short, the avādaya form is problematic when used third. For the cuckoo and spring, it is \"avakruṣṭa.\" For completely falling short, the paryādaya form is used fourth.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 48,
        "e": 60,
-       "h": "e6b948fbeaa1"
+       "h": "e6b948fbeaa1",
+       "en": "It should be said that the paryādayaḥ (closing) occurs with words like glāna (worn out) in the fourth case. Pariglānaḥ (surrounding) is for study, paryadhayanaḥ (closing). Nirādayaḥ (taking out) occurs with words like krānta (destroyed) in the fifth case. It should be said that the nirādayaḥ (taking out) occurs with words like krānta (destroyed) in the fifth case. Niṣkrāntaḥ (going out) from Kauśāmbi (a place name) is niṣkauśāmbiḥ, nirvārāṇasiḥ (going out from Vārāṇasī). Avyaya (indeclinable) is with pravṛddha (lengthened) and other forms. It should be said that the avyaya (indeclinable) is with pravṛddha (lengthened) and other forms in the fifth case. Barhiḥ (straw) becomes punarṇavam (new again) and punaḥsukham (happiness again) when pravṛddha (lengthened). Like this, the omission of the dual number in the vibhakti (case) and the retention of the original form of the word in the previous case. Vāsasī (clothing) is feminine, kanye (girl) is feminine. Itiṅā (with the udātta tone) and gatimatā (going) are avyaya (indeclinable) in the fifth case. It should be said that itiṅā (with the udātta tone) and gatimatā (going) are avyaya (indeclinable) in the fifth case. Anuvyacalat (moved slightly) and anuprāviśat (entered slightly) are those that are surrounded.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4489,12 +4831,18 @@
       {
        "s": 0,
        "e": 43,
-       "h": "34ca5fc76935"
+       "h": "34ca5fc76935",
+       "en": "What does \"atiṅ\" mean? Why does the kāraka go? Why does the hāraka go? Is it possible to do without \"atiṅ\"? Why does it not exist? Because the kāraka goes and the hāraka goes. \"Sup\" and \"supā\" is the rule. Therefore, the answer follows. The upapada \"atiṅ\" denies its meaning. The upapada \"atiṅ\" denies the meaning of that. Whose? Of \"tiṅ\". What again is the meaning of \"tiṅ\"? Action or denial of action, or it should be read plainly that the upapada is with non-action. What is then denied by \"akriyayā\"? The kāraka has gone, the hāraka has gone. This is not an action. What then? It is a noun. This then is the movement of the kāraka, the movement of the kāraka is a noun. How? The state described by kṛd is like a noun. Thus, when this is established, the teacher explains the cessation of the means of knowledge and yoga by \"sup supā\". What is the purpose of understanding this? The combination of gati-kāra-upapada with kṛd does not happen. This is a rule that should not be used. If this is understood, then how will the combination happen now? By samarthena. If so, then dhātu and upasarga also get combined by samarthena. Not so. First, the dhātu is combined with sādhana, then with upasarga. Because sādhana completes the action, upasarga destroys it. And for the meaning of the newly arisen thing, upasarga can be specified. From the sixth compound, upasarga and compound are mutually exclusive. From the sixth compound, upasarga and compound are mutually exclusive. For the sixth compound, there is space for rājñaḥ puruṣaḥ rājapuruṣaḥ. For the upapada compound, there is space for stamberamaḥ karṇejapaḥ. Here, both are obtained. Kumbhakāra, nagarakāra.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 43,
        "e": 62,
-       "h": "41e98f2df628"
+       "h": "41e98f2df628",
+       "en": "A secondary compound arises through opposition. Or it does not arise because there is no sixth compound. Or there is no opposition. Why then? Or it does not arise because there is no sixth compound. How so? Because the rule states that the instrumental case of the secondary verb and the secondary verb itself are used together as a compound before the word \"subutpatteḥ\". Or alternatively, the tradition holds that there is a sixth compound. When there is no sixth compound, then a secondary compound arises. With this very rule, as it should be, do not deviate from it. Who also has a distinction here, with this or with that. A secondary compound is a permanent compound, and a sixth compound is again a tradition. But is it not that a compound which is always used is a permanent compound? He says, \"No, it is not so.\" A compound which is always used is a permanent compound. It is not possible like this. For the transformation of an invariable word into a variable compound is not possible. Therefore, a permanent compound is a permanent compound. A compound which does not have a split form.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4540,7 +4888,10 @@
       {
        "s": 0,
        "e": 18,
-       "h": "692d785cb833"
+       "h": "692d785cb833",
+       "en": "What is the purpose of \"eva\"? It is for specification. There is no need for this. When the rule is being applied, \"eva\" will still be for specification. If desired, it will be for indication. Thus, it should be understood: \"amā eva avyayena\" means \"only amā with the indeclinable\". Do not understand it as \"amā avyayena eva\". Currently, there is a case-ending \"amā\" which is indeclinable, for which the rule applies. It exists, he says. \"khaśayam brāhmaṇakulam\" means. There is no need for this. Due to being close, a compound will form here. This is now necessary. When \"amā eva\" means \"only amā\" with an identical rule, the identical rule should apply there as well. When \"amā\" and another word are involved, the identical rule should not apply there. At the beginning of words like \"bhoja\", at the beginning of \"bhuktvā\", it will urge against the formation of compounds when the rule is not yet reached. This cannot be said.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4586,7 +4937,10 @@
       {
        "s": 0,
        "e": 18,
-       "h": "537f7f776ab2"
+       "h": "537f7f776ab2",
+       "en": "This is referred to as śeṣa. Who is śeṣa? The word that is not mentioned as a samāsa of its parts is śeṣa. If the word is in the śeṣa form, it is not because of absence. If the word is in the śeṣa form, it is not so. Why? Because of absence. There are no such words whose parts are not mentioned as a samāsa. Therefore, it is understood as śeṣa. In which meanings is the samāsa not mentioned, that is śeṣa. In which meanings is it not so? It is not so. Why? Because there are no such meanings in which the samāsa is not mentioned. Therefore, it is understood as śeṣa. For which trik? The śeṣa is for which trika whose samāsa is not mentioned. And for which first one?",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     }
@@ -4686,12 +5040,18 @@
       {
        "s": 0,
        "e": 35,
-       "h": "71a5837f06f9"
+       "h": "71a5837f06f9",
+       "en": "What is the purpose of word collection? Even when saying \"anekam anyārthe iti iyati\" (for multiple purposes), there can be a bahuvrīhi (possessive compound) in the sentence. For example, \"me mātā tathā me pitā susnātam bhoḥ\" (my mother and my father have prepared food, come eat). When word collection is done again, there is no fault. What is the purpose of different collection? Even when saying \"anekam padārthe iti iyati\" (for multiple meanings), there can be a bahuvrīhi in the same word. For example, \"rājapuruṣaḥ takṣapuruṣaḥ\" (a king who is also a carpenter). This does not have a purpose. A tatpuruṣa (a type of compound) would contradict the same word. It would be established in a single-named case. But in a different case, it would not be established. Due to the ability to start and the tatpuruṣa being in a different case, a bahuvrīhi would be obtained. In a different case, there is no fault. \"Śeṣaḥ\" (remainder) is mentioned. Due to being a remainder, it would not happen. In the usage of remainder, it is said. What is said? There, due to the remainder usage, there is a prohibition against a bahuvrīhi in cases of enumeration and samāseṣu (collective nouns). In a single-named case, there is no purpose with different collection. In a single-named case, it is necessary. When not being done, in a different collection, just as a tatpuruṣa contradicts a bahuvrīhi in the same word, similarly, it would contradict in a different word. What is the purpose of multiple collection? Even when saying \"anyapadārthe iti iyati\" (for different words), a bahuvrīhi can be of a single word. For example, \"sarpiṣaḥ api syāt\" (even ghee), \"madhunaḥ api syāt\" (even honey), \"gomūtrasya api syāt\" (even cow urine). This does not have a purpose. \"Sup supā\" (a sieve for sifting) is mentioned. This is the purpose. For a bahuvrīhi of many, it should be like this. For example, \"susūkṣmajaṭakeśena sunatājinavāsasā\" (clothing made of fine hair and hide). For a later purpose, multiple collection is necessary for a dvandva (a type of compound) for multiple. Here too, it should be like this. For example, \"plakṣanyagrodhakhadirapalāśāḥ\" (leaves of plakṣa, nyagrodha, khadira, and palāśa trees). This also does not have a purpose. The teacher's practice shows that a bahuvrīhi of many is possible. Therefore, the tatpuruṣa also obtains for many.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       },
       {
        "s": 35,
        "e": 72,
-       "h": "8cb7e442e079"
+       "h": "8cb7e442e079",
+       "en": "That which is grasped is called tatpuruṣa. Therefore, it will not be many. Hence, it is read further. For the sake of returning to fewer, many grasps are made. For the sake of returning to fewer, a previously specified collection is returned. Thus, the term upasarjana should mean the return of a collection of many. [Example: citraguḥ śabalaguḥ]. Not because of the singular form. Nor is this also necessary. Why then? Because of the singular form. And the singular also will not be in a new grasp. Thus, the term upasarjana will mean the return of a singular form. [Example: citraguḥ śabalaguḥ]. The cows of the one who has the spotted ones are called citraguḥ. The cows of the one who has the spotted ones are seen as citragum. The cows of the one who has the spotted ones are spoken of as citraguṇā kṛtam. The cows of the one who has the spotted ones are given to as citragave dehi. The cows of the one who has the spotted ones are brought as citragoḥ ānaya. The cows of the one who has the spotted ones are taken as citragoḥ svam. The cows of the one who has the spotted ones are stored as citragau nidhehi. The cows of the one who has the spotted ones are addressed as he citrago iti. If then, from where or how a certain word is taken and combined with a singular form, this also is in accordance with the singular form. [Example: rājakumārī takṣakumārī]. The daughter of the king is called rājakumārī. The daughter of the king is seen as rājakumārīm paśya. The daughter of the king is spoken of as rājakumāryā kṛtam. The daughter of the king is given to as rājakumāryai dehi. The daughter of the king is brought as rājakumāryāḥ ānaya. The daughter of the king is taken as rājakumāryāḥ svam. The daughter of the king is stored as rājakumāryām nidhehi. The daughter of the king is addressed as he rājakumāri iti. What should be said about this? Not indeed. How can something that is not to be followed be grasped? Because of the ability to grasp one at a time. If indeed, what is in accordance with the singular form and also in accordance with the plural form, there would be grasping one at a time, which would be unnecessary. And the form with a case ending will not be in a new grasp. Thus, it should be said that the form with a case ending is in accordance with the return to a singular form.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-15"
       }
      ]
     },
