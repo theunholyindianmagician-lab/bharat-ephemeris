@@ -21,17 +21,17 @@
    "figures": [
     {
      "claim": "Parameśvara's four epoch places reproduced within 0.5′ (measured 0.16–0.43′)",
-     "where": "tier-unity.test.js:633",
+     "where": "tier-unity.test.js:653",
      "verbatim": "assert.ok(Math.abs(wrap(m[k] - deg(K.epochPlaces[b]))) * 60 < 0.5, `${b}: ${m[k]} vs ${K.epochPlaces[b]} (registry PAR-epoch-1651700)`);"
     },
     {
      "claim": "the eclipse-search model equals the exact Parahita places within 1e-5° over ±50,000 years (measured 3.6e-6°)",
-     "where": "tier-unity.test.js:640",
+     "where": "tier-unity.test.js:660",
      "verbatim": "assert.ok(Math.abs(wrap(x - y)) < 1e-5, `${k} at JD ${jd}: ${x} vs ${y}`);"
     },
     {
      "claim": "the Kerala sunrise is its own, within three minutes of the text's",
-     "where": "tier-unity.test.js:659",
+     "where": "tier-unity.test.js:688",
      "verbatim": "assert.ok(Number.isFinite(d1.sunriseJd) && Math.abs(d1.sunriseJd - d0.sunriseJd) < 3 / 1440, 'the Kerala sunrise is its own, within three minutes of the text\\'s [measured]');"
     },
     {
@@ -167,7 +167,7 @@
     "parahita-madhyama.js",
     "siddhanta-tier.js"
    ],
-   "caveats": "The sky here is this engine's own dṛk series (λ ≤ 0.9″ against DE440s, 1850–2150); outside that span no comparison is made. The elongation's scatter is the text's single lunar equation and no record corrects it."
+   "caveats": "The sky here is this engine's own dṛk series (λ ≤ 0.07″ against DE440s, 1850–2150); outside that span no comparison is made. The elongation's scatter is the text's single lunar equation and no record corrects it."
   },
   {
    "id": "kaal-cross-check",
@@ -211,7 +211,7 @@
    "figures": [
     {
      "claim": "every rule equals computeVarga on 6,000 random longitudes; exact boundaries have zero margin",
-     "where": "sukshma-kala.test.js:25",
+     "where": "sukshma-kala.test.js:26",
      "verbatim": "test('every rule equals math-core computeVarga on 6,000 random longitudes and at every exact part boundary (D-144 included)', () => {"
     },
     {
@@ -2006,44 +2006,44 @@
    "method": "Referee tests, not derivations: the tier is compared with (A) DE440s apparent (180 TT epochs) and geometric (every 100 d, 1096 epochs) fixtures, (B) VSOP87B + ELP/MPP02 through math-core, and (AE) Astronomy Engine 2.1.19 for sunrise, lagna and eclipses; each test prints what it measured and asserts the design's tolerances. The raw series is reached only through siddhanta-tier.js's guarded gate.",
    "figures": [
     {
-     "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.81″, as PROVENANCE labels",
-     "where": "drik-bharatiya.test.js:76",
-     "verbatim": "assert.ok(all <= 0.81, `PROVENANCE says 0.81″ at the 180 fixture epochs; measured ${all}`);"
+     "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.06″ (the Moon; the rest ≤ 0.02″), as PROVENANCE labels",
+     "where": "drik-bharatiya.test.js:79",
+     "verbatim": "assert.ok(all <= 0.065, `PROVENANCE says 0.06″ at the 180 fixture epochs; measured ${all}`);"
     },
     {
-     "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame): λ ≤ 0.9″, as LABEL.range claims",
-     "where": "drik-bharatiya.test.js:108",
-     "verbatim": "assert.ok(all <= 0.9, `LABEL.range claims λ ≤ 0.9″; measured ${all}″`);"
+     "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame): λ ≤ 0.07″, as LABEL.range claims",
+     "where": "drik-bharatiya.test.js:111",
+     "verbatim": "assert.ok(all <= 0.07, `LABEL.range claims λ ≤ 0.07″; measured ${all}″`);"
     },
     {
      "claim": "400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″; Rāhu within 10″ of the Meeus mean node",
-     "where": "drik-bharatiya.test.js:115",
+     "where": "drik-bharatiya.test.js:118",
      "verbatim": "test('[B] 400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″ (planets < 1° from the Sun ≤ 15″); Rāhu is the mean node', () => {"
     },
     {
      "claim": "2026 end times vs referee B: tithi, nakṣatra, yoga within 2.5 s, saṅkrānti within 5 s; none missing or extra",
-     "where": "drik-bharatiya.test.js:145",
+     "where": "drik-bharatiya.test.js:148",
      "verbatim": "test('[B] end times over 2026 (0.25-d tables, the same crossing code, the same Citrā-pakṣa): tithi, nakṣatra, yoga ≤ 2.5 s, saṅkrānti ≤ 5 s; none missing or extra', () => {"
     },
     {
      "claim": "Sunrise/sunset at Ujjain and Delhi, 52 days of 2026: within 3 s of Astronomy Engine; referee B's Sun at −50′ within 0.05 s",
-     "where": "drik-bharatiya.test.js:404",
+     "where": "drik-bharatiya.test.js:407",
      "verbatim": "test('[sunrise] Ujjain and Delhi, 52 weekly days of 2026: referee B\\'s Sun sits at −50′ at our instants (≤ 0.05 s); within 3 s of Astronomy Engine SearchRiseSet', () => {"
     },
     {
      "claim": "Lagna at 500 instants, five sites: within 2″ of the same formula on Astronomy Engine's GAST; the lagna point within 2″ of the horizon",
-     "where": "drik-bharatiya.test.js:447",
+     "where": "drik-bharatiya.test.js:450",
      "verbatim": "assert.ok(mx <= 2, `${mx}″`); assert.ok(alt <= 2, `${alt}″`);"
     },
     {
      "claim": "Eclipses 1900–2100 on the own series: 457 lunar and 452 solar, each paired one-to-one with Astronomy Engine's",
-     "where": "drik-bharatiya.test.js:562",
+     "where": "drik-bharatiya.test.js:565",
      "verbatim": "assert.equal(oL.length, 457); assert.equal(oS.length, 452);"
     },
     {
-     "claim": "Lunar and solar eclipse peaks 1900–2100 within 9 s of Astronomy Engine, as labelled",
-     "where": "drik-bharatiya.test.js:569",
-     "verbatim": "assert.ok(Math.abs(m['lunar peak s']) <= 9 && Math.abs(m['solar peak s']) <= 9, 'peaks within 9 s, as labelled');"
+     "claim": "Lunar and solar eclipse peaks 1900–2100 within 10 s of Astronomy Engine, as labelled",
+     "where": "drik-bharatiya.test.js:572",
+     "verbatim": "assert.ok(Math.abs(m['lunar peak s']) <= 10 && Math.abs(m['solar peak s']) <= 10, 'peaks within 10 s, as labelled');"
     }
    ],
    "tags": [
@@ -2096,28 +2096,28 @@
      "verbatim": "const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };"
     },
     {
-     "claim": "The last year of the span opens 50000-05-24 in both text tiers and 50000-05-26 in the Kerala tier: Caitra drifts from December to May [measured]",
+     "claim": "The last year of the span opens 50000-05-24 in both text tiers and 50000-04-26 in the Kerala tier: Caitra drifts from December to May [measured]",
      "where": "deep-time.test.js:28",
-     "verbatim": "const LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-05-26' };"
+     "verbatim": "const LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-04-26' };"
     },
     {
      "claim": "Each tier's full-run manifest records 99,997 years and 0 failures",
-     "where": "deep-time.test.js:133",
+     "where": "deep-time.test.js:135",
      "verbatim": "assert.equal(man.years, 99997); assert.equal(man.failures, 0);"
     },
     {
      "claim": "Over the full run, adhika minus kṣaya months is within 2 of the count the text's adhimāsa rate predicts",
-     "where": "deep-time.test.js:136",
+     "where": "deep-time.test.js:138",
      "verbatim": "assert.ok(Math.abs(man.adhikaMinusKshaya - man.expectedByTextRate) <= 2, 'adhika − kṣaya at the text\\'s rate');"
     },
     {
      "claim": "math-core's plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years",
-     "where": "tier-unity.test.js:89",
+     "where": "tier-unity.test.js:98",
      "verbatim": "test(\"(1) the plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years\", () => {"
     },
     {
      "claim": "Every text tier serves finite values every 1,000 years from −50,000 to +50,000, the heavier panels every 5,000",
-     "where": "tier-unity.test.js:505",
+     "where": "tier-unity.test.js:525",
      "verbatim": "test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and the heavier panels every 5,000)', () => {"
     }
    ],

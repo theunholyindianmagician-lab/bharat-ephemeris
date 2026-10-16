@@ -302,7 +302,7 @@
     "n": 358,
     "mean": 39.264,
     "rms": 172.317,
-    "max": 389.06
+    "max": 389.07
    }
   }
  ],
@@ -325,45 +325,24 @@
     "max": 0.13
    },
    "unmatchedDrikMiddles": [
-    2426257.2964129383,
-    2432340.302224733,
-    2434053.5273222574,
-    2440638.8542314097
+    2426257.2964125886,
+    2432340.302224744,
+    2434053.527322501,
+    2440638.8542315396
    ]
   },
   "solar": {
    "drikSeenAtSite": 75,
-   "keralaListed": 109,
-   "matched": 47,
+   "keralaListed": 176,
+   "matched": 75,
    "keralaMinusDrikMiddleMinutes": {
-    "n": 47,
-    "mean": -0.701,
-    "rms": 18.842,
-    "max": 51.55
+    "n": 75,
+    "mean": 0.003,
+    "rms": 0.086,
+    "max": 0.27
    },
-   "drikSeenNotInKerala": [
-    2416053.8613830116,
-    2419331.6057998287,
-    2423318.6330787586,
-    2425562.955179345,
-    2425740.7576599545,
-    2428338.6696538203,
-    2432680.548204261,
-    2437345.881676246,
-    2442898.0140315485,
-    2444816.582858773,
-    2445318.9469261062,
-    2447061.5550257424,
-    2447238.53723757,
-    2451047.5132299797,
-    2454679.986992822,
-    2455211.8343078997,
-    2459878.005570768,
-    2462653.743017192,
-    2466640.0643490157,
-    2466994.5499250144
-   ]
+   "drikSeenNotInKerala": []
   },
-  "note": "the Kerala tier's lunar magnitude is the text's shadow (SS 4.4-4.11) on the measured places — the shadow itself is not measured; the solar list is the text's site rule (6.13, the Sun above the horizon) on the saṃskāra model with the ch.5 parallax held at the text's value"
+  "note": "the Kerala default's lunar middle is the Moon's least distance from the shadow on its measured places, its lunar magnitude the text's shadow (SS 4.4-4.11) — the shadow itself is not measured; the solar eclipses are the measured places seen from the site (topocentric, the measured meridian and obliquity, the discs from the same distances), the seen rule the text's (6.13: 3′ covered, the Sun above the horizon)"
  }
 }

@@ -509,7 +509,7 @@
       let helioMean = p.inner ? m.sighrocca : m.mean; const sr = bija.series, rd = bija.radial;
       if (bija.lpTerms && bija.lpTerms.length) {                                   // the long-period inequalities, on the own series' elements, before the manda
         if (!elements) throw new Error("ss-tier: the planets' long-period terms need the record's elements");
-        const tE = jd - 2451545, LP = elements.map((q) => q[0] + q[1] * tE); helioMean = mod(helioMean + termSum(bija.lpTerms, LP, termTOf(hold, T)), 360);
+        const tE = jd - 2451545, LP = elementsOf(elements).map((q) => q[0] + q[1] * tE); helioMean = mod(helioMean + termSum(bija.lpTerms, LP, termTOf(hold, T)), 360);
       }
       if (bija.lpSecular) {                                                        // Chebyshev T0…Tn by the recurrence; x held at ±1 beyond the own series' window
         helioMean = mod(helioMean + chebAt(bija.lpSecular, jd), 360);
@@ -609,7 +609,7 @@
       const xOf = (F) => { if (!X) { const a = G.meanPlaces(t); X = [m.moon - m.sun, m.moon - m.moonApogee, m.sun - m.sunApogee, 0, a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; } X[3] = F; return X; };
       const Tb = measured && (measured.sunTerms || measured.moonTermsX || measured.moonLatTerms || measured.nodeTermsX || measured.sunTermsLP || measured.moonTermsLP) ? termTOf(measured.termHold, centuriesOf(t)) : 0;
       let LPx = null;                                                                   // the own series' elements at the dynamical instant
-      const lpX = () => { if (!LPx) { if (!measured.elements) throw new Error("ss-tier: the Sun's and the Moon's element terms need the record's elements"); const tE = Number(t) + KALI_JD0 - LANKA_OFFSET - 2451545; LPx = measured.elements.map((q) => q[0] + q[1] * tE); } return LPx; };
+      const lpX = () => { if (!LPx) { if (!measured.elements) throw new Error("ss-tier: the Sun's and the Moon's element terms need the record's elements"); const tE = Number(t) + KALI_JD0 - LANKA_OFFSET - 2451545; LPx = elementsOf(measured.elements).map((q) => q[0] + q[1] * tE); } return LPx; };
       if (measured && measured.sunTerms) { const dS = termSum(measured.sunTerms, xOf(moon - m.node), Tb); sun = mod(sun + dS, 360); forms.sunTerms = dS; }
       if (measured && measured.sunTermsLP) { const dS = termSum(measured.sunTermsLP, lpX(), Tb); sun = mod(sun + dS, 360); forms.sunTermsLP = dS; }
       let moonLatitude = S.jya(moon - m.node) * S.MOON_MAX_LATITUDE_ARCMIN / S.R / 60;   // 2.57, degrees
@@ -877,7 +877,8 @@
   /** Lunar and solar eclipses within ±spanDays of jd at the site. Plain text: ss-grahana.js eclipsesBetween. Saṃskāra:
    *  the same parvas on the saṃskāra model of samskara.js (the code the fit itself uses), built from what the record
    *  corrects (its 'corrects', exactly as placesWith moves the places): the lunar eclipse by Samskara.lunarEclipse, the
-   *  solar by Samskara.solarEclipseOnModel (the text's ch.5 parallax held at the text's value, as samskara.js states).
+   *  solar by Samskara.solarEclipseOnModel (the bare tiers: the text's ch.5 parallax held at the text's value; the measured defaults: the
+   *  topocentric least distance on the measured places, meridian and obliquity — the row's `latitude` is then the signed least separation, ′).
    *  Every row: { kind, middleJd, middle, possible, total, magnitude (the covered part ÷ the eclipsed disc, ≥ 0), channa
    *  (arcminutes), contactsJd { sparsha, madhya, moksha, nimilana, unmilana } (JD UT, null where none), latitude,
    *  seenAtSite (SS 6.13 and the text's horizon, see seenRule), aboveAtMiddle (the eclipsed body above the text's horizon
@@ -900,11 +901,11 @@
       for (let x = T.calendar.syzygyNear(t - spanDays, target, +1); x !== null && x < t + spanDays; x = T.calendar.syzygyNear(x + 1, target, +1)) {
         if (kind === "lunar") {
           const E = SK.lunarEclipse(M, x);
-          const channa = E.halfSum - Math.abs(E.latitude), threshold = E.discs.moon / GH.TEXT.moonSeenPart;   // 4.11, 6.13
+          const channa = E.halfSum - (Number.isFinite(E.leastDistance) ? E.leastDistance : Math.abs(E.latitude)), threshold = E.discs.moon / GH.TEXT.moonSeenPart;   // 4.11, 6.13
           out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible: E.possible, total: E.magnitude >= 1, magnitude: E.magnitude, channa, latitude: E.latitude,
             contactsJd: { sparsha: jdOrNull(E.sparsha), madhya: jdOfDays(E.middle), moksha: jdOrNull(E.moksha), nimilana: null, unmilana: null },
             seenAtSite: E.possible ? seenOver(kind, E.sparsha, E.moksha, channa > threshold) : false, aboveAtMiddle: aboveAtMiddle(T, kind, E.middle, st), seenRule,
-            method: "SS 4 on the saṃskāra model (samskara.js lunarEclipse)" });
+            method: M.leastDistance ? "SS 4 on the tier's measured places (samskara.js lunarEclipse): the middle at the Moon's least distance from the shadow's centre, the contacts where it meets the text's discs" : "SS 4 on the saṃskāra model (samskara.js lunarEclipse)" });
         } else {
           let E;
           try { E = SK.solarEclipseOnModel(M, x, st); } catch (e) { continue; }          // the text gives no solar parva here
@@ -914,7 +915,7 @@
           out.push({ kind, middleJd: jdOfDays(E.middle), middle: E.middle, possible, total: E.channa >= E.grahya, magnitude: E.channa / E.grahya, channa: E.channa, latitude: E.latitude,
             contactsJd: { sparsha, madhya: jdOfDays(E.middle), moksha, nimilana: jdOrNull(at("nimilana")), unmilana: jdOrNull(at("unmilana")) },
             seenAtSite: possible ? seenOver(kind, sp, mo, E.channa > GH.TEXT.sunUnseenArcmin) : false, aboveAtMiddle: aboveAtMiddle(T, kind, E.middle, st), seenRule,
-            method: "SS 4 with 5 on the saṃskāra model (samskara.js solarEclipseOnModel; the ch.5 parallax held at the text's value)" });
+            method: M.leastDistance ? "the tier's measured Sun and Moon seen from the site (samskara.js solarEclipseOnModel): topocentric places on the Earth's ellipsoid (f = 1/298.256) at the measured meridian and obliquity, the middle at the greatest covered part, the discs from the same distances" : "SS 4 with 5 on the saṃskāra model (samskara.js solarEclipseOnModel; the ch.5 parallax held at the text's value)" });
         }
       }
     }
@@ -931,7 +932,9 @@
         const places = (t) => { const q = T.places(t); return { sun: q.sun, moon: q.moon, node: q.rahu, latitude: q.moonLatitude * 60, mean: q.mean }; };
         const motion = (t, body) => { const a = places(t - 0.5), b = places(t + 0.5); return wrapArcmin((b[body] - a[body]) * 60); };
         // the tier's own ayanāṃśa (with the measured frame rate, when the record carries one): the model's sāyana Sun stays the tier's
-        T.model = { ...base, ayanamsha: T.ayanamsha, places, motion, mean: (t) => T.places(t).mean, sayanaSun: (t) => mod(places(t).sun + T.ayanamsha(t), 360) };
+        // the measured tiers' eclipses as the sky gives them (samskara.js): the lunar middle at the least distance from the shadow, the solar
+        // eclipse at the site from the topocentric places on the tier's measured meridian and obliquity (the plain and bare tiers keep SS 4-5)
+        T.model = { ...base, leastDistance: true, ayanamsha: T.ayanamsha, epsilon: T.epsilon, places, motion, mean: (t) => T.places(t).mean, sayanaSun: (t) => mod(places(t).sun + T.ayanamsha(t), 360), calendar: T.calendar };
       }
     }
     return T.model;

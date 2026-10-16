@@ -343,7 +343,54 @@
   const textModels = new WeakMap();
   const textModelOf = (M) => { let M0 = textModels.get(M.ctx); if (!M0) { M0 = buildModel(M.ctx, {}); textModels.set(M.ctx, M0); } return M0; };
   function solarOnModel(M, E0) {
-    const k0 = E0._k, nati = (t) => k0.trueLat(t) - k0.latFn(t);             // 5.10-5.12 at the text's values, held
+    const k0 = E0._k;
+    if (M.leastDistance) {
+      // the measured tiers (ss-tier modelOf: leastDistance): the eclipse at the site as the sky gives it — the tier's measured Sun and Moon
+      // (sidereal + its ayanāṃśa = of date), turned to the equator by its measured obliquity, seen from the site on the Earth's ellipsoid (f = 1/298.256) at
+      // its measured meridian (RAMC); the distances from the motions by the area law (r ∝ n^-1/2; at the mean motion r = a(1 − e²)^¼: the
+      // Sun 23453.4 Earth radii at 59.1386′ a day, the Moon 60.2245 at 790.58′), the discs from the same distances (the Sun 109.122 Earth
+      // radii — 959.63″ at 1 AU, the own series' convention — the Moon 0.2725076; 0.272281 for the
+      // inner contacts); the middle at the greatest covered part, the contacts where the distance meets the discs [measured improvement on SS 5]
+      const site = k0.siteInput || k0.site;
+      const sinD = (d) => S.jya(d) / S.R, cosD = (d) => S.jya(90 - d) / S.R;
+      const asin = (x) => S.arcminOfJya(Math.min(S.R, x * S.R));                       // arcminutes, 0 ≤ x ≤ 1
+      const geo = (t) => {
+        const pl = M.places(t), ay = M.ayanamsha(t), eps = typeof M.epsilon === "function" ? M.epsilon(t) : S.arcminOfJya(U.PARAMA) / 60;   // the tier's measured obliquity, else the text's (2.28)
+        const sunTrop = pl.sun + ay, moonTrop = pl.moon + ay, moonBeta = pl.latitude / 60, cosBeta = cosD(moonBeta), ce = cosD(eps), se = sinD(eps);
+        const Secl = [cosD(sunTrop), sinD(sunTrop), 0], Mecl = [cosBeta * cosD(moonTrop), cosBeta * sinD(moonTrop), sinD(moonBeta)];
+        const Seq = [Secl[0], Secl[1] * ce - Secl[2] * se, Secl[1] * se + Secl[2] * ce], Meq = [Mecl[0], Mecl[1] * ce - Mecl[2] * se, Mecl[1] * se + Mecl[2] * ce];
+        const dS = 23453.4 / Math.sqrt(Math.max(1, M.motion(t, "sun")) / 59.1386), dM = 60.2245 / Math.sqrt(Math.max(100, M.motion(t, "moon")) / 790.58);
+        const mer = M.calendar ? M.calendar.meridianAt(t, site) : null, theta = mer && Number.isFinite(mer.ramcDeg) ? mer.ramcDeg : GH.meridianAsus(t, site, ay) / 60;
+        const phi = site.latitude || 0, f = 1 / 298.25642, e2 = f * (2 - f), sinPhi = sinD(phi), C = 1 / Math.sqrt(1 - e2 * sinPhi * sinPhi);
+        const O = [C * cosD(phi) * cosD(theta), C * cosD(phi) * sinD(theta), C * (1 - e2) * sinPhi];
+        const Mt = [dM * Meq[0] - O[0], dM * Meq[1] - O[1], dM * Meq[2] - O[2]], St = [dS * Seq[0] - O[0], dS * Seq[1] - O[1], dS * Seq[2] - O[2]];
+        const nM = Math.hypot(Mt[0], Mt[1], Mt[2]), nS = Math.hypot(St[0], St[1], St[2]);
+        const uM = [Mt[0] / nM, Mt[1] / nM, Mt[2] / nM], uS = [St[0] / nS, St[1] / nS, St[2] / nS];
+        const sep = asin(Math.hypot(uM[1] * uS[2] - uM[2] * uS[1], uM[2] * uS[0] - uM[0] * uS[2], uM[0] * uS[1] - uM[1] * uS[0]));
+        const north = (uM[1] - uS[1]) * -se + (uM[2] - uS[2]) * ce;                    // the Moon north (+) or south of the Sun, on the ecliptic's pole
+        return { sep, signed: north < 0 ? -sep : sep, sun: 2 * asin(109.122 / nS), moon: 2 * asin(0.2725076 / nM), moonInner: 2 * asin(0.272281 / nM) };
+      };
+      // seed the search at the model's own conjunction (the plain text's middle carried by the shift, as below): deep in time the plain
+      // text's middle drifts hours from the model's eclipse
+      const c0 = syzygy(textModelOf(M), E0.parva.days, 0), sh = syzygy(M, c0, 0) - c0;
+      let lo = E0.middle + sh - 0.2, hi = E0.middle + sh + 0.2;
+      // the middle where the covered part (channa) is greatest — the greatest eclipse at the site; the least separation alone ignores
+      // the Moon's disc growing as it rises (measured against the dṛk tier's local maximum, 1900-2100: 5.2 s rms against 8.8 s)
+      const gap = (q) => q.sep - (q.sun + q.moon) / 2;
+      for (let iter = 0; iter < 40; iter++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (gap(geo(m1)) < gap(geo(m2))) hi = m2; else lo = m1; }
+      const tm = (lo + hi) / 2, g = geo(tm), halfSum = (g.sun + g.moon) / 2, channa = halfSum - g.sep, possible = channa > 0;
+      const edge = (side, gap) => { let a0 = tm, b0 = tm + side * 0.25; if (gap(b0) < 0) return null; for (let i = 0; i < 40; i++) { const mid = (a0 + b0) / 2; if (gap(mid) < 0) a0 = mid; else b0 = mid; } return (a0 + b0) / 2; };
+      const outer = (t) => { const q = geo(t); return q.sep - (q.sun + q.moon) / 2; }, inner = (t) => { const q = geo(t); return q.sep - Math.abs(q.sun - q.moonInner) / 2; };
+      const at = (c) => {
+        if (!["madhya", "sparsha", "nimilana", "unmilana", "moksha"].includes(c)) throw new RangeError(`samskara: unknown solar contact ${c}`);
+        if (c === "madhya") return tm;
+        if (!possible) return null;
+        if (c === "sparsha" || c === "moksha") return edge(c === "sparsha" ? -1 : 1, outer);
+        return inner(tm) < 0 ? edge(c === "nimilana" ? -1 : 1, inner) : null;
+      };
+      return { middle: tm, shift: tm - E0.middle, at, channa, halfSum, latitude: g.signed, separation: g.sep, grahya: g.sun, possible, total: channa >= g.sun, magnitude: channa / g.sun, method: "least topocentric distance" };
+    }
+    const nati = (t) => k0.trueLat(t) - k0.latFn(t);             // 5.10-5.12 at the text's values, held
     const M0 = textModelOf(M);
     const c0 = syzygy(M0, E0.parva.days, 0), shift = syzygy(M, c0, 0) - c0;  // the conjunction on each model (4.8)
     const tm = E0.middle + shift;

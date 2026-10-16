@@ -27,7 +27,7 @@
   "ss-graha.js": "04e8aada697e9ab17eff64e8ea0a2e158e884a883e7fc279d280c4df6c0859c0",
   "ss-ahargana.js": "c9905976e4653f2ea3b65d4474d47edf918b3e8068cb15a7d235dd2c96224cbf",
   "scripts/calendar-100k.cjs": "20cc9d9de51bf7e6f2c4e16bb02f2c9059f6ede928d2695618d85ea760a5ea3f",
-  "ss-tier.js": "378961076433fc27af04c7fc4fadd20e4cd2ef23511412e046392833b3d765c7",
+  "ss-tier.js": "0bcb2bf42101f750ea6b6abd4b823dd5efaf4c21f5537a2e73896c74208a1a97",
   "parampara.js": "a4f14a8601197904cbadb43abe2a668b33b1c149196cf94f36eed1e822d39300",
   "corpus/parampara/samskara.json": "349f95d85dd908d44909498dd338e6a16e235195eb86342f25333dfead36155b",
   "corpus/parampara/registry.json": "b7f5242b23b8f45f1ce1f8de17b52889b3c9b6ed6d4765b6ef2cfe8d01eb3f85",
@@ -885,7 +885,7 @@
   "-899": "9a5b0241259ac152bdabec4b98e112e11da60e395a89027a23b157db013012c8"
  },
  "hashOf": "sha256 of the uncompressed UTF-8 text: a shard is its year lines joined by \\n with a final \\n; a sample is one year line without the \\n",
- "runtimeSeconds": 1030.1,
+ "runtimeSeconds": 1052.7,
  "workers": 8,
- "msPerYearPerWorker": 82.41
+ "msPerYearPerWorker": 84.22
 }

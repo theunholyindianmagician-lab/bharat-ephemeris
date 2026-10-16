@@ -270,3 +270,34 @@ test('what the paramparā missed, found by measurement (2026-10-16): the Earth c
     assert.ok(c.score.lagna.rmsArcsec < 0.05 && c.score.madhyaLagna.rmsArcsec < 0.05, `${tier}: the lagna ${c.score.lagna.rmsArcsec}″ and the madhya-lagna ${c.score.madhyaLagna.rmsArcsec}″ against the own series`);
   }
 });
+
+test('the measured defaults\' eclipses as the sky gives them (2026-10-16), computed live: the lunar middle at the least distance from the shadow, the solar eclipse seen from the site — middles and contacts within seconds of the dṛk tier; deep in time the search still finds the model\'s eclipse', () => {
+  const M = require('./math-core.js'), at = [23.18, 75.78], min = (a, b) => Math.abs(a - b) * 1440;
+  for (const tier of ['ss+parameshvara', 'kerala']) {
+    // the lunar eclipses of 2026-03-03 and 2026-08-28
+    const D = M.tierEclipses(2461090, 2461290, at[0], at[1], 'drik').list.filter((e) => e.kind === 'lunar' && !e.penumbral), K = M.tierEclipses(2461090, 2461290, at[0], at[1], tier).list.filter((e) => e.kind === 'lunar');
+    assert.equal(D.length, 2);
+    for (const d of D) { const k = K.find((x) => Math.abs(x.middleJd - d.middleJd) < 0.1); assert.ok(k && min(k.middleJd, d.middleJd) < 0.2, `${tier} lunar ${d.middleJd}: ${k && min(k.middleJd, d.middleJd)} min`); assert.match(k.method, /least distance/); }
+    // the total solar eclipse of 2009-07-22, total at Ujjain
+    const ds = M.tierEclipses(2455020, 2455050, at[0], at[1], 'drik').list.find((e) => e.kind === 'solar'), ks = M.tierEclipses(2455020, 2455050, at[0], at[1], tier).list.find((e) => e.kind === 'solar');
+    assert.ok(ds && ks && ks.seenAtSite && ks.total, `${tier}: the 2009 solar eclipse seen and total at Ujjain`);
+    const c = ds.local.contacts;
+    assert.ok(min(ks.middleJd, ds.middleJd) < 0.5, `${tier} solar middle ${min(ks.middleJd, ds.middleJd)} min`);
+    for (const [ours, sky] of [['sparsha', 'C1'], ['nimilana', 'C2'], ['unmilana', 'C3'], ['moksha', 'C4']]) assert.ok(min(ks.contactsJd[ours], c[sky].jdUT) < 0.5, `${tier} ${ours}: ${min(ks.contactsJd[ours], c[sky].jdUT)} min from ${sky}`);
+    assert.match(ks.method, /seen from the site/);
+  }
+  // in deep time the plain text's middle drifts hours from the model's eclipse: the search starts at the model's own conjunction
+  const ST2 = require('./ss-tier.js'), deep = ST2.eclipsesNear(1356082.5134, { latitude: 23.18, longitude: 75.78 }, 3, { samskara: 'kerala' }).filter((e) => e.kind === 'solar');
+  assert.ok(deep.length === 1 && deep[0].magnitude > 0.2, 'the Kerala model\'s solar eclipse near −1500 is found');
+});
+
+test('the research ledger quotes its figures verbatim: every quoted line sits at its cited file:line (2026-10-16)', () => {
+  const fs = require('node:fs'), D = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus/research/derivations.json'), 'utf8')); let n = 0;
+  for (const [ei, e] of D.entries.entries()) for (const f of Array.isArray(e.figures) ? e.figures : []) {
+    const m = /^([\w./-]+\.(?:js|cjs|json|mjs|md)):(\d+)$/.exec(f.where || ''); if (!m || !f.verbatim) continue;
+    const line = fs.readFileSync(path.join(__dirname, m[1]), 'utf8').split('\n')[Number(m[2]) - 1] || ''; n++;
+    assert.ok(line.includes(f.verbatim.split('\n')[0]), `entry ${ei} (${e.id}): ${f.where} no longer reads ${f.verbatim.slice(0, 60)}`);
+  }
+  assert.ok(n > 30, `${n} quoted figures checked`);
+});
+

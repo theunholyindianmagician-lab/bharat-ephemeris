@@ -63,7 +63,7 @@ function compareEclipses(fromJd, toJd) {
   for (const d of solarD) { const k = solarK.find((x) => Math.abs(x.middleJd - d.middleJd) < 0.1); if (!k) { sMissing.push(d.middleJd); continue; } st.push((k.middleJd - d.middleJd) * 1440); }
   return { span: `${fromJd}-${toJd} at Ujjain`, lunar: { drikUmbral: lunarD.length, keralaListed: lunarK.length, matched: dt.length, keralaMinusDrikMiddleMinutes: stat(dt), magnitudeDifference: stat(dmag), unmatchedDrikMiddles: unmatched.slice(0, 10) },
     solar: { drikSeenAtSite: solarD.length, keralaListed: solarK.length, matched: st.length, keralaMinusDrikMiddleMinutes: st.length ? stat(st) : null, drikSeenNotInKerala: sMissing.slice(0, 20) },
-    note: 'the Kerala tier\'s lunar magnitude is the text\'s shadow (SS 4.4-4.11) on the measured places — the shadow itself is not measured; the solar list is the text\'s site rule (6.13, the Sun above the horizon) on the saṃskāra model with the ch.5 parallax held at the text\'s value' };
+    note: 'the Kerala default\'s lunar middle is the Moon\'s least distance from the shadow on its measured places, its lunar magnitude the text\'s shadow (SS 4.4-4.11) — the shadow itself is not measured; the solar eclipses are the measured places seen from the site (topocentric, the measured meridian and obliquity, the discs from the same distances), the seen rule the text\'s (6.13: 3′ covered, the Sun above the horizon)' };
 }
 out.eclipses = compareEclipses(2415020.5, 2488069.5);
 console.log(JSON.stringify(out, null, 1));
