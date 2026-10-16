@@ -208,8 +208,12 @@
     return `${sgn}${(a / 86400).toFixed(3)} दिन`;
   }
 
+  const SK = (typeof require === "function" ? (function () { try { return require("./ss-kalpa.js"); } catch (e) { return null; } })() : null)
+    || (typeof globalThis !== "undefined" && globalThis.SSKalpa) || null;
+
   return Object.freeze({ formatDiffSa, SS, MONTH_IAST, MONTH_SA, ratioToDecimal, ssPeriods, ownPeriods, kalaManaTable, yearComparison,
     aharganaOfJd, jdOfAhargana, ssMeanElongationDeg, madhyamaAdhimasas, purnimanta, masaLabelSa,
     adhikaKshayaBetween, nextAdhika, adhimasaIntervalOf,
+    kalpa: SK, kalpaChronology: (kali) => (SK ? SK.kalpaChronology(kali) : null), planetaryBhaganas: () => (SK ? SK.planetaryBhaganas() : []),
     seal: "SS integers exact (BigInt); comparison column = the owner's own derived series; no foreign ephemeris" });
 });
