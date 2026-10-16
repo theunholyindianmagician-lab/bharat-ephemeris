@@ -15,7 +15,14 @@
  *      locked to Earth (Cassini laws) — options.lunarFigure (default ON)
  *   8. Lunar tidal secular acceleration: along-track a = −ṅ·a/3 with ṅ = −25.858″/cy² (LLR),
  *      equivalent to the measured 3.8 cm/yr recession — options.lunarTide (default ON)
- * Not implemented (constants below are declared for reference only): Earth J3/J4, belt ring.
+ *   9. (2026-10-16, when options.jd0 — the TDB Julian day at t = 0 — is given; replaces 4 and 7)
+ *      Earth J2, J3, J4 about the true pole of date, on the Moon and the Sun; the Moon's J2m + C22m in
+ *      its body frame — Cassini state, long axis turning with the mean longitude (optical libration)
+ *      plus the forced physical libration — on the Earth and the Sun (options.lunarLibration,
+ *      options.figureSun, options.earthPoleModel 'fixed' for the old pole, options.earthZonals)
+ *  10. The Earth's elastic tides, unlagged part: the bulges the Moon and the Sun raise (k2 = 0.322)
+ *      attract the Moon — options.earthTides (default ON with jd0)
+ * Not implemented: the asteroids and the belt ring (Mars drifts ≤ 0.005″ in a year from DE440 for that).
  */
 
 const AU_KM = 149597870.700;
@@ -73,6 +80,7 @@ const S_SUN_VEC = [
 const J2_EARTH = 1.08263e-3;
 const J3_EARTH = -2.532e-6;
 const J4_EARTH = -1.620e-6;
+const K2_EARTH = 0.322;     // degree-2 Love number (k20 0.335, k21 = k22 0.32 weighted by the lunar declination)
 const R_EARTH_AU = 6378.137 / AU_KM;
 
 const GM_RING = 2.5e-10 * STANDARD_GM[0];
@@ -111,6 +119,127 @@ function j2Accel(rx, ry, rz, gm, j2, R, pole, out) {
 }
 const J2_SCRATCH = new Float64Array(3);
 const Z_AXIS = [0.0, 0.0, 1.0];
+
+// ---- 9. The two figures in their orientation of date (2026-10-16; active when options.jd0 is given) ----
+// Earth: zonal J2, J3, J4 about the TRUE pole of date (IAU 2006 precession + IAU 2000B nutation),
+// acting on the Moon and on the Sun. Moon: the degree-2 field (J2m, C22m) in its body frame, the frame
+// in the Cassini state — the lunar equator inclined I to the ecliptic of date with its ascending node at
+// the orbit's descending node, the long axis turning uniformly with the Moon's mean longitude, so the
+// instantaneous Earth direction swings about it by the optical libration (±8°) — acting on the Earth and
+// on the Sun; the physical libration (below) turns the frame further. The old forms (fixed pole; long axis
+// locked to the instantaneous Earth direction, which has no tangential C22 force) stay when jd0 is absent.
+// Measured against DE440 over the bīja anchors (harnesses/nbody-drift.cjs, ±360 d from every anchor), the
+// Moon's drift went 0.0188″ rms / 0.0786″ max → 0.00015″ / 0.0008″ (optical libration in C22: → 0.0011/0.0044;
+// physical libration τ: → 0.0002/0.0009; the Earth's pole of date, its unlagged tides and J3/J4 the rest).
+const DEG = Math.PI / 180;
+const I_MOON_EQ = 1.5427 * DEG;
+// The Moon's forced physical libration (Eckhardt's theory, its principal terms, deg): τ in longitude (the
+// long axis turns by +τ; its annual 91″ and 273-yr 14″ terms drive the C22 along-track force), ρ in the
+// equator's inclination, σ in its node. Arguments: the Delaunay set (mean anomalies M of the Sun, M′ of
+// the Moon, F, D, Ω) and the planetary arguments K1 (Venus, 273 yr) and K2. ρ enters as I − ρ, the sign
+// the drift test against DE440 selects (harnesses/nbody-drift.cjs: 0.00019″ → 0.00015″ rms; τ alone
+// takes the Moon from 0.0009″ to 0.0002″ rms, its opposite sign to 0.0019″).
+function physicalLibration(T, Om) {
+  const M = (357.5291092 + 35999.0502909 * T) * DEG, Mp = (134.9633964 + 477198.8675055 * T) * DEG;
+  const F = (93.2720950 + 483202.0175233 * T) * DEG, D = (297.8501921 + 445267.1114034 * T) * DEG, O = Om * DEG;
+  const K1 = (119.75 + 131.849 * T) * DEG, K2 = (72.56 + 20.186 * T) * DEG, E = 1 - 0.002516 * T - 0.0000074 * T * T;
+  const S = Math.sin, C = Math.cos;
+  const rho = -0.02752 * C(Mp) - 0.02245 * S(F) + 0.00684 * C(Mp - 2 * F) - 0.00293 * C(2 * F) - 0.00085 * C(2 * F - 2 * D)
+    - 0.00054 * C(Mp - 2 * D) - 0.00020 * S(Mp + F) - 0.00020 * C(Mp + 2 * F) - 0.00020 * C(Mp - F) + 0.00014 * C(Mp + 2 * F - 2 * D);
+  const sig = -0.02816 * S(Mp) + 0.02244 * C(F) - 0.00682 * S(Mp - 2 * F) - 0.00279 * S(2 * F) - 0.00083 * S(2 * F - 2 * D)
+    + 0.00069 * S(Mp - 2 * D) + 0.00040 * C(Mp + F) - 0.00025 * S(2 * Mp) - 0.00023 * S(Mp + 2 * F) + 0.00020 * C(Mp - F)
+    + 0.00019 * S(Mp - F) + 0.00013 * S(Mp + 2 * F - 2 * D) - 0.00010 * C(Mp - 3 * F);
+  const tau = 0.02520 * E * S(M) + 0.00473 * S(2 * Mp - 2 * F) - 0.00467 * S(Mp) + 0.00396 * S(K1) + 0.00276 * S(2 * Mp - 2 * D)
+    + 0.00196 * S(O) - 0.00183 * C(Mp - F) + 0.00115 * S(Mp - 2 * D) - 0.00096 * S(Mp - D) + 0.00046 * S(2 * F - 2 * D)
+    - 0.00039 * S(Mp - F) - 0.00032 * S(Mp - M - D) + 0.00027 * S(2 * Mp - M - 2 * D) + 0.00023 * S(K2) - 0.00014 * S(2 * D)
+    + 0.00014 * C(2 * Mp - 2 * F) - 0.00012 * S(Mp - 2 * F) - 0.00012 * S(2 * Mp) + 0.00011 * S(2 * Mp - 2 * M - 2 * D);
+  return { tau, rho, sig };
+}
+const J_EARTH = [0, 0, J2_EARTH, J3_EARTH, J4_EARTH];
+let EO_ = null;
+// the IAU 2006/2000B functions: the engine's src/frames/earth-orientation.cjs, or any module with the same interface
+// handed in by setEarthOrientation() (the offline app's copy of this file has no frames/ directory beside it)
+function setEarthOrientation(m) { EO_ = m; DAY_FRAME.clear(); }
+const eo = () => {
+  if (EO_) return EO_;
+  try { return (EO_ = require('../frames/earth-orientation.cjs')); } catch (e) {
+    throw new Error('dop853-nbody: options.jd0 needs the IAU 2006/2000B Earth-orientation functions — call setEarthOrientation(EO) first');
+  }
+};
+const DAY_FRAME = new Map();
+// per TDB day: M = GCRS → mean ecliptic & equinox of date (row-major, 9), pole = true celestial pole (GCRS)
+function dayFrame(day) {
+  let f = DAY_FRAME.get(day);
+  if (f) return f;
+  if (DAY_FRAME.size > 40000) DAY_FRAME.clear();
+  const E = eo(), T = (day - 2451545.0) / 36525;
+  const m = E.eclipticOfDateMatrix(T), P = E.precessionMatrix(T);
+  const { dpsi, deps } = E.nutation(T);
+  const ea = E.meanObliquityRad(T), et = ea + deps * E.AS2R, dp = dpsi * E.AS2R;
+  const cA = Math.cos(ea), sA = Math.sin(ea), st = Math.sin(et), ct = Math.cos(et);
+  // true pole in the mean equator of date: Nᵀẑ, N = R1(−(εA+Δε))·R3(−Δψ)·R1(εA)
+  const q = [Math.sin(dp) * st, cA * Math.cos(dp) * st - sA * ct, sA * Math.cos(dp) * st + cA * ct];
+  const pole = [P[0][0] * q[0] + P[1][0] * q[1] + P[2][0] * q[2], P[0][1] * q[0] + P[1][1] * q[1] + P[2][1] * q[2], P[0][2] * q[0] + P[1][2] * q[1] + P[2][2] * q[2]];
+  f = { M: [m[0][0], m[0][1], m[0][2], m[1][0], m[1][1], m[1][2], m[2][0], m[2][1], m[2][2]], pole };
+  DAY_FRAME.set(day, f);
+  return f;
+}
+const FRAME_M = new Float64Array(9), EARTH_POLE = [0, 0, 1];
+// linear interpolation between the day nodes (precession and nutation are smooth on a day)
+function framesAt(jd) {
+  const d0 = Math.floor(jd), w = jd - d0, a = dayFrame(d0), b = dayFrame(d0 + 1);
+  for (let k = 0; k < 9; k++) FRAME_M[k] = a.M[k] + w * (b.M[k] - a.M[k]);
+  let px = a.pole[0] + w * (b.pole[0] - a.pole[0]), py = a.pole[1] + w * (b.pole[1] - a.pole[1]), pz = a.pole[2] + w * (b.pole[2] - a.pole[2]);
+  const n = Math.sqrt(px * px + py * py + pz * pz);
+  EARTH_POLE[0] = px / n; EARTH_POLE[1] = py / n; EARTH_POLE[2] = pz / n;
+}
+const MOON_AXES = [new Float64Array(3), new Float64Array(3), new Float64Array(3)];
+// the Moon's body axes (x long axis, y, z spin) in GCRS at TDB jd, from FRAME_M (call framesAt first)
+function moonAxes(jd, libration) {
+  const T = (jd - 2451545.0) / 36525;
+  // mean longitude and mean ascending node of the Moon, mean equinox of date (deg)
+  const L = 218.3164477 + T * (481267.88123421 + T * (-0.0015786 + T * (1 / 538841 - T / 65194000)));
+  const Om = 125.0445479 + T * (-1934.1362891 + T * (0.0020754 + T * (1 / 467441 - T / 60616000)));
+  let tau = 0, rho = 0, sig = 0;
+  if (libration) ({ tau, rho, sig } = physicalLibration(T, Om));
+  const N = (Om + 180 + sig) * DEG, phi = (L - Om + tau - sig) * DEG, I = I_MOON_EQ - rho * DEG;
+  const cN = Math.cos(N), sN = Math.sin(N), cI = Math.cos(I), sI = Math.sin(I);
+  const z = [sI * sN, -sI * cN, cI], n = [cN, sN, 0];
+  const m = [z[1] * n[2] - z[2] * n[1], z[2] * n[0] - z[0] * n[2], z[0] * n[1] - z[1] * n[0]];
+  const cp = Math.cos(phi), sp = Math.sin(phi);
+  const x = [cp * n[0] + sp * m[0], cp * n[1] + sp * m[1], cp * n[2] + sp * m[2]];
+  const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+  const M = FRAME_M, ax = [x, y, z];
+  for (let k = 0; k < 3; k++) {                            // GCRS = Mᵀ · (ecliptic of date)
+    const e = ax[k], o = MOON_AXES[k];
+    o[0] = M[0] * e[0] + M[3] * e[1] + M[6] * e[2];
+    o[1] = M[1] * e[0] + M[4] * e[1] + M[7] * e[2];
+    o[2] = M[2] * e[0] + M[5] * e[1] + M[8] * e[2];
+  }
+}
+// zonal field (J2..J4) of a body of GM, radius R about the unit pole, at relative position r: acceleration
+function zonalAccel(rx, ry, rz, gm, R, J, pole, out) {
+  const r2 = rx * rx + ry * ry + rz * rz, r = Math.sqrt(r2), ux = rx / r, uy = ry / r, uz = rz / r;
+  const s = ux * pole[0] + uy * pole[1] + uz * pole[2], s2 = s * s, q = R / r;
+  const P = [1, s, (3 * s2 - 1) / 2, (5 * s2 - 3) * s / 2, ((35 * s2 - 30) * s2 + 3) / 8];
+  const dP = [0, 1, 3 * s, (15 * s2 - 3) / 2, (35 * s2 - 15) * s / 2];
+  let cr = 0, cz = 0, qn = q;
+  for (let k = 2; k < J.length; k++) { qn *= q; if (!J[k]) continue; cr += J[k] * qn * ((k + 1) * P[k] + s * dP[k]); cz -= J[k] * qn * dP[k]; }
+  const f = gm / r2;
+  out[0] = f * (cr * ux + cz * pole[0]); out[1] = f * (cr * uy + cz * pole[1]); out[2] = f * (cr * uz + cz * pole[2]);
+}
+// the Moon's degree-2 field (J2m, C22m) in its body frame MOON_AXES, at relative position r (from the Moon)
+function moonFigureAccel(rx, ry, rz, gm, out) {
+  const X = MOON_AXES[0], Y = MOON_AXES[1], Z = MOON_AXES[2];
+  const xi = X[0] * rx + X[1] * ry + X[2] * rz, eta = Y[0] * rx + Y[1] * ry + Y[2] * rz, zeta = Z[0] * rx + Z[1] * ry + Z[2] * rz;
+  const r2 = rx * rx + ry * ry + rz * rz, r5 = r2 * r2 * Math.sqrt(r2), J = J2_MOON, C = C22_MOON;
+  const f = -J * (2 * zeta * zeta - xi * xi - eta * eta) / 2 + 3 * C * (xi * xi - eta * eta);
+  const k = gm * R_MOON_AU * R_MOON_AU / r5, g = 5 * f / r2;
+  const ax = k * ((J + 6 * C) * xi - g * xi), ay = k * ((J - 6 * C) * eta - g * eta), az = k * (-2 * J * zeta - g * zeta);
+  out[0] = ax * X[0] + ay * Y[0] + az * Z[0];
+  out[1] = ax * X[1] + ay * Y[1] + az * Z[1];
+  out[2] = ax * X[2] + ay * Y[2] + az * Z[2];
+}
 
 /**
  * Cross product helper [a x b]
@@ -164,7 +293,12 @@ function evalRhs(y, gm, dydt, options = {}) {
 
   const gmCur = evalRhsScratchGm.subarray(0, n);
   for (let i = 0; i < n; ++i) gmCur[i] = gm[i];
-  if (t > 0) gmCur[0] += gm[0] * DGM_SUN_DT_REL * t;
+  // time-odd terms (Lense–Thirring, radiation damping) and the mass loss follow the physical time
+  // direction: a backward run integrates negated velocities forward (options.timeSign = −1)
+  const tSign = options.timeSign === -1 ? -1 : 1;
+  // the mass loss counts from J2000 when the epoch is known (so forward and backward runs agree), else from t = 0
+  if (typeof options.jd0 === 'number') gmCur[0] += gm[0] * DGM_SUN_DT_REL * (options.jd0 + tSign * t - 2451545.0);
+  else if (t > 0) gmCur[0] += gm[0] * DGM_SUN_DT_REL * t * tSign;
 
   const pos = POS_SCRATCH;
   const vel = VEL_SCRATCH;
@@ -290,9 +424,9 @@ function evalRhs(y, gm, dydt, options = {}) {
       // 2PN, test body about the Sun, Schwarzschild in HARMONIC coordinates (the gauge of the EIH block above):
       //   a_2PN = −(GM/c⁴r²)[(9(GM/r)² − 2(GM/r)ṙ²) n̂ + 2(GM/r) ṙ v]
       // For a body at rest this is −9(GM)³/(c⁴r⁴) n̂ — attraction — the r⁻⁴ term of the exact static acceleration
-      // −(GM/r²)(1 − 4GM/c²r + 9(GM/c²r)² …) with r = R − GM/c². (2026-10-07: replaces ∓3(GM)²/(c⁴r⁴), whose sign
-      // differed between the engine's copy and this one and whose dimension was not an acceleration;
-      // checked against the exact geodesic in pn2-schwarzschild.test.js.)
+      // −(GM/r²)(1 − 4GM/c²r + 9(GM/c²r)² …) with r = R − GM/c². (2026-10-07, ported from the offline app's copy:
+      // replaces +3(GM)²/(c⁴r⁴), whose dimension was not an acceleration; checked against the exact geodesic in the
+      // offline app's pn2-schwarzschild.test.js.)
       {
         const rdot = (rx * vx + ry * vy + rz * vz) / r, mr = gmSun / r;
         const A2 = 9.0 * mr * mr - 2.0 * mr * rdot * rdot, B2 = 2.0 * mr * rdot;
@@ -302,12 +436,14 @@ function evalRhs(y, gm, dydt, options = {}) {
         acc[i3 + 2] += f2 * (A2 * rz / r + B2 * vz);
       }
 
+      // Lense-Thirring
+
       const r_dot_S = rx * S_SUN_VEC[0] + ry * S_SUN_VEC[1] + rz * S_SUN_VEC[2];
       const v_cross_r = [vy * rz - vz * ry, vz * rx - vx * rz, vx * ry - vy * rx];
       const v_cross_S = [vy * S_SUN_VEC[2] - vz * S_SUN_VEC[1], vz * S_SUN_VEC[0] - vx * S_SUN_VEC[2], vx * S_SUN_VEC[1] - vy * S_SUN_VEC[0]];
 
       const termSpinFactor = (3.0 * r_dot_S / r2);
-      const ltFactor = 2.0 / (C2 * r2 * r);
+      const ltFactor = tSign * 2.0 / (C2 * r2 * r);
 
       acc[i3]     += ltFactor * (termSpinFactor * v_cross_r[0] + v_cross_S[0]);
       acc[i3 + 1] += ltFactor * (termSpinFactor * v_cross_r[1] + v_cross_S[1]);
@@ -318,7 +454,66 @@ function evalRhs(y, gm, dydt, options = {}) {
   // 4. Earth J2 on the Moon about the Earth's pole (Body index 3=Earth, 4=Moon).
   //    options.earthPole: unit vector of the (mean) pole of date in the integration frame;
   //    default J2000 z. Newton-3 reaction on Earth with the mass ratio.
-  if (n >= 5) {
+  if (n >= 5 && typeof options.jd0 === 'number') {
+    // 9. The figures in their orientation of date (see the block above dayFrame).
+    const jd = options.jd0 + (options.timeSign === -1 ? -t : t);
+    framesAt(jd);
+    const a = J2_SCRATCH, m0 = 0, m4 = 3 * 3, m5 = 4 * 3;
+    const rx = pos[4][0] - pos[3][0], ry = pos[4][1] - pos[3][1], rz = pos[4][2] - pos[3][2];
+    const pole = options.earthPoleModel === 'fixed' ? (options.earthPole || Z_AXIS) : EARTH_POLE;
+    const Jz = options.earthZonals || J_EARTH;
+    // Earth's zonals on the Moon (Newton-3 reaction on the Earth) and on the Sun
+    zonalAccel(rx, ry, rz, gmCur[3], R_EARTH_AU, Jz, pole, a);
+    acc[m5] += a[0]; acc[m5 + 1] += a[1]; acc[m5 + 2] += a[2];
+    const massRatio = gmCur[4] / gmCur[3];
+    acc[m4] -= massRatio * a[0]; acc[m4 + 1] -= massRatio * a[1]; acc[m4 + 2] -= massRatio * a[2];
+    if (options.figureSun !== false) {
+      zonalAccel(pos[0][0] - pos[3][0], pos[0][1] - pos[3][1], pos[0][2] - pos[3][2], gmCur[3], R_EARTH_AU, Jz, pole, a);
+      acc[m0] += a[0]; acc[m0 + 1] += a[1]; acc[m0 + 2] += a[2];
+      const q = gmCur[0] / gmCur[3];
+      acc[m4] -= q * a[0]; acc[m4 + 1] -= q * a[1]; acc[m4 + 2] -= q * a[2];
+    }
+    // The Moon's figure on the Earth and on the Sun (Newton-3 reaction on the Moon)
+    if (options.lunarFigure !== false) {
+      moonAxes(jd, options.lunarLibration !== false);
+      moonFigureAccel(-rx, -ry, -rz, gmCur[4], a);
+      acc[m4] += a[0]; acc[m4 + 1] += a[1]; acc[m4 + 2] += a[2];
+      const q = gmCur[3] / gmCur[4];
+      acc[m5] -= q * a[0]; acc[m5 + 1] -= q * a[1]; acc[m5 + 2] -= q * a[2];
+      if (options.figureSun !== false) {
+        moonFigureAccel(pos[0][0] - pos[4][0], pos[0][1] - pos[4][1], pos[0][2] - pos[4][2], gmCur[4], a);
+        acc[m0] += a[0]; acc[m0 + 1] += a[1]; acc[m0 + 2] += a[2];
+        const qs = gmCur[0] / gmCur[4];
+        acc[m5] -= qs * a[0]; acc[m5 + 1] -= qs * a[1]; acc[m5 + 2] -= qs * a[2];
+      }
+    }
+    // 8. Lunar tidal secular acceleration (LLR ṅ), along the geocentric velocity.
+    if (options.lunarTide !== false) {
+      const vx = vel[4][0] - vel[3][0], vy = vel[4][1] - vel[3][1], vz = vel[4][2] - vel[3][2];
+      const v = Math.sqrt(vx * vx + vy * vy + vz * vz);
+      if (v > 0) {
+        const Tt = T_TIDE_MOON * (options.timeSign === -1 ? -1 : 1);
+        const tx = Tt * vx / v, ty = Tt * vy / v, tz = Tt * vz / v;
+        acc[m5] += tx; acc[m5 + 1] += ty; acc[m5 + 2] += tz;
+        acc[m4] -= massRatio * tx; acc[m4 + 1] -= massRatio * ty; acc[m4 + 2] -= massRatio * tz;
+      }
+      // 10. The Earth's elastic tides, the unlagged part (the lag is the ṅ term above): the bulges the
+      //     Moon and the Sun raise (Love number k2) attract the Moon; the Earth takes the reaction.
+      //     V(ρ) = k2·GM_P·Re⁵/(s³ρ³)·P2(ŝ·ρ̂) for a raiser P at geocentric s, field point ρ.
+      if (options.earthTides !== false) {
+        const k2 = K2_EARTH, Re5 = R_EARTH_AU ** 5, r2 = rx * rx + ry * ry + rz * rz, r = Math.sqrt(r2);
+        const ux = rx / r, uy = ry / r, uz = rz / r, r4 = r2 * r2;
+        let gx = -3 * k2 * gmCur[4] * Re5 / (r2 * r * r4), gy = gx * uy, gz = gx * uz; gx *= ux;   // raiser = the Moon (μ = 1)
+        const sx = pos[0][0] - pos[3][0], sy = pos[0][1] - pos[3][1], sz = pos[0][2] - pos[3][2];
+        const s2 = sx * sx + sy * sy + sz * sz, s = Math.sqrt(s2), wx = sx / s, wy = sy / s, wz = sz / s;
+        const mu = wx * ux + wy * uy + wz * uz, c = k2 * gmCur[0] * Re5 / (s2 * s * r4);
+        const p2 = 1.5 * mu * mu - 0.5, dp2 = 3 * mu;
+        gx += c * (-3 * p2 * ux + dp2 * (wx - mu * ux)); gy += c * (-3 * p2 * uy + dp2 * (wy - mu * uy)); gz += c * (-3 * p2 * uz + dp2 * (wz - mu * uz));
+        acc[m5] += gx; acc[m5 + 1] += gy; acc[m5 + 2] += gz;
+        acc[m4] -= massRatio * gx; acc[m4 + 1] -= massRatio * gy; acc[m4 + 2] -= massRatio * gz;
+      }
+    }
+  } else if (n >= 5) {
     const rx = pos[4][0] - pos[3][0];
     const ry = pos[4][1] - pos[3][1];
     const rz = pos[4][2] - pos[3][2];
@@ -418,7 +613,7 @@ function evalRhs(y, gm, dydt, options = {}) {
       const rdot = (rx * vx + ry * vy + rz * vz) / r;
       const gmTot = gmSun + gmCur[i];
 
-      const gwFactor = (8.0 * gmSun * gmCur[i]) / (5.0 * C5 * r2 * r);
+      const gwFactor = tSign * (8.0 * gmSun * gmCur[i]) / (5.0 * C5 * r2 * r);
       const termR = (3.0 * v2_i + 17.0 * gmTot / r) * rdot;
       const termV_x = (v2_i + 9.0 * gmTot / r) * vx;
       const termV_y = (v2_i + 9.0 * gmTot / r) * vy;
@@ -653,5 +848,6 @@ module.exports = {
   AU_KM,
   DAY_S,
   // physical constants of the force model (for tests/harnesses)
-  J2_EARTH, R_EARTH_AU, J2_MOON, C22_MOON, R_MOON_AU, LUNAR_POLE, T_TIDE_MOON, NDOT_MOON_RAD_DAY2
+  J2_EARTH, R_EARTH_AU, J2_MOON, C22_MOON, R_MOON_AU, LUNAR_POLE, T_TIDE_MOON, NDOT_MOON_RAD_DAY2, K2_EARTH, I_MOON_EQ,
+  physicalLibration, setEarthOrientation
 };

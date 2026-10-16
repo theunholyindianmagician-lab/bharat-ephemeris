@@ -2,7 +2,7 @@
 /* scripts/parampara-apply.cjs — apply each paramparā record where it belongs, and measure what it does against the sky.
  *
  * The owner (2026-10-09): "whatever can be applied, apply it where it applies, and see what improves". The sky here is the
- * Modern Bhāratīya (dṛk) tier (siddhanta-tier.js: λ ≤ 0.07″ against DE440s in 1850-2150), compared in the TROPICAL frame
+ * Modern Bhāratīya (dṛk) tier (siddhanta-tier.js: λ ≤ 0.007″ against DE440s in 1850-2150), compared in the TROPICAL frame
  * (nirayana + each model's own ayanāṃśa), which is the frame-free physical comparison; the sidereal frame is compared
  * separately against Citrā-pakṣa, the convention Indian pañcāṅgas share.
  *

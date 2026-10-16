@@ -167,7 +167,7 @@
     "parahita-madhyama.js",
     "siddhanta-tier.js"
    ],
-   "caveats": "The sky here is this engine's own dṛk series (λ ≤ 0.07″ against DE440s, 1850–2150); outside that span no comparison is made. The elongation's scatter is the text's single lunar equation and no record corrects it."
+   "caveats": "The sky here is this engine's own dṛk series (λ ≤ 0.007″ against DE440s, 1850–2150); outside that span no comparison is made. The elongation's scatter is the text's single lunar equation and no record corrects it."
   },
   {
    "id": "kaal-cross-check",
@@ -2006,14 +2006,14 @@
    "method": "Referee tests, not derivations: the tier is compared with (A) DE440s apparent (180 TT epochs) and geometric (every 100 d, 1096 epochs) fixtures, (B) VSOP87B + ELP/MPP02 through math-core, and (AE) Astronomy Engine 2.1.19 for sunrise, lagna and eclipses; each test prints what it measured and asserts the design's tolerances. The raw series is reached only through siddhanta-tier.js's guarded gate.",
    "figures": [
     {
-     "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.06″ (the Moon; the rest ≤ 0.02″), as PROVENANCE labels",
+     "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.004″ (every graha), as PROVENANCE labels",
      "where": "drik-bharatiya.test.js:79",
-     "verbatim": "assert.ok(all <= 0.065, `PROVENANCE says 0.06″ at the 180 fixture epochs; measured ${all}`);"
+     "verbatim": "assert.ok(all <= 0.005, `PROVENANCE says 0.004″ at the 180 fixture epochs; measured ${all}`);"
     },
     {
-     "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame): λ ≤ 0.07″, as LABEL.range claims",
+     "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame): λ ≤ 0.007″, as LABEL.range claims",
      "where": "drik-bharatiya.test.js:111",
-     "verbatim": "assert.ok(all <= 0.07, `LABEL.range claims λ ≤ 0.07″; measured ${all}″`);"
+     "verbatim": "assert.ok(all <= 0.007, `LABEL.range claims λ ≤ 0.007″; measured ${all}″`);"
     },
     {
      "claim": "400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″; Rāhu within 10″ of the Meeus mean node",
