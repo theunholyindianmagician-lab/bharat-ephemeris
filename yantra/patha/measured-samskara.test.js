@@ -94,11 +94,11 @@ test('the joint candidates (both paramparā tiers, 2026-10-15): the record\'s sc
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { sunTerms: [{ k: [1, 2], sin: 1 }] } }), /10 integers/);
 });
 
-test('a bīja is epoch-bound: its rate is held at ±5 Julian centuries from J2000 (continuous), so the 100,000-year calendar never sees a linear extrapolation', () => {
-  const G = require('./ss-graha.js'); assert.equal(ST.BIJA_SPAN_CENTURIES, 5);
+test('a bīja is epoch-bound: its rate is held at ±20 Julian centuries from J2000 (continuous; deep-time.test.js measured the rates as real mean-motion corrections that far), so the 100,000-year calendar never sees a linear extrapolation', () => {
+  const G = require('./ss-graha.js'); assert.equal(ST.BIJA_SPAN_CENTURIES, 20);
   const means = G.meanPlaces(1870000).jupiter, bija = { form: 'text', mean: { epochDeg: 0, ratePerCentury: 1 }, sighrocca: { epochDeg: 0, ratePerCentury: 0 }, mandocca: { epochDeg: 0, ratePerCentury: 0 }, mandaScale: 0, sighraScale: 0, manda2: 0, radialOwn: 0, radialSun: 0, series: [0, 0, 0], radial: [0, 0] };
   const at = (T) => ST.planetWithBija('jupiter', means, bija, 2451545 + T * 36525).measuredMeans.mean;
-  assert.equal(at(5), at(50)); assert.equal(at(-5), at(-500)); assert.notEqual(at(4), at(5)); assert.ok(Math.abs(((at(5) - at(4) + 540) % 360) - 180 - 1) < 1e-9, 'one degree a century inside the span');
+  assert.equal(at(20), at(50)); assert.equal(at(-20), at(-500)); assert.notEqual(at(19), at(20)); assert.ok(Math.abs(((at(5) - at(4) + 540) % 360) - 180 - 1) < 1e-9, 'one degree a century inside the span');
   const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   const far = 2451545 + 400 * 36525, g = ST.grahas(far, { samskara: 'kerala' }), h = ST.grahas(far, { samskara: 'kerala', measured: false });
   for (const k of ['surya', 'candra', 'rahu', 'budha', 'shani']) assert.ok(d(g[k], h[k]) < 30, `${k} at +400 centuries: the measured tier stays within 30° of the bare paramparā (${d(g[k], h[k]).toFixed(2)}°)`);
@@ -167,12 +167,16 @@ test('out of sample (the owner\'s audit point): every term was kept only if it a
     const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
     for (const [k, f] of Object.entries(c.score.fit)) assert.ok(c.score.holdout[k].rmsArcsec < 1.25 * f.rmsArcsec + 0.1, `${tier} ${k}: held out ${c.score.holdout[k].rmsArcsec.toFixed(2)}″ vs in-sample ${f.rmsArcsec.toFixed(2)}″`);
   }
-  const V = require('./corpus/research/validate-oos.json'); assert.ok(V.tithiEnds.length === 3 && V.tithiEnds.every((t) => t.matched > 350 && t.keralaDefaultMinusDrikMinutes.rms < 1), 'tithi ends by root-finding within a minute rms in 1880, 2026 and 2120');
-  // inside the span (interleaved) every body within arcseconds; at the edges (1850-1862, 2138-2150, never fitted) the Sun and Moon stay
-  // within seconds of arc, the planets within 3′ (Saturn's great inequality is the one that grows outside the span)
-  assert.ok(V.holdoutInterleaved.sun.rms < 0.1 && V.holdoutInterleaved.moon.rms < 0.1 && V.holdoutInterleaved.el.rms < 0.05 && V.holdoutInterleaved.rahu.rms < 0.1, 'interleaved: Sun, Moon, elongation, Rāhu');
-  for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V.holdoutInterleaved[g].rms < 0.2, `interleaved ${g} ${V.holdoutInterleaved[g].rms}′`);
-  for (const k of ['holdoutBefore', 'holdoutAfter']) { assert.ok(V[k].sun.rms < 0.5 && V[k].moon.rms < 0.5 && V[k].el.rms < 0.3 && V[k].rahu.rms < 0.5, `${k}`); for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V[k][g].rms < 3, `${k} ${g} ${V[k][g].rms}′`); }
+  const V = require('./corpus/research/validate-oos.json'); assert.ok(V.tithiEnds.length === 3 && V.tithiEnds.every((t) => t.matched > 350 && t.keralaDefaultMinusDrikMinutes.rms < (t.label.startsWith('2026') ? 0.1 : 0.5)), 'tithi ends by root-finding within 6 s rms in 2026 and half a minute in 1810 and 2185');
+  // inside the window (interleaved) every body within arcseconds; beyond it (1806-1820, 2180-2194, never fitted: the own series'
+  // measurement rows) the Sun, the Moon and the inner planets stay within seconds of arc, Mars within half a minute; Jupiter and Saturn
+  // drift by minutes within those 15 years (their slow inequalities, which the tier's terms carry only inside the window) [measured]
+  assert.ok(V.holdoutInterleaved.sun.rms < 0.02 && V.holdoutInterleaved.moon.rms < 0.02 && V.holdoutInterleaved.el.rms < 0.03 && V.holdoutInterleaved.rahu.rms < 0.01, 'interleaved: Sun, Moon, elongation, Rāhu');
+  for (const g of ['mangala', 'budha', 'guru', 'shukra', 'shani']) assert.ok(V.holdoutInterleaved[g].rms < 0.05, `interleaved ${g} ${V.holdoutInterleaved[g].rms}′`);
+  for (const k of ['holdoutBefore', 'holdoutAfter']) { assert.ok(V[k].sun.rms < 0.1 && V[k].moon.rms < 0.2 && V[k].el.rms < 0.2 && V[k].rahu.rms < 0.1, `${k}`); for (const g of ['budha', 'shukra']) assert.ok(V[k][g].rms < 0.2, `${k} ${g} ${V[k][g].rms}′`); assert.ok(V[k].mangala.rms < 1, `${k} mangala ${V[k].mangala.rms}′`); for (const g of ['guru', 'shani']) assert.ok(V[k][g].rms < 4, `${k} ${g} ${V[k][g].rms}′`); }
+  // the lunar eclipses 1900-2100 at Ujjain: the middle where the Moon is nearest the shadow (the measured model; the text takes the
+  // opposition in longitude, minutes away) — seconds from the dṛk tier's (2026-10-16)
+  assert.ok(V.eclipses.lunar.matched >= 280 && V.eclipses.lunar.keralaMinusDrikMiddleMinutes.rms < 0.1 && V.eclipses.lunar.keralaMinusDrikMiddleMinutes.max < 0.3, `lunar eclipse middles ${JSON.stringify(V.eclipses.lunar.keralaMinusDrikMiddleMinutes)}`);
   for (const tier of ['parameshvara', 'kerala']) {
     const sc = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]].score, e = sc.edges, se = sc.servedEdges, show = (x) => JSON.stringify(Object.fromEntries(Object.entries(x).filter(([, v]) => v.rmsArcsec !== undefined).map(([k, v]) => [k, +v.rmsArcsec.toFixed(1)])));
     // the served span's ends (1850-1862, 2138-2150) lie inside the fit window now: every body within seconds of arc there
@@ -182,7 +186,7 @@ test('out of sample (the owner\'s audit point): every term was kept only if it a
   }
 });
 
-test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana places, elongation and kendras unchanged), and it stops the Kerala frame drifting against the stars', () => {
+test('the nirayaṇa frame rate (2026-10-15): measured, a rotation of the nirayaṇa places alone (elongation, kendras and latitudes unchanged; the sāyana places follow the measured ayanāṃśa), and it stops the Kerala frame drifting against the stars', () => {
   const c = REC.measured.candidates['kerala+all+bija'], fr = c.frameRate;
   assert.ok(fr && Math.abs(fr.arcsecPerYear - 7.44) < 0.2, `frame rate ${fr && fr.arcsecPerYear}″/yr`);
   assert.ok(Math.abs(fr.lineResidualArcsec.holdout - fr.lineResidualArcsec.fit) < 0.5, 'the held-out grid gives the same line');
@@ -191,12 +195,11 @@ test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana
   const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   for (const jd of [2415020.5, 2451545.0, 2461327.5, 2488070.5]) {
     const a = ST.grahas(jd, { samskara: 'kerala', measured: m }), b = ST.grahas(jd, { samskara: 'kerala', measured: noFrame });
-    const A = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m }), B = ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: noFrame });
-    for (const k of ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) {
-      assert.ok(d(a[k] + A, b[k] + B) < 1e-7, `${k} sāyana unchanged at ${jd}`);
-    }
+    const shift = fr.epochDeg + fr.ratePerCentury * (jd - 2451545) / 36525;
+    for (const k of ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) assert.ok(d(a[k] - b[k], shift) < 1e-7, `${k}: the frame adds the same ${shift}° to every nirayaṇa place at ${jd}`);
     assert.ok(d(a.candra - a.surya, b.candra - b.surya) < 1e-9, 'the elongation (tithi) is unchanged');
     assert.ok(Math.abs(a.latitudeDeg.candra - b.latitudeDeg.candra) < 1e-9, 'the latitudes are unchanged');
+    assert.ok(Math.abs(ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m }) - ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: noFrame })) < 1e-12, 'the measured ayanāṃśa does not depend on the frame');
   }
   // the served Kerala Sun no longer drifts against the own series' nirayaṇa Sun (year-averaged, 1900 → 2100)
   const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
@@ -207,14 +210,17 @@ test('the nirayaṇa frame rate (2026-10-15): measured, a pure rotation (sāyana
 
 test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon and every graha as exact as the Sun, and the terms the paramparā never had): each default sits on the own series to arcseconds, out of sample too; the bare tier and the plain text are untouched", () => {
   const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
-  const LIM = { surya: 5, candra: 2, mangala: 15, budha: 12, guru: 10, shukra: 12, shani: 6 };   // rms, arcseconds, on the record's holdout grid
+  const LIM = { surya: 0.7, candra: 0.6, mangala: 2, budha: 1, guru: 1, shukra: 0.8, shani: 0.8 };   // rms, arcseconds, on the record's holdout grid (2026-10-16)
   for (const tier of ['parameshvara', 'kerala']) {
     const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
     assert.ok(c && c.isDefault && c.termsFit && c.planetBodies && c.frameRate, `${tier}: the record carries the joint candidate`);
     for (const [k, lim] of Object.entries(LIM)) assert.ok(c.score.holdout[k].rmsArcsec < lim, `${tier} ${k}: ${c.score.holdout[k].rmsArcsec}″ on the holdout`);
-    assert.ok(c.score.holdout.candraLat.rmsArcsec < 1 && c.score.holdout.rahu.rmsArcsec < 0.5 && c.score.trueNode.holdout.rmsArcsec < 10, `${tier}: latitude, Rāhu, true node ${c.score.trueNode.holdout.rmsArcsec}″`);
+    assert.ok(c.score.holdout.candraLat.rmsArcsec < 0.5 && c.score.holdout.rahu.rmsArcsec < 0.1 && c.score.trueNode.holdout.rmsArcsec < 5, `${tier}: latitude, Rāhu, true node ${c.score.trueNode.holdout.rmsArcsec}″`);
     assert.ok(c.deltaT && c.deltaT.seconds.length > 900 && c.trueNodeByCrossing === true && c.termHoldCenturies > 0 && c.elements && c.elements.L_Ur && c.secular && c.secular.moon, `${tier}: dynamical time, the crossing node, the term hold, the own series' elements and slow parts`);
-    assert.ok(c.ayanamshaFit && c.ayanamshaFit.after.holdout.rmsArcsec < 0.5 && c.ayanamshaFit.before.holdout.rmsArcsec > 8, `${tier}: the measured nutation ${c.ayanamshaFit.before.holdout.rmsArcsec}″ → ${c.ayanamshaFit.after.holdout.rmsArcsec}″ held out`);
+    assert.ok(c.ayanamshaModel && c.ayanamshaModel.fit.holdout.rmsArcsec < 0.5 && c.ayanamshaModel.terms.length > 3 && c.ayanamshaModel.continue === 'linear', `${tier}: the measured ayanāṃśa (precession and nutation) ${c.ayanamshaModel && c.ayanamshaModel.fit.holdout.rmsArcsec}″ held out`);
+    assert.ok(c.obliquity && c.obliquity.fit.holdout.rmsArcsec < 0.2 && c.obliquity.continue === 'hold', `${tier}: the measured true obliquity ${c.obliquity && c.obliquity.fit.holdout.rmsArcsec}″ held out`);
+    assert.ok(c.rotation && c.rotation.fit.holdout.rmsArcsec < 0.2 && c.rotation.continue === 'hold', `${tier}: the measured meridian correction (the own series' sidereal time against the text's meridian) ${c.rotation && c.rotation.fit.holdout.rmsArcsec}″ held out, held beyond its window`);
+    assert.ok(c.timeScale && c.timeScale.leaps.length >= 28 && c.timeScale.ut1tai.values.length > 1500 && c.deltaT.stepYears === 1, `${tier}: the civil time scale (leap seconds, UT1) and the annual ΔT`);
     const MC = require('./math-core.js');
     for (const jd of [2410000.6, 2440000.2, 2465000.8]) {                                   // the sāyana frame: the tier's places + its ayanāṃśa against the own series' true equinox
       const g = ST.grahas(jd, { samskara: tier }), A = ST.ayanamshaDeg(jd, { samskara: tier }), ayD = MC.tierAyanamsha(jd, 'drik').deg, rows = Object.fromEntries(MC.tierGrahaRows(jd, 'drik').map((x) => [x.key, x.longitude]));
@@ -238,4 +244,29 @@ test('the own series is read outside 1850-2150 only by the offline measurement (
   const SDT = require('./siddhanta-tier.js'), M = require('./math-core.js'), jd = 2451545.3, a = SDT.measurementRows(jd), b = M.tierGrahaRows(jd, 'drik');
   for (const r of b) assert.equal(a.sid[r.key], r.longitude, `${r.key}: the same rows as the served tier inside the span`);
   assert.equal(SDT.measurementRows(2451545 + (1800 - 2000) * 365.25), null); assert.equal(SDT.measurementRows(2451545 + (2200 - 2000) * 365.25), null);
+});
+
+test('the two paramparā defaults, each measured against the same own series, serve the same places (2026-10-16: said so in their labels); their bare tiers keep the paramparās apart', () => {
+  const w = (x) => Math.abs(((x + 540) % 360) - 180) * 3600; let worst = 0, bare = 0;
+  for (let jd = 2396760.5; jd < 2501950; jd += 1009.7) {
+    const a = ST.grahas(jd, { samskara: 'parameshvara' }), b = ST.grahas(jd, { samskara: 'kerala' }), a0 = ST.grahas(jd, { samskara: 'parameshvara', measured: false }), b0 = ST.grahas(jd, { samskara: 'kerala', measured: false });
+    for (const k of ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu']) { worst = Math.max(worst, w(a[k] - b[k])); }
+    bare = Math.max(bare, w(a0.candra - b0.candra));
+  }
+  assert.ok(worst < 0.01, `the measured defaults differ by ${worst}″`);
+  assert.ok(bare > 60, `the bare paramparās differ (the Moon by ${bare.toFixed(0)}″ at most)`);
+  const M = require('./math-core.js');
+  for (const id of ['ss+parameshvara', 'kerala']) assert.match(M.TIERS[id].engine, /serve the same places to 10⁻⁶″/);
+});
+
+test('what the paramparā missed, found by measurement (2026-10-16): the Earth circles the Earth–Moon centre — each planet\'s measured offset is the Moon\'s mass ÷ both × its distance ÷ the planet\'s orbit; the Sun carries terms on the own elements (Uranus, Neptune among them); the clock, the rotation and the obliquity are the own series\'', () => {
+  const MU_RM = 0.0121505856 * 384400 / 149597870.7;                     // the Earth's offset from the Earth–Moon centre, AU (the mass ratio × the mean distance)
+  const A = { mangala: 1.5237, guru: 5.2026, shani: 9.5549, shukra: 1, budha: 1 };   // the śīghra deferent: the planet's orbit (outer), the Earth's (inner), AU
+  for (const tier of ['parameshvara', 'kerala']) {
+    const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
+    for (const g of ['mangala', 'guru', 'shani', 'shukra']) { const want = MU_RM / A[g] * 206264.806, got = c.planetBodies[g].moonPull * 3600;
+      assert.ok(Math.abs(got - want) / want < 0.05, `${tier} ${g}: the measured offset ${got.toFixed(2)}″ against the physics' ${want.toFixed(2)}″`); }
+    assert.ok(c.termsFit.sunTermsLP.terms.length > 10 && c.termsFit.sunTermsLP.terms.some((t) => t.k[6] !== 0 || t.k[7] !== 0), `${tier}: the Sun carries terms on the own series' elements, Uranus and Neptune among them`);
+    assert.ok(c.score.lagna.rmsArcsec < 0.05 && c.score.madhyaLagna.rmsArcsec < 0.05, `${tier}: the lagna ${c.score.lagna.rmsArcsec}″ and the madhya-lagna ${c.score.madhyaLagna.rmsArcsec}″ against the own series`);
+  }
 });

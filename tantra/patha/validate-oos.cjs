@@ -1,16 +1,21 @@
 // node scripts/validate-oos.cjs [--write] — the Kerala default measured OUT OF SAMPLE (the owner's audit point, 2026-10-12): never on the samples the fit used.
-// Out-of-sample validation of the Kerala default (the owner's audit point): the fit used 1900-2100 every 97 d from JD 2415020.5.
-// (1) a frozen holdout grid interleaved between the fit samples (every 97 d from +48.5 d), (2) temporal holdouts outside the fit span
-// but inside the dṛk tier's span (1850-1900, 2100-2150), (3) actual tithi-end instants by root-finding on each tier (every tithi of 2026
-// and of 1880 and 2120), compared instant for instant; also the planets on the holdout grid.
+// The fit (scripts/text-tier-measure.cjs) used a golden-ratio grid of instants over 1820-2180 (the record's generatedBy names its size).
+// (1) a grid of instants the fit never used, inside its window (every 97 d, 1862-2138), (2) temporal holdouts beyond the fit window
+// (1806-1820 and 2180-2194) against the own series' measurement rows (siddhanta-tier.js measurementRows: the dṛk tier does not serve
+// those years), (3) actual tithi-end instants by root-finding on each tier (every tithi of 2026, 1810 and 2185), compared instant for
+// instant; also the planets on the holdout grids; (4) the eclipses 1900-2100.
 const path = require('path'), ROOT = path.join(__dirname, '..');
-const M = require(path.join(ROOT, 'math-core.js')), ST = require(path.join(ROOT, 'ss-tier.js'));
+const M = require(path.join(ROOT, 'math-core.js')), ST = require(path.join(ROOT, 'ss-tier.js')), SDT = require(path.join(ROOT, 'siddhanta-tier.js'));
+const REC = require(path.join(ROOT, 'corpus', 'research', 'parampara-apply.json')).measured.candidates[ST.DEFAULT_CANDIDATES.kerala];
+// the reference at a civil instant: the dṛk tier inside its span, the own series' measurement rows beyond it (identical inside, verified)
+const refAt = (jd) => { const r = SDT.measurementRows(jd); if (r) return { R: Object.fromEntries(Object.keys(r.sid).map((k) => [k, { longitude: r.sid[k], latitudeDeg: r.lat[k] }])), ayD: r.ayD };
+  return { R: Object.fromEntries(M.tierGrahaRows(jd, 'drik').map((x) => [x.key, x])), ayD: M.tierAyanamsha(jd, 'drik').deg }; };
 const mod = (a, m) => ((a % m) + m) % m, wrap = (d) => mod(d + 180, 360) - 180, tOf = (jd) => jd - 588465.5 + 75.7885 / 360;
 const stat = (a) => ({ n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3), rms: +Math.sqrt(a.reduce((x, y) => x + y * y, 0) / a.length).toFixed(3), max: +Math.max(...a.map(Math.abs)).toFixed(2) });
 const KER = ST.correction('kerala');
 function residuals(jds, opts) {
   const r = { sun: [], moon: [], el: [], rahu: [], mangala: [], budha: [], guru: [], shukra: [], shani: [], moonLat: [] };
-  for (const jd of jds) { const rows = M.tierGrahaRows(jd, 'drik'), ayD = M.tierAyanamsha(jd, 'drik').deg, g = ST.grahas(jd, { samskara: 'kerala', ...opts }), ayK = ST.ayanamshaDeg(jd, { samskara: 'kerala', ...opts })   /* the tier's own ayanāṃśa, its measured frame onto Citrā in it */, R = Object.fromEntries(rows.map((x) => [x.key, x]));
+  for (const jd of jds) { const { R, ayD } = refAt(jd), g = ST.grahas(jd, { samskara: 'kerala', ...opts }), ayK = ST.ayanamshaDeg(jd, { samskara: 'kerala', ...opts });   /* the tier's own ayanāṃśa */
     r.sun.push(wrap(g.surya + ayK - R.surya.longitude - ayD) * 60); r.moon.push(wrap(g.candra + ayK - R.candra.longitude - ayD) * 60); r.el.push(wrap((g.candra - g.surya) - (R.candra.longitude - R.surya.longitude)) * 60);
     r.rahu.push(wrap(g.rahu + ayK - R.rahu.longitude - ayD) * 60); r.moonLat.push((g.latitudeDeg.candra - R.candra.latitudeDeg) * 60);
     for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) r[k].push(wrap(g[k] - R[k].longitude) * 60); }
@@ -18,10 +23,11 @@ function residuals(jds, opts) {
 }
 const grid = (from, step, n) => Array.from({ length: n }, (_, i) => from + i * step);
 if (require.main === module) {
-const out = { frame: 'arcminutes; Sun/Moon/Rāhu tropical (each tier its own ayanāṃśa), planets sidereal, Moon latitude; candidate minus the dṛk tier', fitGrid: 'JD 2401141.5 + 97 d × 1039 (1862-2138); the dṛk tier serves 1850-2150' };
-out.holdoutInterleaved = { grid: 'JD 2401190 + 97 d × 1038 (1862-2138), midway between the fit samples', ...residuals(grid(2401190, 97, 1038), {}) };
-out.holdoutBefore = { grid: '1850-1862 every 7 d (outside the fit span)', ...residuals(grid(2396758.5, 7, 626), {}) };
-out.holdoutAfter = { grid: '2138-2150 every 7 d (outside the fit span)', ...residuals(grid(2501950.5, 7, 626), {}) };
+const out = { frame: 'arcminutes; Sun/Moon/Rāhu tropical (each tier its own ayanāṃśa), planets sidereal, Moon latitude; candidate minus the own series (the dṛk tier inside 1850-2150, its measurement rows beyond)',
+  fitGrid: `a golden-ratio grid over 1820-2180 (${REC.generatedBy}); the dṛk tier serves 1850-2150` };
+out.holdoutInterleaved = { grid: 'JD 2401190 + 97 d × 1038 (1862-2138): instants the fit never used, inside its window', ...residuals(grid(2401190, 97, 1038), {}) };
+out.holdoutBefore = { grid: '1806-1820 every 7 d (before the fit window, never fitted; the own series\' measurement rows)', ...residuals(grid(2380688.5, 7, 730), {}) };
+out.holdoutAfter = { grid: '2180-2194 every 7 d (after the fit window, never fitted; the own series\' measurement rows)', ...residuals(grid(2517290.5, 7, 730), {}) };
 out.plainTierOnHoldout = { grid: 'the interleaved grid, the bare paramparā (measured: false)', ...residuals(grid(2401190, 97, 1038), { measured: false }) };
 // tithi ends: root-find the instant the elongation crosses each multiple of 12° on each tier, by bisection on a 1 h scan
 function tithiEnds(fromJd, days, elongOf) {
@@ -34,14 +40,14 @@ function tithiEnds(fromJd, days, elongOf) {
   return ends;
 }
 function compareTithi(fromJd, days, label) {
-  const dr = tithiEnds(fromJd, days, (jd) => { const r = M.tierGrahaRows(jd, 'drik'); return mod(r.find((x) => x.key === 'candra').longitude - r.find((x) => x.key === 'surya').longitude, 360); });
+  const dr = tithiEnds(fromJd, days, (jd) => { const { R } = refAt(jd); return mod(R.candra.longitude - R.surya.longitude, 360); });
   const kr = tithiEnds(fromJd, days, (jd) => { const g = ST.grahas(jd, { samskara: 'kerala' }); return mod(g.candra - g.surya, 360); });
   const pl = tithiEnds(fromJd, days, (jd) => { const g = ST.grahas(jd, { samskara: 'kerala', measured: false }); return mod(g.candra - g.surya, 360); });
   const pair = (a, b) => { const d = []; for (const x of a) { const y = b.find((z) => z.k === x.k && Math.abs(z.jd - x.jd) < 2); if (y) d.push((y.jd - x.jd) * 1440); } return d; };
   const dk = pair(dr, kr), dp = pair(dr, pl);
   return { label, tithiEndsFound: dr.length, matched: dk.length, keralaDefaultMinusDrikMinutes: stat(dk), plainParamparaMinusDrikMinutes: stat(dp) };
 }
-out.tithiEnds = [compareTithi(2461041.5, 365, '2026 (inside the fit span)'), compareTithi(2396758.5, 365, '1850 (before it)'), compareTithi(2501950.5, 365, '2138 (after it)')];
+out.tithiEnds = [compareTithi(2461041.5, 365, '2026 (inside the fit window, instants the fit never used)'), compareTithi(2382148.5, 365, '1810 (before the fit window)'), compareTithi(2519373.5, 365, '2185 (after it)')];
 // eclipses: the Kerala default's eclipse search (the measured places on the saṃskāra model) against the dṛk tier's, 1900-2100, at Ujjain —
 // lunar eclipses matched by middle instant within 0.1 d (times in minutes, magnitudes as such); solar ones where both tiers list them as seen at the site
 function compareEclipses(fromJd, toJd) {

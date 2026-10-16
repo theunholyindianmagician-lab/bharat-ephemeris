@@ -25,7 +25,7 @@ const UJJAYINI = { latitude: 23.1765, deshantara: 0 };
 const TIERS = ['ss+parameshvara', 'ss', 'kerala'];
 // measured per tier (2026-10-09): the first and last years' starts, and how 2028-29 ends (the Kerala Sun and Moon differ from the text's)
 const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };
-const LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-05-26' };
+const LAST_START = { 'ss+parameshvara': '50000-05-24', ss: '50000-05-24', kerala: '50000-04-26' };
 const END_5129 = { 'ss+parameshvara': ['Caitra', true], ss: ['Caitra', true], kerala: ['Caitra', true] };   // kerala: Phālguna (no adhika) on the bare paramparā; with the joint measurement (the default since 2026-10-12) the intercalation is the sky's, as the text tiers have it [measured]
 
 const built = new Map();
@@ -100,8 +100,10 @@ for (const TIER of TIERS) {
     const PT = C.TIERS[TIER].calendar;
     const N0 = Math.floor(year(samples[0], TIER).y.start), v0 = K.varaOfKaliDay(N0).index;
     for (const k of samples) {
-      const b = year(k, TIER), N = Math.floor(b.y.start) + 1;               // the first civil day whose sunrise is inside the year
-      const p = PT.panchanga(N, UJJAYINI);
+      const b = year(k, TIER);
+      let N = Math.floor(b.y.start) + 1;               // the first civil day whose sunrise is inside the year
+      let p = PT.panchanga(N, UJJAYINI);
+      if (p.sunrise <= b.y.start) { N++; p = PT.panchanga(N, UJJAYINI); }
       assert.ok(p.sunrise < p.sunset && p.sunset < p.nextSunrise && p.sunrise > b.y.start, `Kali ${k}: day order`);
       assert.equal(p.vara, K.varaOfKaliDay(N).name);
       assert.equal(((K.varaOfKaliDay(N).index - v0 - (N - N0)) % 7 + 7) % 7, 0, `Kali ${k}: vāra continuity`);

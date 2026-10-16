@@ -4,7 +4,9 @@
 dates −50000-01-01 … 50000-12-31. That is Kali years **−46,897 … 53,099, 99,997 years**. It uses the sovereign modules
 only: `kala-dvara.js`, `sphuta.js`, `panchanga.js`, `ss-graha.js` and `ss-ahargana.js`, with `dhruva.js` and
 `ss-udaya.js` under `panchanga.js`, and for the default tier `ss-tier.js` with `parampara.js` and the paramparā record
-(`corpus/parampara/samskara.json`). No modern ephemeris, no ΔT and no library trigonometry enter a year record. The third
+(`corpus/parampara/samskara.json`). No library trigonometry enters a year record. The plain text's records (`ss`) take no
+modern ephemeris and no ΔT; the two paramparā defaults carry their joint measurement (below: every number measured against the
+own series, run in dynamical time on the recorded time scale), and `corpus/research/parampara-apply.json` is in their manifests. The third
 choice, Modern Bhāratīya (dṛk), is not generated, because it refuses dates outside 1850.0 … 2150.0.
 
 Each year comes from `SSAhargana.yearOfKali(k, Panchanga)`, the same function a page's year panel calls, so the generator
@@ -170,11 +172,17 @@ every graha to be as exact as the Sun, for the improvements the paramparā misse
 measures each tier against the own series (sidereal, 1820–2180 through `SiddhantaTier.measurementRows`, 16,000 irregular instants, a
 second 16,000 held out, 1806–1820 and 2180–2194 held out in time). It writes `measured.candidates['parameshvara+all+bija']` and
 `['kerala+all+bija']` in `corpus/research/parampara-apply.json`.
-- The frame: the tier's ayanāṃśa is put on Citrā by a measured constant and rate, and the nutation is measured onto it.
+- The frame: the tier's nirayaṇa places are put on Citrā by a measured constant and rate. The ayanāṃśa, the true obliquity and the
+  Earth's rotation (the apparent sidereal time at UT1: IAU 2006 + the equation of the equinoxes) are measured from the own series, so
+  the sāyana places, sunrise, lagna and madhya-lagna follow the true equinox and the turning Earth (2026-10-16).
 - The paramparā's forms: the bīja on every mean, Munjāla's dvitīya, the epicycle scales, Nīlakaṇṭha's placement.
-- What the paramparā missed: dynamical time (ΔT, held at ±5 centuries); the Sun's perturbations; the harmonics the text's
+- What the paramparā missed: dynamical time (the IERS civil time scale from 1973 — TT − UTC = 32.184 s + the leap seconds, UT1 − UTC
+  every ten days — and the yearly ΔT table −1000…3000 outside it, held beyond); the Sun's perturbations; the harmonics the text's
   odd/even-quadrant epicycle leaves; the Moon's long series and latitude; the own series' slow parts of the means and the planets'
-  long-period inequalities (Jupiter–Saturn, Uranus, Neptune) on its measured elements; the śīghra as exact geometry; each
+  long-period inequalities (Jupiter–Saturn, Uranus, Neptune) on its measured elements; the śīghra as exact geometry; the
+  Earth's offset from the Earth–Moon centre (the planets are seen from the Earth, which circles that centre opposite the Moon — measured
+  per planet, it comes out at the Moon's mass ÷ both × its distance ÷ the planet's orbit, as the physics says); the Sun's terms on the own
+  series' elements (Uranus, Neptune, the high multiples of Mars and Venus); each
   star-planet's heliocentric, distance, geocentric and latitude series; the true node by the crossing method on the tier's own Moon.
 - Every term is kept only if it also improves the held-out grid, and its slow change is held at the fit window's edge.
 

@@ -30,7 +30,7 @@
   else root.Panchanga = factory(root.Sphuta, root.Dhruva, root.KalaDvara, root.SSUdaya);
 })(typeof globalThis !== "undefined" ? globalThis : this, function panchangaOf(S, D, K, U) {
   "use strict";
-  function build(placesFn, model, ayanamshaFn) {
+  function build(placesFn, model, ayanamshaFn, epsilonFn, ramcFn) {
   const D2R = Math.PI / 180, R2D = 180 / Math.PI;
   const mod = (a, m) => ((a % m) + m) % m;
   const wrap180 = (a) => mod(a + 180, 360) - 180;
@@ -71,17 +71,26 @@
     if (opts && typeof opts.ayanamsha === "number") return opts.ayanamsha;
     return typeof ayanamshaFn === "function" ? ayanamshaFn(t) : S.ayanamshaSS(S.spandasOfDays(t));
   }
-  const epsOf = (opts) => (opts && typeof opts.epsilon === "number" ? opts.epsilon : D.SS_EPSILON_DEG);
+  /** atan2 in degrees by the text's own sine (sphuta.js jya and its inverse), the quadrant from the signs. */
+  function atan2Text(y, x) {
+    const r = Math.sqrt(x * x + y * y); if (r === 0) return 0;
+    const a = S.arcminOfJya(Math.min(S.R, Math.abs(y) / r * S.R)) / 60;
+    return x >= 0 ? (y >= 0 ? a : 360 - a) : (y >= 0 ? 180 - a : 180 + a);
+  }
+  /** The obliquity at t: opts.epsilon (a number) overrides; else this instance's own (epsilonFn, given by a measured tier: the true
+   *  obliquity it measured), else the text's (SS 2.28). */
+  const epsOf = (opts, t) => (opts && typeof opts.epsilon === "number" ? opts.epsilon : typeof epsilonFn === "function" && t !== undefined ? epsilonFn(t) : D.SS_EPSILON_DEG);
 
   /** Hour angle of the true Sun (degrees, 0 at the meridian, increasing westward) at the site. */
   function sunHourAngle(t, site, opts) {
     const p = placesAt(t);
-    const A = ayanamshaAt(t, opts), e = epsOf(opts);
+    const A = ayanamshaAt(t, opts), e = epsOf(opts, t);
     const localFrac = mod(t + site.deshantara / 360, 1);
     const hMean = 360 * localFrac - 180;
     const alphaMean = p.mean.sun + A;
     const alphaTrue = opts && opts.sunriseMethod === "surya-siddhanta" ? p.sun + A : D.eclipticToEquatorial(p.sun + A, 0, e).alpha;
     const delta = D.eclipticToEquatorial(p.sun + A, 0, e).delta;
+    if (typeof ramcFn === "function" && !(opts && opts.sunriseMethod === "surya-siddhanta")) return { H: wrap180(ramcFn(t, site) - alphaTrue), delta };   // the measured rotation: H = the meridian's right ascension − the Sun's
     return { H: hMean + wrap180(alphaMean - alphaTrue), delta };
   }
   /** Sunrise ("rise") or sunset ("set") of civil day N at the site, in days since the Kali epoch. null if the Sun does not cross. */
@@ -214,6 +223,7 @@
    *  right ascension carried by the local hour (12 h at local midnight). */
   function meridianParts(t, site, opts) {
     const p = placesAt(t), A = ayanamshaAt(t, opts);
+    if (typeof ramcFn === "function") return { p, A, ramcDeg: mod(ramcFn(t, site), 360) };   // the measured rotation (sidereal time at UT1)
     const localFrac = mod(t + site.deshantara / 360, 1);
     return { p, A, ramcDeg: mod(p.mean.sun + A + 360 * localFrac - 180, 360) };
   }
@@ -221,7 +231,7 @@
    *  lagnaAt and meridianAt. */
   function ramcOf(t, site, opts) { checkSite(site); const q = meridianParts(t, site, opts); return { A: q.A, ramcDeg: q.ramcDeg }; }
   function lagnaHow(opts) {
-    const how = (opts && opts.lagna) || (opts && typeof opts.epsilon === "number" ? "sphere" : (U ? "madhava" : "sphere"));
+    const how = (opts && opts.lagna) || ((opts && typeof opts.epsilon === "number") || typeof epsilonFn === "function" ? "sphere" : (U ? "madhava" : "sphere"));   // a measured obliquity: the sphere
     if (!LAGNAS.includes(how)) throw new RangeError("panchanga: lagna is one of " + LAGNAS.join(", "));
     return how;
   }
@@ -232,7 +242,7 @@
   function lagnaAt(t, site, opts) {
     checkSite(site);
     const { p, A, ramcDeg } = meridianParts(t, site, opts);
-    const e = epsOf(opts) * D2R, phi = site.latitude * D2R, ramc = ramcDeg * D2R;   // ramc: right ascension of the meridian
+    const e = epsOf(opts, t) * D2R, phi = site.latitude * D2R, ramc = ramcDeg * D2R;   // ramc: right ascension of the meridian
     let asc;
     const how = lagnaHow(opts);
     if (how !== "sphere") {
@@ -255,7 +265,8 @@
     const how = lagnaHow(opts);
     const { A, ramcDeg } = meridianParts(t, site, opts);
     const UU = how === "text" || how === "text-linear" ? UT() : UM();
-    const lon = mod(UU.madhyaLagnaOwn(ramcDeg * 60) - A, 360);
+    const eM = how === "sphere" && typeof epsilonFn === "function" ? epsOf(opts, t) * D2R : null;   // the measured obliquity: tan λ = tan α / cos ε, by the text's sine
+    const lon = eM !== null ? mod(atan2Text(S.jya(ramcDeg), S.jya(ramcDeg + 90) * S.jya(eM * R2D + 90) / S.R) - A, 360) : mod(UU.madhyaLagnaOwn(ramcDeg * 60) - A, 360);
     const method = { madhava: "SS 3.49 by 3.42 at the point, Mādhava's sine", text: "SS 3.49 by 3.42 at the point, the SS table",
       "text-linear": "SS 3.49 by 3.42 at the point, the SS table", sphere: "SS 3.49 by 3.42 at the point, Mādhava's sine (sphere asked; no library trigonometry here)" }[how];
     return { ramcDeg, madhyaLagna: { longitude: lon, rashi: RASHI[Math.floor(lon / 30)], index: Math.floor(lon / 30) }, method };
@@ -320,7 +331,7 @@
     if (site.deshantara <= -360 || site.deshantara >= 360) throw new RangeError(`panchanga: deśāntara ${site.deshantara}° is not within one turn (−360°, 360°) of the Laṅkā–Ujjayinī meridian`);   // longitude − 75.79°: San Francisco is −198°
   }
 
-  return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name, ayanamsha) => build(fn, name || "custom", typeof ayanamsha === "function" ? ayanamsha : undefined),
+  return Object.freeze({ ayanamshaAt, moonModel: model, withPlaces: (fn, name, ayanamsha, epsilon, ramc) => build(fn, name || "custom", typeof ayanamsha === "function" ? ayanamsha : undefined, typeof epsilon === "function" ? epsilon : undefined, typeof ramc === "function" ? ramc : undefined),
     sine: S.sine || "table", withSine: (name) => panchangaOf(S.withSine(name), D, K, U && U.withSine(name)), NADI_DAYS, NAKSHATRA, TITHI, YOGA, KARANA_MOVABLE, KARANA_FIXED, RASHI, MONTH, MONTH_OF_FULLMOON_NAKSHATRA, NAMES_SOURCE,
     placesAt, sunHourAngle, sunEvent, sunrise, sunset, limbsAt, tithiName, karanaName, nextChange, prevChange, syzygyNear, sankrantisBetween, nameMonth, lunarMonth,
     ramcOf, lagnaAt, meridianAt, civilDayOf, panchanga });

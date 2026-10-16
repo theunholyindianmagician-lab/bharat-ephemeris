@@ -73,7 +73,7 @@ const TIERS = Object.freeze({
     role: "the text tier's primary default (owner decision 2026-10-08)",
     samskara: Object.freeze({ corrects: PARAMESHVARA.corrects, moonArcmin: PARAMESHVARA.moonArcmin, nodeArcmin: PARAMESHVARA.nodeArcmin,
       epochKali: PARAMESHVARA.epochKali, julian: PARAMESHVARA.julian, rule: PARAMESHVARA.rule, record: 'corpus/parampara/samskara.json (parampara.js samskaraParameshvara)' }),
-    modules: Object.freeze(['ss-tier.js', 'parampara.js', 'corpus/parampara/samskara.json', 'corpus/parampara/registry.json']),
+    modules: Object.freeze(['ss-tier.js', 'parampara.js', 'corpus/parampara/samskara.json', 'corpus/parampara/registry.json', 'corpus/research/parampara-apply.json']),
   }),
   ss: Object.freeze({
     id: 'ss', calendar: P, manifest: 'manifest-100k.json',
@@ -98,16 +98,17 @@ const NOT_GENERATED = "The generator builds the three text tiers: 'ss+parameshva
 const TIER_NOTE = Object.freeze({
   'ss+parameshvara': "Built for the text tier's primary default (owner decision 2026-10-08): the Sūrya-Siddhānta's model with Parameśvara's " +
     "saṃskāra, the mean-place shifts that corpus/parampara/samskara.json records (fitted to his recorded eclipses), carried at the text's own " +
-    "rates. It corrects only what the record names (" + PARAMESHVARA.corrects.join(', ') + "); the Sun, the planets, mean Jupiter (the saṃvatsara) " +
-    "and every rate are the text's. The plain Sūrya-Siddhānta's calendar is manifest-100k.json.",
+    "rates (" + PARAMESHVARA.corrects.join(', ') + "); since 2026-10-15 (owner) with the tier's joint measurement (corpus/research/parampara-apply.json, " +
+    "parameshvara+all+bija): bīja on every mean, the measured terms, the measured ayanāṃśa, obliquity and rotation, in dynamical time on the recorded " +
+    "time scale; mean Jupiter (the saṃvatsara) and the month and year rules are the text's. The plain Sūrya-Siddhānta's calendar is manifest-100k.json.",
   ss: "Built for the plain Sūrya-Siddhānta, the text tier's secondary, labelled choice. The text tier's default (owner decision " +
     "2026-10-08) is the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node; since the Moon " +
     "makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar has " +
     "its own manifest, manifest-100k-ss-parameshvara.json; this file stays the plain text's.",
   kerala: "Built for the Kerala paramparā choice (owner, 2026-10-09): the mean Sun, Moon, apogee and node of the Parahita karaṇa with " +
     "Parameśvara's fractions (parahita-madhyama.js, counted from sunrise at Laṅkā), Āryabhaṭa's Sun apogee, the text's equations on them. " +
-    "Its Sun differs from the text's, so the saṅkrāntis move, and its Moon, so the new moons; mean Jupiter (the saṃvatsara), the planets and " +
-    "every rule are the text's. The other calendars: manifest-100k-ss-parameshvara.json (the default) and manifest-100k.json (the plain text).",
+    "Its Sun differs from the text's, so the saṅkrāntis move, and its Moon, so the new moons; since 2026-10-12 (owner) with the tier's joint " +
+    "measurement (kerala+all+bija, as the default's); mean Jupiter (the saṃvatsara) and every rule are the text's. The other calendars: manifest-100k-ss-parameshvara.json (the default) and manifest-100k.json (the plain text).",
 });
 /** The tier record for an id (or alias); no id → the default tier ('ss+parameshvara'). Refuses an unknown tier. */
 function tierOf(id) {

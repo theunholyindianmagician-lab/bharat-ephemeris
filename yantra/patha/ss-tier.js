@@ -115,7 +115,7 @@
   /** Give the tier a loaded paramparā record (Parampara.load({ registry, samskara })): the browser's way. */
   function useParampara(loaded) {
     if (!loaded || typeof loaded.samskaraParameshvara !== "function") throw new TypeError("ss-tier: useParampara takes Parampara.load({ registry, samskara })");
-    paramparaLoaded = loaded; correctionCache.clear(); tiers.clear();
+    paramparaLoaded = loaded; correctionCache.clear(); tiers.clear(); byObject = new WeakMap();
     return loaded;
   }
   function parampara() {
@@ -263,6 +263,10 @@
    *  D, g, g′, F and the text's mean Mercury, Venus (their śīghroccas), Sun, Mars, Jupiter and Saturn — the Sun's perturbations by the
    *  Moon and the planets, the Moon's long series, the Moon's latitude series. Every amplitude measured [measured]. */
   const X_TERM_KEYS = Object.freeze(["sunTerms", "moonTermsX", "moonLatTerms", "nodeTermsX"]);
+  /** The Sun's and the Moon's terms on the own series' measured elements (LP_BASIS: its mean longitudes, perihelia and nodes, a0 + n·t):
+   *  the arguments the text's means cannot carry — Uranus and Neptune (the text has neither), and the high multiples of Mars and Venus
+   *  (3E − 4Ma, 2E − 4Ma, 5V − 8E …) whose phase the text's mean motions would lose over the centuries [measured]. */
+  const LP_TERM_KEYS = Object.freeze(["sunTermsLP", "moonTermsLP"]);
   const X_BASIS = Object.freeze(["D", "g", "gp", "F", "Me", "V", "E", "Ma", "J", "Sa"]);
   /** The nutation the paramparā never had (Bradley, 1748): a measured series on the tier's ayanāṃśa ALONE (the sāyana frame), on
    *  the tier's own mean node, Sun and Moon — the sidereal places are untouched; the sāyana ones (lagna, sunrise) follow the true equinox. */
@@ -309,10 +313,10 @@
     return out;
   };
   const BIJA_KEYS = Object.freeze(["sunMean", "sunApogee", "moonMean", "moonApogee", "node"]);                                   // {epochDeg, ratePerCentury} on a mean
-  const MEASURED_KEYS = Object.freeze([...AMPLITUDE_KEYS, ...BIJA_KEYS, ...TERM_KEYS, ...X_TERM_KEYS, "planets", "frameRate", "ayanamshaTerms", "elements", "sunSecular", "moonSecular", "deltaT", "trueNodeByCrossing", "termHold"]);
+  const MEASURED_KEYS = Object.freeze([...AMPLITUDE_KEYS, ...BIJA_KEYS, ...TERM_KEYS, ...X_TERM_KEYS, ...LP_TERM_KEYS, "planets", "frameRate", "ayanamshaTerms", "elements", "sunSecular", "moonSecular", "deltaT", "trueNodeByCrossing", "termHold", "ayanamshaModel", "obliquity", "rotation", "timeScale"]);
   const PLANET_EN = Object.freeze({ mangala: "mars", budha: "mercury", guru: "jupiter", shukra: "venus", shani: "saturn" });
-  const PLANET_PARTS = Object.freeze(["mean", "sighrocca", "mandocca", "node"]), PLANET_SCALARS = Object.freeze(["mandaScale", "sighraScale", "manda2", "radialOwn", "radialSun", "latScale", "lat2"]);
-  const PLANET_FORMS = Object.freeze(["text", "nilakantha"]), PLANET_FIELDS = Object.freeze([...PLANET_PARTS, ...PLANET_SCALARS, "form", "centre", "series", "radial", "terms", "geoTerms", "latTerms", "ratioTerms", "lpTerms", "lpSecular", "smoothSighra"]);
+  const PLANET_PARTS = Object.freeze(["mean", "sighrocca", "mandocca", "node"]), PLANET_SCALARS = Object.freeze(["mandaScale", "sighraScale", "manda2", "radialOwn", "radialSun", "latScale", "lat2", "moonPull"]);
+  const PLANET_FORMS = Object.freeze(["text", "nilakantha"]), PLANET_FIELDS = Object.freeze([...PLANET_PARTS, ...PLANET_SCALARS, "form", "centre", "series", "radial", "terms", "geoTerms", "latTerms", "ratioTerms", "lpTerms", "lpSecular", "smoothSighra", "inPlane"]);
   const DEFAULT_CANDIDATE = "kerala+all+bija";                                                      // the Kerala tier's default (owner, 2026-10-12)
   /** Each paramparā tier's default measured candidate: Kerala's since 2026-10-12, the text tier's (Parameśvara) since 2026-10-15
    *  (owner: the Moon and every graha as exact as the Sun). The plain text (null) never carries one. */
@@ -324,7 +328,7 @@
   const bijaOf = (q, what) => { if (q === null || typeof q !== "object") throw new TypeError(`ss-tier: ${what} is {epochDeg, ratePerCentury}`); return Object.freeze({ epochDeg: finite(q.epochDeg === undefined ? 0 : q.epochDeg, `${what}.epochDeg`), ratePerCentury: finite(q.ratePerCentury === undefined ? 0 : q.ratePerCentury, `${what}.ratePerCentury`) }); };
   /** A bīja is an epoch-bound correction: its rate is measured on 1900-2100 and HELD at the edge of ±5 Julian centuries from J2000
    *  (1500-2500); beyond, the shift is the edge's constant (continuous), never a linear extrapolation over the 100,000-year span. */
-  const BIJA_SPAN_CENTURIES = 5, bijaT = (T) => Math.max(-BIJA_SPAN_CENTURIES, Math.min(BIJA_SPAN_CENTURIES, T));
+  const BIJA_SPAN_CENTURIES = 20, bijaT = (T) => Math.max(-BIJA_SPAN_CENTURIES, Math.min(BIJA_SPAN_CENTURIES, T));
   /** The T a measured term's slow change is evaluated at: held at the edge of the window it was measured on (the record's termHold,
    *  in centuries from J2000), else at the bīja's ±5 centuries. */
   const termTOf = (hold, T) => (hold ? Math.max(-hold, Math.min(hold, T)) : bijaT(T));
@@ -355,6 +359,7 @@
       o.ratioTerms = termsOf(v.ratioTerms, PLANET_BASIS.length, `measured.planets.${g}.ratioTerms`);   // on the śīghra epicycle's size (dimensionless)
       o.lpTerms = termsOf(v.lpTerms, LP_BASIS.length, `measured.planets.${g}.lpTerms`);   // the long-period inequalities of the heliocentric mean (degrees)
       o.smoothSighra = v.smoothSighra === true;                                     // the śīghra epicycle at its mean size (no odd/even-quadrant kink): exact karṇa geometry
+      o.inPlane = v.inPlane === true;                                               // the planet's orbit projected on the ecliptic (r·cos β) in the śīghra
       if (v.lpSecular) {                                                           // the own series' slow part of the mean longitude: Chebyshev in (t − tc)/ts (degrees), held at ±1
         const q = v.lpSecular; if (!Array.isArray(q.coef) || !q.coef.length) throw new TypeError(`ss-tier: measured.planets.${g}.lpSecular is { tc, ts, coef[] }`);
         o.lpSecular = Object.freeze({ tc: finite(q.tc, `${g}.lpSecular.tc`), ts: finite(q.ts, `${g}.lpSecular.ts`), coef: Object.freeze(q.coef.map((x, i) => finite(x, `${g}.lpSecular.coef[${i}]`))) });
@@ -368,12 +373,54 @@
   /** A slow Chebyshev series { tc, ts, coef[] } (degrees; x = (jd − J2000 − tc)/ts held at ±1) — the own series' slow part of a mean. */
   function chebOf(q, what) {
     if (!q || !Array.isArray(q.coef) || !q.coef.length) throw new TypeError(`ss-tier: measured.${what} is { tc, ts, coef[] }`);
-    return Object.freeze({ tc: finite(q.tc, `${what}.tc`), ts: finite(q.ts, `${what}.ts`), coef: Object.freeze(q.coef.map((x, i) => finite(x, `${what}.coef[${i}]`))) });
+    if (!(Math.abs(finite(q.ts, `${what}.ts`)) > 0)) throw new RangeError(`ss-tier: measured.${what}.ts must be non-zero`);
+    return Object.freeze({ tc: finite(q.tc, `${what}.tc`), ts: q.ts, coef: Object.freeze(q.coef.map((x, i) => finite(x, `${what}.coef[${i}]`))) });
   }
-  const chebAt = (P, jd) => { const x = Math.max(-1, Math.min(1, (jd - 2451545 - P.tc) / P.ts)); let t0 = 1, t1 = x, d = P.coef[0] + (P.coef.length > 1 ? P.coef[1] * x : 0);
-    for (let q = 2; q < P.coef.length; q++) { const t2 = 2 * x * t1 - t0; d += P.coef[q] * t2; t0 = t1; t1 = t2; } return d; };
+  /** Inside its window the Chebyshev sum. Beyond it, continuous at the edge, the window's own low-order trend goes on: its
+   *  degree-1 truncation (the window's mean rate; a planet's slow part) or degree-2 (the Moon's: the tidal acceleration is a
+   *  real T²) — never the high orders, which only describe the window. */
+  const chebAt = (P, jd, order = 1) => {
+    const x = (jd - 2451545 - P.tc) / P.ts, xc = Math.max(-1, Math.min(1, x));
+    let t0 = 1, t1 = xc, d = P.coef[0] + (P.coef.length > 1 ? P.coef[1] * xc : 0);
+    for (let q = 2; q < P.coef.length; q++) { const t2 = 2 * xc * t1 - t0; d += P.coef[q] * t2; t0 = t1; t1 = t2; }
+    if (x !== xc) {                              // beyond the window: the low orders carry on (the mean motion, the Moon's tidal T²) as far as the bīja's span, then hold
+      const B = BIJA_SPAN_CENTURIES * 36525, xe = Math.max((-B - P.tc) / P.ts, Math.min((B - P.tc) / P.ts, x));
+      const low = (u) => (P.coef[1] || 0) * u + (order > 1 ? (P.coef[2] || 0) * (2 * u * u - 1) : 0); d += low(xe) - low(xc); }
+    return d;
+  };
+  /** A measured slow model { poly: [c0, c1, c2] (degrees, T in Julian centuries from J2000), hold (centuries), continue: 'linear' |
+   *  'hold', terms (A_BASIS) }: the own series' ayanāṃśa or obliquity as the tier serves it — the polynomial inside ±hold, beyond it
+   *  continued along its slope at the edge ('linear': the precession goes on) or held ('hold': the obliquity's swing is bounded),
+   *  plus the measured nutation terms. */
+  function slowModelOf(q, what) {
+    if (!q || !Array.isArray(q.poly) || q.poly.length < 1) throw new TypeError(`ss-tier: measured.${what} is { poly[], hold, continue, terms }`);
+    const hold = finite(q.hold, `${what}.hold`); if (!(hold > 0)) throw new RangeError(`ss-tier: measured.${what}.hold must be positive`);
+    if (q.continue !== "linear" && q.continue !== "hold") throw new RangeError(`ss-tier: measured.${what}.continue is 'linear' or 'hold'`);
+    return Object.freeze({ poly: Object.freeze(q.poly.map((x, i) => finite(x, `${what}.poly[${i}]`))), hold, continue: q.continue, terms: termsOf(q.terms, A_BASIS.length, `measured.${what}.terms`) });
+  }
+  const polyAt = (M, T) => { const Tc = Math.max(-M.hold, Math.min(M.hold, T)), p = M.poly; let v = 0, dv = 0;
+    for (let i = p.length - 1; i >= 0; i--) { dv = dv * Tc + v; v = v * Tc + p[i]; }
+    return M.continue === "linear" ? v + dv * (T - Tc) : v; };
+  /** The civil time scale the measurement carries (the Earth-rotation record: the leap-second staircase and UT1 − TAI every few days): inside it
+   *  TT − UTC = 32.184 + (TAI − UTC) exactly and UT1 = UTC + (UT1 − UTC); outside, the ΔT table and UT1 = the civil time. */
+  const SIDEREAL_DEG_PER_DAY = 36098564736629 / 1e11;   // the Earth's turn against the equinox in a day of UT, degrees (IAU 1982/2006)
+  const TT_MINUS_TAI = 32184 / 1000;                  // seconds: Terrestrial Time − International Atomic Time (by definition)
+  function timeScaleOf(q) {
+    if (q.at) return q;
+    if (!q || !Array.isArray(q.leaps) || !q.ut1tai || !Array.isArray(q.ut1tai.values)) throw new TypeError("ss-tier: measured.timeScale is { leaps, ut1tai: { mjd0, step, values } }");
+    const leaps = q.leaps.map((r) => [finite(r[0], "timeScale.leaps"), finite(r[1], "timeScale.leaps")]), U = q.ut1tai, vals = U.values, n = vals.length - 1;
+    const step = finite(U.step, "timeScale.ut1tai.step"); if (!(step > 0)) throw new RangeError("ss-tier: measured.timeScale.ut1tai.step must be positive");
+    const a = finite(U.mjd0, "timeScale.ut1tai.mjd0"), b = a + step * n;
+    const taiUtc = (mjd) => { let v = null; for (const [m, sec] of leaps) if (mjd >= m) v = sec; return v; };
+    return Object.freeze({ leaps: Object.freeze(leaps), ut1tai: Object.freeze({ mjd0: a, step, values: Object.freeze(vals.slice()) }),
+      at(jd) { const mjd = jd - 2400000.5; if (!(mjd >= a && mjd <= b)) return null; const x = (mjd - a) / step, i = Math.min(n - 1, Math.floor(x)), f = x - i, tu = taiUtc(mjd);
+        return { ttMinusUtc: TT_MINUS_TAI + tu, ut1MinusUtc: vals[i] + (vals[i + 1] - vals[i]) * f + tu }; } });
+  }
   function elementsOf(e) {
-    if (Array.isArray(e) && e.length === LP_BASIS.length) return e;
+    if (Array.isArray(e)) {                                   // already [[a0, n], …] (a measured object passed back in): check, keep frozen
+      if (e.length !== LP_BASIS.length || !e.every((q) => Array.isArray(q) && q.length === 2 && q.every(Number.isFinite))) throw new TypeError(`ss-tier: measured.elements is ${LP_BASIS.length} pairs [a0, n]`);
+      return Object.isFrozen(e) ? e : Object.freeze(e.map((q) => Object.freeze(q.slice())));
+    }
     if (typeof e !== "object" || e === null) throw new TypeError("ss-tier: measured.elements is { name: { a0, n } }");
     return Object.freeze(LP_BASIS.map((nm) => { const q = e[nm]; if (!q) throw new RangeError(`ss-tier: measured.elements lacks ${nm}`); return Object.freeze([finite(q.a0, `elements.${nm}.a0`), finite(q.n, `elements.${nm}.n`)]); }));
   }
@@ -388,7 +435,10 @@
       if (k === "frameRate") { if (x[k] !== undefined && x[k] !== null) out.frameRate = bijaOf(x[k], "measured.frameRate"); continue; }
       if (TERM_KEYS.includes(k)) { const t = termsOf(x[k], MOON_BASIS.length, `measured.${k}`); if (t.length) out[k] = t; continue; }
       if (X_TERM_KEYS.includes(k)) { const t = termsOf(x[k], X_BASIS.length, `measured.${k}`); if (t.length) out[k] = t; continue; }
+      if (LP_TERM_KEYS.includes(k)) { const t = termsOf(x[k], LP_BASIS.length, `measured.${k}`); if (t.length) out[k] = t; continue; }
       if (k === "elements") { if (x[k]) out.elements = elementsOf(x[k]); continue; }
+      if (k === "timeScale") { if (x[k]) out.timeScale = timeScaleOf(x[k]); continue; }
+      if (k === "ayanamshaModel" || k === "obliquity" || k === "rotation") { if (x[k]) out[k] = slowModelOf(x[k], k); continue; }
       if (k === "termHold") { const h = finite(x[k], "measured.termHold"); if (!(h > 0)) throw new RangeError("ss-tier: measured.termHold is a positive number of centuries"); out.termHold = h; continue; }
       if (k === "trueNodeByCrossing") { if (x[k] === true) out.trueNodeByCrossing = true; continue; }
       if (k === "deltaT") { if (x[k]) out.deltaT = deltaTableOf(x[k]); continue; }
@@ -405,14 +455,14 @@
     if (!c) throw new RangeError(`ss-tier: the measurement record has no candidate "${candidate}"`);
     const bodies = c.planetBodies || (record.measured.planets && record.measured.planets.bodies);
     const planets = c.planets && bodies ? Object.fromEntries(Object.entries(bodies).map(([g, b]) => [g, Object.fromEntries(PLANET_FIELDS.filter((k) => b[k] !== undefined && (k !== "form" || PLANET_FORMS.includes(b[k]))).map((k) => [k, b[k]]))])) : undefined;
-    return measuredOf({ ...(c.moonFit ? c.moonFit.amplitudes : {}), ...(c.sunFit ? c.sunFit.amplitudes : {}), ...(c.latFit ? c.latFit.amplitudes : {}), ...(c.nodeFit ? c.nodeFit.amplitudes : {}), ...(c.bija || {}), ...(c.moonTermsFit ? { moonTerms: c.moonTermsFit.terms } : {}), ...Object.fromEntries(X_TERM_KEYS.filter((k) => c.termsFit && c.termsFit[k]).map((k) => [k, c.termsFit[k].terms])), ...(c.ayanamshaFit ? { ayanamshaTerms: c.ayanamshaFit.terms } : {}), ...(c.elements ? { elements: c.elements } : {}), ...(c.secular && c.secular.sun ? { sunSecular: c.secular.sun } : {}), ...(c.secular && c.secular.moon ? { moonSecular: c.secular.moon } : {}), ...(c.deltaT ? { deltaT: c.deltaT } : {}), ...(c.trueNodeByCrossing ? { trueNodeByCrossing: true } : {}), ...(c.termHoldCenturies ? { termHold: c.termHoldCenturies } : {}), ...(planets ? { planets } : {}), ...(c.frameRate ? { frameRate: { epochDeg: c.frameRate.epochDeg || 0, ratePerCentury: c.frameRate.ratePerCentury } } : {}) });
+    return measuredOf({ ...(c.moonFit ? c.moonFit.amplitudes : {}), ...(c.sunFit ? c.sunFit.amplitudes : {}), ...(c.latFit ? c.latFit.amplitudes : {}), ...(c.nodeFit ? c.nodeFit.amplitudes : {}), ...(c.bija || {}), ...(c.moonTermsFit ? { moonTerms: c.moonTermsFit.terms } : {}), ...Object.fromEntries([...X_TERM_KEYS, ...LP_TERM_KEYS].filter((k) => c.termsFit && c.termsFit[k]).map((k) => [k, c.termsFit[k].terms])), ...(c.ayanamshaFit ? { ayanamshaTerms: c.ayanamshaFit.terms } : {}), ...(c.elements ? { elements: c.elements } : {}), ...(c.secular && c.secular.sun ? { sunSecular: c.secular.sun } : {}), ...(c.secular && c.secular.moon ? { moonSecular: c.secular.moon } : {}), ...(c.deltaT ? { deltaT: c.deltaT } : {}), ...(c.trueNodeByCrossing ? { trueNodeByCrossing: true } : {}), ...(c.ayanamshaModel ? { ayanamshaModel: c.ayanamshaModel } : {}), ...(c.obliquity ? { obliquity: c.obliquity } : {}), ...(c.rotation ? { rotation: c.rotation } : {}), ...(c.timeScale ? { timeScale: c.timeScale } : {}), ...(c.termHoldCenturies ? { termHold: c.termHoldCenturies } : {}), ...(planets ? { planets } : {}), ...(c.frameRate ? { frameRate: { epochDeg: c.frameRate.epochDeg || 0, ratePerCentury: c.frameRate.ratePerCentury } } : {}) });
   }
   let measuredLoaded = null;
   /** Give the tier the measurement record (corpus/research/parampara-apply.json, or an object carrying its `measured` block): the
    *  browser's way; parampara-record.js carries the block and calls this. Node reads the file. */
   function useMeasured(record) {
     if (!record || !record.measured || !record.measured.candidates) throw new TypeError("ss-tier: useMeasured takes corpus/research/parampara-apply.json (or an object with its `measured` block)");
-    measuredLoaded = record; tiers.clear();
+    measuredLoaded = record; tiers.clear(); byObject = new WeakMap();
     return record;
   }
   function measuredRecord() {
@@ -471,11 +521,23 @@
       if (bija.terms && bija.terms.length) helio = mod(helio + termSum(bija.terms, Lof(), termTOf(hold, T)), 360);   // the measured terms on the heliocentric place: arguments from the means of all six bodies
       // the measured series on the śīghra epicycle's size (the ratio of the two distances, planet's and Earth's, beyond the radial terms)
       const ratio = bija.ratioTerms && bija.ratioTerms.length ? 1 + termSum(bija.ratioTerms, Lof(), termTOf(hold, T)) : 1;
-      const rfac = 1 + rd[0] * cosD(nu) + rd[1] * cosD(2 * nu), SP = sighraPair(rfac * sunRadial * ratio);
-      const sg = p.inner ? G.sighra(mod(helio - centre, 360), SP) : G.sighra(mod(centre - helio, 360), SP), longitude = mod((p.inner ? centre : helio) + sg.degrees, 360);
+      const rfac = 1 + rd[0] * cosD(nu) + rd[1] * cosD(2 * nu);
+      const node = shiftBy(m.node, bija.node, T), argument = mod(helio - node, 360);
+      // the planet off the ecliptic (its heliocentric latitude): the longitude is the projection on the ecliptic, so the planet's orbit enters
+      // at r·cos β — the epicycle against the deferent grows by 1/cos β for the outer three (their orbit is the deferent) and shrinks by cos β
+      // for Mercury and Venus (their orbit is the epicycle) [geometry; bija.inPlane — measured 2026-10-16: no net gain over the ratio series, so the
+      // record does not set it]
+      const sinBeta = sinD(argument) * p.lat * (1 + (bija.latScale || 0)) / S.R, cosBeta = Math.sqrt(1 - sinBeta * sinBeta);
+      const SP = sighraPair(rfac * sunRadial * ratio * (bija.inPlane ? (p.inner ? cosBeta : 1 / cosBeta) : 1));
+      const sg = p.inner ? G.sighra(mod(helio - centre, 360), SP) : G.sighra(mod(centre - helio, 360), SP);
+      // the Earth is not at the centre of the Earth–Moon pair: it circles their common centre opposite the Moon (the Moon's mass ÷ both,
+      // × the Moon's distance). The part across the Sun's line is already in the tier's true Sun (its monthly term on D); the part along
+      // it — the offset × cos D — moves the Earth toward or away from the Sun, and every planet is seen displaced by it ÷ its distance
+      // (the karṇa) [measured: moonPull, the offset in the śīghra's unit, degrees]; the paramparā places the observer at the pair's centre
+      const geo0 = (p.inner ? centre : helio) + sg.degrees;
+      const longitude = mod(geo0 + (bija.moonPull && sun && sun.moon !== undefined ? bija.moonPull * cosD(sun.moon - sun.lambda) * sinD(sun.lambda - geo0) * S.R / sg.karna : 0), 360);
       // the latitude: the text's 2.56-2.57 form on the heliocentric argument (helio − node) for every graha, the node with its bīja, the text's
       // greatest latitude scaled, × the planet's distance, ÷ the śīghra karṇa (the geocentric distance), + a second harmonic [measured]
-      const node = shiftBy(m.node, bija.node, T), argument = mod(helio - node, 360);
       const latitude = S.jya(argument) * p.lat * (1 + (bija.latScale || 0)) * rfac / sg.karna + (bija.lat2 || 0) * 60 * sinD(2 * argument);
       return { longitude, latitude, mandaTrue: helio, steps: [helio, longitude], equations: { manda: eq, sighra: sg }, sighraKendra: sg.kendra, karna: sg.karna, node, latitudeArgument: argument, measuredMeans: m, form: "nilakantha" };
     }
@@ -494,7 +556,7 @@
   function shiftedMeans(m, measured, t) {
     if (!measured || (!BIJA_KEYS.some((k) => measured[k]) && !measured.frameRate && !measured.sunSecular && !measured.moonSecular)) return m;
     const T = centuriesOf(t), d = frameShiftOf(measured, t), r = d ? (v) => mod(v + d, 360) : (v) => v;   // no-op without a frame rate: bit-identical to before
-    const jd = Number(t) + KALI_JD0 - LANKA_OFFSET, ds = measured.sunSecular ? chebAt(measured.sunSecular, jd) : 0, dm = measured.moonSecular ? chebAt(measured.moonSecular, jd) : 0;   // the own series' slow parts
+    const jd = Number(t) + KALI_JD0 - LANKA_OFFSET, ds = measured.sunSecular ? chebAt(measured.sunSecular, jd) : 0, dm = measured.moonSecular ? chebAt(measured.moonSecular, jd, 2) : 0;   // the own series' slow parts
     return { ...m, sun: r(shiftBy(m.sun + ds, measured.sunMean, T)), sunApogee: r(shiftBy(m.sunApogee, measured.sunApogee, T)), moon: r(shiftBy(m.moon + dm, measured.moonMean, T)), moonApogee: r(shiftBy(m.moonApogee, measured.moonApogee, T)), node: r(shiftBy(m.node, measured.node, T)) };
   }
   // ── ΔT (2026-10-16, what the paramparā missed: the Earth's day lengthens): the measured forms run in uniform (dynamical) time,
@@ -502,9 +564,10 @@
   //    (measured.deltaT = { fromYear, stepYears, seconds[] }), read here by linear interpolation and held at the table's ends, so the
   //    deep-time calendars stay continuous. The bare tiers keep the civil day. useDynamicalTime(fn) may override it (fn: jdUT → seconds).
   let deltaTFn = null;
-  function useDynamicalTime(fn) { if (fn !== null && typeof fn !== "function") throw new TypeError("ss-tier: useDynamicalTime takes (jdUT) → seconds, or null"); deltaTFn = fn; tiers.clear(); }
+  function useDynamicalTime(fn) { if (fn !== null && typeof fn !== "function") throw new TypeError("ss-tier: useDynamicalTime takes (jdUT) → seconds, or null"); deltaTFn = fn; tiers.clear(); byObject = new WeakMap(); }
   function deltaTableOf(q) {
     if (!q || !Array.isArray(q.seconds) || q.seconds.length < 2) throw new TypeError("ss-tier: measured.deltaT is { fromYear, stepYears, seconds[] }");
+    if (!(finite(q.stepYears, "deltaT.stepYears") > 0)) throw new RangeError("ss-tier: measured.deltaT.stepYears must be positive");
     return Object.freeze({ fromYear: finite(q.fromYear, "deltaT.fromYear"), stepYears: finite(q.stepYears, "deltaT.stepYears"), seconds: Object.freeze(q.seconds.map((x, i) => finite(x, `deltaT.seconds[${i}]`))) });
   }
   /** ΔT in seconds at jd (UT) from a table { fromYear, stepYears, seconds }: linear between its years, held at its ends. */
@@ -513,7 +576,7 @@
     if (x <= 0) return tab.seconds[0]; if (x >= n) return tab.seconds[n];
     const i = Math.floor(x), f = x - i; return tab.seconds[i] + (tab.seconds[i + 1] - tab.seconds[i]) * f;
   }
-  const deltaTSecondsAt = (measured, jd) => (deltaTFn ? deltaTFn(jd) : deltaTFromTable(measured.deltaT, jd));
+  const deltaTSecondsAt = (measured, jd) => { if (deltaTFn) return deltaTFn(jd); const q = measured.timeScale && measured.timeScale.at(jd); return q ? q.ttMinusUtc : deltaTFromTable(measured.deltaT, jd); };
   /** The measured tier's time: the civil day count t → t + ΔT (dynamical), when the record says so. */
   const dynOf = (measured, t) => (measured && measured.deltaT ? t + deltaTSecondsAt(measured, Number(t) + KALI_JD0 - LANKA_OFFSET) / 86400 : t);
   function placesOf(meanFn, measured = null) {
@@ -544,8 +607,11 @@
       }
       let X = null;                                                                    // the wide basis, built only when a term asks for it
       const xOf = (F) => { if (!X) { const a = G.meanPlaces(t); X = [m.moon - m.sun, m.moon - m.moonApogee, m.sun - m.sunApogee, 0, a.mercury.sighrocca, a.venus.sighrocca, a.sun, a.mars.mean, a.jupiter.mean, a.saturn.mean]; } X[3] = F; return X; };
-      const Tb = measured && (measured.sunTerms || measured.moonTermsX || measured.moonLatTerms || measured.nodeTermsX) ? termTOf(measured.termHold, centuriesOf(t)) : 0;
+      const Tb = measured && (measured.sunTerms || measured.moonTermsX || measured.moonLatTerms || measured.nodeTermsX || measured.sunTermsLP || measured.moonTermsLP) ? termTOf(measured.termHold, centuriesOf(t)) : 0;
+      let LPx = null;                                                                   // the own series' elements at the dynamical instant
+      const lpX = () => { if (!LPx) { if (!measured.elements) throw new Error("ss-tier: the Sun's and the Moon's element terms need the record's elements"); const tE = Number(t) + KALI_JD0 - LANKA_OFFSET - 2451545; LPx = measured.elements.map((q) => q[0] + q[1] * tE); } return LPx; };
       if (measured && measured.sunTerms) { const dS = termSum(measured.sunTerms, xOf(moon - m.node), Tb); sun = mod(sun + dS, 360); forms.sunTerms = dS; }
+      if (measured && measured.sunTermsLP) { const dS = termSum(measured.sunTermsLP, lpX(), Tb); sun = mod(sun + dS, 360); forms.sunTermsLP = dS; }
       let moonLatitude = S.jya(moon - m.node) * S.MOON_MAX_LATITUDE_ARCMIN / S.R / 60;   // 2.57, degrees
       let rahuTrue = m.node;
       if (measured) {
@@ -553,6 +619,7 @@
         const F0 = moon - m.node;
         if (measured.moonTerms) { const dT = termSum(measured.moonTerms, [D, g, gp, F0]); moon = mod(moon + dT, 360); forms.moonTerms = dT; }
         if (measured.moonTermsX) { const dX = termSum(measured.moonTermsX, xOf(F0), Tb); moon = mod(moon + dX, 360); forms.moonTermsX = dX; }
+        if (measured.moonTermsLP) { const dL = termSum(measured.moonTermsLP, lpX(), Tb); moon = mod(moon + dL, 360); forms.moonTermsLP = dL; }
         const F = moon - m.node;
         moonLatitude = S.jya(moon - m.node) * S.MOON_MAX_LATITUDE_ARCMIN / S.R / 60 * (1 + (measured.moonLatScale || 0)) + (measured.moonLat2DmF || 0) * sinD(2 * D - F) + (measured.moonLatGpF || 0) * sinD(g + F) + (measured.moonLatGmF || 0) * sinD(g - F)
           + (measured.moonLat2DpF || 0) * sinD(2 * D + F) + (measured.moonLat2DmGmF || 0) * sinD(2 * D - g - F) + (measured.moonLat2DmGpF || 0) * sinD(2 * D - g + F)
@@ -566,24 +633,38 @@
 
   // ── one tier: the modules bound to its places ────────────────────────────────────────────────────────
   const tiers = new Map();
+  let byObject = new WeakMap();                                                   // an explicit measured object → its tier (identity)
   function tierOf(name, measuredOpt) {
     const s = resolveSamskara(name);
     const corr = correction(s);                                              // first: a missing module is named before the measurement record is asked for
     const isDefault = measuredOpt === undefined && s !== null && recordOffers(s);   // measured:false = the bare paramparā tier
     const given = isDefault ? null : measuredOf(measuredOpt);
     if (given && s === null) throw new RangeError("ss-tier: the measured forms are an option of the paramparā tiers ('parameshvara', 'kerala'), not of the plain text");
+    if (given && typeof measuredOpt === "object" && byObject.has(measuredOpt) && byObject.get(measuredOpt).samskara === s) return byObject.get(measuredOpt);   // the same measured object again: no re-stringify
     const key = isDefault ? s : given ? `${s}+measured:${JSON.stringify(given)}` : s === null ? "ss" : `${s}+plain`;
-    if (tiers.has(key)) return tiers.get(key);
+    if (tiers.has(key)) { const T0 = tiers.get(key); if (given && typeof measuredOpt === "object") byObject.set(measuredOpt, T0); return T0; }
     const meas = isDefault ? defaultMeasured(s) : given;
     const places = corr ? placesOf(corr.mean, meas) : S.sphutaAtDays;
+    const modelAt = (Mo, t) => { const T = centuriesOf(t), m = corr.mean(t); return polyAt(Mo, T) + termSum(Mo.terms, [m.node, m.sun, m.moon], termTOf(Mo.hold, T)); };
     const nut = (t) => { const m = corr.mean(t); return termSum(meas.ayanamshaTerms, [m.node, m.sun, m.moon], termTOf(meas.termHold, centuriesOf(t))); };   // the measured nutation (sāyana frame only)
-    const ayanamsha = !corr ? textAyanamsha : meas && meas.ayanamshaTerms ? (t) => corr.ayanamshaAt(t) - frameShiftOf(meas, t) + nut(t)   // the measured frame off, the measured nutation on
+    const ayanamsha = !corr ? textAyanamsha : meas && meas.ayanamshaModel ? (t) => modelAt(meas.ayanamshaModel, t)   // the measured ayanāṃśa: the own series' precession and nutation
+      : meas && meas.ayanamshaTerms ? (t) => corr.ayanamshaAt(t) - frameShiftOf(meas, t) + nut(t)   // the measured frame off, the measured nutation on
       : meas && meas.frameRate ? (t) => corr.ayanamshaAt(t) - frameShiftOf(meas, t) : corr.ayanamshaAt;
-    const cal = corr ? P.withPlaces(places, meas ? `${corr.calendarName}${isDefault ? " + the joint measurement" : " + measured forms"}` : corr.calendarName, ayanamsha) : P;
-    const T = { samskara: s, correction: corr, measured: meas, measuredDefault: isDefault, places, ayanamsha, calendar: cal, months: [], years: [],
+    const epsilon = corr && meas && meas.obliquity ? (t) => modelAt(meas.obliquity, t) : undefined;   // the measured true obliquity (sunrise, lagna, madhya-lagna)
+    // the measured rotation: the meridian is the text's (the tier's own mean Sun + its ayanāṃśa + the hour − 180°, SS 3.42 with 2.61-2.63)
+    // corrected by the measured difference to the own series' apparent sidereal time (IAU 2006 GAST + the Laṅkā meridian) — the equation of
+    // the equinoxes, the mean Sun's right ascension, ΔT's share — held at its window's edge beyond, so in deep time the meridian stays on the
+    // tier's own Sun; UT1 − UTC added exactly from the time scale (the Earth's measured rotation, 1973 on)
+    const sunRate = corr ? mod(corr.mean(1).sun - corr.mean(0).sun + 180, 360) - 180 : 0;   // the mean Sun's motion, degrees a day: its place at the civil instant (UT)
+    const ramc = corr && meas && meas.rotation ? (t, site) => { const jd = Number(t) + KALI_JD0 - LANKA_OFFSET, q = meas.timeScale && meas.timeScale.at(jd), p = places(t);
+      const td = dynOf(meas, t), slow = meas.sunSecular ? chebAt(meas.sunSecular, td + KALI_JD0 - LANKA_OFFSET) : 0;   // the mean Sun at UT, without the own series' slow part
+      return mod(p.mean.sun - slow - sunRate * (td - Number(t)) + ayanamsha(t) + 360 * mod(Number(t) + site.deshantara / 360, 1) - 180 + modelAt(meas.rotation, t) + (q ? q.ut1MinusUtc * SIDEREAL_DEG_PER_DAY / 86400 : 0), 360); } : undefined;
+    const cal = corr ? P.withPlaces(places, meas ? `${corr.calendarName}${isDefault ? " + the joint measurement" : " + measured forms"}` : corr.calendarName, ayanamsha, epsilon, ramc) : P;
+    const T = { samskara: s, correction: corr, measured: meas, measuredDefault: isDefault, places, ayanamsha, epsilon, calendar: cal, months: [], years: [],
       dasha: corr ? DA.withPanchanga(cal) : DA, muhurta: corr ? MU.withPanchanga(cal) : MU, utsava: corr ? UT.withPanchanga(cal) : UT,
       model: null, last: { t: NaN, g: null } };
-    tiers.set(key, T);
+    tiers.set(key, T); if (given && typeof measuredOpt === "object") byObject.set(measuredOpt, T);
+    if (tiers.size > 64) { const first = tiers.keys().next().value; if (first !== key && !SAMSKARAS.includes(first)) tiers.delete(first); }   // explicit measured objects: bounded
     return T;
   }
   const optsOf = (opts) => (opts && typeof opts === "object" ? opts : {});
@@ -617,7 +698,7 @@
   function planetsAt(jd0, t0, p, measured) {
     const dt = measured && measured.deltaT ? deltaTSecondsAt(measured, jd0) / 86400 : 0, jd = jd0 + dt, t = t0 + dt;   // dynamical time (the record's ΔT)
     const fd = frameShiftOf(measured, t), means = fd ? rotateMeans(G.meanPlaces(t), fd) : G.meanPlaces(t);
-    const planets = measured && measured.planets ? Object.fromEntries(Object.entries(PLANET_EN).map(([g, en]) => [en, Object.assign({ name: en, days: t, bija: g }, measured.planets[g] ? planetWithBija(en, means[en], measured.planets[g], jd, { lambda: p.sun, anomaly: p.mean.sun - p.mean.sunApogee }, measured.elements, measured.termHold) : G.fourSteps(en, means[en]))])) : G.truePlaces(t);
+    const planets = measured && measured.planets ? Object.fromEntries(Object.entries(PLANET_EN).map(([g, en]) => [en, Object.assign({ name: en, days: t, bija: g }, measured.planets[g] ? planetWithBija(en, means[en], measured.planets[g], jd, { lambda: p.sun, anomaly: p.mean.sun - p.mean.sunApogee, moon: p.moon }, measured.elements, measured.termHold) : G.fourSteps(en, means[en]))])) : G.truePlaces(t);
     if (fd && !(measured && measured.planets)) for (const en of Object.keys(planets)) planets[en] = { ...planets[en], longitude: mod(planets[en].longitude + fd, 360) };   // the text's planets in the rotated frame
     return { planets, means };
   }
@@ -639,7 +720,8 @@
     };
     const b = cross(-1), a = cross(+1); if (!b || !a) return null;
     for (const q of [b, a]) if (!C.some((c) => Math.abs(c.t - q.t) < 1e-6)) C.push(q);
-    C.sort((x, y) => x.t - y.t); if (C.length > 64) C.splice(0, C.length - 64);
+    if (C.length > 64) { C.sort((x, y) => Math.abs(x.t - t) - Math.abs(y.t - t)); C.length = 64; }   // keep the crossings nearest this query
+    C.sort((x, y) => x.t - y.t);
     return nodeBetween(b, a, t);
   }
   const nodeBetween = (b, a, t) => { const dn = wrap(a.node - b.node), f = a.t === b.t ? 0 : (t - b.t) / (a.t - b.t); return mod(b.node + dn * f, 360); };
@@ -657,12 +739,19 @@
    *  [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]; the record's 0.9′ a year for the Kerala tier. */
   function ayanamshaRateArcsecPerYear(jd, opts) {
     const T = T_(opts), t = daysOfJd(jd);
+    if (T.measured && T.measured.ayanamshaModel) {
+      const M = T.measured.ayanamshaModel, Tc = Math.max(-M.hold, Math.min(M.hold, centuriesOf(t))), p = M.poly;
+      let dv = 0; for (let i = p.length - 1; i >= 1; i--) dv = dv * Tc + i * p[i];
+      return dv * 36;
+    }
     const fr = T.measured && T.measured.frameRate, held = Math.abs(centuriesOf(t)) >= BIJA_SPAN_CENTURIES;
     const frameArcsec = fr && !held ? fr.ratePerCentury * 3600 / 100 : 0;              // the measured frame rate, ″ a Julian year
     return T.correction ? T.correction.ayanamshaRateArcsecPerYear(t) - frameArcsec : librationRate(textAyanamsha)(t);
   }
   /** The rule the tier's ayanāṃśa follows, in words (for the pages' labels). */
-  const ayanamshaRule = (opts) => { const T = T_(opts); const FR = T.correction && T.measured && T.measured.frameRate; if (FR) return `${T.correction.ayanamshaRule}; less the measured nirayaṇa frame (${FR.epochDeg.toFixed(4)}° at J2000 + ${(FR.ratePerCentury * 36).toFixed(3)}″ a year; a rotation: sāyana places unchanged; held beyond ±5 centuries)`; return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
+  const ayanamshaRule = (opts) => { const T = T_(opts); const AM = T.correction && T.measured && T.measured.ayanamshaModel;
+    if (AM) return `measured from the own series (its Citrā-pakṣa precession and nutation): ${AM.poly[0].toFixed(4)}° at J2000 + ${(AM.poly[1] * 36).toFixed(3)}″ a year${AM.poly[2] ? `, ${(AM.poly[2] * 3600).toFixed(3)}″ per century²` : ""} within ±${AM.hold} centuries, continued along its rate beyond, + ${AM.terms.length} nutation terms; the bare tier keeps ${T.correction.ayanamshaRule}`;
+    const FR = T.correction && T.measured && T.measured.frameRate; if (FR) return `${T.correction.ayanamshaRule}; less the measured nirayaṇa frame (${FR.epochDeg.toFixed(4)}° at J2000 + ${(FR.ratePerCentury * 36).toFixed(3)}″ a year; a rotation: sāyana places unchanged; held beyond ±5 centuries)`; return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
 
   // ── the limbs, the day, the lagna ──────────────────────────────────────────────────────────────────────
   /** Panchanga.limbsAt at jd (tithi 1-30, nakṣatra 1-27, pada, yoga 1-27, karaṇa 1-60) with the text's names (IAST). */
@@ -855,12 +944,12 @@
   /** The labels a page shows for a text tier. */
   function label(opts) {
     const T = T_(opts);
-    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATES[T.samskara]}, the tier's default)` : ""} (amplitudes fitted against the sky, never typed)` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault }
+    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATES[T.samskara]}, the tier's default: every mean, form, term, the ayanāṃśa, obliquity, rotation and clock measured against the own series, so its places are the other paramparā default's to 10⁻⁶″ — the paramparā's own numbers stand in the bare tier, { measured: false })` : ""} (fitted against the own series, never typed)` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault }
       : { id: "ss", label: "Sūrya-Siddhānta", labelSa: "सूर्य-सिद्धान्त", caption: "the text exactly as it stands" };
   }
 
   return Object.freeze({
-    MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY, MEASURED_KEYS, AMPLITUDE_KEYS, BIJA_KEYS, TERM_KEYS, MOON_BASIS, PLANET_BASIS, DEFAULT_CANDIDATE, DEFAULT_CANDIDATES, X_TERM_KEYS, X_BASIS, A_BASIS, LP_BASIS, BIJA_SPAN_CENTURIES, useDynamicalTime, deltaTFromTable, trueNodeAt: (t, opts) => crossingNode(T_(opts), t), crossingNodeOf: (places, t, store = { crossings: [] }) => crossingNode({ places, crossings: store.crossings }, t), measuredOf, measuredFromRecord, planetWithBija, planetsAt, frameShiftOf, placesOf, centuriesOf, useMeasured, measuredRecord,
+    MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY, MEASURED_KEYS, AMPLITUDE_KEYS, BIJA_KEYS, TERM_KEYS, MOON_BASIS, PLANET_BASIS, DEFAULT_CANDIDATE, DEFAULT_CANDIDATES, X_TERM_KEYS, LP_TERM_KEYS, X_BASIS, A_BASIS, LP_BASIS, BIJA_SPAN_CENTURIES, useDynamicalTime, deltaTFromTable, timeScaleOf, trueNodeAt: (t, opts) => crossingNode(T_(opts), t), crossingNodeOf: (places, t, store = { crossings: [] }) => crossingNode({ places, crossings: store.crossings }, t), measuredOf, measuredFromRecord, planetWithBija, planetsAt, frameShiftOf, placesOf, centuriesOf, useMeasured, measuredRecord,
     daysOfJd, jdOfDays, spandasOfJd, meanAtDays, siteOf, useParampara, correction, label,
     calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), ayanamshaAt: (t, opts) => T_(opts).ayanamsha(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
     model: (opts) => { const T = T_(opts); if (!T.correction) return null; const SK = samskaraModule ? samskaraModule() : null; if (!SK) throw new Error("ss-tier: the model needs samskara.js loaded"); return modelOf(T, SK); },

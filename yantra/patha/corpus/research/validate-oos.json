@@ -1,25 +1,25 @@
 {
- "frame": "arcminutes; Sun/Moon/Rāhu tropical (each tier its own ayanāṃśa), planets sidereal, Moon latitude; candidate minus the dṛk tier",
- "fitGrid": "JD 2401141.5 + 97 d × 1039 (1862-2138); the dṛk tier serves 1850-2150",
+ "frame": "arcminutes; Sun/Moon/Rāhu tropical (each tier its own ayanāṃśa), planets sidereal, Moon latitude; candidate minus the own series (the dṛk tier inside 1850-2150, its measurement rows beyond)",
+ "fitGrid": "a golden-ratio grid over 1820-2180 (node scripts/text-tier-measure.cjs --tier kerala --n 16000 --write); the dṛk tier serves 1850-2150",
  "holdoutInterleaved": {
-  "grid": "JD 2401190 + 97 d × 1038 (1862-2138), midway between the fit samples",
+  "grid": "JD 2401190 + 97 d × 1038 (1862-2138): instants the fit never used, inside its window",
   "sun": {
    "n": 1038,
    "mean": -0.001,
-   "rms": 0.012,
-   "max": 0.04
+   "rms": 0.008,
+   "max": 0.02
   },
   "moon": {
    "n": 1038,
    "mean": 0,
-   "rms": 0.005,
+   "rms": 0.006,
    "max": 0.02
   },
   "el": {
    "n": 1038,
    "mean": 0.001,
-   "rms": 0.013,
-   "max": 0.04
+   "rms": 0.01,
+   "max": 0.03
   },
   "rahu": {
    "n": 1038,
@@ -30,31 +30,31 @@
   "mangala": {
    "n": 1038,
    "mean": 0.002,
-   "rms": 0.055,
-   "max": 0.19
+   "rms": 0.026,
+   "max": 0.08
   },
   "budha": {
    "n": 1038,
    "mean": -0.001,
-   "rms": 0.024,
-   "max": 0.1
+   "rms": 0.011,
+   "max": 0.04
   },
   "guru": {
    "n": 1038,
    "mean": 0.001,
-   "rms": 0.019,
-   "max": 0.06
+   "rms": 0.014,
+   "max": 0.05
   },
   "shukra": {
    "n": 1038,
-   "mean": 0.002,
-   "rms": 0.057,
-   "max": 0.23
+   "mean": 0,
+   "rms": 0.008,
+   "max": 0.05
   },
   "shani": {
    "n": 1038,
    "mean": 0,
-   "rms": 0.011,
+   "rms": 0.009,
    "max": 0.07
   },
   "moonLat": {
@@ -65,129 +65,129 @@
   }
  },
  "holdoutBefore": {
-  "grid": "1850-1862 every 7 d (outside the fit span)",
+  "grid": "1806-1820 every 7 d (before the fit window, never fitted; the own series' measurement rows)",
   "sun": {
-   "n": 626,
-   "mean": 0.012,
-   "rms": 0.016,
-   "max": 0.04
+   "n": 730,
+   "mean": -0.014,
+   "rms": 0.024,
+   "max": 0.07
   },
   "moon": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.006,
-   "max": 0.02
+   "n": 730,
+   "mean": 0.019,
+   "rms": 0.077,
+   "max": 0.23
   },
   "el": {
-   "n": 626,
-   "mean": -0.012,
-   "rms": 0.017,
-   "max": 0.04
+   "n": 730,
+   "mean": 0.033,
+   "rms": 0.085,
+   "max": 0.28
   },
   "rahu": {
-   "n": 626,
+   "n": 730,
    "mean": 0,
    "rms": 0.001,
    "max": 0
   },
   "mangala": {
-   "n": 626,
-   "mean": -0.005,
-   "rms": 0.044,
-   "max": 0.16
+   "n": 730,
+   "mean": 0.028,
+   "rms": 0.091,
+   "max": 0.42
   },
   "budha": {
-   "n": 626,
-   "mean": 0.012,
-   "rms": 0.025,
-   "max": 0.09
-  },
-  "guru": {
-   "n": 626,
-   "mean": -0.01,
-   "rms": 0.019,
-   "max": 0.05
-  },
-  "shukra": {
-   "n": 626,
-   "mean": 0.005,
-   "rms": 0.037,
+   "n": 730,
+   "mean": -0.015,
+   "rms": 0.034,
    "max": 0.15
   },
+  "guru": {
+   "n": 730,
+   "mean": 1.602,
+   "rms": 2.06,
+   "max": 4.29
+  },
+  "shukra": {
+   "n": 730,
+   "mean": -0.009,
+   "rms": 0.023,
+   "max": 0.11
+  },
   "shani": {
-   "n": 626,
+   "n": 730,
+   "mean": -0.838,
+   "rms": 3.178,
+   "max": 8.99
+  },
+  "moonLat": {
+   "n": 730,
    "mean": 0,
    "rms": 0.01,
    "max": 0.03
-  },
-  "moonLat": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.005,
-   "max": 0.02
   }
  },
  "holdoutAfter": {
-  "grid": "2138-2150 every 7 d (outside the fit span)",
+  "grid": "2180-2194 every 7 d (after the fit window, never fitted; the own series' measurement rows)",
   "sun": {
-   "n": 626,
-   "mean": -0.002,
-   "rms": 0.011,
-   "max": 0.03
+   "n": 730,
+   "mean": 0.021,
+   "rms": 0.027,
+   "max": 0.06
   },
   "moon": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.006,
-   "max": 0.02
+   "n": 730,
+   "mean": 0.026,
+   "rms": 0.062,
+   "max": 0.21
   },
   "el": {
-   "n": 626,
-   "mean": 0.002,
-   "rms": 0.012,
-   "max": 0.04
+   "n": 730,
+   "mean": 0.005,
+   "rms": 0.059,
+   "max": 0.18
   },
   "rahu": {
-   "n": 626,
+   "n": 730,
    "mean": 0,
    "rms": 0.001,
    "max": 0
   },
   "mangala": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.047,
-   "max": 0.15
+   "n": 730,
+   "mean": 0.241,
+   "rms": 0.428,
+   "max": 2.5
   },
   "budha": {
-   "n": 626,
-   "mean": -0.001,
-   "rms": 0.021,
-   "max": 0.08
+   "n": 730,
+   "mean": 0.022,
+   "rms": 0.037,
+   "max": 0.12
   },
   "guru": {
-   "n": 626,
-   "mean": 0.001,
-   "rms": 0.015,
-   "max": 0.05
+   "n": 730,
+   "mean": -2.237,
+   "rms": 2.887,
+   "max": 6
   },
   "shukra": {
-   "n": 626,
-   "mean": 0.002,
-   "rms": 0.038,
-   "max": 0.14
+   "n": 730,
+   "mean": 0.004,
+   "rms": 0.041,
+   "max": 0.23
   },
   "shani": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.009,
-   "max": 0.02
+   "n": 730,
+   "mean": 0.71,
+   "rms": 1.34,
+   "max": 3.2
   },
   "moonLat": {
-   "n": 626,
-   "mean": 0,
-   "rms": 0.006,
-   "max": 0.02
+   "n": 730,
+   "mean": -0.001,
+   "rms": 0.012,
+   "max": 0.03
   }
  },
  "plainTierOnHoldout": {
@@ -220,11 +220,11 @@
    "n": 1038,
    "mean": -101.16,
    "rms": 138.479,
-   "max": 717.36
+   "max": 717.35
   },
   "budha": {
    "n": 1038,
-   "mean": -19.837,
+   "mean": -19.838,
    "rms": 161.412,
    "max": 513.46
   },
@@ -238,7 +238,7 @@
    "n": 1038,
    "mean": -20.177,
    "rms": 390.277,
-   "max": 1627.6
+   "max": 1627.61
   },
   "shani": {
    "n": 1038,
@@ -255,54 +255,54 @@
  },
  "tithiEnds": [
   {
-   "label": "2026 (inside the fit span)",
+   "label": "2026 (inside the fit window, instants the fit never used)",
    "tithiEndsFound": 359,
    "matched": 359,
    "keralaDefaultMinusDrikMinutes": {
     "n": 359,
-    "mean": 0.016,
-    "rms": 0.021,
-    "max": 0.06
+    "mean": 0.018,
+    "rms": 0.024,
+    "max": 0.05
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 359,
-    "mean": 35.399,
+    "mean": 35.397,
     "rms": 158.7,
     "max": 377.61
    }
   },
   {
-   "label": "1850 (before it)",
+   "label": "1810 (before the fit window)",
    "tithiEndsFound": 359,
    "matched": 359,
    "keralaDefaultMinusDrikMinutes": {
     "n": 359,
-    "mean": 0.026,
-    "rms": 0.034,
-    "max": 0.07
+    "mean": -0.076,
+    "rms": 0.194,
+    "max": 0.43
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 359,
-    "mean": 27.279,
-    "rms": 154.624,
-    "max": 363
+    "mean": 20.392,
+    "rms": 156.584,
+    "max": 353.8
    }
   },
   {
-   "label": "2138 (after it)",
+   "label": "2185 (after it)",
    "tithiEndsFound": 358,
    "matched": 358,
    "keralaDefaultMinusDrikMinutes": {
     "n": 358,
-    "mean": -0.006,
-    "rms": 0.018,
-    "max": 0.04
+    "mean": 0.005,
+    "rms": 0.086,
+    "max": 0.19
    },
    "plainParamparaMinusDrikMinutes": {
     "n": 358,
-    "mean": 33.844,
-    "rms": 161.487,
-    "max": 378.61
+    "mean": 39.264,
+    "rms": 172.317,
+    "max": 389.06
    }
   }
  ],
@@ -310,26 +310,25 @@
   "span": "2415020.5-2488069.5 at Ujjain",
   "lunar": {
    "drikUmbral": 288,
-   "keralaListed": 293,
-   "matched": 283,
+   "keralaListed": 294,
+   "matched": 284,
    "keralaMinusDrikMiddleMinutes": {
-    "n": 283,
-    "mean": -0.18,
-    "rms": 6,
-    "max": 11.01
+    "n": 284,
+    "mean": -0.005,
+    "rms": 0.041,
+    "max": 0.13
    },
    "magnitudeDifference": {
-    "n": 283,
-    "mean": -0.015,
+    "n": 284,
+    "mean": -0.011,
     "rms": 0.061,
-    "max": 0.12
+    "max": 0.13
    },
    "unmatchedDrikMiddles": [
-    2426257.296404354,
-    2427468.196068219,
-    2432340.3022200647,
-    2434053.52732681,
-    2440638.854231509
+    2426257.2964129383,
+    2432340.302224733,
+    2434053.5273222574,
+    2440638.8542314097
    ]
   },
   "solar": {
@@ -338,31 +337,31 @@
    "matched": 47,
    "keralaMinusDrikMiddleMinutes": {
     "n": 47,
-    "mean": -0.702,
-    "rms": 18.841,
-    "max": 51.56
+    "mean": -0.701,
+    "rms": 18.842,
+    "max": 51.55
    },
    "drikSeenNotInKerala": [
-    2416053.861374905,
-    2419331.605796742,
-    2423318.6330883536,
-    2425562.955174375,
-    2425740.757662737,
-    2428338.6696487847,
-    2432680.54820373,
-    2437345.8816688643,
-    2442898.0140332086,
-    2444816.5828640666,
-    2445318.946931558,
-    2447061.5550191784,
-    2447238.5372349573,
-    2451047.5132374973,
-    2454679.9869825896,
-    2455211.8343008687,
-    2459878.005561423,
-    2462653.743030382,
-    2466640.0643547648,
-    2466994.5499370573
+    2416053.8613830116,
+    2419331.6057998287,
+    2423318.6330787586,
+    2425562.955179345,
+    2425740.7576599545,
+    2428338.6696538203,
+    2432680.548204261,
+    2437345.881676246,
+    2442898.0140315485,
+    2444816.582858773,
+    2445318.9469261062,
+    2447061.5550257424,
+    2447238.53723757,
+    2451047.5132299797,
+    2454679.986992822,
+    2455211.8343078997,
+    2459878.005570768,
+    2462653.743017192,
+    2466640.0643490157,
+    2466994.5499250144
    ]
   },
   "note": "the Kerala tier's lunar magnitude is the text's shadow (SS 4.4-4.11) on the measured places — the shadow itself is not measured; the solar list is the text's site rule (6.13, the Sun above the horizon) on the saṃskāra model with the ch.5 parallax held at the text's value"

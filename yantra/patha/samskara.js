@@ -290,13 +290,26 @@
    *  model's true motions (4.1-4.5, ss-grahana discsFrom), possibility (4.11), half-durations with the latitude at each
    *  contact recomputed until fixed (4.12-4.15, ss-grahana ardhas). Times in days since the Kali epoch. */
   function lunarEclipse(M, t0) {
-    const tm = syzygy(M, t0, 180);
+    const opp = syzygy(M, t0, 180);
+    // a measured model (M.leastDistance, ss-tier): the middle where the Moon is nearest the shadow's centre, not at the opposition in
+    // longitude — they differ by the latitude's motion (minutes: the latitude × its rate ÷ the relative speed²), which the text leaves
+    // out; the contacts where the distance meets the half-sum of the discs [measured improvement]
+    const sep = (t) => { const p = M.places(t); return { dl: wrapArcmin((p.moon - p.sun - 180) * 60), beta: p.latitude }; };
+    let tm = opp;
+    if (M.leastDistance) for (let i = 0; i < 8; i++) { const h = 1e-3, a = sep(tm - h), c = sep(tm + h), m0 = sep(tm);
+      const dl1 = (c.dl - a.dl) / (2 * h), b1 = (c.beta - a.beta) / (2 * h), step = (m0.dl * dl1 + m0.beta * b1) / (dl1 * dl1 + b1 * b1); tm -= step; if (Math.abs(step) < 1e-9) break; }
     const b = { sun: M.motion(tm, "sun"), moon: M.motion(tm, "moon") };
     const discs = GH.discsFrom(b), grahya = discs.moon, grahaka = discs.shadow, rate = b.moon - b.sun;
-    const beta = M.places(tm).latitude, halfSum = (grahya + grahaka) / 2;
-    const E = { middle: tm, latitude: beta, halfSum, discs: { moon: grahya, shadow: grahaka }, rate, possible: Math.abs(beta) < halfSum,
-      magnitude: (halfSum - Math.abs(beta)) / grahya, sparsha: null, moksha: null };
+    const beta = M.places(tm).latitude, halfSum = (grahya + grahaka) / 2, dist = M.leastDistance ? Math.hypot(sep(tm).dl, beta) : Math.abs(beta);
+    const E = { middle: tm, latitude: beta, halfSum, discs: { moon: grahya, shadow: grahaka }, rate, possible: dist < halfSum,
+      magnitude: (halfSum - dist) / grahya, sparsha: null, moksha: null, ...(M.leastDistance ? { opposition: opp, leastDistance: dist } : {}) };
     if (!E.possible) return E;
+    if (M.leastDistance) {                                   // the contacts: the distance equals the half-sum, bisected on either side of the middle
+      const D = (t) => { const q = sep(t); return Math.hypot(q.dl, q.beta) - halfSum; };
+      const edge = (side) => { let lo = tm, hi = tm + side * 0.3; if (D(hi) < 0) return null; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (D(mid) < 0) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+      E.sparsha = edge(-1); E.moksha = edge(+1);
+      return E;
+    }
     const contact = (side) => {
       let n = GH.ardhas(grahya, grahaka, beta, rate).sthiti;
       for (let i = 0; i < 200; i++) {
