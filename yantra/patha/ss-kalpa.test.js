@@ -104,8 +104,9 @@ test("[SS 1.24, 1.45-47] Kalpa elapsed chronology and the Sṛṣṭi-kāla reso
   // 2. Kalpa elapsed percentage ~ 45.6701%
   assert.ok(Math.abs(c.kalpaPercent - 45.6701) < 0.001);
 
-  // 3. Brahmā clock: the kalpa is his daytime (SS 1.20): 0.456701 × 30 ghaṭī = 13.70 ghaṭī since his dawn = 06:00 + 5.48 h = 11:28
-  assert.ok(c.brahmaClock.startsWith("11:28"));
+  // 3. Brahmā clock on both dials: Kaal 01's 24-hour round 0.456701 × 24 h = 10:57; his 30-ghaṭī day (SS 1.20) 06:00 + 5.48 h = 11:28
+  assert.ok(c.brahmaClock.startsWith("10:57"));
+  assert.ok(c.brahmaClockDaylight.startsWith("11:28"));
   assert.ok(Math.abs(c.brahmaGhati - 13.701) < 0.001);
   assert.equal(c.brahmaDayNumber, 18001n);
 
@@ -154,12 +155,14 @@ test("[SS 1.29-37] pure pūrṇāṅka planetary revolutions: exact quotients ma
   assert.ok(Math.abs(p.saturn.years - 29.457) < 0.02);
 });
 
-test("micro-time conversion from civil seconds (the prāṇa of the nākṣatra day, SS 1.11-12)", () => {
-  const m = SK.microTimeFromSeconds(3600); // 1 civil hour = 3600 s = 3609.86 nākṣatra seconds
-  assert.equal(m.prana, 902);             // 3600 × 1,582,237,828 / (4 × 1,577,917,828) = 902.46 prāṇa
-  assert.equal(m.vinadi, 150);            // 150.41 vināḍī
-  assert.equal(m.ghati, 2);               // 2.507 ghaṭī
-  assert.equal(m.circleKalArcmin, 902);   // the sky turns 15.04° in a civil hour, not 15°
-  assert.equal(m.gurvakshara, 4);         // 0.46 prāṇa under way = 4 gurvakṣara
+test("micro-time conversion from civil seconds, sāvana (Kaal 01) and nākṣatra (SS 1.11-12)", () => {
+  const m = SK.microTimeFromSeconds(3600); // 1 civil hour
+  assert.equal(m.prana, 900);             // sāvana: 3600 / 4 = 900 breaths
+  assert.equal(m.vinadi, 150);
+  assert.equal(m.ghati, 2);
+  assert.equal(m.nakshatra.prana, 902);   // 3600 × 1,582,237,828 / (4 × 1,577,917,828) = 902.46 prāṇa
+  assert.equal(m.nakshatra.gurvakshara, 4);
+  assert.equal(m.circleKalArcmin, 902);   // the sky turns 15.04° in a civil hour
+  assert.ok(Math.abs(m.nakshatra.pranaSeconds - 3.98908) < 1e-5);
   assert.equal(SK.microTimeFromSeconds(0).prana, 0);
 });

@@ -51,7 +51,7 @@
   const K = Object.freeze({
     // Micro-time (SS 1.11-12)
     GURVAKSHARA_PER_PRANA: 10n,
-    SECONDS_PER_PRANA: 4n,                         // nākṣatra seconds (1/86400 of the sidereal day); 3.98908 civil s
+    SECONDS_PER_PRANA: 4n,                         // seconds of the day counted (sāvana: civil 4 s; nākṣatra: 3.98908 civil s)
     PRANA_PER_VINADI: 6n,
     VINADI_PER_GHATI: 60n,
     GHATI_PER_DAY: 60n,
@@ -196,10 +196,13 @@
     const kalpaFraction = Number(kalpaYearsElapsed) / Number(K.YEARS_KALPA);
     const kalpaPercent = kalpaFraction * 100;
 
-    // D. Brahmā's clock. A kalpa is Brahmā's DAY and his night is as long (SS 1.20), so the kalpa is the 30 ghaṭī of his
-    //    daytime, not a 24-hour round: ghaṭī since his dawn = fraction × 30; as a 12-hour daylight from 06:00, hours = 6 + 12 × fraction
+    // D. Brahmā's clock, on two dials. (1) The Kaal 01 exhibit's dial: the kalpa drawn as one 24-hour round (fraction × 24 h,
+    //    10:57:39). (2) The kalpa as Brahmā's DAY with a night as long (SS 1.20): 30 ghaṭī of daylight, 06:00–18:00 (11:28:49).
     const brahmaGhati = kalpaFraction * 30;
-    const brahmaHoursDecimal = 6 + kalpaFraction * 12;
+    const hms = (h) => { const H = Math.floor(h), mm = (h - H) * 60, M = Math.floor(mm), S = Math.floor((mm - M) * 60);
+      return `${String(H).padStart(2, "0")}:${String(M).padStart(2, "0")}:${String(S).padStart(2, "0")}`; };
+    const brahmaClockDaylight = hms(6 + kalpaFraction * 12);
+    const brahmaHoursDecimal = kalpaFraction * 24;
     const brahmaHour = Math.floor(brahmaHoursDecimal);
     const brahmaMinDecimal = (brahmaHoursDecimal - brahmaHour) * 60;
     const brahmaMin = Math.floor(brahmaMinDecimal);
@@ -231,8 +234,9 @@
       brahmaDayNumber: K.CURRENT_BRAHMA_DAY,
       brahmaTotalDays: K.TOTAL_DAYS_BRAHMA,
       brahmaYearsElapsed: K.ELAPSED_BRAHMA_YEARS,
-      brahmaClock: brahmaClockStr,                 // daylight 06:00–18:00 = the kalpa
-      brahmaGhati,
+      brahmaClock: brahmaClockStr,                 // the Kaal 01 dial: the kalpa as one 24-hour round
+      brahmaClockDaylight,                         // the kalpa as Brahmā's day (SS 1.20): 06:00–18:00
+      brahmaGhati,                                 // ghaṭī of his 30-ghaṭī day
       brahmaHoursDecimal,
       brahmaAhoratraYears: K.YEARS_BRAHMA_AHORATRA,
       brahmaLifeYears: K.YEARS_BRAHMA_LIFE,
@@ -283,25 +287,25 @@
   }
 
   // ── 4. Micro-Time Converter (Spanda se Day tak) ────────────────────────────────────────────────────
-  /** Exact integer breakdown of elapsed civil seconds in the Sūrya Siddhānta micro-chain. The text's prāṇa is 1/21600 of the
-   *  NĀKṢATRA ahorātra (SS 1.12: sixty nāḍī make the sidereal day), i.e. one kalā of the sky's turn; a civil day holds
-   *  1,582,237,828 / 1,577,917,828 nākṣatra days (SS 1.34-37), so a prāṇa is 4 × 1,577,917,828 / 1,582,237,828 = 3.98908 civil
-   *  seconds — "4 s" is its value only for a day of 86,400 nākṣatra seconds. Everything below is exact (BigInt), then floored. */
+  /** Exact integer breakdown of elapsed civil seconds, on both days. SĀVANA (the Kaal 01 exhibit, the 21,600 breaths of a
+   *  civil day): prāṇa = 4 s exactly. NĀKṢATRA (SS 1.11-12: sixty nāḍī make the sidereal day; a prāṇa is one kalā of the sky's
+   *  turn): a civil day holds 1,582,237,828 / 1,577,917,828 nākṣatra days (SS 1.34-37), so that prāṇa is
+   *  4 × 1,577,917,828 / 1,582,237,828 = 3.98908 civil seconds. Exact (BigInt), then floored. */
   function microTimeFromSeconds(totalSeconds) {
     const sec = BigInt(Math.max(0, Math.floor(Number(totalSeconds))));
-    const num = sec * K.NAKSHATRA_DAYS_YUG, den = K.CIVIL_DAYS_YUG;     // nākṣatra seconds = num / den
-    const prana = num / (K.SECONDS_PER_PRANA * den);
-    const gurvakshara = (num * K.GURVAKSHARA_PER_PRANA) / (K.SECONDS_PER_PRANA * den) - prana * K.GURVAKSHARA_PER_PRANA;
-    const vinadi = num / (24n * den), ghati = num / (1440n * den);
-    const spandas = (num * (K.SPANDAS_PER_DAY / K.SECONDS_PER_DAY)) / den;   // of the sky's turn
+    const chain = (num, den) => {                                           // seconds of that day = num / den
+      const prana = num / (K.SECONDS_PER_PRANA * den);
+      return { prana: Number(prana), gurvakshara: Number((num * K.GURVAKSHARA_PER_PRANA) / (K.SECONDS_PER_PRANA * den) - prana * K.GURVAKSHARA_PER_PRANA),
+        vinadi: Number(num / (24n * den)), ghati: Number(num / (1440n * den)) };
+    };
+    const sav = chain(sec, 1n), nak = chain(sec * K.NAKSHATRA_DAYS_YUG, K.CIVIL_DAYS_YUG);
+    const spandas = (sec * K.NAKSHATRA_DAYS_YUG * (K.SPANDAS_PER_DAY / K.SECONDS_PER_DAY)) / K.CIVIL_DAYS_YUG;   // of the sky's turn
     return Object.freeze({
       seconds: Number(sec),
-      prana: Number(prana),
-      gurvakshara: Number(gurvakshara),            // in the prāṇa under way
-      vinadi: Number(vinadi),
-      ghati: Number(ghati),
+      ...sav,                                      // sāvana: prāṇa = 4 s (Kaal 01)
+      nakshatra: Object.freeze({ ...nak, pranaSeconds: 4 * 1577917828 / 1582237828 }),   // SS 1.11-12
       spandas,
-      circleKalArcmin: Number(prana),              // 1 prāṇa = 1 kalā of the sky's turn
+      circleKalArcmin: nak.prana,                  // 1 nākṣatra prāṇa = 1 kalā of the sky's turn
     });
   }
 
