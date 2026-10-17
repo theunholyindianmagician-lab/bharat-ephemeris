@@ -26,6 +26,8 @@ const purnankaGocharTransits = require('./purnanka-gochar-transits');
 const purnankaBhavaGuna = require('./purnanka-bhava-guna-engine');
 const purnankaSriyantraResonances = require('./purnanka-sriyantra-resonances');
 const purnankaCosmicConstants = require('./purnanka-cosmic-constants');
+const purnankaSiddhantaAdvanced = require('./purnanka-siddhanta-advanced');
+const purnankaParasharaAdvanced = require('./purnanka-parashara-advanced');
 const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
 
 module.exports = {
@@ -77,6 +79,12 @@ module.exports = {
   // 16. The Sacred Trinity of Cosmic Constants (π, φ, √3, e, √2, 137) & 108x Audit Matrix
   ...purnankaCosmicConstants,
 
-  // 17. Master Omni-Cosmic Orchestrator
+  // 17. Advanced Sūrya-Siddhānta (Ayanāṃśa, Eclipses, Pāta, Udayāsta, Yogotārās, Saṅkrānti)
+  ...purnankaSiddhantaAdvanced,
+
+  // 18. Advanced Parāśara & Jaimini (Ashtakavarga 337, Arudha Padas, Chara Karakas, Shadbala)
+  ...purnankaParasharaAdvanced,
+
+  // 19. Master Omni-Cosmic Orchestrator
   ...omniCosmicOrchestrator,
 };

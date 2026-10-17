@@ -55,6 +55,24 @@ const {
   evaluateCosmicConstantsTrinity,
   audit108CosmicDimensions,
 } = require('./purnanka-cosmic-constants');
+const {
+  computeAyanamsha,
+  sayanaToNirayana,
+  nirayanaToSayana,
+  evaluateLunarEclipse,
+  evaluateSolarEclipse,
+  evaluatePata,
+  evaluateHeliacalVisibility,
+  SS_YOGOTARA_CATALOG,
+  checkRohiniShakataBheda,
+  evaluateLunarMonthStatus,
+} = require('./purnanka-siddhanta-advanced');
+const {
+  computeAshtakavarga,
+  computeArudhaPadas,
+  computeJaiminiCharaKarakas,
+  computeShadbala,
+} = require('./purnanka-parashara-advanced');
 
 function computeTrueGrahas(aharganaQ) {
   const all = computeAllSpashtaGrahasSS(aharganaQ);
@@ -204,6 +222,76 @@ function evaluateOmniCosmicSystem(params = {}) {
   const cosmicConstantsTrinity = evaluateCosmicConstantsTrinity();
   const audit108Report = audit108CosmicDimensions();
 
+  // 12. Advanced Sūrya-Siddhānta Cosmological & Eclipse Mechanics
+  const yearCE = params.yearCE !== undefined ? params.yearCE : 2026.8;
+  const ayanamshaSS = computeAyanamsha(yearCE, 'surya_siddhanta');
+  const ayanamshaLahiri = computeAyanamsha(yearCE, 'lahiri');
+  const sunNirayana = planets.Sun.trueLongitudeDeg;
+  const moonNirayana = planets.Moon.trueLongitudeDeg;
+  const moonVikshepa = planets.Moon.vikshepaArcmin || 0;
+  const sunSayana = nirayanaToSayana(sunNirayana, ayanamshaSS);
+  const moonSayana = nirayanaToSayana(moonNirayana, ayanamshaSS);
+
+  const lunarEclipse = evaluateLunarEclipse(sunNirayana, moonNirayana, moonVikshepa);
+  const solarEclipse = evaluateSolarEclipse(sunNirayana, moonNirayana, moonVikshepa);
+  const pata = evaluatePata(sunSayana, moonSayana, moonVikshepa);
+
+  const heliacalVisibility = {};
+  for (const [gName, p] of Object.entries(planets)) {
+    heliacalVisibility[gName] = evaluateHeliacalVisibility(
+      gName.toLowerCase(),
+      p.trueLongitudeDeg,
+      sunNirayana,
+      p.isRetrograde
+    );
+  }
+
+  const rohiniShakata = checkRohiniShakataBheda(
+    planets.Saturn.trueLongitudeDeg,
+    planets.Saturn.vikshepaDeg || 0
+  );
+
+  const advancedSiddhanta = {
+    ayanamsha: {
+      yearCE,
+      suryaSiddhantaTrepidationDeg: ayanamshaSS,
+      lahiriDeg: ayanamshaLahiri,
+      sunSayanaDeg: sunSayana,
+      moonSayanaDeg: moonSayana,
+    },
+    eclipses: {
+      lunar: lunarEclipse,
+      solar: solarEclipse,
+    },
+    pataMahapata: pata,
+    heliacalVisibility,
+    rohiniShakataBheda: rohiniShakata,
+    yogotaraCatalog: SS_YOGOTARA_CATALOG,
+  };
+
+  // 13. Advanced Parāśara & Jaimini Astrological Suite
+  const planetarySigns = {};
+  const planetaryDegrees = {};
+  for (const [gName, p] of Object.entries(planets)) {
+    const k = gName.toLowerCase();
+    planetarySigns[k] = Math.floor(p.trueLongitudeDeg / 30);
+    planetaryDegrees[k] = p.trueLongitudeDeg;
+  }
+  const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
+  planetarySigns.lagna = lagnaSign;
+
+  const ashtakavarga = computeAshtakavarga(planetarySigns);
+  const arudhaPadas = computeArudhaPadas(lagnaSign, planetarySigns);
+  const charaKarakas = computeJaiminiCharaKarakas(planetaryDegrees);
+  const shadbala = computeShadbala(planets, lagnaSign, true);
+
+  const advancedParashara = {
+    ashtakavarga,
+    arudhaPadas,
+    charaKarakas,
+    shadbala,
+  };
+
   return {
     meta: {
       ahargana,
@@ -211,6 +299,7 @@ function evaluateOmniCosmicSystem(params = {}) {
       elapsedYears,
       age: userAge,
       month: userMonth,
+      yearCE,
     },
     planets,
     grahaYuddha,
@@ -241,6 +330,8 @@ function evaluateOmniCosmicSystem(params = {}) {
     sriYantraResonanceGeometry,
     cosmicConstantsTrinity,
     audit108Report,
+    advancedSiddhanta,
+    advancedParashara,
   };
 }
 
