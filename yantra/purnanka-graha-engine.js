@@ -540,6 +540,33 @@ function detectGrahaYuddha(allSpashtaGrahas) {
   return encounters;
 }
 
+// Sūrya-Siddhānta 12.80–90: Mean Planetary Orbital Circumference (कक्षा / Kakṣyā in Yojanas)
+const SS_KAKSHYA_YOJANAS = Object.freeze({
+  moon: 324000,
+  mercury: 1043209,
+  venus: 2664637,
+  sun: 4331500,
+  mars: 8146909,
+  jupiter: 51375764,
+  saturn: 127668255,
+  rahu: 324000,
+  ketu: 324000,
+  nakshatras: 259890012,
+});
+
+const RASHI_NAMES_TABLE = Object.freeze([
+  'Aries (Meṣa / मेष)', 'Taurus (Vṛṣabha / वृषभ)', 'Gemini (Mithuna / मिथुन)', 'Cancer (Karka / कर्क)',
+  'Leo (Siṃha / सिंह)', 'Virgo (Kanyā / कन्या)', 'Libra (Tulā / तुला)', 'Scorpio (Vṛścika / वृश्चिक)',
+  'Sagittarius (Dhanu / धनु)', 'Capricorn (Makara / मकर)', 'Aquarius (Kumbha / कुम्भ)', 'Pisces (Mīna / मीन)'
+]);
+
+const NAKSHATRA_NAMES_TABLE = Object.freeze([
+  'Aśvinī', 'Bharaṇī', 'Kṛttikā', 'Rohiṇī', 'Mṛgaśīrṣā', 'Ārdrā', 'Punarvasu',
+  'Puṣya', 'Āśleṣā', 'Maghā', 'Pūrvaphālgunī', 'Uttaraphālgunī', 'Hasta', 'Citrā',
+  'Svātī', 'Viśākhā', 'Anurādhā', 'Jyeṣṭhā', 'Mūla', 'Pūrvāṣāḍhā', 'Uttarāṣāḍhā',
+  'Śravaṇa', 'Dhaniṣṭhā', 'Śatabhiṣā', 'Pūrvabhādrapadā', 'Uttarabhādrapadā', 'Revatī'
+]);
+
 /**
  * Computes the true geocentric position (Spaṣṭa Graha) of any graha according to
  * the full Sūrya-Siddhānta 4-step correction (चतुर्वार संस्कार / Catvāraḥ Saṃskārāḥ, SS 2.43–45):
@@ -554,6 +581,9 @@ function detectGrahaYuddha(allSpashtaGrahas) {
  *
  * Included Kinematic Properties:
  * - Daily Velocity (Gati in °/day and '/day) via symmetric difference
+ * - Second Derivative Acceleration (त्वरण in °/day² and '/day² & Vardhamāna/Hrāsamāna)
+ * - Geocentric Distance (Karṇa in AU) & Mean Orbit (Kakṣyā in Yojanas)
+ * - Zodiac Placement: Rāśi, Degree in Rāśi, Nakṣatra, Pāda
  * - Retrograde status (isRetrograde & motionType: Mārgī / Vakrī / Stambhana)
  * - Celestial Latitude / Vikṣepa (SS 2.56–58)
  * - Solar Combustion / Asta (SS 7.5–7)
@@ -572,6 +602,73 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   while (dArcmin < -10800) dArcmin += 21600;
   const dailyMotionArcmin = Number(dArcmin.toFixed(4));
   const dailyMotionDeg = Number((dArcmin / 60).toFixed(6));
+
+  // 1b. Second Derivative Finite Difference for Acceleration (+/- 1.0 day)
+  const qM1 = q.sub(Q(1n, 1n));
+  const qP1 = q.add(Q(1n, 1n));
+  const posM1 = computeRawSpashtaLongitude(grahaKey, qM1, options);
+  const pos0 = computeRawSpashtaLongitude(grahaKey, q, options);
+  const posP1 = computeRawSpashtaLongitude(grahaKey, qP1, options);
+  let v1 = posP1.sub(pos0).toNumber();
+  while (v1 > 10800) v1 -= 21600;
+  while (v1 < -10800) v1 += 21600;
+  let v0 = pos0.sub(posM1).toNumber();
+  while (v0 > 10800) v0 -= 21600;
+  while (v0 < -10800) v0 += 21600;
+  const accelerationArcmin = Number((v1 - v0).toFixed(4));
+  const accelerationDeg = Number((accelerationArcmin / 60).toFixed(6));
+  let accelerationType = 'Samagati (समगति / Uniform)';
+  if (accelerationArcmin > 0.05) accelerationType = 'Vardhamāna (गति-वर्धन / Accelerating)';
+  else if (accelerationArcmin < -0.05) accelerationType = 'Hrāsamāna (गति-ह्रास / Decelerating)';
+
+  // 1c. Distance in AU (Karṇa) & Sūrya-Siddhānta Kakṣyā (Orbital radius in Yojanas)
+  const kakshaYojanas = SS_KAKSHYA_YOJANAS[grahaKey] || 4331500;
+  let distanceAU = 1.0;
+  if (grahaKey === 'sun') {
+    const meanSunVal = meanSun.toNumber() / 60;
+    const apogeeVal = meanLongitudeArcmin('sun_apogee', q).toNumber() / 60;
+    const mRad = ((meanSunVal - apogeeVal) * Math.PI) / 180;
+    distanceAU = Number((1.0 - 0.0167 * Math.cos(mRad)).toFixed(4));
+  } else if (grahaKey === 'moon') {
+    const meanMoonVal = meanLongitudeArcmin('moon', q).toNumber() / 60;
+    const apogeeVal = meanLongitudeArcmin('moon_apogee', q).toNumber() / 60;
+    const mRad = ((meanMoonVal - apogeeVal) * Math.PI) / 180;
+    distanceAU = Number((0.00257 * (1.0 - 0.0549 * Math.cos(mRad))).toFixed(6));
+  } else if (grahaKey === 'rahu' || grahaKey === 'ketu' || grahaKey === 'moon_node') {
+    distanceAU = 0.00257;
+  } else {
+    const aMean = { mars: 1.5237, mercury: 0.3871, jupiter: 5.2044, venus: 0.7233, saturn: 9.5826 }[grahaKey] || 1.0;
+    let sDiff = Math.abs(pos0.toNumber() / 60 - meanSun.toNumber() / 60);
+    if (sDiff > 180) sDiff = 360 - sDiff;
+    const gammaRad = (sDiff * Math.PI) / 180;
+    if (grahaKey === 'mercury' || grahaKey === 'venus') {
+      distanceAU = Number(Math.sqrt(Math.max(0.01, 1.0 + aMean * aMean - 2.0 * aMean * Math.cos(gammaRad))).toFixed(4));
+    } else {
+      distanceAU = Number(Math.sqrt(Math.max(0.01, aMean * aMean + 1.0 - 2.0 * aMean * Math.cos(gammaRad))).toFixed(4));
+    }
+  }
+
+  function attachKinematicsAndPlacement(res, deg) {
+    let d = deg % 360;
+    if (d < 0) d += 360;
+    const rashiIdx = Math.floor(d / 30);
+    const degInRashi = Number((d % 30).toFixed(4));
+    const totalArcmin = d * 60;
+    const nakshatraIdx = Math.floor(totalArcmin / 800) + 1;
+    const pada = Math.floor((totalArcmin % 800) / 200) + 1;
+    res.rashiIndex = rashiIdx;
+    res.rashiName = RASHI_NAMES_TABLE[rashiIdx];
+    res.degInRashi = degInRashi;
+    res.nakshatraIndex = nakshatraIdx;
+    res.nakshatraName = NAKSHATRA_NAMES_TABLE[nakshatraIdx - 1] || NAKSHATRA_NAMES_TABLE[0];
+    res.pada = pada;
+    res.accelerationArcmin = accelerationArcmin;
+    res.accelerationDeg = accelerationDeg;
+    res.accelerationType = accelerationType;
+    res.distanceAU = distanceAU;
+    res.kakshaYojanas = kakshaYojanas;
+    return res;
+  }
 
   // 2. Retrograde and Motion Type
   let isRetrograde = false;
@@ -601,7 +698,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
     const manda = mandaphalaArcmin('sun', meanSun, apogee);
     let truePos = meanSun.add(manda.appliedArcmin).mod(21600n);
     if (truePos.lt(0n)) truePos = truePos.add(21600n);
-    return {
+    return attachKinematicsAndPlacement({
       grahaKey: 'sun',
       mean: meanSun,
       sighrocca: meanSun,
@@ -620,7 +717,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
       isCombust: false,
       combustionLimitDeg: 0,
       elongationFromSunDeg: 0,
-    };
+    }, truePos.toNumber() / 60);
   }
 
   if (grahaKey === 'moon') {
@@ -640,7 +737,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
     const elongationFromSunDeg = Number(elong.toFixed(4));
     const isCombust = elongationFromSunDeg <= COMBUSTION_LIMITS_DEG.moon;
 
-    return {
+    return attachKinematicsAndPlacement({
       grahaKey: 'moon',
       mean: meanMoon,
       sighrocca: meanMoon,
@@ -659,7 +756,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
       isCombust,
       combustionLimitDeg: COMBUSTION_LIMITS_DEG.moon,
       elongationFromSunDeg,
-    };
+    }, spashtaDeg);
   }
 
   if (grahaKey === 'moon_node' || grahaKey === 'rahu') {
@@ -671,7 +768,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
     let elong = Math.abs((spashtaDeg - sunDeg) % 360);
     if (elong > 180) elong = 360 - elong;
 
-    return {
+    return attachKinematicsAndPlacement({
       grahaKey: 'rahu',
       mean: meanRahu,
       sighrocca: meanRahu,
@@ -690,7 +787,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
       isCombust: false,
       combustionLimitDeg: 0,
       elongationFromSunDeg: Number(elong.toFixed(4)),
-    };
+    }, spashtaDeg);
   }
 
   if (grahaKey === 'ketu') {
@@ -704,7 +801,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
     let elong = Math.abs((spashtaDeg - sunDeg) % 360);
     if (elong > 180) elong = 360 - elong;
 
-    return {
+    return attachKinematicsAndPlacement({
       grahaKey: 'ketu',
       mean: ketu,
       sighrocca: ketu,
@@ -723,7 +820,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
       isCombust: false,
       combustionLimitDeg: 0,
       elongationFromSunDeg: Number(elong.toFixed(4)),
-    };
+    }, spashtaDeg);
   }
 
   const mandocca = CANONICAL_MANDOCCAS_ARCMIN[grahaKey] || Q(7800n, 1n);
@@ -792,7 +889,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   }
   const isCombust = elongationFromSunDeg <= combustionLimit;
 
-  return {
+  return attachKinematicsAndPlacement({
     grahaKey,
     mean: meanGraha,
     sighrocca,
@@ -814,7 +911,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
     isCombust,
     combustionLimitDeg: combustionLimit,
     elongationFromSunDeg,
-  };
+  }, spashtaDeg);
 }
 
 /**
