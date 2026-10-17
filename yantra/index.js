@@ -25,6 +25,7 @@ const purnankaNBodyEngine = require('./purnanka-nbody-engine');
 const purnankaGocharTransits = require('./purnanka-gochar-transits');
 const purnankaBhavaGuna = require('./purnanka-bhava-guna-engine');
 const purnankaSriyantraResonances = require('./purnanka-sriyantra-resonances');
+const purnankaCosmicConstants = require('./purnanka-cosmic-constants');
 const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
 
 module.exports = {
@@ -73,6 +74,9 @@ module.exports = {
   // 15. Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
   ...purnankaSriyantraResonances,
 
-  // 16. Master Omni-Cosmic Orchestrator
+  // 16. The Sacred Trinity of Cosmic Constants (π, φ, √3, e, √2, 137) & 108x Audit Matrix
+  ...purnankaCosmicConstants,
+
+  // 17. Master Omni-Cosmic Orchestrator
   ...omniCosmicOrchestrator,
 };

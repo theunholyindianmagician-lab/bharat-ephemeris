@@ -51,6 +51,10 @@ const {
   computeTriGunaEquilibriumMatrix,
 } = require('./purnanka-bhava-guna-engine');
 const { evaluateSriYantraCosmicState } = require('./purnanka-sriyantra-resonances');
+const {
+  evaluateCosmicConstantsTrinity,
+  audit108CosmicDimensions,
+} = require('./purnanka-cosmic-constants');
 
 function computeTrueGrahas(aharganaQ) {
   const all = computeAllSpashtaGrahasSS(aharganaQ);
@@ -196,6 +200,10 @@ function evaluateOmniCosmicSystem(params = {}) {
     Ketu: planets.Ketu.trueLongitudeDeg,
   });
 
+  // 11. The Sacred Trinity of Cosmic Constants (π, φ, √3, e, √2, 137) & 108x Audit Matrix
+  const cosmicConstantsTrinity = evaluateCosmicConstantsTrinity();
+  const audit108Report = audit108CosmicDimensions();
+
   return {
     meta: {
       ahargana,
@@ -231,6 +239,8 @@ function evaluateOmniCosmicSystem(params = {}) {
     gochara,
     nbodyResonances: nbody,
     sriYantraResonanceGeometry,
+    cosmicConstantsTrinity,
+    audit108Report,
   };
 }
 
