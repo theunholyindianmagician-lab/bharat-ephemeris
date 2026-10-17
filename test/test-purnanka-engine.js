@@ -170,6 +170,18 @@ runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
   assert.strictEqual(panAfter.tithi.index, 2);
 });
 
+// ── Test 8: Pure Traditional Siddhāntic Ahargaṇa & Palabhā Geometry ──────────
+runTest('Traditional Siddhāntic Ahargaṇa (No Julian Days) & Palabhā', () => {
+  const trad = engine.computeParamparikAhargana(5127, 6, 5);
+  // Must match exactly 1,872,865 civil days directly from SS ratios
+  assert.strictEqual(trad.ahargana, '1872865');
+  assert.strictEqual(trad.varaIndex, 6); // Shanivara (Saturday)
+
+  const aksha = engine.ujjainAkshaGanita();
+  assert.strictEqual(aksha.shankuAngula, 12);
+  assert.strictEqual(aksha.deshantaraYojana, 0); // Ujjain Prime Meridian = 0
+});
+
 console.log('\n================================================================');
-console.log(`  ALL ${testsPassed}/7 TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log(`  ALL ${testsPassed}/8 TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');

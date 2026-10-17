@@ -16,6 +16,7 @@ const purnankaGraha = require('./purnanka-graha-engine');
 const balaPhysics = require('./bala-physics');
 const navagrahaMandala = require('./navagraha-mandala');
 const purnankaPanchanga = require('./purnanka-panchanga');
+const paramparikGanita = require('./paramparik-ganita');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -35,4 +36,7 @@ module.exports = {
 
   // 6. Five Limbs of Time (Pañcāṅga) on Discrete Spanda Lattice
   ...purnankaPanchanga,
+
+  // 7. Traditional Indian Siddhāntic Astronomy (No Foreign Lat/Lon or Julian Days)
+  ...paramparikGanita,
 };
