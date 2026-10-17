@@ -18,6 +18,10 @@ const navagrahaMandala = require('./navagraha-mandala');
 const purnankaPanchanga = require('./purnanka-panchanga');
 const paramparikGanita = require('./paramparik-ganita');
 const vedicSiddhanta = require('./vedic-siddhanta-engine');
+const parasharaHoraVargas = require('./parashara-hora-vargas');
+const parasharaDashaEngine = require('./parashara-dasha-engine');
+const bhriguChakraSamhita = require('./bhrigu-chakra-samhita');
+const purnankaNBodyEngine = require('./purnanka-nbody-engine');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -43,4 +47,16 @@ module.exports = {
 
   // 8. Paripūrṇa Vedic Siddhānta Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)
   ...vedicSiddhanta,
+
+  // 9. Bṛhat Parāśara Horā Ṣoḍaśavargas (D1–D60) & Candra Kalā Nādī D150
+  ...parasharaHoraVargas,
+
+  // 10. Parāśara Viṃśottarī Micro-Daśās (to Spanda level), Special Lagnas & Upagrahas
+  ...parasharaDashaEngine,
+
+  // 11. Bhṛgu Chakra Paddhati (BCP), Bhṛgu Bindu & Prāṇa-Zodiac Equivalence
+  ...bhriguChakraSamhita,
+
+  // 12. Integer Symplectic N-Body Gravitational Perturbation Engine
+  ...purnankaNBodyEngine,
 };

@@ -107,7 +107,7 @@ function getKaranaName(karanaIndex1Based) {
 // ── True Longitude Calculation for Sun and Moon ─────────────────────────────
 function trueSunLongitudeArcmin(aharganaQ) {
   const meanSun = meanLongitudeArcmin('sun', aharganaQ);
-  const apogee = Q(4680n); // 78° in arcmin (approx SS epoch)
+  const apogee = meanLongitudeArcmin('sun_apogee', aharganaQ);
   const manda = mandaphalaArcmin('sun', meanSun, apogee);
   let truePos = meanSun.add(manda.appliedArcmin).mod(Q(21600n));
   if (truePos.lt(0)) truePos = truePos.add(Q(21600n));

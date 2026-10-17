@@ -119,20 +119,28 @@ function madhavaSineRational(arcMinutesQ) {
 }
 
 // ── 3. Exact Mean Place Computation on Spanda Lattice ───────────────────────
+// Sūrya-Siddhānta 1.45–47: 452¾ Mahāyugas (1811/4) elapsed at Kali epoch
+const Q_NUM = 1811n, Q_DEN = 4n;
+
 /**
  * Computes the mean position of a graha in arcminutes [0, 21600)
  * at day instant (Ahargaṇa) from Kali epoch.
  */
 function meanLongitudeArcmin(grahaKey, aharganaDaysQ) {
-  const revs = BHAGANAS[grahaKey];
+  const isSunApogee = (grahaKey === 'sun_apogee');
+  const revs = isSunApogee ? 387n : BHAGANAS[grahaKey];
   if (!revs) throw new RangeError(`Unknown graha: ${grahaKey}`);
   const days = Rational.from(aharganaDaysQ);
 
-  // Mean arcmin = (days * revs * 21600 / YUGA_CIVIL_DAYS) mod 21600
-  const isWestward = grahaKey === 'moon_node';
+  const isWestward = (grahaKey === 'moon_node');
+  const perYugaDen = isSunApogee ? 1000n : 1n; // Sun's apogee moves 387 revs per Kalpa (1000 yugas, SS 1.41)
 
-  const totalArcmin = days.mul(revs).mul(21600n).div(YUGA_CIVIL_DAYS);
-  let pos = totalArcmin.mod(21600n);
+  const kalpaBaseDays = new Rational(Q_NUM * YUGA_CIVIL_DAYS, Q_DEN);
+  const totalDays = kalpaBaseDays.add(days);
+  const yugaTotalDays = Q(YUGA_CIVIL_DAYS * perYugaDen, 1n);
+
+  const totalRevs = totalDays.mul(Q(revs, 1n)).div(yugaTotalDays);
+  let pos = totalRevs.mul(Q(21600n, 1n)).mod(21600n);
   if (pos.lt(0)) pos = pos.add(21600n);
 
   if (isWestward && !pos.eq(0)) {
