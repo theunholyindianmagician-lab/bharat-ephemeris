@@ -80,6 +80,8 @@ runTest('Bhāva Chalita Planetary Allocation & Sandhi Crossing', () => {
 
   // Saturn at 336°45' with Lagna at 337°00' must be in Bhāva 1 (Tanu Bhāva)!
   assert.strictEqual(result.bhavaChalita.Saturn.assignedBhava, 1, 'Saturn must be in 1st House (Lagna)');
+  assert.strictEqual(result.bhavaChalita.Saturn.houseInRashiChart, 1, 'Saturn house in Rashi chart must be 1');
+  assert.strictEqual(result.bhavaChalita.Saturn.isShiftedFromRashi, false, 'Saturn in Pisces with Lagna in Pisces should NOT be shifted from Rashi chart');
 
   // Moon at 254°55' with MC at 253°56' must be in Bhāva 10 (Karma Bhāva)!
   assert.strictEqual(result.bhavaChalita.Moon.assignedBhava, 10, 'Moon must be in 10th House (MC)');

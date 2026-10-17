@@ -401,8 +401,10 @@ function computeYoginiDasha(moonArcminQ, elapsedYears) {
   const arcInNak = m.sub(Q(BigInt(nakIdx1 - 1) * 800n, 1n));
   const frac = arcInNak.div(800n).toNumber();
 
-  // (Nakshatra + 3) mod 8 (1-based: 1 to 8)
-  const startYoginiIdx = (nakIdx1 + 3) % 8; // 0 to 7
+  // Classical Parāśara Horā: (Nakshatra + 3) / 8 -> Remainder 1..8
+  // 1: Maṅgalā, 2: Piṅgalā, 3: Dhānyā, 4: Bhrāmarī, 5: Bhadrikā, 6: Ulkā, 7: Siddhidā, 8: Saṅkaṭā
+  // Converted to 0-based index: (nakIdx1 + 3 - 1) % 8 = (nakIdx1 + 2) % 8
+  const startYoginiIdx = (nakIdx1 + 2) % 8; // 0 to 7
   const first = YOGINI_LORDS[startYoginiIdx];
   const balanceYrs = first.years * (1 - frac);
 

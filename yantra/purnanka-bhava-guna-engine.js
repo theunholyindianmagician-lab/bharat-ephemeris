@@ -469,11 +469,16 @@ function computeSripatiBhavaSphuta(lagnaDeg, mcDeg) {
  */
 function evaluateBhavaChalita(grahaPositions, bhavaSphuta) {
   const sandhis = bhavaSphuta.sandhis;
+  const lagnaDeg = bhavaSphuta.lagnaCuspDeg !== undefined ? bhavaSphuta.lagnaCuspDeg : 0;
+  const lagnaRashiIdx = Math.floor(((lagnaDeg % 360) + 360) % 360 / 30);
   const chalita = {};
 
   for (const [key, p] of Object.entries(grahaPositions)) {
-    const deg = p.trueLongitudeDeg !== undefined ? p.trueLongitudeDeg : (p.spashtaDeg || 0);
-    const rashiSign = Math.floor(deg / 30) + 1; // 1-based Rashi
+    const rawDeg = p.trueLongitudeDeg !== undefined ? p.trueLongitudeDeg : (p.spashtaDeg || 0);
+    const deg = ((rawDeg % 360) + 360) % 360;
+    const rashiIndex = Math.floor(deg / 30);
+    const rashiSign = rashiIndex + 1; // 1-based Rashi (1=Aries ... 12=Pisces)
+    const houseInRashiChart = ((rashiIndex - lagnaRashiIdx + 12) % 12) + 1;
 
     // Find which Bhāva interval contains this degree
     let assignedBhava = 1;
@@ -495,14 +500,15 @@ function evaluateBhavaChalita(grahaPositions, bhavaSphuta) {
       }
     }
 
-    const shifted = (assignedBhava !== rashiSign);
+    const shifted = (assignedBhava !== houseInRashiChart);
     chalita[key] = {
       planetName: key,
       trueLongitudeDeg: Number(deg.toFixed(4)),
       dms: formatDMS(deg),
-      rashiIndex: Math.floor(deg / 30),
-      rashiName: RASHI_NAMES[Math.floor(deg / 30)],
+      rashiIndex,
+      rashiName: RASHI_NAMES[rashiIndex],
       rashiSign,
+      houseInRashiChart,
       assignedBhava,
       bhavaName: BHAVA_CLASSIFICATION[assignedBhava - 1].name,
       purusartha: BHAVA_CLASSIFICATION[assignedBhava - 1].purusartha,

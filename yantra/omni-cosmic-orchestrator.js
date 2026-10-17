@@ -61,16 +61,35 @@ function computeTrueGrahas(aharganaQ) {
     return Number(x.toFixed(4));
   }
 
+  function formatGraha(g) {
+    return {
+      trueLongitudeDeg: norm(g.spashtaDeg),
+      meanDeg: norm(g.mean.toNumber() / 60),
+      dailyMotionDeg: g.dailyMotionDeg,
+      dailyMotionArcmin: g.dailyMotionArcmin,
+      isRetrograde: g.isRetrograde,
+      motionType: g.motionType,
+      vikshepaDeg: g.vikshepaDeg,
+      vikshepaArcmin: g.vikshepaArcmin,
+      isCombust: g.isCombust,
+      combustionLimitDeg: g.combustionLimitDeg,
+      elongationFromSunDeg: g.elongationFromSunDeg,
+    };
+  }
+
   return {
-    Sun: { trueLongitudeDeg: norm(all.sun.spashtaDeg), meanDeg: norm(all.sun.mean.toNumber() / 60) },
-    Moon: { trueLongitudeDeg: norm(all.moon.spashtaDeg), meanDeg: norm(all.moon.mean.toNumber() / 60) },
-    Mars: { trueLongitudeDeg: norm(all.mars.spashtaDeg), meanDeg: norm(all.mars.mean.toNumber() / 60) },
-    Mercury: { trueLongitudeDeg: norm(all.mercury.spashtaDeg), meanDeg: norm(all.mercury.mean.toNumber() / 60) },
-    Jupiter: { trueLongitudeDeg: norm(all.jupiter.spashtaDeg), meanDeg: norm(all.jupiter.mean.toNumber() / 60) },
-    Venus: { trueLongitudeDeg: norm(all.venus.spashtaDeg), meanDeg: norm(all.venus.mean.toNumber() / 60) },
-    Saturn: { trueLongitudeDeg: norm(all.saturn.spashtaDeg), meanDeg: norm(all.saturn.mean.toNumber() / 60) },
-    Rahu: { trueLongitudeDeg: norm(all.rahu.spashtaDeg), meanDeg: norm(all.rahu.mean.toNumber() / 60) },
-    Ketu: { trueLongitudeDeg: norm(all.ketu.spashtaDeg), meanDeg: norm(all.ketu.mean.toNumber() / 60) },
+    planets: {
+      Sun: formatGraha(all.sun),
+      Moon: formatGraha(all.moon),
+      Mars: formatGraha(all.mars),
+      Mercury: formatGraha(all.mercury),
+      Jupiter: formatGraha(all.jupiter),
+      Venus: formatGraha(all.venus),
+      Saturn: formatGraha(all.saturn),
+      Rahu: formatGraha(all.rahu),
+      Ketu: formatGraha(all.ketu),
+    },
+    grahaYuddha: all.grahaYuddha || [],
   };
 }
 
@@ -88,7 +107,7 @@ function evaluateOmniCosmicSystem(params = {}) {
 
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
-  const planets = computeTrueGrahas(aharganaQ);
+  const { planets, grahaYuddha } = computeTrueGrahas(aharganaQ);
 
   // 2. Compute All 24 Classical Vargas for each Graha
   const vargasByGraha = {};
@@ -186,6 +205,7 @@ function evaluateOmniCosmicSystem(params = {}) {
       month: userMonth,
     },
     planets,
+    grahaYuddha,
     vargasByGraha,
     dashas: {
       vimsottari: {

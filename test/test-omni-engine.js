@@ -234,6 +234,55 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
   assert(result.sriYantraResonanceGeometry.all36Resonances.length === 36, 'All 36 resonances present');
 });
 
+// ── Test 6: Planetary Kinematics, Retrograde, Latitudes, Combustion & Graha Yuddha ──
+runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Graha Yuddha', () => {
+  const result = evaluateOmniCosmicSystem({
+    ahargana: 1872865,
+    subDaySpanda: 149171625000n,
+    age: 33,
+    month: 7,
+    elapsedYears: 32.5,
+  });
+
+  const planets = result.planets;
+
+  // 1. Sun daily motion ~ 0.99°/day (within [0.95, 1.05])
+  assert(planets.Sun.dailyMotionDeg > 0.95 && planets.Sun.dailyMotionDeg < 1.05, 'Sun daily motion is canonical');
+  assert.strictEqual(planets.Sun.isRetrograde, false, 'Sun is never retrograde');
+  assert.strictEqual(planets.Sun.motionType, 'Mārgī', 'Sun is Mārgī');
+
+  // 2. Saturn at Ahargaṇa 1872865 is retrograde
+  assert.strictEqual(planets.Saturn.isRetrograde, true, 'Saturn is retrograde at epoch');
+  assert.strictEqual(planets.Saturn.motionType, 'Vakrī', 'Saturn is Vakrī');
+  assert(planets.Saturn.dailyMotionDeg < 0, 'Saturn daily motion is negative');
+
+  // 3. Venus at Ahargaṇa 1872865 is retrograde
+  assert.strictEqual(planets.Venus.isRetrograde, true, 'Venus is retrograde at epoch');
+  assert.strictEqual(planets.Venus.motionType, 'Vakrī', 'Venus is Vakrī');
+
+  // 4. Moon and Venus Vikṣepa (Latitude)
+  assert(typeof planets.Moon.vikshepaDeg === 'number', 'Moon Vikṣepa is evaluated');
+  assert(typeof planets.Venus.vikshepaDeg === 'number', 'Venus Vikṣepa is evaluated');
+  assert(planets.Venus.vikshepaDeg > 0, 'Venus Vikṣepa is non-zero');
+
+  // 5. Rahu and Ketu are always retrograde
+  assert.strictEqual(planets.Rahu.isRetrograde, true, 'Rahu is always retrograde');
+  assert.strictEqual(planets.Ketu.isRetrograde, true, 'Ketu is always retrograde');
+  assert.strictEqual(planets.Rahu.motionType, 'Vakrī', 'Rahu is Vakrī');
+  assert.strictEqual(planets.Ketu.motionType, 'Vakrī', 'Ketu is Vakrī');
+
+  // 6. Graha Yuddha detection array exists
+  assert(Array.isArray(result.grahaYuddha), 'Graha Yuddha array is present');
+
+  // 7. Yoginī Daśā 0-based offset regression test
+  // For Moon in Aśvinī nakshatra (index 1): (1 + 3) / 8 -> Remainder 4 -> 4th Yoginī is Bhrāmarī!
+  // In 0-based array, index is (1 + 2) % 8 = 3 -> Bhrāmarī (Lord: Mars)
+  const asviniArcmin = Q(400n, 1n); // middle of Aśvinī
+  const yDasha = computeYoginiDasha(asviniArcmin, 0);
+  assert(yDasha.activeYogini.includes('Bhrāmarī'), 'Aśvinī Moon must start with Bhrāmarī Yoginī');
+  assert.strictEqual(yDasha.grahaRuler, 'Mars', 'Bhrāmarī lord is Mars');
+});
+
 console.log('\n================================================================');
 console.log(`  ALL ${passedTests}/${totalTests} OMNI-ENGINE TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');
