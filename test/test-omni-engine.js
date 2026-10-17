@@ -1,0 +1,219 @@
+'use strict';
+/**
+ * test-omni-engine.js — Verification Suite for All 24 Vargas, Gocāra Transits, Multi-Daśās & Master Orchestrator
+ */
+
+const assert = require('assert');
+const { Rational, Q } = require('./spanda-lattice');
+const { evaluateAll24Vargas, evaluateShodashavargas, RASHIS } = require('./parashara-hora-vargas');
+const {
+  computeAshtottariDasha,
+  computeYoginiDasha,
+  computeMicroDashaAtInstant,
+} = require('./parashara-dasha-engine');
+const {
+  evaluateFullGochara,
+  analyzeSadeSati,
+  computeTarabala,
+  getKakshyaInfo,
+} = require('./purnanka-gochar-transits');
+const { evaluateOmniCosmicSystem } = require('./omni-cosmic-orchestrator');
+
+console.log('================================================================');
+console.log('   OMNI-COSMIC ENGINE VERIFICATION: 24 VARGAS, GOCĀRA, DAŚĀS    ');
+console.log('================================================================\n');
+
+let totalTests = 0;
+let passedTests = 0;
+
+function runTest(name, fn) {
+  totalTests++;
+  process.stdout.write(`Testing: ${name}... `);
+  const start = Date.now();
+  try {
+    fn();
+    const elapsed = Date.now() - start;
+    console.log(`PASSED (${elapsed} ms)`);
+    passedTests++;
+  } catch (err) {
+    console.log(`FAILED!`);
+    console.error(err);
+    process.exit(1);
+  }
+}
+
+// ── Test 1: Complete 24 Classical Vargas ─────────────────────────────────────
+runTest('All 24 Classical Vargas (D1 to D144) + D150 Nādī on Spanda Lattice', () => {
+  // Sample position: Moon in Sagittarius (Dhanu) at 5° 15' = 245° 15' = 14,715'
+  const arcminQ = Q(14715n, 1n);
+  const vargas = evaluateAll24Vargas(arcminQ);
+
+  const keys = Object.keys(vargas);
+  assert.strictEqual(keys.length, 25, 'Should evaluate 24 vargas + D150 Nādī (total 25 keys)');
+
+  // Verify core varga assignments
+  assert.strictEqual(vargas.d1.rashi.name, 'Dhanu (Sagittarius)', 'D1 should be Dhanu');
+  assert.strictEqual(vargas.d9.division, 'D9', 'D9 present');
+  assert.strictEqual(vargas.d10.division, 'D10', 'D10 present');
+  assert.strictEqual(vargas.d5.division, 'D5', 'D5 present');
+  assert.strictEqual(vargas.d6.division, 'D6', 'D6 present');
+  assert.strictEqual(vargas.d8.division, 'D8', 'D8 present');
+  assert.strictEqual(vargas.d11.division, 'D11', 'D11 present');
+  assert.strictEqual(vargas.d72.division, 'D72', 'D72 present');
+  assert.strictEqual(vargas.d81.division, 'D81', 'D81 present');
+  assert.strictEqual(vargas.d108.division, 'D108', 'D108 present');
+  assert.strictEqual(vargas.d144.division, 'D144', 'D144 present');
+  assert.strictEqual(vargas.d150Nadi.division, 'D150', 'D150 present');
+
+  // Verify valid sign indices [0, 11]
+  for (const [k, v] of Object.entries(vargas)) {
+    if (v.rashiIndex !== undefined) {
+      assert(v.rashiIndex >= 0 && v.rashiIndex <= 11, `${k} rashiIndex must be in [0, 11]`);
+    }
+  }
+});
+
+// ── Test 2: Gocāra Transits with Veddha and Father-Son Exemptions ────────────
+runTest('Classical Gocāra Transits with Veddha & Father-Son Exceptions', () => {
+  const natal = {
+    moonRashiIdx: 8, // Sagittarius
+    moonNakshatra: 19, // Mūla
+    lagnaRashiIdx: 1, // Taurus
+  };
+
+  // Transits: Sun in 11th from Moon (Libra, sign 6 => house 11 from Dhanu)
+  // Mars in 5th from Moon (Aries, sign 0 => house 5 from Dhanu, which causes Veddha to Sun in 11!)
+  const transits = {
+    Sun: 200,      // Libra (house 11 from Dhanu) -> benefic, Veddha house = 5
+    Moon: 45,      // Taurus (house 6 from Dhanu)
+    Mars: 15,      // Aries (house 5 from Dhanu) -> causes Veddha to Sun!
+    Mercury: 210,  // Libra
+    Jupiter: 65,   // Gemini
+    Venus: 140,    // Leo
+    Saturn: 325,   // Aquarius (house 3 from Dhanu -> benefic)
+    Rahu: 18,      // Aries
+    Ketu: 198,     // Libra
+  };
+
+  const res = evaluateFullGochara(natal, transits);
+  assert(res.transits.Sun.isNaturallyBenefic, 'Sun in 11th from Moon is naturally benefic');
+  assert(res.transits.Sun.hasVeddha, 'Mars in 5th house causes Veddha to Sun in 11th');
+  assert.strictEqual(res.transits.Sun.veddhaHouse, 5, 'Veddha house should be 5');
+
+  // Father-Son Veddha exception test:
+  // Sun in 3rd from Moon (Aquarius), Saturn in 9th (Leo).
+  // Ordinarily house 9 causes Veddha to house 3 for Sun, but Saturn is exempted!
+  const transitsExempt = {
+    Sun: 315,     // Aquarius (3rd from Sagittarius)
+    Moon: 45,
+    Mars: 180,
+    Mercury: 210,
+    Jupiter: 65,
+    Venus: 85,    // Gemini (house 7 from Dhanu)
+    Saturn: 135,  // Leo (9th from Sagittarius -> Veddha position for Sun, but Saturn is Sun's son!)
+    Rahu: 18,
+    Ketu: 198,
+  };
+
+  const resExempt = evaluateFullGochara(natal, transitsExempt);
+  assert(resExempt.transits.Sun.isNaturallyBenefic, 'Sun in 3rd is naturally benefic');
+  assert.strictEqual(resExempt.transits.Sun.hasVeddha, false, 'Saturn in 9th cannot cause Veddha to Sun (Father-Son exemption)');
+});
+
+// ── Test 3: Sāḍe Sātī & Dhayyā Phase Detection ──────────────────────────────
+runTest('Sāḍe Sātī 3-Phase Progression & Kantaka / Aṣṭama Dhayyā', () => {
+  const natalMoonRashi = 8; // Sagittarius (Dhanu)
+
+  // 1. Saturn in Scorpio (sign 7) => 12th from Dhanu => Phase 1 Rising
+  const p1 = analyzeSadeSati(natalMoonRashi, 7, 15.5);
+  assert.strictEqual(p1.isSadeSati, true);
+  assert(p1.phase.includes('Phase 1'), 'Must be Phase 1 Rising');
+
+  // 2. Saturn in Sagittarius (sign 8) => 1st from Dhanu => Phase 2 Peak
+  const p2 = analyzeSadeSati(natalMoonRashi, 8, 12.0);
+  assert.strictEqual(p2.isSadeSati, true);
+  assert(p2.phase.includes('Phase 2'), 'Must be Phase 2 Peak');
+
+  // 3. Saturn in Capricorn (sign 9) => 2nd from Dhanu => Phase 3 Setting
+  const p3 = analyzeSadeSati(natalMoonRashi, 9, 25.0);
+  assert.strictEqual(p3.isSadeSati, true);
+  assert(p3.phase.includes('Phase 3'), 'Must be Phase 3 Setting');
+
+  // 4. Saturn in Pisces (sign 11) => 4th from Dhanu => Kantaka Dhayyā
+  const k = analyzeSadeSati(natalMoonRashi, 11, 10.0);
+  assert.strictEqual(k.isSadeSati, false);
+  assert.strictEqual(k.isDhayya, true);
+  assert(k.dhayyaType.includes('Kantaka'), 'Must be Kantaka Shani');
+
+  // 5. Saturn in Cancer (sign 3) => 8th from Dhanu => Aṣṭama Dhayyā
+  const a = analyzeSadeSati(natalMoonRashi, 3, 5.0);
+  assert.strictEqual(a.isDhayya, true);
+  assert(a.dhayyaType.includes('Aṣṭama'), 'Must be Ashtama Shani');
+});
+
+// ── Test 4: Three Classical Daśā Systems ─────────────────────────────────────
+runTest('Triple Daśā Systems: Viṃśottarī, Aṣṭottarī (108y) & Yoginī (36y)', () => {
+  const moonArcminQ = Q(14715n, 1n); // Mūla Nakṣatra (Nakṣatra #19)
+  const elapsedYears = 32.5;
+
+  // Viṃśottarī Micro
+  const elapsedDaysQ = Q(BigInt(Math.round(elapsedYears * 365258756)), 1000000n);
+  const vims = computeMicroDashaAtInstant(moonArcminQ, elapsedDaysQ);
+  assert(vims.hierarchy.mahadasha, 'Viṃśottarī Mahādaśā present');
+  assert(vims.hierarchy.dehadasha, 'Viṃśottarī Dehadaśā present down to Spandas');
+
+  // Aṣṭottarī
+  const asht = computeAshtottariDasha(moonArcminQ, elapsedYears);
+  assert.strictEqual(asht.totalCycleYears, 108);
+  assert(asht.activeMahadasha, 'Aṣṭottarī active lord present');
+  assert(asht.activeAntardasha, 'Aṣṭottarī antardaśā present');
+
+  // Yoginī
+  const yog = computeYoginiDasha(moonArcminQ, elapsedYears);
+  assert.strictEqual(yog.totalCycleYears, 36);
+  assert(yog.activeYogini, 'Yoginī active name present');
+  assert(yog.grahaRuler, 'Yoginī planetary ruler present');
+});
+
+// ── Test 5: Master Omni-Engine Integration ──────────────────────────────────
+runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () => {
+  const result = evaluateOmniCosmicSystem({
+    ahargana: 1872865,
+    subDaySpanda: 149171625000n,
+    age: 33,
+    month: 7,
+    elapsedYears: 32.5,
+  });
+
+  // Verify all sections exist and are populated
+  assert(result.planets.Sun && result.planets.Moon, 'Planetary engine populated');
+  assert(result.vargasByGraha.Sun.vargas24.d1, '24 Vargas calculated for Sun');
+  assert(result.vargasByGraha.Moon.vargas24.d144, 'D144 calculated for Moon');
+  assert(result.vargasByGraha.Jupiter.vargas24.d150Nadi, 'D150 Nādī calculated for Jupiter');
+
+  // Verify Daśās
+  assert(result.dashas.vimsottari.currentMicroHierarchy, 'Viṃśottarī micro-daśā exists');
+  assert(result.dashas.ashtottari.activeMahadasha, 'Aṣṭottarī daśā exists');
+  assert(result.dashas.yogini.activeYogini, 'Yoginī daśā exists');
+
+  // Verify Bhṛgu
+  assert(result.bhrigu.bcp.activeYearHouse.house >= 1 && result.bhrigu.bcp.activeYearHouse.house <= 12, 'BCP active house is valid (1-12)');
+  assert(result.bhrigu.bhriguBindu.bhriguBinduDeg >= 0, 'Bhṛgu Bindu exists');
+
+  // Verify Special Lagnas
+  assert(result.specialLagnas.bhavaLagna.totalLongitudeDeg >= 0, 'Bhāva Lagna exists');
+  assert(result.specialLagnas.pranapadaLagna.totalLongitudeDeg >= 0, 'Prāṇapada exists');
+
+  // Verify Gocāra
+  assert(result.gochara.transits.Saturn, 'Saturn transit evaluated');
+  assert(result.gochara.compositeTransitScore !== undefined, 'Transit composite score evaluated');
+
+  // Verify N-body
+  assert(result.nbodyResonances.jupiterSaturnResonance.emergentResonanceCycleYears > 800, 'Jupiter-Saturn resonance validated');
+  assert(result.nbodyResonances.lunarPerturbations.emergentEvectionArcmin > 70, 'Evection validated');
+  assert(result.nbodyResonances.venusEarthPentagram.angleBetweenPetalsDeg === 72, 'Venus 72° symmetry validated');
+});
+
+console.log('\n================================================================');
+console.log(`  ALL ${passedTests}/${totalTests} OMNI-ENGINE TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log('================================================================\n');

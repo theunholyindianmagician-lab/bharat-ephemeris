@@ -306,12 +306,159 @@ const ASHTAKAVARGA_BINDU_TOTALS = Object.freeze({
   TotalSarvashtakavarga: 337,
 });
 
+// ── 5. Aṣṭottarī Daśā (108 Years) ──────────────────────────────────────────
+const ASHTOTTARI_LORDS = [
+  { lord: 'Sun',     years: 6,  nakshatras: [3, 4, 5] },
+  { lord: 'Moon',    years: 15, nakshatras: [6, 7, 8, 9] },
+  { lord: 'Mars',    years: 8,  nakshatras: [10, 11, 12] },
+  { lord: 'Mercury', years: 17, nakshatras: [13, 14, 15, 16] },
+  { lord: 'Saturn',  years: 10, nakshatras: [17, 18, 19] },
+  { lord: 'Jupiter', years: 19, nakshatras: [20, 21, 22] }, // including Abhijit
+  { lord: 'Rahu',    years: 12, nakshatras: [23, 24, 25] },
+  { lord: 'Venus',   years: 21, nakshatras: [26, 27, 1, 2] },
+];
+const TOTAL_ASHTOTTARI_YEARS = 108;
+
+function computeAshtottariDasha(moonArcminQ, elapsedYears) {
+  let m = Rational.from(moonArcminQ).mod(21600n);
+  if (m.lt(0)) m = m.add(21600n);
+
+  const nakIdx1 = Number(m.n / (m.d * 800n)) + 1;
+  const arcInNak = m.sub(Q(BigInt(nakIdx1 - 1) * 800n, 1n));
+  const frac = arcInNak.div(800n).toNumber();
+
+  let startLordIdx = 0;
+  for (let i = 0; i < ASHTOTTARI_LORDS.length; i++) {
+    if (ASHTOTTARI_LORDS[i].nakshatras.includes(nakIdx1)) {
+      startLordIdx = i;
+      break;
+    }
+  }
+
+  const first = ASHTOTTARI_LORDS[startLordIdx];
+  const balanceYrs = first.years * (1 - frac);
+
+  let curYrs = elapsedYears;
+  let activeIdx = startLordIdx;
+  let dur = balanceYrs;
+
+  if (curYrs < balanceYrs) {
+    dur = balanceYrs;
+  } else {
+    curYrs -= balanceYrs;
+    activeIdx = (activeIdx + 1) % ASHTOTTARI_LORDS.length;
+    while (curYrs >= ASHTOTTARI_LORDS[activeIdx].years) {
+      curYrs -= ASHTOTTARI_LORDS[activeIdx].years;
+      activeIdx = (activeIdx + 1) % ASHTOTTARI_LORDS.length;
+    }
+    dur = ASHTOTTARI_LORDS[activeIdx].years;
+  }
+
+  const activeLord = ASHTOTTARI_LORDS[activeIdx];
+  // Antardaśā within active Mahādaśā
+  let timeInMaha = curYrs;
+  let antarIdx = activeIdx;
+  let antarDur = 0;
+  for (let i = 0; i < ASHTOTTARI_LORDS.length; i++) {
+    const idx = (activeIdx + i) % ASHTOTTARI_LORDS.length;
+    const d = (activeLord.years * ASHTOTTARI_LORDS[idx].years) / TOTAL_ASHTOTTARI_YEARS;
+    if (timeInMaha <= d) {
+      antarIdx = idx;
+      antarDur = d;
+      break;
+    }
+    timeInMaha -= d;
+  }
+
+  return {
+    system: 'Aṣṭottarī Daśā (108 Years)',
+    totalCycleYears: 108,
+    activeMahadasha: activeLord.lord,
+    mahadashaDurationYears: dur,
+    activeAntardasha: ASHTOTTARI_LORDS[antarIdx].lord,
+    antardashaDurationMonths: antarDur * 12,
+  };
+}
+
+// ── 6. Yoginī Daśā (36 Years) ──────────────────────────────────────────────
+const YOGINI_LORDS = [
+  { name: 'Maṅgalā (मङ्गला)', lord: 'Moon',    years: 1 },
+  { name: 'Piṅgalā (पिङ्गला)', lord: 'Sun',     years: 2 },
+  { name: 'Dhānyā (धान्या)',   lord: 'Jupiter', years: 3 },
+  { name: 'Bhrāmarī (भ्रामरी)', lord: 'Mars',    years: 4 },
+  { name: 'Bhadrikā (भद्रिका)', lord: 'Mercury', years: 5 },
+  { name: 'Ulkā (उल्का)',       lord: 'Saturn',  years: 6 },
+  { name: 'Siddhidā (सिद्धिका)', lord: 'Venus',   years: 7 },
+  { name: 'Saṅkaṭā (सङ्कटा)',   lord: 'Rahu',    years: 8 },
+];
+const TOTAL_YOGINI_YEARS = 36;
+
+function computeYoginiDasha(moonArcminQ, elapsedYears) {
+  let m = Rational.from(moonArcminQ).mod(21600n);
+  if (m.lt(0)) m = m.add(21600n);
+
+  const nakIdx1 = Number(m.n / (m.d * 800n)) + 1;
+  const arcInNak = m.sub(Q(BigInt(nakIdx1 - 1) * 800n, 1n));
+  const frac = arcInNak.div(800n).toNumber();
+
+  // (Nakshatra + 3) mod 8 (1-based: 1 to 8)
+  const startYoginiIdx = (nakIdx1 + 3) % 8; // 0 to 7
+  const first = YOGINI_LORDS[startYoginiIdx];
+  const balanceYrs = first.years * (1 - frac);
+
+  let curYrs = elapsedYears % TOTAL_YOGINI_YEARS;
+  let activeIdx = startYoginiIdx;
+  let dur = balanceYrs;
+
+  if (curYrs < balanceYrs) {
+    dur = balanceYrs;
+  } else {
+    curYrs -= balanceYrs;
+    activeIdx = (activeIdx + 1) % 8;
+    while (curYrs >= YOGINI_LORDS[activeIdx].years) {
+      curYrs -= YOGINI_LORDS[activeIdx].years;
+      activeIdx = (activeIdx + 1) % 8;
+    }
+    dur = YOGINI_LORDS[activeIdx].years;
+  }
+
+  const activeYogini = YOGINI_LORDS[activeIdx];
+  // Antardaśā in Yoginī
+  let timeInMaha = curYrs;
+  let antarIdx = activeIdx;
+  let antarDur = 0;
+  for (let i = 0; i < 8; i++) {
+    const idx = (activeIdx + i) % 8;
+    const d = (activeYogini.years * YOGINI_LORDS[idx].years) / TOTAL_YOGINI_YEARS;
+    if (timeInMaha <= d) {
+      antarIdx = idx;
+      antarDur = d;
+      break;
+    }
+    timeInMaha -= d;
+  }
+
+  return {
+    system: 'Yoginī Daśā (36 Years)',
+    totalCycleYears: 36,
+    activeYogini: activeYogini.name,
+    grahaRuler: activeYogini.lord,
+    mahadashaDurationYears: dur,
+    activeAntardashaYogini: YOGINI_LORDS[antarIdx].name,
+    antardashaDurationMonths: antarDur * 12,
+  };
+}
+
 module.exports = {
   VIMSHOTTARI_LORDS,
   TOTAL_DASHA_YEARS,
   ASHTAKAVARGA_BINDU_TOTALS,
+  ASHTOTTARI_LORDS,
+  YOGINI_LORDS,
   computeDashaBalanceAtBirth,
   computeMicroDashaAtInstant,
   computeParasharaSpecialLagnas,
   computeParasharaUpagrahas,
+  computeAshtottariDasha,
+  computeYoginiDasha,
 };

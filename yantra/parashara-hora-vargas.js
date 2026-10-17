@@ -519,8 +519,207 @@ function computeD150Nadi(arcminQ) {
 }
 
 /**
- * Master Ṣoḍaśavarga Evaluator for any celestial position
- * Computes all 16 classical Parāśara divisional charts plus D150 Nādī
+ * Computes D5 (Pañcāṃśa) Chart position: 6°00' (360' arcmin)
+ * Movable signs: start from Aries (0)
+ * Fixed signs: start from Leo (4)
+ * Dual signs: start from Sagittarius (8)
+ */
+function computeD5(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const part = Number(d1.exactArcminInRashi.n / (d1.exactArcminInRashi.d * 360n));
+  const clampedPart = Math.min(part, 4);
+
+  const starts = [0, 4, 8];
+  const signIdx = (starts[d1.rashiIndex % 3] + clampedPart) % 12;
+
+  return {
+    division: 'D5',
+    name: 'Pañcāṃśa (पञ्चांश)',
+    purpose: 'Spiritual Merit, Fame & Punya (पुण्य एवं ख्याति)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D6 (Ṣaṣṭhāṃśa) Chart position: 5°00' (300' arcmin)
+ * Odd signs: start from Aries (0)
+ * Even signs: start from Libra (6)
+ */
+function computeD6(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const isOdd = (d1.rashiIndex % 2 === 0);
+  const part = Number(d1.exactArcminInRashi.n / (d1.exactArcminInRashi.d * 300n));
+  const clampedPart = Math.min(part, 5);
+
+  const startSign = isOdd ? 0 : 6;
+  const signIdx = (startSign + clampedPart) % 12;
+
+  return {
+    division: 'D6',
+    name: 'Ṣaṣṭhāṃśa (षष्ठांश)',
+    purpose: 'Health, Debts, Enemies & Litigation (रोग, ऋण एवं शत्रु)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D8 (Aṣṭāṃśa) Chart position: 3°45' (225' arcmin)
+ * Movable signs: start from Aries (0)
+ * Fixed signs: start from Sagittarius (8)
+ * Dual signs: start from Leo (4)
+ */
+function computeD8(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const part = Number(d1.exactArcminInRashi.n / (d1.exactArcminInRashi.d * 225n));
+  const clampedPart = Math.min(part, 7);
+
+  const starts = [0, 8, 4];
+  const signIdx = (starts[d1.rashiIndex % 3] + clampedPart) % 12;
+
+  return {
+    division: 'D8',
+    name: 'Aṣṭāṃśa (अष्टांश)',
+    purpose: 'Longevity, Sudden Obstacles & Transformations (आयु एवं संकट)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D11 (Ekādaśāṃśa / Rudrāṃśa) Chart position: 1800'/11 arcmin
+ * Movable signs: start from Aries (0)
+ * Fixed signs: start from Scorpio (7)
+ * Dual signs: start from Sagittarius (8)
+ */
+function computeD11(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const step = new Rational(1800n, 11n);
+  const part = Number(d1.exactArcminInRashi.div(step).n / d1.exactArcminInRashi.div(step).d);
+  const clampedPart = Math.min(part, 10);
+
+  const starts = [0, 7, 8];
+  const signIdx = (starts[d1.rashiIndex % 3] + clampedPart) % 12;
+
+  return {
+    division: 'D11',
+    name: 'Ekādaśāṃśa / Rudrāṃśa (रुद्रांश)',
+    purpose: 'Unearned Wealth, Financial Windfalls & Death of Relations (रुद्र फल)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D72 (Aṣṭottarī Aṃśa): 25' arcmin (72 divisions/sign)
+ * 6 cycles of 12 signs
+ */
+function computeD72(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const part = Number(d1.exactArcminInRashi.n / (d1.exactArcminInRashi.d * 25n));
+  const clampedPart = Math.min(part, 71);
+
+  const starts = [0, 4, 8];
+  const signIdx = (starts[d1.rashiIndex % 3] + (clampedPart % 12)) % 12;
+
+  return {
+    division: 'D72',
+    name: 'Aṣṭottarī Aṃśa (अष्टोत्तरी अंश)',
+    purpose: 'Micro-Karmic Modulations & Planetary Energy Distribution (सूक्ष्म कर्म)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D81 (Navanavāṃśa): 200'/9 arcmin (81 divisions/sign)
+ * 9 sub-divisions within each Navāṃśa
+ */
+function computeD81(arcminQ) {
+  const d9 = computeD9(arcminQ);
+  const step = new Rational(200n, 9n);
+  const d1 = computeD1(arcminQ);
+  const navStep = new Rational(200n, 1n);
+  const navPart = Number(d1.exactArcminInRashi.div(navStep).n / d1.exactArcminInRashi.div(navStep).d);
+  const arcInNav = d1.exactArcminInRashi.sub(new Rational(BigInt(Math.min(navPart, 8)) * 200n, 1n));
+  const subPart = Math.min(Number(arcInNav.div(step).n / arcInNav.div(step).d), 8);
+
+  const signIdx = (d9.rashiIndex + subPart) % 12;
+
+  return {
+    division: 'D81',
+    name: 'Navanavāṃśa (नवनवांश)',
+    purpose: 'Supreme Spiritual Core of Navāṃśa (अन्तर्चेतना नवांश)',
+    part: navPart * 9 + subPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D108 (Aṣṭottaraśatāṃśa): 50'/3 arcmin (108 divisions/sign)
+ * 9 cycles of 12 signs (Nakṣatra Pāda modulation)
+ */
+function computeD108(arcminQ) {
+  const d1 = computeD1(arcminQ);
+  const step = new Rational(50n, 3n);
+  const part = Number(d1.exactArcminInRashi.div(step).n / d1.exactArcminInRashi.div(step).d);
+  const clampedPart = Math.min(part, 107);
+
+  const starts = [0, 4, 8];
+  const signIdx = (starts[d1.rashiIndex % 3] + (clampedPart % 12)) % 12;
+
+  return {
+    division: 'D108',
+    name: 'Aṣṭottaraśatāṃśa (अष्टोत्तरशतांश)',
+    purpose: 'Cosmic Fortune & Sacred Nakṣatra Pāda Alignment (परम भाग्य)',
+    part: clampedPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Computes D144 (Dvādaśa-Dvādaśāṃśa): 25'/2 arcmin (144 divisions/sign)
+ * 12 divisions within each Dvādaśāṃśa
+ */
+function computeD144(arcminQ) {
+  const d12 = computeD12(arcminQ);
+  const d1 = computeD1(arcminQ);
+  const d12Step = new Rational(150n, 1n);
+  const d12Part = Number(d1.exactArcminInRashi.div(d12Step).n / d1.exactArcminInRashi.div(d12Step).d);
+  const arcInD12 = d1.exactArcminInRashi.sub(new Rational(BigInt(Math.min(d12Part, 11)) * 150n, 1n));
+  const subStep = new Rational(25n, 2n);
+  const subPart = Math.min(Number(arcInD12.div(subStep).n / arcInD12.div(subStep).d), 11);
+
+  const signIdx = (d12.rashiIndex + subPart) % 12;
+
+  return {
+    division: 'D144',
+    name: 'Dvādaśa-Dvādaśāṃśa (द्वादश-द्वादशांश)',
+    purpose: 'Deep Ancestral Lineage & Soul Transmigration (कुल परम्परा संस्कार)',
+    part: d12Part * 12 + subPart + 1,
+    rashiIndex: signIdx,
+    rashi: RASHIS[signIdx],
+    lord: RASHIS[signIdx].lord,
+  };
+}
+
+/**
+ * Master Ṣoḍaśavarga Evaluator (16 Classical Vargas + D150 Nādī)
  */
 function evaluateShodashavargas(arcminQ) {
   const q = Rational.from(arcminQ);
@@ -541,6 +740,40 @@ function evaluateShodashavargas(arcminQ) {
     d40: computeD40(q),
     d45: computeD45(q),
     d60: computeD60(q),
+    d150Nadi: computeD150Nadi(q),
+  };
+}
+
+/**
+ * Master 24-Varga Evaluator (Complete Classical Hierarchy of 24 Divisional Charts + D150 Nādī)
+ */
+function evaluateAll24Vargas(arcminQ) {
+  const q = Rational.from(arcminQ);
+  return {
+    d1: computeD1(q),
+    d2: computeD2(q),
+    d3: computeD3(q),
+    d4: computeD4(q),
+    d5: computeD5(q),
+    d6: computeD6(q),
+    d7: computeD7(q),
+    d8: computeD8(q),
+    d9: computeD9(q),
+    d10: computeD10(q),
+    d11: computeD11(q),
+    d12: computeD12(q),
+    d16: computeD16(q),
+    d20: computeD20(q),
+    d24: computeD24(q),
+    d27: computeD27(q),
+    d30: computeD30(q),
+    d40: computeD40(q),
+    d45: computeD45(q),
+    d60: computeD60(q),
+    d72: computeD72(q),
+    d81: computeD81(q),
+    d108: computeD108(q),
+    d144: computeD144(q),
     d150Nadi: computeD150Nadi(q),
   };
 }
@@ -596,9 +829,13 @@ module.exports = {
   computeD2,
   computeD3,
   computeD4,
+  computeD5,
+  computeD6,
   computeD7,
+  computeD8,
   computeD9,
   computeD10,
+  computeD11,
   computeD12,
   computeD16,
   computeD20,
@@ -608,7 +845,12 @@ module.exports = {
   computeD40,
   computeD45,
   computeD60,
+  computeD72,
+  computeD81,
+  computeD108,
+  computeD144,
   computeD150Nadi,
   evaluateShodashavargas,
+  evaluateAll24Vargas,
   computeVaishesikakshaScore,
 };

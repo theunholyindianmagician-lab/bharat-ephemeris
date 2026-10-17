@@ -123,7 +123,18 @@ class Rational {
 
   static from(x) {
     if (x instanceof Rational) return x;
-    if (typeof x === 'bigint' || typeof x === 'number') return new Rational(x);
+    if (typeof x === 'bigint') return new Rational(x);
+    if (typeof x === 'number') {
+      if (Number.isInteger(x)) return new Rational(BigInt(x));
+      const s = x.toString();
+      const dot = s.indexOf('.');
+      if (dot !== -1) {
+        const decimals = s.length - dot - 1;
+        const factor = 10 ** Math.min(decimals, 9);
+        return new Rational(BigInt(Math.round(x * factor)), BigInt(factor));
+      }
+      return new Rational(BigInt(Math.round(x * 1000000)), 1000000n);
+    }
     if (Array.isArray(x) && x.length === 2) return new Rational(x[0], x[1]);
     throw new TypeError(`Cannot convert ${x} to Rational`);
   }

@@ -22,6 +22,8 @@ const parasharaHoraVargas = require('./parashara-hora-vargas');
 const parasharaDashaEngine = require('./parashara-dasha-engine');
 const bhriguChakraSamhita = require('./bhrigu-chakra-samhita');
 const purnankaNBodyEngine = require('./purnanka-nbody-engine');
+const purnankaGocharTransits = require('./purnanka-gochar-transits');
+const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -48,10 +50,10 @@ module.exports = {
   // 8. Paripūrṇa Vedic Siddhānta Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)
   ...vedicSiddhanta,
 
-  // 9. Bṛhat Parāśara Horā Ṣoḍaśavargas (D1–D60) & Candra Kalā Nādī D150
+  // 9. Bṛhat Parāśara Horā Ṣoḍaśavargas (D1–D60), Complete 24 Vargas & Candra Kalā Nādī D150
   ...parasharaHoraVargas,
 
-  // 10. Parāśara Viṃśottarī Micro-Daśās (to Spanda level), Special Lagnas & Upagrahas
+  // 10. Multi-Daśā Engine (Viṃśottarī to Spanda, Aṣṭottarī 108y, Yoginī 36y), Special Lagnas & Upagrahas
   ...parasharaDashaEngine,
 
   // 11. Bhṛgu Chakra Paddhati (BCP), Bhṛgu Bindu & Prāṇa-Zodiac Equivalence
@@ -59,4 +61,10 @@ module.exports = {
 
   // 12. Integer Symplectic N-Body Gravitational Perturbation Engine
   ...purnankaNBodyEngine,
+
+  // 13. Classical Gocāra (Transit) Engine (Veddha, Sāḍe Sātī, Kakṣyā, Navatārā, Candrabala)
+  ...purnankaGocharTransits,
+
+  // 14. Master Omni-Cosmic Orchestrator
+  ...omniCosmicOrchestrator,
 };
