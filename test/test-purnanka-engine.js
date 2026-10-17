@@ -195,6 +195,76 @@ runTest('Paripūrṇa Vedic Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)
   assert(v.sankalpa.includes('अवन्तिकापुर्यां'));
 });
 
+// ── Test 10: Sūrya-Siddhānta Śīghraphala & Elongation Bounds ────────────────
+runTest('Sūrya-Siddhānta Śīghraphala & Heliocentric Elongation Limits', () => {
+  const aharganaQ = engine.Q(1872865n, 1n);
+  const meanSun = engine.meanLongitudeArcmin('sun', aharganaQ);
+  const mercSighra = engine.meanLongitudeArcmin('mercury_sighra', aharganaQ);
+  const venSighra = engine.meanLongitudeArcmin('venus_sighra', aharganaQ);
+
+  // In SS 1.29-34: Mercury and Venus mean motion = Mean Sun!
+  // And their orbital revolutions around the Sun are their Śīghrocca.
+  assert(mercSighra.toNumber() > 0);
+  assert(venSighra.toNumber() > 0);
+
+  // Compute full 4-step Spashta positions
+  const merc = engine.computeSpashtaGrahaSS('mercury', aharganaQ);
+  const ven = engine.computeSpashtaGrahaSS('venus', aharganaQ);
+  const sun = engine.computeSpashtaGrahaSS('sun', aharganaQ);
+
+  // Elongation relative to Sun
+  let mercElong = Math.abs(merc.spashtaDeg - sun.spashtaDeg);
+  if (mercElong > 180) mercElong = 360 - mercElong;
+  let venElong = Math.abs(ven.spashtaDeg - sun.spashtaDeg);
+  if (venElong > 180) venElong = 360 - venElong;
+
+  // Mercury must never exceed ~28° elongation; Venus must never exceed ~47° elongation
+  assert(mercElong <= 28.5, `Mercury elongation ${mercElong}° exceeds 28.5° limit!`);
+  assert(venElong <= 47.5, `Venus elongation ${venElong}° exceeds 47.5° limit!`);
+
+  // Verify across 10 distinct historical epochs (from Day 100,000 to Day 2,000,000)
+  for (let d = 100000n; d <= 2000000n; d += 200000n) {
+    const q = engine.Q(d, 1n);
+    const m = engine.computeSpashtaGrahaSS('mercury', q);
+    const v = engine.computeSpashtaGrahaSS('venus', q);
+    const s = engine.computeSpashtaGrahaSS('sun', q);
+
+    let me = Math.abs(m.spashtaDeg - s.spashtaDeg);
+    if (me > 180) me = 360 - me;
+    let ve = Math.abs(v.spashtaDeg - s.spashtaDeg);
+    if (ve > 180) ve = 360 - ve;
+
+    assert(me <= 28.5, `Historical Mercury elongation ${me}° exceeds 28.5° at day ${d}!`);
+    assert(ve <= 47.5, `Historical Venus elongation ${ve}° exceeds 47.5° at day ${d}!`);
+  }
+});
+
+// ── Test 11: Catvāraḥ Saṃskārāḥ (4-Step Correction, SS 2.43–45) Full System ──
+runTest('Catvāraḥ Saṃskārāḥ (4-Step Epicyclic Correction SS 2.43–45)', () => {
+  const aharganaQ = engine.Q(1872865n, 1n);
+  const all = engine.computeAllSpashtaGrahasSS(aharganaQ);
+
+  // Verify all 9 planets are defined and have finite, non-NaN coordinates
+  const grahas = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
+  for (const g of grahas) {
+    assert(all[g] !== undefined, `Missing planet: ${g}`);
+    assert(!isNaN(all[g].spashtaDeg), `NaN detected for planet ${g}`);
+    assert(all[g].spashtaDeg >= 0 && all[g].spashtaDeg < 360, `Out-of-bounds for ${g}: ${all[g].spashtaDeg}`);
+  }
+
+  // Verify that the 5 star-planets (Mars, Mercury, Jupiter, Venus, Saturn)
+  // have non-zero Śīghraphala applied
+  for (const tg of ['mars', 'mercury', 'jupiter', 'venus', 'saturn']) {
+    const p = all[tg];
+    assert(!p.sighraphala2.eq(0n), `${tg} has zero Śīghraphala! 4-step correction must be active.`);
+    assert(!p.mandaphala2.eq(0n), `${tg} has zero Mandaphala! Manda correction must be active.`);
+  }
+
+  // Verify Ketu is exact opposition of Rahu (180° away)
+  const diffRahuKetu = Math.abs(all.rahu.spashtaDeg - all.ketu.spashtaDeg);
+  assert(Math.abs(diffRahuKetu - 180) < 1e-4, 'Ketu is not in exact 180° opposition to Rahu!');
+});
+
 console.log('\n================================================================');
-console.log(`  ALL ${testsPassed}/9 TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log(`  ALL ${testsPassed}/11 TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');

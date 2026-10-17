@@ -136,32 +136,19 @@ function degToDMS(deg) {
   };
 }
 
-// Compute true places
-const lSunArcmin = engine.trueSunLongitudeArcmin(aharganaQ).toNumber();
-const lMoonArcmin = engine.trueMoonLongitudeArcmin(aharganaQ).toNumber();
-const lMarsMean = engine.meanLongitudeArcmin('mars', aharganaQ).toNumber() / 60;
-const lBudhaSighra = engine.meanLongitudeArcmin('mercury_sighra', aharganaQ).toNumber() / 60;
-const lGuruMean = engine.meanLongitudeArcmin('jupiter', aharganaQ).toNumber() / 60;
-const lShukraSighra = engine.meanLongitudeArcmin('venus_sighra', aharganaQ).toNumber() / 60;
-const lShaniMean = engine.meanLongitudeArcmin('saturn', aharganaQ).toNumber() / 60;
-const lRahuMean = engine.meanLongitudeArcmin('moon_node', aharganaQ).toNumber() / 60;
-const lKetuMean = (lRahuMean + 180) % 360;
-
-// Incorporate Great Inequality for Guru & Shani
-const gi = engine.greatInequalityHarmonics(lGuruMean, lShaniMean);
-const lGuruTrue = lGuruMean + (gi.jupiterArcsec / 3600);
-const lShaniTrue = lShaniMean + (gi.saturnArcsec / 3600);
+// Compute true places via Sūrya-Siddhānta 4-Step Correction (Catvāraḥ Saṃskārāḥ)
+const allSpashta = engine.computeAllSpashtaGrahasSS(aharganaQ);
 
 const grahaSphutas = {
-  surya:   degToDMS(lSunArcmin / 60),
-  chandra: degToDMS(lMoonArcmin / 60),
-  mangala: degToDMS(lMarsMean),
-  budha:   degToDMS(lBudhaSighra),
-  guru:    degToDMS(lGuruTrue),
-  shukra:  degToDMS(lShukraSighra),
-  shani:   degToDMS(lShaniTrue),
-  rahu:    degToDMS(lRahuMean),
-  ketu:    degToDMS(lKetuMean),
+  surya:   degToDMS(allSpashta.sun.spashtaDeg),
+  chandra: degToDMS(allSpashta.moon.spashtaDeg),
+  mangala: degToDMS(allSpashta.mars.spashtaDeg),
+  budha:   degToDMS(allSpashta.mercury.spashtaDeg),
+  guru:    degToDMS(allSpashta.jupiter.spashtaDeg),
+  shukra:  degToDMS(allSpashta.venus.spashtaDeg),
+  shani:   degToDMS(allSpashta.saturn.spashtaDeg),
+  rahu:    degToDMS(allSpashta.rahu.spashtaDeg),
+  ketu:    degToDMS(allSpashta.ketu.spashtaDeg),
 };
 
 // ── 6. Tithi Anta & Transition Durations ────────────────────────────────────

@@ -42,6 +42,9 @@ const {
   ssSineRational,
   meanLongitudeArcmin,
   mandaphalaArcmin,
+  sighraphalaArcmin,
+  computeSpashtaGrahaSS,
+  computeAllSpashtaGrahasSS,
   greatInequalityHarmonics,
 } = require('./purnanka-graha-engine');
 
@@ -446,30 +449,18 @@ function formatDMS(deg) {
 }
 
 function computeAllGrahaSphutas(aharganaQ) {
-  const lSun = engineTrueSun(aharganaQ).toNumber() / 60;
-  const lMoon = engineTrueMoon(aharganaQ).toNumber() / 60;
-  const lMars = meanLongitudeArcmin('mars', aharganaQ).toNumber() / 60;
-  const lBudha = meanLongitudeArcmin('mercury_sighra', aharganaQ).toNumber() / 60;
-  const lGuruMean = meanLongitudeArcmin('jupiter', aharganaQ).toNumber() / 60;
-  const lShukra = meanLongitudeArcmin('venus_sighra', aharganaQ).toNumber() / 60;
-  const lShaniMean = meanLongitudeArcmin('saturn', aharganaQ).toNumber() / 60;
-  const lRahu = meanLongitudeArcmin('moon_node', aharganaQ).toNumber() / 60;
-  const lKetu = (lRahu + 180) % 360;
-
-  const gi = greatInequalityHarmonics(lGuruMean, lShaniMean);
-  const lGuru = lGuruMean + (gi.jupiterArcsec / 3600);
-  const lShani = lShaniMean + (gi.saturnArcsec / 3600);
+  const all = computeAllSpashtaGrahasSS(aharganaQ);
 
   return {
-    सूर्य:   formatDMS(lSun),
-    चन्द्र:  formatDMS(lMoon),
-    मङ्गल:  formatDMS(lMars),
-    बुध:    formatDMS(lBudha),
-    गुरु:   formatDMS(lGuru),
-    शुक्र:   formatDMS(lShukra),
-    शनि:   formatDMS(lShani),
-    राहु:   formatDMS(lRahu),
-    केतु:   formatDMS(lKetu),
+    सूर्य:   formatDMS(all.sun.spashtaDeg),
+    चन्द्र:  formatDMS(all.moon.spashtaDeg),
+    मङ्गल:  formatDMS(all.mars.spashtaDeg),
+    बुध:    formatDMS(all.mercury.spashtaDeg),
+    गुरु:   formatDMS(all.jupiter.spashtaDeg),
+    शुक्र:   formatDMS(all.venus.spashtaDeg),
+    शनि:   formatDMS(all.saturn.spashtaDeg),
+    राहु:   formatDMS(all.rahu.spashtaDeg),
+    केतु:   formatDMS(all.ketu.spashtaDeg),
   };
 }
 

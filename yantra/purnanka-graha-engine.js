@@ -25,6 +25,7 @@
 const {
   Q,
   Rational,
+  integerSqrt,
   N_SPANDAS,
   SPANDAS_PER_ARCMIN,
   SPANDAS_PER_ARCSEC,
@@ -196,6 +197,313 @@ function mandaphalaArcmin(grahaKey, meanArcminQ, mandoccaArcminQ) {
   };
 }
 
+// ── 4b. Sūrya-Siddhānta Inverse Sine & Śīghraphala (Equation of Second Anomaly) ──
+/**
+ * Exact rational inverse sine interpolation using the 24-entry SS Jya table.
+ * Given Jya J in [0, 3438'], returns the arc in arcminutes [0, 5400'] (0° to 90°).
+ */
+function ssArcSineRational(jyaQ) {
+  let j = Rational.from(jyaQ);
+  if (j.lt(0n)) j = j.neg();
+  if (j.gt(3438n)) j = Q(3438n, 1n);
+
+  let jN = j.n;
+  let jD = j.d;
+  while (jN > 10n ** 200n || jD > 10n ** 200n) {
+    jN /= 10n ** 50n;
+    jD /= 10n ** 50n;
+  }
+  const jNum = Number(jN) / Number(jD);
+
+  let idx = 0;
+  for (let i = 0; i < 24; i++) {
+    if (Number(SS_JYA_TABLE[i]) <= jNum && jNum <= Number(SS_JYA_TABLE[i + 1])) {
+      idx = i;
+      break;
+    }
+  }
+  const j0 = SS_JYA_TABLE[idx];
+  const j1 = SS_JYA_TABLE[idx + 1];
+  const delta = j1 - j0;
+  if (delta === 0n) return Q(BigInt(idx * 225), 1n);
+
+  const frac = j.sub(Q(j0, 1n)).mul(225n).div(delta);
+  return Q(BigInt(idx * 225), 1n).add(frac);
+}
+
+/**
+ * Computes Śīghraphala according to Sūrya-Siddhānta 2.39–42 on the pure integer Spanda lattice.
+ *
+ * @param {string} grahaKey - 'mars', 'mercury', 'jupiter', 'venus', 'saturn'
+ * @param {Rational|number|BigInt} planetArcminQ - Longitude of planet or Mandaspaṣṭa in arcmin [0, 21600)
+ * @param {Rational|number|BigInt} sighroccaArcminQ - Longitude of Śīghrocca in arcmin [0, 21600)
+ */
+function sighraphalaArcmin(grahaKey, planetArcminQ, sighroccaArcminQ) {
+  const planet = Rational.from(planetArcminQ);
+  const ucca = Rational.from(sighroccaArcminQ);
+  const ep = EPICYCLES[grahaKey];
+  if (!ep || ep.sighraEven.eq(0n)) {
+    return {
+      equation: Q(0n, 1n),
+      sign: 0n,
+      appliedArcmin: Q(0n, 1n),
+      karna: Q(3438n, 1n),
+      dohphala: Q(0n, 1n),
+      kotiphala: Q(0n, 1n),
+      sphutaKoti: Q(3438n, 1n),
+    };
+  }
+
+  // Kendra = Śīghrocca - Planet (mod 21,600')
+  let kendra = ucca.sub(planet).mod(21600n);
+  if (kendra.lt(0n)) kendra = kendra.add(21600n);
+
+  let bhuja, koti, isFirstOrFourth;
+  let sign = 1n; // + if 0 < kendra < 180°, - if 180° < kendra < 360°
+
+  if (kendra.lte(5400n)) {
+    bhuja = kendra;
+    koti = Q(5400n, 1n).sub(kendra);
+    isFirstOrFourth = true;
+    sign = 1n;
+  } else if (kendra.lte(10800n)) {
+    bhuja = Q(10800n, 1n).sub(kendra);
+    koti = kendra.sub(5400n);
+    isFirstOrFourth = false;
+    sign = 1n;
+  } else if (kendra.lte(16200n)) {
+    bhuja = kendra.sub(10800n);
+    koti = Q(16200n, 1n).sub(kendra);
+    isFirstOrFourth = false;
+    sign = -1n;
+  } else {
+    bhuja = Q(21600n, 1n).sub(kendra);
+    koti = kendra.sub(16200n);
+    isFirstOrFourth = true;
+    sign = -1n;
+  }
+
+  const sinBhuja = ssSineRational(bhuja);
+  const sinKoti = ssSineRational(koti);
+
+  // Variable Epicycle Circumference (SS 2.38):
+  // Ep = epEven - (epEven - epOdd) * sin(bhuja) / R
+  const epDiff = ep.sighraEven.sub(ep.sighraOdd);
+  const currentEp = ep.sighraEven.sub(epDiff.mul(sinBhuja).div(R_SINE));
+
+  // Dohphala = sin(bhuja) * currentEp / 360
+  // Kotiphala = sin(koti) * currentEp / 360
+  const dohphala = sinBhuja.mul(currentEp).div(360n);
+  const kotiphala = sinKoti.mul(currentEp).div(360n);
+
+  // Sphuṭa Koṭi (SS 2.39–41):
+  // R + kotiphala in 1st & 4th quadrants; R - kotiphala in 2nd & 3rd quadrants
+  const sphutaKoti = isFirstOrFourth
+    ? Q(R_SINE, 1n).add(kotiphala)
+    : Q(R_SINE, 1n).sub(kotiphala);
+
+  // Śīghra Karṇa K = sqrt((Sphuṭa Koṭi)^2 + (Dohphala)^2)
+  const kotiSq = sphutaKoti.mul(sphutaKoti);
+  const dohSq = dohphala.mul(dohphala);
+  const sumSq = kotiSq.add(dohSq);
+
+  // Pure integer square root on BigInt with 10^9 scaling (10^18 on squared)
+  const scale = 1000000000n;
+  const bigNum = sumSq.n * scale * scale;
+  const bigDen = sumSq.d;
+  const sqrtVal = integerSqrt(bigNum / bigDen);
+  const karna = Q(sqrtVal, scale);
+
+  // Śīghra Jya = (R * Dohphala) / Karna
+  const jya = Q(R_SINE, 1n).mul(dohphala).div(karna);
+  const sighraEquation = ssArcSineRational(jya);
+
+  return {
+    equation: sighraEquation,
+    sign,
+    appliedArcmin: sighraEquation.mul(sign),
+    karna,
+    dohphala,
+    kotiphala,
+    sphutaKoti,
+  };
+}
+
+/**
+ * Classical Mandoccas (Apogees) in Arcminutes (SS 1.41–44)
+ */
+const CANONICAL_MANDOCCAS_ARCMIN = Object.freeze({
+  mars: Q(7800n, 1n),     // 130°
+  mercury: Q(13200n, 1n), // 220°
+  jupiter: Q(10260n, 1n), // 171°
+  venus: Q(4800n, 1n),    // 80°
+  saturn: Q(14160n, 1n),  // 236°
+});
+
+/**
+ * Computes the true geocentric position (Spaṣṭa Graha) of any graha according to
+ * the full Sūrya-Siddhānta 4-step correction (चतुर्वार संस्कार / Catvāraḥ Saṃskārāḥ, SS 2.43–45):
+ *
+ * For Sun & Moon: Mandaphala (Equation of Centre).
+ * For Rāhu & Ketu: Westward nodal regression.
+ * For Mars, Mercury, Jupiter, Venus, Saturn (Tārāgrahas):
+ *   Step 1: 1/2 Śīghraphala applied to Mean Graha
+ *   Step 2: 1/2 Mandaphala applied to Mean Graha
+ *   Step 3: Full Mandaphala applied to Mean Graha -> Mandaspaṣṭa
+ *   Step 4: Full Śīghraphala applied to Mandaspaṣṭa -> Spaṣṭa Graha
+ *
+ * Inner vs Outer Planets:
+ * - Inner (Mercury, Venus): Mean Graha = Mean Sun; Śīghrocca = mercury_sighra / venus_sighra.
+ * - Outer (Mars, Jupiter, Saturn): Mean Graha = orbital revolutions; Śīghrocca = Mean Sun.
+ */
+function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
+  const q = Rational.from(aharganaQ);
+  const meanSun = meanLongitudeArcmin('sun', q);
+
+  if (grahaKey === 'sun') {
+    const apogee = meanLongitudeArcmin('sun_apogee', q);
+    const manda = mandaphalaArcmin('sun', meanSun, apogee);
+    let truePos = meanSun.add(manda.appliedArcmin).mod(21600n);
+    if (truePos.lt(0n)) truePos = truePos.add(21600n);
+    return {
+      grahaKey: 'sun',
+      mean: meanSun,
+      sighrocca: meanSun,
+      mandocca: apogee,
+      mandaspashta: truePos,
+      spashta: truePos,
+      spashtaDeg: truePos.toNumber() / 60,
+      mandaphala: manda.appliedArcmin,
+      sighraphala: Q(0n, 1n),
+    };
+  }
+
+  if (grahaKey === 'moon') {
+    const meanMoon = meanLongitudeArcmin('moon', q);
+    const apogee = meanLongitudeArcmin('moon_apogee', q);
+    const manda = mandaphalaArcmin('moon', meanMoon, apogee);
+    let truePos = meanMoon.add(manda.appliedArcmin).mod(21600n);
+    if (truePos.lt(0n)) truePos = truePos.add(21600n);
+    return {
+      grahaKey: 'moon',
+      mean: meanMoon,
+      sighrocca: meanMoon,
+      mandocca: apogee,
+      mandaspashta: truePos,
+      spashta: truePos,
+      spashtaDeg: truePos.toNumber() / 60,
+      mandaphala: manda.appliedArcmin,
+      sighraphala: Q(0n, 1n),
+    };
+  }
+
+  if (grahaKey === 'moon_node' || grahaKey === 'rahu') {
+    const meanRahu = meanLongitudeArcmin('moon_node', q);
+    return {
+      grahaKey: 'rahu',
+      mean: meanRahu,
+      sighrocca: meanRahu,
+      mandocca: meanRahu,
+      mandaspashta: meanRahu,
+      spashta: meanRahu,
+      spashtaDeg: meanRahu.toNumber() / 60,
+      mandaphala: Q(0n, 1n),
+      sighraphala: Q(0n, 1n),
+    };
+  }
+
+  if (grahaKey === 'ketu') {
+    const meanRahu = meanLongitudeArcmin('moon_node', q);
+    let ketu = meanRahu.add(10800n).mod(21600n);
+    if (ketu.lt(0n)) ketu = ketu.add(21600n);
+    return {
+      grahaKey: 'ketu',
+      mean: ketu,
+      sighrocca: ketu,
+      mandocca: ketu,
+      mandaspashta: ketu,
+      spashta: ketu,
+      spashtaDeg: ketu.toNumber() / 60,
+      mandaphala: Q(0n, 1n),
+      sighraphala: Q(0n, 1n),
+    };
+  }
+
+  const mandocca = CANONICAL_MANDOCCAS_ARCMIN[grahaKey] || Q(7800n, 1n);
+
+  let meanGraha, sighrocca;
+  if (grahaKey === 'mercury') {
+    meanGraha = meanSun;
+    sighrocca = meanLongitudeArcmin('mercury_sighra', q);
+  } else if (grahaKey === 'venus') {
+    meanGraha = meanSun;
+    sighrocca = meanLongitudeArcmin('venus_sighra', q);
+  } else {
+    meanGraha = meanLongitudeArcmin(grahaKey, q);
+    sighrocca = meanSun;
+  }
+
+  // ── Sūrya-Siddhānta 2.43–45 Catvāraḥ Saṃskārāḥ ─────────────────────────
+  // Step 1: 1/2 Śīghraphala on Mean
+  const sf1 = sighraphalaArcmin(grahaKey, meanGraha, sighrocca);
+  const halfSf1 = sf1.appliedArcmin.div(2n);
+  const p1 = meanGraha.add(halfSf1).mod(21600n);
+
+  // Step 2: 1/2 Mandaphala on Mean (using Kendra from p1)
+  const mf1 = mandaphalaArcmin(grahaKey, p1, mandocca);
+  const halfMf1 = mf1.appliedArcmin.div(2n);
+  const p2 = meanGraha.add(halfMf1).mod(21600n);
+
+  // Step 3: Full Mandaphala on Mean (using Kendra from p2) -> Mandaspaṣṭa
+  const mf2 = mandaphalaArcmin(grahaKey, p2, mandocca);
+  let mandaspashta = meanGraha.add(mf2.appliedArcmin).mod(21600n);
+  if (mandaspashta.lt(0n)) mandaspashta = mandaspashta.add(21600n);
+
+  // Step 4: Full Śīghraphala on Mandaspaṣṭa (using Kendra from Mandaspaṣṭa) -> Spaṣṭa Graha
+  const sf2 = sighraphalaArcmin(grahaKey, mandaspashta, sighrocca);
+  let spashta = mandaspashta.add(sf2.appliedArcmin).mod(21600n);
+  if (spashta.lt(0n)) spashta = spashta.add(21600n);
+
+  // Apply optional multi-century Great Inequality harmonics for Jupiter/Saturn
+  let giArcsec = 0;
+  if (options.applyGreatInequality !== false && (grahaKey === 'jupiter' || grahaKey === 'saturn')) {
+    const lJMean = meanLongitudeArcmin('jupiter', q).toNumber() / 60;
+    const lSaMean = meanLongitudeArcmin('saturn', q).toNumber() / 60;
+    const gi = greatInequalityHarmonics(lJMean, lSaMean);
+    giArcsec = (grahaKey === 'jupiter') ? gi.jupiterArcsec : gi.saturnArcsec;
+    const giArcminQ = Q(BigInt(Math.round(giArcsec * 1000)), 60000n);
+    spashta = spashta.add(giArcminQ).mod(21600n);
+    if (spashta.lt(0n)) spashta = spashta.add(21600n);
+  }
+
+  return {
+    grahaKey,
+    mean: meanGraha,
+    sighrocca,
+    mandocca,
+    mandaspashta,
+    spashta,
+    spashtaDeg: spashta.toNumber() / 60,
+    sighraphala1: sf1.appliedArcmin,
+    mandaphala1: mf1.appliedArcmin,
+    mandaphala2: mf2.appliedArcmin,
+    sighraphala2: sf2.appliedArcmin,
+    giHarmonicArcsec: giArcsec,
+  };
+}
+
+/**
+ * Computes all 9 true planets for an Ahargaṇa.
+ */
+function computeAllSpashtaGrahasSS(aharganaQ, options = {}) {
+  const grahas = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
+  const results = {};
+  for (const g of grahas) {
+    results[g] = computeSpashtaGrahaSS(g, aharganaQ, options);
+  }
+  return results;
+}
+
 // ── 5. Multi-Century Physical Closed-Form Harmonics ─────────────────────────
 /**
  * 883-Year Great Inequality Harmonic for Jupiter and Saturn.
@@ -323,12 +631,17 @@ function jupiterPhysicalDynamics() {
 module.exports = {
   BHAGANAS,
   EPICYCLES,
+  CANONICAL_MANDOCCAS_ARCMIN,
   SS_JYA_TABLE,
   R_SINE,
   ssSineRational,
+  ssArcSineRational,
   madhavaSineRational,
   meanLongitudeArcmin,
   mandaphalaArcmin,
+  sighraphalaArcmin,
+  computeSpashtaGrahaSS,
+  computeAllSpashtaGrahasSS,
   greatInequalityHarmonics,
   venusPentagramResonance,
   mercuryRelativisticPrecession,

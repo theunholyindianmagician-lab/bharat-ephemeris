@@ -23,6 +23,7 @@ const parasharaDashaEngine = require('./parashara-dasha-engine');
 const bhriguChakraSamhita = require('./bhrigu-chakra-samhita');
 const purnankaNBodyEngine = require('./purnanka-nbody-engine');
 const purnankaGocharTransits = require('./purnanka-gochar-transits');
+const purnankaBhavaGuna = require('./purnanka-bhava-guna-engine');
 const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
 
 module.exports = {
@@ -65,6 +66,9 @@ module.exports = {
   // 13. Classical Gocāra (Transit) Engine (Veddha, Sāḍe Sātī, Kakṣyā, Navatārā, Candrabala)
   ...purnankaGocharTransits,
 
-  // 14. Master Omni-Cosmic Orchestrator
+  // 14. 27 Nakṣatras, 12 Bhāvas (Cusps, Sandhis, Chalita) & 3 Guṇas (Sattva/Rajas/Tamas)
+  ...purnankaBhavaGuna,
+
+  // 15. Master Omni-Cosmic Orchestrator
   ...omniCosmicOrchestrator,
 };

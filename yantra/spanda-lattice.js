@@ -104,12 +104,25 @@ class Rational {
   }
 
   toNumber() {
-    return Number(this.n) / Number(this.d);
+    if (this.d === 1n) return Number(this.n);
+    let n = this.n;
+    let d = this.d;
+    while (n > 10n ** 200n || n < -(10n ** 200n) || d > 10n ** 200n) {
+      n /= 10n ** 50n;
+      d /= 10n ** 50n;
+    }
+    return Number(n) / Number(d);
   }
 
   toFixed(digits = 6) {
+    let n = this.n;
+    let d = this.d;
+    while (n > 10n ** 200n || n < -(10n ** 200n) || d > 10n ** 200n) {
+      n /= 10n ** 50n;
+      d /= 10n ** 50n;
+    }
     const factor = 10n ** BigInt(digits);
-    const scaled = (this.n * factor) / this.d;
+    const scaled = (n * factor) / d;
     const sign = scaled < 0n ? '-' : '';
     const absVal = scaled < 0n ? -scaled : scaled;
     const intPart = absVal / factor;
@@ -198,10 +211,29 @@ function integerBisection(fn, target, tLow, tHigh) {
   return hi;
 }
 
+/**
+ * Pure integer square root for BigInt via Babylonian/Newton iteration.
+ * Returns floor(sqrt(n)).
+ */
+function integerSqrt(n) {
+  n = BigInt(n);
+  if (n < 0n) throw new RangeError('Square root of negative BigInt');
+  if (n === 0n) return 0n;
+  let x0 = n / 2n;
+  if (x0 === 0n) return 1n;
+  let x1 = (x0 + n / x0) / 2n;
+  while (x1 < x0) {
+    x0 = x1;
+    x1 = (x0 + n / x0) / 2n;
+  }
+  return x0;
+}
+
 module.exports = {
   Rational,
   Q,
   gcdBigInt,
+  integerSqrt,
   SPANDAS_PER_TURN,
   N_SPANDAS,
   SPANDAS_PER_ARCMIN,

@@ -19,6 +19,9 @@ const { computeParamparikAhargana } = require('./paramparik-ganita');
 const {
   meanLongitudeArcmin,
   mandaphalaArcmin,
+  sighraphalaArcmin,
+  computeSpashtaGrahaSS,
+  computeAllSpashtaGrahasSS,
   greatInequalityHarmonics,
 } = require('./purnanka-graha-engine');
 const { evaluateAll24Vargas, evaluateShodashavargas, computeVaishesikakshaScore } = require('./parashara-hora-vargas');
@@ -41,37 +44,15 @@ const {
   simulateVenusEarthPentagramResonance,
 } = require('./purnanka-nbody-engine');
 const { evaluateFullGochara } = require('./purnanka-gochar-transits');
+const {
+  computeSiddhanticLagnaAndMC,
+  computeSripatiBhavaSphuta,
+  evaluateBhavaChalita,
+  computeTriGunaEquilibriumMatrix,
+} = require('./purnanka-bhava-guna-engine');
 
 function computeTrueGrahas(aharganaQ) {
-  const q = Rational.from(aharganaQ);
-  const lSunMean = meanLongitudeArcmin('sun', q);
-  const lMoonMean = meanLongitudeArcmin('moon', q);
-  const lMarsMean = meanLongitudeArcmin('mars', q);
-  const lBudhaMean = meanLongitudeArcmin('mercury_sighra', q);
-  const lGuruMean = meanLongitudeArcmin('jupiter', q);
-  const lShukraMean = meanLongitudeArcmin('venus_sighra', q);
-  const lShaniMean = meanLongitudeArcmin('saturn', q);
-  const lRahuMean = meanLongitudeArcmin('moon_node', q);
-
-  const sunApogee = meanLongitudeArcmin('sun_apogee', q);
-  const moonApogee = meanLongitudeArcmin('moon_apogee', q);
-  const marsApogee = Q(7800n, 1n);
-  const mercuryApogee = Q(13200n, 1n);
-  const jupiterApogee = Q(10260n, 1n);
-  const venusApogee = Q(4800n, 1n);
-  const saturnApogee = Q(14160n, 1n);
-
-  const lSun = lSunMean.add(mandaphalaArcmin('sun', lSunMean, sunApogee).appliedArcmin).toNumber() / 60;
-  const lMoon = lMoonMean.add(mandaphalaArcmin('moon', lMoonMean, moonApogee).appliedArcmin).toNumber() / 60;
-  const lMars = lMarsMean.add(mandaphalaArcmin('mars', lMarsMean, marsApogee).appliedArcmin).toNumber() / 60;
-  const lBudha = lBudhaMean.add(mandaphalaArcmin('mercury', lBudhaMean, mercuryApogee).appliedArcmin).toNumber() / 60;
-
-  const gi = greatInequalityHarmonics(lGuruMean.toNumber() / 60, lShaniMean.toNumber() / 60);
-  const lGuru = (lGuruMean.add(mandaphalaArcmin('jupiter', lGuruMean, jupiterApogee).appliedArcmin).toNumber() / 60) + (gi.jupiterArcsec / 3600);
-  const lShani = (lShaniMean.add(mandaphalaArcmin('saturn', lShaniMean, saturnApogee).appliedArcmin).toNumber() / 60) + (gi.saturnArcsec / 3600);
-  const lShukra = lShukraMean.add(mandaphalaArcmin('venus', lShukraMean, venusApogee).appliedArcmin).toNumber() / 60;
-  const lRahu = (lRahuMean.toNumber() / 60 + 360) % 360;
-  const lKetu = (lRahu + 180) % 360;
+  const all = computeAllSpashtaGrahasSS(aharganaQ);
 
   function norm(d) {
     let x = d % 360;
@@ -80,15 +61,15 @@ function computeTrueGrahas(aharganaQ) {
   }
 
   return {
-    Sun: { trueLongitudeDeg: norm(lSun) },
-    Moon: { trueLongitudeDeg: norm(lMoon) },
-    Mars: { trueLongitudeDeg: norm(lMars) },
-    Mercury: { trueLongitudeDeg: norm(lBudha) },
-    Jupiter: { trueLongitudeDeg: norm(lGuru) },
-    Venus: { trueLongitudeDeg: norm(lShukra) },
-    Saturn: { trueLongitudeDeg: norm(lShani) },
-    Rahu: { trueLongitudeDeg: norm(lRahu) },
-    Ketu: { trueLongitudeDeg: norm(lKetu) },
+    Sun: { trueLongitudeDeg: norm(all.sun.spashtaDeg), meanDeg: norm(all.sun.mean.toNumber() / 60) },
+    Moon: { trueLongitudeDeg: norm(all.moon.spashtaDeg), meanDeg: norm(all.moon.mean.toNumber() / 60) },
+    Mars: { trueLongitudeDeg: norm(all.mars.spashtaDeg), meanDeg: norm(all.mars.mean.toNumber() / 60) },
+    Mercury: { trueLongitudeDeg: norm(all.mercury.spashtaDeg), meanDeg: norm(all.mercury.mean.toNumber() / 60) },
+    Jupiter: { trueLongitudeDeg: norm(all.jupiter.spashtaDeg), meanDeg: norm(all.jupiter.mean.toNumber() / 60) },
+    Venus: { trueLongitudeDeg: norm(all.venus.spashtaDeg), meanDeg: norm(all.venus.mean.toNumber() / 60) },
+    Saturn: { trueLongitudeDeg: norm(all.saturn.spashtaDeg), meanDeg: norm(all.saturn.mean.toNumber() / 60) },
+    Rahu: { trueLongitudeDeg: norm(all.rahu.spashtaDeg), meanDeg: norm(all.rahu.mean.toNumber() / 60) },
+    Ketu: { trueLongitudeDeg: norm(all.ketu.spashtaDeg), meanDeg: norm(all.ketu.mean.toNumber() / 60) },
   };
 }
 
@@ -173,6 +154,15 @@ function evaluateOmniCosmicSystem(params = {}) {
     venusEarthPentagram: simulateVenusEarthPentagramResonance(),
   };
 
+  // 8. The 12 Bhāvas (Lagna, Daśama MC, Śrīpati Cusps, Sandhis & Bhāva Chalita)
+  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : 5.1407;
+  const lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula);
+  const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.mcDeg);
+  const bhavaChalita = evaluateBhavaChalita(planets, bhavaSphuta);
+
+  // 9. The 3 Guṇas (Sattva, Rajas, Tamas) Composite Equilibrium Matrix
+  const triGunaEquilibrium = computeTriGunaEquilibriumMatrix(planets, bhavaChalita);
+
   return {
     meta: {
       ahargana,
@@ -198,6 +188,12 @@ function evaluateOmniCosmicSystem(params = {}) {
     },
     specialLagnas,
     upagrahas,
+    bhavas: {
+      lagnaAndMC,
+      bhavaSphuta,
+      bhavaChalita,
+    },
+    triGunaEquilibrium,
     gochara,
     nbodyResonances: nbody,
   };

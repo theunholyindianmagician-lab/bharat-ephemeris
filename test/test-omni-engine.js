@@ -208,6 +208,19 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
   assert(result.gochara.transits.Saturn, 'Saturn transit evaluated');
   assert(result.gochara.compositeTransitScore !== undefined, 'Transit composite score evaluated');
 
+  // Verify 12 Bhāvas (Cusps, Sandhis, Chalita)
+  assert(result.bhavas.lagnaAndMC.lagnaDeg >= 0 && result.bhavas.lagnaAndMC.lagnaDeg < 360, 'Lagna validated');
+  assert(result.bhavas.bhavaSphuta.bhavas.length === 12, '12 Bhāvas created');
+  assert(result.bhavas.bhavaSphuta.sandhis.length === 12, '12 Bhāva Sandhis created');
+  assert(result.bhavas.bhavaChalita.Saturn.assignedBhava >= 1 && result.bhavas.bhavaChalita.Saturn.assignedBhava <= 12, 'Bhāva Chalita validated for Saturn');
+
+  // Verify 3 Guṇas (Sattva, Rajas, Tamas)
+  assert(result.triGunaEquilibrium.percentages.sattva > 0, 'Sattva percentage evaluated');
+  assert(result.triGunaEquilibrium.percentages.rajas > 0, 'Rajas percentage evaluated');
+  assert(result.triGunaEquilibrium.percentages.tamas > 0, 'Tamas percentage evaluated');
+  const sumGunaPct = result.triGunaEquilibrium.percentages.sattva + result.triGunaEquilibrium.percentages.rajas + result.triGunaEquilibrium.percentages.tamas;
+  assert(Math.abs(sumGunaPct - 100) < 0.1, 'Guṇa percentages sum to 100%');
+
   // Verify N-body
   assert(result.nbodyResonances.jupiterSaturnResonance.emergentResonanceCycleYears > 800, 'Jupiter-Saturn resonance validated');
   assert(result.nbodyResonances.lunarPerturbations.emergentEvectionArcmin > 70, 'Evection validated');
