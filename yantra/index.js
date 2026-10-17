@@ -1,0 +1,38 @@
+'use strict';
+/**
+ * Surya-Siddhanta Purnanka Cosmic Engine
+ * =====================================
+ * Pure Integer & Exact Rational Micro-to-Macro Astronomical & Chronometrical Architecture.
+ *
+ * Spanda Lattice: N = 328,050,000,000 (2^7 * 3^8 * 5^8)
+ * Micro Time: 0.263 microseconds (Spanda) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
+ *
+ * Fully deterministic, zero floating-point drift, closed-form bounded physical harmonics.
+ */
+
+const spandaLattice = require('./spanda-lattice');
+const kalaChakra = require('./kala-chakra-cosmic');
+const purnankaGraha = require('./purnanka-graha-engine');
+const balaPhysics = require('./bala-physics');
+const navagrahaMandala = require('./navagraha-mandala');
+const purnankaPanchanga = require('./purnanka-panchanga');
+
+module.exports = {
+  // 1. Spanda Integer Lattice
+  ...spandaLattice,
+
+  // 2. Chronometry: Micro-time to Brahmā's Life
+  ...kalaChakra,
+
+  // 3. Pūrṇāṅka Planetary Kinematics & Resonances
+  ...purnankaGraha,
+
+  // 4. Astro-Physics: Gravitational Pull on Humans, Tides, Fusion Mass-Loss
+  ...balaPhysics,
+
+  // 5. Sacred Temple Maṇḍala Vāstu, Kepler's 3rd Law & NASA Benchmark
+  ...navagrahaMandala,
+
+  // 6. Five Limbs of Time (Pañcāṅga) on Discrete Spanda Lattice
+  ...purnankaPanchanga,
+};

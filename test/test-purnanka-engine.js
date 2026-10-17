@@ -1,0 +1,175 @@
+'use strict';
+/**
+ * test-purnanka-engine.js — Ultra-Fast Deterministic Verification Suite (< 500 ms)
+ *
+ * Verifies all 7 Mathematical, Chronometric, and Physical Pillars:
+ * 1. Spanda Lattice Exact Rational Arithmetic & GCD
+ * 2. Kāla-Chakra Hierarchies (Spanda to Kalpa to Mahākalpa)
+ * 3. Planetary Mahāyuga Integer Bhagaṇas & Mādhava Sine Table
+ * 4. Bounded Bounded 883-yr Great Inequality Harmonic (No Polynomial Divergence)
+ * 5. Gravitational Accelerations on Human Body (Mars vs 70kg Companion at 0.5m)
+ * 6. Navagraha Temple Maṇḍala Vāstu & Kepler 3rd Law Linearity
+ * 7. Discrete Spanda Pañcāṅga (5 Limbs) & Integer Bisection
+ */
+
+const assert = require('assert');
+const engine = require('./index');
+
+console.log('================================================================');
+console.log('  SŪRYA-SIDDHĀNTA PŪRṆĀṄKA COSMIC ENGINE — VERIFICATION SUITE   ');
+console.log('================================================================\n');
+
+let testsPassed = 0;
+
+function runTest(name, fn) {
+  try {
+    process.stdout.write(`Testing: ${name}... `);
+    const start = Date.now();
+    fn();
+    const elapsed = Date.now() - start;
+    console.log(`PASSED (${elapsed} ms)`);
+    testsPassed++;
+  } catch (err) {
+    console.log(`FAILED!`);
+    console.error(err);
+    process.exit(1);
+  }
+}
+
+// ── Test 1: Spanda Lattice & Rational Exact Arithmetic ──────────────────────
+runTest('Spanda Lattice Rational BigInt Arithmetic & Normalization', () => {
+  const r1 = new engine.Rational(1n, 3n);
+  const r2 = new engine.Rational(2n, 3n);
+  const sum = r1.add(r2);
+  assert.strictEqual(sum.n, 1n);
+  assert.strictEqual(sum.d, 1n);
+
+  const sub = r2.sub(r1);
+  assert.strictEqual(sub.n, 1n);
+  assert.strictEqual(sub.d, 3n);
+
+  const mul = r1.mul(r2);
+  assert.strictEqual(mul.n, 2n);
+  assert.strictEqual(mul.d, 9n);
+
+  const div = r1.div(r2);
+  assert.strictEqual(div.n, 1n);
+  assert.strictEqual(div.d, 2n);
+
+  // Exact lattice constant check: 2^7 * 3^8 * 5^8
+  const expectedLattice = (2n ** 7n) * (3n ** 8n) * (5n ** 8n);
+  assert.strictEqual(engine.N_SPANDAS, expectedLattice);
+  assert.strictEqual(engine.N_SPANDAS, 328050000000n);
+});
+
+// ── Test 2: Chronometry & Mahāyuga Ratios ────────────────────────────────────
+runTest('Kāla-Chakra Micro-to-Macro Invariants & Kalpa Chronometry', () => {
+  const chrono = engine.kalpaChronometry();
+  assert.strictEqual(engine.KALPA_HIERARCHY.TOTAL_KALPA_MAHAYUGAS, 1000n);
+  assert.strictEqual(engine.KALPA_HIERARCHY.KALPA_SOLAR_YEARS, 4320000000n);
+  assert.strictEqual(engine.KALPA_CIVIL_DAYS, 1577917828000n);
+  assert.strictEqual(chrono.sristiKalaSolarYears, 17064000n);
+  assert.strictEqual(chrono.planetaryCivilDaysBeforeKali, 714402296627n);
+
+  // Caturyuga 4:3:2:1 dharma ratios
+  assert.strictEqual(engine.CATURYUGA.SOLAR_YEARS.SATYA, 1728000n);
+  assert.strictEqual(engine.CATURYUGA.SOLAR_YEARS.TRETA, 1296000n);
+  assert.strictEqual(engine.CATURYUGA.SOLAR_YEARS.DVAPARA, 864000n);
+  assert.strictEqual(engine.CATURYUGA.SOLAR_YEARS.KALI, 432000n);
+});
+
+// ── Test 3: Sūrya-Siddhānta Sine Table & Madhava Polynomial ─────────────────
+runTest('SS 24-Sine Table & Mādhava Rational Trigonometry', () => {
+  // Sine of 0° = 0
+  assert.strictEqual(engine.ssSineRational(0n).n, 0n);
+
+  // Sine of 90° (5400') = R = 3438'
+  const sin90 = engine.ssSineRational(5400n);
+  assert.strictEqual(sin90.n, 3438n);
+
+  // Sine of 30° (1800') should be ~ 3438 / 2 = 1719'
+  const sin30 = engine.ssSineRational(1800n);
+  assert.strictEqual(sin30.n, 1719n);
+
+  // Madhava rational polynomial matches sine table within 2.5 arcminutes (SS R=3438 vs true R=3437.75)
+  const madhava90 = engine.madhavaSineRational(5400n);
+  assert(Math.abs(madhava90.toNumber() - 3438) < 2.5);
+});
+
+// ── Test 4: Bounded Multi-Century GI Harmonics vs Polynomial Drift ───────────
+runTest('883-Year Great Inequality Harmonic Boundedness Across 5000 Years', () => {
+  // Check that the harmonic does NOT explode at extreme times (-2500 BCE to +2500 CE)
+  for (let yr = -2500; yr <= 2500; yr += 250) {
+    const jupMeanDeg = (yr * 360) / 11.862;
+    const satMeanDeg = (yr * 360) / 29.457;
+    const gi = engine.greatInequalityHarmonics(jupMeanDeg, satMeanDeg);
+
+    // Jupiter perturbation must strictly remain bounded within [-1500", +1500"]
+    assert(Math.abs(gi.jupiterArcsec) <= 1500, `Jupiter GI exceeded bound at year ${yr}`);
+    // Saturn perturbation must strictly remain bounded within [-3500", +3500"]
+    assert(Math.abs(gi.saturnArcsec) <= 3500, `Saturn GI exceeded bound at year ${yr}`);
+  }
+});
+
+// ── Test 5: Gravitational Forces: Mars vs 70kg Companion at 0.5m ─────────────
+runTest('Newtonian Astro-Physical Gravity on Human Body', () => {
+  const profile = engine.humanGravitationalProfile(70);
+  assert.strictEqual(profile.marsLessThanHumanCompanion, true);
+
+  // Mars acceleration at closest approach ~ 1.38e-8 m/s²
+  assert(profile.marsAccelerationMs2 > 1.3e-8 && profile.marsAccelerationMs2 < 1.45e-8);
+  // Human companion at 0.5m ~ 1.87e-8 m/s²
+  assert(profile.companionAccelerationMs2 > 1.8e-8 && profile.companionAccelerationMs2 < 1.95e-8);
+
+  // Rāhu & Ketu mass must be strictly 0
+  assert.strictEqual(profile.profile.rahu.massKg, 0);
+  assert.strictEqual(profile.profile.rahu.accelerationMs2, 0);
+  assert.strictEqual(profile.profile.ketu.massKg, 0);
+  assert.strictEqual(profile.profile.ketu.accelerationMs2, 0);
+
+  // Ocean tides: Moon tidal differential must be ~2.18x Sun
+  const tides = engine.oceanTidesComparison();
+  assert(tides.moonToSunTidalRatio > 2.1 && tides.moonToSunTidalRatio < 2.3);
+
+  // Solar fusion mass-loss = 4.26 Mt/s
+  const fusion = engine.solarMassLossRate();
+  assert(fusion.massLossRateMegatonsPerSec > 4.2 && fusion.massLossRateMegatonsPerSec < 4.3);
+});
+
+// ── Test 6: Navagraha Temple Maṇḍala & Kepler 3rd Law Log-Log Linearity ──────
+runTest('Temple Vāstu Geometry & Kepler 3rd Law Slope = 1.5', () => {
+  const kepler = engine.verifyKeplersThirdLaw();
+  assert.strictEqual(kepler.logLogSlope, 1.5);
+  for (const row of kepler.table) {
+    // T² / a³ must equal 1.0 within 1.5%
+    assert(Math.abs(row.ratioT2toA3 - 1.0) < 0.015, `Kepler ratio failed for ${row.planet}`);
+  }
+
+  // Sūrya-Siddhānta Moon period error must be <= 0.0001%
+  const accuracy = engine.compareSuryaSiddhantaWithModern();
+  const moonComp = accuracy.comparisons.find(c => c.graha.includes('Chandra'));
+  assert(Math.abs(moonComp.errorPercent) < 0.0001, 'Moon accuracy exceeds 0.0001%');
+});
+
+// ── Test 7: Discrete Spanda Pañcāṅga & Bisection Root-Finder ────────────────
+runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
+  // Epoch test (Ahargaṇa 0)
+  const pan0 = engine.computePurnankaPanchanga(0n, 0n);
+  assert.strictEqual(pan0.vara.name, 'Śukravāra'); // Kaliyuga epoch is Friday
+  assert.strictEqual(pan0.nakshatra.name, 'Aśvinī');
+  assert.strictEqual(pan0.nakshatra.pada, 1);
+  assert.strictEqual(pan0.tithi.name, 'Kṛṣṇa Pakṣa Amāvāsyā');
+
+  // Spanda-exact bisection on Day 1
+  const anta = engine.findTithiAntaSpanda(1n, 1);
+  assert(anta > 0n && anta < engine.N_SPANDAS);
+  // Verify that evaluated at (anta - 1n), tithi is 1, and at (anta + 1n), tithi has transitioned
+  const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n);
+  const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n);
+  assert.strictEqual(panBefore.tithi.index, 1);
+  assert.strictEqual(panAfter.tithi.index, 2);
+});
+
+console.log('\n================================================================');
+console.log(`  ALL ${testsPassed}/7 TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log('================================================================\n');

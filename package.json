@@ -1,0 +1,21 @@
+{
+  "name": "surya-siddhanta-purnanka-engine",
+  "version": "1.0.0",
+  "description": "Pure Integer and Rational Astronomical Engine for Surya-Siddhanta: from Spanda to Brahmanda to Human",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test-purnanka-engine.js"
+  },
+  "keywords": [
+    "surya-siddhanta",
+    "purnanka",
+    "integer-astronomy",
+    "spanda",
+    "navagraha",
+    "vedic-astronomy",
+    "sovereign-indian-science"
+  ],
+  "author": "Pardeep Sehrawat <hello@lunarluxury.in>",
+  "license": "MIT"
+}

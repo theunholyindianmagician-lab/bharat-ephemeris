@@ -1,0 +1,218 @@
+'use strict';
+/**
+ * spanda-lattice.js — The Fundamental Integer & Rational Arithmetic Lattice
+ *
+ * In Surya-Siddhanta, space and time are not continuous floating-point approximations;
+ * they are discrete, harmonic integer partitions of the star-wheel's revolution (bhacakra).
+ *
+ * 1 Star-Wheel Turn (नाक्षत्र अहोरात्र) = 360° = 21,600' = 1,296,000"
+ * On the Spanda Lattice: N = 328,050,000,000 Spandas (2^7 * 3^8 * 5^8).
+ *
+ * 1 Spanda ≈ 0.263 microseconds of time
+ * 1 Arc-Spanda ≈ 3.951 micro-arcseconds of space
+ *
+ * Every celestial calculation is represented as an exact rational [numerator, denominator]
+ * evaluated with BigInt arithmetic with zero floating-point rounding error.
+ */
+
+// ── Greatest Common Divisor (Euclidean on BigInt) ───────────────────────────
+function gcdBigInt(a, b) {
+  a = a < 0n ? -a : a;
+  b = b < 0n ? -b : b;
+  while (b !== 0n) {
+    const t = b;
+    b = a % b;
+    a = t;
+  }
+  return a;
+}
+
+// ── Exact Rational Class Q ──────────────────────────────────────────────────
+class Rational {
+  constructor(n, d = 1n) {
+    n = BigInt(n);
+    d = BigInt(d);
+    if (d === 0n) throw new RangeError('Rational: Division by zero');
+    if (d < 0n) {
+      n = -n;
+      d = -d;
+    }
+    const g = gcdBigInt(n, d) || 1n;
+    this.n = n / g;
+    this.d = d / g;
+  }
+
+  add(other) {
+    const o = Rational.from(other);
+    return new Rational(this.n * o.d + o.n * this.d, this.d * o.d);
+  }
+
+  sub(other) {
+    const o = Rational.from(other);
+    return new Rational(this.n * o.d - o.n * this.d, this.d * o.d);
+  }
+
+  mul(other) {
+    const o = Rational.from(other);
+    return new Rational(this.n * o.n, this.d * o.d);
+  }
+
+  div(other) {
+    const o = Rational.from(other);
+    if (o.n === 0n) throw new RangeError('Rational: Division by zero');
+    return new Rational(this.n * o.d, this.d * o.n);
+  }
+
+  neg() {
+    return new Rational(-this.n, this.d);
+  }
+
+  abs() {
+    return this.n < 0n ? new Rational(-this.n, this.d) : this;
+  }
+
+  cmp(other) {
+    const o = Rational.from(other);
+    const diff = this.n * o.d - o.n * this.d;
+    return diff < 0n ? -1 : diff > 0n ? 1 : 0;
+  }
+
+  eq(other) { return this.cmp(other) === 0; }
+  lt(other) { return this.cmp(other) < 0; }
+  lte(other) { return this.cmp(other) <= 0; }
+  gt(other) { return this.cmp(other) > 0; }
+  gte(other) { return this.cmp(other) >= 0; }
+
+  floor() {
+    const q = this.n / this.d;
+    return this.n < 0n && q * this.d !== this.n ? q - 1n : q;
+  }
+
+  ceil() {
+    const q = this.n / this.d;
+    return this.n > 0n && q * this.d !== this.n ? q + 1n : q;
+  }
+
+  round() {
+    return this.add(new Rational(1n, 2n)).floor();
+  }
+
+  mod(modulus) {
+    const m = Rational.from(modulus);
+    const k = this.div(m).floor();
+    return this.sub(m.mul(k));
+  }
+
+  toNumber() {
+    return Number(this.n) / Number(this.d);
+  }
+
+  toFixed(digits = 6) {
+    const factor = 10n ** BigInt(digits);
+    const scaled = (this.n * factor) / this.d;
+    const sign = scaled < 0n ? '-' : '';
+    const absVal = scaled < 0n ? -scaled : scaled;
+    const intPart = absVal / factor;
+    const fracPart = (absVal % factor).toString().padStart(digits, '0');
+    return `${sign}${intPart}.${fracPart}`;
+  }
+
+  toString() {
+    return this.d === 1n ? this.n.toString() : `${this.n}/${this.d}`;
+  }
+
+  static from(x) {
+    if (x instanceof Rational) return x;
+    if (typeof x === 'bigint' || typeof x === 'number') return new Rational(x);
+    if (Array.isArray(x) && x.length === 2) return new Rational(x[0], x[1]);
+    throw new TypeError(`Cannot convert ${x} to Rational`);
+  }
+}
+
+const Q = (n, d = 1n) => new Rational(n, d);
+
+// ── Spanda Lattice Fundamental Constants ────────────────────────────────────
+// Total Spandas in one star-wheel revolution (2^7 * 3^8 * 5^8 = 328,050,000,000)
+const SPANDAS_PER_TURN = 328050000000n;
+const N_SPANDAS = SPANDAS_PER_TURN;
+
+// Micro-time on the Spanda Lattice
+const SPANDAS_PER_ARCMIN = N_SPANDAS / 21600n;            // 15,187,500 spandas = 1'
+const SPANDAS_PER_ARCSEC = SPANDAS_PER_ARCMIN / 60n;        // 253,125 spandas = 1"
+const SPANDAS_PER_PRANA  = SPANDAS_PER_ARCMIN;             // 15,187,500 spandas = 1 breath (4.0s)
+const SPANDAS_PER_PALA   = SPANDAS_PER_PRANA * 6n;         // 91,125,000 spandas = 1 vināḍī (24s)
+const SPANDAS_PER_GHATI  = SPANDAS_PER_PALA * 60n;         // 5,467,500,000 spandas = 1 nāḍī (24min)
+const SPANDAS_PER_DAY    = SPANDAS_PER_GHATI * 60n;        // 328,050,000,000 spandas = 1 day (24h)
+
+// Panchanga Partition Constants (Exact Divisors of N)
+const SPANDAS_PER_TITHI    = N_SPANDAS / 30n;              // 10,935,000,000 spandas (2 ghaṭīs of turn)
+const SPANDAS_PER_KARANA   = N_SPANDAS / 60n;              // 5,467,500,000 spandas (1 ghaṭī of turn)
+const SPANDAS_PER_NAKSHATRA= N_SPANDAS / 27n;              // 12,150,000,000 spandas (13°20')
+const SPANDAS_PER_PADA     = N_SPANDAS / 108n;             // 3,037,500,000 spandas (200 prāṇas, 3°20')
+const SPANDAS_PER_RASHI    = N_SPANDAS / 12n;              // 27,337,500,000 spandas (30°)
+
+// Mahāyuga Fundamental Integers (SS 1.29–37)
+const YUGA_CIVIL_DAYS      = 1577917828n;                  // सावन दिन in 1 Mahāyuga
+const YUGA_STAR_TURNS      = 1582237828n;                  // नाक्षत्र घूर्णन in 1 Mahāyuga
+const YUGA_SOLAR_YEARS     = 4320000n;                     // सौर वर्ष in 1 Mahāyuga
+const YUGA_LUNAR_MONTHS    = 53433336n;                    // चान्द्र मास in 1 Mahāyuga
+const YUGA_ADHIKA_MASA     = 1593336n;                     // अधिक मास in 1 Mahāyuga
+const YUGA_KSHAYA_TITHI    = 25082252n;                    // क्षय तिथि in 1 Mahāyuga
+
+// Kalpa (Day of Brahmā) Constants
+const KALPA_MAHAYUGAS      = 1000n;
+const KALPA_SOLAR_YEARS    = YUGA_SOLAR_YEARS * KALPA_MAHAYUGAS; // 4,320,000,000 years
+const KALPA_CIVIL_DAYS     = YUGA_CIVIL_DAYS * KALPA_MAHAYUGAS;  // 1,577,917,828,000 days
+const YEARS_BEFORE_KALI    = 1955880000n;                  // Years elapsed in Kalpa before Kaliyuga
+
+// ── Spanda-Level Integer Bisection (Root-Finding) ───────────────────────────
+/**
+ * Finds the exact Spanda instant t in [tLow, tHigh] where monotonic fn(t) crosses target.
+ * Guarantees convergence to the single exact Spanda (zero rounding error).
+ */
+function integerBisection(fn, target, tLow, tHigh) {
+  let lo = BigInt(tLow);
+  let hi = BigInt(tHigh);
+  const targetQ = Rational.from(target);
+
+  while (hi - lo > 1n) {
+    const mid = (lo + hi) / 2n;
+    const val = fn(mid);
+    if (val.lt(targetQ)) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  return hi;
+}
+
+module.exports = {
+  Rational,
+  Q,
+  gcdBigInt,
+  SPANDAS_PER_TURN,
+  N_SPANDAS,
+  SPANDAS_PER_ARCMIN,
+  SPANDAS_PER_ARCSEC,
+  SPANDAS_PER_PRANA,
+  SPANDAS_PER_PALA,
+  SPANDAS_PER_GHATI,
+  SPANDAS_PER_DAY,
+  SPANDAS_PER_TITHI,
+  SPANDAS_PER_KARANA,
+  SPANDAS_PER_NAKSHATRA,
+  SPANDAS_PER_PADA,
+  SPANDAS_PER_RASHI,
+  YUGA_CIVIL_DAYS,
+  YUGA_STAR_TURNS,
+  YUGA_SOLAR_YEARS,
+  YUGA_LUNAR_MONTHS,
+  YUGA_ADHIKA_MASA,
+  YUGA_KSHAYA_TITHI,
+  KALPA_MAHAYUGAS,
+  KALPA_SOLAR_YEARS,
+  KALPA_CIVIL_DAYS,
+  YEARS_BEFORE_KALI,
+  integerBisection,
+};
