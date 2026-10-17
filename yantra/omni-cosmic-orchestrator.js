@@ -50,6 +50,7 @@ const {
   evaluateBhavaChalita,
   computeTriGunaEquilibriumMatrix,
 } = require('./purnanka-bhava-guna-engine');
+const { evaluateSriYantraCosmicState } = require('./purnanka-sriyantra-resonances');
 
 function computeTrueGrahas(aharganaQ) {
   const all = computeAllSpashtaGrahasSS(aharganaQ);
@@ -163,6 +164,19 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 9. The 3 Guṇas (Sattva, Rajas, Tamas) Composite Equilibrium Matrix
   const triGunaEquilibrium = computeTriGunaEquilibriumMatrix(planets, bhavaChalita);
 
+  // 10. Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
+  const sriYantraResonanceGeometry = evaluateSriYantraCosmicState({
+    Sun: planets.Sun.trueLongitudeDeg,
+    Moon: planets.Moon.trueLongitudeDeg,
+    Mars: planets.Mars.trueLongitudeDeg,
+    Mercury: planets.Mercury.trueLongitudeDeg,
+    Jupiter: planets.Jupiter.trueLongitudeDeg,
+    Venus: planets.Venus.trueLongitudeDeg,
+    Saturn: planets.Saturn.trueLongitudeDeg,
+    Rahu: planets.Rahu.trueLongitudeDeg,
+    Ketu: planets.Ketu.trueLongitudeDeg,
+  });
+
   return {
     meta: {
       ahargana,
@@ -196,6 +210,7 @@ function evaluateOmniCosmicSystem(params = {}) {
     triGunaEquilibrium,
     gochara,
     nbodyResonances: nbody,
+    sriYantraResonanceGeometry,
   };
 }
 

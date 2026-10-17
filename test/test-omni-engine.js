@@ -225,6 +225,13 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
   assert(result.nbodyResonances.jupiterSaturnResonance.emergentResonanceCycleYears > 800, 'Jupiter-Saturn resonance validated');
   assert(result.nbodyResonances.lunarPerturbations.emergentEvectionArcmin > 70, 'Evection validated');
   assert(result.nbodyResonances.venusEarthPentagram.angleBetweenPetalsDeg === 72, 'Venus 72° symmetry validated');
+
+  // Verify Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
+  assert(result.sriYantraResonanceGeometry, 'Śrī Yantra resonance geometry evaluated');
+  assert(result.sriYantraResonanceGeometry.summary.totalPolarizedNodes === 108, '108 Marma nodes in Śrī Yantra');
+  assert(result.sriYantraResonanceGeometry.summary.pairwiseChordsCount === 36, '36 Pairwise resonance chords');
+  assert(result.sriYantraResonanceGeometry.equilibrium.dominantPolarity, 'Shiva/Shakti dominant polarity evaluated');
+  assert(result.sriYantraResonanceGeometry.all36Resonances.length === 36, 'All 36 resonances present');
 });
 
 console.log('\n================================================================');
