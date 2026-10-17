@@ -182,6 +182,19 @@ runTest('Traditional Siddhāntic Ahargaṇa (No Julian Days) & Palabhā', () => 
   assert.strictEqual(aksha.deshantaraYojana, 0); // Ujjain Prime Meridian = 0
 });
 
+// ── Test 9: Paripūrṇa Vedic Siddhānta Engine End-to-End Execution ─────────────
+runTest('Paripūrṇa Vedic Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)', () => {
+  const v = engine.computeParipurnaVedicEngine();
+  assert.strictEqual(v.sthana.nagari, 'अवन्तिका (उज्जयिनी)');
+  assert.strictEqual(v.sthana.palabha, '5.1407 अङ्गुल (विषुवच्छाया)');
+  assert.strictEqual(v.panchanga.vara.name, 'शनिवासरः (मन्दवासरः)');
+  assert.strictEqual(v.panchanga.tithi.name, 'शुक्ल पक्ष षष्ठी');
+  assert.strictEqual(v.panchanga.nakshatra.name, 'मूल (Mūla)');
+  assert.strictEqual(v.panchanga.yoga.name, 'अतिगण्ड');
+  assert.strictEqual(v.panchanga.karana.name, 'तैतिल');
+  assert(v.sankalpa.includes('अवन्तिकापुर्यां'));
+});
+
 console.log('\n================================================================');
-console.log(`  ALL ${testsPassed}/8 TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log(`  ALL ${testsPassed}/9 TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');

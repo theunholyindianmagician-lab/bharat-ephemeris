@@ -17,6 +17,7 @@ const balaPhysics = require('./bala-physics');
 const navagrahaMandala = require('./navagraha-mandala');
 const purnankaPanchanga = require('./purnanka-panchanga');
 const paramparikGanita = require('./paramparik-ganita');
+const vedicSiddhanta = require('./vedic-siddhanta-engine');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -39,4 +40,7 @@ module.exports = {
 
   // 7. Traditional Indian Siddhāntic Astronomy (No Foreign Lat/Lon or Julian Days)
   ...paramparikGanita,
+
+  // 8. Paripūrṇa Vedic Siddhānta Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)
+  ...vedicSiddhanta,
 };

@@ -46,15 +46,29 @@ An exact integer and rational arithmetic astronomical engine bridging ancient ch
    - The 5 sacred limbs: Vāra, Tithi, Nakṣatra, Yoga, Karaṇa.
    - Exact integer bisection root-finder converges to the exact Spanda ($0.26\ \mu\text{s}$) for tithi-anta, nakṣatra-anta, and yoga-anta.
 
+7. **Paripūrṇa Vedic Siddhānta Engine (`vedic-siddhanta-engine.js`)**
+   - **Tripraśna Adhikāra (त्रिप्रश्न):**
+     - 12-Aṅgula Śaṅku & Ujjayinī Palabhā ($5.1407$ aṅgula midday equinoctial shadow).
+     - Akṣakarṇa ($13.055$ aṅgula), Akṣajyā ($1354'$), Lambajyā ($3160'$).
+     - Carakhaṇḍas, Carajyā, and local Dinamāna / Rātrimāna in Ghaṭī.
+     - Avanti Rekhā as Prime Meridian ($0$ Yojanas deśāntara).
+   - **Pure Verse-Based Ahargaṇa Sādhana (SS 1.48–53):**
+     - Solar Years $\to$ Solar Months $\to$ Adhimāsas ($1593336 / 51840000$) $\to$ Lunar Months $\to$ Tithis $\to$ Kṣayatithis ($25082252 / 1603000080$) $\to$ Civil Ahargaṇa days ($1,872,865$).
+     - Zero reliance on Gregorian dates or modern Julian Days.
+   - **60-Year Jovian Cycle (षष्ट्यब्द संवत्सर चक्र):**
+     - Jovian samvatsaras, Vikram Samvat (2083), Śaka Samvat (1948), Kali Samvat (5127).
+   - **Vedic Saṅkalpa Pāṭha Generator:**
+     - Dynamic generation of authentic Vedic ritual Saṅkalpa.
+
 ---
 
 ## 🚀 Running Verification & Tests
 
-Deterministic test suite runs in under **50 ms**:
+Deterministic test suite runs in under **20 ms**:
 
 ```bash
 node test-purnanka-engine.js
 ```
 
 Interactive Browser Dashboard:
-Open `index.html` in any browser to inspect live Spanda pulses, the Brahmā Clock, human gravity comparisons, Kepler log-log plots, and the live Pañcāṅga engine.
+Open `index.html` in any browser to inspect live Spanda pulses, the Brahmā Clock, Tripraśna Palabhā geometry, Vedic Saṅkalpa, human gravity comparisons, Kepler log-log plots, and the live Pañcāṅga engine.
