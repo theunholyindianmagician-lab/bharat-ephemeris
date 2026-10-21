@@ -2,39 +2,41 @@
 /**
  * bhrigu-chakra-samhita.js — Bhṛgu Chakra Paddhati (BCP), Bhṛgu Bindu & Prāṇa-Zodiac Mathematics
  *
- * Implements the core time rhythms of the Bhṛgu Saṃhitā and Bhṛgu Nādī traditions:
+ * A paddhati (modern Indian technique, Bhṛgu-nāḍī usage; no śloka of a printed Bhṛgu Saṃhitā states these rules):
  * 1. Bhṛgu Chakra Paddhati (BCP):
  *    - 120-year lifespan progression (10 cycles of 12 years)
  *    - Year Ruler, Month Sub-Chakra, and Day Micro-Cycle
  * 2. Bhṛgu Bindu (The Point of Karmic Destiny):
  *    - Exact midpoint between Moon and Rāhu on the shortest celestial arc
  * 3. Bhṛgu Prāṇa-Zodiac Equivalence:
- *    - 21,600 Breaths per Civil Day = 21,600 Arcminutes in the Zodiac
- *    - 1 Human Respiration (4 seconds) = Exactly 1 Arcminute of the Cosmic Wheel!
+ *    - SS 1.11–1.12: 6 prāṇa = 1 vināḍī, 60 vināḍī = 1 nāḍī, 60 nāḍī = one turn of the star-wheel (nākṣatra ahorātra):
+ *      21,600 prāṇa to the turn = 21,600 kalā of the circle — one prāṇa is the time of one kalā of the turn.
  */
 
 const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
+const RASHI_NAMES = ['Meṣa', 'Vṛṣabha', 'Mithuna', 'Karka', 'Siṃha', 'Kanyā', 'Tulā', 'Vṛścika', 'Dhanu', 'Makara', 'Kumbha', 'Mīna'];
+const BHRIGU_PRANA_ZODIAC_RATIO = new Rational(21600n, 21600n);   // SS 1.11–1.12: 21,600 prāṇa a turn, 21,600 kalā a circle
 
 // ── 1. The 12 Houses (Bhāvas) and their Bhṛgu Significations ─────────────────
 const BHRIGU_BHAVAS = [
-  { house: 1,  name: 'Tanu Bhāva',    karaka: 'Sun',     signification: 'Self, Physical Vitality, Head, Character, Birth' },
-  { house: 2,  name: 'Dhana Bhāva',   karaka: 'Jupiter', signification: 'Wealth, Family, Speech, Food, Right Eye' },
-  { house: 3,  name: 'Bhrātṛ Bhāva',  karaka: 'Mars',    signification: 'Siblings, Courage, Writing, Hands, Short Journeys' },
-  { house: 4,  name: 'Sukha Bhāva',   karaka: 'Moon',    signification: 'Mother, Home, Vehicles, Heart, Inner Peace' },
-  { house: 5,  name: 'Putra Bhāva',   karaka: 'Jupiter', signification: 'Children, Intellect, Past Karma, Mantras, Romance' },
-  { house: 6,  name: 'Ripu Bhāva',    karaka: 'Mars',    signification: 'Enemies, Debts, Disease, Litigation, Service' },
-  { house: 7,  name: 'Kalatra Bhāva', karaka: 'Venus',   signification: 'Spouse, Partnerships, Trade, Foreign Travel' },
-  { house: 8,  name: 'Āyur Bhāva',    karaka: 'Saturn',  signification: 'Longevity, Occult, Sudden Transformation, Inheritance' },
-  { house: 9,  name: 'Dharma Bhāva',  karaka: 'Jupiter', signification: 'Father, Guru, Higher Truth, Pilgrimages, Fortune' },
-  { house: 10, name: 'Karma Bhāva',   karaka: 'Mercury', signification: 'Profession, Status, Authority, Fame, Father\'s Legacy' },
-  { house: 11, name: 'Lābha Bhāva',   karaka: 'Jupiter', signification: 'Gains, Aspirations, Eldest Sibling, Social Network' },
-  { house: 12, name: 'Vyaya Bhāva',   karaka: 'Saturn',  signification: 'Losses, Liberation (Moksha), Foreign Lands, Sleep' },
+  { house: 1,  name: 'Tanu Bhāva',    karaka: 'Sūrya',   signification: 'Self, Physical Vitality, Head, Character, Birth' },
+  { house: 2,  name: 'Dhana Bhāva',   karaka: 'Guru',    signification: 'Wealth, Family, Speech, Food, Right Eye' },
+  { house: 3,  name: 'Bhrātṛ Bhāva',  karaka: 'Maṅgala', signification: 'Siblings, Courage, Writing, Hands, Short Journeys' },
+  { house: 4,  name: 'Sukha Bhāva',   karaka: 'Candra',  signification: 'Mother, Home, Vehicles, Heart, Inner Peace' },
+  { house: 5,  name: 'Putra Bhāva',   karaka: 'Guru',    signification: 'Children, Intellect, Past Karma, Mantras, Romance' },
+  { house: 6,  name: 'Ripu Bhāva',    karaka: 'Maṅgala', signification: 'Enemies, Debts, Disease, Litigation, Service' },
+  { house: 7,  name: 'Kalatra Bhāva', karaka: 'Śukra',   signification: 'Spouse, Partnerships, Trade, Foreign Travel' },
+  { house: 8,  name: 'Āyur Bhāva',    karaka: 'Śani',    signification: 'Longevity, Occult, Sudden Transformation, Inheritance' },
+  { house: 9,  name: 'Dharma Bhāva',  karaka: 'Guru',    signification: 'Father, Guru, Higher Truth, Pilgrimages, Fortune' },
+  { house: 10, name: 'Karma Bhāva',   karaka: 'Budha',   signification: 'Profession, Status, Authority, Fame, Father\'s Legacy' },
+  { house: 11, name: 'Lābha Bhāva',   karaka: 'Guru',    signification: 'Gains, Aspirations, Eldest Sibling, Social Network' },
+  { house: 12, name: 'Vyaya Bhāva',   karaka: 'Śani',    signification: 'Losses, Liberation (Moksha), Foreign Lands, Sleep' },
 ];
 
 /**
  * Computes the active Bhṛgu Chakra Paddhati (BCP) house, sub-month house, and transit ruler.
  * @param {number} ageYears - Age of native (e.g. 28.5)
- * @param {number} ascendantRashiIdx - Lagna rāśi (0 = Aries, 1 = Taurus, ...)
+ * @param {number} ascendantRashiIdx - Lagna rāśi (0 = Meṣa, 1 = Vṛṣabha, …); the year is the saura varṣa of the daśā engine
  */
 function computeBhriguChakraProgression(ageYears, ascendantRashiIdx = 0) {
   const age = Math.max(0, ageYears);
@@ -54,8 +56,6 @@ function computeBhriguChakraProgression(ageYears, ascendantRashiIdx = 0) {
 
   const bhavaData = BHRIGU_BHAVAS[activeHouse1Based - 1];
   const subBhavaData = BHRIGU_BHAVAS[activeSubHouse1Based - 1];
-
-  const RASHI_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 
   return {
     ageEvaluated: age,
@@ -114,10 +114,8 @@ function computeBhriguBindu(moonArcminQ, rahuArcminQ) {
   const bDeg = binduArcmin.toNumber() / 60;
   const rashiIdx = Math.floor(bDeg / 30);
   const degInRashi = bDeg % 30;
-  const RASHI_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
-
-  // Nakshatra of Bhrigu Bindu (800' per nakshatra)
-  const nakIdx = Math.floor(binduArcmin.toNumber() / 800) + 1;
+  // nakṣatra and pāda of the bindu, on the exact rational (800′ a nakṣatra, 200′ a pāda — SS 2.64, 1.28)
+  const nakIdx = Number(binduArcmin.div(800n).floor ? binduArcmin.div(800n).floor() : BigInt(Math.floor(binduArcmin.toNumber() / 800))) + 1;
   const pada = Math.floor((binduArcmin.toNumber() % 800) / 200) + 1;
 
   return {
@@ -130,49 +128,38 @@ function computeBhriguBindu(moonArcminQ, rahuArcminQ) {
     degreesInRashi: Number(degInRashi.toFixed(4)),
     nakshatraNumber: nakIdx,
     pada,
-    significance: 'Point of Destined Karmic Manifestation. Major life events occur when Saturn, Jupiter, or Rahu transit this point.',
+    significance: 'Point of destined karmic manifestation (paddhati): events when Śani, Guru or Rāhu transit it.',
   };
 }
 
 // ── 3. Bhṛgu Prāṇa-Zodiac Mathematical Equivalence ──────────────────────────
 
 /**
- * Validates the fundamental Bhṛgu Prāṇa-Zodiac identity:
- * 1 Human Breath (Prāṇa = 4 seconds) = Exactly 1 Arcminute of the Zodiac (21,600 breaths = 21,600 arcminutes).
- *
- * @param {number} respirationsCount - Number of human breaths (default 21600)
+ * SS 1.11–1.12: the prāṇa is the time of one kalā of the star-wheel's turn — 6 prāṇa = 1 vināḍī, 60 vināḍī = 1 nāḍī,
+ * 60 nāḍī = the nākṣatra ahorātra: 21,600 prāṇa to the turn, and the circle has 21,600 kalā. The identity is the text's;
+ * no clock second enters it.
  */
-function verifyBhriguPranaZodiacIdentity(respirationsCount = 21600) {
-  // 1 Civil Day = 24 hours = 1440 minutes = 86400 seconds
-  const totalSecondsInDay = 86400n;
-  // 1 Prana (classical Vedic measure) = 4 seconds
-  const secondsPerPrana = 4n;
-  const standardBreathsPerDay = totalSecondsInDay / secondsPerPrana; // 21600 breaths!
-
-  // Zodiac circle: 360 degrees * 60 arcminutes/degree = 21600 arcminutes!
-  const zodiacTotalArcmin = 360n * 60n; // 21600 arcminutes!
-
-  const ratio = new Rational(zodiacTotalArcmin, standardBreathsPerDay); // 1/1 exact!
-
-  // Intra-breath Spanda ticks:
-  // N_SPANDAS = 328,050,000,000 per day
-  // Spandas per breath = N_SPANDAS / 21600 = 15,187,500 Spandas!
-  const spandasPerBreath = N_SPANDAS / standardBreathsPerDay;
+function verifyBhriguPranaZodiacIdentity() {
+  const PRANA_PER_VINADI = 6n, VINADI_PER_NADI = 60n, NADI_PER_TURN = 60n;
+  const pranasPerTurn = PRANA_PER_VINADI * VINADI_PER_NADI * NADI_PER_TURN;   // 21,600
+  const zodiacTotalArcmin = 360n * 60n;                                          // 21,600 kalā
+  const ratio = new Rational(zodiacTotalArcmin, pranasPerTurn);                   // 1/1
+  const spandasPerBreath = N_SPANDAS / pranasPerTurn;                             // 15,187,500 spandas of the turn
 
   return {
-    civilDaySeconds: Number(totalSecondsInDay),
-    secondsPerBreath: Number(secondsPerPrana),
-    breathsInCivilDay: Number(standardBreathsPerDay),
+    pranasPerNakshatraAhoratra: Number(pranasPerTurn),
     arcminutesInZodiac: Number(zodiacTotalArcmin),
     exactPranaToZodiacRatio: `${ratio.n}/${ratio.d}`,
     spandasPerHumanBreath: spandasPerBreath.toString(),
     isPerfectIsomorphism: ratio.n === 1n && ratio.d === 1n,
+    source: 'SS 1.11–1.12',
     philosophicalPrinciple: 'यथा पिण्डे तथा ब्रह्माण्डे (As is the individual body, so is the cosmic universe). Every breath advances the microcosm by exactly one minute of the celestial sphere.',
   };
 }
 
 module.exports = {
   BHRIGU_BHAVAS,
+  BHRIGU_PRANA_ZODIAC_RATIO,
   computeBhriguChakraProgression,
   computeBhriguBindu,
   verifyBhriguPranaZodiacIdentity,

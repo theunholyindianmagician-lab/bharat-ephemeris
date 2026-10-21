@@ -224,7 +224,7 @@ function computeParasharaSpecialLagnas(sunSunriseArcminQ, ishtakalaHoursQ) {
     let a = arcmin;
     if (a.lt(0)) a = a.add(21600n);
     const rIdx = Number(a.n / (a.d * 1800n)) % 12;
-    const rNames = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+    const rNames = ['Meṣa', 'Vṛṣabha', 'Mithuna', 'Karka', 'Siṃha', 'Kanyā', 'Tulā', 'Vṛścika', 'Dhanu', 'Makara', 'Kumbha', 'Mīna'];
     const rem = a.sub(Q(BigInt(rIdx) * 1800n, 1n)).toNumber() / 60;
     return {
       rashiIndex: rIdx,

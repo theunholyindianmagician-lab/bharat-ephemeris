@@ -1,0 +1,160 @@
+'use strict';
+/**
+ * test-shuddhi.js — the śuddhi (purification) gates of 2026-10-20.
+ *
+ * Every default output of the core must follow from the Sūrya-Siddhānta's own numbers:
+ *   1. the great-inequality harmonic is off unless asked for;
+ *   2. distance is the text's karṇa × kakṣyā, not an eccentricity;
+ *   3. the apsides and nodes move by SS 1.41–1.44, and match the independent text tier to the arc-second;
+ *   4. the ayanāṃśa is the text's libration (3.9–3.12) by default and for any unknown model;
+ *   5. pāta uses the text's obliquity 24° (2.28) by default;
+ *   6. nati's greatest value is (Moon − Sun motion) ÷ 15 (5.7–5.9), from the bhagaṇas;
+ *   7. π is Mādhava's (√12 series), agreeing with his stated value and the vyāsa-series with antya-saṃskāra;
+ *   8. the two independent readings of the text (purnanka core vs shastra-patha) agree: Sun/Moon ≤ 6″, planets ≤ 2′
+ *      under the same reading of 2.44, latitudes ≤ 1′;
+ *   9. the latitude follows 2.56–2.57 (node corrected by the śīghra / reversed manda equation, ÷ the last karṇa);
+ *  10. the vedic engine's Sun uses the moving mandocca (1.41), not a fixed 78°;
+ *  11. no foreign-named default: the orchestrator's ayanāṃśa block carries only the text's model.
+ */
+const assert = require('node:assert');
+const E = require('./purnanka-graha-engine.js');
+const A = require('./purnanka-siddhanta-advanced.js');
+const C = require('./purnanka-cosmic-constants.js');
+const P = require('./shastra-patha');
+const omni = require('./omni-cosmic-orchestrator.js');
+
+const D = 1872865n;                       // Kali ahargaṇa of the audit day
+let passed = 0;
+function run(name, fn) { fn(); passed++; console.log(`  ✓ ${name}`); }
+
+console.log('\n── śuddhi gates ──');
+
+run('1. great inequality is opt-in (jupiter/saturn default carry 0″)', () => {
+  for (const g of ['jupiter', 'saturn']) {
+    assert.strictEqual(E.computeSpashtaGrahaSS(g, D).giHarmonicArcsec, 0);
+    const on = E.computeSpashtaGrahaSS(g, D, { applyGreatInequality: true });
+    assert.notStrictEqual(on.giHarmonicArcsec, 0);
+  }
+});
+
+run('2. distance = karṇa ÷ R × kakṣyā (SS 2.39–2.42, 12.85–12.90); no distanceAU field', () => {
+  for (const g of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu']) {
+    const r = E.computeSpashtaGrahaSS(g, D);
+    assert.strictEqual(r.distanceAU, undefined);
+    assert(r.karnaRatio > 0.2 && r.karnaRatio < 1.2, `${g} karṇa ratio ${r.karnaRatio}`);
+    assert(Math.abs(r.distanceYojanas - r.kakshaYojanas * r.karnaRatio) < 1, `${g} yojana product`);
+  }
+  assert.strictEqual(E.computeSpashtaGrahaSS('sun', D).karnaKind, 'manda-karṇa (SS 2.39)');
+  assert.strictEqual(E.computeSpashtaGrahaSS('mars', D).karnaKind, 'śīghra-karṇa (SS 2.40–2.42)');
+});
+
+run('3. apsides and nodes move per SS 1.41–1.44 and match the text tier', () => {
+  const m = P.SSGraha.meanPlaces(D);
+  for (const g of ['mars', 'mercury', 'jupiter', 'venus', 'saturn']) {
+    const apo = E.meanLongitudeArcmin(`${g}_apogee`, D).toNumber() / 60;
+    const node = E.meanLongitudeArcmin(`${g}_node`, D).toNumber() / 60;
+    assert(Math.abs(apo - m[g].mandocca) * 3600 < 0.5, `${g} mandocca ${apo} vs ${m[g].mandocca}`);
+    assert(Math.abs(node - m[g].node) * 3600 < 0.5, `${g} node ${node} vs ${m[g].node}`);
+  }
+  // at the Kali start (ahargaṇa 0) the kalpa count (1.41–1.42, 452¾ yugas gone) gives Mars 129°58′, Mercury 220°19′,
+  // Jupiter 171°00′, Venus 79°39′, Saturn 236°37′, Sun 77°07′48″ — the round table 130/220/171/80/236 is their rounding
+  const kali = { mars: 129.96, mercury: 220.32, jupiter: 171.0, venus: 79.65, saturn: 236.61, sun: 77.13 };
+  for (const [g, deg] of Object.entries(kali)) {
+    assert(Math.abs(E.meanLongitudeArcmin(`${g}_apogee`, 0n).toNumber() / 60 - deg) < 0.01, `${g} Kali-start apogee`);
+  }
+});
+
+run('4. ayanāṃśa default and unknown model = SS 3.9–3.12 libration', () => {
+  const y = 2026.8;
+  const t = A.computeAyanamshaSuryaSiddhantaTrepidation(y);
+  assert.strictEqual(A.computeAyanamsha(y), t);
+  assert.strictEqual(A.computeAyanamsha(y, 'anything-else'), t);
+  assert(Math.abs(t - 22.917) < 0.01);
+  assert.notStrictEqual(A.computeAyanamsha(y, 'lahiri'), t, 'the referee value exists only when asked for by name');
+});
+
+run('5. pāta uses ε = 24° (SS 2.28) by default', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, 'purnanka-siddhanta-advanced.js'), 'utf8');
+  assert(/epsDeg = 24\)/.test(src), 'evaluatePata default obliquity is 24°');
+  const r = A.evaluatePata(45, 135, 0);
+  assert(Math.abs(r.deltaSunDeg - Math.asin(Math.sin(24 * Math.PI / 180) * Math.sin(45 * Math.PI / 180)) * 180 / Math.PI) < 1e-6);
+});
+
+run('6. greatest nati = (790′35″ − 59′08″) ÷ 15 from the bhagaṇas (SS 5.7–5.9)', () => {
+  const r = A.evaluateSolarEclipse(0, 0, 0, 90, 0);   // zenith distance 90° → sin z = 1
+  assert(Math.abs(r.natiArcmin - (790.5813 - 59.1364) / 15) < 0.05, `nati ${r.natiArcmin}`);
+});
+
+run('7. π is Mādhava\'s: √12 series canon = stated value (11 places) = vyāsa-series with antya-saṃskāra', () => {
+  assert(C.PI_RATIONAL.toFixed(25).startsWith('3.1415926535897932384626433'));
+  assert(Math.abs(C.MADHAVA_PI_STATED.ratio.toNumber() - C.PI_RATIONAL.toNumber()) < 1e-11);
+  assert(Math.abs(C.PI_MADHAVA_VYASA_RATIONAL.toNumber() - C.PI_RATIONAL.toNumber()) < 1e-11);
+  assert(!C.PI_CONVERGENTS.some((c) => /Metius|Archimedes|Machin|Zu/.test(c.name)));
+});
+
+run('8. two independent implementations of the text agree (Sun/Moon ≤ 6″; planets ≤ 2′ same reading; latitude ≤ 1′)', () => {
+  const sp = P.Sphuta.sphutaAtDays(D);
+  assert(Math.abs(E.computeSpashtaGrahaSS('sun', D).spashtaDeg - sp.sun) * 3600 < 6);
+  assert(Math.abs(E.computeSpashtaGrahaSS('moon', D).spashtaDeg - sp.moon) * 3600 < 6);
+  assert(Math.abs(E.computeSpashtaGrahaSS('rahu', D).spashtaDeg - sp.rahu) * 3600 < 1);
+  for (const g of ['mars', 'mercury', 'jupiter', 'venus', 'saturn']) {
+    const t = P.SSGraha.truePlace(D, g);
+    const r = E.computeSpashtaGrahaSS(g, D, { halfMandaOn: 'place' });   // shastra-patha reads 2.44's half-manda "on that place"
+    assert(Math.abs(r.spashtaDeg - t.longitude) * 60 < 2, `${g} longitude ${r.spashtaDeg} vs ${t.longitude}`);
+    assert(Math.abs(r.vikshepaArcmin - t.latitude) < 1, `${g} latitude ${r.vikshepaArcmin} vs ${t.latitude}`);
+  }
+});
+
+run('9. the traditional reading of 2.44 (half-manda on the mean) is the default; the other reading is selectable', () => {
+  const a = E.computeSpashtaGrahaSS('mars', D).spashtaDeg;
+  const b = E.computeSpashtaGrahaSS('mars', D, { halfMandaOn: 'place' }).spashtaDeg;
+  assert(Math.abs(a - b) > 0.5 && Math.abs(a - b) < 3, 'the two readings differ by a degree or two for Mars at this date');
+});
+
+run('10. the vedic engine\'s Sun uses the moving mandocca, not a fixed 78°', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, 'vedic-siddhanta-engine.js'), 'utf8');
+  assert(!/Q\(4680n\)/.test(src));
+  assert(/sun_apogee/.test(src));
+});
+
+run('11. the orchestrator carries no foreign-frame ayanāṃśa in its default report', () => {
+  const rep = omni.evaluateOmniCosmicSystem({});
+  const ay = rep.advancedSiddhanta.ayanamsha;
+  assert.strictEqual(ay.lahiriDeg, undefined);
+  assert(/3\.9–3\.12/.test(ay.model));
+});
+
+run('12. Rāhu/Ketu kakṣyā = 80,572,864 (SS 12.88), karṇa ratio 1', () => {
+  const r = E.computeSpashtaGrahaSS('rahu', D);
+  assert.strictEqual(r.kakshaYojanas, 80572864); assert.strictEqual(r.karnaRatio, 1);
+});
+
+run('13. the orchestrator: lagna carries the SS 3.9–3.12 ayanāṃśa of the same ahargaṇa; iṣṭakāla ghaṭīs are preserved', () => {
+  const rep = omni.evaluateOmniCosmicSystem({});
+  assert(Math.abs(rep.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(rep.meta.yearCE)) < 1e-6);
+  assert.strictEqual(rep.specialLagnas.ishtakala.ghatis, 27.5);
+  assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
+  assert(rep.planets.Sun.eggOrbit === undefined);
+});
+
+run('14. ṣaḍbala on the default report is BPHS 27 and reflects the actual longitudes', () => {
+  const rep = omni.evaluateOmniCosmicSystem({});
+  const sb = rep.advancedParashara.shadbala;
+  assert.strictEqual(sb.surya.model, 'BPHS 27.1–27.29');
+  assert(sb.surya.sthana.ucca !== 60, 'Sun is not at its ucca point by default');
+  assert(sb.surya.kala.lords.vara && sb.surya.kala.lords.hora);
+});
+
+run('15. no foreign name on the served report outside the owner-research keys', () => {
+  const rep = omni.evaluateOmniCosmicSystem({});
+  const skip = new Set(['nbodyResonances', 'sriYantraResonanceGeometry', 'cosmicConstantsTrinity', 'audit108Report', 'brahmandaSpaceExpansion', 'brahmandaEggGeometry', 'substrateRing']);
+  const js = JSON.stringify(rep, (k, v) => skip.has(k) ? undefined : typeof v === 'bigint' ? v.toString() : (v && typeof v === 'object' && typeof v.n === 'bigint') ? Number(v.n) / Number(v.d) : v);
+  for (const w of ['Kepler', 'Lahiri', 'Machin', 'Julian', 'NASA', 'JPL', 'Aries', 'Taurus', 'Gemini', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces', 'Spica', 'Regulus']) assert(!js.includes(w), `residual: ${w}`);
+});
+
+run('16. saṃvatsara by SS 1.55 (mean Guru, Vijayādi): Kali 5127 → सिद्धार्थी', () => {
+  const V = require('./vedic-siddhanta-engine.js');
+  assert.strictEqual(V.getSamvatsara(5127, 1872865n).samvatsaraName, 'सिद्धार्थी');
+});
+
+console.log(`\n  ${passed}/16 śuddhi gates pass — the core follows the text.\n`);

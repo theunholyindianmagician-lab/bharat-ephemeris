@@ -1,29 +1,23 @@
 'use strict';
 /**
- * omni-cosmic-orchestrator.js — Master Omni-Engine Integration
+ * omni-cosmic-orchestrator.js — the one report
  *
- * Unifies EVERY module into one cohesive, end-to-end cosmic evaluator:
- * 1. Exact Sūrya-Siddhānta Ahargaṇa from Kali Epoch (Ujjain Zero Meridian)
- * 2. True Celestial Longitudes on Spanda Discrete Lattice (Zero Float Drift)
- * 3. All 24 Classical Divisional Charts (D1 to D144 + D150 Candra Kalā Nādī)
- * 4. Full Gocāra (Transit) Evaluation with Veddha, Sāḍe Sātī, Kakṣyās & Tārābala
- * 5. Three Classical Daśā Systems (Viṃśottarī to Spanda, Aṣṭottarī 108y, Yoginī 36y)
- * 6. Bhṛgu Chakra Paddhati (BCP 120-Year Wheel) & Exact Bhṛgu Bindu
- * 7. Parāśara Special Lagnas (Bhāva, Horā, Ghaṭī, Prāṇapada) & 5 Upagrahas
- * 8. Pure Integer Symplectic N-Body Resonances (Jupiter-Saturn 5:2, Moon Tides, Venus Rose)
- * 9. Traditional Vedic Tripraśna Pañcāṅga with integer root bisection
+ * From an ahargaṇa (civil days since the Kali start, SS 1.45–1.53) and an iṣṭakāla (ghaṭīs since sunrise) at a place
+ * given by its palabhā:
+ *   • the nine grahas by the Sūrya-Siddhānta (purnanka-graha-engine) with the SS 3.9–3.12 ayanāṃśa of that very ahargaṇa;
+ *   • lagna and madhya-lagna by SS 3.10, 3.42–3.50 (purnanka-bhava-guna-engine → shastra-patha/ss-udaya); Śrīpati bhāvas;
+ *   • the 16 BPHS vargas (and the later extensions, labelled as such), vaiśeṣikāṃśa; Viṃśottarī / Aṣṭottarī / Yoginī on the
+ *     SS saura year; Parāśara special lagnas (iṣṭakāla in ghaṭīs) and upagrahas; ṣaḍbala by BPHS 27; aṣṭakavarga, ārūḍha,
+ *     chara-kārakas; gocāra; eclipses, pāta, heliacal limits, yogatārās by the SS;
+ *   • the owner's own research blocks (bhṛgu paddhati, n-body resonances, Śrī-yantra, cosmic constants, brahmāṇḍa geometry)
+ *     are served under their own keys and never feed a śāstra number.
  */
 
 const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
 const { computeParamparikAhargana } = require('./paramparik-ganita');
-const {
-  meanLongitudeArcmin,
-  mandaphalaArcmin,
-  sighraphalaArcmin,
-  computeSpashtaGrahaSS,
-  computeAllSpashtaGrahasSS,
-  greatInequalityHarmonics,
-} = require('./purnanka-graha-engine');
+const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija } = require('./purnanka-graha-engine');
+const { YUGA_CIVIL_DAYS, YUGA_SOLAR_YEARS } = require('./spanda-lattice');
+const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
 const { evaluateAll24Vargas, evaluateShodashavargas, computeVaishesikakshaScore } = require('./parashara-hora-vargas');
 const {
   computeDashaBalanceAtBirth,
@@ -36,7 +30,7 @@ const {
 const {
   computeBhriguChakraProgression,
   computeBhriguBindu,
-  BHRIGU_PRANA_ZODIAC_RATIO,
+  verifyBhriguPranaZodiacIdentity,
 } = require('./bhrigu-chakra-samhita');
 const {
   simulateJupiterSaturnIntegerResonance,
@@ -73,9 +67,24 @@ const {
   computeJaiminiCharaKarakas,
   computeShadbala,
 } = require('./purnanka-parashara-advanced');
+const {
+  PLANETARY_EGG_PARAMETERS,
+  NESTED_COSMIC_EGG_HIERARCHY,
+  SUBSTRATE_RING_CONSTANTS,
+  calculatePlanetaryEggOrbit,
+  locateNestedCosmicEggShell,
+  evaluateCosmicEggAudit,
+} = require('./purnanka-brahmanda-egg-geometry');
+const {
+  evaluateBrahmandaExpansionAudit,
+  calculateKalpaScaleFactor,
+} = require('./purnanka-brahmanda-expansion');
 
-function computeTrueGrahas(aharganaQ) {
-  const all = computeAllSpashtaGrahasSS(aharganaQ);
+
+/** tier 'bija' (default): the text carried to the sky by the measured bīja (bija-patra.json); 'patha': the text alone. */
+function computeTrueGrahas(aharganaQ, tier = 'bija') {
+  const all = tier === 'patha' ? computeAllSpashtaGrahasSS(aharganaQ) : computeAllSpashtaGrahasBija(aharganaQ);
+  const ownerEggOrbits = {};
 
   function norm(d) {
     let x = d % 360;
@@ -83,16 +92,39 @@ function computeTrueGrahas(aharganaQ) {
     return Number(x.toFixed(4));
   }
 
-  function formatGraha(g) {
+  function formatGraha(g, sanskritKey) {
+    const arcminQ = g.spashta || Q(0n, 1n);
+    const spandasQ = arcminQ.mul(Q(15187500n, 1n));
+    let spandas = spandasQ.round();
+    spandas = ((spandas % N_SPANDAS) + N_SPANDAS) % N_SPANDAS;
+
+    const digitalRoot = Number(spandas % 9n === 0n ? 9n : spandas % 9n);
+    const pisanoSector = Number(spandas / 13668750000n); // N / 24
+    const aditiIndex = Number(spandas / 1012500000n);   // N / 324
+    const ditiIndex = Number(spandas / 506250000n);     // N / 648
+
+    // The owner's egg-orbit geometry (PROVENANCE §3) is computed apart from the served graha — see report.brahmandaEggGeometry.
+    const mandoccaArcmin = g.mandocca ? g.mandocca.toNumber() : 0;
+    let trueAnomalyDeg = (g.spashtaDeg - (mandoccaArcmin / 60)) % 360;
+    if (trueAnomalyDeg < 0) trueAnomalyDeg += 360;
+    if (sanskritKey && PLANETARY_EGG_PARAMETERS[sanskritKey]) ownerEggOrbits[sanskritKey] = calculatePlanetaryEggOrbit(sanskritKey, trueAnomalyDeg);
+
     return {
+      spashta: arcminQ,
+      arcminQ,
+      spandas,
       trueLongitudeDeg: norm(g.spashtaDeg),
       meanDeg: norm(g.mean.toNumber() / 60),
+      mandaspashtaDeg: g.mandaspashta ? norm(g.mandaspashta.toNumber() / 60) : undefined,
+      sighroccaDeg: g.sighrocca ? norm(g.sighrocca.toNumber() / 60) : undefined,
+      bimbaArcmin: g.bimbaArcmin,
       dailyMotionDeg: g.dailyMotionDeg,
       dailyMotionArcmin: g.dailyMotionArcmin,
       accelerationDeg: g.accelerationDeg,
       accelerationArcmin: g.accelerationArcmin,
       accelerationType: g.accelerationType,
-      distanceAU: g.distanceAU,
+      karnaRatio: g.karnaRatio,
+      distanceYojanas: g.distanceYojanas,
       kakshaYojanas: g.kakshaYojanas,
       rashiIndex: g.rashiIndex,
       rashiName: g.rashiName,
@@ -107,22 +139,28 @@ function computeTrueGrahas(aharganaQ) {
       isCombust: g.isCombust,
       combustionLimitDeg: g.combustionLimitDeg,
       elongationFromSunDeg: g.elongationFromSunDeg,
+      // Sovereign Invariants:
+      digitalRoot,
+      pisanoSector,
+      aditiIndex,
+      ditiIndex,
     };
   }
 
   return {
     planets: {
-      Sun: formatGraha(all.sun),
-      Moon: formatGraha(all.moon),
-      Mars: formatGraha(all.mars),
-      Mercury: formatGraha(all.mercury),
-      Jupiter: formatGraha(all.jupiter),
-      Venus: formatGraha(all.venus),
-      Saturn: formatGraha(all.saturn),
-      Rahu: formatGraha(all.rahu),
-      Ketu: formatGraha(all.ketu),
+      Sun: formatGraha(all.sun, 'surya'),
+      Moon: formatGraha(all.moon, 'candra'),
+      Mars: formatGraha(all.mars, 'mangala'),
+      Mercury: formatGraha(all.mercury, 'budha'),
+      Jupiter: formatGraha(all.jupiter, 'guru'),
+      Venus: formatGraha(all.venus, 'shukra'),
+      Saturn: formatGraha(all.saturn, 'shani'),
+      Rahu: formatGraha(all.rahu, null),
+      Ketu: formatGraha(all.ketu, null),
     },
     grahaYuddha: all.grahaYuddha || [],
+    ownerEggOrbits,
   };
 }
 
@@ -140,50 +178,64 @@ function evaluateOmniCosmicSystem(params = {}) {
 
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
-  const { planets, grahaYuddha } = computeTrueGrahas(aharganaQ);
+  const tier = params.tier === 'patha' ? 'patha' : 'bija';
+  const { planets, grahaYuddha, ownerEggOrbits } = computeTrueGrahas(aharganaQ, tier);
 
-  // 2. Compute All 24 Classical Vargas for each Graha
+  // SS 3.9–3.12 ayanāṃśa of this very ahargaṇa (Kali years = days × 4,320,000 ÷ 1,577,917,828; year CE = Kali − 3101)
+  const kaliYears = aharganaQ.mul(Q(YUGA_SOLAR_YEARS, 1n)).div(Q(YUGA_CIVIL_DAYS, 1n)).toNumber();
+  const yearCE = params.yearCE !== undefined ? params.yearCE : Number((kaliYears - 3101).toFixed(4));
+  const ayanamshaSS = computeAyanamsha(yearCE, 'surya_siddhanta');
+
+  // lagna, madhya-lagna by the text (SS 3.10, 3.42–3.50) — needed by the daśā-like and bala steps below
+  const istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
+  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA;
+  const lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaSS);
+  const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
+
+  // 2. Compute All 24 Classical Vargas for each Graha on Pure Spanda Lattice
   const vargasByGraha = {};
   for (const [grahaName, p] of Object.entries(planets)) {
-    const arcmin = Q(BigInt(Math.round(p.trueLongitudeDeg * 60 * 1000)), 1000n);
+    const arcmin = p.arcminQ || Q(p.spandas, 15187500n);
     vargasByGraha[grahaName] = {
+      spandas: p.spandas,
       trueLongitudeDeg: p.trueLongitudeDeg,
       vargas24: evaluateAll24Vargas(arcmin),
       vaishesikaksha: computeVaishesikakshaScore(grahaName, arcmin),
     };
   }
 
-  // 3. Daśā Calculations (Moon's current position)
-  const moonArcmin = Q(BigInt(Math.round(planets.Moon.trueLongitudeDeg * 60 * 1000)), 1000n);
+  // 3. Daśā Calculations (Moon's exact position on Spanda Lattice)
+  const moonArcmin = planets.Moon.arcminQ || Q(planets.Moon.spandas, 15187500n);
   const vimsottariBalance = computeDashaBalanceAtBirth(moonArcmin);
 
   // Elapsed time (say age 32.5 years or user-defined)
   const elapsedYears = params.elapsedYears !== undefined ? params.elapsedYears : 32.5;
-  const elapsedDaysQ = Q(BigInt(Math.round(elapsedYears * 365258756)), 1000000n);
+  const elapsedDaysQ = Q(BigInt(Math.round(elapsedYears * 1000000)), 1000000n).mul(Q(YUGA_CIVIL_DAYS, 1n)).div(Q(YUGA_SOLAR_YEARS, 1n));   // SS saura year 1,577,917,828 ÷ 4,320,000, exact
   const vimsottariMicro = computeMicroDashaAtInstant(moonArcmin, elapsedDaysQ);
   const ashtottari = computeAshtottariDasha(moonArcmin, elapsedYears);
   const yogini = computeYoginiDasha(moonArcmin, elapsedYears);
 
   // 4. Bhṛgu Saṃhitā: BCP Wheel & Bhṛgu Bindu
   const userAge = params.age !== undefined ? params.age : 33;
-  const userMonth = params.month !== undefined ? params.month : 7;
-  const bcp = computeBhriguChakraProgression(userAge, userMonth);
+  const bcp = computeBhriguChakraProgression(userAge, lagnaSign);   // the second argument is the lagna rāśi
 
-  const rahuArcmin = Q(BigInt(Math.round(planets.Rahu.trueLongitudeDeg * 60 * 1000)), 1000n);
+  const rahuArcmin = planets.Rahu.arcminQ || Q(planets.Rahu.spandas, 15187500n);
   const bhriguBindu = computeBhriguBindu(moonArcmin, rahuArcmin);
 
   // 5. Parāśara Special Lagnas & Upagrahas
-  const sunArcmin = Q(BigInt(Math.round(planets.Sun.trueLongitudeDeg * 60 * 1000)), 1000n);
-  const istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
-  const specialLagnas = computeParasharaSpecialLagnas(sunArcmin, istakalaGhati);
+  // BPHS 5: the special lagnas count from the Sun AT SUNRISE (udaya-kālika ravi); the engine's API takes hours = ghaṭī × 2/5
+  const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, 15187500n);
+  const sunriseSunArcmin = sunArcmin.sub(Q(BigInt(Math.round(planets.Sun.dailyMotionArcmin * istakalaGhati / 60 * 1000000)), 1000000n)).mod(21600n);
+  const istakalaHoursQ = Q(BigInt(Math.round(istakalaGhati * 1000000)), 1000000n).mul(2n).div(5n);
+  const specialLagnas = computeParasharaSpecialLagnas(sunriseSunArcmin, istakalaHoursQ);
   const upagrahas = computeParasharaUpagrahas(sunArcmin);
 
   // 6. Gocāra (Transit) Evaluation
   // Use either provided natal chart or reference defaults
   const natal = params.natalChart || {
-    moonRashiIdx: 8, // Sagittarius (Mūla)
+    moonRashiIdx: 8, // Dhanu (Mūla)
     moonNakshatra: 19,
-    lagnaRashiIdx: 1, // Taurus (Kṛttikā)
+    lagnaRashiIdx: 1, // Vṛṣabha (Kṛttikā)
   };
 
   const currentTransits = {
@@ -207,10 +259,8 @@ function evaluateOmniCosmicSystem(params = {}) {
     venusEarthPentagram: simulateVenusEarthPentagramResonance(),
   };
 
-  // 8. The 12 Bhāvas (Lagna, Daśama MC, Śrīpati Cusps, Sandhis & Bhāva Chalita)
-  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : 5.1407;
-  const lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula);
-  const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.mcDeg);
+  // 8. The 12 bhāvas (lagna and madhya-lagna computed above; Śrīpati cusps, sandhis, bhāva chalita)
+  const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.madhyaLagnaDeg);
   const bhavaChalita = evaluateBhavaChalita(planets, bhavaSphuta);
 
   // 9. The 3 Guṇas (Sattva, Rajas, Tamas) Composite Equilibrium Matrix
@@ -234,9 +284,6 @@ function evaluateOmniCosmicSystem(params = {}) {
   const audit108Report = audit108CosmicDimensions();
 
   // 12. Advanced Sūrya-Siddhānta Cosmological & Eclipse Mechanics
-  const yearCE = params.yearCE !== undefined ? params.yearCE : 2026.8;
-  const ayanamshaSS = computeAyanamsha(yearCE, 'surya_siddhanta');
-  const ayanamshaLahiri = computeAyanamsha(yearCE, 'lahiri');
   const sunNirayana = planets.Sun.trueLongitudeDeg;
   const moonNirayana = planets.Moon.trueLongitudeDeg;
   const moonVikshepa = planets.Moon.vikshepaArcmin || 0;
@@ -266,7 +313,7 @@ function evaluateOmniCosmicSystem(params = {}) {
     ayanamsha: {
       yearCE,
       suryaSiddhantaTrepidationDeg: ayanamshaSS,
-      lahiriDeg: ayanamshaLahiri,
+      model: 'Sūrya-Siddhānta 3.9–3.12 libration (±27°, 600 per mahāyuga, zero at Kali 3600)',
       sunSayanaDeg: sunSayana,
       moonSayanaDeg: moonSayana,
     },
@@ -277,7 +324,7 @@ function evaluateOmniCosmicSystem(params = {}) {
     pataMahapata: pata,
     heliacalVisibility,
     rohiniShakataBheda: rohiniShakata,
-    yogotaraCatalog: SS_YOGOTARA_CATALOG,
+    yogotaraCatalog: SS_YOGOTARA_CATALOG.map(({ modern, ...rest }) => rest),   // SS 8 names and places only; no foreign star names on the default report
   };
 
   // 13. Advanced Parāśara & Jaimini Astrological Suite
@@ -288,13 +335,17 @@ function evaluateOmniCosmicSystem(params = {}) {
     planetarySigns[k] = Math.floor(p.trueLongitudeDeg / 30);
     planetaryDegrees[k] = p.trueLongitudeDeg;
   }
-  const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
   planetarySigns.lagna = lagnaSign;
 
   const ashtakavarga = computeAshtakavarga(planetarySigns);
   const arudhaPadas = computeArudhaPadas(lagnaSign, planetarySigns);
   const charaKarakas = computeJaiminiCharaKarakas(planetaryDegrees);
-  const shadbala = computeShadbala(planets, lagnaSign, true);
+  const vargasForBala = {};
+  for (const [gName, v] of Object.entries(vargasByGraha)) vargasForBala[gName] = v.vargas24;
+  const shadbala = computeShadbala(planets, {
+    lagnaDeg: lagnaAndMC.lagnaDeg, madhyaLagnaDeg: lagnaAndMC.madhyaLagnaDeg, ayanamshaDeg: ayanamshaSS, ahargana,
+    ishtakalaGhati: istakalaGhati, dinamanaGhati: lagnaAndMC.dinamanaGhati, vargas: vargasForBala, yuddha: grahaYuddha,
+  });
 
   const advancedParashara = {
     ashtakavarga,
@@ -309,8 +360,11 @@ function evaluateOmniCosmicSystem(params = {}) {
       subDaySpanda: subDaySpanda.toString(),
       elapsedYears,
       age: userAge,
-      month: userMonth,
+      kaliYears: Number(kaliYears.toFixed(4)),
       yearCE,
+      ayanamshaDeg: ayanamshaSS,
+      palabhaAngula,
+      lagnaDeg: lagnaAndMC.lagnaDeg,
     },
     planets,
     grahaYuddha,
@@ -326,7 +380,7 @@ function evaluateOmniCosmicSystem(params = {}) {
     bhrigu: {
       bcp,
       bhriguBindu,
-      pranaRespirationLaw: BHRIGU_PRANA_ZODIAC_RATIO,
+      pranaRespirationLaw: verifyBhriguPranaZodiacIdentity(),
     },
     specialLagnas,
     upagrahas,
@@ -343,6 +397,13 @@ function evaluateOmniCosmicSystem(params = {}) {
     audit108Report,
     advancedSiddhanta,
     advancedParashara,
+    brahmandaSpaceExpansion: evaluateBrahmandaExpansionAudit(),
+    brahmandaEggGeometry: { ...evaluateCosmicEggAudit(), planetaryEggOrbits: ownerEggOrbits },
+    substrateRing: {
+      constants: SUBSTRATE_RING_CONSTANTS,
+      rahuKetuAntipodalResidueSum: (planets.Rahu.digitalRoot + planets.Ketu.digitalRoot) % 9,
+      isNilpotentInvariant: (planets.Rahu.digitalRoot + planets.Ketu.digitalRoot) % 9 === 0,
+    },
   };
 }
 

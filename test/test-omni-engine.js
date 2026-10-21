@@ -52,7 +52,7 @@ runTest('All 24 Classical Vargas (D1 to D144) + D150 Nādī on Spanda Lattice', 
   assert.strictEqual(keys.length, 25, 'Should evaluate 24 vargas + D150 Nādī (total 25 keys)');
 
   // Verify core varga assignments
-  assert.strictEqual(vargas.d1.rashi.name, 'Dhanu (Sagittarius)', 'D1 should be Dhanu');
+  assert.strictEqual(vargas.d1.rashi.name, 'Dhanu (धनु)', 'D1 should be Dhanu');
   assert.strictEqual(vargas.d9.division, 'D9', 'D9 present');
   assert.strictEqual(vargas.d10.division, 'D10', 'D10 present');
   assert.strictEqual(vargas.d5.division, 'D5', 'D5 present');
@@ -263,7 +263,7 @@ runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Grah
   // 4. Moon and Venus Vikṣepa (Latitude)
   assert(typeof planets.Moon.vikshepaDeg === 'number', 'Moon Vikṣepa is evaluated');
   assert(typeof planets.Venus.vikshepaDeg === 'number', 'Venus Vikṣepa is evaluated');
-  assert(planets.Venus.vikshepaDeg > 0, 'Venus Vikṣepa is non-zero');
+  assert(planets.Venus.vikshepaDeg !== 0, 'Venus Vikṣepa is non-zero (signed: south is negative, SS 2.57)');
 
   // 5. Rahu and Ketu are always retrograde
   assert.strictEqual(planets.Rahu.isRetrograde, true, 'Rahu is always retrograde');
@@ -281,6 +281,65 @@ runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Grah
   const yDasha = computeYoginiDasha(asviniArcmin, 0);
   assert(yDasha.activeYogini.includes('Bhrāmarī'), 'Aśvinī Moon must start with Bhrāmarī Yoginī');
   assert.strictEqual(yDasha.grahaRuler, 'Mars', 'Bhrāmarī lord is Mars');
+});
+
+// ── Test 7: Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic Egg Integration ──
+runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic Egg Integration', () => {
+  // the ℤ/9ℤ ring is a property of the text's exact integers (its Rāhu is a lattice point of residue 0), so it is checked on the
+  // text tier; the bīja tier's Rāhu is measured, not lattice-exact (its lattice invariants above still hold: BigInt, ranges)
+  const result = evaluateOmniCosmicSystem({
+    tier: 'patha',
+    ahargana: 1872865,
+    subDaySpanda: 149171625000n,
+    age: 33,
+    month: 7,
+    elapsedYears: 32.5,
+  });
+
+  const planets = result.planets;
+
+  // 1. Exact Spandas and Rational Arcmin attached to every planet
+  for (const [name, p] of Object.entries(planets)) {
+    assert(typeof p.spandas === 'bigint', `${name} spandas must be BigInt`);
+    assert(p.spandas >= 0n && p.spandas < 328050000000n, `${name} spandas in [0, N)`);
+    assert(p.arcminQ instanceof Rational, `${name} arcminQ must be Rational`);
+    assert(p.spashta instanceof Rational, `${name} spashta must be Rational`);
+
+    // Aditi 324 & Diti 648 integer indices
+    assert(Number.isInteger(p.aditiIndex), `${name} aditiIndex must be integer`);
+    assert(p.aditiIndex >= 0 && p.aditiIndex < 324, `${name} aditiIndex in [0, 323]`);
+    assert(Number.isInteger(p.ditiIndex), `${name} ditiIndex must be integer`);
+    assert(p.ditiIndex >= 0 && p.ditiIndex < 648, `${name} ditiIndex in [0, 647]`);
+
+    // Substrate Ring ℤ/9ℤ digital root
+    assert(Number.isInteger(p.digitalRoot), `${name} digitalRoot must be integer`);
+    assert(p.digitalRoot >= 1 && p.digitalRoot <= 9, `${name} digitalRoot in [1, 9]`);
+
+    // Pisano sector
+    assert(Number.isInteger(p.pisanoSector), `${name} pisanoSector must be integer`);
+    assert(p.pisanoSector >= 0 && p.pisanoSector < 24, `${name} pisanoSector in [0, 23]`);
+  }
+
+  // 2. Substrate Ring Rāhu-Ketu Nilpotent Antipodal Inversion
+  // Rāhu residue + Ketu residue ≡ 0 mod 9
+  assert.strictEqual(result.substrateRing.isNilpotentInvariant, true, 'Rāhu + Ketu digital root sum ≡ 0 mod 9');
+  assert.strictEqual(result.substrateRing.rahuKetuAntipodalResidueSum, 0, 'Rāhu + Ketu sum mod 9 is exactly 0');
+
+  // 3. The owner's egg-orbit geometry lives under its own key (PROVENANCE §3), never inside the served graha
+  const eggs = result.brahmandaEggGeometry.planetaryEggOrbits;
+  assert(planets.Sun.eggOrbit === undefined, 'no egg orbit inside the served graha');
+  assert(eggs.surya && eggs.surya.radiusTrueEggYojanas > 0, 'Sun egg orbit computed under brahmandaEggGeometry');
+  for (const k of ['candra', 'mangala', 'guru', 'shani']) assert(eggs[k], `${k} egg orbit computed`);
+
+  // 4. Brahmāṇḍa Space Expansion Audit integrated
+  assert(result.brahmandaSpaceExpansion, 'Brahmāṇḍa space expansion must be present');
+  assert.strictEqual(result.brahmandaSpaceExpansion.module, 'purnanka-brahmanda-expansion');
+  assert(result.brahmandaSpaceExpansion.superluminalVerification, 'Superluminal verification present');
+
+  // 5. Cosmic Egg Geometry Audit integrated
+  assert(result.brahmandaEggGeometry, 'Cosmic egg geometry audit must be present');
+  assert.strictEqual(result.brahmandaEggGeometry.module, 'purnanka-brahmanda-egg-geometry');
+  assert.strictEqual(result.brahmandaEggGeometry.nestedHierarchyLevelsCount, 19, '18-level hierarchy + level 0 (19 levels)');
 });
 
 console.log('\n================================================================');

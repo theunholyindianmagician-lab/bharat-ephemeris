@@ -23,7 +23,7 @@ An exact integer and rational arithmetic astronomical engine bridging ancient ch
 3. **Pūrṇāṅka Planetary Kinematics & Resonances**
    - Exact Sūrya-Siddhānta Mahāyuga integer bhagaṇas ($1,577,917,828$ civil days per $4.32\text{M}$ yr).
    - 24-Sine Jīvā Table ($R = 3438'$) and Mādhava 5-term rational sine series with zero floating-point math.
-   - **Multi-Century Bounded Harmonics:** Instead of unphysical polynomial fits ($T, T^2$) that explode at window boundaries, the 883-year Jupiter-Saturn Great Inequality ($2 L_J - 5 L_{Sa}$) is modeled as a bounded, periodic physical resonance.
+   - **Multi-Century Bounded Harmonics (opt-in, research):** the 883-year Jupiter-Saturn Great Inequality ($2 L_J - 5 L_{Sa}$) as a bounded periodic harmonic — off by default, since it is not in the text (`{ applyGreatInequality: true }`).
    - Venus 8-year $13:8$ orbital pentagram resonance ($5 \times 583.92\text{ d} \approx 8\text{ yr}$).
    - Mercury relativistic perihelion advance ($42.98''/\text{century}$).
    - Jupiter $0.0649$ oblateness and Galilean Laplace resonance ($1:2:4$).
@@ -59,6 +59,17 @@ An exact integer and rational arithmetic astronomical engine bridging ancient ch
      - Jovian samvatsaras, Vikram Samvat (2083), Śaka Samvat (1948), Kali Samvat (5127).
    - **Vedic Saṅkalpa Pāṭha Generator:**
      - Dynamic generation of authentic Vedic ritual Saṅkalpa.
+
+---
+
+## ॥ शुद्धि 2026-10-20 ॥ — what the core now guarantees
+
+- **Every default position follows the text.** Apsides and nodes move by SS 1.41–1.44 (no fixed 78°/130°…); distance is the karṇa × kakṣyā (SS 2.39–2.42, 12.85–12.90) — no eccentricity, no modern semi-axis; latitude by SS 2.56–2.57 (node corrected, ÷ last karṇa); the ayanāṃśa is the 3.9–3.12 libration by default and for any unknown model; obliquity 24° (2.28); nati from the bhagaṇa motions ÷ 15 (5.7–5.9); π is Mādhava's.
+- **The Jupiter–Saturn great-inequality harmonic is opt-in** (`{ applyGreatInequality: true }`); it is a research harmonic, not a verse.
+- **`shastra-patha/`** — the Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya Gītikā 3, Jyotirmīmāṃsā, Mādhava's sine, the 248 candravākyas, by the texts' own arithmetic (vendored from the author's bharat-ephemeris-offline text tier, 236 tests). Two independent readings of the same text now agree: Sun/Moon ≤ 6″, planets ≤ 2′ (gate 8 of `test-shuddhi.js`).
+- **`purnanka-drik-tier.js` is a saṃskāra (fitted) tier, labelled as such; never the default.** The owner's physics modules (`bala-physics`, `nbody`, `brahmanda-*`, `sriyantra`) are the owner's own derivations and are classified, not altered — see `PROVENANCE.md`.
+- **शुद्धि-२ (same day):** Rāhu kakṣyā SS 12.88; Mādhava c₁ corrected; discs/yuddha SS 7.13–7.20; BPHS 27 full ṣaḍbala (`parashara-shadbala.js`); ārūḍha 29.4–5, kārakāṃśa, ekādhipatya 68.2–6; lagna/madhya-lagna through shastra-patha with the SS 3.10 ayanāṃśa; saṃvatsara by SS 1.55 (mean Guru); the shared Ujjayinī palabhā 5;8 aṅgula; Sanskrit rāśi names everywhere; 16 śuddhi gates.
+- Gates: `npm run test:shuddhi` · `npm run test:shastra` · `npm run test:all`.
 
 ---
 

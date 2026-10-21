@@ -49,8 +49,49 @@ function computeExactSqrtQ(integerN, digits = 25n) {
 
 // ── 2. High-Precision BigInt Rational Series for Constants ───────────────────
 /**
- * Computes π to arbitrary precision using Machin's exact rational formula:
- * π/4 = 4·arctan(1/5) - arctan(1/239)
+ * Mādhava's π (Tantrasaṅgraha / Yuktibhāṣā, Kerala c. 1400), exact rational on BigInt:
+ *   (a) the vyāsa-series with Mādhava's end-correction (antya-saṃskāra):
+ *       π/4 = 1 − 1/3 + 1/5 − … ± 1/(2n−1) ∓ (n² + 1) / (4n³ + 5n)      [Yuktibhāṣā 6.4.4.1; the third correction]
+ *   (b) the √12 series: π = √12 · Σ_{k≥0} (−1/3)^k / (2k + 1)              [Tantrasaṅgraha 2.287, Kriyākramakarī]
+ * Mādhava's own stated value, "vibudha-netra-gaja-ahi-hutāśana-…" (bhūtasaṅkhyā):
+ *       π ≈ 2827433388233 / 9·10¹¹ = 3.14159265359 (11 places).
+ * (a) with n = 40 already matches π to 10 places; (b) converges geometrically and is used for the 25-digit canon.
+ */
+function computePiMadhavaSeriesQ(terms = 40) {
+  // (a) vyāsa-series + antya-saṃskāra
+  let sum = Q(0n, 1n);
+  const n = BigInt(terms);
+  for (let k = 1n; k <= n; k++) {
+    const term = new Rational(1n, 2n * k - 1n);
+    sum = (k % 2n === 1n) ? sum.add(term) : sum.sub(term);
+  }
+  const corr = new Rational(n * n + 1n, 4n * n * n * n + 5n * n);
+  sum = (n % 2n === 1n) ? sum.sub(corr) : sum.add(corr);
+  return sum.mul(new Rational(4n, 1n));
+}
+
+function computePiMadhavaSqrt12Q(terms = 60, digits = 25n) {
+  // (b) √12 · Σ (−1/3)^k / (2k+1), √12 as an exact rational to `digits` places
+  let sum = Q(0n, 1n);
+  let pow3 = 1n;
+  for (let k = 0n; k < BigInt(terms); k++) {
+    const term = new Rational(1n, (2n * k + 1n) * pow3);
+    sum = (k % 2n === 0n) ? sum.add(term) : sum.sub(term);
+    pow3 *= 3n;
+  }
+  return computeExactSqrtQ(12, digits).mul(sum);
+}
+
+const MADHAVA_PI_STATED = Object.freeze({
+  words: 'vibudha-netra-gaja-ahi-hutāśana-tri-guṇa-veda-bha-vāraṇa-bāhavaḥ / nava-nikharva-mite vṛtti-vistare paridhi-mānam idaṃ jagadur budhāḥ',
+  ratio: new Rational(2827433388233n, 900000000000n),
+  decimal: 2827433388233 / 900000000000,
+  source: 'Mādhava, quoted in Kriyākramakarī and Nīlakaṇṭha\'s Āryabhaṭīya-bhāṣya',
+});
+
+/**
+ * A modern arctangent identity for π (kept for cross-checking only; not the canon).
+ * π/4 = 4·arctan(1/5) − arctan(1/239)
  */
 function computePiMachinQ(terms = 22) {
   function arctanQ(xInv, nTerms) {
@@ -106,20 +147,23 @@ function computeGoldenAngleQ(digits = 25n) {
 }
 
 // ── 3. Canonical BigInt Rational Constants (25-Digit Precision) ──────────────
-const PI_RATIONAL = computePiMachinQ(22);
+const PI_RATIONAL = computePiMadhavaSqrt12Q(60, 30n);   // Mādhava's √12 series — the canon π of this engine
+const PI_MADHAVA_VYASA_RATIONAL = computePiMadhavaSeriesQ(40);
 const PHI_RATIONAL = computeGoldenRatioQ(25n);
 const GOLDEN_ANGLE_DEG_RATIONAL = computeGoldenAngleQ(25n);
 const TRI_KARANI_SQRT3_RATIONAL = computeExactSqrtQ(3, 25n);
 const DVI_KARANI_SQRT2_RATIONAL = computeExactSqrtQ(2, 25n);
 const EULER_E_RATIONAL = computeEulerEQ(25);
+const EULER_INVERSE_E_RATIONAL = new Rational(1n, 1n).div(EULER_E_RATIONAL);
 
 // ── 4. Classical Vedic & Continued Fraction Convergents ───────────────────────
 const PI_CONVERGENTS = Object.freeze([
-  { name: 'Traditional Approximant', ratio: new Rational(22n, 7n), decimal: 22 / 7 },
-  { name: 'Metius / Chinese Zu Chongzhi', ratio: new Rational(355n, 113n), decimal: 355 / 113 },
-  { name: 'Āryabhaṭa (499 CE)', ratio: new Rational(3927n, 1250n), decimal: 3.1416 },
-  { name: 'Mādhava 4th Convergent', ratio: new Rational(103993n, 33102n), decimal: 103993 / 33102 },
-  { name: 'High Precision Convergent', ratio: new Rational(80143857n, 25510582n), decimal: 80143857 / 25510582 },
+  { name: 'Traditional Approximant 22/7', ratio: new Rational(22n, 7n), decimal: 22 / 7 },
+  { name: 'Continued-fraction convergent 355/113', ratio: new Rational(355n, 113n), decimal: 355 / 113 },
+  { name: 'Āryabhaṭa (Gaṇitapāda 10, 62832/20000)', ratio: new Rational(3927n, 1250n), decimal: 3.1416 },
+  { name: 'Mādhava (stated value, 2827433388233/9·10¹¹)', ratio: new Rational(2827433388233n, 900000000000n), decimal: 2827433388233 / 900000000000 },
+  { name: 'Continued-fraction convergent 103993/33102', ratio: new Rational(103993n, 33102n), decimal: 103993 / 33102 },
+  { name: 'Continued-fraction convergent 80143857/25510582', ratio: new Rational(80143857n, 25510582n), decimal: 80143857 / 25510582 },
 ]);
 
 const PHI_CONVERGENTS = Object.freeze([
@@ -152,7 +196,7 @@ const TRI_KARANI_CONVERGENTS = Object.freeze([
   { n: 9, p: 265n, q: 153n, ratio: new Rational(265n, 153n) },
   { n: 10, p: 362n, q: 209n, ratio: new Rational(362n, 209n) },
   { n: 11, p: 989n, q: 571n, ratio: new Rational(989n, 571n) },
-  { n: 12, p: 1351n, q: 780n, ratio: new Rational(1351n, 780n) }, // Archimedes / High Śulba
+  { n: 12, p: 1351n, q: 780n, ratio: new Rational(1351n, 780n) }, // continued-fraction convergent (NOT a Śulba value)
   { n: 13, p: 18817n, q: 10864n, ratio: new Rational(18817n, 10864n) },
 ]);
 
@@ -181,6 +225,22 @@ const EULER_E_CONVERGENTS = Object.freeze([
   { n: 9, p: 1264n, q: 465n, ratio: new Rational(1264n, 465n) },
   { n: 10, p: 2721n, q: 1001n, ratio: new Rational(2721n, 1001n) },
   { n: 11, p: 49171n, q: 18089n, ratio: new Rational(49171n, 18089n) },
+]);
+
+// Spanda Nimeṣa / Natural Contraction Convergents (1/e)
+const EULER_INVERSE_E_CONVERGENTS = Object.freeze([
+  { n: 1, p: 0n, q: 1n, ratio: new Rational(0n, 1n) },
+  { n: 2, p: 1n, q: 2n, ratio: new Rational(1n, 2n) },
+  { n: 3, p: 1n, q: 3n, ratio: new Rational(1n, 3n) },
+  { n: 4, p: 3n, q: 8n, ratio: new Rational(3n, 8n) },
+  { n: 5, p: 4n, q: 11n, ratio: new Rational(4n, 11n) },
+  { n: 6, p: 7n, q: 19n, ratio: new Rational(7n, 19n) },
+  { n: 7, p: 32n, q: 87n, ratio: new Rational(32n, 87n) },
+  { n: 8, p: 39n, q: 106n, ratio: new Rational(39n, 106n) },
+  { n: 9, p: 71n, q: 193n, ratio: new Rational(71n, 193n) },
+  { n: 10, p: 465n, q: 1264n, ratio: new Rational(465n, 1264n) },
+  { n: 11, p: 1001n, q: 2721n, ratio: new Rational(1001n, 2721n) },
+  { n: 12, p: 18089n, q: 49171n, ratio: new Rational(18089n, 49171n) },
 ]);
 
 // ── 5. The Cosmic Constants Trinity Synthesizer ──────────────────────────────
@@ -249,13 +309,23 @@ function evaluateCosmicConstantsTrinity() {
       eulerE: {
         symbol: 'e',
         sanskrit: 'स्पन्द स्थिरांक (Spanda Natural Growth Constant)',
-        meaning: 'Base of Natural Logarithms, Continuous Compounding of Spanda, Spiral Expansion',
+        meaning: 'Base of Natural Logarithms, Continuous Compounding of Spanda, Spiral Expansion (Unmeṣa)',
         rationalString: `${EULER_E_RATIONAL.n}/${EULER_E_RATIONAL.d}`,
         decimal18: EULER_E_RATIONAL.toFixed(18),
         floatValue: eVal,
         unificationIdentity: 'e^(iπ) + 1 = 0 and φ = e^((π/2) · b)',
         spiralRate_b: Number(bSpiral.toFixed(8)),
         canonicalConvergents: EULER_E_CONVERGENTS,
+      },
+      eulerInverseE: {
+        symbol: 'e⁻¹ (1/e)',
+        sanskrit: 'स्पन्द संकोच स्थिरांक (Spanda Natural Contraction Constant)',
+        meaning: 'Natural Decay Constant, Nimeṣa (Universal Cosmic Contraction / Pralaya), Inverse Spanda Compounding',
+        rationalString: `${EULER_INVERSE_E_RATIONAL.n}/${EULER_INVERSE_E_RATIONAL.d}`,
+        decimal18: EULER_INVERSE_E_RATIONAL.toFixed(18),
+        floatValue: 1 / eVal,
+        unificationIdentity: 'e · e⁻¹ = 1 (Unmeṣa · Nimeṣa Invariant)',
+        canonicalConvergents: EULER_INVERSE_E_CONVERGENTS,
       },
       dviKaraniSqrt2: {
         symbol: '√2',
@@ -291,7 +361,7 @@ const AUDIT_108_CATALOG = Object.freeze([
   { id: 4, avarana: 1, name: 'Mahāyuga Integer Days', formula: '1 Mahāyuga = 1,577,917,828 Civil Days', domain: 'Chronometry' },
   { id: 5, avarana: 1, name: 'Kaliyuga Epoch Alignment', formula: 'Ahargaṇa 0 = Midnight 17/18 Feb 3102 BCE (Ujjayinī)', domain: 'Chronometry' },
   { id: 6, avarana: 1, name: 'Solar Year Exact Duration', formula: '1 Year = 1,577,917,828 / 4,320,000 = 365.25875648 Days', domain: 'Chronometry' },
-  { id: 7, avarana: 1, name: 'Sāvanamāna (Civil Day Count)', formula: 'Integer Day index from Kali Epoch without Julian conversion', domain: 'Chronometry' },
+  { id: 7, avarana: 1, name: 'Sāvanamāna (Civil Day Count)', formula: 'Integer day index (ahargaṇa) from the Kali epoch, SS 1.45–1.53', domain: 'Chronometry' },
   { id: 8, avarana: 1, name: 'Sauramāna (Solar Month Arc)', formula: '30° Solar transit per Saṅkrānti on Spanda Lattice', domain: 'Chronometry' },
   { id: 9, avarana: 1, name: 'Cāndramāna (Lunar Month Arc)', formula: '1 Synodic Month = 29.5305879 Days on BigInt Rational', domain: 'Chronometry' },
   { id: 10, avarana: 1, name: 'Nākṣatramāna (Sidereal Day)', formula: '1 Sidereal Day = 21,600 Asus (Prāṇas) = 60 Ghaṭīs', domain: 'Chronometry' },
@@ -355,7 +425,7 @@ const AUDIT_108_CATALOG = Object.freeze([
   { id: 60, avarana: 5, name: 'Bimba (Angular Disk Diameter)', formula: 'Sun 32\', Moon 32\', Mars 2\', Merc 3\', Jup 3.5\', Ven 4\', Sat 1.5\'', domain: 'Astronomy' },
 
   // ── Āvaraṇa 6: Sarva Rakṣākara (10 Inner Triangles / N-Body & Harmonics, Nodes 61–72)
-  { id: 61, avarana: 6, name: 'Jupiter-Saturn 5:2 Laplace Resonance', formula: '2·L_J - 5·L_Sa integer angle over 883-year cycle', domain: 'N-Body Resonance' },
+  { id: 61, avarana: 6, name: 'Guru–Śani 5:2 dīrghakālika anunāda (research harmonic)', formula: '2·L_J - 5·L_Sa integer angle over 883-year cycle', domain: 'N-Body Resonance' },
   { id: 62, avarana: 6, name: 'Jupiter Perturbation Amplitude', formula: '1190" harmonic perturbation (bounded sine, no divergence)', domain: 'N-Body Harmonics' },
   { id: 63, avarana: 6, name: 'Saturn Perturbation Amplitude', formula: '2900" harmonic perturbation (phase opposite)', domain: 'N-Body Harmonics' },
   { id: 64, avarana: 6, name: 'Venus-Earth 13:8 Resonance Pentagram', formula: '5 conjunction vertices at 72° spacing tracing the Sacred Rose', domain: 'Sacred Geometry' },
@@ -365,7 +435,7 @@ const AUDIT_108_CATALOG = Object.freeze([
   { id: 68, avarana: 6, name: 'Sāḍe Sātī Phase 2 (Peak / Janma)', formula: 'Saturn in Janma Rāśi with natal Moon (30° span)', domain: 'Transits' },
   { id: 69, avarana: 6, name: 'Sāḍe Sātī Phase 3 (Setting)', formula: 'Saturn in 2nd from natal Moon (30° span)', domain: 'Transits' },
   { id: 70, avarana: 6, name: 'Kaṇṭaka & Aṣṭama Dhayyā', formula: 'Saturn in 4th (Domestic) or 8th (Karmic) from natal Moon', domain: 'Transits' },
-  { id: 71, avarana: 6, name: 'Galilean Moons 1:2:4 Laplace Resonance', formula: 'Io, Europa, Ganymede n1 - 3·n2 + 2·n3 = 0', domain: 'Orbital Mechanics' },
+  { id: 71, avarana: 6, name: 'Guru-upagraha 1:2:4 anunāda (owner physics)', formula: 'Io, Europa, Ganymede n1 - 3·n2 + 2·n3 = 0', domain: 'Orbital Mechanics' },
   { id: 72, avarana: 6, name: 'Jupiter Oblateness & GRS Invariant', formula: 'Oblateness = 0.0649; GRS latitude = -22°', domain: 'Planetary Physics' },
 
   // ── Āvaraṇa 7: Sarva Rogahara (8 Inner Triangles / Bhāvas & Guṇas, Nodes 73–84)
@@ -404,7 +474,7 @@ const AUDIT_108_CATALOG = Object.freeze([
   { id: 101, avarana: 9, name: '108 Polarized Celestial Nodes', formula: '54 Marmas × 2 Polarities = 108 Nodes = 27 Nakṣatras × 4 Pādas', domain: 'Śrī Yantra' },
   { id: 102, avarana: 9, name: 'Parāśara 4 Special Lagnas', formula: 'Bhāva, Horā, Ghaṭī, and Prāṇapada respiration lagnas', domain: 'Special Lagnas' },
   { id: 103, avarana: 9, name: 'Classical Gocāra & Veddha Exceptions', formula: 'Obstruction matrix with Father-Son exemptions (Sun-Sat, Moon-Merc)', domain: 'Transits' },
-  { id: 104, avarana: 9, name: 'π Invariant: Cosmic Circle Curvature', formula: 'Machin/Mādhava exact rational π = 3.141592653589793...', domain: 'Cosmic Constants' },
+  { id: 104, avarana: 9, name: 'π Invariant: Cosmic Circle Curvature', formula: 'Mādhava √12-series exact rational π = 3.141592653589793...', domain: 'Cosmic Constants' },
   { id: 105, avarana: 9, name: 'φ Invariant: Golden Proportion & Rose of Venus', formula: 'x² - x - 1 = 0 -> φ = 1.618033988749895... (13:8 resonance)', domain: 'Cosmic Constants' },
   { id: 106, avarana: 9, name: '√3 Invariant: The Third Constant (Tri-Karaṇī)', formula: 'Vesica Piscis & Śrī Yantra triangle height h = (√3/2)·s = 1.7320508075...', domain: 'Cosmic Constants' },
   { id: 107, avarana: 9, name: 'Dual Invariants: e (Spanda) & √2 (Bhūpura)', formula: 'e = 2.718281828... and √2 = 1.414213562... (Baudhāyana: 577/408)', domain: 'Cosmic Constants' },
@@ -437,6 +507,10 @@ function audit108CosmicDimensions() {
 
 module.exports = {
   computeExactSqrtQ,
+  computePiMadhavaSeriesQ,
+  computePiMadhavaSqrt12Q,
+  MADHAVA_PI_STATED,
+  PI_MADHAVA_VYASA_RATIONAL,
   computePiMachinQ,
   computeEulerEQ,
   computeGoldenRatioQ,
@@ -447,11 +521,13 @@ module.exports = {
   TRI_KARANI_SQRT3_RATIONAL,
   DVI_KARANI_SQRT2_RATIONAL,
   EULER_E_RATIONAL,
+  EULER_INVERSE_E_RATIONAL,
   PI_CONVERGENTS,
   PHI_CONVERGENTS,
   TRI_KARANI_CONVERGENTS,
   DVI_KARANI_CONVERGENTS,
   EULER_E_CONVERGENTS,
+  EULER_INVERSE_E_CONVERGENTS,
   evaluateCosmicConstantsTrinity,
   AUDIT_108_CATALOG,
   audit108CosmicDimensions,

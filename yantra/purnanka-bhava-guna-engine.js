@@ -1,7 +1,7 @@
 'use strict';
 /**
- * purnanka-bhava-guna-engine.js — The Grand Cosmic Tetragrammaton
- * =============================================================
+ * purnanka-bhava-guna-engine.js — चतुःस्तम्भ (Catuḥ-stambha): the four pillars
+ * ========================================================
  * Unifies the Four Fundamental Pillars of Vedic Cosmogony:
  * 
  * 1. २७ नक्षत्र (27 Nakṣatras) — 108 Pādas, Shaktis, Deities, Tattvas, Gaṇas, Nāḍīs
@@ -10,17 +10,20 @@
  * 3. ९ ग्रह (9 Grahas) — Sūrya-Siddhānta 4-Step Spashta Positions
  * 4. ३ गुण (3 Guṇas) — Sattva (सत्त्व), Rajas (रजस्), Tamas (तमस्) Composite Equilibrium Matrix
  *
- * Implemented on the Spanda Integer Lattice (N = 328,050,000,000) with zero float drift.
+ * Lagna and madhya-lagna are the text's (SS 3.42–3.50 with 3.10 and 2.60–2.63, through shastra-patha/ss-udaya.js: the
+ * 24-sine table, 1397, the rising-times — no spherical trigonometry); the bhāva arithmetic below is in degrees.
  */
 
 const { Q, Rational, N_SPANDAS, integerSqrt } = require('./spanda-lattice');
 const { computeAllSpashtaGrahasSS } = require('./purnanka-graha-engine');
 
 const RASHI_NAMES = Object.freeze([
-  'Meṣa (Aries)', 'Vṛṣabha (Taurus)', 'Mithuna (Gemini)', 'Karka (Cancer)',
-  'Siṃha (Leo)', 'Kanyā (Virgo)', 'Tulā (Libra)', 'Vṛścika (Scorpio)',
-  'Dhanu (Sagittarius)', 'Makara (Capricorn)', 'Kumbha (Aquarius)', 'Mīna (Pisces)'
+  'Meṣa (मेष)', 'Vṛṣabha (वृषभ)', 'Mithuna (मिथुन)', 'Karka (कर्क)',
+  'Siṃha (सिंह)', 'Kanyā (कन्या)', 'Tulā (तुला)', 'Vṛścika (वृश्चिक)',
+  'Dhanu (धनु)', 'Makara (मकर)', 'Kumbha (कुम्भ)', 'Mīna (मीन)'
 ]);
+const SSUdaya = require('./shastra-patha/ss-udaya.js');
+const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
 
 // ── 1. The 27 Nakṣatras Detailed Traiguṇya Catalog ───────────────────────────
 /**
@@ -248,126 +251,58 @@ const GRAHA_GUNAS = Object.freeze({
 
 // ── 4. Sūrya-Siddhānta Tripraśna: Svadīya Udayapramāṇa & Lagna Sādhana ────────
 /**
- * Computes Svadīya Udayapramāṇa (Local rising durations for all 12 signs in asus/prāṇas)
- * using Sūrya-Siddhānta Chapter 3, verses 42–46 for any location defined by its Palabhā.
- *
- * @param {number} palabhaAngula - Gnomon shadow (Ujjayinī = 5.1407 aṅgulas)
+ * Rising times of the twelve signs at a place (asus), SS 3.42–3.45 by the text's arithmetic (shastra-patha/ss-udaya.js):
+ * the Laṅkā risings 1670, 1795, 1935 as stated in 3.44, the cara-khaṇḍas from the palabhā through the sine table and 1397.
+ * @param {number} palabhaAngula - equinoctial noon shadow of the 12-aṅgula gnomon (Ujjayinī 5;8 aṅgula)
  */
-function computeSiddhanticRisingTimes(palabhaAngula = 5.1407) {
-  const eps = 24 * Math.PI / 180; // Paramakranti = 24°
-  const tanPhi = palabhaAngula / 12.0;
-
-  function getCaraAsus(lamDeg) {
-    const sinLam = Math.sin(lamDeg * Math.PI / 180);
-    const sinDelta = Math.sin(eps) * sinLam;
-    const delta = Math.asin(sinDelta);
-    const tanDelta = Math.tan(delta);
-    const sinCara = tanPhi * tanDelta;
-    const caraRad = Math.asin(Math.max(-1, Math.min(1, sinCara)));
-    return caraRad * (21600.0 / (2 * Math.PI)); // 2*PI rad = 21600 asus (prāṇas)
-  }
-
-  const cara1 = getCaraAsus(30);
-  const cara2 = getCaraAsus(60);
-  const cara3 = getCaraAsus(90);
-
-  const c1 = cara1;
-  const c2 = cara2 - cara1;
-  const c3 = cara3 - cara2;
-
-  // Lankodaya in asus (SS 3.42):
-  // Sign 1 (Meṣa) = 1670, Sign 2 (Vṛṣabha) = 1795, Sign 3 (Mithuna) = 1935
-  const lankodaya = [1670, 1795, 1935, 1935, 1795, 1670, 1670, 1795, 1935, 1935, 1795, 1670];
-
-  // Svadīya Udayamāna (Local rising equivalents in asus):
-  const svadesh = [
-    1670 - c1,
-    1795 - c2,
-    1935 - c3,
-    1935 + c3,
-    1795 + c2,
-    1670 + c1,
-    1670 + c1,
-    1795 + c2,
-    1935 + c3,
-    1935 - c3,
-    1795 - c2,
-    1670 - c1
-  ];
-
+function computeSiddhanticRisingTimes(palabhaAngula = UJJAIN_PALABHA_ANGULA) {
+  const rs = SSUdaya.risings(palabhaAngula, { stated: true });
+  const lanka = SSUdaya.risings(0, { stated: true });
+  const k = [30, 60, 90].map((l) => SSUdaya.caraAsus(l, palabhaAngula));
   return {
     palabhaAngula,
-    carakhandas: { c1, c2, c3 },
-    lankodaya,
-    svadeshUdayaAsus: svadesh,
-    totalAsus: svadesh.reduce((a, b) => a + b, 0), // Exactly 21,600 asus (60 ghaṭīs)
+    carakhandas: { c1: k[0], c2: k[1] - k[0], c3: k[2] - k[1] },
+    lankodaya: lanka,
+    svadeshUdayaAsus: rs,
+    totalAsus: rs.reduce((x, y) => x + y, 0),
   };
 }
 
 /**
- * Computes the True Nirayana Lagna (Ascendant) and Daśama Bhāva (MC) according to
- * Sūrya-Siddhānta 3.46–51.
- *
- * @param {number} sunNirayanaDeg - True Nirayana Sun position [0, 360)
- * @param {number} ishtakalaGhati - Elapsed time from sunrise in Ghaṭī (1 ghaṭī = 24m)
- * @param {number} [palabhaAngula=5.1407] - Equinoctial shadow at location
+ * Lagna and madhya-lagna (daśama) by the Sūrya-Siddhānta:
+ *   3.10  the Sun is first corrected by the ayanāṃśa (sāyana) for everything that follows declination;
+ *   3.46–3.48  lagna from the Sun's bhogya asus, whole signs, and the remainder in the sign reached;
+ *   2.62–2.63, 3.49  the half-day is 15 ghaṭīs ± the Sun's cara; the nata (asus from midday) added to the Sun's Laṅkā
+ *   ascension gives the meridian's asus, turned into an arc by the Laṅkā risings — the madhya-lagna;
+ *   the ayanāṃśa is taken off both at the end (nirayaṇa).
+ * @param {number} sunNirayanaDeg  true nirayaṇa Sun
+ * @param {number} ishtakalaGhati   ghaṭīs since sunrise
+ * @param {number} [palabhaAngula]  site shadow (default Ujjayinī 5;8)
+ * @param {number} [ayanamshaDeg=0] SS 3.9–3.12 ayanāṃśa for the instant (0 = treat the input as sāyana)
  */
-function computeSiddhanticLagnaAndMC(sunNirayanaDeg, ishtakalaGhati, palabhaAngula = 5.1407) {
-  const rising = computeSiddhanticRisingTimes(palabhaAngula);
-  const svadesh = rising.svadeshUdayaAsus;
-  const lankodaya = rising.lankodaya;
-
-  // Total elapsed asus from sunrise
-  // 1 ghaṭī = 60 palas = 360 asus (prāṇas)
-  const ishtakalaAsus = (ishtakalaGhati * 360) % 21600;
-
-  // 1. Lagna Sādhana (Eastern Horizon Ascendant)
-  const sunSign = Math.floor(sunNirayanaDeg / 30);
-  const degInSunSign = sunNirayanaDeg % 30;
-
-  // Remaining asus in Sun's sign to rise
-  const bhuktaAsu = (degInSunSign / 30.0) * svadesh[sunSign];
-  const bhogyaAsu = svadesh[sunSign] - bhuktaAsu;
-
-  let lagnaDeg;
-  if (ishtakalaAsus < bhogyaAsu) {
-    lagnaDeg = sunSign * 30 + degInSunSign + (ishtakalaAsus / svadesh[sunSign]) * 30.0;
-  } else {
-    let rem = ishtakalaAsus - bhogyaAsu;
-    let currSign = (sunSign + 1) % 12;
-    while (rem >= svadesh[currSign]) {
-      rem -= svadesh[currSign];
-      currSign = (currSign + 1) % 12;
-    }
-    const degInSign = (rem / svadesh[currSign]) * 30.0;
-    lagnaDeg = (currSign * 30 + degInSign) % 360;
-  }
-
-  // 2. Daśama Bhāva Sādhana (Madhya Lagna / Midheaven / MC)
-  // At the meridian, the rising time follows equatorial Lankodaya (no ascensional difference)
-  // Distance from horizon to meridian is 90° = 15 ghaṭīs = 5400 asus
-  const mcAsus = (ishtakalaAsus + 16200) % 21600; // 21600 - 5400 = 16200
-  const bhuktaMcAsu = (degInSunSign / 30.0) * lankodaya[sunSign];
-  const bhogyaMcAsu = lankodaya[sunSign] - bhuktaMcAsu;
-
-  let mcDeg;
-  if (mcAsus < bhogyaMcAsu) {
-    mcDeg = sunSign * 30 + degInSunSign + (mcAsus / lankodaya[sunSign]) * 30.0;
-  } else {
-    let rem = mcAsus - bhogyaMcAsu;
-    let currSign = (sunSign + 1) % 12;
-    while (rem >= lankodaya[currSign]) {
-      rem -= lankodaya[currSign];
-      currSign = (currSign + 1) % 12;
-    }
-    const degInSign = (rem / lankodaya[currSign]) * 30.0;
-    mcDeg = (currSign * 30 + degInSign) % 360;
-  }
-
+function computeSiddhanticLagnaAndMC(sunNirayanaDeg, ishtakalaGhati, palabhaAngula = UJJAIN_PALABHA_ANGULA, ayanamshaDeg = 0) {
+  const mod = (x) => ((x % 360) + 360) % 360;
+  const sunTrop = mod(sunNirayanaDeg + ayanamshaDeg);                       // 3.10
+  const rs = SSUdaya.risings(palabhaAngula, { stated: true });
+  const lanka = SSUdaya.risings(0, { stated: true });
+  const ishtakalaAsus = ((ishtakalaGhati * 360) % 21600 + 21600) % 21600;
+  const lagnaTrop = SSUdaya.lagna(sunTrop, ishtakalaAsus, rs);              // 3.46–3.48
+  const halfDay = SSUdaya.halfDay(sunTrop, palabhaAngula);                  // 2.62–2.63
+  const nata = ishtakalaAsus - halfDay;                                      // asus past midday (negative before)
+  const meridianAsus = ((SSUdaya.ascension(sunTrop, lanka) + nata) % 21600 + 21600) % 21600;
+  const madhyaTrop = SSUdaya.longitudeOfAscension(meridianAsus, lanka);     // 3.49
+  const lagnaDeg = Number(mod(lagnaTrop - ayanamshaDeg).toFixed(4));
+  const madhyaLagnaDeg = Number(mod(madhyaTrop - ayanamshaDeg).toFixed(4));
   return {
-    lagnaDeg: Number(lagnaDeg.toFixed(4)),
-    mcDeg: Number(mcDeg.toFixed(4)),
+    lagnaDeg,
+    madhyaLagnaDeg,
+    mcDeg: madhyaLagnaDeg,                 // alias kept for callers; the text's name is madhya-lagna
     ishtakalaAsus: Number(ishtakalaAsus.toFixed(1)),
+    halfDayAsus: Number(halfDay.toFixed(1)),
+    dinamanaGhati: Number((2 * halfDay / 360).toFixed(4)),
+    ayanamshaDeg,
+    sayanaSunDeg: Number(sunTrop.toFixed(4)),
+    model: 'SS 3.10, 3.42–3.50, 2.60–2.63 (shastra-patha/ss-udaya)',
   };
 }
 
@@ -490,7 +425,7 @@ function evaluateBhavaChalita(grahaPositions, bhavaSphuta) {
       if (start < end) {
         inHouse = (deg >= start && deg < end);
       } else {
-        // Crossing 0° Aries boundary
+        // Crossing 0° Meṣa boundary
         inHouse = (deg >= start || deg < end);
       }
 
@@ -613,7 +548,7 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   const ahargana = params.ahargana !== undefined ? BigInt(params.ahargana) : 1872865n;
   const spandaTick = params.spandaTick !== undefined ? BigInt(params.spandaTick) : 152658675089n;
   const ishtakalaGhati = params.ishtakalaGhati !== undefined ? params.ishtakalaGhati : 27.2692; // ~10h 55m
-  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : 5.1407; // Ujjayinī
+  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // Ujjayinī 5;8 aṅgula
 
   // 1. 9 Grahas (Sūrya-Siddhānta 4-Step Spashta)
   const dayFracQ = new Rational(spandaTick, N_SPANDAS);
@@ -654,10 +589,10 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
       dms: formatDMS(lagnaAndMC.lagnaDeg),
       rashi: RASHI_NAMES[Math.floor(lagnaAndMC.lagnaDeg / 30)],
     },
-    midheavenMC: {
-      deg: lagnaAndMC.mcDeg,
-      dms: formatDMS(lagnaAndMC.mcDeg),
-      rashi: RASHI_NAMES[Math.floor(lagnaAndMC.mcDeg / 30)],
+    madhyaLagna: {
+      deg: lagnaAndMC.madhyaLagnaDeg,
+      dms: formatDMS(lagnaAndMC.madhyaLagnaDeg),
+      rashi: RASHI_NAMES[Math.floor(lagnaAndMC.madhyaLagnaDeg / 30)],
     },
     bhavaSphuta,
     bhavaChalita: chalita,

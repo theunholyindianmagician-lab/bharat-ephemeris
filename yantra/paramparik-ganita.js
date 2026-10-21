@@ -17,8 +17,9 @@ const { Rational, Q } = require('./spanda-lattice');
 const SHANKU_ANGULA = 12n; // द्वादशाङ्गुल शङ्कु (12-digit standard vertical staff)
 
 // उज्जयिनी (अवन्ती) की विषुवच्छाया (Equinoctial midday shadow of 12-angula gnomon):
-// ५ अंगुल ८ व्यंगुल = ५.१४ अंगुल
-const UJJAIN_PALABHA_ANGULA = 5.1407; 
+// उज्जयिनी विषुवच्छाया ५ अङ्गुल ८ व्यङ्गुल = ५ + ८/६० = ५.१३३३ अङ्गुल (the paramparā's stated value; Pañcasiddhāntikā 3.13 gives 5).
+// A site input of the text's own kind (a shadow in aṅgulas), shared by every module; not a modern latitude.
+const UJJAIN_PALABHA_ANGULA = 5 + 8 / 60;
 
 function ujjainAkshaGanita() {
   // अक्षकर्ण (Hypotenuse of the Gnomon triangle): sqrt(12^2 + palabhā^2)

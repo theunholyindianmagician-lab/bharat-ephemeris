@@ -29,6 +29,10 @@ const purnankaCosmicConstants = require('./purnanka-cosmic-constants');
 const purnankaSiddhantaAdvanced = require('./purnanka-siddhanta-advanced');
 const purnankaParasharaAdvanced = require('./purnanka-parashara-advanced');
 const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
+const purnankaDrikTier = require('./purnanka-drik-tier');
+const purnankaBrahmandaExpansion = require('./purnanka-brahmanda-expansion');
+const purnankaBrahmandaEggGeometry = require('./purnanka-brahmanda-egg-geometry');
+const shastraPatha = require('./shastra-patha');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -43,7 +47,7 @@ module.exports = {
   // 4. Astro-Physics: Gravitational Pull on Humans, Tides, Fusion Mass-Loss
   ...balaPhysics,
 
-  // 5. Sacred Temple Maṇḍala Vāstu, Kepler's 3rd Law & NASA Benchmark
+  // 5. Temple maṇḍala vāstu (śāstra) + the owner's period benchmark (PROVENANCE §3, physics)
   ...navagrahaMandala,
 
   // 6. Five Limbs of Time (Pañcāṅga) on Discrete Spanda Lattice
@@ -87,4 +91,19 @@ module.exports = {
 
   // 19. Master Omni-Cosmic Orchestrator
   ...omniCosmicOrchestrator,
+
+  // 20. Saṃskāra (fitted) tier — NOT śāstra: least-squares corrections fitted outside this repository. Referee only; never the default.
+  ...purnankaDrikTier,
+  purnankaDrikTier,
+
+  // 23. Śāstra-pāṭha tier — Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya, Jyotirmīmāṃsā, candravākyas, by the texts' own arithmetic
+  shastraPatha,
+
+  // 21. Sovereign Brahmāṇḍa Space Expansion & Superluminal Metric Engine (v > c)
+  ...purnankaBrahmandaExpansion,
+  purnankaBrahmandaExpansion,
+
+  // 22. Sovereign Cosmic Egg Architecture & Planetary Orbital Ovoids (अण्ड-ज्यामिति)
+  ...purnankaBrahmandaEggGeometry,
+  purnankaBrahmandaEggGeometry,
 };

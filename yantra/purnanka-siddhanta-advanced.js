@@ -7,7 +7,7 @@
  * 1. Ayanāṃśa Engine (अयनांश, SS 3.9–12):
  *    - Canonical Trepidation (दोलन: 600 rev/Mahāyuga, ±27°, 54"/yr, zero at 499 CE)
  *    - Linear Sūrya-Siddhānta (54"/yr continuous)
- *    - Chitra-Paksha / Lahiri (Chitra/Spica at exact 180° / 23°51'11" at J2000)
+ *    - (referee only, never default) the 1955 committee ayanāṃśa, for comparison against modern almanacs
  *    - Sāyana (Tropical) ⟷ Nirayana (Sidereal) exact conversions
  *
  * 2. Eclipses (सूर्यग्रहण एवं चन्द्रग्रहण, SS Chapters 4, 5, 6):
@@ -84,8 +84,9 @@ function computeAyanamshaSuryaSiddhantaLinear(yearCE) {
 }
 
 /**
- * Computes Modern Standard Chitra-Paksha / Lahiri Ayanāṃśa.
- * Standard formula: 23°51'11" (23.853056°) at J2000.0, precession rate = 50.29"/yr.
+ * REFEREE ONLY — not śāstra. The 1955 Calendar-Reform-Committee ("Citrā-pakṣa") ayanāṃśa: 23.853056° at J2000, 50.29″/yr.
+ * It is NOT the Sūrya-Siddhānta's ayanāṃśa (3.9–3.12, the ±27° libration) and is never chosen by default. Kept only so a
+ * modern almanac can be compared against the text; a foreign-frame number, labelled as such.
  */
 function computeAyanamshaLahiri(yearCE) {
   const deltaYears = yearCE - 2000.0;
@@ -103,7 +104,11 @@ function computeAyanamsha(yearCE, model = 'surya_siddhanta') {
   if (model === 'surya_siddhanta_linear') {
     return computeAyanamshaSuryaSiddhantaLinear(yearCE);
   }
-  return computeAyanamshaLahiri(yearCE);
+  if (model === 'lahiri' || model === 'referee_1955') {
+    return computeAyanamshaLahiri(yearCE);   // referee only — must be asked for by name
+  }
+  // Unknown model: the text's own libration, never a foreign frame by accident.
+  return computeAyanamshaSuryaSiddhantaTrepidation(yearCE);
 }
 
 function sayanaToNirayana(sayanaDeg, ayanamshaDeg) {
@@ -237,13 +242,18 @@ function evaluateSolarEclipse(
   const { sunDiameterArcmin, moonDiameterArcmin } = computeBimbamanaArcmin(59.136, 790.58);
   const halfSum = (sunDiameterArcmin + moonDiameterArcmin) / 2;
 
-  // SS 5.3–9: Parallax in Latitude (नति / Nati):
-  // Nati ≈ R_earth / D_moon * sin(zenith_distance) ≈ max 48' * sin(zenith)
+  // SS 5.7–5.9: the greatest parallax is one-fifteenth of the daily motion (4 ghaṭīs = 1/15 of a day); for the nati the
+  // difference of the Moon's and Sun's motions ÷ 15 (= (790′35″ − 59′08″)/15 ≈ 48′45″), scaled by the dṛkkṣepa sine ÷ R.
+  // Mean motions are the text's (SS 1.29–1.30 bhagaṇas ÷ civil days); the full text chain — lambana and nati by the
+  // dṛkkṣepa and the rising-times — is in shastra-patha/ss-grahana.js (SS 5.1–5.17); this is the text's short form.
+  const SS_MOON_MEAN_ARCMIN = 790.5813; // 57,753,336 × 21,600 ÷ 1,577,917,828
+  const SS_SUN_MEAN_ARCMIN = 59.1364;   // 4,320,000 × 21,600 ÷ 1,577,917,828
+  const maxNatiArcmin = (SS_MOON_MEAN_ARCMIN - SS_SUN_MEAN_ARCMIN) / 15;
   const haRad = (localHourAngleDeg * Math.PI) / 180;
   const latRad = (observerLatDeg * Math.PI) / 180;
   const cosZenith = Math.cos(latRad) * Math.cos(haRad); // Approx for Sun on meridian
   const sinZenith = Math.sqrt(Math.max(0, 1 - cosZenith * cosZenith));
-  const natiArcmin = 48.0 * sinZenith;
+  const natiArcmin = maxNatiArcmin * sinZenith;
 
   // Apparent latitude:
   const apparentVikshepa = Math.abs(moonVikshepaArcmin - natiArcmin);
@@ -286,7 +296,7 @@ function evaluateSolarEclipse(
  * - Vyatīpāta (व्यतीपात): Occurs when Sun & Moon have equal declination in opposite hemispheres,
  *   and sum of Sāyana longitudes ≈ 180° (or 6 signs).
  */
-function evaluatePata(sunSayanaDeg, moonSayanaDeg, moonVikshepaArcmin, epsDeg = 23.45) {
+function evaluatePata(sunSayanaDeg, moonSayanaDeg, moonVikshepaArcmin, epsDeg = 24) {   // SS 2.28: greatest declination 24° (R-sine 1397)
   const epsRad = (epsDeg * Math.PI) / 180;
   const sunRad = (sunSayanaDeg * Math.PI) / 180;
   const moonRad = (moonSayanaDeg * Math.PI) / 180;

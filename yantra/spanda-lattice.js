@@ -212,7 +212,7 @@ function integerBisection(fn, target, tLow, tHigh) {
 }
 
 /**
- * Pure integer square root for BigInt via Babylonian/Newton iteration.
+ * Pure integer square root for BigInt by the successive-mean step (the mūla of the texts; Āryabhaṭīya Gaṇita 4 extracts the root digit by digit).
  * Returns floor(sqrt(n)).
  */
 function integerSqrt(n) {
@@ -229,11 +229,24 @@ function integerSqrt(n) {
   return x0;
 }
 
+// ── Spanda Dual Dynamic Constants (उन्मेष एवं निमेष) ─────────────────────────
+// Spanda Unmeṣa (Natural Growth / Expansion Constant, e ≈ 2.718281828459)
+const SPANDA_GROWTH_E = Q(49171n, 18089n);
+
+// Spanda Nimeṣa (Natural Contraction Constant, 1/e ≈ 0.367879441171)
+const SPANDA_CONTRACTION_INV_E = Q(18089n, 49171n);
+
+// Fundamental Invariant: Unmeṣa · Nimeṣa = 1 (अखण्ड पूर्णता)
+const SPANDA_HARMONIC_PRODUCT = SPANDA_GROWTH_E.mul(SPANDA_CONTRACTION_INV_E); // exactly 1/1
+
 module.exports = {
   Rational,
   Q,
   gcdBigInt,
   integerSqrt,
+  SPANDA_GROWTH_E,
+  SPANDA_CONTRACTION_INV_E,
+  SPANDA_HARMONIC_PRODUCT,
   SPANDAS_PER_TURN,
   N_SPANDAS,
   SPANDAS_PER_ARCMIN,

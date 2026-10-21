@@ -5,7 +5,13 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "test": "node test-purnanka-engine.js"
+    "test": "node test-purnanka-engine.js",
+    "test:drik": "node test-purnanka-drik-suite.js",
+    "test:brahmanda": "node test-brahmanda-expansion.js",
+    "test:egg": "node test-brahmanda-egg-geometry.js",
+    "test:shuddhi": "node test-shuddhi.js",
+    "test:shastra": "node --test shastra-patha/*.test.js",
+    "test:all": "for f in test-*.js; do node $f || exit 1; done && node --test shastra-patha/*.test.js"
   },
   "keywords": [
     "surya-siddhanta",

@@ -195,28 +195,37 @@ function computeAshtakavarga(planetarySigns) {
     trikonaReduced[p] = reduced;
   }
 
-  // 3. Ekadhipatya Shodhana (एकाधिपत्य शोधन)
-  // Reduction for signs owned by same planet (Mars 0 & 7, Venus 1 & 6, Mercury 2 & 5, Jupiter 8 & 11, Saturn 9 & 10)
+  // 3. Ekādhipatya śodhana (BPHS 68.2–68.6) — the two signs of one lord (Karka and Siṃha excluded), by occupancy:
+  //   68.3 both occupied → no reduction;  68.4 one empty: empty richer → make it equal to the occupied, occupied richer →
+  //   discard the empty;  68.5 both empty: equal → discard both, unequal → the richer keeps the difference, the poorer is
+  //   discarded.  Occupancy = the seven grahas' signs (planetarySigns).
   const ekadhipatyaReduced = {};
   const dualSigns = [
-    [0, 7],   // Mars
-    [1, 6],   // Venus
-    [2, 5],   // Mercury
-    [8, 11],  // Jupiter
-    [9, 10],  // Saturn
+    [0, 7],   // Maṅgala
+    [1, 6],   // Śukra
+    [2, 5],   // Budha
+    [8, 11],  // Guru
+    [9, 10],  // Śani
   ];
+  const occupied = new Set(planets.map((pp) => planetarySigns[pp]).filter((x) => x !== undefined));
 
   for (const p of planets) {
     const base = [...trikonaReduced[p]];
     const eReduced = [...base];
 
     for (const [s1, s2] of dualSigns) {
-      const v1 = base[s1];
-      const v2 = base[s2];
-      if (v1 > 0 && v2 > 0) {
-        const minDual = Math.min(v1, v2);
-        eReduced[s1] = minDual;
-        eReduced[s2] = minDual;
+      const v1 = base[s1], v2 = base[s2];
+      const o1 = occupied.has(s1), o2 = occupied.has(s2);
+      if (v1 === 0 || v2 === 0) continue;                       // nothing to reduce against
+      if (o1 && o2) continue;                                   // 68.3
+      if (o1 !== o2) {                                          // 68.4
+        const [occ, emp] = o1 ? [s1, s2] : [s2, s1];
+        if (base[emp] > base[occ]) eReduced[emp] = base[occ];
+        else eReduced[emp] = 0;
+      } else {                                                  // 68.5 both empty
+        if (v1 === v2) { eReduced[s1] = 0; eReduced[s2] = 0; }
+        else if (v1 > v2) { eReduced[s1] = v1 - v2; eReduced[s2] = 0; }
+        else { eReduced[s2] = v2 - v1; eReduced[s1] = 0; }
       }
     }
     ekadhipatyaReduced[p] = eReduced;
@@ -259,9 +268,9 @@ function computeAshtakavarga(planetarySigns) {
 // ── 2. PARĀŚARA BHĀVA ĀRŪḌHAS (पदाधिकार, BPHS Ch 29) ─────────────────────────
 
 const RASHI_NAMES = [
-  'Aries (Meṣa)', 'Taurus (Vṛṣabha)', 'Gemini (Mithuna)', 'Cancer (Karka)',
-  'Leo (Siṃha)', 'Virgo (Kanyā)', 'Libra (Tulā)', 'Scorpio (Vṛścika)',
-  'Sagittarius (Dhanu)', 'Capricorn (Makara)', 'Aquarius (Kumbha)', 'Pisces (Mīna)'
+  'Meṣa (मेष)', 'Vṛṣabha (वृषभ)', 'Mithuna (मिथुन)', 'Karka (कर्क)',
+  'Siṃha (सिंह)', 'Kanyā (कन्या)', 'Tulā (तुला)', 'Vṛścika (वृश्चिक)',
+  'Dhanu (धनु)', 'Makara (मकर)', 'Kumbha (कुम्भ)', 'Mīna (मीन)'
 ];
 
 /**
@@ -270,9 +279,9 @@ const RASHI_NAMES = [
  * Let House H be occupied by sign S_H. Lord of S_H is at sign S_L.
  * Distance D = (S_L - S_H + 12) % 12.
  * Initial Arudha A = (S_L + D) % 12.
- * Exception:
- * - If lord is in 1st house (D = 0): A = (S_H + 9) % 12 (10th house).
- * - If lord is in 7th house (D = 6): A = (S_H + 9) % 12 (10th house, or 4th in some schools).
+ * Exception (BPHS 29.4–29.5): the pada may fall neither in the house itself nor in its 7th —
+ * - lord in the 1st or 7th (D = 0 or 6, pada would land in the house): A = 10th from the house;
+ * - lord in the 4th or 10th (D = 3 or 9, pada would land in the 7th): A = 4th from the house.
  *
  * @param {number} lagnaSign - 0-indexed sign of the Lagna [0..11]
  * @param {Object} planetarySigns - Mapping of planet keys to signs [0..11]
@@ -288,12 +297,12 @@ function computeArudhaPadas(lagnaSign, planetarySigns) {
     const dist = (lordSign - houseSign + 12) % 12;
     let arudhaSign;
 
-    if (dist === 0) {
-      // Lord in own house -> falls in 10th from house
+    if (dist === 0 || dist === 6) {
+      // BPHS 29.4: the pada would fall in the house itself → the 10th from the house
       arudhaSign = (houseSign + 9) % 12;
-    } else if (dist === 6) {
-      // Lord in 7th house -> falls in 10th from house (canonical BPHS)
-      arudhaSign = (houseSign + 9) % 12;
+    } else if (dist === 3 || dist === 9) {
+      // BPHS 29.5: the pada would fall in the 7th from the house → the 4th from the house
+      arudhaSign = (houseSign + 3) % 12;
     } else {
       arudhaSign = (lordSign + dist) % 12;
     }
@@ -367,11 +376,13 @@ function computeJaiminiCharaKarakas(planetaryDegrees, navamshaSigns = {}) {
     };
   }
 
-  // Karakamsha: Sign of AK in Navāṃśa (D9)
+  // Kārakāṃśa: the navāṃśa SIGN of the AK (BPHS 6.6–6.9: the navāṃśas of a sign start from that sign's trine lord —
+  // movable from itself, fixed from its 9th, dual from its 5th — i.e. the (sign×9 + part) mod 12 rule)
   const akGraha = charaKarakas.AK.graha;
+  const akDeg = planetaryDegrees[akGraha];
   const karakamshaSign = navamshaSigns[akGraha] !== undefined
     ? navamshaSigns[akGraha]
-    : Math.floor((planetaryDegrees[akGraha] % 30) / (30 / 9));
+    : (Math.floor(akDeg / 30) * 9 + Math.floor((akDeg % 30) * 9 / 30)) % 12;
 
   return {
     charaKarakas,
@@ -381,6 +392,8 @@ function computeJaiminiCharaKarakas(planetaryDegrees, navamshaSigns = {}) {
 }
 
 // ── 4. PARĀŚARA ṢAḌBALA (षड्बल - Sixfold Planetary Strengths) ─────────────────
+
+const { computeShadbalaBPHS27 } = require('./parashara-shadbala');
 
 const NAISARGIKA_BALA_VIRUPAS = Object.freeze({
   sun: 60.0,
@@ -403,81 +416,26 @@ const REQUIRED_SHADBALA_RUPAS = Object.freeze({
 });
 
 /**
- * Computes Parāśara Ṣaḍbala (Sixfold Planetary Strength) in Virūpas and Rūpas.
- * 1 Rūpa = 60 Virūpas.
+ * Parāśara ṣaḍbala — BPHS adhyāya 27, delegated to parashara-shadbala.js (the full six balas by the text).
+ * Accepts the orchestrator's graha map (Sun/Moon… or sun/moon…, with trueLongitudeDeg|spashtaDeg, and when available the
+ * SS mean / mandaspaṣṭa / śīghrocca in degrees) plus the context the text needs (lagna, madhya-lagna, ayanāṃśa, ahargaṇa,
+ * iṣṭakāla, dinamāna, vargas). 1 rūpa = 60 virūpas.
  */
-function computeShadbala(planetsPositions, lagnaSign = 0, isDayBirth = true) {
-  const planets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'];
-  const results = {};
-
-  for (const p of planets) {
-    const pos = planetsPositions[p] || {};
-    const deg = pos.spashtaDeg || 0;
-    const sign = Math.floor(deg / 30);
-    const house = (sign - lagnaSign + 12) % 12 + 1;
-    const isRetro = pos.isRetrograde || false;
-
-    // 1. Sthāna Bala (Positional, ~120–250 virūpas)
-    let sthana = 120.0;
-    if (p === 'sun' && sign === 0) sthana += 60.0; // Aries Exalted
-    if (p === 'moon' && sign === 1) sthana += 60.0; // Taurus Exalted
-    if (p === 'jupiter' && sign === 3) sthana += 60.0; // Cancer Exalted
-    if (p === 'mercury' && sign === 5) sthana += 60.0; // Virgo Exalted
-    if (p === 'saturn' && sign === 6) sthana += 60.0; // Libra Exalted
-    if (p === 'mars' && sign === 9) sthana += 60.0; // Capricorn Exalted
-    if (p === 'venus' && sign === 11) sthana += 60.0; // Pisces Exalted
-
-    // Kendra bonus
-    if ([1, 4, 7, 10].includes(house)) sthana += 30.0;
-
-    // 2. Dig Bala (Directional, max 60 virūpas)
-    let dig = 30.0;
-    if ((p === 'jupiter' || p === 'mercury') && house === 1) dig = 60.0;
-    if ((p === 'moon' || p === 'venus') && house === 4) dig = 60.0;
-    if (p === 'saturn' && house === 7) dig = 60.0;
-    if ((p === 'sun' || p === 'mars') && house === 10) dig = 60.0;
-
-    // 3. Kāla Bala (Temporal, ~100–180 virūpas)
-    let kala = 100.0;
-    if (isDayBirth) {
-      if (['sun', 'jupiter', 'venus'].includes(p)) kala += 50.0;
-    } else {
-      if (['moon', 'mars', 'saturn'].includes(p)) kala += 50.0;
-    }
-
-    // 4. Ceṣṭā Bala (Motional, max 60 virūpas)
-    let chesta = 30.0;
-    if (isRetro) chesta = 60.0;
-    else if (p === 'sun' || p === 'moon') chesta = 45.0; // Ayana / Paksha proxy
-
-    // 5. Naisargika Bala (Natural permanent strength)
-    const naisargika = NAISARGIKA_BALA_VIRUPAS[p] || 30.0;
-
-    // 6. Dṛg Bala (Aspectual, ~0–45 virūpas)
-    const drig = 25.0;
-
-    const totalVirupas = Number((sthana + dig + kala + chesta + naisargika + drig).toFixed(2));
-    const totalRupas = Number((totalVirupas / 60.0).toFixed(2));
-    const required = REQUIRED_SHADBALA_RUPAS[p] || 5.0;
-    const isStrong = totalRupas >= required;
-
-    results[p] = {
-      graha: p,
-      sthanaBalaVirupas: sthana,
-      digBalaVirupas: dig,
-      kalaBalaVirupas: kala,
-      chestaBalaVirupas: chesta,
-      naisargikaBalaVirupas: naisargika,
-      drigBalaVirupas: drig,
-      totalVirupas,
-      totalRupas,
-      requiredRupas: required,
-      isStrong,
-      strengthRatio: Number((totalRupas / required).toFixed(2)),
-    };
+function computeShadbala(planetsPositions, lagnaSignOrCtx = 0, isDayBirth = true) {
+  const ctx = (typeof lagnaSignOrCtx === 'object' && lagnaSignOrCtx !== null) ? lagnaSignOrCtx : { lagnaDeg: Number(lagnaSignOrCtx) * 30, isDay: isDayBirth };
+  const grahas = {};
+  for (const [k, v] of Object.entries(planetsPositions || {})) {
+    if (!v) continue;
+    const lon = v.trueLongitudeDeg !== undefined ? v.trueLongitudeDeg : v.spashtaDeg !== undefined ? v.spashtaDeg : v.lon;
+    if (lon === undefined) continue;
+    const toDeg = (x) => (x && x.toNumber) ? x.toNumber() / 60 : (typeof x === 'number' ? x : undefined);
+    grahas[k] = { lon, isRetrograde: !!v.isRetrograde, vikshepaArcmin: v.vikshepaArcmin || 0,
+      mean: v.meanDeg !== undefined ? v.meanDeg : toDeg(v.mean), mandaspashta: v.mandaspashtaDeg !== undefined ? v.mandaspashtaDeg : toDeg(v.mandaspashta), sighrocca: v.sighroccaDeg !== undefined ? v.sighroccaDeg : toDeg(v.sighrocca) };
   }
-
-  return results;
+  const out = computeShadbalaBPHS27({ ...ctx, grahas });
+  const EN = { surya: 'sun', chandra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
+  for (const [sa, en] of Object.entries(EN)) if (out[sa] && !out[en]) Object.defineProperty(out, en, { value: out[sa], enumerable: false });   // English aliases (non-enumerable)
+  return out;
 }
 
 module.exports = {

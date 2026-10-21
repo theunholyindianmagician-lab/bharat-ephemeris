@@ -27,7 +27,7 @@
  *    - तिथि, वार, नक्षत्र (पाद सहित), योग, करण
  *    - तिथि-अन्त, नक्षत्र-अन्त, योग-अन्त का स्पन्द-स्तरीय काल
  *
- * ५. षष्ट्यब्द संवत्सर चक्र (60-Year Jovian Cycle):
+ * ५. षष्ट्यब्द बार्हस्पत्य संवत्सर चक्र (SS 1.55, 14.17: गुरु के भगण से विजयादि):
  *    - प्रभव से क्षय तक ६० संवत्सरों का चक्र
  *
  * ६. वैदिक सङ्कल्प पाठ (Automatic Ritual Saṅkalpa Generator)
@@ -45,10 +45,12 @@ const {
   sighraphalaArcmin,
   computeSpashtaGrahaSS,
   computeAllSpashtaGrahasSS,
-  greatInequalityHarmonics,
 } = require('./purnanka-graha-engine');
+const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
+const ShastraSphuta = require('./shastra-patha/sphuta.js');
+const SSUdaya = require('./shastra-patha/ss-udaya.js');
 
-// ── १. ६० संवत्सरों की शास्त्रीय नामावली (60 Jovian Samvatsaras) ─────────────
+// ── १. ६० बार्हस्पत्य संवत्सरों की नामावली (SS 1.55: प्रभवादि) ─────────────
 const SAMVATSARA_NAMES = [
   'प्रभव', 'विभव', 'शुक्ल', 'प्रमोद', 'प्रजापति', 'अङ्गिरा', 'श्रीमुख', 'भाव', 'युवा', 'धाता',
   'ईश्वर', 'बहुधान्य', 'प्रमाथी', 'विक्रम', 'वृष', 'चित्रभानु', 'सुभानु', 'तारण', 'पार्थिव', 'व्यय',
@@ -133,7 +135,7 @@ const VARA_DATA = [
  * @param {number} palabhaAngula - शङ्कु की पलभा (उज्जयिनी = 5.1407 अङ्गुल)
  * @param {number} sayanaSunDeg - सायन सूर्य के अंश [0, 360)
  */
-function tripraśnaSādhana(palabhaAngula = 5.1407, sayanaSunDeg = 203.2) {
+function tripraśnaSādhana(palabhaAngula = UJJAIN_PALABHA_ANGULA, sayanaSunDeg = 0) {
   // १. अक्षकर्ण (Gnomon Hypotenuse): sqrt(12^2 + palabhā^2)
   const akshaKarna = Math.sqrt(144 + palabhaAngula * palabhaAngula);
   
@@ -158,7 +160,7 @@ function tripraśnaSādhana(palabhaAngula = 5.1407, sayanaSunDeg = 203.2) {
   const dyujya = Math.sqrt(Math.max(1, R * R - krantijya * krantijya));
   const carajya = (kujya * R) / dyujya;
   
-  // चरकला (Carakāla in Asu / Prāṇa): 1 Asu = 4 sidereal sec
+  // चरकला (असु/प्राण): १ असु = भचक्र का १ कला-परिभ्रमण काल; ६ असु = १ पल (SS 1.11)
   const caraAsu = (Math.asin(Math.max(-1, Math.min(1, carajya / R))) * 180 / Math.PI) * 60; // in arcmin/asu
   const caraPala = caraAsu / 6.0; // 6 Asu = 1 Pala
   const caraGhati = caraPala / 60.0;
@@ -174,7 +176,8 @@ function tripraśnaSādhana(palabhaAngula = 5.1407, sayanaSunDeg = 203.2) {
     akshajya: Math.round(akshajya),
     lambajya: Math.round(lambajya),
     krantiDeg: Number(krantiDeg.toFixed(2)),
-    isDakshinayana: krantiDeg < 0,
+    isDakshinayana: (sayanaSunDeg % 360 + 360) % 360 >= 90 && (sayanaSunDeg % 360 + 360) % 360 < 270,   // SS 14.9: दक्षिणायन कर्कादि (sāyana 90°–270°), उत्तरायण मकरादि
+    isDakshinaGola: krantiDeg < 0,
     caraPala: Number(caraPala.toFixed(2)),
     dinamanaGhati: Number(dinamanaGhati.toFixed(2)),
     dinamanaHours: Number((dinamanaGhati * 0.4).toFixed(2)),
@@ -249,12 +252,23 @@ function ishtakalaToSpandas(ishtakalaGhati = 27, ishtakalaPala = 17) {
   };
 }
 
-// ── ९. ६० संवत्सर चक्र का साधन (Jovian Samvatsara Calculation) ──────────────
-function getSamvatsara(kaliYearsElapsed) {
+// ── ९. बार्हस्पत्य ६० संवत्सर चक्र (SS 1.55, 14.17) ──────────────
+/**
+ * SS 1.55: the mean Jupiter's revolutions × 12 + its signs, counted from Vijaya, mod 60, name the saṃvatsara (the
+ * Bārhaspatya year of the mean Jupiter's sign). Given an ahargaṇa the count is exact; the older Kali-year convention
+ * (luni-solar Śālivāhana count, (k + 11) mod 60) is kept under `kaliCycleName` for comparison only.
+ */
+function getSamvatsara(kaliYearsElapsed, aharganaQ) {
   const k = Number(kaliYearsElapsed);
-  // उत्तर भारत एवं सूर्यसिद्धान्त में कलि वर्ष के आधार पर संवत्सर क्रम:
-  // कलि ५१२७ = प्रमाथी (index 12) / कीलक (index 41)
-  const idx = (k + 11) % 60;
+  let idx;
+  if (aharganaQ !== undefined) {
+    const guruDeg = meanLongitudeArcmin('jupiter', Rational.from(aharganaQ)).toNumber() / 60;   // mean Jupiter (SS 1.31)
+    const kalpaDays = Q(1811n * 1577917828n, 4n).add(Rational.from(aharganaQ));                   // days since creation (1.45–1.47)
+    const revs = Number(kalpaDays.mul(Q(364220n, 1n)).div(Q(1577917828n, 1n)).n / kalpaDays.mul(Q(364220n, 1n)).div(Q(1577917828n, 1n)).d);
+    const signs = Math.floor(guruDeg / 30);
+    const VIJAYA = 25;                                                                           // Vijaya is the 26th name (index 25)
+    idx = ((revs * 12 + signs) + VIJAYA) % 60;                                                   // 1.55: "vijayādi"
+  } else idx = (k + 11) % 60;
   const name = SAMVATSARA_NAMES[idx] || SAMVATSARA_NAMES[0];
   const vikramSamvat = k - 3044; // 5127 - 3044 = 2083
   const shakaSamvat  = k - 3179; // 5127 - 3179 = 1948
@@ -262,6 +276,8 @@ function getSamvatsara(kaliYearsElapsed) {
   return {
     samvatsaraName: name,
     samvatsaraIndex: idx,
+    kaliCycleName: SAMVATSARA_NAMES[(k + 11) % 60],
+    model: aharganaQ !== undefined ? 'SS 1.55 (mean Guru, Vijayādi)' : 'Kali-year convention (k + 11) mod 60',
     kaliSamvat: k,
     vikramSamvat,
     shakaSamvat,
@@ -270,7 +286,7 @@ function getSamvatsara(kaliYearsElapsed) {
 
 // ── १०. सर्वतोभद्र परिपूर्ण वैदिक पञ्चाङ्ग विश्लेषक ────────────────────────────
 /**
- * बिना किसी विदेशी समय, तारीख या जूलियन डे के — सीधे विशुद्ध भारतीय इनपुट से गणना:
+ * बिना किसी विदेशी दिन-गणना के — सीधे विशुद्ध भारतीय इनपुट (कलि वर्ष, सौर मास, तिथि, इष्टकाल, पलभा) से गणना:
  */
 function computeParipurnaVedicEngine({
   kaliYear = 5127,
@@ -278,7 +294,7 @@ function computeParipurnaVedicEngine({
   tithisElapsedInMonth = 5, // ५ तिथि पूर्ण = षष्ठी में वर्तमान
   ishtakalaGhati = 27,
   ishtakalaPala = 17,
-  palabhaAngula = 5.1407, // उज्जयिनी की विषुवच्छाया
+  palabhaAngula = UJJAIN_PALABHA_ANGULA, // उज्जयिनी की विषुवच्छाया ५;८ अङ्गुल
   deshantaraYojana = 0,   // उज्जयिनी = ० योजन (प्रधान मध्यरेखा)
 } = {}) {
   // १. अहर्गण साधन
@@ -289,12 +305,19 @@ function computeParipurnaVedicEngine({
   const ishta = ishtakalaToSpandas(ishtakalaGhati, ishtakalaPala);
   const spandaTick = ishta.spandaTick;
 
-  // ३. संवत्सर साधन
-  const samvat = getSamvatsara(kaliYear);
+  // ३. संवत्सर साधन (SS 1.55, मध्यम गुरु से)
+  const samvat = getSamvatsara(kaliYear, Q(ahargana, 1n));
 
-  // ४. त्रिप्रश्न (पलभा, चरखण्ड एवं दिनमान)
-  // सायन सूर्य लगभग तुला संक्रान्ति के सम्मुख (२०३°)
-  const trip = tripraśnaSādhana(palabhaAngula, 203.2);
+  // ४. त्रिप्रश्न (पलभा, चरखण्ड एवं दिनमान) — सायन सूर्य = स्पष्ट सूर्य + अयनांश (SS 3.10; अयनांश 3.9–3.12 दोलन)
+  const ayanamshaDeg = ShastraSphuta.ayanamshaSS(ShastraSphuta.spandasOfDays(ahargana));
+  const trueSunDeg = engineTrueSun(Q(ahargana, 1n)).toNumber() / 60;
+  const sayanaSunDeg = ((trueSunDeg + ayanamshaDeg) % 360 + 360) % 360;
+  const trip = tripraśnaSādhana(palabhaAngula, sayanaSunDeg);
+  // ऋतु (SS 14.10: सायन मकरादि द्वि-राशि = शिशिर…), मास (चैत्रादि, व्यतीत सौर मास से)
+  const RITU = ['शिशिर', 'वसन्त', 'ग्रीष्म', 'वर्षा', 'शरद्', 'हेमन्त'];
+  const rituName = RITU[Math.floor((((sayanaSunDeg - 270) % 360 + 360) % 360) / 60)];
+  const MASA = ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'];
+  const masaName = MASA[((solarMonthsElapsed % 12) + 12) % 12];
 
   // ५. सूक्ष्म पञ्चाङ्ग (अहर्गण एवं स्पन्द जालक पर)
   const dayFracQ = new Rational(spandaTick, N_SPANDAS);
@@ -349,7 +372,7 @@ function computeParipurnaVedicEngine({
 अवन्तिकापुर्यां (उज्जयिनी मध्यरेखायाम्) विक्रम संवत्सरे ${samvat.vikramSamvat} 
 ${samvat.samvatsaraName} नाम संवत्सरे, शालिवाहन शके ${samvat.shakaSamvat}, 
 कलिगताब्दे ${samvat.kaliSamvat}, सूर्ये ${trip.isDakshinayana ? 'दक्षिणायने' : 'उत्तरायणे'}, 
-शरद् ऋतौ, आश्विन मासे, ${paksha}, ${tithiNamesSanskrit[tithiIndex1Based - 1]} तिथौ, 
+${rituName} ऋतौ, ${masaName} मासे, ${paksha}, ${tithiNamesSanskrit[tithiIndex1Based - 1]} तिथौ, 
 ${aData.vara.name}, ${nakData.name} नक्षत्रे (${pada} चरणे), ${yogaName} योगे, 
 ${karanaData.name} करणे, इष्टकाले ${ishta.ghati} घटिकाः ${ishta.pala} पलेषु...
 `.trim();
@@ -370,7 +393,10 @@ ${karanaData.name} करणे, इष्टकाले ${ishta.ghati} घट�
       shakaSamvat: samvat.shakaSamvat,
       kaliSamvat: samvat.kaliSamvat,
       ayana: trip.isDakshinayana ? 'दक्षिणायन' : 'उत्तरायण',
-      ritu: 'शरद् ऋतु',
+      ritu: `${rituName} ऋतु`,
+      masa: masaName,
+      ayanamshaDeg: Number(ayanamshaDeg.toFixed(4)),
+      sayanaSunDeg: Number(sayanaSunDeg.toFixed(4)),
       solarMonthsElapsed: aData.solarMonths.toString(),
       adhimasas: aData.adhimasas.toString(),
       lunarMonthsElapsed: aData.lunarMonths.toString(),
@@ -414,7 +440,7 @@ ${karanaData.name} करणे, इष्टकाले ${ishta.ghati} घट�
 // ── आन्तरिक सहायक फलन (Internal Helpers) ────────────────────────────────────
 function engineTrueSun(aharganaQ) {
   const meanSun = meanLongitudeArcmin('sun', aharganaQ);
-  const apogee = Q(4680n); // 78° in arcmin
+  const apogee = meanLongitudeArcmin('sun_apogee', aharganaQ); // SS 1.41: the Sun's mandocca moves 387 rev/kalpa (77°7′48″ at the Kali start) — not a fixed 78°
   const manda = mandaphalaArcmin('sun', meanSun, apogee);
   let truePos = meanSun.add(manda.appliedArcmin).mod(Q(21600n));
   if (truePos.lt(0)) truePos = truePos.add(Q(21600n));

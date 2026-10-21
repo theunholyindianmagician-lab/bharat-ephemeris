@@ -40,19 +40,19 @@ runTest('Parāśara Ṣoḍaśavargas (D1 to D60) & Candra Kalā Nādī D150', (
   const vargas = engine.evaluateShodashavargas(sunArcmin);
 
   // D1: Leo
-  assert.strictEqual(vargas.d1.rashi.name, 'Siṃha (Leo)');
+  assert.strictEqual(vargas.d1.rashi.name, 'Siṃha (सिंह)');
   assert.strictEqual(vargas.d1.rashiIndex, 4);
 
   // D2: Horā (Leo is odd sign, 5° is in first 15° -> ruled by Sun/Leo)
   assert.strictEqual(vargas.d2.rashiIndex, 4);
-  assert.strictEqual(vargas.d2.rashi.name, 'Siṃha (Leo)');
+  assert.strictEqual(vargas.d2.rashi.name, 'Siṃha (सिंह)');
 
   // D3: Drekkāṇa (0 to 10° is 1st decanate -> same sign = Leo)
   assert.strictEqual(vargas.d3.rashiIndex, 4);
 
   // D9: Navāṃśa (Leo is Fire sign, starts from Aries. 5° is in 2nd pada (3°20' to 6°40') = Taurus)
   assert.strictEqual(vargas.d9.rashiIndex, 1);
-  assert.strictEqual(vargas.d9.rashi.name, 'Vṛṣabha (Taurus)');
+  assert.strictEqual(vargas.d9.rashi.name, 'Vṛṣabha (वृषभ)');
 
   // D60: Ṣaṣṭyaṃśa (5° = 300' / 30' = 10th part -> index 11)
   assert.strictEqual(vargas.d60.shashtyamshaIndex, 11);
@@ -125,11 +125,11 @@ runTest('Bhṛgu Chakra Paddhati (BCP) & Bhṛgu Bindu Midpoint', () => {
   // Midpoint should be exactly 60° (Gemini 0° = 3600')
   const bb = engine.computeBhriguBindu(engine.Q(1800n, 1n), engine.Q(5400n, 1n));
   assert.strictEqual(bb.bhriguBinduDeg, 60);
-  assert.strictEqual(bb.rashi, 'Gemini');
+  assert.strictEqual(bb.rashi, 'Mithuna');
 
   // Bhṛgu Prāṇa-Zodiac 1:1 Identity
   const pranaLaw = engine.verifyBhriguPranaZodiacIdentity();
-  assert.strictEqual(pranaLaw.breathsInCivilDay, 21600);
+  assert.strictEqual(pranaLaw.pranasPerNakshatraAhoratra, 21600);
   assert.strictEqual(pranaLaw.arcminutesInZodiac, 21600);
   assert.strictEqual(pranaLaw.exactPranaToZodiacRatio, '1/1');
   assert.strictEqual(pranaLaw.isPerfectIsomorphism, true);

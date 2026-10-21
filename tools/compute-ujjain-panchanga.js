@@ -69,14 +69,14 @@ const spandaTick = BigInt(Math.round(intraDayFraction * Number(engine.N_SPANDAS)
 
 // ── 4. Sūrya-Siddhānta Sunrise & Iṣṭakāla at Ujjain ─────────────────────────
 // Sun's tropical longitude approx for declination:
-// Nirayana Sun + Ayanaamsa (approx 24° modern)
+// Nirayana Sun + the text's own ayanāṃśa (SS 3.9–3.12)
 const pan = engine.computePurnankaPanchanga(BigInt(aharganaCivilDays), spandaTick);
 const sunSiderealDeg = pan.sunLongitudeDeg;
-const ayanamshaDeg = 24.23; // modern Lahiri/Surya-Siddhanta approx
+const ayanamshaDeg = engine.computeAyanamshaSuryaSiddhantaTrepidation(year + (month - 1) / 12); // SS 3.9–3.12 libration (±27°, 600/yuga)
 const sayanaSunDeg = (sunSiderealDeg + ayanamshaDeg) % 360;
 
 // Solar Declination delta: sin(delta) = sin(eps) * sin(sayanaSun)
-const epsRad = 23.44 * (Math.PI / 180);
+const epsRad = 24 * (Math.PI / 180); // SS 2.28: paramakrānti 24° (R-sine 1397)
 const sayanaRad = sayanaSunDeg * (Math.PI / 180);
 const sinDelta = Math.sin(epsRad) * Math.sin(sayanaRad);
 const deltaRad = Math.asin(sinDelta);

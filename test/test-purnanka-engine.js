@@ -93,7 +93,7 @@ runTest('SS 24-Sine Table & Mādhava Rational Trigonometry', () => {
 
   // Madhava rational polynomial matches sine table within 2.5 arcminutes (SS R=3438 vs true R=3437.75)
   const madhava90 = engine.madhavaSineRational(5400n);
-  assert(Math.abs(madhava90.toNumber() - 3438) < 2.5);
+  assert(Math.abs(madhava90.toNumber() - 3437.7467) < 0.01, "Mādhava R = 3437′44″48‴ at 90°");
 });
 
 // ── Test 4: Bounded Multi-Century GI Harmonics vs Polynomial Drift ───────────
@@ -186,7 +186,7 @@ runTest('Traditional Siddhāntic Ahargaṇa (No Julian Days) & Palabhā', () => 
 runTest('Paripūrṇa Vedic Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)', () => {
   const v = engine.computeParipurnaVedicEngine();
   assert.strictEqual(v.sthana.nagari, 'अवन्तिका (उज्जयिनी)');
-  assert.strictEqual(v.sthana.palabha, '5.1407 अङ्गुल (विषुवच्छाया)');
+  assert.strictEqual(v.sthana.palabha, `${5 + 8 / 60} अङ्गुल (विषुवच्छाया)`);
   assert.strictEqual(v.panchanga.vara.name, 'शनिवासरः (मन्दवासरः)');
   assert.strictEqual(v.panchanga.tithi.name, 'शुक्ल पक्ष सप्तमी');
   assert.strictEqual(v.panchanga.nakshatra.name, 'पूर्वाषाढा (Pūrvāṣāḍhā)');

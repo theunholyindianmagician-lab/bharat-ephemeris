@@ -107,7 +107,7 @@ const TARA_NAMES = [
 function computeTarabala(natalMoonNakshatra1Based, transitNakshatra1Based) {
   const diff = ((transitNakshatra1Based - natalMoonNakshatra1Based + 27) % 27);
   const taraIdx = diff % 9;
-  const paryaya = Math.floor(diff / 9) + 1; // 1 = Prathama (Janma), 2 = Dvitīya (Karma), 3 = Tṛtīya (Maitra)
+  const paryaya = Math.floor(diff / 9) + 1; // 1 = Janma, 2 = Anujanma (Karma), 3 = Trijanma (Ādhāna)
 
   const isBenefic = [1, 3, 5, 7, 8].includes(taraIdx); // Sampat, Kṣema, Sādhaka, Mitra, Paramamitra
 
@@ -195,7 +195,7 @@ function evaluateFullGochara(natalChart, transitPositions) {
     const signIdx = Math.floor(d / 30);
     const degInSign = d % 30;
     const arcminInSign = degInSign * 60;
-    const nakIdx = Math.floor(d / (360 / 27)) + 1;
+    const nakIdx = Number(BigInt(Math.round(d * 3600 * 1000)) / 48000000n) + 1;   // 13°20′ = 48,000,000 milli-arcsec, decided on integers
 
     const houseFromMoon = ((signIdx - moonRashiIdx + 12) % 12) + 1;
     const houseFromLagna = lagnaRashiIdx !== undefined ? (((signIdx - lagnaRashiIdx + 12) % 12) + 1) : null;

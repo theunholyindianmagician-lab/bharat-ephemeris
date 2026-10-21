@@ -15,36 +15,39 @@ const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
 
 // ── 1. The 12 Rāśi Names, Elements, and Movability ──────────────────────────
 const RASHIS = [
-  { index: 0,  name: 'Meṣa (Aries)',        lord: 'Mars',    element: 'Fire',  nature: 'Chara (Movable)' },
-  { index: 1,  name: 'Vṛṣabha (Taurus)',    lord: 'Venus',   element: 'Earth', nature: 'Sthira (Fixed)' },
-  { index: 2,  name: 'Mithuna (Gemini)',    lord: 'Mercury', element: 'Air',   nature: 'Dvisvabhāva (Dual)' },
-  { index: 3,  name: 'Karka (Cancer)',      lord: 'Moon',    element: 'Water', nature: 'Chara (Movable)' },
-  { index: 4,  name: 'Siṃha (Leo)',         lord: 'Sun',     element: 'Fire',  nature: 'Sthira (Fixed)' },
-  { index: 5,  name: 'Kanyā (Virgo)',       lord: 'Mercury', element: 'Earth', nature: 'Dvisvabhāva (Dual)' },
-  { index: 6,  name: 'Tulā (Libra)',        lord: 'Venus',   element: 'Air',   nature: 'Chara (Movable)' },
-  { index: 7,  name: 'Vṛścika (Scorpio)',   lord: 'Mars',    element: 'Water', nature: 'Sthira (Fixed)' },
-  { index: 8,  name: 'Dhanu (Sagittarius)', lord: 'Jupiter', element: 'Fire',  nature: 'Dvisvabhāva (Dual)' },
-  { index: 9,  name: 'Makara (Capricorn)',  lord: 'Saturn',  element: 'Earth', nature: 'Chara (Movable)' },
-  { index: 10, name: 'Kumbha (Aquarius)',   lord: 'Saturn',  element: 'Air',   nature: 'Sthira (Fixed)' },
-  { index: 11, name: 'Mīna (Pisces)',       lord: 'Jupiter', element: 'Water', nature: 'Dvisvabhāva (Dual)' },
+  { index: 0,  name: 'Meṣa (मेष)',       lord: 'Mars',    lordSa: 'Maṅgala', element: 'Agni',  nature: 'Chara (चर)' },
+  { index: 1,  name: 'Vṛṣabha (वृषभ)',   lord: 'Venus',   lordSa: 'Śukra',   element: 'Pṛthvī', nature: 'Sthira (स्थिर)' },
+  { index: 2,  name: 'Mithuna (मिथुन)',  lord: 'Mercury', lordSa: 'Budha',   element: 'Vāyu',  nature: 'Dvisvabhāva (द्विस्वभाव)' },
+  { index: 3,  name: 'Karka (कर्क)',     lord: 'Moon',    lordSa: 'Candra',  element: 'Jala',  nature: 'Chara (चर)' },
+  { index: 4,  name: 'Siṃha (सिंह)',     lord: 'Sun',     lordSa: 'Sūrya',   element: 'Agni',  nature: 'Sthira (स्थिर)' },
+  { index: 5,  name: 'Kanyā (कन्या)',    lord: 'Mercury', lordSa: 'Budha',   element: 'Pṛthvī', nature: 'Dvisvabhāva (द्विस्वभाव)' },
+  { index: 6,  name: 'Tulā (तुला)',      lord: 'Venus',   lordSa: 'Śukra',   element: 'Vāyu',  nature: 'Chara (चर)' },
+  { index: 7,  name: 'Vṛścika (वृश्चिक)', lord: 'Mars',   lordSa: 'Maṅgala', element: 'Jala',  nature: 'Sthira (स्थिर)' },
+  { index: 8,  name: 'Dhanu (धनु)',      lord: 'Jupiter', lordSa: 'Guru',    element: 'Agni',  nature: 'Dvisvabhāva (द्विस्वभाव)' },
+  { index: 9,  name: 'Makara (मकर)',     lord: 'Saturn',  lordSa: 'Śani',    element: 'Pṛthvī', nature: 'Chara (चर)' },
+  { index: 10, name: 'Kumbha (कुम्भ)',   lord: 'Saturn',  lordSa: 'Śani',    element: 'Vāyu',  nature: 'Sthira (स्थिर)' },
+  { index: 11, name: 'Mīna (मीन)',       lord: 'Jupiter', lordSa: 'Guru',    element: 'Jala',  nature: 'Dvisvabhāva (द्विस्वभाव)' },
 ];
 
 // ── 2. The 60 Ṣaṣṭyaṃśa Deities (BPHS Chapter 6, Verses 22–38) ──────────────
 // Odd Signs: counted 1 to 60. Even Signs: counted in reverse order 60 to 1.
-const SHASHTYAMSHA_DEITIES = [
-  'Ghora (घोर)', 'Rākṣasa (राक्षस)', 'Deva (देव)', 'Kubera (कुबेर)', 'Yaksha (यक्ष)',
-  'Kinnara (किन्नर)', 'Bhrāṣṭa (भ्रष्ट)', 'Kulaghna (कुलघ्न)', 'Gariṣṭha (गरिष्ठ)', 'Vahni (वह्नि)',
-  'Māyā (माया)', 'Purīṣa (पुरीष)', 'Apām-pati (अपांपति)', 'Māruta (मारुत)', 'Kāla (काल)',
-  'Sarpa (सर्प)', 'Amṛta (अमृत)', 'Indu (इन्दु)', 'Mṛdu (मृदु)', 'Komala (कोमल)',
-  'Heramba (हेरम्ब)', 'Brahma (ब्रह्म)', 'Viṣṇu (विष्णु)', 'Maheśvara (महेश्वर)', 'Deva (देव)',
-  'Ārdra (आर्द्र)', 'Kalinaśa (कलिनाश)', 'Kṣitīśa (क्षितीश)', 'Kamalākara (कमलाकर)', 'Mandātmaja (मन्दात्मज)',
-  'Mṛtyu (मृत्यु)', 'Kāla (काल)', 'Davāgni (दवाग्नि)', 'Ghora (घोर)', 'Yama (यम)',
-  'Kaṇṭaka (कण्टक)', 'Sudhā (सुधा)', 'Amṛta (अमृत)', 'Pūrṇacandra (पूर्णचन्द्र)', 'Viṣadagdha (विषदिग्ध)',
-  'Kulanāśa (कुलनाश)', 'Vaṃśakṣaya (वंशक्षय)', 'Utpāta (उत्पात)', 'Kāla (काल)', 'Saumya (सौम्य)',
-  'Komalāṅga (कोमलाङ्ग)', 'Śītala (शीतल)', 'Karāladamṣṭra (करालदंष्ट्र)', 'Candramukhī (चन्द्रमुखी)', 'Praveśa (प्रवेश)',
-  'Kāla (काल)', 'Mahārṇava (महार्णव)', 'Amṛta (अमृत)', 'Payodhi (पयोधि)', 'Bhramaṇa (भ्रमण)',
-  'Candra (चन्द्र)', 'Vasumatī (वसुमती)', 'Śubha (शुभ)', 'Durgamā (दुर्गमा)', 'Śivada (शिवद)'
+// BPHS 6.33–6.38 (the sixty names in the text's order; śubha = true where the tradition reads the name as auspicious)
+const SHASHTYAMSHA_LIST = [
+  ['Ghora (घोर)', false], ['Rākṣasa (राक्षस)', false], ['Deva (देव)', true], ['Kubera (कुबेर)', true], ['Yakṣa (यक्ष)', true],
+  ['Kinnara (किन्नर)', true], ['Bhraṣṭa (भ्रष्ट)', false], ['Kulaghna (कुलघ्न)', false], ['Garala (गरल)', false], ['Vahni (वह्नि)', false],
+  ['Māyā (माया)', false], ['Purīṣaka (पुरीषक)', false], ['Apāṃpati (अपांपति)', true], ['Marutvān (मरुत्वान्)', true], ['Kāla (काल)', false],
+  ['Sarpa (सर्प)', false], ['Amṛta (अमृत)', true], ['Indu (इन्दु)', true], ['Mṛdu (मृदु)', true], ['Komala (कोमल)', true],
+  ['Heramba (हेरम्ब)', true], ['Brahmā (ब्रह्मा)', true], ['Viṣṇu (विष्णु)', true], ['Maheśvara (महेश्वर)', true], ['Deva (देव)', true],
+  ['Ārdra (आर्द्र)', true], ['Kalināśa (कलिनाश)', false], ['Kṣitīśa (क्षितीश)', true], ['Kamalākara (कमलाकर)', true], ['Gulika (गुलिक)', false],
+  ['Mṛtyu (मृत्यु)', false], ['Kāla (काल)', false], ['Dāvāgni (दावाग्नि)', false], ['Ghora (घोर)', false], ['Yama (यम)', false],
+  ['Kaṇṭaka (कण्टक)', false], ['Sudhā (सुधा)', true], ['Amṛta (अमृत)', true], ['Pūrṇacandra (पूर्णचन्द्र)', true], ['Viṣadagdha (विषदग्ध)', false],
+  ['Kulanāśa (कुलनाश)', false], ['Vaṃśakṣaya (वंशक्षय)', false], ['Utpāta (उत्पात)', false], ['Kāla (काल)', false], ['Saumya (सौम्य)', true],
+  ['Komala (कोमल)', true], ['Śītala (शीतल)', true], ['Karāladaṃṣṭra (करालदंष्ट्र)', false], ['Candramukhī (चन्द्रमुखी)', true], ['Pravīṇa (प्रवीण)', true],
+  ['Kālapāvaka (कालपावक)', false], ['Dhanaḍāyudha (धनडायुध)', false], ['Nirmala (निर्मल)', true], ['Saumya (सौम्य)', true], ['Krūra (क्रूर)', false],
+  ['Atiśītala (अतिशीतल)', true], ['Amṛta (अमृत)', true], ['Payodhi (पयोधि)', true], ['Bhramaṇa (भ्रमण)', true], ['Candrarekhā (चन्द्ररेखा)', true],
 ];
+const SHASHTYAMSHA_DEITIES = SHASHTYAMSHA_LIST.map((x) => x[0]);
+const SHASHTYAMSHA_SHUBHA = SHASHTYAMSHA_LIST.map((x) => x[1]);
 
 // ── 3. The 150 Candra Kalā Nādī Aṃśas (12' per division) ────────────────────
 const NADI_AMSHAS_SAMPLE = [
@@ -56,8 +59,9 @@ const NADI_AMSHAS_SAMPLE = [
 ];
 
 function getNadiAmshaName(nadiIndex1Based) {
-  const baseName = NADI_AMSHAS_SAMPLE[(nadiIndex1Based - 1) % NADI_AMSHAS_SAMPLE.length];
-  return `${baseName} (Aṃśa ${nadiIndex1Based})`;
+  // only the first 25 of the 150 Candrakalā-nāḍī names are held here; beyond them the name is not served (no cycling)
+  if (nadiIndex1Based > NADI_AMSHAS_SAMPLE.length) return null;
+  return `${NADI_AMSHAS_SAMPLE[nadiIndex1Based - 1]} (Aṃśa ${nadiIndex1Based})`;
 }
 
 // ── 4. Exact Integer Divisional Sign Computation ────────────────────────────
@@ -132,7 +136,7 @@ function computeD3(arcminQ) {
     division: 'D3',
     name: 'Drekkāṇa (द्रेक्काण)',
     purpose: 'Siblings & Courage (भ्रातृ एवं पराक्रम)',
-    decanate: part + 1,
+    drekkana: part + 1,
     rashiIndex: drekkanaSignIdx,
     rashi: RASHIS[drekkanaSignIdx],
     lord: RASHIS[drekkanaSignIdx].lord,
@@ -375,23 +379,23 @@ function computeD27(arcminQ) {
 function computeD30(arcminQ) {
   const d1 = computeD1(arcminQ);
   const isOdd = (d1.rashiIndex % 2 === 0);
-  const deg = d1.exactArcminInRashi.toNumber() / 60;
+  const a = d1.exactArcminInRashi;   // exact rational arcminutes in the sign — boundaries decided on the lattice
 
   let ruler;
   let assignedSignIdx;
 
   if (isOdd) {
-    if (deg < 5)       { ruler = 'Mars';    assignedSignIdx = 0; }  // Aries
-    else if (deg < 10) { ruler = 'Saturn';  assignedSignIdx = 10; } // Aquarius
-    else if (deg < 18) { ruler = 'Jupiter'; assignedSignIdx = 8; }  // Sagittarius
-    else if (deg < 25) { ruler = 'Mercury'; assignedSignIdx = 2; }  // Gemini
-    else               { ruler = 'Venus';   assignedSignIdx = 6; }  // Libra
+    if (a.lt(300n))       { ruler = 'Mars';    assignedSignIdx = 0; }  // Meṣa
+    else if (a.lt(600n))  { ruler = 'Saturn';  assignedSignIdx = 10; } // Kumbha
+    else if (a.lt(1080n)) { ruler = 'Jupiter'; assignedSignIdx = 8; }  // Dhanu
+    else if (a.lt(1500n)) { ruler = 'Mercury'; assignedSignIdx = 2; }  // Mithuna
+    else                  { ruler = 'Venus';   assignedSignIdx = 6; }  // Tulā
   } else {
-    if (deg < 5)       { ruler = 'Venus';   assignedSignIdx = 1; }  // Taurus
-    else if (deg < 12) { ruler = 'Mercury'; assignedSignIdx = 5; }  // Virgo
-    else if (deg < 20) { ruler = 'Jupiter'; assignedSignIdx = 11; } // Pisces
-    else if (deg < 25) { ruler = 'Saturn';  assignedSignIdx = 9; }  // Capricorn
-    else               { ruler = 'Mars';    assignedSignIdx = 7; }  // Scorpio
+    if (a.lt(300n))       { ruler = 'Venus';   assignedSignIdx = 1; }  // Vṛṣabha
+    else if (a.lt(720n))  { ruler = 'Mercury'; assignedSignIdx = 5; }  // Kanyā
+    else if (a.lt(1200n)) { ruler = 'Jupiter'; assignedSignIdx = 11; } // Mīna
+    else if (a.lt(1500n)) { ruler = 'Saturn';  assignedSignIdx = 9; }  // Makara
+    else                  { ruler = 'Mars';    assignedSignIdx = 7; }  // Vṛścika
   }
 
   return {
@@ -471,11 +475,7 @@ function computeD60(arcminQ) {
   const deityName = SHASHTYAMSHA_DEITIES[deityIdx];
   const signIdx = (d1.rashiIndex + clampedPart) % 12;
 
-  const isBeneficDeity = [
-    'Deva', 'Kubera', 'Yaksha', 'Kinnara', 'Amṛta', 'Indu', 'Mṛdu', 'Komala',
-    'Heramba', 'Brahma', 'Viṣṇu', 'Maheśvara', 'Sudhā', 'Pūrṇacandra', 'Saumya',
-    'Komalāṅga', 'Śītala', 'Candramukhī', 'Payodhi', 'Candra', 'Vasumatī', 'Śubha', 'Śivada'
-  ].some(b => deityName.includes(b));
+  const isBeneficDeity = SHASHTYAMSHA_SHUBHA[deityIdx];   // BPHS 6.33–6.38: by the sense of the name
 
   return {
     division: 'D60',
@@ -504,13 +504,16 @@ function computeD150Nadi(arcminQ) {
   const arcminInNadi = d1.exactArcminInRashi.sub(Q(BigInt(clampedPart) * 12n, 1n));
   const isPurvaBhaga = arcminInNadi.lt(6n);
 
-  const nadiIdx1Based = clampedPart + 1;
+  // Candrakalā-nāḍī: counted direct in odd signs, reverse in even signs (as the ṣaṣṭyaṃśa above)
+  const isOddSign = (d1.rashiIndex % 2 === 0);
+  const nadiIdx1Based = isOddSign ? clampedPart + 1 : 150 - clampedPart;
   const nadiName = getNadiAmshaName(nadiIdx1Based);
 
   return {
     division: 'D150',
     name: 'Candra Kalā Nādī Aṃśa (चन्द्रकला नाडी अंश)',
-    purpose: 'Micro-Karmic Genetic Code & Respiration Blueprint (नाडी संस्कार)',
+    purpose: 'Candrakalā-nāḍī aṃśa (नाड्यंश) — not a BPHS 6 varga',
+    source: 'Candrakalā Nāḍī (Deva Keralam) — extension, not Parāśara',
     nadiIndex: nadiIdx1Based,
     nadiName,
     bhaga: isPurvaBhaga ? 'Pūrva Bhāga (0–6\')' : 'Uttara Bhāga (6–12\')',
@@ -745,22 +748,25 @@ function evaluateShodashavargas(arcminQ) {
 }
 
 /**
- * Master 24-Varga Evaluator (Complete Classical Hierarchy of 24 Divisional Charts + D150 Nādī)
+ * All 24 vargas + D150: the 16 of BPHS 6 (evaluateShodashavargas) and the later extensions D5, D6, D8, D11, D72, D81,
+ * D108, D144, D150 — whose start rules are paddhati (later usage), not Parāśara's verses; each carries `source`.
  */
+const EXTENSION_NOTE = 'extension (paddhati) — not a BPHS 6 varga';
 function evaluateAll24Vargas(arcminQ) {
   const q = Rational.from(arcminQ);
+  const ext = (v) => Object.assign(v, { source: EXTENSION_NOTE });
   return {
     d1: computeD1(q),
     d2: computeD2(q),
     d3: computeD3(q),
     d4: computeD4(q),
-    d5: computeD5(q),
-    d6: computeD6(q),
+    d5: ext(computeD5(q)),
+    d6: ext(computeD6(q)),
     d7: computeD7(q),
-    d8: computeD8(q),
+    d8: ext(computeD8(q)),
     d9: computeD9(q),
     d10: computeD10(q),
-    d11: computeD11(q),
+    d11: ext(computeD11(q)),
     d12: computeD12(q),
     d16: computeD16(q),
     d20: computeD20(q),
@@ -770,17 +776,17 @@ function evaluateAll24Vargas(arcminQ) {
     d40: computeD40(q),
     d45: computeD45(q),
     d60: computeD60(q),
-    d72: computeD72(q),
-    d81: computeD81(q),
-    d108: computeD108(q),
-    d144: computeD144(q),
+    d72: ext(computeD72(q)),
+    d81: ext(computeD81(q)),
+    d108: ext(computeD108(q)),
+    d144: ext(computeD144(q)),
     d150Nadi: computeD150Nadi(q),
   };
 }
 
 /**
- * Computes Vaiśeṣikāṃśa & Varga Bala scoring across the Ṣoḍaśavargas.
- * Counts how many divisional charts place the planet in its own, exaltation, or moolatrikona sign.
+ * Vaiśeṣikāṃśa (BPHS 7.3–7.10): over the ṣoḍaśavargas, count the vargas where the graha is in its own sign or its
+ * exaltation sign (sva-ucca); the count names the aṃśa by the ṣoḍaśavarga ladder (2 Bhedaka … 16 Śrīvallabha).
  */
 function computeVaishesikakshaScore(grahaName, arcminQ) {
   const vargas = evaluateShodashavargas(arcminQ);
@@ -793,25 +799,24 @@ function computeVaishesikakshaScore(grahaName, arcminQ) {
     Venus: [1, 6],
     Saturn: [9, 10],
   };
+  const uccaSign = { Sun: 0, Moon: 1, Mars: 9, Mercury: 5, Jupiter: 3, Venus: 11, Saturn: 6 };   // BPHS 3.49
 
   const vargaKeys = ['d1', 'd2', 'd3', 'd4', 'd7', 'd9', 'd10', 'd12', 'd16', 'd20', 'd24', 'd27', 'd30', 'd40', 'd45', 'd60'];
   let beneficialDignityCount = 0;
 
   for (const k of vargaKeys) {
     const v = vargas[k];
-    if (v.lord === grahaName || (ownSigns[grahaName] && ownSigns[grahaName].includes(v.rashiIndex))) {
+    if (v.lord === grahaName || (ownSigns[grahaName] && ownSigns[grahaName].includes(v.rashiIndex)) || uccaSign[grahaName] === v.rashiIndex) {
       beneficialDignityCount++;
     }
   }
 
-  let title = 'Sādhāraṇa (Ordinary)';
-  if (beneficialDignityCount >= 10) title = 'Airāvatāṃśa (ऐरावतांश - Supreme Royal Glory)';
-  else if (beneficialDignityCount >= 9) title = 'Devalokāṃśa (देवलोकांश - Divine Blessing)';
-  else if (beneficialDignityCount >= 8) title = 'Pārāvatāṃśa (पारावतांश - High Nobility)';
-  else if (beneficialDignityCount >= 7) title = 'Siṃhāsanāṃśa (सिंहासनांश - Sovereign Throne)';
-  else if (beneficialDignityCount >= 6) title = 'Gopurāṃśa (गोपुरांश - Eminent Honor)';
-  else if (beneficialDignityCount >= 5) title = 'Pārijātāṃśa (पारिजातांश - Auspicious Renown)';
-  else if (beneficialDignityCount >= 2) title = 'Bhedakāṃśa (भेदकांश - Moderate Strength)';
+  // BPHS 7.8–7.10, the ṣoḍaśavarga ladder (one name per count)
+  const SHODASHA_LADDER = { 2: 'Bhedakāṃśa (भेदकांश)', 3: 'Kusumāṃśa (कुसुमांश)', 4: 'Nāgapuṣpāṃśa (नागपुष्पांश)', 5: 'Kandukāṃśa (कन्दुकांश)',
+    6: 'Keralāṃśa (केरलांश)', 7: 'Kalpavṛkṣāṃśa (कल्पवृक्षांश)', 8: 'Candanavanāṃśa (चन्दनवनांश)', 9: 'Pūrṇacandrāṃśa (पूर्णचन्द्रांश)',
+    10: 'Uccaiḥśravāṃśa (उच्चैःश्रवांश)', 11: 'Dhanvantaryaṃśa (धन्वन्तर्यंश)', 12: 'Sūryakāntāṃśa (सूर्यकान्तांश)', 13: 'Vidrumāṃśa (विद्रुमांश)',
+    14: 'Indrāsanāṃśa (इन्द्रासनांश)', 15: 'Golakāṃśa (गोलकांश)', 16: 'Śrīvallabhāṃśa (श्रीवल्लभांश)' };
+  const title = SHODASHA_LADDER[beneficialDignityCount] || 'Sādhāraṇa (साधारण)';
 
   return {
     graha: grahaName,
@@ -825,6 +830,7 @@ function computeVaishesikakshaScore(grahaName, arcminQ) {
 module.exports = {
   RASHIS,
   SHASHTYAMSHA_DEITIES,
+  SHASHTYAMSHA_SHUBHA,
   computeD1,
   computeD2,
   computeD3,
