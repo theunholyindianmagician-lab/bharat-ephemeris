@@ -129,11 +129,17 @@ run('12. Rāhu/Ketu kakṣyā = 80,572,864 (SS 12.88), karṇa ratio 1', () => {
   assert.strictEqual(r.kakshaYojanas, 80572864); assert.strictEqual(r.karnaRatio, 1);
 });
 
-run('13. the orchestrator: lagna carries the SS 3.9–3.12 ayanāṃśa of the same ahargaṇa; iṣṭakāla ghaṭīs are preserved', () => {
+run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — text: SS 3.9–3.12 and the given iṣṭakāla; bīja: udaya-bīja, iṣṭakāla from the solved sunrise', () => {
+  const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha' });
+  assert(Math.abs(txt.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(txt.meta.yearCE)) < 1e-6);
+  assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
+  assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  assert(Math.abs(rep.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(rep.meta.yearCE)) < 1e-6);
-  assert.strictEqual(rep.specialLagnas.ishtakala.ghatis, 27.5);
+  const UB = require('./udaya-bija'), t = 1872865 + 149171625000 / 328050000000, L = UB.lagna(t, 23.1765, 75.7885);
+  assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
+  assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);
+  const lm = rep.bhavas.lagnaAndMC; assert(Math.abs(lm.ishtakalaGhati - (t - lm.sunriseAhargana) * 60) < 1e-5 && lm.ishtakalaGhati > 0);
   assert(rep.planets.Sun.eggOrbit === undefined);
 });
 

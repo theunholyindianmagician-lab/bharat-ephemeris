@@ -123,29 +123,53 @@ function trueMoonLongitudeArcmin(aharganaQ) {
   return truePos;
 }
 
+// ── The bīja tier's Sun and Moon (bija-samskara.js), as arcminutes on the lattice's rational scale ─────────────
+let BM_ = null, UB_ = null;
+const BM = () => (BM_ || (BM_ = require('./bija-samskara')));
+const UB = () => (UB_ || (UB_ = require('./udaya-bija')));
+const arcminQ = (deg) => { let a = ((deg % 360) + 360) % 360; return Q(BigInt(Math.round(a * 60 * 1e9)), 1000000000n); };
+function sunMoonArcmin(aharganaQ, tier) {
+  if (tier === 'patha') return { lSun: trueSunLongitudeArcmin(aharganaQ), lMoon: trueMoonLongitudeArcmin(aharganaQ) };
+  const g = BM().bijaGrahas(aharganaQ.toNumber()).grahas;
+  return { lSun: arcminQ(g.sun.lam), lMoon: arcminQ(g.moon.lam) };
+}
+const tierOf = (opts) => (opts && opts.tier === 'patha' ? 'patha' : 'bija');
+
 // ── Main Pañcāṅga Evaluator ─────────────────────────────────────────────────
 /**
  * Computes the complete 5 limbs of the Pañcāṅga for a given Ahargaṇa and Spanda offset.
  * @param {bigint|number} ahargana - Days from epoch (Kaliyuga start = 0)
  * @param {bigint|number} spandaOffset - Intra-day tick [0, N_SPANDAS)
+ * @param {Object} [opts] - { tier: 'bija' (default: the bīja Sun and Moon; vāra from the place's sunrise, udayād udayaṃ vāraḥ)
+ *                            | 'patha' (the text's Sun and Moon; vāra from the Laṅkā-midnight ahargaṇa), latitudeDeg, longitudeDeg
+ *                            (default Ujjayinī), sunriseConvention ('text' | 'refracted') }
  */
-function computePurnankaPanchanga(ahargana, spandaOffset = 0n) {
+function computePurnankaPanchanga(ahargana, spandaOffset = 0n, opts = {}) {
   ahargana = BigInt(ahargana);
   spandaOffset = BigInt(spandaOffset);
+  const tier = tierOf(opts);
 
   // Exact rational day: Ahargaṇa + spandaOffset / N_SPANDAS
   const dayFrac = new Rational(spandaOffset, N_SPANDAS);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
 
-  // 1. Vāra (Civil day lord)
-  // Kaliyuga start (Ahargaṇa = 0) was Friday (Śukravāra = index 5)
-  let varaIndex = Number((ahargana % 7n + 5n) % 7n);
+  // 1. Vāra (Civil day lord). Kaliyuga start (Ahargaṇa = 0) was Friday (Śukravāra = index 5)
+  //    patha: counted from the Laṅkā-midnight ahargaṇa; bīja: the place's civil day, which begins at its sunrise
+  let dayIndex = ahargana, sunrise = null;
+  if (tier === 'bija') {
+    const lat = opts.latitudeDeg !== undefined ? opts.latitudeDeg : 23.1765, lon = opts.longitudeDeg !== undefined ? opts.longitudeDeg : 75.7885;
+    const t = aharganaQ.toNumber(), desh = (lon - 75.7885) / 360, d0 = Math.floor(t + desh);
+    const sunAt = (x) => ({ lam: BM().bijaGrahas(x).grahas.sun.lam, beta: 0 });
+    let rs = UB().sunRiseSet(d0 - desh, lat, lon, sunAt, opts.sunriseConvention || 'text'); dayIndex = BigInt(d0);
+    if (rs.rise !== null && t < rs.rise) { dayIndex -= 1n; rs = UB().sunRiseSet(d0 - 1 - desh, lat, lon, sunAt, opts.sunriseConvention || 'text'); }
+    sunrise = rs.rise;
+  }
+  let varaIndex = Number((dayIndex % 7n + 5n) % 7n);
   if (varaIndex < 0) varaIndex += 7;
   const vara = VARAS[varaIndex];
 
   // True celestial longitudes in arcminutes [0, 21600)
-  const lSun = trueSunLongitudeArcmin(aharganaQ);
-  const lMoon = trueMoonLongitudeArcmin(aharganaQ);
+  const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier);
 
   const lSunArcmin = lSun.toNumber();
   const lMoonArcmin = lMoon.toNumber();
@@ -177,8 +201,10 @@ function computePurnankaPanchanga(ahargana, spandaOffset = 0n) {
   const karanaData = getKaranaName(karanaIndex1Based);
 
   return {
+    tier,
     ahargana: ahargana.toString(),
     spandaOffset: spandaOffset.toString(),
+    sunriseAhargana: sunrise,
     sunLongitudeDeg: Number((lSunArcmin / 60).toFixed(4)),
     moonLongitudeDeg: Number((lMoonArcmin / 60).toFixed(4)),
     vara: {
@@ -219,16 +245,16 @@ function computePurnankaPanchanga(ahargana, spandaOffset = 0n) {
  * Spanda-Exact Bisection for Tithi Transition (तिथि अन्त).
  * Finds the exact Spanda tick when (λ_Moon - λ_Sun) crosses targetArcmin.
  */
-function findTithiAntaSpanda(ahargana, targetTithiIndex1Based) {
+function findTithiAntaSpanda(ahargana, targetTithiIndex1Based, opts = {}) {
   ahargana = BigInt(ahargana);
   const targetArcmin = Q(BigInt(targetTithiIndex1Based) * 720n);
+  const tier = tierOf(opts);
 
   return integerBisection(
     (spanda) => {
       const dayFrac = new Rational(spanda, N_SPANDAS);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
-      const lSun = trueSunLongitudeArcmin(aharganaQ);
-      const lMoon = trueMoonLongitudeArcmin(aharganaQ);
+      const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier);
       let diff = lMoon.sub(lSun);
       if (diff.lt(Q(0n))) diff = diff.add(Q(21600n));
       return diff;
@@ -243,15 +269,16 @@ function findTithiAntaSpanda(ahargana, targetTithiIndex1Based) {
  * Spanda-Exact Bisection for Nakṣatra Transition (नक्षत्र अन्त).
  * Finds the exact Spanda tick when λ_Moon crosses targetArcmin.
  */
-function findNakshatraAntaSpanda(ahargana, targetNakshatraIndex1Based) {
+function findNakshatraAntaSpanda(ahargana, targetNakshatraIndex1Based, opts = {}) {
   ahargana = BigInt(ahargana);
   const targetArcmin = Q(BigInt(targetNakshatraIndex1Based) * 800n);
+  const tier = tierOf(opts);
 
   return integerBisection(
     (spanda) => {
       const dayFrac = new Rational(spanda, N_SPANDAS);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
-      return trueMoonLongitudeArcmin(aharganaQ);
+      return sunMoonArcmin(aharganaQ, tier).lMoon;
     },
     targetArcmin,
     0n,

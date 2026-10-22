@@ -153,21 +153,38 @@ runTest('Temple Vāstu Geometry & Kepler 3rd Law Slope = 1.5', () => {
 
 // ── Test 7: Discrete Spanda Pañcāṅga & Bisection Root-Finder ────────────────
 runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
-  // Epoch test (Ahargaṇa 0)
-  const pan0 = engine.computePurnankaPanchanga(0n, 0n);
+  // Epoch test (Ahargaṇa 0) — the text's own pañcāṅga
+  const pan0 = engine.computePurnankaPanchanga(0n, 0n, { tier: 'patha' });
   assert.strictEqual(pan0.vara.name, 'Śukravāra'); // Kaliyuga epoch is Friday
   assert.strictEqual(pan0.nakshatra.name, 'Aśvinī');
   assert.strictEqual(pan0.nakshatra.pada, 2); // Moon at 5.04° (pada 2) due to 90° apogee manda equation
   assert.strictEqual(pan0.tithi.paksha, 'Śukla Pakṣa');
 
   // Spanda-exact bisection on Day 1 (Tithi 2 to 3 transition)
-  const anta = engine.findTithiAntaSpanda(1n, 2);
+  const anta = engine.findTithiAntaSpanda(1n, 2, { tier: 'patha' });
   assert(anta > 0n && anta < engine.N_SPANDAS);
   // Verify that evaluated at (anta - 1000n), tithi is 2, and at (anta + 1000n), tithi has transitioned to 3
-  const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n);
-  const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n);
+  const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n, { tier: 'patha' });
+  const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n, { tier: 'patha' });
   assert.strictEqual(panBefore.tithi.index, 2);
   assert.strictEqual(panAfter.tithi.index, 3);
+
+  // the bīja tier (the default): a tithi end found by the same bisection sits on the tithi's boundary of the bīja Sun and Moon
+  let found = 0;
+  for (let A = 1872900n; A < 1872906n && !found; A++) {
+    const i = engine.computePurnankaPanchanga(A, 0n).tithi.index;
+    if (i === 30) continue;                                                  // (the 360°→0° wrap is not a crossing the bisection sees)
+    const a = engine.findTithiAntaSpanda(A, i);
+    if (a <= 0n || a >= engine.N_SPANDAS) continue;
+    const g = require('./bija-samskara').bijaGrahas(Number(A) + Number(a) / Number(engine.N_SPANDAS)).grahas;
+    const el = ((g.moon.lam - g.sun.lam) % 360 + 360) % 360;
+    assert(Math.abs(el - 12 * i) * 3600 < 1, `elongation at the end of tithi ${i}: ${el}`); found++;
+  }
+  assert(found, 'a tithi end inside the days tried');
+  // vāra: just after Laṅkā midnight the bīja tier's day has not yet risen (udayād udayaṃ vāraḥ) — the text counts from midnight
+  const pb = engine.computePurnankaPanchanga(1872865n, 0n), pt = engine.computePurnankaPanchanga(1872865n, 0n, { tier: 'patha' });
+  assert.strictEqual(pb.tier, 'bija'); assert(pb.sunriseAhargana > 1872864 && pb.sunriseAhargana < 1872865);
+  assert.strictEqual((pt.vara.index - pb.vara.index + 7) % 7, 1);
 });
 
 // ── Test 8: Pure Traditional Siddhāntic Ahargaṇa & Palabhā Geometry ──────────

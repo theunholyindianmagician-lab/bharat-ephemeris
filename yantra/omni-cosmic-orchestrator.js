@@ -18,6 +18,8 @@ const { computeParamparikAhargana } = require('./paramparik-ganita');
 const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija } = require('./purnanka-graha-engine');
 const { YUGA_CIVIL_DAYS, YUGA_SOLAR_YEARS } = require('./spanda-lattice');
 const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
+const UB = require('./udaya-bija');
+const BM = require('./bija-samskara');
 const { evaluateAll24Vargas, evaluateShodashavargas, computeVaishesikakshaScore } = require('./parashara-hora-vargas');
 const {
   computeDashaBalanceAtBirth,
@@ -186,10 +188,34 @@ function evaluateOmniCosmicSystem(params = {}) {
   const yearCE = params.yearCE !== undefined ? params.yearCE : Number((kaliYears - 3101).toFixed(4));
   const ayanamshaSS = computeAyanamsha(yearCE, 'surya_siddhanta');
 
-  // lagna, madhya-lagna by the text (SS 3.10, 3.42–3.50) — needed by the daśā-like and bala steps below
-  const istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
+  // lagna, madhya-lagna, sunrise, istakāla — needed by the daśā-like and bala steps below.
+  //  bīja tier: from the instant and the place, on the udaya-bīja frame (the text's ε, ayanāṃśa and star-rotation with measured
+  //    bīja) and the bīja Sun: the day's sunrise is solved, the istakāla follows from it (a passed istakalaGhati is not used);
+  //  patha tier: the text alone (SS 3.10, 3.42–3.50) from the istakāla and palabhā the caller gives.
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA;
-  const lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaSS);
+  const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : 23.1765),
+    lon: params.longitudeDeg !== undefined ? params.longitudeDeg : 75.7885 };
+  let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null;
+  if (tier === 'bija') {
+    const t = aharganaQ.toNumber(), f = UB.frame(t), L = UB.lagna(t, site.lat, site.lon);
+    const sunAt = (x) => ({ lam: BM.bijaGrahas(x).grahas.sun.lam, beta: 0 });
+    const desh = (site.lon - 75.7885) / 360;                                  // deśāntara from Laṅkā's meridian, in days
+    let dayStart = Math.floor(t + desh) - desh;                                // the place's mean midnight that starts its civil day
+    let rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text');
+    if (rs.rise !== null && t < rs.rise) { dayStart -= 1; rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text'); }
+    istakalaGhati = rs.rise !== null ? (t - rs.rise) * 60 : 27.5;
+    if (rs.rise !== null) sunriseSunDeg = sunAt(rs.rise).lam;
+    ayanamshaUsed = f.ayan;
+    lagnaAndMC = { lagnaDeg: Number(L.lagna.toFixed(6)), madhyaLagnaDeg: Number(L.madhyaLagna.toFixed(6)), mcDeg: Number(L.madhyaLagna.toFixed(6)),
+      ishtakalaGhati: Number(istakalaGhati.toFixed(6)), sunriseAhargana: rs.rise, sunsetAhargana: rs.set, sunriseConvention: rs.convention,
+      dinamanaGhati: rs.rise !== null && rs.set !== null ? Number(((rs.set - rs.rise) * 60).toFixed(6)) : undefined,
+      ayanamshaDeg: f.ayan, epsilonDeg: f.eps, ramcDeg: L.ramc, site,
+      model: "udaya-bīja: the text's ε 24°, ayanāṃśa (SS 3.9–3.12) and star-rotation (SS 1.34) with measured bīja; the sphere's relations in R-sine form (Mādhava)" };
+  } else {
+    istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
+    ayanamshaUsed = ayanamshaSS;
+    lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaSS);
+  }
   const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
 
   // 2. Compute All 24 Classical Vargas for each Graha on Pure Spanda Lattice
@@ -225,7 +251,8 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 5. Parāśara Special Lagnas & Upagrahas
   // BPHS 5: the special lagnas count from the Sun AT SUNRISE (udaya-kālika ravi); the engine's API takes hours = ghaṭī × 2/5
   const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, 15187500n);
-  const sunriseSunArcmin = sunArcmin.sub(Q(BigInt(Math.round(planets.Sun.dailyMotionArcmin * istakalaGhati / 60 * 1000000)), 1000000n)).mod(21600n);
+  const sunriseSunArcmin = sunriseSunDeg !== null ? Q(BigInt(Math.round(sunriseSunDeg * 60 * 1e9)), 1000000000n)          // the bīja Sun at the day's sunrise
+    : sunArcmin.sub(Q(BigInt(Math.round(planets.Sun.dailyMotionArcmin * istakalaGhati / 60 * 1000000)), 1000000n)).mod(21600n);
   const istakalaHoursQ = Q(BigInt(Math.round(istakalaGhati * 1000000)), 1000000n).mul(2n).div(5n);
   const specialLagnas = computeParasharaSpecialLagnas(sunriseSunArcmin, istakalaHoursQ);
   const upagrahas = computeParasharaUpagrahas(sunArcmin);
@@ -287,8 +314,8 @@ function evaluateOmniCosmicSystem(params = {}) {
   const sunNirayana = planets.Sun.trueLongitudeDeg;
   const moonNirayana = planets.Moon.trueLongitudeDeg;
   const moonVikshepa = planets.Moon.vikshepaArcmin || 0;
-  const sunSayana = nirayanaToSayana(sunNirayana, ayanamshaSS);
-  const moonSayana = nirayanaToSayana(moonNirayana, ayanamshaSS);
+  const sunSayana = nirayanaToSayana(sunNirayana, ayanamshaUsed);
+  const moonSayana = nirayanaToSayana(moonNirayana, ayanamshaUsed);
 
   const lunarEclipse = evaluateLunarEclipse(sunNirayana, moonNirayana, moonVikshepa);
   const solarEclipse = evaluateSolarEclipse(sunNirayana, moonNirayana, moonVikshepa);
@@ -313,6 +340,8 @@ function evaluateOmniCosmicSystem(params = {}) {
     ayanamsha: {
       yearCE,
       suryaSiddhantaTrepidationDeg: ayanamshaSS,
+      usedDeg: ayanamshaUsed,
+      used: tier === 'bija' ? 'udaya-bīja: the text\'s libration + measured bīja' : 'the text\'s libration',
       model: 'Sūrya-Siddhānta 3.9–3.12 libration (±27°, 600 per mahāyuga, zero at Kali 3600)',
       sunSayanaDeg: sunSayana,
       moonSayanaDeg: moonSayana,
@@ -343,7 +372,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   const vargasForBala = {};
   for (const [gName, v] of Object.entries(vargasByGraha)) vargasForBala[gName] = v.vargas24;
   const shadbala = computeShadbala(planets, {
-    lagnaDeg: lagnaAndMC.lagnaDeg, madhyaLagnaDeg: lagnaAndMC.madhyaLagnaDeg, ayanamshaDeg: ayanamshaSS, ahargana,
+    lagnaDeg: lagnaAndMC.lagnaDeg, madhyaLagnaDeg: lagnaAndMC.madhyaLagnaDeg, ayanamshaDeg: ayanamshaUsed, ahargana,
     ishtakalaGhati: istakalaGhati, dinamanaGhati: lagnaAndMC.dinamanaGhati, vargas: vargasForBala, yuddha: grahaYuddha,
   });
 
@@ -362,9 +391,13 @@ function evaluateOmniCosmicSystem(params = {}) {
       age: userAge,
       kaliYears: Number(kaliYears.toFixed(4)),
       yearCE,
-      ayanamshaDeg: ayanamshaSS,
+      tier,
+      ayanamshaDeg: ayanamshaUsed,
+      ayanamshaTextDeg: ayanamshaSS,
       palabhaAngula,
+      site,
       lagnaDeg: lagnaAndMC.lagnaDeg,
+      ishtakalaGhati: istakalaGhati,
     },
     planets,
     grahaYuddha,

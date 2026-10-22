@@ -553,7 +553,8 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   // 1. 9 Grahas (Sūrya-Siddhānta 4-Step Spashta)
   const dayFracQ = new Rational(spandaTick, N_SPANDAS);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFracQ);
-  const allSpashta = computeAllSpashtaGrahasSS(aharganaQ);
+  const tier = params.tier === 'patha' ? 'patha' : 'bija';                 // bīja: the bīja grahas and the udaya-bīja lagna; patha: the text
+  const allSpashta = tier === 'bija' ? require('./purnanka-graha-engine').computeAllSpashtaGrahasBija(aharganaQ) : computeAllSpashtaGrahasSS(aharganaQ);
 
   const grahas = {
     Sun: { trueLongitudeDeg: allSpashta.sun.spashtaDeg },
@@ -568,7 +569,15 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   };
 
   // 2. 12 Bhāvas (Lagna, MC, Śrīpati Cusps, Sandhis)
-  const lagnaAndMC = computeSiddhanticLagnaAndMC(allSpashta.sun.spashtaDeg, ishtakalaGhati, palabhaAngula);
+  //    (the text's lagna takes the sāyana Sun: SS 3.10 adds the text's own ayanāṃśa — it was missing here before 2026-10-21)
+  let lagnaAndMC;
+  if (tier === 'bija') {
+    const L = require('./udaya-bija').lagna(aharganaQ.toNumber(), params.latitudeDeg !== undefined ? params.latitudeDeg : 23.1765, params.longitudeDeg !== undefined ? params.longitudeDeg : 75.7885);
+    lagnaAndMC = { lagnaDeg: L.lagna, madhyaLagnaDeg: L.madhyaLagna, mcDeg: L.madhyaLagna, ayanamshaDeg: L.ayanamsha, epsilonDeg: L.eps, model: 'udaya-bīja (bīja tier)' };
+  } else {
+    const kaliYears = aharganaQ.toNumber() * 4320000 / 1577917828;
+    lagnaAndMC = computeSiddhanticLagnaAndMC(allSpashta.sun.spashtaDeg, ishtakalaGhati, palabhaAngula, require('./purnanka-siddhanta-advanced').computeAyanamsha(kaliYears - 3101, 'surya_siddhanta'));
+  }
   const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.mcDeg);
 
   // 3. Bhāva Chalita (Planets placed in the 12 houses)

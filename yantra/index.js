@@ -33,6 +33,8 @@ const purnankaDrikTier = require('./purnanka-drik-tier');
 const purnankaBrahmandaExpansion = require('./purnanka-brahmanda-expansion');
 const purnankaBrahmandaEggGeometry = require('./purnanka-brahmanda-egg-geometry');
 const shastraPatha = require('./shastra-patha');
+const udayaBija = require('./udaya-bija');
+const bijaSamskara = require('./bija-samskara');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -98,6 +100,9 @@ module.exports = {
 
   // 23. Śāstra-pāṭha tier — Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya, Jyotirmīmāṃsā, candravākyas, by the texts' own arithmetic
   shastraPatha,
+  // the bīja tier (Vedic bīja-saṃskāra) and its frame (udaya-bīja: ε, ayanāṃśa, star-rotation; lagna; sunrise)
+  bijaSamskara,
+  udayaBija,
 
   // 21. Sovereign Brahmāṇḍa Space Expansion & Superluminal Metric Engine (v > c)
   ...purnankaBrahmandaExpansion,

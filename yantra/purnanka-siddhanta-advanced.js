@@ -402,7 +402,7 @@ function evaluateHeliacalVisibility(grahaKey, grahaDeg, sunDeg, isRetrograde = f
  * for all 27 Asterisms according to Sūrya-Siddhānta 8.1–12.
  */
 const SS_YOGOTARA_CATALOG = Object.freeze([
-  { index: 1,  name: 'Aśvinī',          modern: 'β Arietis (Sheratan)',     dhruvakaDeg: 8.0,   vikshepaDeg: 10.0,  direction: 'North' },
+  { index: 1,  name: 'Aśvinī',          modern: 'Aśvinī yogatārā',     dhruvakaDeg: 8.0,   vikshepaDeg: 10.0,  direction: 'North' },
   { index: 2,  name: 'Bharaṇī',         modern: '41 Arietis',              dhruvakaDeg: 20.0,  vikshepaDeg: 12.0,  direction: 'North' },
   { index: 3,  name: 'Kṛttikā',         modern: 'η Tauri (Alcyone / Pleiades)', dhruvakaDeg: 37.5,  vikshepaDeg: 5.0,   direction: 'North' },
   { index: 4,  name: 'Rohiṇī',          modern: 'α Tauri (Aldebaran)',      dhruvakaDeg: 49.5,  vikshepaDeg: -5.0,  direction: 'South' },
@@ -415,7 +415,7 @@ const SS_YOGOTARA_CATALOG = Object.freeze([
   { index: 11, name: 'Pūrvaphālgunī',   modern: 'δ Leonis (Zosma)',         dhruvakaDeg: 144.0, vikshepaDeg: 12.0,  direction: 'North' },
   { index: 12, name: 'Uttaraphālgunī',  modern: 'β Leonis (Denebola)',      dhruvakaDeg: 155.0, vikshepaDeg: 13.0,  direction: 'North' },
   { index: 13, name: 'Hasta',           modern: 'δ Corvi (Algorab)',        dhruvakaDeg: 170.0, vikshepaDeg: -11.0, direction: 'South' },
-  { index: 14, name: 'Citrā',           modern: 'α Virginis (Spica)',       dhruvakaDeg: 180.0, vikshepaDeg: -2.0,  direction: 'South' },
+  { index: 14, name: 'Citrā',           modern: 'Citrā yogatārā',       dhruvakaDeg: 180.0, vikshepaDeg: -2.0,  direction: 'South' },
   { index: 15, name: 'Svātī',           modern: 'α Boötis (Arcturus)',      dhruvakaDeg: 199.0, vikshepaDeg: 37.0,  direction: 'North' },
   { index: 16, name: 'Viśākhā',         modern: 'α Librae (Zubenelgenubi)', dhruvakaDeg: 212.0, vikshepaDeg: -1.5,  direction: 'South' },
   { index: 17, name: 'Anurādhā',        modern: 'δ Scorpionis (Dschubba)',  dhruvakaDeg: 224.0, vikshepaDeg: -3.0,  direction: 'South' },

@@ -1080,7 +1080,7 @@ function venusPentagramResonance(dayNumber) {
     conjunctionPhaseAngle,
     rosePetals: 5,
     synodicPeriodDays: 583.92,
-    resonanceRatio: '13 Venus : 8 Earth',
+    resonanceRatio: '13 Śukra : 8 Earth',
   };
 }
 

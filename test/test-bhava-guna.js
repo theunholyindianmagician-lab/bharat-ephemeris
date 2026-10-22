@@ -75,19 +75,29 @@ runTest('Śrīpati Bhāva Sphuṭa: 12 Cusps, 12 Sandhis & Trisaptaka Quadrants'
 
 // ── Test 4: Bhāva Chalita Resident Graha Allocation ─────────────────────────
 runTest('Bhāva Chalita Planetary Allocation & Sandhi Crossing', () => {
-  const result = engine.evaluateFourPillarsCosmicSystem();
-  assert(result.bhavaChalita.Saturn, 'Saturn evaluated in Chalita');
+  // the rule on a fixed Śrīpati sphuta (lagna 337°00′, madhya-lagna 253°56′) — independent of any ephemeris
+  // (until 2026-10-21 this case came from the default chart, whose text lagna had been computed without the ayanāṃśa)
+  const sphuta = engine.computeSripatiBhavaSphuta(337, 253 + 56 / 60);
+  const ch = engine.evaluateBhavaChalita({ Saturn: { trueLongitudeDeg: 336.75 }, Moon: { trueLongitudeDeg: 254 + 55 / 60 }, Mars: { trueLongitudeDeg: 106 + 50 / 60 } }, sphuta);
+  // Saturn at 336°45′ with Lagna at 337°00′ must be in Bhāva 1 (Tanu Bhāva)!
+  assert.strictEqual(ch.Saturn.assignedBhava, 1, 'Saturn must be in 1st House (Lagna)');
+  assert.strictEqual(ch.Saturn.houseInRashiChart, 1, 'Saturn house in Rashi chart must be 1');
+  assert.strictEqual(ch.Saturn.isShiftedFromRashi, false, 'Saturn in Mīna with Lagna in Mīna should NOT be shifted from Rashi chart');
+  // Moon at 254°55′ with MC at 253°56′ must be in Bhāva 10 (Karma Bhāva)!
+  assert.strictEqual(ch.Moon.assignedBhava, 10, 'Moon must be in 10th House (MC)');
+  // Mars at 106°50′ must be in Bhāva 5 (Putra Bhāva)!
+  assert.strictEqual(ch.Mars.assignedBhava, 5, 'Mars must be in 5th House');
 
-  // Saturn at 336°45' with Lagna at 337°00' must be in Bhāva 1 (Tanu Bhāva)!
-  assert.strictEqual(result.bhavaChalita.Saturn.assignedBhava, 1, 'Saturn must be in 1st House (Lagna)');
-  assert.strictEqual(result.bhavaChalita.Saturn.houseInRashiChart, 1, 'Saturn house in Rashi chart must be 1');
-  assert.strictEqual(result.bhavaChalita.Saturn.isShiftedFromRashi, false, 'Saturn in Pisces with Lagna in Pisces should NOT be shifted from Rashi chart');
-
-  // Moon at 254°55' with MC at 253°56' must be in Bhāva 10 (Karma Bhāva)!
-  assert.strictEqual(result.bhavaChalita.Moon.assignedBhava, 10, 'Moon must be in 10th House (MC)');
-
-  // Mars at 106°50' must be in Bhāva 5 (Putra Bhāva)!
-  assert.strictEqual(result.bhavaChalita.Mars.assignedBhava, 5, 'Mars must be in 5th House');
+  // and on the default chart (bīja tier) and the text chart: every graha sits in the bhāva whose sandhis enclose it
+  for (const tier of [undefined, 'patha']) {
+    const result = engine.evaluateFourPillarsCosmicSystem(tier ? { tier } : {});
+    const sd = result.bhavaSphuta ? result.bhavaSphuta.sandhis : null;
+    assert(result.bhavaChalita.Saturn, 'Saturn evaluated in Chalita');
+    if (sd) for (const [k, c] of Object.entries(result.bhavaChalita)) {
+      const i = c.assignedBhava - 1, a = sd[(i + 11) % 12], b = sd[i], d = c.trueLongitudeDeg;
+      assert(a < b ? d >= a - 1e-4 && d < b + 1e-4 : d >= a - 1e-4 || d < b + 1e-4, `${tier || 'bija'} ${k} inside its bhāva`);
+    }
+  }
 });
 
 // ── Test 5: 27 Nakṣatras Traiguṇya (9 Rajas, 9 Tamas, 9 Sattva) ─────────────

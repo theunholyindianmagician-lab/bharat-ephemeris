@@ -171,7 +171,7 @@ console.log(JSON.stringify({
   timestamp: {
     gregorianDate: 'Saturday, October 17, 2026',
     indianStandardTime: '17:37:02 IST (82.5° E)',
-    universalCoordinatedTime: '12:07:02 UTC (0° Greenwich)',
+    universalCoordinatedTime: '12:07:02 UTC (0° prime meridian)',
     ujjainLocalMeanTime: `${ujjainH.toString().padStart(2, '0')}:${ujjainM.toString().padStart(2, '0')}:${Math.floor(ujjainS).toString().padStart(2, '0')} LMT (0° Ujjain Rekhā)`,
     ujjainSunriseApprox: `${Math.floor(sunriseLATHours)}:${Math.floor((sunriseLATHours % 1) * 60).toString().padStart(2, '0')} LMT (06:51 IST)`,
     ujjainSunsetApprox: `${Math.floor(sunsetLATHours)}:${Math.floor((sunsetLATHours % 1) * 60).toString().padStart(2, '0')} LMT (18:19 IST)`,
