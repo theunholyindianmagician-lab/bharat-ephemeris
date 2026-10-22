@@ -29,6 +29,7 @@
  *   parahita-madhyama.js          Āryabhaṭīya Gītikā 3 integers, Śakābda-saṃskāra, Parameśvara's fractions (Jyotirmīmāṃsā)
  *   candravakya.js                the 248 candravākyas regenerated from the canon's own integers (Vararuci / Mādhava)
  *   gurutva-sarani.js             the owner's gravity from the text's seeds, bīja on the starting states, tabulated (1850–2150)
+ *   udaya-bija.js                 the frame: the text's ε, ayanāṃśa and star-rotation with measured bīja → lagna, sunrise
  */
 
 const Sphuta = require('./sphuta.js');
@@ -49,6 +50,16 @@ const Katapayadi = require('./katapayadi.js');
 const ParahitaMadhyama = require('./parahita-madhyama.js');
 const Candravakya = require('./candravakya.js');
 const Gurutva = require('./gurutva-sarani.js');
+const Udaya = require('./udaya-bija.js');
+const num = (x) => (typeof x === 'bigint' ? Number(x) : (x && x.toNumber ? x.toNumber() : Number(x)));
+/** The Sun for the frame's sunrise: the gurutva-sāraṇī inside its window, the text outside it. */
+const sunForUdaya = (t) => { const g = Gurutva.grahasAt(t); return g ? { lam: g.surya.lam, beta: g.surya.beta } : { lam: Sphuta.sphutaAtDays(t).sun, beta: 0 }; };
+/** Lagna and madhya-lagna (nirayaṇa) at a civil ahargaṇa, on the udaya-bīja frame (the text's ε, ayanāṃśa and star-rotation
+ *  with measured bīja). The text's own lagna by rising times is SSUdaya.lagna. */
+function lagna(ahargana, lat, lonEast) { return Udaya.lagna(num(ahargana), lat, lonEast); }
+/** Sunrise and sunset (civil ahargaṇa) of the civil day starting at local midnight `dayStart`; convention 'text' (the Sun's
+ *  centre on the true horizon) or 'refracted' (upper limb, 34′ refraction). */
+function sunRiseSet(dayStart, lat, lonEast, convention = 'text') { return Udaya.sunRiseSet(num(dayStart), lat, lonEast, sunForUdaya, convention); }
 
 /**
  * The nine grahas at a civil ahargaṇa (days since Laṅkā midnight at the Kali start).
@@ -86,6 +97,9 @@ module.exports = Object.freeze({
   Candravakya,
   Gurutva,
   grahas,
+  Udaya,
+  lagna,
+  sunRiseSet,
   PROVENANCE: Object.freeze({
     tier: 'śāstra-pāṭha (text) for every module above; grahas() serves the gurutva-sāraṇī by default (the owner\'s gravity from the text\'s seeds, 1850–2150)',
     source: 'Sūrya-Siddhānta (verse words → corpus/surya-siddhanta/numbers.json), Āryabhaṭīya Gītikā 3, Jyotirmīmāṃsā, Tantrasaṅgraha (Mādhava sine)',

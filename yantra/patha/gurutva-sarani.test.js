@@ -30,3 +30,12 @@ test('[GURUTVA] the window rule: null outside 1850–2150; grahas() then answers
   assert.equal(SP.grahas(1872865, { tier: 'text' }).tier, 'text');
 });
 test('[GURUTVA] Ketu is Rāhu + 180°', () => { const g = G.atJDTT(2451545); assert.ok(Math.abs(wrap(g.ketu.lam - g.rahu.lam - 180)) < 1e-9); });
+
+test('[UDAYA] lagna, madhya-lagna and sunrise on the udaya-bīja frame with the gurutva Sun (A-to-Z fixture, never fitted)', () => {
+  const ux = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'test-udaya-holdout.json'), 'utf8'));
+  const eL = [], eR = [];
+  for (const ins of ux.instants) for (const p of ux.places) { const L = SP.lagna(ins.t, p.lat, p.lon); eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60, wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
+  for (const d of ux.days) for (const p of ux.places) { const s = d.sites[p.key]; if (!s) continue; const r = SP.sunRiseSet(d.dayStart, p.lat, p.lon, 'refracted'); eR.push((s.riseRef - r.rise) * 86400, (s.setRef - r.set) * 86400); }
+  assert.ok(rms(eL) < 0.1, `lagna rms ${rms(eL).toFixed(3)}′`);
+  assert.ok(rms(eR) < 1, `sunrise rms ${rms(eR).toFixed(2)} s`);
+});
