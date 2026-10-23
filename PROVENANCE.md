@@ -47,7 +47,7 @@
 |---|---|
 | `purnanka-drik-tier.js` + `purnanka-drik-data.json` | bharat-ephemeris-offline में उसी के N-body-सीरीज़ पर least-squares (1862–2138); चन्द्र-आयाम 1.274°/0.658°/0.185°/0.114° आधुनिक चन्द्र-असमानताओं के फिट मान — "मुञ्जाल/परमेश्वर/नीलकण्ठ" रूप-नाम हैं, श्लोक-संख्या नहीं; ΔT तालिका, लीप-सेकंड, TT−TAI, IAU-रूप obliquity/ERA/GMST, लाहिड़ी-रूप अयनांश (`:995-1025`), 18-तत्त्व आधार (दो अ-सैद्धान्तिक ग्रह सहित) |
 | `test-drik-reference-data.json` | उसी मॉडल/उसी गुणांक-फाइल से → "0.000000 parity" tautology |
-| `compute-swiss-festivals.py`, `compare-all-engines-festivals.js`, `generate-full-past-year-report.js` | बाहरी referee (स्पष्ट नाम) |
+| `compare-all-engines-festivals.js`, `generate-full-past-year-report.js` | BEO के tiers से तुलना (बाहरी ephemeris का स्तम्भ 2026-10-23 को हटाया; `compute-swiss-festivals.py` हटाई) |
 
 ## 3. भौतिकी / ब्रह्माण्ड — स्वामी की अपनी व्युत्पत्तियाँ (अछूती; "वैदिक" लेबल नहीं)
 

@@ -1,6 +1,5 @@
 'use strict';
 const fs = require('fs');
-const { execSync } = require('child_process');
 const engine = require('./index');
 const { Rational, Q, N_SPANDAS } = engine;
 
@@ -136,46 +135,6 @@ function formatDelta(diffMinutes) {
   return `${sign}${h}h ${String(m).padStart(2, '0')}m`;
 }
 
-// Prepare Swiss Ephemeris batch input
-const swissInput = [];
-for (let i = 0; i < fSS.length; i++) {
-  const f = fSS[i];
-  const r = U.RULES.find(x => x.id === f.id);
-  const isSolar = (typeof f.sankranti === 'number');
-  let targetDeg = 0;
-  let endDeg = 0;
-  if (isSolar) {
-    targetDeg = f.sankranti ? (r.solar * 30) : 0;
-    endDeg = targetDeg;
-  } else if (r && r.tithi) {
-    const idx = (r.paksha === 'kṛṣṇa' ? 15 : 0) + r.tithi;
-    targetDeg = (idx - 1) * 12;
-    endDeg = (idx * 12) % 360;
-  } else if (r && r.after) {
-    // Holi = Chaitra Krishna 1 = 180 to 192 deg
-    targetDeg = 180;
-    endDeg = 192;
-  }
-
-  const approxKali = (typeof f.sankranti === 'number') ? f.sankranti : (f.tithiSpan ? f.tithiSpan.start : f.N + 0.25);
-  const approxJd = ST.jdOfDays(approxKali);
-
-  swissInput.push({
-    index: i,
-    id: f.id,
-    approxJd,
-    targetStartDeg: targetDeg,
-    targetEndDeg: endDeg,
-    isSolar,
-  });
-}
-
-const pyOut = execSync('python3 compute-swiss-festivals.py', {
-  input: JSON.stringify(swissInput),
-  encoding: 'utf8'
-});
-const swissResults = JSON.parse(pyOut);
-
 const results = [];
 
 for (let i = 0; i < fSS.length; i++) {
@@ -238,12 +197,6 @@ for (let i = 0; i < fSS.length; i++) {
   const purnankaJd = ST.jdOfDays(purnankaStartT);
   const deltaDrikMin = (drikStartJd - purnankaJd) * 1440;
 
-  // 6. Swiss Ephemeris
-  const swissData = swissResults[f.id];
-  const swissStartJd = swissData.startJd;
-  const swissIST = jdToDateTime(swissStartJd, 5.5);
-  const deltaSwissMin = (swissStartJd - purnankaJd) * 1440;
-
   results.push({
     index: i + 1,
     id: f.id,
@@ -277,14 +230,8 @@ for (let i = 0; i < fSS.length; i++) {
       dateStr: drikIST.dateStr,
       dayShift: drikIST.dateStr !== refereeDateStr,
     },
-    swiss: {
-      timeIST: swissIST.timeStr,
-      delta: formatDelta(deltaSwissMin),
-      dateStr: swissIST.dateStr,
-      dayShift: swissIST.dateStr !== refereeDateStr,
-    }
   });
 }
 
 fs.writeFileSync('all-34-festivals-comparison.json', JSON.stringify(results, null, 2));
-console.log('SUCCESSFULLY COMPUTED ALL 34 FESTIVALS ACROSS ALL 6 ENGINES!');
+console.log('SUCCESSFULLY COMPUTED ALL 34 FESTIVALS ACROSS ALL 5 ENGINES!');

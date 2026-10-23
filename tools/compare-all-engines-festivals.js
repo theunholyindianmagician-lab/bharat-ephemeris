@@ -3,16 +3,14 @@
  * compare-all-engines-festivals.js
  *
  * Compares all major Hindu festivals of the past 1 year (Oct 2025 – Oct 2026)
- * across 6 astronomical engines, using the Pūrṇāṅka Engine as the Sovereign Referee (प्रमाण):
+ * across 5 astronomical engines, using the Pūrṇāṅka Engine as the Sovereign Referee (प्रमाण):
  * 1. Pūrṇāṅka Engine (Referee / जज)
  * 2. BharatEphemeris Pure Sūrya-Siddhānta (ss)
  * 3. BharatEphemeris Traditional Bīja (ss+parameshvara)
  * 4. BharatEphemeris Kerala Dṛggaṇita (kerala)
- * 5. BharatEphemeris Modern Drik Tier (drik / Spica-Lahiri)
- * 6. Swiss Ephemeris (DE440 / Lahiri)
+ * 5. BharatEphemeris Drik Tier (the owner's own sky)
  */
 
-const { execSync } = require('child_process');
 const engine = require('./index');
 const { Rational, Q, N_SPANDAS } = engine;
 
@@ -171,27 +169,6 @@ const targetFestivals = [
   { id: 'sharad-purnima', name: 'Sharad Purnima (2026)', targetDeg: 168, endDeg: 180 },
 ];
 
-// Query Swiss Ephemeris via python
-const swissInput = [];
-for (const tf of targetFestivals) {
-  const fMatch = fSS.find(x => x.id === tf.id);
-  const approxKaliDay = fMatch ? fMatch.N : 1872600;
-  const approxJd = ST.jdOfDays(approxKaliDay);
-  swissInput.push({
-    id: tf.id,
-    approxJd,
-    targetStartDeg: tf.targetDeg,
-    targetEndDeg: tf.endDeg,
-    isSolar: !!tf.isSolar
-  });
-}
-
-const pythonProc = execSync('python3 compute-swiss-festivals.py', {
-  input: JSON.stringify(swissInput),
-  encoding: 'utf8'
-});
-const swissResults = JSON.parse(pythonProc);
-
 // Format delta: minutes / hours
 function formatDelta(diffMinutes) {
   const sign = diffMinutes >= 0 ? '+' : '-';
@@ -241,18 +218,11 @@ for (const tf of targetFestivals) {
   const purnankaJd = ST.jdOfDays(purnankaT);
   const deltaDrikMin = (drikJd - purnankaJd) * 1440;
 
-  // 6. SWISS EPHEMERIS ROOT
-  const swissData = swissResults[tf.id];
-  const swissJd = swissData.startJd;
-  const swissIST = jdToIST(swissJd);
-  const deltaSwissMin = (swissJd - purnankaJd) * 1440;
-
   // Check if civil day shifted
   const refereeDate = purnankaIST.dateStr;
   const dayShiftSS = (fMatchSS && fMatchSS.civil ? `${fMatchSS.civil.year}-${String(fMatchSS.civil.month).padStart(2,'0')}-${String(fMatchSS.civil.day).padStart(2,'0')}` : ssIST.dateStr) !== refereeDate;
   const dayShiftPar = (fMatchPar && fMatchPar.civil ? `${fMatchPar.civil.year}-${String(fMatchPar.civil.month).padStart(2,'0')}-${String(fMatchPar.civil.day).padStart(2,'0')}` : parIST.dateStr) !== refereeDate;
   const dayShiftDrik = drikIST.dateStr !== refereeDate;
-  const dayShiftSwiss = swissIST.dateStr !== refereeDate;
 
   comparisonRows.push({
     id: tf.id,
@@ -282,12 +252,6 @@ for (const tf of targetFestivals) {
       date: drikIST.dateStr,
       shift: dayShiftDrik,
     },
-    swiss: {
-      time: swissIST.timeStr,
-      delta: formatDelta(deltaSwissMin),
-      date: swissIST.dateStr,
-      shift: dayShiftSwiss,
-    }
   });
 }
 
