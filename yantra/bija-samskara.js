@@ -69,6 +69,9 @@ function textMeans(t) {
   return m;
 }
 
+/** The measured window's half-width, centuries from its middle (1850–2150). */
+const WINDOW_T = 1.5;
+
 /** Bīja time: centuries from the window's middle, the linear part held at ±5, the slow part at ±1.6. */
 function bijaTime(t) {
   const T = (t - BIJA_MADHYA) / 36525;
@@ -99,7 +102,7 @@ function termSum(terms, B, Ts) {
 
 /** The corrected means and the basis vector at t, from the record's slots. */
 function correctedMeans(t, P) {
-  const m = textMeans(t), { Tl, Ts } = bijaTime(t);
+  const m = textMeans(t), { T, Tl, Ts } = bijaTime(t);
   const lin = (v, b) => mod360(v + (b ? (b[0] || 0) + (b[1] || 0) * Tl + (b[2] || 0) * Ts * Ts : 0));
   const c = {
     sun: lin(m.sun, P.sun.mean), sunApogee: lin(m.sunApogee, P.sun.apogee),
@@ -113,7 +116,7 @@ function correctedMeans(t, P) {
   const B = [c.moon - c.sun, c.moon - c.moonApogee, c.sun - c.sunApogee, c.moon - c.rahu,
     c.mercury, c.venus, mod360(c.sun + 180), c.mars, c.jupiter, c.saturn, 0,
     bh ? mod360(bh.Ar[0] + bh.Ar[1] * dt) : 0, bh ? mod360(bh.Va[0] + bh.Va[1] * dt) : 0];
-  return { m, c, B, Tl, Ts };
+  return { m, c, B, T, Tl, Ts };
 }
 
 /** The true Sun: λ, its distance (mean = 1), and the parts. */
@@ -134,8 +137,8 @@ function moonAt(cm, P) {
 }
 
 /** A star-planet on Nīlakaṇṭha's construction: the heliocentric manda-sphuṭa on its kakṣyā, set on the true Sun. */
-function planetAt(p, cm, P, sun) {
-  const Q = P[p], H = cm.c[p], k = H - cm.c[p + 'Apogee'];
+function planetCore(p, cm, Q, sun) {
+  const H = cm.c[p], k = H - cm.c[p + 'Apogee'];
   const Bp = cm.B.slice(); Bp[10] = k;
   const h = mod360(H - MG.capaOfJya(Q.q * MG.jya(k)) + (Q.m2 || 0) * MG.jya(2 * k) + termSum(Q.helioTerms, Bp, cm.Ts));
   const r = Q.a * (1 + Q.e * MG.kojya(k) + (Q.e2 || 0) * MG.kojya(2 * k)) * (1 + termSum(Q.radialTerms, Bp, cm.Ts));
@@ -154,6 +157,21 @@ function planetAt(p, cm, P, sun) {
   beta += termSum(Q.latTerms, Bp, cm.Ts);
   const bent = prakashaVakrata(lam, beta, h, MG.capaOfJya(Math.max(-1, Math.min(1, MG.jya(bh)))), mod360(sun.lam + 180), Rs);
   return { lam: bent[0], beta: bent[1], helio: h, r, rho, karna: rho, u, ii };
+}
+const PHALA_FAMILIES = ['helioTerms', 'radialTerms', 'geoTerms', 'sunRadTerms', 'nodeTerms', 'incTerms', 'latTerms'];
+const BARE = new WeakMap();
+/** The bare construction of a record entry: its slots without any phala term (cached per entry). */
+function bareOf(Q) { let b = BARE.get(Q); if (!b) { b = { ...Q }; for (const f of PHALA_FAMILIES) b[f] = []; BARE.set(Q, b); } return b; }
+/** A star-planet. Inside the measured window, the full record. Outside it, where the record says so (outside.mode 'bare': Guru
+ *  and Śani, whose phala terms were measured only inside), the bare construction carried by the offset measured at the window's
+ *  edge — exactly continuous there, bounded beyond (judged against the owner's own N-body, 500–3000: record.outsideJudged). */
+function planetAt(p, cm, P, sun) {
+  const Q = P[p], o = Q.outside;
+  if (o && o.mode === 'bare' && Math.abs(cm.T) > WINDOW_T) {
+    const side = cm.T < 0 ? 0 : 1, x = planetCore(p, cm, bareOf(Q), sun);
+    return { ...x, lam: mod360(x.lam + o.lamOffsetDeg[side]), beta: x.beta + o.betaOffsetDeg[side], outside: 'bare' };
+  }
+  return planetCore(p, cm, Q, sun);
 }
 
 /** All nine at civil day t with a record P: nirayaṇa (Citrā-pakṣa) longitudes and latitudes, degrees. */
@@ -206,5 +224,5 @@ function bijaGrahas(ahargana) {
   return { t, frame: rec.frame, technique: rec.technique, grahas: g };
 }
 
-module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, grahasAt,
-  kalaBija, mandaPhala, paridhi, termSum, bijaGrahas, patra, wrap, mod360 };
+module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, grahasAt,
+  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360 };

@@ -86,5 +86,26 @@ run('10. Rāhu–Ketu are exact antipodes on the lattice', () => {
   assert(all.ketu.spashta.sub(all.rahu.spashta).add(21600n).mod(21600n).eq(Q(10800n, 1n)));
 });
 
+run('11. outside 1850–2150 no graha runs away: elongations against the owner\'s own N-body (test-bija-dirgha.json, 128 instants 500–3000)', () => {
+  // the record's star-planets once carried giant cancelling phala terms that sent Guru and Śani 100–180° off within decades of the
+  // window (repaired 2026-10-23: Śukra and Maṅgala re-solved under a 1° cap; Guru and Śani take the bare construction outside,
+  // carried by the edge offset). Bounds: within 1700–2300 2°, beyond it 25° — the record's own judged worst (outsideJudged) with room.
+  const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-dirgha.json'), 'utf8')), P = BM.patra().params, LANKA = 75.7885 / 360;
+  const MAP = { candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
+  for (const r of D.rows) {
+    const y = 2000 + (r[0] - 2451545) / 365.25, t = r[0] - 588465.5 + LANKA, cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P);
+    D.keys.forEach((k, j) => { if (!MAP[k]) return;
+      const lam = k === 'candra' ? BM.moonAt(cm, P).lam : BM.planetAt(MAP[k], cm, P, sun).lam;
+      const d = Math.abs(BM.wrap(BM.wrap(lam - sun.lam) - BM.wrap(r[1 + 2 * j] - r[1])));
+      assert(d < (y >= 1700 && y <= 2300 ? 2 : 25), `${k} ${y.toFixed(0)}: ${d.toFixed(2)}° from the owner's N-body`); });
+  }
+  // and the handover is continuous at both edges
+  for (const p of ['jupiter', 'saturn']) for (const e of [-1, 1]) {
+    const t = BM.BIJA_MADHYA + e * BM.WINDOW_T * 36525, a = BM.correctedMeans(t - e * 1e-4, P), b = BM.correctedMeans(t + e * 1e-4, P);
+    const la = BM.planetAt(p, a, P, BM.sunAt(a, P)).lam, lb = BM.planetAt(p, b, P, BM.sunAt(b, P)).lam;
+    assert(Math.abs(BM.wrap(lb - la)) * 3600 < 0.5, `${p} jumps ${(BM.wrap(lb - la) * 3600).toFixed(2)}″ at the window's edge`);
+  }
+});
+
 console.log('\n  holdout (60 instants, ″):', fx.keys.map((k) => `${k} ${rms(errs[k].lon).toFixed(2)}/${errs[k].lat.length ? rms(errs[k].lat).toFixed(2) : '–'}`).join('  '));
-console.log(`  ${passed}/10 bīja gates pass.\n`);
+console.log(`  ${passed}/11 bīja gates pass.\n`);
