@@ -75,7 +75,7 @@ run('8. the orchestrator serves the bīja tier by default; tier \'patha\' gives 
   for (const g of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']) assert(Number.isFinite(all[g].pathaSpashtaDeg), g);
 });
 
-run('9. deep time: outside the window the bīja holds (finite, smooth) and the text\'s own motion carries on', () => {
+run('9. far beyond the measured span (500–3000) the tier stays finite and smooth: the dīrgha polynomials hold their end values, the measured rates run on', () => {
   for (const t of [0, 500000, 1000000, 2500000, 3000000]) { const g = BM.bijaGrahas(t).grahas; for (const [k, v] of Object.entries(g)) assert(Number.isFinite(v.lam), `${k} at ${t}`); }
   const a = BM.bijaGrahas(1000000).grahas.sun.lam, b = BM.bijaGrahas(1000001).grahas.sun.lam;
   assert(Math.abs(BM.wrap(b - a) - 0.9856) < 0.05);
@@ -86,24 +86,31 @@ run('10. Rāhu–Ketu are exact antipodes on the lattice', () => {
   assert(all.ketu.spashta.sub(all.rahu.spashta).add(21600n).mod(21600n).eq(Q(10800n, 1n)));
 });
 
-run('11. outside 1850–2150 no graha runs away: elongations against the owner\'s own N-body (test-bija-dirgha.json, 128 instants 500–3000)', () => {
-  // the record's star-planets once carried giant cancelling phala terms that sent Guru and Śani 100–180° off within decades of the
-  // window (repaired 2026-10-23: Śukra and Maṅgala re-solved under a 1° cap; Guru and Śani take the bare construction outside,
-  // carried by the edge offset). Bounds: within 1700–2300 2°, beyond it 25° — the record's own judged worst (outsideJudged) with room.
-  const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-dirgha.json'), 'utf8')), P = BM.patra().params, LANKA = 75.7885 / 360;
-  const MAP = { candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
+run('11. outside 1850–2150: every graha against the owner\'s own N-body (test-bija-dirgha.json, 160 instants 500–3000 never fitted), continuous at both edges, unchanged inside', () => {
+  // params.dirgha (2026-10-24): outside the window the bīja rates run on and every body carries its own dīrgha slots and
+  // dīrgha-phala, measured against the owner's N-body over 500–3000 (record.dirgha). The fixture's sky is that N-body turned into
+  // the record's frame by the frame turn measured inside the window. Bounds (arcminutes, λ and β): the record's own judged worst
+  // on the 3.3-day grid never fitted (record.dirgha.judged), with a quarter added and rounded up.
+  const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-dirgha.json'), 'utf8')), REC = BM.patra(), P = REC.params, LANKA = 75.7885 / 360;
+  const MAP = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
+  const BOUND = {"surya": [0.3,null], "candra": [1,0.3], "mangala": [1.1,0.4], "budha": [0.4,0.3], "guru": [0.9,0.4], "shukra": [1.3,0.9], "shani": [1,0.3]};
+  const at = (cm, k, sun) => (k === 'surya' ? { lam: sun.lam, beta: 0 } : k === 'candra' ? BM.moonAt(cm, P) : BM.planetAt(MAP[k], cm, P, sun));
   for (const r of D.rows) {
-    const y = 2000 + (r[0] - 2451545) / 365.25, t = r[0] - 588465.5 + LANKA, cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P);
-    D.keys.forEach((k, j) => { if (!MAP[k]) return;
-      const lam = k === 'candra' ? BM.moonAt(cm, P).lam : BM.planetAt(MAP[k], cm, P, sun).lam;
-      const d = Math.abs(BM.wrap(BM.wrap(lam - sun.lam) - BM.wrap(r[1 + 2 * j] - r[1])));
-      assert(d < (y >= 1700 && y <= 2300 ? 2 : 25), `${k} ${y.toFixed(0)}: ${d.toFixed(2)}° from the owner's N-body`); });
+    const y = 2000 + (r[0] - 2451545) / 365.25, cm = BM.correctedMeans(r[0] - 588465.5 + LANKA, P), sun = BM.sunAt(cm, P);
+    D.keys.forEach((k, j) => { const x = at(cm, k, sun), dl = Math.abs(BM.wrap(x.lam - r[1 + 2 * j])) * 60, db = Math.abs((x.beta || 0) - r[2 + 2 * j]) * 60;
+      assert(dl < BOUND[k][0], `${k} ${y.toFixed(0)}: λ ${dl.toFixed(2)}′ from the owner's N-body`);
+      if (k !== 'surya') assert(db < BOUND[k][1], `${k} ${y.toFixed(0)}: β ${db.toFixed(2)}′ from the owner's N-body`); });
   }
-  // and the handover is continuous at both edges
-  for (const p of ['jupiter', 'saturn']) for (const e of [-1, 1]) {
-    const t = BM.BIJA_MADHYA + e * BM.WINDOW_T * 36525, a = BM.correctedMeans(t - e * 1e-4, P), b = BM.correctedMeans(t + e * 1e-4, P);
-    const la = BM.planetAt(p, a, P, BM.sunAt(a, P)).lam, lb = BM.planetAt(p, b, P, BM.sunAt(b, P)).lam;
-    assert(Math.abs(BM.wrap(lb - la)) * 3600 < 0.5, `${p} jumps ${(BM.wrap(lb - la) * 3600).toFixed(2)}″ at the window's edge`);
+  // continuous at both edges, every graha
+  for (const e of [-1, 1]) {
+    const t = BM.BIJA_MADHYA + e * BM.WINDOW_T * 36525, a = BM.correctedMeans(t - e * 1e-9, P), b = BM.correctedMeans(t + e * 1e-9, P), sa = BM.sunAt(a, P), sb = BM.sunAt(b, P);
+    for (const k of D.keys) { const xa = at(a, k, sa), xb = at(b, k, sb);
+      assert(Math.abs(BM.wrap(xb.lam - xa.lam)) * 3600 < 0.01 && Math.abs((xb.beta || 0) - (xa.beta || 0)) * 3600 < 0.01, `${k} jumps at the window's ${e < 0 ? 'past' : 'future'} edge`); }
+  }
+  // inside the window the dīrgha part changes nothing
+  const P0 = { ...P }; delete P0.dirgha;
+  for (let t = BM.BIJA_MADHYA - BM.WINDOW_T * 36525 + 0.5; t < BM.BIJA_MADHYA + BM.WINDOW_T * 36525; t += 547.3) {
+    const a = BM.grahasAt(t, P), b = BM.grahasAt(t, P0); for (const k of Object.keys(a)) assert(a[k].lam === b[k].lam && a[k].beta === b[k].beta, `${k} changed inside the window`);
   }
 });
 

@@ -30,8 +30,19 @@
  *      knots, read from the same record that built the owner's sky: an observation record, not a formula). Without it the Moon
  *      alone carries ±5″ decade-scale drifts.
  *
- * Outside the measured window the bīja rates continue to ±5 centuries and are then held; slow (T²) and Poisson parts are held at
- * the window's edge, and the kāla-bīja holds its edge value, so the text's own motion carries deep time.
+ * Outside the measured window (without a dīrgha record) the bīja rates continue to ±5 centuries and are then held; slow (T²) and
+ * Poisson parts are held at the window's edge, and the kāla-bīja holds its edge value, so the text's own motion carries deep time.
+ *
+ *   7. दीर्घ-बीज (dīrgha, outside 1850–2150): the record's `dirgha` part, measured against the owner's own N-body (Gauss–Radau, his
+ *      force law, ten bodies, from the bīja-corrected state) over 500–3000. The bīja rates run on (holdLinear: null); each body's
+ *      phala keeps, fades or holds its slow parts as measured (ts); the slots — mean, mandocca, pāta, the manda ratio, the kakṣyā's
+ *      eccentricity, the inclination, the Sun's and Moon's manda — are carried by polynomials in the centuries beyond the edge
+ *      (zero at the edge); and each body has its dīrgha-phala, terms amplitude × jyā of a whole-number combination of the means in
+ *      the record's own form (on the geocentric place, or on a star-planet's heliocentric place and distance), with aruṇa and
+ *      varuṇa at their own means (dirgha.bahya). Guru and Śani outside take their construction with only its geocentric phala
+ *      (mode 'core'), their orbits' phala being the dīrgha record's. The step at each edge is removed by an offset that tapers
+ *      to zero, so the tier is continuous there; inside the window nothing changes. Beyond the measured span (span: centuries
+ *      past the edge) the polynomials hold their end values.
  */
 const MG = require('./madhava-ganita');
 const fs = require('fs');
@@ -72,10 +83,58 @@ function textMeans(t) {
 /** The measured window's half-width, centuries from its middle (1850–2150). */
 const WINDOW_T = 1.5;
 
-/** Bīja time: centuries from the window's middle, the linear part held at ±5, the slow part at ±1.6. */
-function bijaTime(t) {
-  const T = (t - BIJA_MADHYA) / 36525;
-  return { T, Tl: Math.max(-HOLD_LINEAR, Math.min(HOLD_LINEAR, T)), Ts: Math.max(-HOLD_SLOW, Math.min(HOLD_SLOW, T)) };
+/** Bīja time: centuries from the window's middle, the linear part held at ±5, the slow part at ±1.6 — or as the record's
+ *  dīrgha part says (holdLinear / holdSlow: null runs on). */
+function bijaTime(t, P) {
+  const T = (t - BIJA_MADHYA) / 36525, d = P && P.dirgha;
+  const hl = d && d.holdLinear !== undefined ? d.holdLinear : HOLD_LINEAR, hs = d && d.holdSlow !== undefined ? d.holdSlow : HOLD_SLOW;
+  return { T, Tl: hl === null ? T : Math.max(-hl, Math.min(hl, T)), Ts: hs === null ? T : Math.max(-hs, Math.min(hs, T)) };
+}
+
+// ── दीर्घ: outside the window ─────────────────────────────────────────────────────────────────────────────────────────
+/** Which side of the window and how far beyond its edge (centuries, signed; held at the measured span), or null inside. */
+function dirghaOf(T, P) {
+  const d = P && P.dirgha; if (!d || Math.abs(T) <= WINDOW_T) return null;
+  const side = T < 0 ? 'past' : 'future', lim = d.span ? d.span[side] : Infinity, u = Math.sign(T) * Math.min(Math.abs(T) - WINDOW_T, lim);
+  return { side, u, d };
+}
+/** Σ a_k u^k, k = 1…: zero at the window's edge. */
+function polyU(a, u) { if (!a) return 0; let s = 0, p = u; for (const x of a) { s += x * p; p *= u; } return s; }
+const sidePoly = (o, du) => (o && du ? polyU(o[du.side], du.u) : 0);
+/** The slow time a body's phala sees outside: 'hold' the record's hold, { fade: c } from the edge's value to the middle's over c
+ *  centuries, 'zero' the amplitudes as at the window's middle, 'run' carried on. */
+function phalaCm(body, cm) {
+  const m = cm.du && cm.du.d.ts && cm.du.d.ts[body]; if (!m || m === 'hold') return cm;
+  if (typeof m === 'object' && m.fade) return { ...cm, Ts: cm.Ts * Math.max(0, 1 - Math.abs(cm.du.u) / m.fade) };
+  return { ...cm, Ts: m === 'zero' ? 0 : cm.T };
+}
+/** The basis the dīrgha-phala read: the record's, with aruṇa and varuṇa at the dīrgha record's own means. */
+function dirghaB(cm) {
+  if (cm.dB) return cm.dB;
+  const bh = cm.du && cm.du.d.bahya; if (!bh) return (cm.dB = cm.B);
+  const B = cm.B.slice(), dt = cm.T * 36525; B[11] = mod360(bh.Ar[0] + bh.Ar[1] * dt); B[12] = mod360(bh.Va[0] + bh.Va[1] * dt);
+  return (cm.dB = B);
+}
+/** One dīrgha-phala term in degrees (or a fraction, for 'radial'): amplitude a0 + Σ a_j |u|^j per side, on jyā/koṭijyā. */
+function dirghaTerm(tm, B, kp, u, side) {
+  let a = 0; for (let j = 0; j < tm.k.length; j++) if (tm.k[j]) a += tm.k[j] * (j === 10 ? kp || 0 : B[j]);
+  let sA = tm.a0[0], cA = tm.a0[1], p = u; for (const [ds, dc] of tm[side]) { sA += ds * p; cA += dc * p; p *= u; }
+  return sA * MG.jya(a) + cA * MG.kojya(a);
+}
+/** A body's dīrgha-phala on its geocentric place, and the edge step removed by the tapering offset. Returns [λ, β]. */
+function dirghaPhala(body, cm, lam, beta, kp) {
+  const du = cm.du, g = du && du.d.geo && du.d.geo[body]; if (!g) return [lam, beta];
+  const B = dirghaB(cm), u = Math.abs(du.u);
+  for (const tm of g.terms) { if (tm.fam === 'lam') lam += dirghaTerm(tm, B, kp, u, du.side); else if (tm.fam === 'beta') beta += dirghaTerm(tm, B, kp, u, du.side); }
+  const i = du.side === 'past' ? 0 : 1, w = g.taper ? Math.max(0, 1 - u / g.taper) : 1;
+  return [mod360(lam + g.edge.lam[i] * w), beta + g.edge.beta[i] * w];
+}
+/** A star-planet's dīrgha-phala on its own orbit: [degrees on the heliocentric place, fraction on the distance]. */
+function dirghaHR(body, cm, kp) {
+  const du = cm.du, g = du && du.d.geo && du.d.geo[body]; if (!g) return [0, 0];
+  const B = dirghaB(cm), u = Math.abs(du.u); let dH = 0, dR = 0;
+  for (const tm of g.terms) { if (tm.fam === 'helio') dH += dirghaTerm(tm, B, kp, u, du.side); else if (tm.fam === 'radial') dR += dirghaTerm(tm, B, kp, u, du.side); }
+  return [dH, dR];
 }
 
 /** The pulsating epicycle (SS 2.38): even − (even − odd)·|jyā κ|, as a fraction of the circle. */
@@ -102,7 +161,7 @@ function termSum(terms, B, Ts) {
 
 /** The corrected means and the basis vector at t, from the record's slots. */
 function correctedMeans(t, P) {
-  const m = textMeans(t), { T, Tl, Ts } = bijaTime(t);
+  const m = textMeans(t), { T, Tl, Ts } = bijaTime(t, P);
   const lin = (v, b) => mod360(v + (b ? (b[0] || 0) + (b[1] || 0) * Tl + (b[2] || 0) * Ts * Ts : 0));
   const c = {
     sun: lin(m.sun, P.sun.mean), sunApogee: lin(m.sunApogee, P.sun.apogee),
@@ -112,27 +171,38 @@ function correctedMeans(t, P) {
     const q = P[p] || {};
     c[p] = lin(m[p], q.mean); c[p + 'Apogee'] = lin(m[p + 'Apogee'], q.apogee); c[p + 'Node'] = lin(m[p + 'Node'], q.node);
   }
+  const du = dirghaOf(T, P);
+  if (du && du.d.means) for (const [key, o] of Object.entries(du.d.means)) if (c[key] !== undefined) c[key] = mod360(c[key] + sidePoly(o, du));
+  if (du && du.d.offsets) for (const [key, o] of Object.entries(du.d.offsets)) if (c[key] !== undefined && o[du.side]) c[key] = mod360(c[key] + o[du.side]);
   const bh = P.bahya, dt = t - BIJA_MADHYA;
   const B = [c.moon - c.sun, c.moon - c.moonApogee, c.sun - c.sunApogee, c.moon - c.rahu,
     c.mercury, c.venus, mod360(c.sun + 180), c.mars, c.jupiter, c.saturn, 0,
     bh ? mod360(bh.Ar[0] + bh.Ar[1] * dt) : 0, bh ? mod360(bh.Va[0] + bh.Va[1] * dt) : 0];
-  return { m, c, B, T, Tl, Ts };
+  return { m, c, B, T, Tl, Ts, du };
 }
 
 /** The true Sun: λ, its distance (mean = 1), and the parts. */
-function sunAt(cm, P) {
-  const S = P.sun, k = cm.c.sun - cm.c.sunApogee;
-  const lam = mod360(cm.c.sun + mandaPhala(S.Pe, S.Po, k) + (S.m2 || 0) * MG.jya(2 * k) + termSum(S.terms, cm.B, cm.Ts));
+function sunAt(cm0, P) {
+  const cm = phalaCm('sun', cm0), S = P.sun, k = cm.c.sun - cm.c.sunApogee;
+  let lam = mod360(cm.c.sun + mandaPhala(S.Pe, S.Po, k) + (S.m2 || 0) * MG.jya(2 * k) + termSum(S.terms, cm.B, cm.Ts));
+  if (cm.du) {
+    const ds = cm.du.d.sun; if (ds) lam = mod360(lam + sidePoly(ds.eq, cm.du) * MG.jya(k) + sidePoly(ds.eq2, cm.du) * MG.jya(2 * k));
+    lam = dirghaPhala('sun', cm, lam, 0)[0];
+  }
   return { lam, kendra: k };
 }
 
 /** The true Moon: λ, latitude β (degrees). */
-function moonAt(cm, P) {
-  const Mo = P.moon, k = cm.c.moon - cm.c.moonApogee;
+function moonAt(cm0, P) {
+  const cm = phalaCm('moon', cm0), Mo = P.moon, k = cm.c.moon - cm.c.moonApogee;
   const dvitiya = (Mo.dvitiya || 0) * MG.jya(2 * (cm.c.moon - cm.c.sun) - k);       // Muñjāla (Laghumānasa)
-  const lam = mod360(cm.c.moon + mandaPhala(Mo.Pe, Mo.Po, k) + (Mo.m2 || 0) * MG.jya(2 * k) + dvitiya + termSum(Mo.terms, cm.B, cm.Ts));
+  let lam = mod360(cm.c.moon + mandaPhala(Mo.Pe, Mo.Po, k) + (Mo.m2 || 0) * MG.jya(2 * k) + dvitiya + termSum(Mo.terms, cm.B, cm.Ts));
+  const dm = cm.du && cm.du.d.moon;
+  if (dm) lam = mod360(lam + sidePoly(dm.eq, cm.du) * MG.jya(k) + sidePoly(dm.evec, cm.du) * MG.jya(2 * (cm.c.moon - cm.c.sun) - k) + sidePoly(dm.vari, cm.du) * MG.jya(2 * (cm.c.moon - cm.c.sun)));
   const F = lam - cm.c.rahu;
-  const beta = (Mo.incl || 4.5) * MG.jya(F) + termSum(Mo.latTerms, [cm.B[0], cm.B[1], cm.B[2], F, ...cm.B.slice(4)], cm.Ts);
+  let beta = (Mo.incl || 4.5) * MG.jya(F) + termSum(Mo.latTerms, [cm.B[0], cm.B[1], cm.B[2], F, ...cm.B.slice(4)], cm.Ts);
+  if (dm) beta += sidePoly(dm.incl, cm.du) * MG.jya(F);
+  if (cm.du) [lam, beta] = dirghaPhala('moon', cm, lam, beta);
   return { lam, beta, kendra: k };
 }
 
@@ -140,9 +210,11 @@ function moonAt(cm, P) {
 function planetCore(p, cm, Q, sun) {
   const H = cm.c[p], k = H - cm.c[p + 'Apogee'];
   const Bp = cm.B.slice(); Bp[10] = k;
-  const h = mod360(H - MG.capaOfJya(Q.q * MG.jya(k)) + (Q.m2 || 0) * MG.jya(2 * k) + termSum(Q.helioTerms, Bp, cm.Ts));
-  const r = Q.a * (1 + Q.e * MG.kojya(k) + (Q.e2 || 0) * MG.kojya(2 * k)) * (1 + termSum(Q.radialTerms, Bp, cm.Ts));
-  const ks = sun.kendra, Rs = (1 + (Q.sunE || 0) * MG.kojya(ks) + (Q.sunE2 || 0) * MG.kojya(2 * ks)) * (1 + termSum(Q.sunRadTerms, Bp, cm.Ts));
+  const h = mod360(H - MG.capaOfJya(Q.q * MG.jya(k)) + (Q.m2 || 0) * MG.jya(2 * k) + termSum(Q.helioTerms, Bp, cm.Ts) + (Q.dH || 0));
+  const r = Q.a * (1 + Q.e * MG.kojya(k) + (Q.e2 || 0) * MG.kojya(2 * k)) * (1 + termSum(Q.radialTerms, Bp, cm.Ts) + (Q.dR || 0));
+  // outside the window the Earth's eccentricity follows the Sun's own measured drift: δλ = −2δe·jyā κ, so δr = δe·koṭijyā κ
+  const ks = sun.kendra, dE = cm.du && cm.du.d.sun ? -sidePoly(cm.du.d.sun.eq, cm.du) * Math.PI / 360 : 0;
+  const Rs = (1 + ((Q.sunE || 0) + dE) * MG.kojya(ks) + (Q.sunE2 || 0) * MG.kojya(2 * ks)) * (1 + termSum(Q.sunRadTerms, Bp, cm.Ts));
   // (sunRadTerms: the Earth's distance from the Sun as this graha's construction needs it — chiefly its monthly swing about the
   //  Earth–Moon centre, whose sideways half already rides in the Sun's own D term)
   const X = r * MG.kojya(h) + Rs * MG.kojya(sun.lam), Y = r * MG.jya(h) + Rs * MG.jya(sun.lam);
@@ -162,16 +234,21 @@ const PHALA_FAMILIES = ['helioTerms', 'radialTerms', 'geoTerms', 'sunRadTerms', 
 const BARE = new WeakMap();
 /** The bare construction of a record entry: its slots without any phala term (cached per entry). */
 function bareOf(Q) { let b = BARE.get(Q); if (!b) { b = { ...Q }; for (const f of PHALA_FAMILIES) b[f] = []; BARE.set(Q, b); } return b; }
-/** A star-planet. Inside the measured window, the full record. Outside it, where the record says so (outside.mode 'bare': Guru
- *  and Śani, whose phala terms were measured only inside), the bare construction carried by the offset measured at the window's
- *  edge — exactly continuous there, bounded beyond (judged against the owner's own N-body, 500–3000: record.outsideJudged). */
+const CORE = new WeakMap();
+/** The core of a record entry: the construction with only its geocentric phala (geoTerms, sunRadTerms — the Earth's side of the
+ *  figure); the planet's own orbit's phala (helio, radial, plane, latitude) left to the dīrgha record. */
+function coreOf(Q) { let b = CORE.get(Q); if (!b) { b = { ...Q }; for (const f of ['helioTerms', 'radialTerms', 'nodeTerms', 'incTerms', 'latTerms']) b[f] = []; CORE.set(Q, b); } return b; }
+/** A star-planet. Inside the measured window, the full record. Outside it, the dīrgha record (mode 'full' or 'core' or 'bare'
+ *  for the construction; its slots on the manda ratio, the kakṣyā's eccentricity and the inclination; its dīrgha-phala). */
 function planetAt(p, cm, P, sun) {
-  const Q = P[p], o = Q.outside;
-  if (o && o.mode === 'bare' && Math.abs(cm.T) > WINDOW_T) {
-    const side = cm.T < 0 ? 0 : 1, x = planetCore(p, cm, bareOf(Q), sun);
-    return { ...x, lam: mod360(x.lam + o.lamOffsetDeg[side]), beta: x.beta + o.betaOffsetDeg[side], outside: 'bare' };
-  }
-  return planetCore(p, cm, Q, sun);
+  const Q = P[p], du = cm.du, dp = du && du.d.planets && du.d.planets[p];
+  if (!dp) return planetCore(p, cm, Q, sun);
+  const base = dp.mode === 'bare' ? bareOf(Q) : dp.mode === 'core' ? coreOf(Q) : Q, X = { ...base };
+  X.q = base.q + sidePoly(dp.q, du); X.e = base.e + sidePoly(dp.e, du); X.incl = (base.incl || 0) + sidePoly(dp.incl, du);
+  const kp = cm.c[p] - cm.c[p + 'Apogee'];
+  [X.dH, X.dR] = dirghaHR(p, cm, kp);
+  const x = planetCore(p, phalaCm(p, cm), X, sun), [lam, beta] = dirghaPhala(p, cm, x.lam, x.beta, kp);
+  return { ...x, lam, beta, outside: 'dirgha' };
 }
 
 /** All nine at civil day t with a record P: nirayaṇa (Citrā-pakṣa) longitudes and latitudes, degrees. */
@@ -224,5 +301,6 @@ function bijaGrahas(ahargana) {
   return { t, frame: rec.frame, technique: rec.technique, grahas: g };
 }
 
-module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, grahasAt,
+module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, coreOf, grahasAt,
+  dirghaOf, dirghaPhala, dirghaHR, dirghaB,
   kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360 };
