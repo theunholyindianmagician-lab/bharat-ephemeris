@@ -114,5 +114,16 @@ run('11. outside 1850–2150: every graha against the owner\'s own N-body (test-
   }
 });
 
+run('12. the star-planets\' phala terms are of physical size — none above 1° (distance 0.01), the per-century part counted over the half-window — and aruṇa and varuṇa run at their true means', () => {
+  // 2026-10-24: params.bahya had been fitted on a folded angle, so Guru's and Śani's terms on it stood almost still and the fit
+  // paired them into terms of up to 15,404° that cancelled only inside the window. This gate keeps that from coming back.
+  const P = BM.patra().params, mag = (t) => Math.hypot(t.s, t.c) + 1.5 * Math.hypot(t.sT || 0, t.cT || 0);
+  for (const p of ['mars', 'mercury', 'jupiter', 'venus', 'saturn']) for (const [f, ts] of Object.entries(P[p])) { if (!/Terms$/.test(f)) continue;
+    const cap = f === 'radialTerms' || f === 'sunRadTerms' ? 0.01 : 1;
+    for (const t of ts) assert(mag(t) <= cap + 1e-9, `${p} ${f} [${t.k.join(',')}] is ${mag(t).toFixed(3)} (cap ${cap})`); }
+  // the owner's series: Uranus about 84 years, Neptune about 165 years (seen from the Earth's frame), so the daily means are 360/(P·365.25)
+  assert(Math.abs(P.bahya.Ar[1] - 360 / (84.0 * 365.25)) < 0.0003 && Math.abs(P.bahya.Va[1] - 360 / (164.8 * 365.25)) < 0.0003, `bahya means ${P.bahya.Ar[1]}, ${P.bahya.Va[1]} °/day`);
+});
+
 console.log('\n  holdout (60 instants, ″):', fx.keys.map((k) => `${k} ${rms(errs[k].lon).toFixed(2)}/${errs[k].lat.length ? rms(errs[k].lat).toFixed(2) : '–'}`).join('  '));
-console.log(`  ${passed}/11 bīja gates pass.\n`);
+console.log(`  ${passed}/12 bīja gates pass.\n`);
