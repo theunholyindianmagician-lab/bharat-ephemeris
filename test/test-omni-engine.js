@@ -4,7 +4,7 @@
  */
 
 const assert = require('assert');
-const { Rational, Q } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
 const { evaluateAll24Vargas, evaluateShodashavargas, RASHIS } = require('./parashara-hora-vargas');
 const {
   computeAshtottariDasha,
@@ -179,7 +179,7 @@ runTest('Triple Daśā Systems: Viṃśottarī, Aṣṭottarī (108y) & Yoginī 
 runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () => {
   const result = evaluateOmniCosmicSystem({
     ahargana: 1872865,
-    subDaySpanda: 149171625000n,
+    subDaySpanda: 745858125000n,
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -238,7 +238,7 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
 runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Graha Yuddha', () => {
   const result = evaluateOmniCosmicSystem({
     ahargana: 1872865,
-    subDaySpanda: 149171625000n,
+    subDaySpanda: 745858125000n,
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -290,7 +290,7 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
   const result = evaluateOmniCosmicSystem({
     tier: 'patha',
     ahargana: 1872865,
-    subDaySpanda: 149171625000n,
+    subDaySpanda: 745858125000n,
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -301,7 +301,7 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
   // 1. Exact Spandas and Rational Arcmin attached to every planet
   for (const [name, p] of Object.entries(planets)) {
     assert(typeof p.spandas === 'bigint', `${name} spandas must be BigInt`);
-    assert(p.spandas >= 0n && p.spandas < 328050000000n, `${name} spandas in [0, N)`);
+    assert(p.spandas >= 0n && p.spandas < 1640250000000n, `${name} spandas in [0, N)`);
     assert(p.arcminQ instanceof Rational, `${name} arcminQ must be Rational`);
     assert(p.spashta instanceof Rational, `${name} spashta must be Rational`);
 
@@ -320,10 +320,12 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
     assert(p.pisanoSector >= 0 && p.pisanoSector < 24, `${name} pisanoSector in [0, 23]`);
   }
 
-  // 2. Substrate Ring Rāhu-Ketu Nilpotent Antipodal Inversion
-  // Rāhu residue + Ketu residue ≡ 0 mod 9
-  assert.strictEqual(result.substrateRing.isNilpotentInvariant, true, 'Rāhu + Ketu digital root sum ≡ 0 mod 9');
-  assert.strictEqual(result.substrateRing.rahuKetuAntipodalResidueSum, 0, 'Rāhu + Ketu sum mod 9 is exactly 0');
+  // 2. Substrate Ring Rāhu-Ketu antipodal: Ketu = Rāhu + N/2, and N/2 = 820,125,000,000 ≡ 0 (mod 9), so the two share one residue
+  // and their sum is 2 × Rāhu's (≡ 0 only when Rāhu's is — at this instant 0 on the old lattice by its rounding, 1 on the final N)
+  assert.strictEqual(((planets.Ketu.spandas - planets.Rahu.spandas) % N_SPANDAS + N_SPANDAS) % N_SPANDAS, N_SPANDAS / 2n, 'Ketu − Rāhu = N/2 exactly');
+  assert.strictEqual((N_SPANDAS / 2n) % 9n, 0n, 'N/2 ≡ 0 mod 9');
+  assert.strictEqual(planets.Ketu.digitalRoot, planets.Rahu.digitalRoot, 'Rāhu and Ketu share their ℤ/9 residue');
+  assert.strictEqual(result.substrateRing.rahuKetuAntipodalResidueSum, (2 * planets.Rahu.digitalRoot) % 9, 'their sum is twice Rāhu\'s, mod 9');
 
   // 3. The owner's egg-orbit geometry lives under its own key (PROVENANCE §3), never inside the served graha
   const eggs = result.brahmandaEggGeometry.planetaryEggOrbits;

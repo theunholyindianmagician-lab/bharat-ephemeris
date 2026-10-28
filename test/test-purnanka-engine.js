@@ -56,10 +56,10 @@ runTest('Spanda Lattice Rational BigInt Arithmetic & Normalization', () => {
   assert.strictEqual(div.n, 1n);
   assert.strictEqual(div.d, 2n);
 
-  // Exact lattice constant check: 2^7 * 3^8 * 5^8
-  const expectedLattice = (2n ** 7n) * (3n ** 8n) * (5n ** 8n);
+  // Exact lattice constant check: 2^7 * 3^8 * 5^9
+  const expectedLattice = (2n ** 7n) * (3n ** 8n) * (5n ** 9n);
   assert.strictEqual(engine.N_SPANDAS, expectedLattice);
-  assert.strictEqual(engine.N_SPANDAS, 328050000000n);
+  assert.strictEqual(engine.N_SPANDAS, 1640250000000n);
 });
 
 // ── Test 2: Chronometry & Mahāyuga Ratios ────────────────────────────────────

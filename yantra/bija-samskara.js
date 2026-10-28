@@ -43,6 +43,14 @@
  *      (mode 'core'), their orbits' phala being the dīrgha record's. The step at each edge is removed by an offset that tapers
  *      to zero, so the tier is continuous there; inside the window nothing changes. Beyond the measured span (span: centuries
  *      past the edge) the polynomials hold their end values.
+ *
+ *   8. बन्ध (candra-bandha.json): inside 1850–2150 the means of the Sun, the Moon, their uccas and Rāhu are the record's slot
+ *      means re-written on whole numbers — each body's revolutions in a para (72,000,000 mahāyugas, SS 1.21) on the text's civil
+ *      days, its place at the epoch (Laṅkā midnight, 1 January 2024) and the window's running (vṛddhi) in whole arc-spandas
+ *      (N = 2⁷·3⁸·5⁹ to a turn). They equal the slot means to < 1 µas; the synodic month is then the exact rational
+ *      days / (R☾ − R☉) = 18935013936000000/641200008057937. The binding is a rule: the engine derives it, exactly, from
+ *      whatever record it loads (deriveBandha), so every seal is bound; candra-bandha.json is its witness, rewritten by every
+ *      seal script (scripts/bandha/build-candra-bandha.js) and checked digit for digit when it is the record's.
  */
 const MG = require('./madhava-ganita');
 const fs = require('fs');
@@ -159,7 +167,97 @@ function termSum(terms, B, Ts) {
   return s;
 }
 
-/** The corrected means and the basis vector at t, from the record's slots. */
+// ── बन्ध: the Sun–Moon means on whole counts of a para ──────────────────────────────────────────────────────────────────
+// The binding is a rule, not a stored table: from whatever record is loaded, the Sun's, the Moon's, their uccas' and Rāhu's
+// rates at the epoch (the text's integers + the bīja slots) × the para's civil days (the text's, 1,577,917,828 × 72,000,000),
+// rounded to whole revolutions; the place at the epoch and the slots' T² part in whole arc-spandas. Exact: every number of the
+// record is taken as its written decimal (the shortest one, as JSON.stringify writes it) and carried as a BigInt ratio.
+// candra-bandha.json is the witness — the same integers written out for the sealed record (scripts/bandha/build-candra-bandha.js,
+// run by every seal script); when its sha256 is the record's, they must agree to the last digit.
+const BANDHA = Symbol.for('ssp.candra-bandha');
+const BANDHA_BODIES = Object.freeze(['sun', 'moon', 'moonApogee', 'rahu', 'sunApogee']);
+const BANDHA_EPOCH = 1871845;                      // civil ahargaṇa: Laṅkā (Ujjain) midnight beginning 1 January 2024
+const BANDHA_PARA = 72000000n;                     // mahāyugas in a para: 100 Brahmā years × 360 × 2 kalpas × 1000 (SS 1.21)
+const BANDHA_N = 1640250000000n;                   // spandas a day, arc-spandas a turn: 2⁷·3⁸·5⁹
+const bandhaSlots = (P) => [P.sun.mean, P.sun.apogee, P.moon.mean, P.moon.apogee, P.rahu.mean];
+// exact ratios [n, d] of BigInts, d > 0, in lowest terms
+const qgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const qn = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = qgcd(n, d) || 1n; return [n / g, d / g]; };
+const qadd = (x, y) => qn(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+const qsub = (x, y) => qadd(x, [-y[0], y[1]]);
+const qmul = (x, y) => qn(x[0] * y[0], x[1] * y[1]);
+const qdiv = (x, y) => qn(x[0] * y[1], x[1] * y[0]);
+const qfloor = (x) => { const q = x[0] / x[1]; return x[0] < 0n && q * x[1] !== x[0] ? q - 1n : q; };
+const qround = (x) => qfloor(qadd(x, [1n, 2n]));
+/** a written decimal ("-0.005037463454212717", "1.2544256065135158e-12", or a number by its shortest decimal) as an exact ratio */
+function qdec(v) {
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(String(v));
+  if (!m) throw new Error(`bandha: not a decimal: ${v}`);
+  const frac = m[3] || '', e = BigInt(m[4] || 0) - BigInt(frac.length), dg = BigInt((m[2] || '0') + frac), n = m[1] === '-' ? -dg : dg;
+  return e >= 0n ? qn(n * 10n ** e) : qn(n, 10n ** -e);
+}
+/** The bandha of a record's params: whole counts, dhruva and vṛddhi (BigInt), with the epoch's kāla — exact. */
+function deriveBandha(P) {
+  const C = BigInt(D), E = BigInt(BANDHA_EPOCH), K = P.kala, last = K.sec.length - 1;
+  const x = qdiv(qsub([E, 1n], qdec(K.t0)), qdec(K.step)), i = Number(qfloor(x));
+  const kala = !(x[0] > 0n) ? qdec(K.sec[0]) : i >= last ? qdec(K.sec[last])
+    : qadd(qdec(K.sec[i]), qmul(qsub(x, [BigInt(i), 1n]), qsub(qdec(K.sec[i + 1]), qdec(K.sec[i]))));
+  const kalaSlope = i >= 0 && i < last ? qdiv(qsub(qdec(K.sec[i + 1]), qdec(K.sec[i])), qdec(K.step)) : [0n, 1n];
+  const Eu = qadd([E, 1n], qdiv(kala, [86400n, 1n])), T = qdiv(qsub(Eu, qdec(BIJA_MADHYA)), [36525n, 1n]);
+  if (!(qfloor(qmul(T, [2n, 3n])) === 0n || qfloor(qmul(T, [-2n, 3n])) === 0n)) throw new Error('bandha: the epoch is outside the window');
+  const slot = { sun: P.sun.mean, moon: P.moon.mean, moonApogee: P.moon.apogee, rahu: P.rahu.mean, sunApogee: P.sun.apogee };
+  const text = { sun: [0n, 4n, BigInt(REV.sun), C], moon: [0n, 4n, BigInt(REV.moon), C], moonApogee: [BigInt((REV.moonApogee * 1811) % 4), 4n, BigInt(REV.moonApogee), C],
+    rahu: [-BigInt((REV.node * 1811) % 4), 4n, -BigInt(REV.node), C], sunApogee: [BigInt((KALPA_APSIS.sun * 1811) % 4000), 4000n, BigInt(KALPA_APSIS.sun), 1000n * C] };
+  const days = C * BANDHA_PARA, deg = [360n, 1n], cy = [36525n, 1n], counts = {}, dhruva = {}, vrddhi = {}, rates = {};
+  for (const k of BANDHA_BODIES) {
+    const b = slot[k].map(qdec), [z0, z1, r, rd] = text[k];
+    let lam = [0n, 1n], dl = [0n, 1n], Tp = [1n, 1n];
+    b.forEach((c, j) => { lam = qadd(lam, qmul(c, Tp)); if (j + 1 < b.length) dl = qadd(dl, qmul(qmul([BigInt(j + 1), 1n], b[j + 1]), Tp)); Tp = qmul(Tp, T); });
+    const rate = qadd([r, rd], qdiv(qdiv(dl, deg), cy));                        // turns a uniform day at the epoch
+    rates[k] = rate;
+    const turns = qadd(qadd([z0, z1], qmul([r, rd], Eu)), qdiv(lam, deg));       // turns at the epoch
+    counts[k] = k === 'rahu' ? -qround(qmul([days, 1n], [-rate[0], rate[1]])) : qround(qmul([days, 1n], rate));
+    dhruva[k] = ((qround(qmul(qsub(turns, [qfloor(turns), 1n]), [BANDHA_N, 1n])) % BANDHA_N) + BANDHA_N) % BANDHA_N;
+    vrddhi[k] = b.length > 2 ? qround(qmul(qdiv(b[2], deg), [BANDHA_N, 1n])) : 0n;
+  }
+  return { epoch: BANDHA_EPOCH, para: BANDHA_PARA, N: BANDHA_N, days, kala, kalaSlope, T, counts, dhruva, vrddhi, rates };
+}
+/** The working bandha of a record: derived from its own slots, checked against the witness file when that is the record's. */
+function loadBandha(rec) {
+  const z = deriveBandha(rec.params), f = path.join(__dirname, 'candra-bandha.json');
+  if (fs.existsSync(f)) {
+    const w = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (w.boundTo && w.boundTo.paramsSha256 === rec.sha256) {
+      const same = String(z.days) === w.days && BANDHA_BODIES.every((k) => String(z.counts[k]) === w.counts[k] && String(z.dhruva[k]) === String(w.dhruva[k]) && String(z.vrddhi[k]) === String(w.vrddhi[k]));
+      if (!same) throw new Error('bandha: candra-bandha.json is this record\'s witness but does not match the derivation');
+    }
+  }
+  const N = Number(z.N), body = {};
+  for (const k of BANDHA_BODIES) body[k] = { R: z.counts[k], rate: Number(z.counts[k]) / Number(z.days), dhruva: Number(z.dhruva[k]) / N, vrddhi: Number(z.vrddhi[k]) / N };
+  return { derived: z, days: z.days, daysF: Number(z.days), epoch: z.epoch, kala: Number(z.kala[0]) / Number(z.kala[1]) / 86400, body,
+    slots: bandhaSlots(rec.params).flat(), kalaRef: rec.params.kala };
+}
+/** Bind a record (as read from bija-patra.json): its params carry their bandha under a symbol key — not in the sealed JSON, kept
+ *  by {...params}. Every record is bound; a new seal gets its own bandha from its own slots. */
+function attachBandha(rec) { rec.params[BANDHA] = loadBandha(rec); return rec; }
+/** The bandha that holds for P: present, with the Sun–Moon slots and the kāla it was made from — else null. */
+function bandhaFor(P) {
+  const bd = P && P[BANDHA]; if (!bd || P.kala !== bd.kalaRef) return null;
+  let i = 0;
+  for (const v of bandhaSlots(P)) for (const x of v) if (x !== bd.slots[i++]) return null;
+  return i === bd.slots.length ? bd : null;
+}
+/** The bound means (degrees) at uniform day t: dhruva + R·Δ/days + vṛddhi·(Δ/36525)², the whole days of Δ taken exactly. */
+function boundMeans(t, bd) {
+  const dt = (t - bd.epoch) - bd.kala, n = Math.round(dt), f = dt - n, tau = dt / 36525, nB = BigInt(n), out = {};
+  for (const k of BANDHA_BODIES) {
+    const x = bd.body[k], whole = Number(((x.R * nB) % bd.days + bd.days) % bd.days) / bd.daysF;
+    out[k] = 360 * frac(x.dhruva + whole + x.rate * f + x.vrddhi * tau * tau);
+  }
+  return out;
+}
+
+/** The corrected means and the basis vector at t, from the record's slots (inside the window the Sun–Moon means from the bandha). */
 function correctedMeans(t, P) {
   const m = textMeans(t), { T, Tl, Ts } = bijaTime(t, P);
   const lin = (v, b) => mod360(v + (b ? (b[0] || 0) + (b[1] || 0) * Tl + (b[2] || 0) * Ts * Ts : 0));
@@ -171,6 +269,7 @@ function correctedMeans(t, P) {
     const q = P[p] || {};
     c[p] = lin(m[p], q.mean); c[p + 'Apogee'] = lin(m[p + 'Apogee'], q.apogee); c[p + 'Node'] = lin(m[p + 'Node'], q.node);
   }
+  if (Math.abs(T) <= WINDOW_T) { const bd = bandhaFor(P); if (bd) Object.assign(c, boundMeans(t, bd)); }
   const du = dirghaOf(T, P);
   if (du && du.d.means) for (const [key, o] of Object.entries(du.d.means)) if (c[key] !== undefined) c[key] = mod360(c[key] + sidePoly(o, du));
   if (du && du.d.offsets) for (const [key, o] of Object.entries(du.d.offsets)) if (c[key] !== undefined && o[du.side]) c[key] = mod360(c[key] + o[du.side]);
@@ -290,7 +389,9 @@ function grahasAt(t, P) {
 let PATRA = null;
 /** The measured record (bija-patra.json). */
 function patra() {
-  if (!PATRA) PATRA = JSON.parse(fs.readFileSync(path.join(__dirname, 'bija-patra.json'), 'utf8'));
+  if (!PATRA) {
+    PATRA = attachBandha(JSON.parse(fs.readFileSync(path.join(__dirname, 'bija-patra.json'), 'utf8')));
+  }
   return PATRA;
 }
 /** The nine grahas at an ahargaṇa (civil days since Laṅkā midnight at the Kali start; BigInt, Rational or number). */
@@ -303,4 +404,4 @@ function bijaGrahas(ahargana) {
 
 module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, coreOf, grahasAt,
   dirghaOf, dirghaPhala, dirghaHR, dirghaB,
-  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360 };
+  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360, BANDHA, BANDHA_BODIES, BANDHA_EPOCH, attachBandha, bandhaFor, boundMeans, deriveBandha };

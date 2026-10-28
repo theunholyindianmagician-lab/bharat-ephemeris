@@ -4,8 +4,8 @@
  * =====================================
  * Pure Integer & Exact Rational Micro-to-Macro Astronomical & Chronometrical Architecture.
  *
- * Spanda Lattice: N = 328,050,000,000 (2^7 * 3^8 * 5^8)
- * Micro Time: 0.263 microseconds (Spanda) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
+ * Spanda Lattice: N = 1,640,250,000,000 (2^7 * 3^8 * 5^9)
+ * Micro Time: 0.0525 microseconds (Spanda) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
  *
  * Fully deterministic, zero floating-point drift, closed-form bounded physical harmonics.
  */
@@ -35,6 +35,7 @@ const purnankaBrahmandaEggGeometry = require('./purnanka-brahmanda-egg-geometry'
 const shastraPatha = require('./shastra-patha');
 const udayaBija = require('./udaya-bija');
 const bijaSamskara = require('./bija-samskara');
+const bandhaTantra = require('./purnanka-bandha-tantra');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -103,6 +104,8 @@ module.exports = {
   // the bīja tier (Vedic bīja-saṃskāra) and its frame (udaya-bīja: ε, ayanāṃśa, star-rotation; lagna; sunrise)
   bijaSamskara,
   udayaBija,
+  // the closed system of the text's integers: frame, motion, locks, pulse, Abhijit chain, ℤ/9, rings, axis (exact)
+  bandhaTantra,
 
   // 21. Sovereign Brahmāṇḍa Space Expansion & Superluminal Metric Engine (v > c)
   ...purnankaBrahmandaExpansion,

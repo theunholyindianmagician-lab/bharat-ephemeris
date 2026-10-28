@@ -234,11 +234,11 @@ function computeSiddhanticAhargana(kaliYearsElapsed, elapsedSolarMonths, elapsed
  * @param {number} ishtakalaPala  - सूर्योदय से बीते पल [0, 60)
  */
 function ishtakalaToSpandas(ishtakalaGhati = 27, ishtakalaPala = 17) {
-  // १ अहोरात्र = ६० घटी = ३२८,०५०,०००,००० स्पन्द
-  // १ घटी = ५,४६७,५००,००० स्पन्द
-  // १ पल = ९१,१२५,००० स्पन्द
-  const SPANDAS_PER_GHATI = 5467500000n;
-  const SPANDAS_PER_PALA  = 91125000n;
+  // १ अहोरात्र = ६० घटी = १,६४०,२५०,०००,००० स्पन्द (2⁷·3⁸·5⁹)
+  // १ घटी = २७,३३७,५००,००० स्पन्द
+  // १ पल = ४५५,६२५,००० स्पन्द
+  const SPANDAS_PER_GHATI = 27337500000n;
+  const SPANDAS_PER_PALA  = 455625000n;
 
   const g = BigInt(Math.floor(ishtakalaGhati));
   const p = BigInt(Math.floor(ishtakalaPala));

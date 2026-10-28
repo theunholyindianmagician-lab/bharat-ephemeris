@@ -144,7 +144,7 @@ function verifyBhriguPranaZodiacIdentity() {
   const pranasPerTurn = PRANA_PER_VINADI * VINADI_PER_NADI * NADI_PER_TURN;   // 21,600
   const zodiacTotalArcmin = 360n * 60n;                                          // 21,600 kalā
   const ratio = new Rational(zodiacTotalArcmin, pranasPerTurn);                   // 1/1
-  const spandasPerBreath = N_SPANDAS / pranasPerTurn;                             // 15,187,500 spandas of the turn
+  const spandasPerBreath = N_SPANDAS / pranasPerTurn;                             // 75,937,500 spandas of the turn
 
   return {
     pranasPerNakshatraAhoratra: Number(pranasPerTurn),

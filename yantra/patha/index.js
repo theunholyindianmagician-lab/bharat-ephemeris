@@ -18,6 +18,7 @@
  *   ss-grahana.js        SS 4-6   lunar and solar eclipses with the text's lambana / nati (5.1-5.17), valana (4.24-4.25)
  *   ss-parilekha.js      SS 6     the eclipse drawing (parilekha)
  *   ss-drishya.js        SS 9-10  heliacal rising and setting, the Moon's horns (śṛṅgonnati)
+ *   ss-chakra.js         SS 1-2,4,7 the cycles of the yutis and the pāta-gates (eclipses, transits), from the integers [discovery 2026-10-28]
  *   ss-ahargana.js       SS 1     ahargaṇa from the verse rule (1.48-1.53), SS 12.78-12.79
  *   ss-kalpa.js          SS 1     cosmic time, kalpa, sṛṣṭi, the Kali day-count (1.11-1.24, 1.45-1.47)
  *   dhruva.js            SS 12-13 the celestial pole and the sphere (12.72-12.73, 13.4), obliquity 1397/3438
@@ -39,6 +40,7 @@ const SSChaya = require('./ss-chaya.js');
 const SSGrahana = require('./ss-grahana.js');
 const SSParilekha = require('./ss-parilekha.js');
 const SSDrishya = require('./ss-drishya.js');
+const SSChakra = require('./ss-chakra.js');
 const SSAhargana = require('./ss-ahargana.js');
 const SSKalpa = require('./ss-kalpa.js');
 const Dhruva = require('./dhruva.js');
@@ -85,6 +87,7 @@ module.exports = Object.freeze({
   SSGrahana,
   SSParilekha,
   SSDrishya,
+  SSChakra,
   SSAhargana,
   SSKalpa,
   Dhruva,

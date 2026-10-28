@@ -105,9 +105,10 @@ run('8. two independent implementations of the text agree (Sun/Moon ≤ 6″; pl
   }
 });
 
-run('9. the traditional reading of 2.44 (half-manda on the mean) is the default; the other reading is selectable', () => {
+run('9. the formulary\'s reading of 2.44 (half-manda on the place, λ2 = λ1 ∓ ½Δλm(λ1)) is the default; Raṅganātha\'s (on the mean) is selectable', () => {
   const a = E.computeSpashtaGrahaSS('mars', D).spashtaDeg;
-  const b = E.computeSpashtaGrahaSS('mars', D, { halfMandaOn: 'place' }).spashtaDeg;
+  assert.strictEqual(a, E.computeSpashtaGrahaSS('mars', D, { halfMandaOn: 'place' }).spashtaDeg, 'the default is the place');
+  const b = E.computeSpashtaGrahaSS('mars', D, { halfMandaOn: 'mean' }).spashtaDeg;
   assert(Math.abs(a - b) > 0.5 && Math.abs(a - b) < 3, 'the two readings differ by a degree or two for Mars at this date');
 });
 
@@ -135,7 +136,7 @@ run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — t
   assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  const UB = require('./udaya-bija'), t = 1872865 + 149171625000 / 328050000000, L = UB.lagna(t, 23.1765, 75.7885);
+  const UB = require('./udaya-bija'), t = 1872865 + 745858125000 / 1640250000000, L = UB.lagna(t, 23.1765, 75.7885);
   assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
   assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);

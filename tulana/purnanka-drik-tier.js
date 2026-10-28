@@ -13,7 +13,7 @@
  *
  * Original description follows.
  * Implements a dṛk (observational) level with parity against the sibling joint measurement tier
- * on the discrete Spanda Lattice (N = 328,050,000,000 spandas per turn):
+ * on the discrete Spanda Lattice (N = 1,640,250,000,000 spandas per turn):
  *
  * 1. Chronometric Anchor:
  *    - Canonical Lanka Midnight Kali Epoch: JD 588,465.2894763889 (Ahargaṇa = 0)
@@ -56,7 +56,7 @@
  *    - Lunar latitude with 7 secondary harmonics + moonLatTerms (66 terms)
  *
  * 6. Discrete Spanda Lattice Output:
- *    - Exact discrete BigInt spandas (0 <= spandas < 328,050,000,000n)
+ *    - Exact discrete BigInt spandas (0 <= spandas < 1,640,250,000,000n)
  *    - Exact BigInt Rational representation Q(spandas, N_SPANDAS).mul(360n)
  *    - Standard degrees, signs (rāśi), nakṣatras, and pādas
  *    - Non-divergent deep-time stability across ±50,000 years via circular Kāla-Chakra frequencies
@@ -109,7 +109,7 @@ const YUGA_CIVIL_DAYS = 1577917828n;
 const Q_NUM = 1811n;
 const Q_DEN = 4n;
 const BIJA_SPAN_CENTURIES = 20;
-const SPANDAS_PER_DEG = SPANDAS_PER_ARCMIN * 60n; // Exactly 911,250,000n spandas per degree
+const SPANDAS_PER_DEG = SPANDAS_PER_ARCMIN * 60n; // Exactly 4,556,250,000n spandas per degree
 
 const BHAGANAS = Object.freeze({
   sun: 4320000n,

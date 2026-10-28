@@ -6,10 +6,12 @@
  * they are discrete, harmonic integer partitions of the star-wheel's revolution (bhacakra).
  *
  * 1 Star-Wheel Turn (नाक्षत्र अहोरात्र) = 360° = 21,600' = 1,296,000"
- * On the Spanda Lattice: N = 328,050,000,000 Spandas (2^7 * 3^8 * 5^8).
+ * On the Spanda Lattice: N = 1,640,250,000,000 Spandas (2^7 * 3^8 * 5^9) — the owner's final N (2026-10-28; until then
+ * 2^7 * 3^8 * 5^8, a fifth of it). The Bhāgavata 3.11 ladder is whole on it: paramāṇu 500, aṇu 1,000, trasareṇu 3,000,
+ * truṭi 9,000 … ghaṭikā 27,337,500,000; 1" = 1,265,625.
  *
- * 1 Spanda ≈ 0.263 microseconds of time
- * 1 Arc-Spanda ≈ 3.951 micro-arcseconds of space
+ * 1 Spanda ≈ 0.0525 microseconds of time
+ * 1 Arc-Spanda ≈ 0.790 micro-arcseconds of space
  *
  * Every celestial calculation is represented as an exact rational [numerator, denominator]
  * evaluated with BigInt arithmetic with zero floating-point rounding error.
@@ -156,24 +158,24 @@ class Rational {
 const Q = (n, d = 1n) => new Rational(n, d);
 
 // ── Spanda Lattice Fundamental Constants ────────────────────────────────────
-// Total Spandas in one star-wheel revolution (2^7 * 3^8 * 5^8 = 328,050,000,000)
-const SPANDAS_PER_TURN = 328050000000n;
+// Total Spandas in one star-wheel revolution (2^7 * 3^8 * 5^9 = 1,640,250,000,000)
+const SPANDAS_PER_TURN = 1640250000000n;
 const N_SPANDAS = SPANDAS_PER_TURN;
 
 // Micro-time on the Spanda Lattice
-const SPANDAS_PER_ARCMIN = N_SPANDAS / 21600n;            // 15,187,500 spandas = 1'
-const SPANDAS_PER_ARCSEC = SPANDAS_PER_ARCMIN / 60n;        // 253,125 spandas = 1"
-const SPANDAS_PER_PRANA  = SPANDAS_PER_ARCMIN;             // 15,187,500 spandas = 1 breath (4.0s)
-const SPANDAS_PER_PALA   = SPANDAS_PER_PRANA * 6n;         // 91,125,000 spandas = 1 vināḍī (24s)
-const SPANDAS_PER_GHATI  = SPANDAS_PER_PALA * 60n;         // 5,467,500,000 spandas = 1 nāḍī (24min)
-const SPANDAS_PER_DAY    = SPANDAS_PER_GHATI * 60n;        // 328,050,000,000 spandas = 1 day (24h)
+const SPANDAS_PER_ARCMIN = N_SPANDAS / 21600n;            // 75,937,500 spandas = 1'
+const SPANDAS_PER_ARCSEC = SPANDAS_PER_ARCMIN / 60n;        // 1,265,625 spandas = 1"
+const SPANDAS_PER_PRANA  = SPANDAS_PER_ARCMIN;             // 75,937,500 spandas = 1 breath (4.0s)
+const SPANDAS_PER_PALA   = SPANDAS_PER_PRANA * 6n;         // 455,625,000 spandas = 1 vināḍī (24s)
+const SPANDAS_PER_GHATI  = SPANDAS_PER_PALA * 60n;         // 27,337,500,000 spandas = 1 nāḍī (24min)
+const SPANDAS_PER_DAY    = SPANDAS_PER_GHATI * 60n;        // 1,640,250,000,000 spandas = 1 day (24h)
 
 // Panchanga Partition Constants (Exact Divisors of N)
-const SPANDAS_PER_TITHI    = N_SPANDAS / 30n;              // 10,935,000,000 spandas (2 ghaṭīs of turn)
-const SPANDAS_PER_KARANA   = N_SPANDAS / 60n;              // 5,467,500,000 spandas (1 ghaṭī of turn)
-const SPANDAS_PER_NAKSHATRA= N_SPANDAS / 27n;              // 12,150,000,000 spandas (13°20')
-const SPANDAS_PER_PADA     = N_SPANDAS / 108n;             // 3,037,500,000 spandas (200 prāṇas, 3°20')
-const SPANDAS_PER_RASHI    = N_SPANDAS / 12n;              // 27,337,500,000 spandas (30°)
+const SPANDAS_PER_TITHI    = N_SPANDAS / 30n;              // 54,675,000,000 spandas (2 ghaṭīs of turn)
+const SPANDAS_PER_KARANA   = N_SPANDAS / 60n;              // 27,337,500,000 spandas (1 ghaṭī of turn)
+const SPANDAS_PER_NAKSHATRA= N_SPANDAS / 27n;              // 60,750,000,000 spandas (13°20')
+const SPANDAS_PER_PADA     = N_SPANDAS / 108n;             // 15,187,500,000 spandas (200 prāṇas, 3°20')
+const SPANDAS_PER_RASHI    = N_SPANDAS / 12n;              // 136,687,500,000 spandas (30°)
 
 // Mahāyuga Fundamental Integers (SS 1.29–37)
 const YUGA_CIVIL_DAYS      = 1577917828n;                  // सावन दिन in 1 Mahāyuga

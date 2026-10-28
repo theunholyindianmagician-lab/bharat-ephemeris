@@ -355,7 +355,7 @@ function evaluateCosmicConstantsTrinity() {
  */
 const AUDIT_108_CATALOG = Object.freeze([
   // ── Āvaraṇa 1: Trailokya Mohana (Ground & Chronometry, Nodes 1–12) ─────────
-  { id: 1, avarana: 1, name: 'Spanda Micro-Tick Invariant', formula: 'N = 328,050,000,000 = 2^7 · 3^8 · 5^8', domain: 'Chronometry' },
+  { id: 1, avarana: 1, name: 'Spanda Micro-Tick Invariant', formula: 'N = 1,640,250,000,000 = 2^7 · 3^8 · 5^9', domain: 'Chronometry' },
   { id: 2, avarana: 1, name: 'Micro-Time Hierarchy', formula: '1 Truti (1/33750 s) to Ahorātra (86,400 s)', domain: 'Chronometry' },
   { id: 3, avarana: 1, name: 'Kalpa Macro-Duration', formula: '1 Kalpa = 1,000 Mahāyugas = 4,320,000,000 Solar Years', domain: 'Chronometry' },
   { id: 4, avarana: 1, name: 'Mahāyuga Integer Days', formula: '1 Mahāyuga = 1,577,917,828 Civil Days', domain: 'Chronometry' },

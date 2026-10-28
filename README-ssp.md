@@ -8,9 +8,9 @@ An exact integer and rational arithmetic astronomical engine bridging ancient ch
 ## 🌟 Core Architecture & Principles
 
 1. **Pure Integer & Exact Rational Arithmetic (`Rational` BigInt / $\mathbb{Q}$)**
-   - Space and time are represented not as lossy IEEE-754 floating-point approximations, but on the **Spanda Lattice** ($N = 328,050,000,000 = 2^7 \cdot 3^8 \cdot 5^8$).
-   - $1\text{ Spanda} \approx 0.263\ \mu\text{s}$ of time.
-   - $1\text{ Arc-Spanda} \approx 3.951\ \mu\text{as}$ of celestial angle.
+   - Space and time are represented not as lossy IEEE-754 floating-point approximations, but on the **Spanda Lattice** ($N = 1,640,250,000,000 = 2^7 \cdot 3^8 \cdot 5^9$).
+   - $1\text{ Spanda} \approx 0.0525\ \mu\text{s}$ of time.
+   - $1\text{ Arc-Spanda} \approx 0.790\ \mu\text{as}$ of celestial angle.
    - Zero rounding drift over millions of years.
 
 2. **Kāla-Chakra (Cosmic Chronometry)**

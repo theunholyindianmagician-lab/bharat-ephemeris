@@ -3,7 +3,7 @@
  * test-purnanka-drik-suite.js — Sovereign Verification Suite for Pūrṇāṅka Dṛk Tier
  *
  * RIGOROUS 100% PRECISION AUDIT:
- * 1. Spanda Lattice BigInt Arithmetic & Normalization (N = 328,050,000,000 spandas).
+ * 1. Spanda Lattice BigInt Arithmetic & Normalization (N = 1,640,250,000,000 spandas).
  * 2. Lanka Midnight Chronometry (JD 588,465.2895), Reversibility & Parabolic ΔT.
  * 3. 2026 Holdout Verification (-30, -7, 0, +7, +30 days): Strict < 2.0" Arcsecond Error!
  * 4. Full-Year 2026 Monthly Holdout Sweep (12 Months): Strict Arcsecond Error vs Drik.
@@ -100,8 +100,8 @@ runTest('Spanda Lattice BigInt Coordinates & Integer Normalization', () => {
     const rationalDeg = coord.rational.toNumber();
     assert(Math.abs(rationalDeg - coord.degrees) < 1e-6, `${b} rational representation differs from float degrees: ${Math.abs(rationalDeg - coord.degrees)}`);
 
-    // Verify exact Spanda lattice conversion relation: spandas = floor(degrees * 911250000)
-    const expectedSpandas = BigInt(Math.floor(coord.degrees * 911250000));
+    // Verify exact Spanda lattice conversion relation: spandas = floor(degrees * N/360), N/360 = 4,556,250,000
+    const expectedSpandas = BigInt(Math.floor(coord.degrees * 4556250000));
     const spandaDiff = coord.spandas > expectedSpandas ? coord.spandas - expectedSpandas : expectedSpandas - coord.spandas;
     assert(spandaDiff <= 1n, `${b} spanda integer mapping deviates by more than 1 spanda`);
   }

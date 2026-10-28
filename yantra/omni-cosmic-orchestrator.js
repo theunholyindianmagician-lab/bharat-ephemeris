@@ -96,14 +96,14 @@ function computeTrueGrahas(aharganaQ, tier = 'bija') {
 
   function formatGraha(g, sanskritKey) {
     const arcminQ = g.spashta || Q(0n, 1n);
-    const spandasQ = arcminQ.mul(Q(15187500n, 1n));
+    const spandasQ = arcminQ.mul(Q(75937500n, 1n));
     let spandas = spandasQ.round();
     spandas = ((spandas % N_SPANDAS) + N_SPANDAS) % N_SPANDAS;
 
     const digitalRoot = Number(spandas % 9n === 0n ? 9n : spandas % 9n);
-    const pisanoSector = Number(spandas / 13668750000n); // N / 24
-    const aditiIndex = Number(spandas / 1012500000n);   // N / 324
-    const ditiIndex = Number(spandas / 506250000n);     // N / 648
+    const pisanoSector = Number(spandas / (N_SPANDAS / 24n)); // N / 24
+    const aditiIndex = Number(spandas / (N_SPANDAS / 324n));   // N / 324
+    const ditiIndex = Number(spandas / (N_SPANDAS / 648n));     // N / 648
 
     // The owner's egg-orbit geometry (PROVENANCE §3) is computed apart from the served graha — see report.brahmandaEggGeometry.
     const mandoccaArcmin = g.mandocca ? g.mandocca.toNumber() : 0;
@@ -171,12 +171,12 @@ function computeTrueGrahas(aharganaQ, tier = 'bija') {
  *
  * @param {Object} params
  * @param {number} params.ahargana - Days from Kali epoch (e.g. 1872865)
- * @param {number|BigInt} params.subDaySpanda - Intra-day tick [0, 328050000000)
+ * @param {number|BigInt} params.subDaySpanda - Intra-day tick [0, 1640250000000)
  * @param {Object} [params.natalChart] - Optional natal reference for transits and daśās
  */
 function evaluateOmniCosmicSystem(params = {}) {
   const ahargana = params.ahargana !== undefined ? params.ahargana : 1872865;
-  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : 149171625000n;
+  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : 745858125000n;
 
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
@@ -221,7 +221,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 2. Compute All 24 Classical Vargas for each Graha on Pure Spanda Lattice
   const vargasByGraha = {};
   for (const [grahaName, p] of Object.entries(planets)) {
-    const arcmin = p.arcminQ || Q(p.spandas, 15187500n);
+    const arcmin = p.arcminQ || Q(p.spandas, 75937500n);
     vargasByGraha[grahaName] = {
       spandas: p.spandas,
       trueLongitudeDeg: p.trueLongitudeDeg,
@@ -231,7 +231,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   }
 
   // 3. Daśā Calculations (Moon's exact position on Spanda Lattice)
-  const moonArcmin = planets.Moon.arcminQ || Q(planets.Moon.spandas, 15187500n);
+  const moonArcmin = planets.Moon.arcminQ || Q(planets.Moon.spandas, 75937500n);
   const vimsottariBalance = computeDashaBalanceAtBirth(moonArcmin);
 
   // Elapsed time (say age 32.5 years or user-defined)
@@ -245,12 +245,12 @@ function evaluateOmniCosmicSystem(params = {}) {
   const userAge = params.age !== undefined ? params.age : 33;
   const bcp = computeBhriguChakraProgression(userAge, lagnaSign);   // the second argument is the lagna rāśi
 
-  const rahuArcmin = planets.Rahu.arcminQ || Q(planets.Rahu.spandas, 15187500n);
+  const rahuArcmin = planets.Rahu.arcminQ || Q(planets.Rahu.spandas, 75937500n);
   const bhriguBindu = computeBhriguBindu(moonArcmin, rahuArcmin);
 
   // 5. Parāśara Special Lagnas & Upagrahas
   // BPHS 5: the special lagnas count from the Sun AT SUNRISE (udaya-kālika ravi); the engine's API takes hours = ghaṭī × 2/5
-  const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, 15187500n);
+  const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, 75937500n);
   const sunriseSunArcmin = sunriseSunDeg !== null ? Q(BigInt(Math.round(sunriseSunDeg * 60 * 1e9)), 1000000000n)          // the bīja Sun at the day's sunrise
     : sunArcmin.sub(Q(BigInt(Math.round(planets.Sun.dailyMotionArcmin * istakalaGhati / 60 * 1000000)), 1000000n)).mod(21600n);
   const istakalaHoursQ = Q(BigInt(Math.round(istakalaGhati * 1000000)), 1000000n).mul(2n).div(5n);

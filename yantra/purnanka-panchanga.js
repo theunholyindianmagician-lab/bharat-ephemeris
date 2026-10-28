@@ -10,7 +10,7 @@
  * 5. Karaṇa (करण) — Half-tithi phase (λ_Moon - λ_Sun) / 6°
  *
  * All transition boundaries are solved down to the individual Spanda (0.26 μs)
- * using pure integer bisection over the N = 328,050,000,000 lattice.
+ * using pure integer bisection over the N = 1,640,250,000,000 lattice.
  */
 
 const {
@@ -140,13 +140,25 @@ const tierOf = (opts) => (opts && opts.tier === 'patha' ? 'patha' : 'bija');
  * Computes the complete 5 limbs of the Pañcāṅga for a given Ahargaṇa and Spanda offset.
  * @param {bigint|number} ahargana - Days from epoch (Kaliyuga start = 0)
  * @param {bigint|number} spandaOffset - Intra-day tick [0, N_SPANDAS)
- * @param {Object} [opts] - { tier: 'bija' (default: the bīja Sun and Moon; vāra from the place's sunrise, udayād udayaṃ vāraḥ)
+ * @param {Object} [opts] - { tier: 'bandha' (the closed system: purnanka-bandha-tantra.js) | 'bija' (default: the bīja Sun and Moon; vāra from the place's sunrise, udayād udayaṃ vāraḥ)
  *                            | 'patha' (the text's Sun and Moon; vāra from the Laṅkā-midnight ahargaṇa), latitudeDeg, longitudeDeg
  *                            (default Ujjayinī), sunriseConvention ('text' | 'refracted') }
  */
 function computePurnankaPanchanga(ahargana, spandaOffset = 0n, opts = {}) {
   ahargana = BigInt(ahargana);
   spandaOffset = BigInt(spandaOffset);
+  if (opts.tier === 'loka') {                       // the text's locks alone, top-down, on the day lattice N (purnanka-bandha-tantra.js §13)
+    const BT = require('./purnanka-bandha-tantra');
+    const place = { lat: opts.latitudeDeg !== undefined ? Q(BigInt(Math.round(opts.latitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lat,
+      lon: opts.longitudeDeg !== undefined ? Q(BigInt(Math.round(opts.longitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lon };
+    return BT.lokaPanchanga(new Rational(ahargana, 1n).add(new Rational(spandaOffset, N_SPANDAS)), place);
+  }
+  if (opts.tier === 'bandha') {                     // the closed system (purnanka-bandha-tantra.js): locks on rings, ends by bisection
+    const BT = require('./purnanka-bandha-tantra');
+    const place = { lat: opts.latitudeDeg !== undefined ? Q(BigInt(Math.round(opts.latitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lat,
+      lon: opts.longitudeDeg !== undefined ? Q(BigInt(Math.round(opts.longitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lon };
+    return BT.bandhaPanchanga(new Rational(ahargana, 1n).add(new Rational(spandaOffset, N_SPANDAS)), place);
+  }
   const tier = tierOf(opts);
 
   // Exact rational day: Ahargaṇa + spandaOffset / N_SPANDAS

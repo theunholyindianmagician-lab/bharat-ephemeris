@@ -64,7 +64,7 @@ const aharganaFromSunrise = jdUjjain - KALI_EPOCH_SUNRISE_JD;
 const aharganaCivilDays = Math.floor(aharganaFromSunrise); // 1,872,865 civil days
 const intraDayFraction = aharganaFromSunrise - aharganaCivilDays;
 
-// Intra-day time on Spanda Lattice: N = 328,050,000,000
+// Intra-day time on Spanda Lattice: N = 1,640,250,000,000
 const spandaTick = BigInt(Math.round(intraDayFraction * Number(engine.N_SPANDAS)));
 
 // ── 4. Sūrya-Siddhānta Sunrise & Iṣṭakāla at Ujjain ─────────────────────────

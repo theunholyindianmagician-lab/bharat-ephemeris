@@ -68,7 +68,7 @@ run('7. the kāla-bīja moves civil days onto uniform ones: measured seconds, he
 
 run('8. the orchestrator serves the bīja tier by default; tier \'patha\' gives the text alone, side by side', () => {
   const b = O.evaluateOmniCosmicSystem({ ahargana: 1872865 }), p = O.evaluateOmniCosmicSystem({ ahargana: 1872865, tier: 'patha' });
-  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(Q(149171625000n, 328050000000n)));
+  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(Q(745858125000n, 1640250000000n)));
   assert.strictEqual(all.tier, 'bija');
   assert(Math.abs(b.planets.Sun.trueLongitudeDeg - all.sun.spashtaDeg) < 1e-3);
   assert(Math.abs(p.planets.Sun.trueLongitudeDeg - all.sun.pathaSpashtaDeg) < 1e-3);
@@ -125,5 +125,47 @@ run('12. the star-planets\' phala terms are of physical size — none above 1° 
   assert(Math.abs(P.bahya.Ar[1] - 360 / (84.0 * 365.25)) < 0.0003 && Math.abs(P.bahya.Va[1] - 360 / (164.8 * 365.25)) < 0.0003, `bahya means ${P.bahya.Ar[1]}, ${P.bahya.Va[1]} °/day`);
 });
 
+run('13. बन्ध: inside 1850–2150 the Sun–Moon means are whole counts of a para (epoch 1 January 2024), derived exactly by the engine from the record itself: the witness (candra-bandha.json) agrees to the last digit, the text\'s identities hold, the means equal the slot means, outside nothing changes, and a new seal is bound too', () => {
+  const crypto = require('crypto'), REC = BM.patra(), P = REC.params, bd = BM.bandhaFor(P), w = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
+  assert(bd, 'the sealed record is bound');
+  assert.strictEqual(w.boundTo.paramsSha256, REC.sha256, 'the witness is the sealed record\'s (a seal script rewrites it: scripts/bandha/build-candra-bandha.js)');
+  const z = bd.derived, S = String;
+  assert.strictEqual(S(z.days), w.days); for (const k of BM.BANDHA_BODIES) { assert.strictEqual(S(z.counts[k]), w.counts[k], k); assert.strictEqual(S(z.dhruva[k]), S(w.dhruva[k]), k); assert.strictEqual(S(z.vrddhi[k]), S(w.vrddhi[k]), k); }
+  const c = z.counts, days = z.days, L = c.moon - c.sun, id = Object.fromEntries(Object.entries(w.identities).map(([k, v]) => [k, BigInt(v)]));
+  assert.strictEqual(days, 1577917828n * BigInt(w.paraMahayugas), 'the para\'s civil days are the text\'s (SS 1.37)');
+  assert.strictEqual(id['starDays (1.34)'], days + c.sun);
+  assert.strictEqual(id.lunations, L);
+  assert.strictEqual(id['adhika (1.38)'], L - 12n * c.sun);
+  assert.strictEqual(id['kshaya (1.39)'], 30n * L - days);
+  assert.strictEqual(id.draconic, c.moon - c.rahu);
+  assert.strictEqual(id.anomalistic, c.moon - c.moonApogee);
+  assert.strictEqual(id.eclipseYears, c.sun - c.rahu);
+  assert.strictEqual(id.anomalisticYears, c.sun - c.sunApogee);
+  const g = (x, y) => (y === 0n ? x : g(y, x % y)), k = g(days, L);
+  assert.strictEqual(w.month.synodic, `${days / k}/${L / k}`, 'the synodic month is days/(R☾ − R☉)');
+  assert.strictEqual(BM.kalaBija(w.epoch.civilAhargana, P.kala), w.epoch.kalaSeconds, 'kāla at the epoch');
+  assert.strictEqual(w.epoch.kalaSlopeSecondsPerDay, 0, 'the kāla is flat at the epoch: the civil day is the uniform day');
+  const meansGap = (Pb) => { const P1 = { ...Pb }; delete P1[BM.BANDHA]; let worst = 0;
+    for (let t = BM.BIJA_MADHYA - BM.WINDOW_T * 36525 + 0.5; t < BM.BIJA_MADHYA + BM.WINDOW_T * 36525; t += 29.7) {
+      const a = BM.correctedMeans(t, Pb).c, s = BM.correctedMeans(t, P1).c;
+      for (const x of BM.BANDHA_BODIES) worst = Math.max(worst, Math.abs(BM.wrap(a[x] - s[x])) * 3600);
+    }
+    return worst; };
+  const gap = meansGap(P);
+  assert(gap < 5e-5, `bound means ${(gap * 1e6).toFixed(1)} µas from the slot means`);
+  const P1 = { ...P }; delete P1[BM.BANDHA];
+  for (const t of [BM.BIJA_MADHYA - 9 * 36525, BM.BIJA_MADHYA - 1.6 * 36525, BM.BIJA_MADHYA + 1.6 * 36525, BM.BIJA_MADHYA + 9 * 36525]) {
+    const a = BM.grahasAt(t, P), s = BM.grahasAt(t, P1); for (const k of Object.keys(a)) assert(a[k].lam === s[k].lam && a[k].beta === s[k].beta, `${k} changed outside the window`);
+  }
+  const Pm = { ...P, moon: { ...P.moon, mean: P.moon.mean.slice() } }; Pm.moon.mean[1] += 1e-6;
+  assert.strictEqual(BM.bandhaFor(Pm), null, 'a slot moved in place is no longer this bandha\'s');
+  // a new seal: the Moon's bīja rate and the Sun's dhruva moved — the engine binds it from its own slots, no witness needed
+  const P2 = JSON.parse(JSON.stringify(P)); P2.moon.mean[1] += 1e-4; P2.sun.mean[0] += 1e-3;
+  const R2 = BM.attachBandha({ params: P2, sha256: crypto.createHash('sha256').update(JSON.stringify(P2)).digest('hex') }), z2 = BM.bandhaFor(R2.params).derived;
+  assert(z2.counts.moon !== c.moon && z2.dhruva.sun !== z.dhruva.sun, 'the new seal has its own counts');
+  const gap2 = meansGap(R2.params);
+  assert(gap2 < 5e-5, `a new seal: bound means ${(gap2 * 1e6).toFixed(1)} µas from its slot means`);
+});
+
 console.log('\n  holdout (60 instants, ″):', fx.keys.map((k) => `${k} ${rms(errs[k].lon).toFixed(2)}/${errs[k].lat.length ? rms(errs[k].lat).toFixed(2) : '–'}`).join('  '));
-console.log(`  ${passed}/12 bīja gates pass.\n`);
+console.log(`  ${passed}/13 bīja gates pass.\n`);

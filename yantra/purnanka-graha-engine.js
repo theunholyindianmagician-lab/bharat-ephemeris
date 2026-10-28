@@ -191,12 +191,13 @@ function mandaphalaArcmin(grahaKey, meanArcminQ, mandoccaArcminQ) {
   const epDiff = ep.mandaEven.sub(ep.mandaOdd);
   const currentEp = ep.mandaEven.sub(epDiff.mul(sinBhuja).div(R_SINE));
 
-  // Mandaphala = (sin(bhuja) * currentEp / 360°)
-  // In arcminutes: (sin(bhuja) * currentEp * 60 / 21600') = sin(bhuja) * currentEp / 360
-  const mandaEquation = sinBhuja.mul(currentEp).div(360n);
+  // Bhujaphala = sin(bhuja) * currentEp / 360 (arcminutes on R); SS 2.39: the manda equation is its ARC (cāpa), by the table
+  const bhujaphala = sinBhuja.mul(currentEp).div(360n);
+  const mandaEquation = ssArcSineRational(bhujaphala);
 
   return {
     equation: mandaEquation,
+    bhujaphala,
     sign, // 1n (add) or -1n (subtract)
     appliedArcmin: mandaEquation.mul(sign),
   };
@@ -437,15 +438,15 @@ function computeRawSpashtaLongitude(grahaKey, aharganaQ, options = {}) {
 
   // SS 2.43–2.44, the four operations (catvāri karmāṇi):
   //   1. half the śīghra equation (from the mean) on the mean planet               → p1
-  //   2. half the manda equation (from p1) — on the MEAN planet (madhye … tathā; the traditional reading, Raṅganātha) → p2
-  //      [reading 'place': on p1 itself — "tathā" read as "likewise on the result"; options.halfMandaOn = 'place']
+  //   2. half the manda equation (from p1) — on p1 itself ("tathā": likewise, on that place; the owner's formulary,
+  //      2026-10-27: λ2 = λ1 ∓ ½Δλm(λ1)) → p2   [reading 'mean': on the MEAN planet, Raṅganātha; options.halfMandaOn = 'mean']
   //   3. the whole manda equation (from p2) on the mean planet (madhyagrahe)        → mandaspaṣṭa
   //   4. the whole śīghra equation (from the mandaspaṣṭa) on it                     → spaṣṭa
   const sf1 = sighraphalaArcmin(grahaKey, meanGraha, sighrocca);
   const p1 = meanGraha.add(sf1.appliedArcmin.div(2n)).mod(21600n);
 
   const mf1 = mandaphalaArcmin(grahaKey, p1, mandocca);
-  const halfMandaBase = (options.halfMandaOn === 'place') ? p1 : meanGraha;
+  const halfMandaBase = (options.halfMandaOn === 'mean') ? meanGraha : p1;
   const p2 = halfMandaBase.add(mf1.appliedArcmin.div(2n)).mod(21600n);
 
   const mf2 = mandaphalaArcmin(grahaKey, p2, mandocca);
@@ -662,8 +663,8 @@ function computeKarnaSS(grahaKey, aharganaQ) {
  * For Rāhu & Ketu: Westward nodal regression.
  * For Mars, Mercury, Jupiter, Venus, Saturn (Tārāgrahas):
  *   Step 1: 1/2 Śīghraphala applied to Mean Graha
- *   Step 2: 1/2 Mandaphala (from step 1) applied to Mean Graha — the traditional reading of 2.44 "madhye … tathā"
- *           (options.halfMandaOn = 'place' applies it to the step-1 place instead: the other reading)
+ *   Step 2: 1/2 Mandaphala (from step 1) applied to the step-1 place — 2.44 "tathā", the owner's formulary (2026-10-27)
+ *           (options.halfMandaOn = 'mean' applies it to the Mean Graha instead: Raṅganātha's reading)
  *   Step 3: Full Mandaphala applied to Mean Graha -> Mandaspaṣṭa
  *   Step 4: Full Śīghraphala applied to Mandaspaṣṭa -> Spaṣṭa Graha
  *
@@ -986,11 +987,13 @@ function computeAllSpashtaGrahasSS(aharganaQ, options = {}) {
  * mean, mandocca, śīghrocca, the karṇa and the yojana distance stay the text's — and the observed place is carried to the sky by
  * the measured bīja: spashta (longitude), vikṣepa, daily motion and its change, vakra, rāśi/nakṣatra/pāda, asta. Each graha
  * also carries `pathaSpashtaDeg`, the text's own place, so the two are always seen side by side. options.tier === 'patha' →
- * the text alone (computeAllSpashtaGrahasSS).
+ * the text alone (computeAllSpashtaGrahasSS); options.tier === 'bandha' → the closed system (purnanka-bandha-tantra.js).
  */
 let BIJA = null;
 function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
   if (options.tier === 'patha') return computeAllSpashtaGrahasSS(aharganaQ, options);
+  if (options.tier === 'bandha') return require('./purnanka-bandha-tantra').bandhaGrahas(aharganaQ);
+  if (options.tier === 'loka') return require('./purnanka-bandha-tantra').lokaGrahas(aharganaQ);
   if (!BIJA) BIJA = require('./bija-samskara');
   const text = computeAllSpashtaGrahasSS(aharganaQ, options);
   const t = Rational.from(aharganaQ).toNumber();

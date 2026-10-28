@@ -59,3 +59,4 @@ const body = JSON.stringify(rec, null, 0);
 rec.sha256 = crypto.createHash('sha256').update(JSON.stringify(P)).digest('hex');
 fs.writeFileSync(SSP + 'bija-patra.json', JSON.stringify(rec));
 console.log('sealed', SSP + 'bija-patra.json', (body.length / 1024).toFixed(0) + ' KiB', 'params sha256', rec.sha256.slice(0, 16));
+require(SSP + 'scripts/bandha/build-candra-bandha.js').build();   // the bandha's witness follows every seal
