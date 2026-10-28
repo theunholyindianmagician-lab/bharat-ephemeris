@@ -154,18 +154,18 @@ runTest('Temple Vāstu Geometry & Kepler 3rd Law Slope = 1.5', () => {
 // ── Test 7: Discrete Spanda Pañcāṅga & Bisection Root-Finder ────────────────
 runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
   // Epoch test (Ahargaṇa 0) — the text's own pañcāṅga
-  const pan0 = engine.computePurnankaPanchanga(0n, 0n, { tier: 'patha' });
+  const pan0 = engine.computePurnankaPanchanga(0n, 0n, { tier: 'patha', patha: 'shuddha' });
   assert.strictEqual(pan0.vara.name, 'Śukravāra'); // Kaliyuga epoch is Friday
   assert.strictEqual(pan0.nakshatra.name, 'Aśvinī');
   assert.strictEqual(pan0.nakshatra.pada, 2); // Moon at 5.04° (pada 2) due to 90° apogee manda equation
   assert.strictEqual(pan0.tithi.paksha, 'Śukla Pakṣa');
 
   // Spanda-exact bisection on Day 1 (Tithi 2 to 3 transition)
-  const anta = engine.findTithiAntaSpanda(1n, 2, { tier: 'patha' });
+  const anta = engine.findTithiAntaSpanda(1n, 2, { tier: 'patha', patha: 'shuddha' });
   assert(anta > 0n && anta < engine.N_SPANDAS);
   // Verify that evaluated at (anta - 1000n), tithi is 2, and at (anta + 1000n), tithi has transitioned to 3
-  const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n, { tier: 'patha' });
-  const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n, { tier: 'patha' });
+  const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n, { tier: 'patha', patha: 'shuddha' });
+  const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n, { tier: 'patha', patha: 'shuddha' });
   assert.strictEqual(panBefore.tithi.index, 2);
   assert.strictEqual(panAfter.tithi.index, 3);
 

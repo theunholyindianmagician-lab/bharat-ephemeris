@@ -128,8 +128,12 @@ let BM_ = null, UB_ = null;
 const BM = () => (BM_ || (BM_ = require('./bija-samskara')));
 const UB = () => (UB_ || (UB_ = require('./udaya-bija')));
 const arcminQ = (deg) => { let a = ((deg % 360) + 360) % 360; return Q(BigInt(Math.round(a * 60 * 1e9)), 1000000000n); };
-function sunMoonArcmin(aharganaQ, tier) {
-  if (tier === 'patha') return { lSun: trueSunLongitudeArcmin(aharganaQ), lMoon: trueMoonLongitudeArcmin(aharganaQ) };
+function sunMoonArcmin(aharganaQ, tier, opts) {
+  if (tier === 'patha') {
+    if (opts && opts.patha === 'shuddha') return { lSun: trueSunLongitudeArcmin(aharganaQ), lMoon: trueMoonLongitudeArcmin(aharganaQ) };
+    const GE = require('./purnanka-graha-engine'), o = GE.pathaOptions(opts);        // the text's formulas on its re-measured, bound numbers
+    return { lSun: GE.computeRawSpashtaLongitude('sun', aharganaQ, o), lMoon: GE.computeRawSpashtaLongitude('moon', aharganaQ, o) };
+  }
   const g = BM().bijaGrahas(aharganaQ.toNumber()).grahas;
   return { lSun: arcminQ(g.sun.lam), lMoon: arcminQ(g.moon.lam) };
 }
@@ -181,7 +185,7 @@ function computePurnankaPanchanga(ahargana, spandaOffset = 0n, opts = {}) {
   const vara = VARAS[varaIndex];
 
   // True celestial longitudes in arcminutes [0, 21600)
-  const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier);
+  const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier, opts);
 
   const lSunArcmin = lSun.toNumber();
   const lMoonArcmin = lMoon.toNumber();
@@ -266,7 +270,7 @@ function findTithiAntaSpanda(ahargana, targetTithiIndex1Based, opts = {}) {
     (spanda) => {
       const dayFrac = new Rational(spanda, N_SPANDAS);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
-      const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier);
+      const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier, opts);
       let diff = lMoon.sub(lSun);
       if (diff.lt(Q(0n))) diff = diff.add(Q(21600n));
       return diff;
@@ -290,7 +294,7 @@ function findNakshatraAntaSpanda(ahargana, targetNakshatraIndex1Based, opts = {}
     (spanda) => {
       const dayFrac = new Rational(spanda, N_SPANDAS);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
-      return sunMoonArcmin(aharganaQ, tier).lMoon;
+      return sunMoonArcmin(aharganaQ, tier, opts).lMoon;
     },
     targetArcmin,
     0n,

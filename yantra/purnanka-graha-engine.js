@@ -32,6 +32,8 @@ const {
   YUGA_CIVIL_DAYS,
   YUGA_SOLAR_YEARS,
 } = require('./spanda-lattice.js');
+const fs = require('fs');
+const path = require('path');
 
 // ── 1. Fundamental Revolutions per Mahāyuga (SS 1.29–34) ────────────────────
 const BHAGANAS = Object.freeze({
@@ -131,7 +133,13 @@ const Q_NUM = 1811n, Q_DEN = 4n;
 const KALPA_APSIS_REVS = Object.freeze({ sun_apogee: 387n, mars_apogee: 204n, mercury_apogee: 368n, jupiter_apogee: 900n, venus_apogee: 535n, saturn_apogee: 39n });
 const KALPA_NODE_REVS = Object.freeze({ mars_node: 214n, mercury_node: 488n, jupiter_node: 174n, venus_node: 903n, saturn_node: 662n });
 
-function meanLongitudeArcmin(grahaKey, aharganaDaysQ) {
+function meanLongitudeArcmin(grahaKey, aharganaDaysQ, numbers) {
+  if (numbers && numbers.mean[grahaKey]) {                       // पाठ-बन्ध: dhruva + count × (days since the epoch) ÷ the para's days (1.53)
+    const l = numbers.mean[grahaKey], dt = Rational.from(aharganaDaysQ).sub(Q(numbers.epoch, 1n));
+    let pos = Q(l.dhruva * 21600n, numbers.N).add(dt.mul(Q(l.count * 21600n, numbers.days))).mod(21600n);
+    if (pos.lt(0)) pos = pos.add(21600n);
+    return pos;
+  }
   const isKalpaApsis = KALPA_APSIS_REVS[grahaKey] !== undefined;
   const isKalpaNode = KALPA_NODE_REVS[grahaKey] !== undefined;
   const revs = isKalpaApsis ? KALPA_APSIS_REVS[grahaKey] : isKalpaNode ? KALPA_NODE_REVS[grahaKey] : BHAGANAS[grahaKey];
@@ -159,10 +167,10 @@ function meanLongitudeArcmin(grahaKey, aharganaDaysQ) {
 /**
  * Computes the manda equation of centre according to SS 2.34–39.
  */
-function mandaphalaArcmin(grahaKey, meanArcminQ, mandoccaArcminQ) {
+function mandaphalaArcmin(grahaKey, meanArcminQ, mandoccaArcminQ, numbers) {
   const mean = Rational.from(meanArcminQ);
   const ucca = Rational.from(mandoccaArcminQ);
-  const ep = EPICYCLES[grahaKey] || EPICYCLES.sun;
+  const ep = (numbers && numbers.epicycles[grahaKey]) || EPICYCLES[grahaKey] || EPICYCLES.sun;
 
   // Kendra (anomaly) = Mean - Mandocca
   let kendra = mean.sub(ucca).mod(21600n);
@@ -244,10 +252,10 @@ function ssArcSineRational(jyaQ) {
  * @param {Rational|number|BigInt} planetArcminQ - Longitude of planet or Mandaspaṣṭa in arcmin [0, 21600)
  * @param {Rational|number|BigInt} sighroccaArcminQ - Longitude of Śīghrocca in arcmin [0, 21600)
  */
-function sighraphalaArcmin(grahaKey, planetArcminQ, sighroccaArcminQ) {
+function sighraphalaArcmin(grahaKey, planetArcminQ, sighroccaArcminQ, numbers) {
   const planet = Rational.from(planetArcminQ);
   const ucca = Rational.from(sighroccaArcminQ);
-  const ep = EPICYCLES[grahaKey];
+  const ep = (numbers && numbers.epicycles[grahaKey]) || EPICYCLES[grahaKey];
   if (!ep || ep.sighraEven.eq(0n)) {
     return {
       equation: Q(0n, 1n),
@@ -391,48 +399,48 @@ const COMBUSTION_LIMITS_DEG = Object.freeze({
  * without computing higher-order kinematic derivatives.
  */
 function computeRawSpashtaLongitude(grahaKey, aharganaQ, options = {}) {
-  const q = Rational.from(aharganaQ);
-  const meanSun = meanLongitudeArcmin('sun', q);
+  const q = Rational.from(aharganaQ), nb = options.numbers;
+  const meanSun = meanLongitudeArcmin('sun', q, nb);
 
   if (grahaKey === 'sun') {
-    const apogee = meanLongitudeArcmin('sun_apogee', q);
-    const manda = mandaphalaArcmin('sun', meanSun, apogee);
+    const apogee = meanLongitudeArcmin('sun_apogee', q, nb);
+    const manda = mandaphalaArcmin('sun', meanSun, apogee, nb);
     let truePos = meanSun.add(manda.appliedArcmin).mod(21600n);
     if (truePos.lt(0n)) truePos = truePos.add(21600n);
     return truePos;
   }
 
   if (grahaKey === 'moon') {
-    const meanMoon = meanLongitudeArcmin('moon', q);
-    const apogee = meanLongitudeArcmin('moon_apogee', q);
-    const manda = mandaphalaArcmin('moon', meanMoon, apogee);
+    const meanMoon = meanLongitudeArcmin('moon', q, nb);
+    const apogee = meanLongitudeArcmin('moon_apogee', q, nb);
+    const manda = mandaphalaArcmin('moon', meanMoon, apogee, nb);
     let truePos = meanMoon.add(manda.appliedArcmin).mod(21600n);
     if (truePos.lt(0n)) truePos = truePos.add(21600n);
     return truePos;
   }
 
   if (grahaKey === 'moon_node' || grahaKey === 'rahu') {
-    return meanLongitudeArcmin('moon_node', q);
+    return meanLongitudeArcmin('moon_node', q, nb);
   }
 
   if (grahaKey === 'ketu') {
-    const meanRahu = meanLongitudeArcmin('moon_node', q);
+    const meanRahu = meanLongitudeArcmin('moon_node', q, nb);
     let ketu = meanRahu.add(10800n).mod(21600n);
     if (ketu.lt(0n)) ketu = ketu.add(21600n);
     return ketu;
   }
 
-  const mandocca = meanLongitudeArcmin(`${grahaKey}_apogee`, q);   // SS 1.41–1.42: the mandocca moves (Kali-start values are CANONICAL_MANDOCCAS_ARCMIN)
+  const mandocca = meanLongitudeArcmin(`${grahaKey}_apogee`, q, nb);   // SS 1.41–1.42: the mandocca moves (Kali-start values are CANONICAL_MANDOCCAS_ARCMIN)
 
   let meanGraha, sighrocca;
   if (grahaKey === 'mercury') {
     meanGraha = meanSun;
-    sighrocca = meanLongitudeArcmin('mercury_sighra', q);
+    sighrocca = meanLongitudeArcmin('mercury_sighra', q, nb);
   } else if (grahaKey === 'venus') {
     meanGraha = meanSun;
-    sighrocca = meanLongitudeArcmin('venus_sighra', q);
+    sighrocca = meanLongitudeArcmin('venus_sighra', q, nb);
   } else {
-    meanGraha = meanLongitudeArcmin(grahaKey, q);
+    meanGraha = meanLongitudeArcmin(grahaKey, q, nb);
     sighrocca = meanSun;
   }
 
@@ -442,18 +450,25 @@ function computeRawSpashtaLongitude(grahaKey, aharganaQ, options = {}) {
   //      2026-10-27: λ2 = λ1 ∓ ½Δλm(λ1)) → p2   [reading 'mean': on the MEAN planet, Raṅganātha; options.halfMandaOn = 'mean']
   //   3. the whole manda equation (from p2) on the mean planet (madhyagrahe)        → mandaspaṣṭa
   //   4. the whole śīghra equation (from the mandaspaṣṭa) on it                     → spaṣṭa
-  const sf1 = sighraphalaArcmin(grahaKey, meanGraha, sighrocca);
-  const p1 = meanGraha.add(sf1.appliedArcmin.div(2n)).mod(21600n);
+  // options.asakrt (the text's asakṛt, 3.20, 5.9, 11.11): steps 1–3 again and again, the first śīghra taken from the last
+  // mandaspaṣṭa, until it stands — each pass's place on the lattice (whole arc-spandas), so the repetition settles exactly.
+  let sf1, p1, mf1, p2, mf2, mandaspashta = meanGraha;
+  for (let it = 0; it < (options.asakrt ? 40 : 1); it++) {
+    sf1 = sighraphalaArcmin(grahaKey, it === 0 ? meanGraha : mandaspashta, sighrocca, nb);
+    p1 = meanGraha.add(sf1.appliedArcmin.div(2n)).mod(21600n);
+    mf1 = mandaphalaArcmin(grahaKey, p1, mandocca, nb);
+    const halfMandaBase = (options.halfMandaOn === 'mean') ? meanGraha : p1;
+    p2 = halfMandaBase.add(mf1.appliedArcmin.div(2n)).mod(21600n);
+    mf2 = mandaphalaArcmin(grahaKey, p2, mandocca, nb);
+    let next = meanGraha.add(mf2.appliedArcmin).mod(21600n);
+    if (next.lt(0n)) next = next.add(21600n);
+    if (options.asakrt) next = Q(next.mul(Q(SPANDAS_PER_ARCMIN, 1n)).round(), SPANDAS_PER_ARCMIN);
+    const settled = it > 0 && next.eq(mandaspashta);
+    mandaspashta = next;
+    if (settled) break;
+  }
 
-  const mf1 = mandaphalaArcmin(grahaKey, p1, mandocca);
-  const halfMandaBase = (options.halfMandaOn === 'mean') ? meanGraha : p1;
-  const p2 = halfMandaBase.add(mf1.appliedArcmin.div(2n)).mod(21600n);
-
-  const mf2 = mandaphalaArcmin(grahaKey, p2, mandocca);
-  let mandaspashta = meanGraha.add(mf2.appliedArcmin).mod(21600n);
-  if (mandaspashta.lt(0n)) mandaspashta = mandaspashta.add(21600n);
-
-  const sf2 = sighraphalaArcmin(grahaKey, mandaspashta, sighrocca);
+  const sf2 = sighraphalaArcmin(grahaKey, mandaspashta, sighrocca, nb);
   let spashta = mandaspashta.add(sf2.appliedArcmin).mod(21600n);
   if (spashta.lt(0n)) spashta = spashta.add(21600n);
 
@@ -461,8 +476,8 @@ function computeRawSpashtaLongitude(grahaKey, aharganaQ, options = {}) {
   if (options.returnParts) return parts;
 
   if (options.applyGreatInequality === true && (grahaKey === 'jupiter' || grahaKey === 'saturn')) {
-    const lJMean = meanLongitudeArcmin('jupiter', q).toNumber() / 60;
-    const lSaMean = meanLongitudeArcmin('saturn', q).toNumber() / 60;
+    const lJMean = meanLongitudeArcmin('jupiter', q, nb).toNumber() / 60;
+    const lSaMean = meanLongitudeArcmin('saturn', q, nb).toNumber() / 60;
     const gi = greatInequalityHarmonics(lJMean, lSaMean);
     const giArcsec = (grahaKey === 'jupiter') ? gi.jupiterArcsec : gi.saturnArcsec;
     const giArcminQ = Q(BigInt(Math.round(giArcsec * 1000)), 60000n);
@@ -477,7 +492,8 @@ function computeRawSpashtaLongitude(grahaKey, aharganaQ, options = {}) {
  * Computes celestial latitude / Vikṣepa (विक्षेप) according to SS 2.56–58.
  */
 function computeVikshepaSS(grahaKey, spashtaArcminQ, aharganaQ, options = {}) {
-  const pMax = PARAMA_VIKSHEPA_ARCMIN[grahaKey] || 0n;
+  const nb = options.numbers;
+  const pMax = (nb && nb.latArcmin[grahaKey]) || PARAMA_VIKSHEPA_ARCMIN[grahaKey] || 0n;
   if (pMax === 0n) {
     return { vikshepaArcmin: 0, vikshepaDeg: 0 };
   }
@@ -487,7 +503,7 @@ function computeVikshepaSS(grahaKey, spashtaArcminQ, aharganaQ, options = {}) {
 
   let nodeArcmin, body, karnaOverR;
   if (grahaKey === 'moon') {
-    nodeArcmin = meanLongitudeArcmin('moon_node', q);                       // SS 1.33
+    nodeArcmin = meanLongitudeArcmin('moon_node', q, nb);                   // SS 1.33
     body = Rational.from(spashtaArcminQ);
     karnaOverR = Q(1n, 1n);                                                  // 2.57: "trijyayā vidhoḥ" — the Moon's by R
   } else {
@@ -495,7 +511,7 @@ function computeVikshepaSS(grahaKey, spashtaArcminQ, aharganaQ, options = {}) {
     // and Venus the third — the manda — equation, reversed (vāmam).
     const parts = computeRawSpashtaLongitude(grahaKey, q, { ...options, returnParts: true });
     const nodeCorr = isInner ? parts.mf2.appliedArcmin.mul(-1n) : parts.sf2.appliedArcmin;
-    nodeArcmin = meanLongitudeArcmin(`${grahaKey}_node`, q).add(nodeCorr).mod(21600n);
+    nodeArcmin = meanLongitudeArcmin(`${grahaKey}_node`, q, nb).add(nodeCorr).mod(21600n);
     if (nodeArcmin.lt(0n)) nodeArcmin = nodeArcmin.add(21600n);
     // 2.57: the argument is the planet less its node; for Mercury and Venus the śīghrocca less the node
     body = isInner ? parts.sighrocca : parts.spashta;
@@ -509,7 +525,7 @@ function computeVikshepaSS(grahaKey, spashtaArcminQ, aharganaQ, options = {}) {
   if (bhuja.gt(5400n)) bhuja = Q(10800n, 1n).sub(bhuja);
   const sinB = ssSineRational(bhuja);
   const sign = arg.lte(10800n) ? 1n : -1n;
-  const vikshepaQ = sinB.mul(Q(pMax, 1n)).div(R).div(karnaOverR).mul(sign);  // jyā × parama-vikṣepa ÷ R ÷ (karṇa/R)
+  const vikshepaQ = sinB.mul(Rational.from(pMax)).div(R).div(karnaOverR).mul(sign);  // jyā × parama-vikṣepa ÷ R ÷ (karṇa/R)
   const vikshepaArcmin = Number(vikshepaQ.toNumber().toFixed(4));
   const vikshepaDeg = Number((vikshepaArcmin / 60).toFixed(6));
 
@@ -609,13 +625,13 @@ const NAKSHATRA_NAMES_TABLE = Object.freeze([
  *   Rāhu/Ketu : no epicycle; the node sits on its own kakṣyā (SS 12.88) — ratio 1.
  * Text arithmetic only: the sine table, the epicycle circumferences, the text's root (mūla).
  */
-function computeKarnaSS(grahaKey, aharganaQ) {
-  const q = Rational.from(aharganaQ);
+function computeKarnaSS(grahaKey, aharganaQ, options = {}) {
+  const q = Rational.from(aharganaQ), nb = options.numbers;
   const R = Q(R_SINE, 1n);
   const mandaKarnaOf = (key, mean, ucca) => {
     let kendra = mean.sub(ucca).mod(21600n);
     if (kendra.lt(0n)) kendra = kendra.add(21600n);
-    const ep = EPICYCLES[key];
+    const ep = (nb && nb.epicycles[key]) || EPICYCLES[key];
     let bhuja, firstOrFourth;                                   // bhuja and its quadrant (SS 2.30)
     if (kendra.lte(5400n)) { bhuja = kendra; firstOrFourth = true; }
     else if (kendra.lte(10800n)) { bhuja = Q(10800n, 1n).sub(kendra); firstOrFourth = false; }
@@ -632,20 +648,20 @@ function computeKarnaSS(grahaKey, aharganaQ) {
     const karna = Q(integerSqrt((sumSq.n * scale * scale) / sumSq.d), scale);
     return { karna, karnaRatio: Number(karna.div(R).toFixed(8)), kind: 'manda-karṇa (SS 2.39)' };
   };
-  const mandaKarna = (key) => mandaKarnaOf(key, meanLongitudeArcmin(key, q), key === 'sun' ? meanLongitudeArcmin('sun_apogee', q) : meanLongitudeArcmin('moon_apogee', q));
+  const mandaKarna = (key) => mandaKarnaOf(key, meanLongitudeArcmin(key, q, nb), key === 'sun' ? meanLongitudeArcmin('sun_apogee', q, nb) : meanLongitudeArcmin('moon_apogee', q, nb));
   if (grahaKey === 'sun' || grahaKey === 'moon') return mandaKarna(grahaKey);
   if (grahaKey === 'rahu' || grahaKey === 'ketu' || grahaKey === 'moon_node') return { karna: R, karnaRatio: 1, kind: 'kakṣyā, no epicycle (SS 12.88)' };
   // tārāgraha: the śīghra-karṇa on the manda-corrected place (steps 3→4 of SS 2.43–2.45)
-  const meanSun = meanLongitudeArcmin('sun', q);
-  const mandocca = meanLongitudeArcmin(`${grahaKey}_apogee`, q);   // SS 1.41–1.42: the mandocca moves (Kali-start values are CANONICAL_MANDOCCAS_ARCMIN)
+  const meanSun = meanLongitudeArcmin('sun', q, nb);
+  const mandocca = meanLongitudeArcmin(`${grahaKey}_apogee`, q, nb);   // SS 1.41–1.42: the mandocca moves (Kali-start values are CANONICAL_MANDOCCAS_ARCMIN)
   let meanGraha, sighrocca;
-  if (grahaKey === 'mercury') { meanGraha = meanSun; sighrocca = meanLongitudeArcmin('mercury_sighra', q); }
-  else if (grahaKey === 'venus') { meanGraha = meanSun; sighrocca = meanLongitudeArcmin('venus_sighra', q); }
-  else { meanGraha = meanLongitudeArcmin(grahaKey, q); sighrocca = meanSun; }
-  const mf = mandaphalaArcmin(grahaKey, meanGraha, mandocca);
+  if (grahaKey === 'mercury') { meanGraha = meanSun; sighrocca = meanLongitudeArcmin('mercury_sighra', q, nb); }
+  else if (grahaKey === 'venus') { meanGraha = meanSun; sighrocca = meanLongitudeArcmin('venus_sighra', q, nb); }
+  else { meanGraha = meanLongitudeArcmin(grahaKey, q, nb); sighrocca = meanSun; }
+  const mf = mandaphalaArcmin(grahaKey, meanGraha, mandocca, nb);
   let mandaspashta = meanGraha.add(mf.appliedArcmin).mod(21600n);
   if (mandaspashta.lt(0n)) mandaspashta = mandaspashta.add(21600n);
-  const sf = sighraphalaArcmin(grahaKey, mandaspashta, sighrocca);
+  const sf = sighraphalaArcmin(grahaKey, mandaspashta, sighrocca, nb);
   // SS 7.13–7.14: the disc on the Moon's orbit — viṣkambha × 2R ÷ (manda-karṇa + śīghra-karṇa), ÷ 15 yojana per minute (12.83)
   const VISKAMBHA = { mars: 30, mercury: 45, jupiter: 52.5, venus: 60, saturn: 37.5 };   // 7.13 "thirty increased by half of half"
   const mk = mandaKarnaOf(grahaKey, meanGraha, mandocca);
@@ -678,8 +694,8 @@ function computeKarnaSS(grahaKey, aharganaQ) {
  * - Solar Combustion / Asta (SS 9.6–9.9)
  */
 function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
-  const q = Rational.from(aharganaQ);
-  const meanSun = meanLongitudeArcmin('sun', q);
+  const q = Rational.from(aharganaQ), nb = options.numbers;
+  const meanSun = meanLongitudeArcmin('sun', q, nb);
 
   // 1. Symmetric Finite Difference for Daily Motion (+/- 0.5 day)
   const qM05 = q.sub(Q(1n, 2n));
@@ -715,7 +731,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   //     the Sūrya-Siddhānta has neither — its distance is the karṇa.
   const kakshaYojanas = SS_KAKSHYA_YOJANAS[grahaKey];
   if (kakshaYojanas === undefined) throw new RangeError(`Unknown graha for kakṣyā: ${grahaKey}`);
-  const karnaInfo = computeKarnaSS(grahaKey, q);
+  const karnaInfo = computeKarnaSS(grahaKey, q, options);
   const karnaRatio = karnaInfo.karnaRatio;                       // karṇa ÷ R (1 at mean distance)
   const distanceYojanas = Number((kakshaYojanas * karnaRatio).toFixed(1));
 
@@ -768,8 +784,8 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
 
   // 3. True Coordinate Computation
   if (grahaKey === 'sun') {
-    const apogee = meanLongitudeArcmin('sun_apogee', q);
-    const manda = mandaphalaArcmin('sun', meanSun, apogee);
+    const apogee = meanLongitudeArcmin('sun_apogee', q, nb);
+    const manda = mandaphalaArcmin('sun', meanSun, apogee, nb);
     let truePos = meanSun.add(manda.appliedArcmin).mod(21600n);
     if (truePos.lt(0n)) truePos = truePos.add(21600n);
     return attachKinematicsAndPlacement({
@@ -795,12 +811,12 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   }
 
   if (grahaKey === 'moon') {
-    const meanMoon = meanLongitudeArcmin('moon', q);
-    const apogee = meanLongitudeArcmin('moon_apogee', q);
-    const manda = mandaphalaArcmin('moon', meanMoon, apogee);
+    const meanMoon = meanLongitudeArcmin('moon', q, nb);
+    const apogee = meanLongitudeArcmin('moon_apogee', q, nb);
+    const manda = mandaphalaArcmin('moon', meanMoon, apogee, nb);
     let truePos = meanMoon.add(manda.appliedArcmin).mod(21600n);
     if (truePos.lt(0n)) truePos = truePos.add(21600n);
-    const { vikshepaArcmin, vikshepaDeg } = computeVikshepaSS('moon', truePos, q);
+    const { vikshepaArcmin, vikshepaDeg } = computeVikshepaSS('moon', truePos, q, options);
 
     const spashtaDeg = truePos.toNumber() / 60;
     const sunDeg = options.sunSpashtaDeg !== undefined
@@ -834,7 +850,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   }
 
   if (grahaKey === 'moon_node' || grahaKey === 'rahu') {
-    const meanRahu = meanLongitudeArcmin('moon_node', q);
+    const meanRahu = meanLongitudeArcmin('moon_node', q, nb);
     const spashtaDeg = meanRahu.toNumber() / 60;
     const sunDeg = options.sunSpashtaDeg !== undefined
       ? options.sunSpashtaDeg
@@ -865,7 +881,7 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   }
 
   if (grahaKey === 'ketu') {
-    const meanRahu = meanLongitudeArcmin('moon_node', q);
+    const meanRahu = meanLongitudeArcmin('moon_node', q, nb);
     let ketu = meanRahu.add(10800n).mod(21600n);
     if (ketu.lt(0n)) ketu = ketu.add(21600n);
     const spashtaDeg = ketu.toNumber() / 60;
@@ -905,8 +921,8 @@ function computeSpashtaGrahaSS(grahaKey, aharganaQ, options = {}) {
   // Off by default (śuddha-pāṭha); opt in with { applyGreatInequality: true }.
   let giArcsec = 0;
   if (options.applyGreatInequality === true && (grahaKey === 'jupiter' || grahaKey === 'saturn')) {
-    const lJMean = meanLongitudeArcmin('jupiter', q).toNumber() / 60;
-    const lSaMean = meanLongitudeArcmin('saturn', q).toNumber() / 60;
+    const lJMean = meanLongitudeArcmin('jupiter', q, nb).toNumber() / 60;
+    const lSaMean = meanLongitudeArcmin('saturn', q, nb).toNumber() / 60;
     const gi = greatInequalityHarmonics(lJMean, lSaMean);
     giArcsec = (grahaKey === 'jupiter') ? gi.jupiterArcsec : gi.saturnArcsec;
     const giArcminQ = Q(BigInt(Math.round(giArcsec * 1000)), 60000n);
@@ -982,20 +998,57 @@ function computeAllSpashtaGrahasSS(aharganaQ, options = {}) {
   return results;
 }
 
+// ── पाठ-बन्ध: the text tier's numbers, re-measured and bound (patha-bandha.json) ──────────────────────────────────────
+// The text's formulas are kept whole (1.53, 2.38, 2.39, 2.43–2.45 done asakṛt, 2.56–2.57, the 24-jyā table); its numbers — every
+// mean, ucca and pāta (place at the epoch and whole revolutions in a para on the text's civil days), both ends of every epicycle,
+// the greatest latitudes — are re-measured against the owner's sky (dṛk-siddhi, as Parameśvara did; scripts/bandha/
+// build-patha-bandha.js). The text tier serves them by default; options.patha === 'shuddha' gives the text's own numbers.
+let PATHA_BANDHA = null;
+const decimalQ = (s) => { const [i, f = ''] = String(s).split('.'); const neg = i.startsWith('-'); const n = BigInt((neg ? i.slice(1) : i) + f) * (neg ? -1n : 1n); return Q(n, 10n ** BigInt(f.length)); };
+function pathaBandha() {
+  if (PATHA_BANDHA) return PATHA_BANDHA;
+  const b = JSON.parse(fs.readFileSync(path.join(__dirname, 'patha-bandha.json'), 'utf8')), g = b.grahas;
+  const line = (l) => ({ count: BigInt(l.count), dhruva: BigInt(l.dhruva) });
+  const nb = { epoch: BigInt(b.epoch.civilAhargana), N: BigInt(b.N), days: BigInt(b.days), mean: {}, epicycles: {}, latArcmin: {}, record: b };
+  nb.mean.sun = line(g.surya.mean); nb.mean.sun_apogee = line(g.surya.ucca);
+  nb.mean.moon = line(g.candra.mean); nb.mean.moon_apogee = line(g.candra.ucca); nb.mean.moon_node = line(g.candra.node);
+  nb.epicycles.sun = { mandaEven: decimalQ(g.surya.manda[0]), mandaOdd: decimalQ(g.surya.manda[1]), sighraEven: Q(0n, 1n), sighraOdd: Q(0n, 1n) };
+  nb.epicycles.moon = { mandaEven: decimalQ(g.candra.manda[0]), mandaOdd: decimalQ(g.candra.manda[1]), sighraEven: Q(0n, 1n), sighraOdd: Q(0n, 1n) };
+  nb.latArcmin.moon = decimalQ(g.candra.latArcmin);
+  for (const [k, p] of [['mangala', 'mars'], ['budha', 'mercury'], ['guru', 'jupiter'], ['shukra', 'venus'], ['shani', 'saturn']]) {
+    const own = (p === 'mercury' || p === 'venus') ? `${p}_sighra` : p;                 // 1.29: the inner planets' own count is their śīghra
+    nb.mean[own] = line(g[k].mean); nb.mean[`${p}_apogee`] = line(g[k].ucca); nb.mean[`${p}_node`] = line(g[k].node);
+    nb.epicycles[p] = { mandaEven: decimalQ(g[k].manda[0]), mandaOdd: decimalQ(g[k].manda[1]), sighraEven: decimalQ(g[k].sighra[0]), sighraOdd: decimalQ(g[k].sighra[1]) };
+    nb.latArcmin[p] = decimalQ(g[k].latArcmin);
+  }
+  return (PATHA_BANDHA = nb);
+}
+/** The text tier's options: the bound numbers and the asakṛt steps, unless options.patha === 'shuddha' (the text's own numbers). */
+function pathaOptions(options = {}) {
+  if (options.patha === 'shuddha') return { ...options, numbers: undefined, asakrt: false };
+  return { ...options, numbers: pathaBandha(), asakrt: true };
+}
+/** The nine grahas on the text tier: the text's formulas; by default on its re-measured, bound numbers (patha-bandha.json). */
+function computeAllSpashtaGrahasPatha(aharganaQ, options = {}) {
+  const o = pathaOptions(options), out = computeAllSpashtaGrahasSS(aharganaQ, o);
+  out.tier = 'patha'; out.patha = o.numbers ? 'bandha' : 'shuddha';
+  return out;
+}
+
 /**
  * The nine grahas on the bīja-saṃskāra tier (bija-samskara.js + bija-patra.json): the text's own computation is kept whole —
  * mean, mandocca, śīghrocca, the karṇa and the yojana distance stay the text's — and the observed place is carried to the sky by
  * the measured bīja: spashta (longitude), vikṣepa, daily motion and its change, vakra, rāśi/nakṣatra/pāda, asta. Each graha
- * also carries `pathaSpashtaDeg`, the text's own place, so the two are always seen side by side. options.tier === 'patha' →
- * the text alone (computeAllSpashtaGrahasSS); options.tier === 'bandha' → the closed system (purnanka-bandha-tantra.js).
+ * also carries `pathaSpashtaDeg`, the text tier's place (its formulas on its re-measured, bound numbers; options.patha 'shuddha':
+ * its own numbers), so the two are always seen side by side. options.tier === 'patha' → the text tier alone; options.tier === 'bandha' → the closed system (purnanka-bandha-tantra.js).
  */
 let BIJA = null;
 function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
-  if (options.tier === 'patha') return computeAllSpashtaGrahasSS(aharganaQ, options);
+  if (options.tier === 'patha') return computeAllSpashtaGrahasPatha(aharganaQ, options);
   if (options.tier === 'bandha') return require('./purnanka-bandha-tantra').bandhaGrahas(aharganaQ);
   if (options.tier === 'loka') return require('./purnanka-bandha-tantra').lokaGrahas(aharganaQ);
   if (!BIJA) BIJA = require('./bija-samskara');
-  const text = computeAllSpashtaGrahasSS(aharganaQ, options);
+  const text = computeAllSpashtaGrahasPatha(aharganaQ, options);
   const t = Rational.from(aharganaQ).toNumber();
   const at = (dt) => BIJA.bijaGrahas(t + dt).grahas;
   const g0 = at(0), gm = at(-0.5), gp = at(0.5), gm1 = at(-1), gp1 = at(1);
@@ -1178,6 +1231,9 @@ module.exports = {
   mandaphalaArcmin,
   sighraphalaArcmin,
   computeRawSpashtaLongitude,
+  computeAllSpashtaGrahasPatha,
+  pathaBandha,
+  pathaOptions,
   computeVikshepaSS,
   detectGrahaYuddha,
   computeSpashtaGrahaSS,

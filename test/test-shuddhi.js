@@ -15,6 +15,8 @@
  *   9. the latitude follows 2.56–2.57 (node corrected by the śīghra / reversed manda equation, ÷ the last karṇa);
  *  10. the vedic engine's Sun uses the moving mandocca (1.41), not a fixed 78°;
  *  11. no foreign-named default: the orchestrator's ayanāṃśa block carries only the text's model.
+ *  17. the text TIER's default (2026-10-28, owner): the text's formulas on its own numbers re-measured against his sky and bound to
+ *      a para (patha-bandha.json); { patha: 'shuddha' } gives the text's own numbers. The low-level functions stay the text's.
  */
 const assert = require('node:assert');
 const E = require('./purnanka-graha-engine.js');
@@ -131,8 +133,10 @@ run('12. Rāhu/Ketu kakṣyā = 80,572,864 (SS 12.88), karṇa ratio 1', () => {
 });
 
 run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — text: SS 3.9–3.12 and the given iṣṭakāla; bīja: udaya-bīja, iṣṭakāla from the solved sunrise', () => {
-  const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha' });
+  const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha' });                 // the text's own numbers
   assert(Math.abs(txt.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(txt.meta.yearCE)) < 1e-6);
+  const tb = omni.evaluateOmniCosmicSystem({ tier: 'patha' });                                       // its re-measured, bound numbers: the frame's ayanāṃśa
+  assert(Math.abs(tb.meta.ayanamshaDeg - require('./udaya-bija').ayanamsha(1872865 + 745858125000 / 1640250000000)) < 1e-9);
   assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
@@ -164,4 +168,29 @@ run('16. saṃvatsara by SS 1.55 (mean Guru, Vijayādi): Kali 5127 → सिद
   assert.strictEqual(V.getSamvatsara(5127, 1872865n).samvatsaraName, 'सिद्धार्थी');
 });
 
-console.log(`\n  ${passed}/16 śuddhi gates pass — the core follows the text.\n`);
+run('17. the text tier: the text\'s formulas on its re-measured numbers bound to a para (patha-bandha.json) — the record keeps the formulas, the counts are whole, the default is it, \'shuddha\' is the text alone, and on the owner\'s sky it holds what the record says', () => {
+  const fs = require('fs'), path = require('path'), rec = JSON.parse(fs.readFileSync(path.join(__dirname, 'patha-bandha.json'), 'utf8'));
+  assert.strictEqual(BigInt(rec.days), 1577917828n * 72000000n, 'the para\'s civil days are the text\'s');
+  assert.strictEqual(rec.asakrt, true); assert(/table/.test(rec.sine));
+  for (const g of Object.values(rec.grahas)) for (const l of [g.mean, g.ucca, g.node].filter(Boolean)) { assert.strictEqual(String(BigInt(l.count)), l.count); assert(Number.isInteger(l.dhruva) && l.dhruva >= 0 && l.dhruva < 1640250000000); }
+  const { Q } = require('./spanda-lattice.js'), q = Q(1872865n, 1n);
+  const tier = E.computeAllSpashtaGrahasPatha(q), own = E.computeAllSpashtaGrahasPatha(q, { patha: 'shuddha' }), low = E.computeAllSpashtaGrahasSS(q);
+  assert.strictEqual(tier.patha, 'bandha'); assert.strictEqual(own.patha, 'shuddha');
+  for (const g of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu']) assert.strictEqual(own[g].spashtaDeg, low[g].spashtaDeg, `${g}: 'shuddha' is the text alone`);
+  // against the owner's sky (test-bija-holdout.json, 60 instants never fitted, civil t): within 1.6 × the record's judged rms
+  const fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-holdout.json'), 'utf8')), o = E.pathaOptions({}), oS = E.pathaOptions({ patha: 'shuddha' });
+  const KEY = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' }, wrap = (x) => ((x % 360) + 540) % 360 - 180;
+  const lines = [];
+  for (const [k, e] of Object.entries(KEY)) {
+    const j = fx.keys.indexOf(k); let s2 = 0, s2s = 0;
+    fx.t.forEach((t, i) => { const tq = Q(BigInt(Math.round(t * 1e9)), 1000000000n);
+      s2 += (wrap(E.computeRawSpashtaLongitude(e, tq, o).toNumber() / 60 - fx.lon[i][j]) * 3600) ** 2;
+      s2s += (wrap(E.computeRawSpashtaLongitude(e, tq, oS).toNumber() / 60 - fx.lon[i][j]) * 3600) ** 2; });
+    const rms = Math.sqrt(s2 / fx.t.length), rmsS = Math.sqrt(s2s / fx.t.length), lim = 1.6 * rec.grahas[k].judged.lonRms;
+    lines.push(`${k} ${rms.toFixed(1)}″ (text's own numbers ${rmsS.toFixed(0)}″)`);
+    assert(rms < lim, `${k}: ${rms.toFixed(1)}″ against the owner's sky, record ${rec.grahas[k].judged.lonRms}″`);
+  }
+  console.log('     text tier λ rms on the owner\'s sky: ' + lines.join(', '));
+});
+
+console.log(`\n  ${passed}/17 śuddhi gates pass — the core follows the text.\n`);

@@ -554,7 +554,8 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   const dayFracQ = new Rational(spandaTick, N_SPANDAS);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFracQ);
   const tier = params.tier === 'patha' ? 'patha' : 'bija';                 // bīja: the bīja grahas and the udaya-bīja lagna; patha: the text
-  const allSpashta = tier === 'bija' ? require('./purnanka-graha-engine').computeAllSpashtaGrahasBija(aharganaQ) : computeAllSpashtaGrahasSS(aharganaQ);
+  const GE = require('./purnanka-graha-engine');
+  const allSpashta = tier === 'bija' ? GE.computeAllSpashtaGrahasBija(aharganaQ) : GE.computeAllSpashtaGrahasPatha(aharganaQ, { patha: params.patha });
 
   const grahas = {
     Sun: { trueLongitudeDeg: allSpashta.sun.spashtaDeg },
@@ -576,7 +577,8 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
     lagnaAndMC = { lagnaDeg: L.lagna, madhyaLagnaDeg: L.madhyaLagna, mcDeg: L.madhyaLagna, ayanamshaDeg: L.ayanamsha, epsilonDeg: L.eps, model: 'udaya-bīja (bīja tier)' };
   } else {
     const kaliYears = aharganaQ.toNumber() * 4320000 / 1577917828;
-    lagnaAndMC = computeSiddhanticLagnaAndMC(allSpashta.sun.spashtaDeg, ishtakalaGhati, palabhaAngula, require('./purnanka-siddhanta-advanced').computeAyanamsha(kaliYears - 3101, 'surya_siddhanta'));
+    const ayan = params.patha === 'shuddha' ? require('./purnanka-siddhanta-advanced').computeAyanamsha(kaliYears - 3101, 'surya_siddhanta') : require('./udaya-bija').ayanamsha(aharganaQ.toNumber());
+    lagnaAndMC = computeSiddhanticLagnaAndMC(allSpashta.sun.spashtaDeg, ishtakalaGhati, palabhaAngula, ayan);
   }
   const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.mcDeg);
 

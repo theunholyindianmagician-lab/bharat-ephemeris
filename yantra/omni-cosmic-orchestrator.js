@@ -15,7 +15,7 @@
 
 const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
 const { computeParamparikAhargana } = require('./paramparik-ganita');
-const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija } = require('./purnanka-graha-engine');
+const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija, computeAllSpashtaGrahasPatha } = require('./purnanka-graha-engine');
 const { YUGA_CIVIL_DAYS, YUGA_SOLAR_YEARS } = require('./spanda-lattice');
 const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
 const UB = require('./udaya-bija');
@@ -84,8 +84,9 @@ const {
 
 
 /** tier 'bija' (default): the text carried to the sky by the measured bīja (bija-patra.json); 'patha': the text alone. */
-function computeTrueGrahas(aharganaQ, tier = 'bija') {
-  const all = tier === 'patha' ? computeAllSpashtaGrahasSS(aharganaQ) : computeAllSpashtaGrahasBija(aharganaQ);
+function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
+  // the text tier: its formulas on its re-measured, bound numbers (patha-bandha.json); opts.patha 'shuddha': the text's own numbers
+  const all = tier === 'patha' ? computeAllSpashtaGrahasPatha(aharganaQ, { patha: opts.patha }) : computeAllSpashtaGrahasBija(aharganaQ);
   const ownerEggOrbits = {};
 
   function norm(d) {
@@ -181,7 +182,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
   const tier = params.tier === 'patha' ? 'patha' : 'bija';
-  const { planets, grahaYuddha, ownerEggOrbits } = computeTrueGrahas(aharganaQ, tier);
+  const { planets, grahaYuddha, ownerEggOrbits } = computeTrueGrahas(aharganaQ, tier, { patha: params.patha });
 
   // SS 3.9–3.12 ayanāṃśa of this very ahargaṇa (Kali years = days × 4,320,000 ÷ 1,577,917,828; year CE = Kali − 3101)
   const kaliYears = aharganaQ.mul(Q(YUGA_SOLAR_YEARS, 1n)).div(Q(YUGA_CIVIL_DAYS, 1n)).toNumber();
@@ -213,8 +214,10 @@ function evaluateOmniCosmicSystem(params = {}) {
       model: "udaya-bīja: the text's ε 24°, ayanāṃśa (SS 3.9–3.12) and star-rotation (SS 1.34) with measured bīja; the sphere's relations in R-sine form (Mādhava)" };
   } else {
     istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
-    ayanamshaUsed = ayanamshaSS;
-    lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaSS);
+    // the text's ayanāṃśa formula (SS 3.9–3.12): on its own numbers ('shuddha'), or re-measured like the places (udaya-bīja's,
+    // the same formula with its measured bīja) — one frame with the bound places
+    ayanamshaUsed = params.patha === 'shuddha' ? ayanamshaSS : UB.ayanamsha(aharganaQ.toNumber());
+    lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaUsed);
   }
   const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
 
