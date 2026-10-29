@@ -48,6 +48,7 @@
   "use strict";
 
   // ── 1. The Pūrṇāṅka Constants (BigInt) ─────────────────────────────────────────────────────────────
+  const N = 328050000000n;                         // the spanda lattice: spandas in one turn (kala-dvara.js SPANDAS_PER_DAY)
   const K = Object.freeze({
     // Micro-time (SS 1.11-12)
     GURVAKSHARA_PER_PRANA: 10n,
@@ -58,10 +59,10 @@
     PRANA_PER_DAY: 21600n,                         // 60 × 60 × 6 = 21,600 breaths = 21,600 kalā of circle
     GURVAKSHARA_PER_DAY: 216000n,                  // 21,600 × 10
     SECONDS_PER_DAY: 86400n,
-    SPANDAS_PER_DAY: 328050000000n,                // 2⁷·3⁸·5⁸ per turn
-    SPANDAS_PER_PRANA: 15187500n,                  // 328,050,000,000 / 21,600
-    SPANDAS_PER_GURVAKSHARA: 1518750n,             // 15,187,500 / 10
-    SPANDAS_PER_ARCSEC: 253125n,                   // 328,050,000,000 / 1,296,000
+    SPANDAS_PER_DAY: N,                            // 2⁷·3⁸·5⁸ per turn
+    SPANDAS_PER_PRANA: N / 21600n,                 // 328,050,000,000 / 21,600 = 15,187,500
+    SPANDAS_PER_GURVAKSHARA: N / 216000n,          // 15,187,500 / 10 = 1,518,750
+    SPANDAS_PER_ARCSEC: N / 1296000n,              // 328,050,000,000 / 1,296,000 = 253,125
 
     // Divine time & Yugas (SS 1.13-17)
     DAYS_PER_DIVYA_YEAR: 360n,

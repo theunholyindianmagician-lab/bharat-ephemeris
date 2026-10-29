@@ -60,8 +60,8 @@ const PAR_EP = REG.records.find((r) => r.id === 'PAR-epoch-1651700');
 const rashiDeg = (s) => { const m = s.match(/^(\S+)\s+(\d+)°(\d+)′/); const R = ['Meṣa', 'Vṛṣa', 'Mithuna', 'Karkaṭa', 'Siṃha', 'Kanyā', 'Tulā', 'Vṛścika', 'Dhanus', 'Makara', 'Kumbha', 'Mīna']; return R.indexOf(m[1]) * 30 + Number(m[2]) + Number(m[3]) / 60; };
 const tEp = PAR_EP.era.kaliDay + SUNRISE;                                 // sunrise at Laṅkā (the registry's own assumption), in the text's midnight count
 const sunEpochArcmin = wrap(rashiDeg(PAR_EP.value.sun) - S.sphutaAtDays(tEp).mean.sun) * 60;
-const SPD = Number(PA.SPD);
-const spandasOfDays = (t) => { const a = t - SUNRISE; return BigInt(Math.floor(a)) * PA.SPD + BigInt(Math.round((a - Math.floor(a)) * SPD)); };   // parahita-madhyama counts spandas from that sunrise
+// parahita-madhyama counts spandas from that sunrise, on its own clock (its door: a number of days to the nearest spanda)
+const spandasOfDays = (t) => PA.spandasOfDays(t - SUNRISE);
 const degOf = (x) => Number(x.num * 1000000n / x.den) / 1e6 / 3600;                                           // {num, den} arcseconds → degrees
 const parahitaMean = (b, t) => degOf(PA.parahitaArcsec(b, spandasOfDays(t), { parameshvara: true }));
 const CV = require(path.join(ROOT, 'candravakya.js'));

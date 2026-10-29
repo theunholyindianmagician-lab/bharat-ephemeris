@@ -43,7 +43,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S) {
   "use strict";
   function build(tier) {
-  const SPT = 328050000000n;                      // spandas in one turn (time) — and arc-spandas in the circle (space)
+  const SPT = S.N;                                // spandas in one turn (time) — and arc-spandas in the circle (space): sphuta.js's lattice
   const N = SPT;
   const RISINGS = 1582237828n, YUGA = S.YUGA_DAYS, SUN_REVS = 4320000n;
   const ARCMIN = 21600n, SP_PER_ARCMIN = N / ARCMIN;                     // 15,187,500
@@ -174,7 +174,8 @@
    *  ghaṭī / vināḍī / prāṇa / spanda within the turn. */
   function turnClock(tau) {
     const turn = tau / SPT, w = tau % SPT;
-    const pada = w / (SPT / 108n), gh = w / 5467500000n, r1 = w % 5467500000n, vi = r1 / 91125000n, r2 = r1 % 91125000n, pr = r2 / 15187500n, sp = r2 % 15187500n;
+    const GH = SPT / 60n, VI = SPT / 3600n, PR = SPT / 21600n;                 // ghaṭī, vināḍī, prāṇa of the turn (SS 1.11-1.12)
+    const pada = w / (SPT / 108n), gh = w / GH, r1 = w % GH, vi = r1 / VI, r2 = r1 % VI, pr = r2 / PR, sp = r2 % PR;
     return { turn, padaOfTurn: Number(pada) + 1, ghati: Number(gh), vinadi: Number(vi), prana: Number(pr), spanda: Number(sp) };
   }
 

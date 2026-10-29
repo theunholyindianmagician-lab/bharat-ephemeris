@@ -160,7 +160,8 @@
     const c = tu.canonical || {};
     const prod = (c.chain || []).reduce((p, [, k]) => p * BigInt(k), 1n);
     if (prod !== BigInt(c.spandasPerAhoratra || 0)) errors.push(`canonical: the chain multiplies to ${prod}, not ${c.spandasPerAhoratra}`);
-    if (BigInt(c.spandasPerAhoratra || 0) !== 100n * BigInt(c.paramanuPerAhoratra || 0)) errors.push("canonical: spandas per ahorātra must be 100 × paramāṇu");
+    const perParamanu = BigInt(((c.chain || [])[0] || [])[1] || 0);              // the chain's first factor: spandas to a paramāṇu
+    if (BigInt(c.spandasPerAhoratra || 0) !== perParamanu * BigInt(c.paramanuPerAhoratra || 0)) errors.push(`canonical: spandas per ahorātra must be ${perParamanu} × paramāṇu`);
     const words = (tu.numberWords && tu.numberWords.values) || {};
     const ids = new Set();
     const TAGS = new Set(["[text]", "[reading]", "[standard]", "[claim-only]", "[owner-statement]", "[theorem]"]);

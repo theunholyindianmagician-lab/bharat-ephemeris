@@ -32,7 +32,6 @@
   else root.Kalachakra = factory(root.Panchanga, root.Dasha);
 })(typeof globalThis !== "undefined" ? globalThis : this, function kalachakraOf(P, D) {
   "use strict";
-  const SPD = 328050000000n;
   const SIGNS = Object.freeze(["Meṣa", "Vṛṣa", "Mithuna", "Karka", "Siṃha", "Kanyā", "Tulā", "Vṛścika", "Dhanu", "Makara", "Kumbha", "Mīna"]);
   const SIGN_LORD = Object.freeze(["Maṅgala", "Śukra", "Budha", "Candra", "Sūrya", "Budha", "Śukra", "Maṅgala", "Guru", "Śani", "Śani", "Guru"]);
   const LORD_YEARS = Object.freeze({ "Sūrya": 5, "Candra": 21, "Maṅgala": 7, "Budha": 9, "Guru": 10, "Śukra": 16, "Śani": 4 });   // 46.84
@@ -178,7 +177,7 @@
 
   // ── the daśā from a birth ──────────────────────────────────────────────────────────────────────────────────────────
   const { q, add, sub, mul, cmp } = D;
-  const yearsToSpandas = (years, year) => mul(years, q(year.num * SPD, year.den));
+  const yearsToSpandas = (years, year) => D.yearsToSpandas(years, year);       // dasha.js: × the year's civil days × the spandas of a civil day
   const yearOf = (opts) => D.yearOf(opts);                                     // dasha.js validates: a name in YEAR, or a positive rational of civil days
   const cyclesOf = (opts) => { const c = opts && opts.cycles !== undefined ? opts.cycles : 1; if (!Number.isInteger(c) || c < 1 || c > 108) throw new RangeError("kalachakra: cycles is an integer 1…108 (one chain per pāda)"); return c; };
   const rationalOf = (x, what) => {
@@ -186,7 +185,7 @@
     if (x && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den !== 0n) return q(x.num, x.den);
     throw new TypeError(`kalachakra: ${what} must be a BigInt or { num, den } of spandas`);
   };
-  const S = (x) => { const w = Math.floor(x); return BigInt(w) * SPD + BigInt(Math.round((x - w) * Number(SPD))); };
+  const S = (x) => D.spandasOfDays(x);                                          // the clock's door (sphuta.js through dasha.js), to the spanda
 
   /** The nine periods of one chain from an instant (rational spandas) at which `gone` of its paramāyus (rational years) is
    *  already elapsed; the signs whose years lie inside `gone` are marked elapsed and the running one carries its balance.

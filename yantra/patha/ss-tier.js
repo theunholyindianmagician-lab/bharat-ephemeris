@@ -70,7 +70,7 @@
   const LANKA_OFFSET = MERIDIAN_DEG / 360;           // Laṅkā midnight precedes Greenwich midnight by this part of a day
   const SPAN_YEARS = Object.freeze([-50000, 50000]); // the span the text tier is tested over (deep-time.test.js, tier-unity.test.js)
   const EPSILON_DEG = D.SS_EPSILON_DEG;              // SS 2.28: arc of 1397 on R = 3438
-  const SPD = S.SPD;
+  const SAVANA_DAY = S.SAVANA_DAY;                   // spandas of sphuta.js's clock in one civil day, exact { num, den }
   const SAMSKARAS = Object.freeze(["parameshvara", "kerala", null]);
   const DEFAULT_SAMSKARA = "parameshvara";           // owner, 2026-10-08 (decision a): the text tier's primary default
   const SUNRISE_DAY = 0.25;                          // Āryabhaṭa's day begins at sunrise at Laṅkā: a quarter day after the text's midnight [reading: registry PAR-epoch-1651700]
@@ -94,20 +94,19 @@
     if (typeof site.palabha === "number") out.palabha = site.palabha;
     return out;
   }
-  /** The civil spandas (BigInt) of a day count. */
+  /** The spandas (BigInt) of a day count, on sphuta.js's clock. */
   const spandasOf = (t) => S.spandasOfDays(t);
-  /** The civil spandas since midnight at Laṅkā at the Kali epoch of a Julian day (UT): one civil day = 328,050,000,000. */
+  /** The spandas since midnight at Laṅkā at the Kali epoch of a Julian day (UT), on sphuta.js's clock (SAVANA_DAY a civil day). */
   const spandasOfJd = (jd) => S.spandasOfDays(daysOfJd(jd));
   /** The text's mean places at a day count (no saṃskāra): Sphuta.madhyama + SSGraha.meanPlaces. */
   function meanAtDays(t) {
     const m = S.madhyama(S.spandasOfDays(fin(t, "the day count")));
     return { t, sun: m.sun, moon: m.moon, moonApogee: m.moonApogee, node: m.node, sunApogee: m.sunApogee, planets: G.meanPlaces(t) };
   }
-  /** A rational number of spandas { num, den } → days (float), exact up to the last division. */
-  function daysOfSpandas(r) {
-    const q = r.num / r.den, rem = r.num % r.den;
-    return Number(q / SPD) + (Number(q % SPD) + Number(rem) / Number(r.den)) / Number(SPD);
-  }
+  /** A rational number of spandas { num, den } → days (float), exact up to the last division (sphuta.js's door). */
+  const daysOfSpandas = (r) => S.daysOfSpandas(r);
+  /** A rational number of spandas { num, den } → the Julian day (UT). */
+  const jdOfSpandas = (r) => jdOfDays(daysOfSpandas(r));
 
   // ── the saṃskāra ──────────────────────────────────────────────────────────────────────────────────────
   let paramparaLoaded = null;
@@ -212,7 +211,7 @@
     const sunApogee = aps.value.mandoccaDegrees.sun;
     const degOf = (r) => Number((r.num * 9007199254740992n) / r.den) / 9007199254740992 / 3600;
     const mean = (t) => {
-      const Sp = S.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));
+      const Sp = PM.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));   // Āryabhaṭa's canon on its own clock
       return { sun: g("sun"), moon: g("moon"), moonApogee: g("apogee"), node: g("node"), sunApogee };
     };
     const ayanamshaAt = (t) => intercept + slope * t;
@@ -953,7 +952,7 @@
 
   const API = {
     MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY, MEASURED_KEYS, AMPLITUDE_KEYS, BIJA_KEYS, TERM_KEYS, MOON_BASIS, PLANET_BASIS, DEFAULT_CANDIDATE, DEFAULT_CANDIDATES, X_TERM_KEYS, LP_TERM_KEYS, X_BASIS, A_BASIS, LP_BASIS, BIJA_SPAN_CENTURIES, useDynamicalTime, deltaTFromTable, timeScaleOf, trueNodeAt: (t, opts) => crossingNode(T_(opts), t), crossingNodeOf: (places, t, store = { crossings: [] }) => crossingNode({ places, crossings: store.crossings }, t), measuredOf, measuredFromRecord, planetWithBija, planetsAt, frameShiftOf, placesOf, centuriesOf, useMeasured, measuredRecord,
-    daysOfJd, jdOfDays, spandasOfJd, meanAtDays, siteOf, useParampara, correction, label,
+    daysOfJd, jdOfDays, spandasOfJd, daysOfSpandas, jdOfSpandas, SAVANA_DAY, meanAtDays, siteOf, useParampara, correction, label,
     calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), ayanamshaAt: (t, opts) => T_(opts).ayanamsha(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
     model: (opts) => { const T = T_(opts); if (!T.correction) return null; const SK = samskaraModule ? samskaraModule() : null; if (!SK) throw new Error("ss-tier: the model needs samskara.js loaded"); return modelOf(T, SK); },
     grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, ayanamshaRule, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,

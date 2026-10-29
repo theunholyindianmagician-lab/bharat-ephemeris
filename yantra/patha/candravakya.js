@@ -82,7 +82,7 @@
     aryabhata: Object.freeze({
       name: "aryabhata", yugaDays: P.YUGA_DAYS, moon: Q(P.REV.moon), apogee: Q(P.REV.apogee),
       epicycle: Object.freeze([Q(63n, 2n), Q(63n, 2n)]), sine: "madhava",
-      mean: (body, d) => { const x = P.meanArcsec(body, d * P.SPD); return Q(x.num, x.den * 60n); },
+      mean: (body, d) => { const x = P.meanArcsec(body, P.spandasOfDays(d)); return Q(x.num, x.den * 60n); },
       tags: Object.freeze({
         integers: "[text] Āryabhaṭīya Gītikā 3 (Moon 57,753,336; civil days 1,577,917,500); apogee 488,219 certified by Parameśvara's epoch (parahita-madhyama.test.js)",
         epicycle: "[unverified] 31.5/360 at both ends, attributed to Āryabhaṭa by the research (design doc §8); no local edition gives it",
@@ -91,7 +91,7 @@
     parahita: Object.freeze({
       name: "parahita", yugaDays: P.YUGA_DAYS, moon: sub(Q(P.REV.moon), SAKA("moon")), apogee: sub(Q(P.REV.apogee), SAKA("apogee")),
       epicycle: Object.freeze([Q(63n, 2n), Q(63n, 2n)]), sine: "madhava",
-      mean: (body, d) => { const x = P.parahitaArcsec(body, d * P.SPD); return Q(x.num, x.den * 60n); },
+      mean: (body, d) => { const x = P.parahitaArcsec(body, P.spandasOfDays(d)); return Q(x.num, x.den * 60n); },
       tags: Object.freeze({
         integers: "[text] Āryabhaṭa's integers with the Śakābda-saṃskāra (JM p.11) and Parameśvara's 1/5 (JM p.35)",
         epicycle: "[unverified] 31.5/360 at both ends (as for aryabhata)",

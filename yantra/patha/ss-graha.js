@@ -68,7 +68,7 @@
   else root.SSGraha = factory(root.Sphuta, root.SSUdaya);
 })(typeof globalThis !== "undefined" ? globalThis : this, function ssGraha(S, U) {
   "use strict";
-  const R = S.R, SPD = S.SPD, YUGA = S.YUGA_DAYS;
+  const R = S.R, YUGA = S.YUGA_DAYS, YS = S.YUGA_SPANDAS;                                   // YS: spandas of sphuta.js's clock in a yuga
   const YUGA_N = Number(YUGA);
   const SUN_REV = 4320000n, KALPA_YEARS = 4320000000n, YEARS_GONE = 1955880000n;          // 1.29; 1.40; 1.45-1.47
   const Q_NUM = 1811n, Q_DEN = 4n;                                                          // 452¾ yugas at the Kali epoch
@@ -91,15 +91,17 @@
   const fracDeg = (num, den) => Number((num * TWO53) / den) / 9007199254740992 * 360;
 
   // ── mean places (1.53-1.54), exact residues ──────────────────────────────────────────────────────────────
-  /** Degrees of a body with `rev` revolutions a yuga, at civil spandas Sp since the Kali epoch. */
+  /** A count of spandas (BigInt, or { num, den } with den > 0) → [num, den]. */
+  const ratOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" ? [x.num, x.den] : [typeof x === "bigint" ? x : BigInt(x), 1n]);
+  /** Degrees of a body with `rev` revolutions a yuga, at spandas Sp since the Kali epoch (sphuta.js's clock). */
   function yugaDeg(rev, Sp) {
-    const den = Q_DEN * YUGA * SPD;
-    return fracDeg(mod(rev * (Q_NUM * YUGA * SPD + Q_DEN * Sp), den), den);
+    const [n, d] = ratOf(Sp), den = Q_DEN * YS * d;
+    return fracDeg(mod(rev * (Q_NUM * YS * d + Q_DEN * n), den), den);
   }
   /** Degrees of a body with `rev` revolutions a kalpa (1.41-1.44), counted from creation (1,955,880,000 years at Kali). */
   function kalpaDeg(rev, Sp, westward) {
-    const den = KALPA_YEARS * YUGA * SPD;
-    const d = fracDeg(mod(rev * (YEARS_GONE * YUGA * SPD + SUN_REV * Sp), den), den);
+    const [n, dd] = ratOf(Sp), den = KALPA_YEARS * YS * dd;
+    const d = fracDeg(mod(rev * (YEARS_GONE * YS * dd + SUN_REV * n), den), den);
     return westward ? mod(360 - d, 360) : d;                                               // 1.54: "cakrād viśodhitāḥ"
   }
   /** Mean daily motions in minutes a civil day. */
@@ -423,9 +425,9 @@
   const VIJAYA = 26;                                                                        // Vijaya's place in that list
   const JUP_REV = PLANETS.jupiter.rev;                                                     // 364,220 a yuga (1.31)
   const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
-  /** Mean Jupiter's revolutions since creation at civil spandas Sp since the Kali epoch, as the exact fraction num/den:
-   *  364,220 × (1,955,880,000 years + Sp of civil time) ÷ (4,320,000 years of a yuga) (1.45-1.47, 1.53). */
-  const jupiterRevolutions = (Sp) => ({ num: JUP_REV * (YEARS_GONE * YUGA * SPD + SUN_REV * Sp), den: SUN_REV * YUGA * SPD });
+  /** Mean Jupiter's revolutions since creation at spandas Sp since the Kali epoch, as the exact fraction num/den:
+   *  364,220 × (1,955,880,000 years + Sp of time) ÷ (4,320,000 years of a yuga) (1.45-1.47, 1.53). */
+  const jupiterRevolutions = (Sp) => { const [n, d] = ratOf(Sp); return { num: JUP_REV * (YEARS_GONE * YS * d + SUN_REV * n), den: SUN_REV * YS * d }; };
   /** SS 1.55: "dvādaśaghnā guroryātā bhagaṇā vartamānakaiḥ rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syurvijayādayaḥ" — Jupiter's
    *  revolutions gone × 12, with the signs, cleared of sixties: the years from Vijaya. Exact (BigInt) from mean Jupiter
    *  since creation (1.45-1.47). Reading "A" (default, opts.zero 0) [reading]: the signs gone in the current revolution

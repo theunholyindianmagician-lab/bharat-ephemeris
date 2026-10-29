@@ -32,7 +32,10 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const YUGA_DAYS = 1577917500n;
-  const SPD = 328050000000n;                                   // spandas per ahorātra (lattice-invariants.test.js)
+  const N = 328050000000n;                                     // the spanda lattice: spandas per ahorātra (lattice-invariants.test.js)
+  const SPD = N;                                               // spandas per civil day: this module's clock counts the civil day
+  const YUGA_SPANDAS = YUGA_DAYS * SPD;                        // spandas of the clock in one yuga
+  const SAVANA_DAY = Object.freeze({ num: SPD, den: 1n });     // spandas of the clock in one civil day, exact
   const ARCSEC = 1296000n;                                     // 360 × 3600
   const REV = Object.freeze({ sun: 4320000n, moon: 57753336n, apogee: 488219n, node: 232226n });
   const RETROGRADE = Object.freeze({ sun: false, moon: false, apogee: false, node: true });
@@ -47,20 +50,32 @@
 
   const mod = (x, m) => ((x % m) + m) % m;
   const bodyOf = (b) => { if (!(b in REV)) throw new RangeError(`parahita-madhyama: unknown body "${b}"`); return b; };
+  const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+  const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
+  /** A count of spandas: a BigInt, or an exact rational { num, den } (den > 0) → [num, den]. */
+  const ratOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den > 0n ? [x.num, x.den] : [typeof x === "bigint" ? x : BigInt(x), 1n]);
+  const exact = (num, den) => { const g = gcd(num, den) || 1n; return den / g === 1n ? num / g : { num: num / g, den: den / g }; };
+  /** Spandas since the Kali epoch on this canon's clock from civil days: a BigInt day count exactly (a BigInt when whole,
+   *  else { num, den }); a number to the nearest spanda. */
+  function spandasOfDays(days) {
+    if (typeof days === "bigint") return exact(days * SAVANA_DAY.num, SAVANA_DAY.den);
+    const whole = Math.floor(days), A = BigInt(whole) * SAVANA_DAY.num, q = floorDiv(A, SAVANA_DAY.den);
+    return q + BigInt(Math.round(Number(A - q * SAVANA_DAY.den) / Number(SAVANA_DAY.den) + (days - whole) * (Number(SAVANA_DAY.num) / Number(SAVANA_DAY.den))));
+  }
 
-  /** Mean longitude at `spandas` since the Kali epoch, as an exact rational number of arcseconds in [0, 1,296,000). */
+  /** Mean longitude at `spandas` (a BigInt or { num, den }) since the Kali epoch, as an exact rational number of arcseconds in [0, 1,296,000). */
   function meanArcsec(body, spandas) {
     bodyOf(body);
-    const S = typeof spandas === "bigint" ? spandas : BigInt(spandas);
-    const den = YUGA_DAYS * SPD;
-    const t = KALI_START_ELAPSED * SPD + S;                    // spandas since the start of the yuga
+    const [S, d] = ratOf(spandas);
+    const den = YUGA_SPANDAS * d;
+    const t = YUGA_SPANDAS * 3n / 4n * d + S;                  // spandas since the start of the yuga (¾ of it gone at the Kali start)
     const num = RETROGRADE[body] ? mod(-(t * REV[body]), den) : mod(t * REV[body], den);
     return { num: num * ARCSEC, den };
   }
   /** Kali years elapsed minus 3179 minus 444: the n of the Śakābda rule, as an exact rational. */
   function sakabdaYears(spandas) {
-    const S = typeof spandas === "bigint" ? spandas : BigInt(spandas);
-    return { num: S * REV.sun - (SAKA_KALI_OFFSET + SAKA_ZERO) * YUGA_DAYS * SPD, den: YUGA_DAYS * SPD };
+    const [S, d] = ratOf(spandas);
+    return { num: S * REV.sun - (SAKA_KALI_OFFSET + SAKA_ZERO) * YUGA_SPANDAS * d, den: YUGA_SPANDAS * d };
   }
   /** Śakābda minutes to SUBTRACT (exact rational); `parameshvara` applies his 1/5 and 1/12. The Sun gets none. */
   function sakabdaMinutes(body, spandas, { parameshvara = true } = {}) {
@@ -103,5 +118,5 @@
     return Number((d * 1000000n * YUGA_DAYS) / (den * rate)) / 1e6;   // × synodic month (YUGA_DAYS/rate)
   }
 
-  return Object.freeze({ YUGA_DAYS, SPD, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, meanArcsec, sakabdaYears, sakabdaMinutes, sakabdaRevPerYuga, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
+  return Object.freeze({ YUGA_DAYS, N, SPD, YUGA_SPANDAS, SAVANA_DAY, spandasOfDays, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, meanArcsec, sakabdaYears, sakabdaMinutes, sakabdaRevPerYuga, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
 });

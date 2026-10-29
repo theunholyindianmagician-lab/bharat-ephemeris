@@ -13,15 +13,15 @@
  * BPHS does not say how long a daśā year is. The default is the text's year — twelve solar months (Sūrya-Siddhānta 14.10),
  * 1,577,917,828 ÷ 4,320,000 civil days — and the owner may choose another (see YEAR).
  * Every period is an exact rational number of spandas; at every level the children add up to the parent exactly.
- * Browser: window.Dasha (needs window.Panchanga, window.KalaDvara); node: module.exports.
+ * Browser: window.Dasha (needs window.Panchanga, window.KalaDvara, window.Sphuta); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./kala-dvara.js"));
-  else root.Dasha = factory(root.Panchanga, root.KalaDvara);
-})(typeof globalThis !== "undefined" ? globalThis : this, function dashaOf(P, K) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./kala-dvara.js"), require("./sphuta.js"));
+  else root.Dasha = factory(root.Panchanga, root.KalaDvara, root.Sphuta);
+})(typeof globalThis !== "undefined" ? globalThis : this, function dashaOf(P, K, SPH) {
   "use strict";
   function build(P) {
-  const SPD = 328050000000n;
+  const SAVANA = SPH.SAVANA_DAY;                       // spandas of sphuta.js's clock in one civil day, exact { num, den }
   const LORDS = Object.freeze(["Sūrya", "Candra", "Maṅgala", "Rāhu", "Guru", "Śani", "Budha", "Ketu", "Śukra"]);
   const YEARS = Object.freeze([6n, 10n, 7n, 18n, 16n, 19n, 17n, 7n, 20n]);
   const TOTAL = 120n;
@@ -58,8 +58,8 @@
     }
     throw new TypeError("dasha: year must be a name in YEAR or { num, den } civil days (BigInt)");
   }
-  /** Years (rational) → spandas (rational). */
-  const yearsToSpandas = (years, year) => mul(years, q(year.num * SPD, year.den));
+  /** Years (rational) → spandas (rational): × the year's civil days × the spandas of a civil day. */
+  const yearsToSpandas = (years, year) => mul(years, mul(q(year.num, year.den), q(SAVANA.num, SAVANA.den)));
 
   /** Mahādaśās from a birth instant (spandas, BigInt), the birth nakṣatra (1…27) and the elapsed fraction of it ({num, den}). */
   function mahadashas(birthSpandas, nakshatra, elapsed, opts) {
@@ -107,7 +107,7 @@
   function birthState(tDays, opts) {
     const L = P.limbsAt(tDays);
     const method = (opts && opts.balance) || "time";
-    const S = (x) => { const w = Math.floor(x); return BigInt(w) * SPD + BigInt(Math.round((x - w) * Number(SPD))); };
+    const S = (x) => SPH.spandasOfDays(x);                                 // the clock's door (sphuta.js), to the spanda
     let elapsed, start = null, end = null;
     if (method === "time") {
       start = P.prevChange(tDays, "nakshatra"); end = P.nextChange(tDays, "nakshatra");
@@ -125,15 +125,16 @@
   }
   /** A rational spanda count → civil date and local mean time at a site (deśāntara in degrees). */
   function toCivil(r, deshantara = 0, calendar = "gregorian") {
-    const local = add(r, q(BigInt(Math.round(deshantara * 1e6)) * SPD, 360000000n));
+    const local = add(r, mul(q(BigInt(Math.round(deshantara * 1e6)), 360000000n), q(SAVANA.num, SAVANA.den)));   // the deśāntara: a part of the civil day
     const whole = local.num / local.den - (local.num % local.den < 0n ? 1n : 0n);
-    const day = whole / SPD - (whole % SPD < 0n ? 1n : 0n);
-    const within = Number(whole - day * SPD) / Number(SPD) * 24;
+    const wd = whole * SAVANA.den, day = wd / SAVANA.num - (wd % SAVANA.num < 0n ? 1n : 0n);   // the civil day: ⌊whole ÷ SAVANA⌋
+    const within = Number(wd - day * SAVANA.num) / Number(SAVANA.num) * 24;
     const h = Math.floor(within), m = Math.floor((within - h) * 60), s = Math.floor(((within - h) * 60 - m) * 60);
     return { ...K.civilFromKaliDay(Number(day), calendar), time: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` };
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => dashaOf(P.withSine(name), K), LORDS, YEARS, TOTAL, LEVELS, YEAR, yearOf, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => dashaOf(P.withSine(name), K, SPH), LORDS, YEARS, TOTAL, LEVELS, YEAR, yearOf, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp,
+    SAVANA_DAY: SAVANA, yearsToSpandas, spandasOfDays: (x) => SPH.spandasOfDays(x) });
   }
   return build(P);
 });
