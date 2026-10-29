@@ -265,9 +265,10 @@ runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Grah
   assert(typeof planets.Venus.vikshepaDeg === 'number', 'Venus Vikṣepa is evaluated');
   assert(planets.Venus.vikshepaDeg !== 0, 'Venus Vikṣepa is non-zero (signed: south is negative, SS 2.57)');
 
-  // 5. Rahu and Ketu are always retrograde
-  assert.strictEqual(planets.Rahu.isRetrograde, true, 'Rahu is always retrograde');
-  assert.strictEqual(planets.Ketu.isRetrograde, true, 'Ketu is always retrograde');
+  // 5. Rāhu and Ketu (served as the Moon's real crossing tracks) are vakrī at this epoch — as a rule; for about 9% of the time,
+  //    near the eclipse seasons, a track goes mārgī
+  assert.strictEqual(planets.Rahu.isRetrograde, true, 'Rāhu is vakrī at this epoch');
+  assert.strictEqual(planets.Ketu.isRetrograde, true, 'Ketu is vakrī at this epoch');
   assert.strictEqual(planets.Rahu.motionType, 'Vakrī', 'Rahu is Vakrī');
   assert.strictEqual(planets.Ketu.motionType, 'Vakrī', 'Ketu is Vakrī');
 

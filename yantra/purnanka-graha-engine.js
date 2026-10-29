@@ -1050,7 +1050,11 @@ function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
   if (!BIJA) BIJA = require('./bija-samskara');
   const text = computeAllSpashtaGrahasPatha(aharganaQ, options);
   const t = Rational.from(aharganaQ).toNumber();
-  const at = (dt) => BIJA.bijaGrahas(t + dt).grahas;
+  // Rāhu and Ketu served as the Moon's real crossings make them (rahu-ketu-sandhi.js): each the line through its own last and next
+  // crossing of the Sun's path — not forced 180° apart; the mean pāta stays beside them (meanPataDeg)
+  const RKS = require('./rahu-ketu-sandhi');
+  const at = (dt) => { const g = BIJA.bijaGrahas(t + dt).grahas, s = RKS.sandhi(t + dt);
+    return { ...g, meanRahu: g.rahu, meanKetu: g.ketu, sandhi: s, rahu: { lam: s.rahu.lon, beta: 0 }, ketu: { lam: s.ketu.lon, beta: 0 } }; };
   const g0 = at(0), gm = at(-0.5), gp = at(0.5), gm1 = at(-1), gp1 = at(1);
   const wrap = (x) => { let d = x % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
   const key = { sun: 'sun', moon: 'moon', mars: 'mars', mercury: 'mercury', jupiter: 'jupiter', venus: 'venus', saturn: 'saturn', rahu: 'rahu', ketu: 'ketu' };
@@ -1074,6 +1078,12 @@ function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
       r.isRetrograde = daily < 0; r.motionType = daily < 0 ? 'Vakrī' : Math.abs(daily) <= 0.03 ? 'Stambhana' : 'Mārgī';
       r.bijaKarnaAU = g0[k].karna;                                   // the construction's own distance (Earth–Sun = 1)
     }
+    if (name === 'rahu' || name === 'ketu') {                       // the crossing track's own motion: vakrī as a rule, mārgī for a while near the eclipse seasons
+      r.isRetrograde = daily < 0; r.motionType = daily < 0 ? 'Vakrī' : 'Mārgī';
+      const m = name === 'rahu' ? g0.meanRahu.lam : g0.meanKetu.lam, tr = g0.sandhi[name];
+      r.meanPataDeg = m; r.fromMeanPataDeg = Number(wrap(lam - m).toFixed(6));
+      r.sandhi = { last: { ahargana: tr.last.t, lonDeg: tr.last.lon }, next: { ahargana: tr.next.t, lonDeg: tr.next.lon } };
+    }
     if (name !== 'sun') {
       let el = Math.abs(wrap(lam - sunDeg)); r.elongationFromSunDeg = Number(el.toFixed(4));
       let lim = COMBUSTION_LIMITS_DEG[name] || 0; if (r.isRetrograde && name === 'mercury') lim = 12; if (r.isRetrograde && name === 'venus') lim = 8;
@@ -1081,8 +1091,8 @@ function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
     }
     out[name] = r;
   }
-  // Ketu is Rāhu's antipode exactly (on the lattice, not by two roundings)
-  if (out.rahu && out.ketu) { let k = out.rahu.spashta.add(10800n).mod(21600n); if (k.lt(0n)) k = k.add(21600n); out.ketu.spashta = k; out.ketu.spashtaDeg = k.toNumber() / 60; }
+  // Rāhu and Ketu are each their own crossing track; how far from opposite they stand at this instant
+  if (out.rahu && out.ketu) out.rahuKetuSeparationMinus180Deg = Number(wrap(out.ketu.spashtaDeg - out.rahu.spashtaDeg - 180).toFixed(6));
   out.grahaYuddha = detectGrahaYuddha(out);
   out.tier = 'bija';
   return out;

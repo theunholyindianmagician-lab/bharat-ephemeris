@@ -404,6 +404,10 @@ function evaluateOmniCosmicSystem(params = {}) {
     },
     planets,
     grahaYuddha,
+    // राहु-केतु सन्धि: the Moon's real crossings of the Sun's path around this instant, the Rāhu and Ketu they make, and the two laws
+    // (place: Sūrya against the pāta; time: Candra's apogee against the pāta) — the served Rāhu/Ketu (planets.Rahu/Ketu) are these
+    // crossing tracks; each carries meanPataDeg, the mean pāta beside it
+    rahuKetuSandhi: tier === 'bija' ? require('./rahu-ketu-sandhi').sandhi(aharganaQ.toNumber()) : null,
     vargasByGraha,
     dashas: {
       vimsottari: {

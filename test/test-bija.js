@@ -81,9 +81,15 @@ run('9. far beyond the measured span (500–3000) the tier stays finite and smoo
   assert(Math.abs(BM.wrap(b - a) - 0.9856) < 0.05);
 });
 
-run('10. Rāhu–Ketu are exact antipodes on the lattice', () => {
-  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n));
-  assert(all.ketu.spashta.sub(all.rahu.spashta).add(21600n).mod(21600n).eq(Q(10800n, 1n)));
+run('10. Rāhu and Ketu are served as the Moon\'s real crossings of the Sun\'s path (rahu-ketu-sandhi.js): each on its own crossing track, within 2° of the mean pāta — which stays exactly opposite — and within 0.4° of opposite to each other at one instant', () => {
+  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n)), wrap = (x) => ((x % 360) + 540) % 360 - 180;
+  assert.strictEqual(wrap(all.ketu.meanPataDeg - all.rahu.meanPataDeg - 180), 0, 'the mean pāta: one line, two ends');
+  for (const k of ['rahu', 'ketu']) {
+    assert(Math.abs(all[k].fromMeanPataDeg) < 2, `${k} ${all[k].fromMeanPataDeg}° from the mean pāta`);
+    const s = all[k].sandhi, f = (1872865 - s.last.ahargana) / (s.next.ahargana - s.last.ahargana);
+    assert(Math.abs(wrap(all[k].spashtaDeg - (s.last.lonDeg + f * wrap(s.next.lonDeg - s.last.lonDeg)))) < 1e-6, `${k} on the line through its crossings`);
+  }
+  assert(Math.abs(all.rahuKetuSeparationMinus180Deg) < 0.4, `Ketu − Rāhu − 180° = ${all.rahuKetuSeparationMinus180Deg}`);
 });
 
 run('11. outside 1850–2150: every graha against the owner\'s own N-body (test-bija-dirgha.json, 160 instants 500–3000 never fitted), continuous at both edges, unchanged inside', () => {
@@ -167,5 +173,24 @@ run('13. बन्ध: inside 1850–2150 the Sun–Moon means are whole counts 
   assert(gap2 < 5e-5, `a new seal: bound means ${(gap2 * 1e6).toFixed(1)} µas from its slot means`);
 });
 
+run('14. राहु-केतु सन्धि: the Moon\'s real crossings of the Sun\'s path are not opposite — the place law (Sūrya against the pāta) and the time law (Candra\'s apogee against the pāta) measured on this engine\'s own crossings hold on them; the mean shortfall is the pāta\'s half-draconic regression from the bound counts', () => {
+  const RK = require('./rahu-ketu-sandhi'), rec = RK.record(), cb = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
+  const node = -Number(cb.counts.rahu), moon = Number(cb.counts.moon);
+  assert(Math.abs(rec.meanRegressionHalfDraconicDeg - 180 * node / (moon + node)) < 1e-12);
+  assert(Math.abs(rec.observed.nextMinusThisMinus180.mean + rec.meanRegressionHalfDraconicDeg) < 0.01, 'the mean shortfall is the pāta\'s regression in half a draconic month');
+  const X = RK.crossingsBetween(1871845, 1871845 + 730), wrap = (x) => ((x + 540) % 360) - 180;
+  assert(X.length > 50);
+  let worstPlace = 0, worstTime = 0;
+  for (let i = 0; i < X.length; i++) {
+    const x = X[i]; assert(Math.abs(RK.moonCivil(x.t).beta) < 1e-6, 'on the Sun\'s path');
+    worstPlace = Math.max(worstPlace, Math.abs(x.offset - RK.placeLaw(x.args)));
+    if (i + 1 < X.length) { assert.notStrictEqual(x.kind, X[i + 1].kind); worstTime = Math.max(worstTime, Math.abs(X[i + 1].t - x.t - RK.timeLaw(x.args))); }
+  }
+  assert(worstPlace < 0.25 && worstTime < 0.5, `law vs crossings: place ${worstPlace.toFixed(3)}°, time ${worstTime.toFixed(3)} d`);
+  const s = RK.sandhi(1872865.3);
+  assert(s.rahu && s.ketu && Math.abs(s.separationMinus180) < 0.4, JSON.stringify(s.separationMinus180));   // at one instant the two crossing tracks: 180° ± 0.34° (1950–2050)
+  assert(Math.abs(wrap(s.rahu.lon - s.rahu.last.lon)) < 2 && Math.abs(wrap(s.ketu.lon - s.ketu.last.lon)) < 2);
+});
+
 console.log('\n  holdout (60 instants, ″):', fx.keys.map((k) => `${k} ${rms(errs[k].lon).toFixed(2)}/${errs[k].lat.length ? rms(errs[k].lat).toFixed(2) : '–'}`).join('  '));
-console.log(`  ${passed}/13 bīja gates pass.\n`);
+console.log(`  ${passed}/14 bīja gates pass.\n`);

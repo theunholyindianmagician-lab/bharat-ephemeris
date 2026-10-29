@@ -36,6 +36,7 @@ const shastraPatha = require('./shastra-patha');
 const udayaBija = require('./udaya-bija');
 const bijaSamskara = require('./bija-samskara');
 const bandhaTantra = require('./purnanka-bandha-tantra');
+const rahuKetuSandhi = require('./rahu-ketu-sandhi');
 
 module.exports = {
   // 1. Spanda Integer Lattice
@@ -102,6 +103,7 @@ module.exports = {
   // 23. Śāstra-pāṭha tier — Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya, Jyotirmīmāṃsā, candravākyas, by the texts' own arithmetic
   shastraPatha,
   // the bīja tier (Vedic bīja-saṃskāra) and its frame (udaya-bīja: ε, ayanāṃśa, star-rotation; lagna; sunrise)
+  rahuKetuSandhi,
   bijaSamskara,
   udayaBija,
   // the closed system of the text's integers: frame, motion, locks, pulse, Abhijit chain, ℤ/9, rings, axis (exact)
