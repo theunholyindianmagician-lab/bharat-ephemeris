@@ -1,6 +1,6 @@
 const SSP='/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/',BEO='/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
 const T=require(SSP+'purnanka-bandha-tantra.js'),{Q}=require(SSP+'spanda-lattice.js');require(BEO+'math-core.js');const ST=require(BEO+'siddhanta-tier.js');
-const SW=require('/tmp/res/swiss-grid.json'),N=1640250000000,LANKA=75.7885/360,w=(x)=>((x+540)%360+360)%360-180;
+const SW=require('/tmp/res/swiss-grid.json'),N=Number(require(SSP+'spanda-lattice.js').N_SPANDAS),LANKA=75.7885/360,w=(x)=>((x+540)%360+360)%360-180;
 let a=[],rows=[];
 SW.jd.forEach((jd,n)=>{const ay=ST.ayanamsha(jd,{timeScale:'TT'}).deg;a.push((SW.ayanLahiri[n]-ay)*3600);
  const tau=Q(BigInt(Math.round((jd-588465.5+LANKA)*1e9)),10n**9n);const rk=((T.anglesAt(tau).lin.N_M-T.patra()._frame)%N+N)%N/N*360;

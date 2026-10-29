@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..', '..') + '/', BEO = '/Users/theunholyindi
 require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require(ROOT + 'bija-samskara.js'), P = BM.patra().params;
 const G = require(ROOT + 'shastra-patha/ss-graha.js'), S = require(ROOT + 'shastra-patha/sphuta.js');
-const LANKA = 75.7885 / 360, E = 1871845, C = 1577917828n, PARA = 72000000n, N = 1640250000000n, DAYS = C * PARA;
+const LANKA = 75.7885 / 360, E = 1871845, C = 1577917828n, PARA = 72000000n, N = require(ROOT + 'spanda-lattice.js').N_SPANDAS, DAYS = C * PARA;
 const mod = (a, m) => ((a % m) + m) % m, w = (x) => mod(x + 180, 360) - 180;
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani'], PL = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
 const civilOfUT = (jd) => jd - 588465.5 + LANKA;

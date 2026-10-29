@@ -4,7 +4,7 @@ const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-en
 const T = require(SSP + 'purnanka-bandha-tantra.js'), { Q } = require(SSP + 'spanda-lattice.js');
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
 const DE = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/de440-reference.json'), SW = require('/tmp/res/swiss-grid.json');
-const C = 173.1446326847695, GMS = 2.9591220828411951e-4, J2000 = 2451545, LANKA = 75.7885 / 360, N = 1640250000000;
+const C = 173.1446326847695, GMS = 2.9591220828411951e-4, J2000 = 2451545, LANKA = 75.7885 / 360, NB = require(SSP + 'spanda-lattice.js').N_SPANDAS, N = Number(NB);
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));
 const w = (x) => ((x + 540) % 360 + 360) % 360 - 180;
@@ -34,7 +34,7 @@ SW.jd.forEach((jd, n) => {
   for (const b of BODIES) {
     const nv = EO.apparentEclipticOfDate(nasa(b, i), Tc);
     const g = T.apparentB(b, tau), u = g.u, P = T.patra();
-    const sid = Number(((T.argS(Q(BigInt(Math.round(u[0] * 1e15)), 10n ** 15n), Q(BigInt(Math.round(u[1] * 1e15)), 10n ** 15n)) - BigInt(P._frame)) % 1640250000000n + 1640250000000n) % 1640250000000n) / N * 360;
+    const sid = Number(((T.argS(Q(BigInt(Math.round(u[0] * 1e15)), 10n ** 15n), Q(BigInt(Math.round(u[1] * 1e15)), 10n ** 15n)) - BigInt(P._frame)) % NB + NB) % NB) / N * 360;
     const bLon = (sid + ay) % 360, bLat = Math.atan2(u[2], Math.hypot(u[0], u[1])) * 180 / Math.PI;
     const sLon = SW.lon[b][n], sLat = SW.lat[b][n];
     push(b + ':B−N', w(bLon - nv.lonDeg) * 3600); push(b + ':S−N', w(sLon - nv.lonDeg) * 3600); push(b + ':B−S', w(bLon - sLon) * 3600);

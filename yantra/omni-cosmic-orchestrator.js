@@ -13,7 +13,7 @@
  *     are served under their own keys and never feed a śāstra number.
  */
 
-const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS, SPANDAS_PER_ARCMIN } = require('./spanda-lattice');
 const { computeParamparikAhargana } = require('./paramparik-ganita');
 const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija, computeAllSpashtaGrahasPatha } = require('./purnanka-graha-engine');
 const { YUGA_CIVIL_DAYS, YUGA_SOLAR_YEARS } = require('./spanda-lattice');
@@ -97,7 +97,7 @@ function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
 
   function formatGraha(g, sanskritKey) {
     const arcminQ = g.spashta || Q(0n, 1n);
-    const spandasQ = arcminQ.mul(Q(75937500n, 1n));
+    const spandasQ = arcminQ.mul(Q(SPANDAS_PER_ARCMIN, 1n));
     let spandas = spandasQ.round();
     spandas = ((spandas % N_SPANDAS) + N_SPANDAS) % N_SPANDAS;
 
@@ -177,7 +177,7 @@ function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
  */
 function evaluateOmniCosmicSystem(params = {}) {
   const ahargana = params.ahargana !== undefined ? params.ahargana : 1872865;
-  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : 745858125000n;
+  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : N_SPANDAS * 1637n / 3600n;   // default: 1637/3600 of the day (10:54:48 after Laṅkā midnight)
 
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
@@ -224,7 +224,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 2. Compute All 24 Classical Vargas for each Graha on Pure Spanda Lattice
   const vargasByGraha = {};
   for (const [grahaName, p] of Object.entries(planets)) {
-    const arcmin = p.arcminQ || Q(p.spandas, 75937500n);
+    const arcmin = p.arcminQ || Q(p.spandas, SPANDAS_PER_ARCMIN);
     vargasByGraha[grahaName] = {
       spandas: p.spandas,
       trueLongitudeDeg: p.trueLongitudeDeg,
@@ -234,7 +234,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   }
 
   // 3. Daśā Calculations (Moon's exact position on Spanda Lattice)
-  const moonArcmin = planets.Moon.arcminQ || Q(planets.Moon.spandas, 75937500n);
+  const moonArcmin = planets.Moon.arcminQ || Q(planets.Moon.spandas, SPANDAS_PER_ARCMIN);
   const vimsottariBalance = computeDashaBalanceAtBirth(moonArcmin);
 
   // Elapsed time (say age 32.5 years or user-defined)
@@ -248,12 +248,12 @@ function evaluateOmniCosmicSystem(params = {}) {
   const userAge = params.age !== undefined ? params.age : 33;
   const bcp = computeBhriguChakraProgression(userAge, lagnaSign);   // the second argument is the lagna rāśi
 
-  const rahuArcmin = planets.Rahu.arcminQ || Q(planets.Rahu.spandas, 75937500n);
+  const rahuArcmin = planets.Rahu.arcminQ || Q(planets.Rahu.spandas, SPANDAS_PER_ARCMIN);
   const bhriguBindu = computeBhriguBindu(moonArcmin, rahuArcmin);
 
   // 5. Parāśara Special Lagnas & Upagrahas
   // BPHS 5: the special lagnas count from the Sun AT SUNRISE (udaya-kālika ravi); the engine's API takes hours = ghaṭī × 2/5
-  const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, 75937500n);
+  const sunArcmin = planets.Sun.arcminQ || Q(planets.Sun.spandas, SPANDAS_PER_ARCMIN);
   const sunriseSunArcmin = sunriseSunDeg !== null ? Q(BigInt(Math.round(sunriseSunDeg * 60 * 1e9)), 1000000000n)          // the bīja Sun at the day's sunrise
     : sunArcmin.sub(Q(BigInt(Math.round(planets.Sun.dailyMotionArcmin * istakalaGhati / 60 * 1000000)), 1000000n)).mod(21600n);
   const istakalaHoursQ = Q(BigInt(Math.round(istakalaGhati * 1000000)), 1000000n).mul(2n).div(5n);

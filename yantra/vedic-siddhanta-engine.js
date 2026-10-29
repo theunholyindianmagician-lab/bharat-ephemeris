@@ -33,7 +33,7 @@
  * ६. वैदिक सङ्कल्प पाठ (Automatic Ritual Saṅkalpa Generator)
  */
 
-const { Rational, Q, N_SPANDAS, integerBisection } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS, integerBisection, SPANDAS_PER_GHATI, SPANDAS_PER_PALA } = require('./spanda-lattice');
 const {
   BHAGANAS,
   EPICYCLES,
@@ -237,8 +237,7 @@ function ishtakalaToSpandas(ishtakalaGhati = 27, ishtakalaPala = 17) {
   // १ अहोरात्र = ६० घटी = १,६४०,२५०,०००,००० स्पन्द (2⁷·3⁸·5⁹)
   // १ घटी = २७,३३७,५००,००० स्पन्द
   // १ पल = ४५५,६२५,००० स्पन्द
-  const SPANDAS_PER_GHATI = 27337500000n;
-  const SPANDAS_PER_PALA  = 455625000n;
+  // SPANDAS_PER_GHATI = N/60, SPANDAS_PER_PALA = N/3600 (spanda-lattice.js)
 
   const g = BigInt(Math.floor(ishtakalaGhati));
   const p = BigInt(Math.floor(ishtakalaPala));

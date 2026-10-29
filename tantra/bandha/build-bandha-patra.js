@@ -13,7 +13,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const SRC = '/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/drik-siddhanta-series.json';
 const raw = fs.readFileSync(SRC), S = JSON.parse(raw);
-const N = 1640250000000n, KD = 1577917828000n;                 // spandas per turn; civil days per kalpa
+const N = require(path.join(__dirname, '..', '..', 'spanda-lattice.js')).N_SPANDAS, KD = 1577917828000n;   // spandas per turn (the engine's N); civil days per kalpa
 // τ₀ = J2000 TT in τ (days from Laṅkā midnight at the Kali start): 2451545 − 588465.5 + 75.7885/360
 const TAU0 = { n: 2451545n * 3600000n - 588465n * 3600000n - 1800000n + 757885n, d: 3600000n };
 const toRat = (x, scale = 10n ** 18n) => { const s = x.toFixed(18); const neg = s.startsWith('-'); const [i, f] = s.replace('-', '').split('.'); let v = BigInt(i) * scale + BigInt((f + '0'.repeat(18)).slice(0, 18)); return neg ? -v : v; }; // x·10¹⁸ as BigInt

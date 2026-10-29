@@ -39,7 +39,7 @@ if (mode !== 'served') {
   console.log(`Citrā's star in the frame: 180° ${out.direct.citraMinus180Arcsec.mean.toFixed(2)}″ (${out.direct.citraMinus180Arcsec.min.toFixed(2)} … ${out.direct.citraMinus180Arcsec.max.toFixed(2)}″)\n`);
 }
 if (mode !== 'direct') {
-  const O = require(SSP + 'omni-cosmic-orchestrator.js'), NS = 1640250000000, rows = [];
+  const O = require(SSP + 'omni-cosmic-orchestrator.js'), NS = Number(require(SSP + 'spanda-lattice.js').N_SPANDAS), rows = [];
   for (let jd = F.SPAN_TT[0] + 0.79; jd < F.SPAN_TT[1] - 2; jd += 61.3) {
     const ut = ST.utOfTT(jd), t = ut - 588465.5 + F.LANKA, day = Math.floor(t), sp = Math.round((t - day) * NS);
     const r = O.evaluateOmniCosmicSystem({ ahargana: day, subDaySpanda: sp }), d = {};
