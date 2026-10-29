@@ -172,7 +172,9 @@
 
   // ── festival rules [unverified] ─────────────────────────────────────────────────────────────────
   // month: amānta month name; tithi: 1-15 in the pakṣa; kala: which window must hold the tithi; prefer: when two days
-  // qualify ("first", "second" or "more" = the larger share of the window); avoid: karaṇas whose time is cut out.
+  // qualify ("first", "second" or "more" = the larger share of the window); avoid: karaṇas whose time is cut out;
+  // viddha "arunodaya" | "sunrise" (Vaiṣṇava): the previous tithi must not touch aruṇodaya (ekādaśī) or the sunrise (other
+  // vratas), else the next day; tradition: smārta / vaiṣṇava (D16).
   const S_ = "śukla", K_ = "kṛṣṇa";
   const RULES = Object.freeze([
     { id: "vasanta-pancami", name: "Vasanta Pañcamī", month: "Māgha", paksha: S_, tithi: 5, kala: "purvahna", prefer: "more" },
@@ -184,11 +186,13 @@
     { id: "hanuman-jayanti", name: "Hanumān Jayantī (Caitra pūrṇimā)", month: "Caitra", paksha: S_, tithi: 15, kala: "sunrise", prefer: "first" },
     { id: "akshaya-tritiya", name: "Akṣaya Tṛtīyā", month: "Vaiśākha", paksha: S_, tithi: 3, kala: "purvahna", prefer: "more" },
     { id: "ratha-yatra", name: "Ratha Yātrā", month: "Āṣāḍha", paksha: S_, tithi: 2, kala: "sunrise", prefer: "first" },
-    { id: "devashayani-ekadashi", name: "Devaśayanī Ekādaśī", month: "Āṣāḍha", paksha: S_, tithi: 11, kala: "sunrise", prefer: "first", note: "simplified: the daśamī-viddha rules are not applied" },
+    { id: "devashayani-ekadashi", name: "Devaśayanī Ekādaśī (Smārta)", tradition: "smārta", month: "Āṣāḍha", paksha: S_, tithi: 11, kala: "sunrise", prefer: "first", note: "Smārta: ekādaśī at sunrise — a day whose sunrise holds daśamī (daśamī-viddha) is passed over; in vṛddhi the first day" },
+    { id: "devashayani-ekadashi-vaishnava", name: "Devaśayanī Ekādaśī (Vaiṣṇava)", tradition: "vaiṣṇava", month: "Āṣāḍha", paksha: S_, tithi: 11, kala: "sunrise", prefer: "second", viddha: "arunodaya", note: "Vaiṣṇava: ekādaśī at sunrise and free of daśamī at aruṇodaya (4 nāḍī before sunrise); if daśamī touches aruṇodaya the fast moves to the next day; in vṛddhi the second day" },
     { id: "guru-purnima", name: "Guru Pūrṇimā", month: "Āṣāḍha", paksha: S_, tithi: 15, kala: "sunrise", prefer: "first" },
     { id: "naga-pancami", name: "Nāga Pañcamī", month: "Śrāvaṇa", paksha: S_, tithi: 5, kala: "purvahna", prefer: "more" },
     { id: "raksha-bandhana", name: "Rakṣā Bandhana", month: "Śrāvaṇa", paksha: S_, tithi: 15, kala: "aparahna", prefer: "more", avoid: ["Viṣṭi"] },
-    { id: "janmashtami", name: "Kṛṣṇa Janmāṣṭamī", month: "Śrāvaṇa", paksha: K_, tithi: 8, kala: "nishitha", prefer: "more", purnimanta: "Bhādrapada" },
+    { id: "janmashtami", name: "Kṛṣṇa Janmāṣṭamī (Smārta)", tradition: "smārta", month: "Śrāvaṇa", paksha: K_, tithi: 8, kala: "nishitha", prefer: "more", purnimanta: "Bhādrapada" },
+    { id: "janmashtami-vaishnava", name: "Kṛṣṇa Janmāṣṭamī (Vaiṣṇava)", tradition: "vaiṣṇava", month: "Śrāvaṇa", paksha: K_, tithi: 8, kala: "sunrise", prefer: "second", viddha: "sunrise", purnimanta: "Bhādrapada", note: "Vaiṣṇava: aṣṭamī at sunrise, never saptamī-viddhā (udaya-vedha: saptamī holding the sunrise; the aruṇodaya-vedha is the ekādaśī rule); in vṛddhi the second day" },
     { id: "ganesha-caturthi", name: "Gaṇeśa Caturthī", month: "Bhādrapada", paksha: S_, tithi: 4, kala: "madhyahna", prefer: "more" },
     { id: "ananta-caturdashi", name: "Ananta Caturdaśī", month: "Bhādrapada", paksha: S_, tithi: 14, kala: "sunrise", prefer: "first" },
     { id: "ghatasthapana", name: "Śāradīya Navarātri begins (Ghaṭasthāpana)", month: "Āśvina", paksha: S_, tithi: 1, kala: "sunrise", prefer: "first" },
@@ -203,7 +207,8 @@
     { id: "govardhana", name: "Govardhana Pūjā · Annakūṭa", month: "Kārttika", paksha: S_, tithi: 1, kala: "sunrise", prefer: "first" },
     { id: "bhratri-dvitiya", name: "Bhrātṛ Dvitīyā", month: "Kārttika", paksha: S_, tithi: 2, kala: "aparahna", prefer: "more" },
     { id: "chhath", name: "Sūrya Ṣaṣṭhī (Chaṭh)", month: "Kārttika", paksha: S_, tithi: 6, kala: "sayahna", prefer: "more" },
-    { id: "prabodhini-ekadashi", name: "Prabodhinī Ekādaśī", month: "Kārttika", paksha: S_, tithi: 11, kala: "sunrise", prefer: "first", note: "simplified: the daśamī-viddha rules are not applied" },
+    { id: "prabodhini-ekadashi", name: "Prabodhinī Ekādaśī (Smārta)", tradition: "smārta", month: "Kārttika", paksha: S_, tithi: 11, kala: "sunrise", prefer: "first", note: "Smārta: ekādaśī at sunrise — a day whose sunrise holds daśamī (daśamī-viddha) is passed over; in vṛddhi the first day" },
+    { id: "prabodhini-ekadashi-vaishnava", name: "Prabodhinī Ekādaśī (Vaiṣṇava)", tradition: "vaiṣṇava", month: "Kārttika", paksha: S_, tithi: 11, kala: "sunrise", prefer: "second", viddha: "arunodaya", note: "Vaiṣṇava: ekādaśī at sunrise and free of daśamī at aruṇodaya (4 nāḍī before sunrise); if daśamī touches aruṇodaya the fast moves to the next day; in vṛddhi the second day" },
     { id: "kartika-purnima", name: "Kārttika Pūrṇimā", month: "Kārttika", paksha: S_, tithi: 15, kala: "sunrise", prefer: "first" },
     { id: "gita-jayanti", name: "Gītā Jayantī", month: "Mārgaśīrṣa", paksha: S_, tithi: 11, kala: "sunrise", prefer: "first" },
     { id: "makara-sankranti", name: "Makara Saṅkrānti", solar: 9 },
@@ -237,6 +242,18 @@
       cands.push({ N, window: w, share, rise: W.rise, next: W.next, atSunrise: span.start <= W.rise && W.rise < span.end });
     }
     if (!cands.length) return null;      // no civil day near the tithi has the rule's kāla window (a polar day, or no moonrise)
+    if (rule.viddha === "arunodaya" || rule.viddha === "sunrise") {   // Vaiṣṇava (D16) [unverified: common practice]: udaya-vyāpinī;
+      // vedha at aruṇodaya (ekādaśī: the previous tithi within 4 nāḍī before sunrise) or at sunrise (other vratas)
+      const ud = cands.filter((c) => c.atSunrise), clean = (c) => span.start <= c.rise - (rule.viddha === "arunodaya" ? 4 * P.NADI_DAYS : 0);
+      if (ud.length >= 2) return { N: ud[1].N, window: ud[1].window, share: 1, tithiSpan: span, fallback: false, alternatives: ud.length };
+      if (ud.length === 1 && clean(ud[0])) return { N: ud[0].N, window: ud[0].window, share: 1, tithiSpan: span, fallback: false, alternatives: 1 };
+      // viddha (one udaya day, the previous tithi at its aruṇodaya) or kṣaya (no sunrise holds the tithi; the day it begins
+      // has the previous tithi at sunrise): the next day
+      const base = ud.length === 1 ? ud[0] : cands.find((c) => c.rise <= span.start && span.start < c.next);
+      const W = base && kalaWindows(base.N + 1, site, opts);
+      if (W) return { N: base.N + 1, window: W.sunrise, share: 0, tithiSpan: span, fallback: false, alternatives: ud.length,
+        viddhaShift: { from: base.N, reason: ud.length === 1 ? "the previous tithi touches aruṇodaya (4 nāḍī before sunrise)" : "kṣaya: no sunrise holds the tithi" } };
+    }
     let hits = cands.filter((c) => c.share > 0), pick, fallback = false;
     if (hits.length === 1) pick = hits[0];
     else if (hits.length > 1) pick = rule.prefer === "second" ? hits[1] : rule.prefer === "more" ? hits.reduce((a, b) => (b.share > a.share + 1e-9 ? b : a)) : hits[0];

@@ -71,7 +71,7 @@ test('2026 at Ujjayinī: each rule falls once, in its month, with its tithi in i
   for (const r of U.RULES) assert.equal(ids.filter((x) => x === r.id).length, 1, r.id);
   for (const f of fs_) {
     assert.match(f.status, /unverified/);
-    if (!f.tithi || f.fallback) continue;
+    if (!f.tithi || f.fallback) continue; if (f.viddhaShift) { assert.equal(f.N, f.viddhaShift.from + 1, `${f.id}: a viddha day moves to the next`); continue; }
     const idx = (f.paksha === 'kṛṣṇa' ? 15 : 0) + f.tithi;
     const at = f.kala === 'sunrise' || f.kala === 'candrodaya' ? f.window[0] : (Math.max(f.window[0], f.tithiSpan.start) + Math.min(f.window[1], f.tithiSpan.end)) / 2;
     assert.equal(P.limbsAt(at).tithi, idx, `${f.id}: tithi ${idx} in its ${f.kala}`);
@@ -163,4 +163,28 @@ test('moonrise belongs to its civil day: between this sunrise and the next, or n
     assert.ok(m > r0 && m < r1, `day ${N}`);
   }
   assert.ok(none >= 5 && none <= 20, `days without a moonrise: ${none}`);
+});
+
+test('D16 (owner decision 2026-10-29): Smārta and Vaiṣṇava dates side by side, on the served tier, against the reference 2026-2030', () => {
+  // reference: the 2026-10-29 audit's independent engine (pyswisseph, Lahiri), which matched Drik Panchang on 87/90 dates;
+  // Prabodhinī 2026 Vaiṣṇava = Drik's Gauṇa ekādaśī (kṣaya ekādaśī, so the fast moves to the dvādaśī day)
+  const ST = require('./ss-tier.js'), UD = ST.utsava({ samskara: ST.DEFAULT_SAMSKARA }), MER = ST.MERIDIAN_DEG;
+  const ymd = (N) => { const c = K.civilFromKaliDay(N, 'gregorian'); return `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`; };
+  const REF = { 2026: ['2026-09-04', '2026-09-04'], 2027: ['2027-08-24', '2027-08-25'], 2028: ['2028-08-13', '2028-08-13'], 2029: ['2029-08-31', '2029-09-01'], 2030: ['2030-08-20', '2030-08-21'] };
+  const rules = UD.RULES.filter((r) => r.tradition);
+  assert.deepEqual(rules.map((r) => r.id).sort(), ['devashayani-ekadashi', 'devashayani-ekadashi-vaishnava', 'janmashtami', 'janmashtami-vaishnava', 'prabodhini-ekadashi', 'prabodhini-ekadashi-vaishnava']);
+  for (const [lat, lon] of [[23.1765, 75.7682], [28.6139, 77.2090]]) {
+    const site = { latitude: lat, deshantara: lon - MER };
+    for (const y of [2026, 2027, 2028, 2029, 2030]) {
+      const f = UD.festivals(day(y, 1, 1), day(y + 1, 1, 1), site, { rules });
+      const on = (id) => ymd(f.find((x) => x.id === id).N);
+      assert.equal(on('janmashtami'), REF[y][0], `${y} ${lat}: Smārta Janmāṣṭamī (niśītha)`);
+      assert.equal(on('janmashtami-vaishnava'), REF[y][1], `${y} ${lat}: Vaiṣṇava Janmāṣṭamī (udaya, not saptamī-viddhā)`);
+      for (const e of ['devashayani-ekadashi', 'prabodhini-ekadashi']) assert.ok(f.find((x) => x.id === e + '-vaishnava').N - f.find((x) => x.id === e).N <= 1, `${y}: ${e} Vaiṣṇava is the Smārta day or the next`);
+    }
+    const f26 = UD.festivals(day(2026, 11, 1), day(2026, 12, 1), site, { rules });
+    assert.equal(ymd(f26.find((x) => x.id === 'prabodhini-ekadashi').N), '2026-11-20');
+    const v = f26.find((x) => x.id === 'prabodhini-ekadashi-vaishnava');
+    assert.equal(ymd(v.N), '2026-11-21'); assert.match(v.viddhaShift.reason, /kṣaya|aruṇodaya/);
+  }
 });
