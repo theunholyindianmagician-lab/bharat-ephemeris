@@ -1,0 +1,23 @@
+{
+ "jupiter": {
+  "amp": 921.2547442086538,
+  "phase": -9.328284179924074
+ },
+ "saturn": {
+  "amp": 2192.4190751566057,
+  "phase": 171.26197593494376
+ },
+ "zeroSum": {
+  "phaseDifferenceDeg": -179.40973988513213,
+  "ratioAS_AJ": 2.3798184909645874,
+  "periodYears": 3039.710644593105
+ },
+ "earthLunarWobble": {
+  "amp": 6.460328517750437,
+  "phase": 0.00969121797015963
+ },
+ "moonParallactic": {
+  "amp": null,
+  "phase": null
+ }
+}

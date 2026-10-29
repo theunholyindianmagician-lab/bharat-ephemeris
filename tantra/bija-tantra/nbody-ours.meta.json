@@ -1,0 +1,46 @@
+{
+ "samples": 986394,
+ "width": 22,
+ "columns": [
+  "t (civil days from the Kali start)",
+  "sun",
+  "moon",
+  "mercury",
+  "venus",
+  "mars",
+  "jupiter",
+  "saturn",
+  "moonNode",
+  "moonPerigee",
+  "mercuryPeri",
+  "mercuryNode",
+  "venusPeri",
+  "venusNode",
+  "earthPeri",
+  "earthNode",
+  "marsPeri",
+  "marsNode",
+  "jupiterPeri",
+  "jupiterNode",
+  "saturnPeri",
+  "saturnNode"
+ ],
+ "units": "rad; the text's frame (the seed's ecliptic, sidereal, fixed); the seven grahas geocentric longitudes; the Moon's node and perigee geocentric osculating; the planets' perihelion and node heliocentric osculating",
+ "masses": {
+  "mercury": 0,
+  "venus": 0.0000023749780522507274,
+  "earth": 0.000002855919345134321,
+  "moon": 3.5668621537212245e-8,
+  "mars": 0,
+  "jupiter": 0.0006361376926410161,
+  "saturn": 0.00019023373194608628
+ },
+ "aScale": {
+  "mercury": 1.0000015642983264,
+  "venus": 1.0000001109716157,
+  "earth": 1.0000077985653457,
+  "mars": 1.0000238657594103,
+  "moon": 1.0000003692606796
+ },
+ "minutes": 3.5443
+}
