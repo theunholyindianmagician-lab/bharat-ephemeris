@@ -296,7 +296,10 @@ function computeParipurnaVedicEngine({
   ishtakalaPala = 17,
   palabhaAngula = UJJAIN_PALABHA_ANGULA, // उज्जयिनी की विषुवच्छाया ५;८ अङ्गुल
   deshantaraYojana = 0,   // उज्जयिनी = ० योजन (प्रधान मध्यरेखा)
+  tier = 'bija',          // the engine's default: the bīja tier; 'patha' the text tier (patha: 'shuddha' — the text's own numbers)
+  patha,
 } = {}) {
+  const T = { tier, patha };
   // १. अहर्गण साधन
   const aData = computeSiddhanticAhargana(kaliYear, solarMonthsElapsed, tithisElapsedInMonth);
   const ahargana = aData.ahargana;
@@ -309,8 +312,10 @@ function computeParipurnaVedicEngine({
   const samvat = getSamvatsara(kaliYear, Q(ahargana, 1n));
 
   // ४. त्रिप्रश्न (पलभा, चरखण्ड एवं दिनमान) — सायन सूर्य = स्पष्ट सूर्य + अयनांश (SS 3.10; अयनांश 3.9–3.12 दोलन)
-  const ayanamshaDeg = ShastraSphuta.ayanamshaSS(ShastraSphuta.spandasOfDays(ahargana));
-  const trueSunDeg = engineTrueSun(Q(ahargana, 1n)).toNumber() / 60;
+  // the ayanāṃśa of the places' own frame: the text's 3.9–3.12 on its own numbers, or on measured ones (udaya-bīja) for the bīja
+  // tier and the text tier's re-measured numbers
+  const ayanamshaDeg = tier === 'patha' && patha === 'shuddha' ? ShastraSphuta.ayanamshaSS(ShastraSphuta.spandasOfDays(ahargana)) : require('./udaya-bija').ayanamsha(Number(ahargana));
+  const trueSunDeg = engineTrueSun(Q(ahargana, 1n), T).toNumber() / 60;
   const sayanaSunDeg = ((trueSunDeg + ayanamshaDeg) % 360 + 360) % 360;
   const trip = tripraśnaSādhana(palabhaAngula, sayanaSunDeg);
   // ऋतु (SS 14.10: सायन मकरादि द्वि-राशि = शिशिर…), मास (चैत्रादि, व्यतीत सौर मास से)
@@ -324,8 +329,8 @@ function computeParipurnaVedicEngine({
   const aharganaQ = new Rational(ahargana, 1n).add(dayFracQ);
 
   // सूर्य एवं चन्द्रमा के शुद्ध स्फुट (Arcminutes)
-  const lSunArcmin = engineTrueSun(aharganaQ);
-  const lMoonArcmin = engineTrueMoon(aharganaQ);
+  const lSunArcmin = engineTrueSun(aharganaQ, T);
+  const lMoonArcmin = engineTrueMoon(aharganaQ, T);
 
   const lSunDeg = lSunArcmin.toNumber() / 60;
   const lMoonDeg = lMoonArcmin.toNumber() / 60;
@@ -362,7 +367,7 @@ function computeParipurnaVedicEngine({
   const karanaData = getTraditionalKarana(karanaIndex1Based);
 
   // ६. नवग्रह स्फुट (DMS)
-  const grahas = computeAllGrahaSphutas(aharganaQ);
+  const grahas = computeAllGrahaSphutas(aharganaQ, T);
 
   // ७. वैदिक सङ्कल्प पाठ
   const sankalpaText = `
@@ -438,7 +443,15 @@ ${karanaData.name} करणे, इष्टकाले ${ishta.ghati} घट�
 }
 
 // ── आन्तरिक सहायक फलन (Internal Helpers) ────────────────────────────────────
-function engineTrueSun(aharganaQ) {
+// the Sun and Moon of a tier, as arcminutes: the bīja tier (default), or the text tier ({ tier: 'patha', patha })
+const bijaArcmin = (aharganaQ, k) => { const lam = require('./bija-samskara').bijaGrahas(Rational.from(aharganaQ).toNumber()).grahas[k].lam; return Q(BigInt(Math.round((((lam % 360) + 360) % 360) * 60 * 1e9)), 1000000000n); };
+function tierPlace(k, aharganaQ, T) {
+  if (!T || T.tier !== 'patha') return bijaArcmin(aharganaQ, k);
+  const GE = require('./purnanka-graha-engine');
+  return GE.computeRawSpashtaLongitude(k, aharganaQ, GE.pathaOptions({ patha: T.patha }));
+}
+function engineTrueSun(aharganaQ, T) {
+  if (T) return tierPlace('sun', aharganaQ, T);
   const meanSun = meanLongitudeArcmin('sun', aharganaQ);
   const apogee = meanLongitudeArcmin('sun_apogee', aharganaQ); // SS 1.41: the Sun's mandocca moves 387 rev/kalpa (77°7′48″ at the Kali start) — not a fixed 78°
   const manda = mandaphalaArcmin('sun', meanSun, apogee);
@@ -447,7 +460,8 @@ function engineTrueSun(aharganaQ) {
   return truePos;
 }
 
-function engineTrueMoon(aharganaQ) {
+function engineTrueMoon(aharganaQ, T) {
+  if (T) return tierPlace('moon', aharganaQ, T);
   const meanMoon = meanLongitudeArcmin('moon', aharganaQ);
   const apogee = meanLongitudeArcmin('moon_apogee', aharganaQ);
   const manda = mandaphalaArcmin('moon', meanMoon, apogee);
@@ -474,8 +488,9 @@ function formatDMS(deg) {
   };
 }
 
-function computeAllGrahaSphutas(aharganaQ) {
-  const all = computeAllSpashtaGrahasSS(aharganaQ);
+function computeAllGrahaSphutas(aharganaQ, T = { tier: 'bija' }) {
+  const GE = require('./purnanka-graha-engine');
+  const all = T.tier === 'patha' ? GE.computeAllSpashtaGrahasPatha(aharganaQ, { patha: T.patha }) : GE.computeAllSpashtaGrahasBija(aharganaQ);
 
   return {
     सूर्य:   formatDMS(all.sun.spashtaDeg),

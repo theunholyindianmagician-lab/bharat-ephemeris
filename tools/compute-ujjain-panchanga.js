@@ -137,7 +137,7 @@ function degToDMS(deg) {
 }
 
 // Compute true places via Sūrya-Siddhānta 4-Step Correction (Catvāraḥ Saṃskārāḥ)
-const allSpashta = engine.computeAllSpashtaGrahasSS(aharganaQ);
+const allSpashta = engine.computeAllSpashtaGrahasBija(aharganaQ);   // the engine's default tier (bīja)
 
 const grahaSphutas = {
   surya:   degToDMS(allSpashta.sun.spashtaDeg),

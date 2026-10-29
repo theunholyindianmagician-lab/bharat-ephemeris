@@ -13,6 +13,8 @@
 
 const engine = require('./index');
 const { Rational, Q, N_SPANDAS } = engine;
+// the engine's default tier (bīja) Sun and Moon, as arcminutes
+const tierArcmin = (aharganaQ, k) => { const lam = engine.bijaSamskara.bijaGrahas(Rational.from(aharganaQ).toNumber()).grahas[k].lam; return Q(BigInt(Math.round((((lam % 360) + 360) % 360) * 60 * 1e9)), 1000000000n); };
 
 const R = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
 for (const f of ['siddhanta-bija.js','siddhanta-drik.js','siddhanta-tier.js']) require(R+f);
@@ -43,8 +45,8 @@ function purnankaElongationDeg(t) {
   const spanda = BigInt(Math.round(frac * Number(N_SPANDAS)));
   const dayFracQ = new Rational(spanda, N_SPANDAS);
   const aharganaQ = new Rational(whole, 1n).add(dayFracQ);
-  const s = engine.trueSunLongitudeArcmin(aharganaQ);
-  const m = engine.trueMoonLongitudeArcmin(aharganaQ);
+  const s = tierArcmin(aharganaQ, 'sun');
+  const m = tierArcmin(aharganaQ, 'moon');
   let diff = m.sub(s);
   while (diff.lt(Q(0n))) diff = diff.add(Q(21600n));
   while (diff.gte(Q(21600n))) diff = diff.sub(Q(21600n));
@@ -57,7 +59,7 @@ function purnankaSunDeg(t) {
   const spanda = BigInt(Math.round(frac * Number(N_SPANDAS)));
   const dayFracQ = new Rational(spanda, N_SPANDAS);
   const aharganaQ = new Rational(whole, 1n).add(dayFracQ);
-  return engine.trueSunLongitudeArcmin(aharganaQ).toNumber() / 60;
+  return tierArcmin(aharganaQ, 'sun').toNumber() / 60;
 }
 
 function solvePurnankaRoot(targetDeg, lo, hi, isSolar = false) {
