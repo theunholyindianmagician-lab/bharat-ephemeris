@@ -241,7 +241,9 @@
        "s": 56,
        "e": 68,
        "h": "b6ab604da97c",
-       "rejected": "meta-commentary opener"
+       "en": "(Bhāṣya on purposes) This then is the purpose: in 'pramāṇe dvayasac' (P. 5.2.37). Just as here one has 'hastidvayasam' (reaching up to an elephant's height) and 'hastimātram', so also in the feminine 'hastinīdvayasam' and 'hastinīmātram' it would apply. This is not a valid purpose, for it is established by the list beginning with 'ajā'. This recitation is made in the ajādi list: 'dvayasac-daghañ-mātrac'. In 'vayasi prathame' (P. 4.1.20): just as one has 'kumārī' and 'kiśorī', so also 'vatsā' and 'kukaṭī' would occur here.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       },
       {
        "s": 68,
@@ -5205,7 +5207,9 @@
        "s": 0,
        "e": 2,
        "h": "d623972161eb",
-       "rejected": "meta-commentary opener"
+       "en": "Sūtra P. 4.2.51: 'khalagorathāt' (the affix yat occurs after khala, go, and ratha in the sense of 'suitable for it').",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }
@@ -7295,7 +7299,9 @@
        "s": 0,
        "e": 13,
        "h": "53f7bc96e6b7",
-       "rejected": "meta-commentary opener"
+       "en": "Sūtra P. 4.3.66: 'tasya vyākhyāna iti ca vyākhyātavyanāmnaḥ' (and an affix occurs in the sense of 'an exposition thereof' after a word naming that which is to be expounded). (Section on the meaning of exposition) (Introductory Bhāṣya to the Vārttika) Why are the meanings of 'being there' (bhava) and 'an exposition thereof' (vyākhyāna) enjoined simultaneously? Would it not be established simply by 'tasyedam' (belonging thereto, P. 4.3.120)? (Vārttika 1) 'In a simultaneous injunction, optionality is enjoined for being there and exposition.' (Bhāṣya) For in a simultaneous injunction, optionality is enjoined for both being there and exposition—either in the sense of 'being there' or in the sense of 'an exposition'. (Vārttika 2) 'Because a rule applied to that which ends in it has the same scope as that ending word, simultaneous injunction is made for being there and exposition.'",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       },
       {
        "s": 13,

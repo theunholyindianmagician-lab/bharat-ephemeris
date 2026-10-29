@@ -1,0 +1,182 @@
+<h1 id="s2">2. Description of the ephemerides · <span class="sa">ग्रह-गणना</span></h1>
+
+<h2 id="s2-1">2.1. Planetary and lunar ephemerides</h2>
+<h3 id="s2-1-1">2.1.1. Four tiers · <span class="sa">चतुर्विध गणना</span></h3>
+
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.29</div>
+<div class="v">युगे सूर्यज्ञशुक्राणां खचतुष्करदार्णवाः ।<br>कुजार्किगुरुशीघ्राणां भगणाः पूर्वयायिनाम् ॥</div>
+<div class="t">“In a yuga the revolutions of the Sun, Mercury and Venus, and of the śīghras of Mars, Saturn and Jupiter, all moving eastward, are kha-catuṣka-rada-arṇava” — four zeros, the teeth (32), the oceans (4): 4,320,000.</div></div>
+
+<p>The whole of Bhāratīya graha-gaṇita rests on whole numbers: so many revolutions of each body in a mahāyuga of 4,320,000 solar years and 1,577,917,828 civil days. A mean place is the fractional part of revolutions × days ÷ civil days of the yuga. Because every one of these numbers is an integer, our engines compute the mean places of the text exactly, in BigInt arithmetic, at any distance from the epoch (<span class="k">sphuta.js</span>, <span class="k">ss-graha.js</span>, <span class="k">spanda-ganita.js</span>).</p>
+
+<table>
+  <caption>The revolution numbers (bhagaṇa) of the Sūrya-Siddhānta, decoded from the verse words (corpus/surya-siddhanta/numbers.json; re-decoded by the test suite).</caption>
+  <thead><tr><th>Body</th><th class="n">Revolutions in a mahāyuga</th><th>Verse</th><th>Body</th><th class="n">Revolutions in a kalpa (1000 yugas)</th><th>Verse</th></tr></thead>
+  <tbody>
+    <tr><td>Sūrya · <span class="dev">सूर्य</span></td><td class="n">4,320,000</td><td>1.29</td><td>Sun's mandocca</td><td class="n">387</td><td>1.41</td></tr>
+    <tr><td>Candra · <span class="dev">चन्द्र</span></td><td class="n">57,753,336</td><td>1.30</td><td>Mars' mandocca · pāta</td><td class="n">204 · 214</td><td>1.41–1.44</td></tr>
+    <tr><td>Maṅgala · <span class="dev">मङ्गल</span></td><td class="n">2,296,832</td><td>1.30</td><td>Mercury's mandocca · pāta</td><td class="n">368 · 488</td><td>1.41–1.44</td></tr>
+    <tr><td>Budha's śīghra</td><td class="n">17,937,060</td><td>1.31</td><td>Jupiter's mandocca · pāta</td><td class="n">900 · 174</td><td>1.41–1.44</td></tr>
+    <tr><td>Guru · <span class="dev">गुरु</span></td><td class="n">364,220</td><td>1.31</td><td>Venus' mandocca · pāta</td><td class="n">535 · 903</td><td>1.41–1.44</td></tr>
+    <tr><td>Śukra's śīghra</td><td class="n">7,022,376</td><td>1.32</td><td>Saturn's mandocca · pāta</td><td class="n">39 · 662</td><td>1.41–1.44</td></tr>
+    <tr><td>Śani · <span class="dev">शनि</span></td><td class="n">146,568</td><td>1.32</td><td colspan="3" class="note">mandoccas eastward (prāggateḥ), pātas westward (vāmataḥ)</td></tr>
+    <tr><td>Candra's ucca</td><td class="n">488,203</td><td>1.33</td><td>Civil days in a yuga</td><td class="n">1,577,917,828</td><td>1.37</td></tr>
+    <tr><td>Rāhu (pāta, westward)</td><td class="n">232,238</td><td>1.33</td><td>Turns of the star-wheel</td><td class="n">1,582,237,828</td><td>1.34</td></tr>
+  </tbody>
+</table>
+
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.57 · 2.43–2.44</div>
+<div class="v">अस्मिन्कृतयुगस्यान्ते सर्वे मध्यगता ग्रहाः ।<br>विना तु पातमन्दोच्चान्मेषादौ तुल्यतामिताः ॥</div>
+<div class="t">“At the end of this Kṛta-yuga all the grahas in their mean motion, except the pātas and the mandoccas, come together at the beginning of Meṣa.”</div>
+<div class="v">मान्दं कर्मैकमर्केन्दोर्भौमादीनामथोच्यते । शैघ्र्यं मान्दं पुनर्मान्दं शैघ्र्यं चत्वार्यनुक्रमात् ॥<br>मध्ये शीघ्रफलस्यार्धं मान्दमर्धफलं तथा । मध्यग्रहे मन्दफलं सकलं शैघ्र्यमेव च ॥</div>
+<div class="t">“For the Sun and the Moon one operation, the manda. For Mars and the others now: śīghra, manda, manda again, śīghra — four in order: half the śīghra equation on the mean, half the manda equation likewise, the whole manda equation on the mean planet, and the whole śīghra.”</div></div>
+
+<p>Four tiers implement this foundation. Each is a complete model — places, pañcāṅga, months and years, lagna, eclipses, daśā all follow the chosen tier through one code path — and each is labelled wherever it appears.</p>
+<table>
+  <thead><tr><th style="width:18%">Tier · ID</th><th>Model</th><th style="width:17%">Span served</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sūrya-Siddhānta</b><br><span class="k">ss</span></td><td>The text exactly: its revolution numbers, its epicycles that change between the even and odd quadrants (2.34–2.38), the four-step true place of the five planets (2.43–2.45), its 24-entry sine table on R = 3438 with linear interpolation (2.17–2.22), its ayanāṃśa (3.9–3.10), its time convention (civil days from midnight at Laṅkā, 1.45–1.47). No modern number enters.</td><td>Any date; tested −50,000 … +50,000</td></tr>
+    <tr class="hl"><td><b>SS + Parameśvara</b> (default)<br><span class="k">ss+parameshvara</span></td><td>The text's model with Parameśvara's saṃskāra — the mean places named by the paramparā record moved by its arc-minutes at the record's epoch and carried at the text's own rates; the ayanāṃśa's zero at Parameśvara's own determination (15° complete in Kali 4536). On it, the tier's joint measurement: the frame onto Citrā, the bīja on every mean, the paramparā's forms (Muñjāla's evection form and the others) and what the paramparā did not have — dynamical time, the Sun's perturbations, the Moon's long series and latitude, the planets' long-period inequalities, the śīghra as exact geometry, the true node by the crossing method. <span class="k">measured: false</span> gives the bare saṃskāra.</td><td>Any date; measured on 1820–2180</td></tr>
+    <tr><td><b>Kerala paramparā</b><br><span class="k">kerala</span></td><td>Parahita + Dṛggaṇita: Āryabhaṭa's integer mean motions (Āryabhaṭīya, Gītikāpāda 3), Haridatta's Śakābda-saṃskāra and Parameśvara's two fractions, counted from sunrise at Laṅkā as Āryabhaṭa's day is; the five planets on Nīlakaṇṭha's placement (Tantrasaṅgraha 2.68b–74); the ayanāṃśa by Nīlakaṇṭha's linear rule; the joint measurement as above.</td><td>Any date; measured on 1820–2180</td></tr>
+    <tr><td><b>Modern Bhāratīya (dṛk)</b><br><span class="k">drik</span></td><td>Our own physical ephemeris, evaluated in the Sūrya-Siddhānta's own order (madhyama → manda → śīghra) with Mādhava's sine for the periodic terms: 12,901 periodic and 157 slow terms fitted to every daily sample 1800.12–2199.91 of our N-body, plus the bīja table of the series' residual against the N-body. Apparent places, IAU 2006/2000A Earth orientation, true Citrā-pakṣa ayanāṃśa.</td><td>1850.0 – 2150.0; refused outside</td></tr>
+  </tbody>
+</table>
+
+<h4>The engines</h4>
+<table class="small">
+  <thead><tr><th style="width:21%">Engine</th><th>Core method</th><th style="width:28%">Status (18 Oct 2026)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Bharat Ephemeris Offline</b> (this repository)</td><td>The four tiers above; pañcāṅga, eclipses, calendar, jyotiṣa products, the śāstra library and the instrument pages; runs in the browser, offline.</td><td>commit 9b42fdc; 58 registered test suites</td></tr>
+    <tr><td><b>dṛk-siddhānta series</b></td><td>The Sūrya-Siddhānta structure at arc-second accuracy, fitted to the Bhārat Sovereign Engine's N-body; built into the offline app as <span class="k">siddhanta-drik.js</span>.</td><td>v2.4.2 (built 22 Sep 2026) + bīja table of 16 Oct 2026</td></tr>
+    <tr><td><b>Bhārat Sovereign Engine</b></td><td>N-body integration (DOP853 or 15th-order Gauss–Radau) from stored epoch states; IAU 2006 / 2000A reduction; ṣoḍaśavarga + D81; true-node Rāhu; lagna and MC.</td><td>v2.6.0</td></tr>
+    <tr><td><b>bharatephemeris.com</b> (web engine)</td><td>Kerala-school kernel with a fitted correction layer (its own <span class="k">lib/claims.ts</span>); 12 daśā systems, 16 vargas (+ D144, D150), 15 yogas; Sun 7.8″, Moon 30.5″ at the 95th percentile against JPL Horizons 2000–2050.</td><td>commit 2309ac0</td></tr>
+    <tr><td><b>Vedic Ghaḍī</b> (Python)</td><td>Live Vedic clock from the Kali civil day count; the pañcāṅga cascade; 21 vargas, Aṣṭakavarga; published as a Python package.</td><td>commit cd57aab (an ELP2000-82B Moon is on a branch, not merged)</td></tr>
+    <tr><td><b>Sūrya-Siddhānta Pūrṇāṅka Engine</b></td><td>Exact rational arithmetic on the spanda lattice for the classical tier; 24 vargas, daśā systems; a dṛk tier in parity with ours (not yet committed).</td><td>commit 48488fa + uncommitted dṛk tier</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-1-2">2.1.2. Bharat Ephemeris compared with Swiss Ephemeris, JPL and itself</h3>
+<p>The Swiss Ephemeris compares itself with the Astronomical Almanac and with JPL Horizons. We do the same, and we also compare each of our tiers and engines with the others, because a text-faithful tier and a sky-faithful tier answer different questions and the size of the difference is itself knowledge.</p>
+
+<h4>A. The dṛk tier — certification</h4>
+<table>
+  <caption>Apparent geocentric longitudes (λ) and latitudes (β) of date, arc-seconds. In-span: against the N-body it was fitted to, 15,654 epochs 1850–2150. Swiss: Swiss Ephemeris 2.10.03 with DE431-derived files, 1000 random epochs. Source: siddhanta-tier.js certification, test/certify-siddhanta.cjs.</caption>
+  <thead><tr><th>Graha</th><th class="n">λ max</th><th class="n">λ rms</th><th class="n">β max</th><th class="n">vs Swiss λ max</th><th class="n">vs Swiss β max</th></tr></thead>
+  <tbody>
+    <tr><td>Sūrya</td><td class="n">0.164</td><td class="n">0.034</td><td class="n">0.083</td><td class="n">0.139</td><td class="n">0.073</td></tr>
+    <tr><td>Candra</td><td class="n">0.885</td><td class="n">0.214</td><td class="n">0.570</td><td class="n">0.595</td><td class="n">0.497</td></tr>
+    <tr><td>Budha</td><td class="n">0.240</td><td class="n">0.043</td><td class="n">0.179</td><td class="n">0.172</td><td class="n">0.176</td></tr>
+    <tr><td>Śukra</td><td class="n">0.683</td><td class="n">0.069</td><td class="n">0.265</td><td class="n">0.464</td><td class="n">0.238</td></tr>
+    <tr><td>Maṅgala</td><td class="n">0.897</td><td class="n">0.127</td><td class="n">0.354</td><td class="n">0.789</td><td class="n">0.261</td></tr>
+    <tr><td>Guru</td><td class="n">0.780</td><td class="n">0.206</td><td class="n">0.707</td><td class="n">0.731</td><td class="n">0.682</td></tr>
+    <tr><td>Śani</td><td class="n">0.802</td><td class="n">0.141</td><td class="n">0.214</td><td class="n">0.581</td><td class="n">0.200</td></tr>
+  </tbody>
+</table>
+<p>With the bīja table of 16 October 2026 the served tier reproduces the N-body far more closely: against DE440s (geometric, every 1.37 days 1850–2150, <span class="k">scripts/drik-dense-check.cjs</span>) λ ≤ 0.002″ — Venus 0.0014″, the Moon and Mars 0.0011″, the rest ≤ 0.0006″; β ≤ 0.0011″; rms ≤ 0.0002″. The Swiss columns above are the figures of the series' certification; the Swiss data files are not committed to this repository (owner decision DK-4).</p>
+
+<h4>B. The Bhārat Sovereign Engine — certification</h4>
+<table class="small">
+  <caption>From the engine's README; every number regenerable by the scripts in its test/ directory.</caption>
+  <thead><tr><th style="width:44%">Reference</th><th class="n" style="width:12%">Rows</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Swiss/JPL seven-body set, apparent tropical of date, 1850–2148</td><td class="n">1,260</td><td>worst 0.011″ (Mercury; the Moon 0.003″), means 0.001–0.004″</td></tr>
+    <tr><td>Swiss Ephemeris 2.10.03 with DE431-derived files, 80 random epochs 1850–2149</td><td class="n">80 × 8</td><td>λ means 0.001–0.009″ (worst 0.037″, Mars — DE431 vs DE440); true node 0.009″; β ≤ 0.013″; Lahiri ayanāṃśa 0.000″; sidereal lagna/MC 0.003″</td></tr>
+    <tr><td>NASA-JPL DE440, pure dynamics from one DE440 state, 11 anchors 1875–2125</td><td class="n">10 bodies</td><td>Moon ≤ 0.001″ over 1–2 years; 0.005″ mean / 0.014″ max over 10 years</td></tr>
+    <tr><td>NASA-JPL DE440 inside every bīja window (±360 d of each of 154 anchors, every 20 d)</td><td class="n">10 bodies</td><td>the Moon 0.00016″ rms / 0.0008″ max; Mars 0.0006″; Mercury and Venus 0.0002″; the rest ≤ 0.0001″</td></tr>
+    <tr><td>JPL Horizons ObsEcLon (IAU 1976/1980 frame), 1900–2026</td><td class="n">2,401</td><td>mean 0.08–0.13″, worst 0.45″ — the slope is the IAU 1976 vs IAU 2006 precession model</td></tr>
+  </tbody>
+</table>
+
+<h4>C. The text tiers — measured against our dṛk series</h4>
+<table>
+  <caption>The default text tier (and the Kerala tier, identical to this precision) minus the dṛk tier, sidereal, arc-seconds: rms / max on the fit grid (16,000 instants, golden-ratio lattice 1820–2180) and on the held-out grid (16,000 instants between them). corpus/research/parampara-apply.json.</caption>
+  <thead><tr><th>Graha</th><th class="n">fit rms / max</th><th class="n">held-out rms / max</th><th>Graha</th><th class="n">fit rms / max</th><th class="n">held-out rms / max</th></tr></thead>
+  <tbody>
+    <tr><td>Sūrya</td><td class="n">0.49 / 1.66</td><td class="n">0.49 / 1.52</td><td>Guru</td><td class="n">0.87 / 4.13</td><td class="n">0.87 / 4.14</td></tr>
+    <tr><td>Candra</td><td class="n">0.36 / 2.32</td><td class="n">0.36 / 1.96</td><td>Śukra</td><td class="n">0.54 / 4.30</td><td class="n">0.54 / 3.69</td></tr>
+    <tr><td>Maṅgala</td><td class="n">1.49 / 6.62</td><td class="n">1.49 / 6.51</td><td>Śani</td><td class="n">0.33 / 1.65</td><td class="n">0.33 / 6.00</td></tr>
+    <tr><td>Budha</td><td class="n">0.70 / 3.08</td><td class="n">0.70 / 3.05</td><td>Candra β</td><td class="n">0.31 / 1.37</td><td class="n">0.31 / 1.44</td></tr>
+  </tbody>
+</table>
+<p>For comparison, the <b>bare</b> paramparā (<span class="k">measured: false</span>) on the interleaved held-out grid 1862–2138, minus the dṛk tier, arc-minutes rms / max: Sun 11.9 / 20.0, Moon 82.6 / 207, Mars 138 / 717, Mercury 161 / 513, Jupiter 280 / 424, Venus 390 / 1628, Saturn 375 / 599 (<span class="k">corpus/research/validate-oos.json</span>). The difference between the two tables is exactly what the measurement contributes: it is the vedha–saṃskāra loop of the tradition, carried out on our own series.</p>
+
+<h4>D. All engines on seven dates, 1900–2100</h4>
+<table class="small">
+  <caption>Largest |difference| from our dṛk tier over seven instants (1900-01-01, 1950-01-26, 2000-01-01, 2026-10-17 twice, 2050-06-21, 2100-01-01; 06:00 IST except one at 17:37:02), measured 17 Oct 2026. Pūrṇāṅka classical measured 18 Oct 2026 at its commit 48488fa (at the text's own epoch). ′ = arc-minutes, ° = degrees.</caption>
+  <thead><tr><th>Graha</th><th class="n">SS + Parameśvara</th><th class="n">Kerala</th><th class="n">pure SS</th><th class="n">BSE N-body</th><th class="n">bharatephemeris.com</th><th class="n">Vedic Ghaḍī (SS)</th><th class="n">Pūrṇāṅka classical</th></tr></thead>
+  <tbody>
+    <tr><td>Sūrya</td><td class="n">0.02′</td><td class="n">0.02′</td><td class="n">35.9′</td><td class="n">0.00′</td><td class="n">0.39′</td><td class="n">22.8′</td><td class="n">35.9′</td></tr>
+    <tr><td>Candra</td><td class="n">0.01′</td><td class="n">0.01′</td><td class="n">1.42°</td><td class="n">0.00′</td><td class="n">1.14′</td><td class="n">5.45°</td><td class="n">1.42°</td></tr>
+    <tr><td>Maṅgala</td><td class="n">0.03′</td><td class="n">0.03′</td><td class="n">4.87°</td><td class="n">0.00′</td><td class="n">0.47′</td><td class="n">4.78°</td><td class="n">10.38°</td></tr>
+    <tr><td>Budha</td><td class="n">0.02′</td><td class="n">0.02′</td><td class="n">2.70°</td><td class="n">0.00′</td><td class="n">2.35′</td><td class="n">3.34°</td><td class="n">2.99°</td></tr>
+    <tr><td>Guru</td><td class="n">0.02′</td><td class="n">0.02′</td><td class="n">4.92°</td><td class="n">0.00′</td><td class="n">1.45′</td><td class="n">4.87°</td><td class="n">5.66°</td></tr>
+    <tr><td>Śukra</td><td class="n">0.03′</td><td class="n">0.03′</td><td class="n">24.57°</td><td class="n">0.00′</td><td class="n">1.99′</td><td class="n">24.77°</td><td class="n">24.50°</td></tr>
+    <tr><td>Śani</td><td class="n">0.01′</td><td class="n">0.01′</td><td class="n">8.68°</td><td class="n">0.00′</td><td class="n">1.92′</td><td class="n">8.70°</td><td class="n">9.32°</td></tr>
+    <tr><td>Rāhu</td><td class="n">0.00′</td><td class="n">0.00′</td><td class="n">4.14°</td><td class="n">1.39°*</td><td class="n">0.17′</td><td class="n">4.12°</td><td class="n">4.15°</td></tr>
+  </tbody>
+</table>
+<p class="note">* The Bhārat Sovereign Engine serves the true (osculating) node; the other columns the mean node. The pure Sūrya-Siddhānta columns measure the text against the sky, not an error of the code: the Pūrṇāṅka classical tier agrees with our pure SS for the Sun, the Moon and Rāhu within 0.3′; its planets differ from ours by up to 5.5° because its second step applies the half manda equation to the mean planet rather than to the half-śīghra place, it adds a great-inequality term in "classical", and it rounds the mandoccas to whole degrees.</p>
+
+<h4>E. One instant, every engine</h4>
+<table class="small">
+  <caption>Sidereal longitudes, 17 October 2026, 21:28:00 IST (JD 2461331.165278 UT), degrees; in brackets the difference from the dṛk tier in arc-seconds. Swiss: pyswisseph 2.08 in its Moshier mode (no ephemeris files installed), sidereal Lahiri.</caption>
+  <thead><tr><th>Engine</th><th class="n">Sūrya</th><th class="n">Candra</th><th class="n">Maṅgala</th><th class="n">Budha</th><th class="n">Guru</th><th class="n">Śukra</th><th class="n">Śani</th><th class="n">Rāhu</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>dṛk</td><td class="n">180.0664</td><td class="n">259.0896</td><td class="n">106.8641</td><td class="n">204.2854</td><td class="n">118.1248</td><td class="n">190.2886</td><td class="n">346.0501</td><td class="n">302.6009</td></tr>
+    <tr><td>SS + Parameśvara</td><td class="n">180.0665</td><td class="n">259.0894</td><td class="n">106.8639</td><td class="n">204.2856</td><td class="n">118.1249</td><td class="n">190.2890</td><td class="n">346.0502</td><td class="n">302.6009</td></tr>
+    <tr><td>BSE N-body</td><td class="n">180.0664 (0.0)</td><td class="n">259.0896 (0.0)</td><td class="n">106.8641 (0.0)</td><td class="n">204.2854 (0.0)</td><td class="n">118.1248 (0.0)</td><td class="n">190.2886 (0.0)</td><td class="n">346.0501 (0.0)</td><td class="n">303.8107 true</td></tr>
+    <tr><td>Swiss (Moshier)</td><td class="n">180.0664 (0.3)</td><td class="n">259.0901 (1.9)</td><td class="n">106.8642 (0.2)</td><td class="n">204.2854 (0.3)</td><td class="n">118.1249 (0.3)</td><td class="n">190.2886 (0.0)</td><td class="n">346.0501 (0.1)</td><td class="n">302.5990 (−6.9)</td></tr>
+    <tr><td>bharatephemeris.com</td><td class="n">180.0621 (−15.5)</td><td class="n">259.0824 (−25.9)</td><td class="n">106.8608 (−11.8)</td><td class="n">204.3079 (81.0)</td><td class="n">118.1234 (−5.0)</td><td class="n">190.2909 (8.3)</td><td class="n">346.0499 (−0.8)</td><td class="n">302.5989 (−7.2)</td></tr>
+    <tr><td>Pūrṇāṅka dṛk tier</td><td class="n">180.0665 (0.4)</td><td class="n">259.0894 (−0.5)</td><td class="n">106.8639 (−0.6)</td><td class="n">204.2856 (0.7)</td><td class="n">118.1249 (0.3)</td><td class="n">190.2890 (1.5)</td><td class="n">346.0502 (0.3)</td><td class="n">302.6009 (0.0)</td></tr>
+    <tr><td>pure Sūrya-Siddhānta</td><td class="n">179.4689</td><td class="n">259.8548</td><td class="n">105.3834</td><td class="n">202.2615</td><td class="n">122.4122</td><td class="n">165.7276</td><td class="n">337.4119</td><td class="n">306.5530</td></tr>
+    <tr><td>bare Parameśvara</td><td class="n">179.4689</td><td class="n">259.7276</td><td class="n">105.3834</td><td class="n">202.2615</td><td class="n">122.4122</td><td class="n">165.7276</td><td class="n">337.4119</td><td class="n">305.3274</td></tr>
+    <tr><td>bare Kerala</td><td class="n">179.6011</td><td class="n">259.1251</td><td class="n">105.3834</td><td class="n">202.2615</td><td class="n">122.4122</td><td class="n">165.7276</td><td class="n">337.4119</td><td class="n">302.3353</td></tr>
+  </tbody>
+</table>
+<p class="note">Rāhu: the dṛk tier, the text tiers and the web engine serve a mean node; the BSE serves the true node (1.21° away at this instant); Swiss's mean node differs from ours by 6.9″ (two mean-node formulas). The bare tiers show what the text and the paramparā gave before our measurement: the Sun 36′, the Moon 38′ (Parameśvara) or 2′ (Kerala), Venus 24.6° from the sky.</p>
+
+<h4>F. How the dṛk tier changed between releases</h4>
+<table class="small">
+  <caption>As the Swiss documentation lists the differences between its versions, so here for the dṛk tier and its N-body (the offline app's commits and the Bhārat Sovereign Engine's changelog).</caption>
+  <thead><tr><th style="width:18%">Release</th><th>Change</th><th style="width:30%">Effect</th></tr></thead>
+  <tbody>
+    <tr><td>BSE 2.4.1 – 2.4.2 (22 Sep 2026)</td><td>Jupiter's distance taken off the mean-longitude correction; Mars' perihelic-opposition distance terms consolidated</td><td>Jupiter 5.2″ → 0.78″; all seven grahas ≤ 1″ in-span</td></tr>
+    <tr><td>BSE 2.4.11 – 2.4.12 (25 Sep 2026)</td><td>Moon longitude and the shared Earth longitude re-solved</td><td>seven of seven sub-arc-second across the DE431 upper wing; Venus in-sample 1.06″ → 0.51″</td></tr>
+    <tr><td>Offline 8131bac (16 Oct 2026)</td><td>the bīja table of the series' residual against the N-body</td><td>λ 0.84″ → 0.059″ (the Moon)</td></tr>
+    <tr><td>BSE 2.5.0 · offline 0153e36</td><td>the N-body's figures (Earth, Moon) in their orientation of date</td><td>the Moon's drift 0.079″ → 0.0008″; the tier ≤ 0.007″ (the Moon 0.059″ → 0.0032″)</td></tr>
+    <tr><td>BSE 2.6.0 · offline 89c2d98</td><td>Pluto, Ceres, Pallas, Juno, Vesta; the Sun's J2; IAU 2006/2000A nutation</td><td>Mars 0.0064″ → 0.0011″; the tier ≤ 0.002″ against DE440s</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-1-3">2.1.3. The details of coordinate transformation · <span class="sa">स्फुट-संस्कार</span></h3>
+<p><b>The text tiers</b> make the text's own transformations, each by its verse: the manda equation (2.39) and the śīghra equation with its karṇa (2.40–2.42) in the four-step order (2.43–2.45), added from Meṣa and subtracted from Tulā (2.45); the bhujāntara (2.46, available, off by default as in the text's usual reading); the true daily motion (2.47–2.51); the deśāntara to the observer's meridian (1.60–1.65); the cara for the day's half (2.61–2.63); the ayanāṃśa applied only where the text needs a declination (3.10); the dṛkkarma of visibility (ch. 9). Every arc comes from the 24-sine table on R = 3438 unless Mādhava's sine is chosen (<span class="k">withSine("madhava")</span>).</p>
+<p><b>The dṛk tier</b> reduces as a modern almanac does, in our code: the planets heliocentric minus the Earth with two light-time iterations, the Sun's gravitational deflection and relativistic annual aberration; the Sun from the Earth with aberration; the Moon geocentric, retarded by its own light-time; IAU 2006 precession (Fukushima–Williams angles) and IAU 2006/2000A nutation (678 + 687 terms) with the equation of the equinoxes and its complementary terms; sidereal longitude = apparent longitude − true ayanāṃśa (mean + Δψ), which equals the mean-equinox longitude − the mean ayanāṃśa. Speeds by a central difference of 0.01 day.</p>
+<div class="extra"><p>The dṛk tier evaluates its 12,901 periodic terms with <b>Mādhava's sine series</b> (Yuktibhāṣā), and its places are built in the Sūrya-Siddhānta's own order — madhyama with its long-period inequalities, manda harmonics of the kendra, anyonya (mutual) terms, exact śīghra geometry, dṛk-saṃskāra, ayana. The physics is modern; the architecture is the siddhānta's.</p></div>
+
+<h3 id="s2-1-4">2.1.4. The storage of the dṛk tier · <span class="sa">श्रेणी और बीज-सारणी</span></h3>
+<p>The Swiss Ephemeris stores differences from VSOP87 mean orbits in Chebyshev polynomials. The dṛk tier stores the ephemeris itself as a siddhāntic series: 12,901 periodic terms and 157 slow terms fitted to 146,025 daily samples of our N-body (<span class="k">siddhanta-drik.js</span>, 1.35 MB). The series' residual against a later, more complete run of the same N-body is stored as Chebyshev segments per body and coordinate, quantised to 0.0001–0.0002″ and bit-packed (<span class="k">siddhanta-bija.js</span>, 1.59 MB). The Bhārat Sovereign Engine stores 154 ten-body ICRF states 720 days apart and integrates from the nearest (≤ 360 days) forward or backward.</p>
+
+<h3 id="s2-1-5">2.1.5. The extension in time · <span class="sa">काल-विस्तार</span></h3>
+<p>The text tiers are defined for every date: their mean places are exact rationals of the day count from the Kali epoch (1.45–1.47: 1,955,880,000 years — 452¾ yugas of motion, 714,402,296,627 civil days — from creation to the Kali epoch). They are tested from −50,000 to +50,000 and generate the 99,997-year calendar of chapter 9. The dṛk tier refuses every instant outside 1850.0–2150.0: outside its span the raw series returns finite but wrong values, so every entry is guarded (decision DK-1, refuse rather than fall back). The measured layer of the text tiers was fitted on 1820–2180; outside, its bounded constants are held (the bīja's linear part at ±20 centuries, every term's slow change at the fit window's edge), and the text's own rates carry the places.</p>
+
+<h3 id="s2-1-6">2.1.6. The remote past and future · <span class="sa">दूर-काल</span></h3>
+<table class="small keep">
+  <caption>The default text tier minus Swiss Ephemeris (Moshier, the only Swiss mode installed here, valid −2999 … +2999), arc-minutes, at the same TT (the tier's ΔT); measured 18 Oct 2026. Inside 1850–2150 every graha is within a few arc-seconds of the dṛk tier (table C); at 1810–1850 and 2150–2190 Jupiter and Saturn stay within 0.1′ of Swiss.</caption>
+  <thead><tr><th>Year</th><th class="n">Sūrya</th><th class="n">Candra</th><th class="n">Maṅgala</th><th class="n">Budha</th><th class="n">Guru</th><th class="n">Śukra</th><th class="n">Śani</th></tr></thead>
+  <tbody>
+    <tr><td>−2500</td><td class="n">365</td><td class="n">498</td><td class="n">638</td><td class="n">63</td><td class="n">−290</td><td class="n">−77</td><td class="n">1129</td></tr>
+    <tr><td>−1000</td><td class="n">147</td><td class="n">175</td><td class="n">242</td><td class="n">−17</td><td class="n">−14</td><td class="n">1260</td><td class="n">667</td></tr>
+    <tr><td>0</td><td class="n">2.2</td><td class="n">5.0</td><td class="n">2.8</td><td class="n">1.1</td><td class="n">56.9</td><td class="n">1.3</td><td class="n">198.6</td></tr>
+    <tr><td>500</td><td class="n">1.4</td><td class="n">−14.1</td><td class="n">−13.5</td><td class="n">0.1</td><td class="n">51.6</td><td class="n">2.1</td><td class="n">122.6</td></tr>
+    <tr><td>1000</td><td class="n">0.5</td><td class="n">−10.3</td><td class="n">−1.7</td><td class="n">−0.7</td><td class="n">32.7</td><td class="n">1.2</td><td class="n">50.9</td></tr>
+    <tr><td>1500</td><td class="n">0.1</td><td class="n">−0.7</td><td class="n">0.1</td><td class="n">−0.5</td><td class="n">9.2</td><td class="n">−0.1</td><td class="n">108.0</td></tr>
+    <tr><td>1700</td><td class="n">−0.1</td><td class="n">−0.3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">4.6</td><td class="n">−0.4</td><td class="n">68.3</td></tr>
+    <tr><td>1800</td><td class="n">0.0</td><td class="n">−0.2</td><td class="n">−0.1</td><td class="n">0.0</td><td class="n">1.3</td><td class="n">0.0</td><td class="n">17.3</td></tr>
+    <tr class="hl"><td>1850 – 2150</td><td class="n" colspan="7">within a few arc-seconds of the dṛk tier for every graha</td></tr>
+    <tr><td>2200</td><td class="n">0.0</td><td class="n">−0.1</td><td class="n">0.6</td><td class="n">0.0</td><td class="n">−3.2</td><td class="n">0.0</td><td class="n">18.6</td></tr>
+    <tr><td>2500</td><td class="n">0.2</td><td class="n">0.4</td><td class="n">−0.1</td><td class="n">0.8</td><td class="n">−18.8</td><td class="n">−0.6</td><td class="n">−64.7</td></tr>
+    <tr><td>2900</td><td class="n">0.5</td><td class="n">0.3</td><td class="n">18.9</td><td class="n">−0.7</td><td class="n">−40.7</td><td class="n">−0.9</td><td class="n">−116.0</td></tr>
+  </tbody>
+</table>
+<p>Far from the window the text's own rates take over: before 0 CE, where the bīja's linear part is held, the Sun, Moon, Mars and Venus separate by degrees; Jupiter and Saturn, whose great inequality has a period of about 883 years, separate first. The text tier's ΔT table runs from −1000 to +3000 and is held at its edge outside (25,430 s before −1000). Compared at the same civil instant, with the held value the Moon of −2500 is 204′ from Swiss and the Sun 342′; with the parabolic ΔT (≈ 59,700 s, close to the physical value) they are 537′ and 365′. The held value is therefore kept as the default; it compensates part of the tier's other deep-time differences rather than measuring the Earth's rotation.</p>
+<div class="limit"><p>No tier of Bharat Ephemeris claims arc-second agreement with the sky before 1800 or after 2200. The deep-time calendar of chapter 9 is the text's calendar, exact in the text's own arithmetic; it is not a claim about the sky of −50,000.</p></div>

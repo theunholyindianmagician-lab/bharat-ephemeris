@@ -5698,7 +5698,9 @@
        "s": 31,
        "e": 32,
        "h": "3b8200003a8e",
-       "rejected": "notes appended"
+       "en": "A second desiderative affix (san) is not desired after a stem already ending in the desiderative affix san.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     },

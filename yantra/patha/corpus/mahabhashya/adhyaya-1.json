@@ -21652,7 +21652,9 @@
        "s": 88,
        "e": 93,
        "h": "9bc05c532ded",
-       "rejected": "notes appended"
+       "en": "And both become mutual qualifiers of each other because they reside together in a single substance. If so, then action exists in a general form, and that which accomplishes it is a kāraka. Or rather, as much as one might say 'in an action', just so much is meant by saying 'in a kāraka'. And by understanding it this way, the singular designation 'kārake' becomes justified. For otherwise, he would have said 'kārakeṣu' (in the plural).",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }
@@ -24118,7 +24120,9 @@
        "s": 16,
        "e": 17,
        "h": "95b4b6bd64c7",
-       "rejected": "meta-commentary opener"
+       "en": "Why is this rule stated? The mention of 'śeṣa' (the remainder) alongside yuṣmad and asmad is for the purpose of restriction (niyama). This commencement is for the sake of restriction. Now, when this is understood as being for restriction, is this an upapada-restriction—namely, that with yuṣmad only the second person occurs, and with asmad only the first person occurs—or is it a puruṣa-restriction—namely, that only with yuṣmad the second person occurs, and only with asmad the first person occurs? And what follows from this? If it is a puruṣa-restriction, then the mention of 'śeṣa' in 'śeṣe prathamaḥ' must be made. For what reason? Because the second and first persons would be restricted, while yuṣmad and asmad would remain unrestricted; therefore the third person (prathama) would also apply there. Hence the mention of 'śeṣa' must be made to restrict the third person, meaning that only in the remainder does the third person occur, not elsewhere. Even if it is an upapada-restriction, the mention of 'śeṣa' must still be made: 'śeṣe prathamaḥ'. For yuṣmad and asmad are restricted while the second and first persons are unrestricted, so they would apply even in the remainder. Therefore the mention of 'śeṣa' must be made for the restriction of the remainder, meaning that in the remainder only the third person occurs and no other. In an upapada-restriction, it is possible not to state 'śeṣa'. How? Because yuṣmad and asmad are restricted while the second and first persons are unrestricted, and they would apply even in the remainder. Then I shall state: 'the third person occurs'. That will be for restriction: where both the third person and another would apply, there the third person occurs. But then in combinations of yuṣmad or asmad with other words, there would be a prohibition of the third person because it is a remainder. Therefore a prohibition of the third person must be stated in combinations of yuṣmad or asmad with others: 'you and Devadatta cook' (tvam ca devadattaś ca pacathaḥ); 'I and Devadatta cook' (ahaṃ ca devadattaś ca pacāvaḥ). For what reason? Because being a remainder, the third person would apply by 'śeṣe prathamaḥ'. But this is established by the prohibition of yuṣmad and asmad. This is established. How? By the prohibition of yuṣmad and asmad: one should say 'the third person occurs in the remainder, but not with yuṣmad and asmad'. By conflict-resolution (vipratiṣedha), the first person with asmad prevails over the second person with yuṣmad. The scope of 'with yuṣmad the second person' is 'you cook' (tvaṃ pacasi); the scope of 'with asmad the first person' is 'I cook' (ahaṃ pacāmi).",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }

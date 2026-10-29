@@ -1133,7 +1133,9 @@
        "s": 154,
        "e": 159,
        "h": "b37d4a10bdd6",
-       "rejected": "meta-commentary opener"
+       "en": "In that matter, the view that there is reduplication (dvirvacana) and double usage of a stem ending in san or yaṅ is faultless. There this objection remained unrefuted: the prohibition of the augment iṭ for san. He will state the refutation of this as well: it is established because it qualifies both. How then is 'jeghnīyate' derived? He will explain this in the section on yaṅ: that 'ghnī' replaces han in the sense of injuring.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }
@@ -6807,7 +6809,9 @@
        "s": 111,
        "e": 132,
        "h": "9afc5c095167",
-       "rejected": "meta-commentary opener"
+       "en": "For example: 'vṛkṣāya atra', 'plakṣāya atra'. The yā-substitution for ṅe applies as an internal operation (antaraṅga), while the vowel alteration by 'eṅaḥ padāntād ati' (subsequent single replacement) applies as an external operation (bahiraṅga). The yā-substitution for ṅe prevails because it is internal. In 'ṅi-smin': 'yasmin idam', 'tasmin idam'. The substitution of smin applies as an internal operation, while the homogeneous lengthening applies as an external operation. The smin-substitution prevails because it is internal. In 'ṅi-ṇal-autvam': 'agnau idam', 'yayau atra'. The au-substitution for ṅi and ṇal applies as an internal operation, while homogeneous lengthening applies as an external operation. The au-substitution prevails because it is internal. These are not the real purposes, for these are established even by conflict-resolution (vipratiṣedha). This then is the purpose: 'vṛkṣāḥ atra', 'plakṣāḥ atra'. Here homogeneous lengthening would apply externally, while the substitution of u for ru by 'ato ror aplutād aplute' applies internally. Homogeneous lengthening is internal. Nor is this necessarily the only purpose; in the initial rule there are many purposes for the sake of which this interpretive rule (paribhāṣā) must be made. One must take counter-measures against faults.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }
@@ -17250,7 +17254,9 @@
        "s": 42,
        "e": 43,
        "h": "40c4d225eb49",
-       "rejected": "notes appended"
+       "en": "When an affix follows.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }
@@ -20316,7 +20322,9 @@
        "s": 0,
        "e": 38,
        "h": "16f73bd09a19",
-       "rejected": "meta-commentary opener"
+       "en": "Here in 'bhrauṇahatye' (the killing of an embryo), what is irregular (nipātyate)? The replacement of t is irregularly prescribed before a taddhita beginning with y. The irregular prescription of t in 'bhrauṇahatye' would be redundant because it is already accomplished by the general rule. For what reason? Because it would be accomplished generally by 'hanaḥ taḥ aciṇ-ṇamuloḥ' (P. 7.3.32). But it serves as an indicator (jñāpaka) of the prohibition of t before a taddhita. If so, the teacher indicates that t-replacement does not take place before a taddhita. What is the purpose of this indication? In 'bhrauṇaghnaḥ' and 'vārtraghnaḥ', t-replacement does not occur. The irregular prescription of 'aikṣvāka' is made separately on account of accentual difference. 'Aikṣvākaḥ', 'aikṣvākaḥ'. This is established by designation with monotone (ekaśruti); monotone is a general term for accent, just as neuter is a general term for gender. Now in 'maitreya', what is irregular? In 'maitreya' with the affix ḍhañ, the elision of yā and subsequent sounds is irregularly prescribed. Here the word 'mitrayu' is mentioned four times: in the gṛṣṭi list for prescribing the affix; in the second adhyāya in the yaska list for elision (luk); in the seventh adhyāya for the iy-substitution; and this fourth time for the elision of yā. A double mention could have been avoided by reading it in the bida list for prescribing the affix; there would be no need for luk nor for the elision of yā, since it would be established by the iy-substitution alone. That cannot be done, for then in 'maitreyakaḥ saṅghaḥ' the affix aṇ would undesirably apply by P. 4.3.77. In 'hiraṇmaye', what is irregular? In 'hiraṇmaya', elision of y is stated. In 'hiraṇyaye', what is irregular? It is established by the Vedic elision of m for 'hiraṇyaya': 'may the golden path lead us' (hiraṇyayī naḥ nayatu); 'golden were the paths' (hiraṇyayāḥ panthānaḥ āsan).",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       },
       {
        "s": 38,

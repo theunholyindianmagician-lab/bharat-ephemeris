@@ -1,0 +1,61 @@
+<h2 id="s2-2">2.2. Rāhu–Ketu, the uccas and the pātas · <span class="sa">पात, मन्दोच्च, शीघ्रोच्च</span></h2>
+
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 2.1</div>
+<div class="v">अदृश्यरूपाः कालस्य मूर्तयो भगणाश्रिताः ।<br>शीघ्रमन्दोच्चपाताख्या ग्रहाणां गतिहेतवः ॥</div>
+<div class="t">“Forms of Time, of invisible shape, resting in the star-wheel — called śīghrocca, mandocca and pāta — are the causes of the motions of the grahas.”</div></div>
+
+<p>The Swiss Ephemeris needs a separate theory for the mean node and the mean apogee, because JPL ephemerides do not contain them. In the Sūrya-Siddhānta they are first-class bodies with their own revolution numbers: the Moon's ucca (apogee) 488,203 and its pāta (Rāhu) 232,238 backwards in a mahāyuga (1.33); the Sun's mandocca 387 in a kalpa (1.41); the five planets' mandoccas eastward and pātas westward in a kalpa (1.41–1.44, table in 2.1.1). Our text tiers compute all of them exactly.</p>
+<table>
+  <thead><tr><th style="width:26%">Quantity</th><th>Text tiers</th><th>dṛk tier</th><th>Bhārat Sovereign Engine</th></tr></thead>
+  <tbody>
+    <tr><td>Rāhu (mean pāta) · Ketu = Rāhu + 180°</td><td>232,238 revolutions westward in a yuga, exact; the measured tier adds its bīja</td><td>mean node of date, sidereal (the served Rāhu)</td><td>—</td></tr>
+    <tr><td>True Rāhu</td><td>the crossing method on the tier's own Moon (the instants where the Moon's latitude changes sign), measured tier</td><td>our own, by the crossing method (<span class="k">trueNode</span>); the certification records the mean–true difference, up to 7,121″ (1.98°) in 1850–2150</td><td>the osculating node with its rate (certified against Swiss: 0.009″)</td></tr>
+    <tr><td>Candra-ucca (lunar apogee)</td><td>488,203 revolutions in a yuga (1.33), the mandocca of the Moon's manda equation</td><td>not served</td><td>—</td></tr>
+    <tr><td>Mandoccas of Sun and planets</td><td>per kalpa, eastward (1.41); the measured tier adds a bīja to each</td><td>(inside the series' manda harmonics)</td><td>—</td></tr>
+    <tr><td>Śīghroccas</td><td>the mean Sun for Mars, Jupiter, Saturn; their own revolutions for Mercury (17,937,060) and Venus (7,022,376)</td><td>(the śīghra is exact heliocentric geometry)</td><td>—</td></tr>
+    <tr><td>Pātas of the five planets</td><td>per kalpa, westward (1.44); with 2.56–2.57 they give the latitude (vikṣepa) on the last karṇa</td><td>latitudes come directly from the series (β)</td><td>latitudes from the N-body</td></tr>
+  </tbody>
+</table>
+<div class="extra"><p>In the paramparā the uccas and pātas are not points to be chosen among conventions; they are bodies with integer periods that the text's whole model turns on. The text tier keeps them as such, so that a mean place, an ucca or a pāta is always the same exact fraction of the same integers — at Kali 0, at the end of the Kṛta, or a million years away.</p></div>
+
+<h2 id="s2-3">2.3. Upagrahas · asteroids, planetary moons, hypothetical bodies · <span class="sa">उपग्रह</span></h2>
+<p>The Swiss Ephemeris offers asteroids, planetary moons, comets and a set of hypothetical bodies (Uranian planets, Transpluto, Vulcan and others). Bharat Ephemeris does not serve asteroids, planetary moons or comets as bodies; inside the dṛk tier's N-body, Pluto, Ceres, Pallas, Juno and Vesta act on the planets as perturbers. What jyotiṣa needs in the place of hypothetical bodies are the <b>upagrahas</b> of Parāśara, which we compute on every tier (<span class="k">computeUpagrahas</span>):</p>
+<table>
+  <thead><tr><th>Upagraha</th><th>Rule</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Dhūma · <span class="dev">धूम</span></td><td>Sūrya + 133°20′</td><td rowspan="5">Bṛhat-Parāśara-Horāśāstra, ch. 3 (the aprakāśa grahas)</td></tr>
+    <tr><td>Vyatīpāta · <span class="dev">व्यतीपात</span></td><td>360° − Dhūma</td></tr>
+    <tr><td>Pariveṣa · <span class="dev">परिवेष</span></td><td>Vyatīpāta + 180°</td></tr>
+    <tr><td>Indracāpa · <span class="dev">इन्द्रचाप</span></td><td>360° − Pariveṣa</td></tr>
+    <tr><td>Upaketu · <span class="dev">उपकेतु</span></td><td>Indracāpa + 16°40′ (= Sūrya − 30°)</td></tr>
+    <tr><td>Gulika (Māndi), Kāla, Mṛtyu, Ardhaprahara, Yamaghaṇṭa</td><td>the lagna at the start of the lord's one-eighth part of the day or of the night, counted from the vāra lord</td><td>BPHS 3.66–70; needs a sunrise and a sunset (not computed in polar day or night)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2-4">2.4. The nakṣatras and their yogatārās · fixed stars · <span class="sa">नक्षत्र और योगतारा</span></h2>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 8.1</div>
+<div class="v">प्रोच्यन्ते लिप्तिका भानां स्वभोगोऽथ दशाहतः ।<br>भवन्त्यतीतधिष्ण्यानां भोगलिप्तायुता ध्रुवाः ॥</div>
+<div class="t">“The minutes of the asterisms are now told: their own portion, multiplied by ten; added to the portion-minutes of the asterisms gone by, they become the dhruvakas.”</div></div>
+<p>The Swiss Ephemeris carries about 800 fixed stars from modern catalogues. The Sūrya-Siddhānta gives the junction stars (yogatārā) of the 28 nakṣatras (with Abhijit) by a dhruvaka — the point of the ecliptic cut by the circle drawn from the dhruva (the pole) through the star — and a vikṣepa, the arc of that circle from the ecliptic to the star (8.1–8.12). Our record decodes every value from the verse's own numeral words (<span class="k">corpus/surya-siddhanta/yogatara.json</span>); the test re-derives each one; <span class="k">dhruva.js</span> turns these polar coordinates into ecliptic places.</p>
+<table class="small">
+  <caption>Dhruvaka = (bhoga − 1) × 800′ + figure × 10′ (8.1); four stars are placed by positional rules (8.4–8.5). Vikṣepa in degrees, north positive.</caption>
+  <thead><tr><th>#</th><th>Nakṣatra</th><th class="n">dhruvaka</th><th class="n">vikṣepa</th><th>#</th><th>Nakṣatra</th><th class="n">dhruvaka</th><th class="n">vikṣepa</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Aśvinī</td><td class="n">8°00′</td><td class="n">+10</td><td>15</td><td>Svātī</td><td class="n">199°00′</td><td class="n">+37</td></tr>
+    <tr><td>2</td><td>Bharaṇī</td><td class="n">20°00′</td><td class="n">+12</td><td>16</td><td>Viśākhā</td><td class="n">213°00′</td><td class="n">−1.5</td></tr>
+    <tr><td>3</td><td>Kṛttikā</td><td class="n">37°30′</td><td class="n">+5</td><td>17</td><td>Anurādhā</td><td class="n">224°00′</td><td class="n">−3</td></tr>
+    <tr><td>4</td><td>Rohiṇī</td><td class="n">49°30′</td><td class="n">−5</td><td>18</td><td>Jyeṣṭhā</td><td class="n">229°00′</td><td class="n">−4</td></tr>
+    <tr><td>5</td><td>Mṛgaśiras</td><td class="n">63°00′</td><td class="n">−10</td><td>19</td><td>Mūla</td><td class="n">241°00′</td><td class="n">−9</td></tr>
+    <tr><td>6</td><td>Ārdrā</td><td class="n">67°20′</td><td class="n">−9</td><td>20</td><td>Pūrvāṣāḍhā</td><td class="n">254°00′</td><td class="n">−5.5</td></tr>
+    <tr><td>7</td><td>Punarvasu</td><td class="n">93°00′</td><td class="n">+6</td><td>21</td><td>Uttarāṣāḍhā</td><td class="n">260°00′ (middle of its bhoga)</td><td class="n">−5</td></tr>
+    <tr><td>8</td><td>Puṣya</td><td class="n">106°00′</td><td class="n">0</td><td>22</td><td>Abhijit</td><td class="n">266°40′ (end of the 20th bhoga)</td><td class="n">+60</td></tr>
+    <tr><td>9</td><td>Āśleṣā</td><td class="n">109°00′</td><td class="n">−7</td><td>23</td><td>Śravaṇa</td><td class="n">280°00′ (end of the 21st)</td><td class="n">+30</td></tr>
+    <tr><td>10</td><td>Maghā</td><td class="n">129°00′</td><td class="n">0</td><td>24</td><td>Dhaniṣṭhā</td><td class="n">290°00′ (three pādas into the 22nd)</td><td class="n">+36</td></tr>
+    <tr><td>11</td><td>Pūrvaphalgunī</td><td class="n">144°00′</td><td class="n">+12</td><td>25</td><td>Śatabhiṣaj</td><td class="n">320°00′</td><td class="n">−0.5</td></tr>
+    <tr><td>12</td><td>Uttaraphalgunī</td><td class="n">155°00′</td><td class="n">+13</td><td>26</td><td>Pūrvabhādrapadā</td><td class="n">326°00′</td><td class="n">+24</td></tr>
+    <tr><td>13</td><td>Hasta</td><td class="n">170°00′</td><td class="n">−11</td><td>27</td><td>Uttarabhādrapadā</td><td class="n">337°00′</td><td class="n">+26</td></tr>
+    <tr><td>14</td><td>Citrā</td><td class="n">180°00′</td><td class="n">−2</td><td>28</td><td>Revatī</td><td class="n">359°50′</td><td class="n">0</td></tr>
+  </tbody>
+</table>
+<p>The named stars of 8.10–8.12: Agastya at the end of Mithuna (90°), 80° south; Mṛgavyādha at the 20th degree of Mithuna (80°), 40° south; Hutabhuj and Brahmahṛdaya at the 22nd degree of Vṛṣa (52°), 8° and 30° north. Prajāpati (8.20) is given two placements that disagree by 3°; the record keeps it with that flag and does not use it. Uttarāṣāḍhā's vikṣepa (5° south, the word <i>iṣavaḥ</i> in 8.8) is our reading of the verse.</p>
+<div class="extra"><p>Citrā at 180° and Revatī at 359°50′ are the two anchors that the later ayanāṃśa traditions took from this chapter (2.5). Here they are read directly from the verse words, with the text's own rule for the dhruvaka, not from a modern catalogue.</p></div>

@@ -1,0 +1,10 @@
+{
+ "commits": {
+  "beo": "9b42fdc",
+  "kaal": "f4931ed0"
+ },
+ "findings": [
+  "corpus/mahabhashya/manifest.json: source.shape reads “marker-structured plaintext (adhyāyas 1–3, 5–8 and the two āhnikas)”, while files lists adhyaya-4.json (Adhyāya 4 — the bhāṣya on Pāṇini 4.1–4.4).",
+  "parampara.js bhutasankhya takes only single word values; corpus/surya-siddhanta/numbers.json writes khatraya (“three skies”) as the digit block \"000\" in SS 12.85, 12.90, so those items cannot be re-decoded by it (the record's n is given)."
+ ]
+}

@@ -1,0 +1,22 @@
+<h2 id="s2-8">2.8. The fourteen adhikāras of the Sūrya-Siddhānta in code · <span class="sa">चतुर्दश अधिकार</span></h2>
+<p>The local edition holds the text's 500 verses in fourteen adhikāras. Each adhikāra is computed by its own module, in the text's own arithmetic, and each has its test suite. The table is the map from the verse to the code.</p>
+<table class="small">
+  <thead><tr><th style="width:4%">#</th><th style="width:22%">Adhikāra</th><th class="n" style="width:7%">Verses</th><th>What the engine computes</th><th style="width:22%">Modules</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Madhyamādhikāra · <span class="dev">मध्यमाधिकार</span></td><td class="n">70</td><td>the time ladder; the yuga and kalpa; the revolution numbers; the epoch; the ahargaṇa; the lords of day, month and year; the mean places; deśāntara</td><td>sphuta, ss-graha, ss-ahargana, ss-kalpa, kala-dvara, kala-mana</td></tr>
+    <tr><td>2</td><td>Spaṣṭādhikāra · <span class="dev">स्पष्टाधिकार</span></td><td class="n">69</td><td>the jyās; the epicycles; manda and śīghra; the four steps; true motion, stations; declination; the day's half; tithi, nakṣatra, yoga, karaṇa</td><td>sphuta, ss-graha, ss-udaya, panchanga</td></tr>
+    <tr><td>3</td><td>Tripraśnādhikāra · <span class="dev">त्रिप्रश्नाधिकार</span></td><td class="n">51</td><td>direction, place and time from the gnomon's shadow; the ayana (3.9–3.10); the rising-times; the lagna</td><td>ss-chaya, ss-udaya, sphuta</td></tr>
+    <tr><td>4</td><td>Candragrahaṇādhikāra · <span class="dev">चन्द्रग्रहणाधिकार</span></td><td class="n">26</td><td>the discs, the shadow, the lunar eclipse, its contacts and grāsa</td><td>ss-grahana</td></tr>
+    <tr><td>5</td><td>Sūryagrahaṇādhikāra · <span class="dev">सूर्यग्रहणाधिकार</span></td><td class="n">17</td><td>lambana and nati; the solar eclipse at the place</td><td>ss-grahana</td></tr>
+    <tr><td>6</td><td>Parilekhādhikāra · <span class="dev">परिलेखाधिकार</span></td><td class="n">24</td><td>the eclipse drawn: valana, the circles, seizing and release, by ruler and cord</td><td>ss-parilekha</td></tr>
+    <tr><td>7</td><td>Grahayutyadhikāra · <span class="dev">ग्रहयुत्यधिकार</span></td><td class="n">24</td><td>conjunctions of the planets; the discs of the planets (7.13); dṛkkarma</td><td>ss-graha, ss-udaya</td></tr>
+    <tr><td>8</td><td>Nakṣatragrahayutyadhikāra · <span class="dev">नक्षत्रग्रहयुत्यधिकार</span></td><td class="n">21</td><td>the yogatārās, their dhruvakas and vikṣepas; the named stars</td><td>dhruva, corpus/surya-siddhanta/yogatara.json</td></tr>
+    <tr><td>9</td><td>Udayāstādhikāra · <span class="dev">उदयास्ताधिकार</span></td><td class="n">18</td><td>heliacal rising and setting by kālāṃśa</td><td>ss-drishya</td></tr>
+    <tr><td>10</td><td>Śṛṅgonnatyadhikāra · <span class="dev">शृङ्गोन्नत्यधिकार</span></td><td class="n">15</td><td>the Moon's first and last visibility; the elevation of the horns</td><td>ss-drishya, utsava</td></tr>
+    <tr><td>11</td><td>Pātādhikāra · <span class="dev">पाताधिकार</span></td><td class="n">23</td><td>Vyatīpāta and Vaidhṛta</td><td>muhurta</td></tr>
+    <tr><td>12</td><td>Bhūgolādhyāya · <span class="dev">भूगोलाध्याय</span></td><td class="n">90</td><td>the earth and the spheres; the star-wheel bound to the dhruvas; the kakṣās; the order of the orbits and the lords</td><td>dhruva, ss-ahargana, sphuta</td></tr>
+    <tr><td>13</td><td>Jyotiṣopaniṣadadhyāya · <span class="dev">ज्योतिषोपनिषदध्याय</span></td><td class="n">25</td><td>the instruments: the gola, the water-clock, the gnomon and the others, for the observer's latitude</td><td>yantra, vedha-lekha</td></tr>
+    <tr><td>14</td><td>Mānādhyāya · <span class="dev">मानाध्याय</span></td><td class="n">27</td><td>the nine measures of time; saṅkrānti, ṣaḍaśītimukha, viṣuva, ayana; the sixty-year cycle</td><td>kala-mana, utsava, ss-ahargana</td></tr>
+  </tbody>
+</table>
+<div class="extra"><p>The Sūrya-Siddhānta is implemented whole: every adhikāra runs, and its numbers are checked against the verse words by the test suite (<span class="k">ss-chapters.test.js</span>, <span class="k">ss-numbers.test.js</span> and one suite per module).</p></div>

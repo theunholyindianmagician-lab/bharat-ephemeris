@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "s0s",
+  "level": 1,
+  "key": "सार",
+  "text": "सार · Summary in Hindi"
+ },
+ {
+  "id": "s0",
+  "level": 1,
+  "key": "0. Records of this document",
+  "text": "0. Records of this document · लेख-वृत्त"
+ },
+ {
+  "id": "s0-1",
+  "level": 2,
+  "key": "0.1. Editing history",
+  "text": "0.1. Editing history"
+ },
+ {
+  "id": "s0-2",
+  "level": 2,
+  "key": "0.2. Release history",
+  "text": "0.2. Release history"
+ },
+ {
+  "id": "k1",
+  "level": 1,
+  "key": "Khaṇḍa I",
+  "text": "Khaṇḍa I · Gaṇita, the ephemeris · गणित"
+ },
+ {
+  "id": "s1",
+  "level": 1,
+  "key": "1. Introduction",
+  "text": "1. Introduction · प्रस्तावना"
+ },
+ {
+  "id": "s1-1",
+  "level": 2,
+  "key": "1.1. Our ephemeris service — compu",
+  "text": "1.1. Our ephemeris service — computed by us · गणना-सेवा"
+ },
+ {
+  "id": "s1-2",
+  "level": 2,
+  "key": "1.2. Our own computation",
+  "text": "1.2. Our own computation · स्वाधीन गणना"
+ },
+ {
+  "id": "s1-3",
+  "level": 2,
+  "key": "1.3. The mission",
+  "text": "1.3. The mission · सङ्कल्प"
+ },
+ {
+  "id": "s1-4",
+  "level": 2,
+  "key": "1.4. The Swiss Ephemeris and Bhara",
+  "text": "1.4. The Swiss Ephemeris and Bharat Ephemeris at a glance"
+ },
+ {
+  "id": "s1-5",
+  "level": 2,
+  "key": "1.5. Licensing",
+  "text": "1.5. Licensing"
+ },
+ {
+  "id": "s1-6",
+  "level": 2,
+  "key": "1.6. Conventions of this document",
+  "text": "1.6. Conventions of this document"
+ },
+ {
+  "id": "s2",
+  "level": 1,
+  "key": "2. Description of the ephemerides",
+  "text": "2. Description of the ephemerides · ग्रह-गणना"
+ },
+ {
+  "id": "s2-1",
+  "level": 2,
+  "key": "2.1. Planetary and lunar ephemerid",
+  "text": "2.1. Planetary and lunar ephemerides"
+ },
+ {
+  "id": "s2-1-1",
+  "level": 3,
+  "key": "2.1.1. Four tiers",
+  "text": "2.1.1. Four tiers · चतुर्विध गणना"
+ },
+ {
+  "id": "s2-1-2",
+  "level": 3,
+  "key": "2.1.2. Bharat Ephemeris compared w",
+  "text": "2.1.2. Bharat Ephemeris compared with Swiss Ephemeris, JPL and itself"
+ },
+ {
+  "id": "s2-1-3",
+  "level": 3,
+  "key": "2.1.3. The details of coordinate t",
+  "text": "2.1.3. The details of coordinate transformation · स्फुट-संस्कार"
+ },
+ {
+  "id": "s2-1-4",
+  "level": 3,
+  "key": "2.1.4. The storage of the dṛk tier",
+  "text": "2.1.4. The storage of the dṛk tier · श्रेणी और बीज-सारणी"
+ },
+ {
+  "id": "s2-1-5",
+  "level": 3,
+  "key": "2.1.5. The extension in time",
+  "text": "2.1.5. The extension in time · काल-विस्तार"
+ },
+ {
+  "id": "s2-1-6",
+  "level": 3,
+  "key": "2.1.6. The remote past and future",
+  "text": "2.1.6. The remote past and future · दूर-काल"
+ },
+ {
+  "id": "s2-2",
+  "level": 2,
+  "key": "2.2. Rāhu–Ketu, the uccas and the ",
+  "text": "2.2. Rāhu–Ketu, the uccas and the pātas · पात, मन्दोच्च, शीघ्रोच्च"
+ },
+ {
+  "id": "s2-3",
+  "level": 2,
+  "key": "2.3. Upagrahas",
+  "text": "2.3. Upagrahas · asteroids, planetary moons, hypothetical bodies · उपग्रह"
+ },
+ {
+  "id": "s2-4",
+  "level": 2,
+  "key": "2.4. The nakṣatras and their yogat",
+  "text": "2.4. The nakṣatras and their yogatārās · fixed stars · नक्षत्र और योगतारा"
+ },
+ {
+  "id": "s2-5",
+  "level": 2,
+  "key": "2.5. The nirayaṇa circle and the a",
+  "text": "2.5. The nirayaṇa circle and the ayanāṃśa · निरयण भचक्र और अयनांश"
+ },
+ {
+  "id": "s2-5-1",
+  "level": 3,
+  "key": "2.5.1. The star-wheel is the nativ",
+  "text": "2.5.1. The star-wheel is the native frame"
+ },
+ {
+  "id": "s2-5-2",
+  "level": 3,
+  "key": "2.5.2. The text's ayana libration ",
+  "text": "2.5.2. The text's ayana libration (SS 3.9–3.10)"
+ },
+ {
+  "id": "s2-5-3",
+  "level": 3,
+  "key": "2.5.3. The paramparā's determinati",
+  "text": "2.5.3. The paramparā's determinations"
+ },
+ {
+  "id": "s2-5-4",
+  "level": 3,
+  "key": "2.5.4. Citrā-pakṣa",
+  "text": "2.5.4. Citrā-pakṣa · चित्रा-पक्ष (the dṛk tier)"
+ },
+ {
+  "id": "s2-5-5",
+  "level": 3,
+  "key": "2.5.5. Other ayanāṃśas",
+  "text": "2.5.5. Other ayanāṃśas"
+ },
+ {
+  "id": "s2-5-6",
+  "level": 3,
+  "key": "2.5.6. On which ecliptic is the ay",
+  "text": "2.5.6. On which ecliptic is the ayanāṃśa measured?"
+ },
+ {
+  "id": "s2-6",
+  "level": 2,
+  "key": "2.6. The gaṇita of the text, step ",
+  "text": "2.6. The gaṇita of the text, step by step · गणित-उदाहरण"
+ },
+ {
+  "id": "s2-6-1",
+  "level": 3,
+  "key": "2.6.1. The radius 3438 and the twe",
+  "text": "2.6.1. The radius 3438 and the twenty-four jyās"
+ },
+ {
+  "id": "s2-6-2",
+  "level": 3,
+  "key": "2.6.2. The epicycles, the discs an",
+  "text": "2.6.2. The epicycles, the discs and the śīghra as the ratio of the orbits"
+ },
+ {
+  "id": "s2-6-3",
+  "level": 3,
+  "key": "2.6.3. A worked example: Maṅgala b",
+  "text": "2.6.3. A worked example: Maṅgala by the text, 17 October 2026, 05:30 IST"
+ },
+ {
+  "id": "s2-7",
+  "level": 2,
+  "key": "2.7. The engines in detail",
+  "text": "2.7. The engines in detail · यन्त्र-परिचय"
+ },
+ {
+  "id": "s2-7-1",
+  "level": 3,
+  "key": "2.7.1. Bharat Ephemeris Offline — ",
+  "text": "2.7.1. Bharat Ephemeris Offline — the four tiers and the śāstra library"
+ },
+ {
+  "id": "s2-7-2",
+  "level": 3,
+  "key": "2.7.2. The dṛk-siddhānta series",
+  "text": "2.7.2. The dṛk-siddhānta series"
+ },
+ {
+  "id": "s2-7-3",
+  "level": 3,
+  "key": "2.7.3. The Bhārat Sovereign Engine",
+  "text": "2.7.3. The Bhārat Sovereign Engine"
+ },
+ {
+  "id": "s2-7-4",
+  "level": 3,
+  "key": "2.7.4. bharatephemeris.com — the w",
+  "text": "2.7.4. bharatephemeris.com — the web engine"
+ },
+ {
+  "id": "s2-7-5",
+  "level": 3,
+  "key": "2.7.5. Vedic Ghaḍī",
+  "text": "2.7.5. Vedic Ghaḍī"
+ },
+ {
+  "id": "s2-7-6",
+  "level": 3,
+  "key": "2.7.6. The Sūrya-Siddhānta Pūrṇāṅk",
+  "text": "2.7.6. The Sūrya-Siddhānta Pūrṇāṅka Engine"
+ },
+ {
+  "id": "s2-8",
+  "level": 2,
+  "key": "2.8. The fourteen adhikāras of the",
+  "text": "2.8. The fourteen adhikāras of the Sūrya-Siddhānta in code · चतुर्दश अधिकार"
+ },
+ {
+  "id": "s3",
+  "level": 1,
+  "key": "3. Apparent and true places",
+  "text": "3. Apparent and true places · स्पष्ट, दृश्य और वास्तव"
+ },
+ {
+  "id": "s4",
+  "level": 1,
+  "key": "4. Geocentric, topocentric and hel",
+  "text": "4. Geocentric, topocentric and heliocentric places · भूकेन्द्रीय, स्थानीय, सूर्यकेन्द्रीय"
+ },
+ {
+  "id": "s5",
+  "level": 1,
+  "key": "5. Udaya–asta, eclipses, conjuncti",
+  "text": "5. Udaya–asta, eclipses, conjunctions and other phenomena · उदयास्त, ग्रहण, युति"
+ },
+ {
+  "id": "s5-1",
+  "level": 2,
+  "key": "5.1. Heliacal rising and setting (",
+  "text": "5.1. Heliacal rising and setting (Sūrya-Siddhānta ch. 9–10)"
+ },
+ {
+  "id": "s5-2",
+  "level": 2,
+  "key": "5.2. Eclipses",
+  "text": "5.2. Eclipses · ग्रहण"
+ },
+ {
+  "id": "s5-3",
+  "level": 2,
+  "key": "5.3. Conjunctions, stations, the p",
+  "text": "5.3. Conjunctions, stations, the pātas"
+ },
+ {
+  "id": "s5-4",
+  "level": 2,
+  "key": "5.4. Rising, setting, the shadow a",
+  "text": "5.4. Rising, setting, the shadow and the instruments"
+ },
+ {
+  "id": "s6",
+  "level": 1,
+  "key": "6. Sidereal time, lagna, bhāva, va",
+  "text": "6. Sidereal time, lagna, bhāva, vargas and daśā · नाक्षत्र काल, लग्न, भाव, वर्ग, दशा"
+ },
+ {
+  "id": "s6-1",
+  "level": 2,
+  "key": "6.1. Sidereal time",
+  "text": "6.1. Sidereal time · नाक्षत्र अहोरात्र"
+ },
+ {
+  "id": "s6-2",
+  "level": 2,
+  "key": "6.2. Lagna and madhya-lagna",
+  "text": "6.2. Lagna and madhya-lagna · लग्न, दशम"
+ },
+ {
+  "id": "s6-3",
+  "level": 2,
+  "key": "6.3. Bhāva",
+  "text": "6.3. Bhāva · भाव-मध्य और भाव-सन्धि"
+ },
+ {
+  "id": "s6-4",
+  "level": 2,
+  "key": "6.4. Special lagnas and points",
+  "text": "6.4. Special lagnas and points"
+ },
+ {
+  "id": "s6-5",
+  "level": 2,
+  "key": "6.5. Vargas",
+  "text": "6.5. Vargas · षोडश-वर्ग और आगे"
+ },
+ {
+  "id": "s6-6",
+  "level": 2,
+  "key": "6.6. Daśā",
+  "text": "6.6. Daśā · दशा"
+ },
+ {
+  "id": "s6-7",
+  "level": 2,
+  "key": "6.7. The other products of jyotiṣa",
+  "text": "6.7. The other products of jyotiṣa"
+ },
+ {
+  "id": "s7",
+  "level": 1,
+  "key": "7. ΔT and the time scales",
+  "text": "7. ΔT and the time scales · काल-मान का भेद"
+ },
+ {
+  "id": "s7-1",
+  "level": 2,
+  "key": "7.1. The epoch of Kali",
+  "text": "7.1. The epoch of Kali · कलि-आरम्भ"
+ },
+ {
+  "id": "s8",
+  "level": 1,
+  "key": "8. Kāla-māna, the kalpa ledger and",
+  "text": "8. Kāla-māna, the kalpa ledger and the spanda lattice · काल-मान, कल्प-लेखा, स्पन्द-जालक"
+ },
+ {
+  "id": "s8-1",
+  "level": 2,
+  "key": "8.1. The measures as exact rationa",
+  "text": "8.1. The measures as exact rationals"
+ },
+ {
+  "id": "s8-2",
+  "level": 2,
+  "key": "8.2. The kalpa ledger",
+  "text": "8.2. The kalpa ledger · कल्प-लेखा"
+ },
+ {
+  "id": "s8-3",
+  "level": 2,
+  "key": "8.3. The spanda lattice",
+  "text": "8.3. The spanda lattice · स्पन्द-जालक"
+ },
+ {
+  "id": "s8-4",
+  "level": 2,
+  "key": "8.4. The ladder of time, from the ",
+  "text": "8.4. The ladder of time, from the spanda to the life of Brahmā · काल-सोपान"
+ },
+ {
+  "id": "s9",
+  "level": 1,
+  "key": "9. Pañcāṅga, saṅkrānti, festivals ",
+  "text": "9. Pañcāṅga, saṅkrānti, festivals and the calendar · पञ्चाङ्ग, संक्रान्ति, उत्सव, वर्ष-पत्र"
+ },
+ {
+  "id": "s9-1",
+  "level": 2,
+  "key": "9.1. The five limbs",
+  "text": "9.1. The five limbs"
+ },
+ {
+  "id": "s9-2",
+  "level": 2,
+  "key": "9.2. Months, years and the sixty-y",
+  "text": "9.2. Months, years and the sixty-year cycle"
+ },
+ {
+  "id": "s9-3",
+  "level": 2,
+  "key": "9.3. Saṅkrānti and the festival da",
+  "text": "9.3. Saṅkrānti and the festival days · संक्रान्ति, उत्सव"
+ },
+ {
+  "id": "s9-4",
+  "level": 2,
+  "key": "9.4. The 100,000-year calendar",
+  "text": "9.4. The 100,000-year calendar · लक्ष-वर्षीय वर्ष-पत्र"
+ },
+ {
+  "id": "s10",
+  "level": 1,
+  "key": "10. Ephemerides computed by Bharat",
+  "text": "10. Ephemerides computed by Bharat Ephemeris · पञ्चाङ्ग-सारणी"
+ },
+ {
+  "id": "s10-1",
+  "level": 2,
+  "key": "10.1. Daily places of the grahas, ",
+  "text": "10.1. Daily places of the grahas, 2026 (dṛk)"
+ },
+ {
+  "id": "s10-2",
+  "level": 2,
+  "key": "10.2. The Sūrya-Siddhānta's own pl",
+  "text": "10.2. The Sūrya-Siddhānta's own places, October 2026"
+ },
+ {
+  "id": "s10-3",
+  "level": 2,
+  "key": "10.3. Sign ingresses (rāśi-praveśa",
+  "text": "10.3. Sign ingresses (rāśi-praveśa), 2026"
+ },
+ {
+  "id": "s10-4",
+  "level": 2,
+  "key": "10.4. Stations — vakrī and mārgī, ",
+  "text": "10.4. Stations — vakrī and mārgī, 2026–2030"
+ },
+ {
+  "id": "s10-5",
+  "level": 2,
+  "key": "10.5. Pañcāṅga at Ujjayinī, every ",
+  "text": "10.5. Pañcāṅga at Ujjayinī, every day of 2026 (dṛk)"
+ },
+ {
+  "id": "s10-6",
+  "level": 2,
+  "key": "10.6. Eclipses 2025–2050 (dṛk)",
+  "text": "10.6. Eclipses 2025–2050 (dṛk)"
+ },
+ {
+  "id": "s10-7",
+  "level": 2,
+  "key": "10.7. Saṅkrāntis 2026–2035",
+  "text": "10.7. Saṅkrāntis 2026–2035"
+ },
+ {
+  "id": "s10-8",
+  "level": 2,
+  "key": "10.8. Adhika and kṣaya months, 200",
+  "text": "10.8. Adhika and kṣaya months, 2000–2100 (dṛk)"
+ },
+ {
+  "id": "s10-9",
+  "level": 2,
+  "key": "10.9. Ayanāṃśa and ΔT, every ten y",
+  "text": "10.9. Ayanāṃśa and ΔT, every ten years"
+ },
+ {
+  "id": "s10-10",
+  "level": 2,
+  "key": "10.10. The lunar months of 2026–27",
+  "text": "10.10. The lunar months of 2026–27 on three tiers"
+ },
+ {
+  "id": "s11",
+  "level": 1,
+  "key": "11. Programming environment",
+  "text": "11. Programming environment · यन्त्र-संरचना"
+ },
+ {
+  "id": "s12",
+  "level": 1,
+  "key": "12. Functions",
+  "text": "12. Functions · कार्य-सूची"
+ },
+ {
+  "id": "s12-1",
+  "level": 2,
+  "key": "12.1. Places of the grahas",
+  "text": "12.1. Places of the grahas"
+ },
+ {
+  "id": "s12-2",
+  "level": 2,
+  "key": "12.2. Date, time and the day count",
+  "text": "12.2. Date, time and the day count"
+ },
+ {
+  "id": "s12-3",
+  "level": 2,
+  "key": "12.3. Pañcāṅga and calendar",
+  "text": "12.3. Pañcāṅga and calendar"
+ },
+ {
+  "id": "s12-4",
+  "level": 2,
+  "key": "12.4. Ayanāṃśa, lagna and bhāva",
+  "text": "12.4. Ayanāṃśa, lagna and bhāva"
+ },
+ {
+  "id": "s12-5",
+  "level": 2,
+  "key": "12.5. Eclipses",
+  "text": "12.5. Eclipses"
+ },
+ {
+  "id": "s12-6",
+  "level": 2,
+  "key": "12.6. Jyotiṣa",
+  "text": "12.6. Jyotiṣa"
+ },
+ {
+  "id": "s12-7",
+  "level": 2,
+  "key": "12.7. The gaṇita of the ācāryas",
+  "text": "12.7. The gaṇita of the ācāryas · आचार्य-गणित"
+ },
+ {
+  "id": "s13",
+  "level": 1,
+  "key": "13. Anusandhāna — the research in ",
+  "text": "13. Anusandhāna — the research in progress · अनुसन्धान"
+ },
+ {
+  "id": "s13-1",
+  "level": 2,
+  "key": "13.1. The numbers of the text, dec",
+  "text": "13.1. The numbers of the text, decoded from the verse words"
+ },
+ {
+  "id": "s13-2",
+  "level": 2,
+  "key": "13.2. Cycles hidden in the yuga in",
+  "text": "13.2. Cycles hidden in the yuga integers"
+ },
+ {
+  "id": "s13-3",
+  "level": 2,
+  "key": "13.3. The Śrī Yantra and the orbit",
+  "text": "13.3. The Śrī Yantra and the orbits of the grahas"
+ },
+ {
+  "id": "s13-4",
+  "level": 2,
+  "key": "13.4. The observation of our own s",
+  "text": "13.4. The observation of our own sky · वेध"
+ },
+ {
+  "id": "s13-5",
+  "level": 2,
+  "key": "13.5. Readings still open",
+  "text": "13.5. Readings still open"
+ },
+ {
+  "id": "k2",
+  "level": 1,
+  "key": "Khaṇḍa II",
+  "text": "Khaṇḍa II · Kāla-vijñāna, the science of time · काल-विज्ञान"
+ },
+ {
+  "id": "k2-1",
+  "level": 2,
+  "key": "How this Khaṇḍa is written",
+  "text": "How this Khaṇḍa is written · लेखन-नियम"
+ },
+ {
+  "id": "k2-2",
+  "level": 2,
+  "key": "The session records",
+  "text": "The session records · सत्र-अभिलेख"
+ },
+ {
+  "id": "s14",
+  "level": 1,
+  "key": "14. Kāla-sopāna, the ladder of tim",
+  "text": "14. Kāla-sopāna, the ladder of time · काल-सोपान"
+ },
+ {
+  "id": "s14-1",
+  "level": 2,
+  "key": "14.1. The record and the owner's d",
+  "text": "14.1. The record and the owner's decisions"
+ },
+ {
+  "id": "s14-2",
+  "level": 2,
+  "key": "14.2. The engine's chain",
+  "text": "14.2. The engine's chain"
+ },
+ {
+  "id": "s14-3",
+  "level": 2,
+  "key": "14.3. Every unit below the day",
+  "text": "14.3. Every unit below the day"
+ },
+ {
+  "id": "s14-4",
+  "level": 2,
+  "key": "14.4. Every unit above the day",
+  "text": "14.4. Every unit above the day"
+ },
+ {
+  "id": "s14-5",
+  "level": 2,
+  "key": "14.5. The other ladders in the own",
+  "text": "14.5. The other ladders in the owner's repositories"
+ },
+ {
+  "id": "s14-6",
+  "level": 2,
+  "key": "14.6. The conflicts",
+  "text": "14.6. The conflicts"
+ },
+ {
+  "id": "s14-7",
+  "level": 2,
+  "key": "14.7. The texts that are not held ",
+  "text": "14.7. The texts that are not held locally"
+ },
+ {
+  "id": "s14-8",
+  "level": 2,
+  "key": "14.8. The ratios read from the ver",
+  "text": "14.8. The ratios read from the verse words"
+ },
+ {
+  "id": "s14-9",
+  "level": 2,
+  "key": "14.9. The quotations checked",
+  "text": "14.9. The quotations checked"
+ },
+ {
+  "id": "s15",
+  "level": 1,
+  "key": "15. Spanda-gaṇita, the lattice of ",
+  "text": "15. Spanda-gaṇita, the lattice of time and arc · स्पन्द-गणित"
+ },
+ {
+  "id": "s15-1",
+  "level": 2,
+  "key": "15.1. One number for the turn and ",
+  "text": "15.1. One number for the turn and the day"
+ },
+ {
+  "id": "s15-2",
+  "level": 2,
+  "key": "15.2. The vargas on the lattice",
+  "text": "15.2. The vargas on the lattice"
+ },
+ {
+  "id": "s15-3",
+  "level": 2,
+  "key": "15.3. Time is the turn",
+  "text": "15.3. Time is the turn"
+ },
+ {
+  "id": "s15-4",
+  "level": 2,
+  "key": "15.4. One day computed twice",
+  "text": "15.4. One day computed twice"
+ },
+ {
+  "id": "s15-5",
+  "level": 2,
+  "key": "15.5. The Pūrṇāṅka parity",
+  "text": "15.5. The Pūrṇāṅka parity"
+ },
+ {
+  "id": "s15-6",
+  "level": 2,
+  "key": "15.6. What the repository asserts ",
+  "text": "15.6. What the repository asserts about the lattice"
+ },
+ {
+  "id": "s15-7",
+  "level": 2,
+  "key": "15.7. The council of 28 September ",
+  "text": "15.7. The council of 28 September 2026"
+ },
+ {
+  "id": "s15-7-1",
+  "level": 3,
+  "key": "15.7.1. Derived",
+  "text": "15.7.1. Derived"
+ },
+ {
+  "id": "s15-7-2",
+  "level": 3,
+  "key": "15.7.2. Fitted (measured)",
+  "text": "15.7.2. Fitted (measured)"
+ },
+ {
+  "id": "s15-7-3",
+  "level": 3,
+  "key": "15.7.3. Withdrawn",
+  "text": "15.7.3. Withdrawn"
+ },
+ {
+  "id": "s15-7-4",
+  "level": 3,
+  "key": "15.7.4. Refuted",
+  "text": "15.7.4. Refuted"
+ },
+ {
+  "id": "s15-8",
+  "level": 2,
+  "key": "15.8. The lattice notes of the KAA",
+  "text": "15.8. The lattice notes of the KAAL research"
+ },
+ {
+  "id": "s16",
+  "level": 1,
+  "key": "16. Kalpa, manvantara and Brahmā's",
+  "text": "16. Kalpa, manvantara and Brahmā's clock · कल्प, मन्वन्तर, ब्रह्मा की घड़ी"
+ },
+ {
+  "id": "s16-1",
+  "level": 2,
+  "key": "16.1. The year of this edition",
+  "text": "16.1. The year of this edition"
+ },
+ {
+  "id": "s16-2",
+  "level": 2,
+  "key": "16.2. The ledger from the kalpa's ",
+  "text": "16.2. The ledger from the kalpa's dawn"
+ },
+ {
+  "id": "s16-3",
+  "level": 2,
+  "key": "16.3. The measures of the yugas, t",
+  "text": "16.3. The measures of the yugas, the Manus and Brahmā"
+ },
+ {
+  "id": "s16-4",
+  "level": 2,
+  "key": "16.4. The fourteen Manus",
+  "text": "16.4. The fourteen Manus"
+ },
+ {
+  "id": "s16-5",
+  "level": 2,
+  "key": "16.5. Brahmā's clock and the breat",
+  "text": "16.5. Brahmā's clock and the breaths"
+ },
+ {
+  "id": "s16-6",
+  "level": 2,
+  "key": "16.6. The revolutions of the mahāy",
+  "text": "16.6. The revolutions of the mahāyuga"
+ },
+ {
+  "id": "s17",
+  "level": 1,
+  "key": "17. The two days, the ahargaṇa and",
+  "text": "17. The two days, the ahargaṇa and the lords · अहर्गण और अधिपति"
+ },
+ {
+  "id": "s17-1",
+  "level": 2,
+  "key": "17.1. The sāvana and the nākṣatra ",
+  "text": "17.1. The sāvana and the nākṣatra day"
+ },
+ {
+  "id": "s17-2",
+  "level": 2,
+  "key": "17.2. The day-count by two doors",
+  "text": "17.2. The day-count by two doors"
+ },
+ {
+  "id": "s17-3",
+  "level": 2,
+  "key": "17.3. The text's count from the lu",
+  "text": "17.3. The text's count from the lunisolar date"
+ },
+ {
+  "id": "s17-4",
+  "level": 2,
+  "key": "17.4. The lords of the day, the mo",
+  "text": "17.4. The lords of the day, the month and the year"
+ },
+ {
+  "id": "s17-5",
+  "level": 2,
+  "key": "17.5. The horās of this day",
+  "text": "17.5. The horās of this day"
+ },
+ {
+  "id": "s18",
+  "level": 1,
+  "key": "18. Sūkṣma-kāla, the time the varg",
+  "text": "18. Sūkṣma-kāla, the time the vargas demand · सूक्ष्म-काल"
+ },
+ {
+  "id": "s18-1",
+  "level": 2,
+  "key": "18.1. The rates of this day",
+  "text": "18.1. The rates of this day"
+ },
+ {
+  "id": "s18-2",
+  "level": 2,
+  "key": "18.2. Every varga in arc and in ti",
+  "text": "18.2. Every varga in arc and in time"
+ },
+ {
+  "id": "s18-3",
+  "level": 2,
+  "key": "18.3. The lattice ℤ/27 × ℤ/4 ≅ ℤ/1",
+  "text": "18.3. The lattice ℤ/27 × ℤ/4 ≅ ℤ/108 ≅ ℤ/12 × ℤ/9"
+ },
+ {
+  "id": "s18-4",
+  "level": 2,
+  "key": "18.4. The three-adic level of the ",
+  "text": "18.4. The three-adic level of the text's counts"
+ },
+ {
+  "id": "s18-5",
+  "level": 2,
+  "key": "18.5. One chart, measured",
+  "text": "18.5. One chart, measured"
+ },
+ {
+  "id": "k3",
+  "level": 1,
+  "key": "Khaṇḍa III",
+  "text": "Khaṇḍa III · Utsava and muhūrta, the festivals and the hours · उत्सव और मुहूर्त"
+ },
+ {
+  "id": "k3-1",
+  "level": 2,
+  "key": "The engines and their places",
+  "text": "The engines and their places · यन्त्र और स्थान"
+ },
+ {
+  "id": "s19",
+  "level": 1,
+  "key": "19. Utsava-nirṇaya, the rules of t",
+  "text": "19. Utsava-nirṇaya, the rules of the festivals · उत्सव-निर्णय"
+ },
+ {
+  "id": "s19-1",
+  "level": 2,
+  "key": "19.1. What the Sūrya-Siddhānta fix",
+  "text": "19.1. What the Sūrya-Siddhānta fixes"
+ },
+ {
+  "id": "s19-1-1",
+  "level": 3,
+  "key": "19.1.1. The first sighting of the ",
+  "text": "19.1.1. The first sighting of the Moon (SS 10.1–10.4)"
+ },
+ {
+  "id": "s19-2",
+  "level": 2,
+  "key": "19.2. What the texts do not fix: t",
+  "text": "19.2. What the texts do not fix: the parts of the day"
+ },
+ {
+  "id": "s19-3",
+  "level": 2,
+  "key": "19.3. The rules of bharat-ephemeri",
+  "text": "19.3. The rules of bharat-ephemeris-offline"
+ },
+ {
+  "id": "s19-4",
+  "level": 2,
+  "key": "19.4. The three engines side by si",
+  "text": "19.4. The three engines side by side"
+ },
+ {
+  "id": "s19-5",
+  "level": 2,
+  "key": "19.5. What the engines' tests asse",
+  "text": "19.5. What the engines' tests assert"
+ },
+ {
+  "id": "s19-5-1",
+  "level": 3,
+  "key": "19.5.1. bharat-ephemeris-offline, ",
+  "text": "19.5.1. bharat-ephemeris-offline, utsava.test.js"
+ },
+ {
+  "id": "s19-5-2",
+  "level": 3,
+  "key": "19.5.2. sphuta, test/utsava_weld.m",
+  "text": "19.5.2. sphuta, test/utsava_weld.mts"
+ },
+ {
+  "id": "s19-5-3",
+  "level": 3,
+  "key": "19.5.3. bharat-ephemeris-web, lib/",
+  "text": "19.5.3. bharat-ephemeris-web, lib/utsavas.test.ts"
+ },
+ {
+  "id": "s20",
+  "level": 1,
+  "key": "20. The festival calendar, 2026–20",
+  "text": "20. The festival calendar, 2026–2030 · उत्सव-पञ्जिका"
+ },
+ {
+  "id": "s20-1",
+  "level": 2,
+  "key": "20.1. 2026",
+  "text": "20.1. 2026"
+ },
+ {
+  "id": "s20-2",
+  "level": 2,
+  "key": "20.2. 2027",
+  "text": "20.2. 2027"
+ },
+ {
+  "id": "s20-3",
+  "level": 2,
+  "key": "20.3. 2028",
+  "text": "20.3. 2028"
+ },
+ {
+  "id": "s20-4",
+  "level": 2,
+  "key": "20.4. 2029",
+  "text": "20.4. 2029"
+ },
+ {
+  "id": "s20-5",
+  "level": 2,
+  "key": "20.5. 2030",
+  "text": "20.5. 2030"
+ },
+ {
+  "id": "s20-6",
+  "level": 2,
+  "key": "20.6. The same festivals in four c",
+  "text": "20.6. The same festivals in four cities"
+ },
+ {
+  "id": "s20-7",
+  "level": 2,
+  "key": "20.7. Ekādaśī, pūrṇimā and amāvāsy",
+  "text": "20.7. Ekādaśī, pūrṇimā and amāvāsyā, 2026–2027"
+ },
+ {
+  "id": "s21",
+  "level": 1,
+  "key": "21. Muhūrta, the parts of the day ",
+  "text": "21. Muhūrta, the parts of the day and the windows to avoid · मुहूर्त"
+ },
+ {
+  "id": "s21-1",
+  "level": 2,
+  "key": "21.1. The thirty muhūrtas",
+  "text": "21.1. The thirty muhūrtas"
+ },
+ {
+  "id": "s21-2",
+  "level": 2,
+  "key": "21.2. The windows to avoid, with t",
+  "text": "21.2. The windows to avoid, with their sources"
+ },
+ {
+  "id": "s21-2-1",
+  "level": 3,
+  "key": "21.2.1. The pātas of 2026 (SS 11.1",
+  "text": "21.2.1. The pātas of 2026 (SS 11.1–11.19)"
+ },
+ {
+  "id": "s21-2-2",
+  "level": 3,
+  "key": "21.2.2. The nine tārās",
+  "text": "21.2.2. The nine tārās"
+ },
+ {
+  "id": "s21-3",
+  "level": 2,
+  "key": "21.3. Rāhu-kāla, yamagaṇḍa, gulika",
+  "text": "21.3. Rāhu-kāla, yamagaṇḍa, gulika and abhijit"
+ },
+ {
+  "id": "s21-4",
+  "level": 2,
+  "key": "21.4. Choghaḍiyā and horā",
+  "text": "21.4. Choghaḍiyā and horā"
+ },
+ {
+  "id": "s21-5",
+  "level": 2,
+  "key": "21.5. What muhurta.test.js asserts",
+  "text": "21.5. What muhurta.test.js asserts"
+ },
+ {
+  "id": "s21-6",
+  "level": 2,
+  "key": "21.6. Every day of 2026 at Ujjayin",
+  "text": "21.6. Every day of 2026 at Ujjayinī"
+ },
+ {
+  "id": "s22",
+  "level": 1,
+  "key": "22. Saṅkalpa",
+  "text": "22. Saṅkalpa · सङ्कल्प"
+ },
+ {
+  "id": "s22-1",
+  "level": 2,
+  "key": "22.1. The text",
+  "text": "22.1. The text"
+ },
+ {
+  "id": "s22-2",
+  "level": 2,
+  "key": "22.2. Where each word comes from",
+  "text": "22.2. Where each word comes from"
+ },
+ {
+  "id": "k4",
+  "level": 1,
+  "key": "Khaṇḍa IV",
+  "text": "Khaṇḍa IV · Jyotiṣa-mapana, the jyotiṣa measurements · ज्योतिष-मापन"
+ },
+ {
+  "id": "k4-1",
+  "level": 2,
+  "key": "The worked chart in each engine",
+  "text": "The worked chart in each engine"
+ },
+ {
+  "id": "k4-2",
+  "level": 2,
+  "key": "The session records",
+  "text": "The session records · सत्र-अभिलेख"
+ },
+ {
+  "id": "s23",
+  "level": 1,
+  "key": "23. Dṛṣṭi, the glances of the grah",
+  "text": "23. Dṛṣṭi, the glances of the grahas · दृष्टि"
+ },
+ {
+  "id": "s23-1",
+  "level": 2,
+  "key": "23.1. The whole-rāśi ladder and th",
+  "text": "23.1. The whole-rāśi ladder and the special aspects"
+ },
+ {
+  "id": "s23-2",
+  "level": 2,
+  "key": "23.2. The sphuṭa-dṛṣṭi curve (BPHS",
+  "text": "23.2. The sphuṭa-dṛṣṭi curve (BPHS 26.6–13)"
+ },
+ {
+  "id": "s23-3",
+  "level": 2,
+  "key": "23.3. The worked chart",
+  "text": "23.3. The worked chart"
+ },
+ {
+  "id": "s23-4",
+  "level": 2,
+  "key": "23.4. Parity on three dates",
+  "text": "23.4. Parity on three dates"
+ },
+ {
+  "id": "s23-5",
+  "level": 2,
+  "key": "23.5. Every day of 2026 (a new run",
+  "text": "23.5. Every day of 2026 (a new run)"
+ },
+ {
+  "id": "s24",
+  "level": 1,
+  "key": "24. Bhāva, the houses",
+  "text": "24. Bhāva, the houses · भाव"
+ },
+ {
+  "id": "s24-1",
+  "level": 2,
+  "key": "24.1. The systems",
+  "text": "24.1. The systems"
+ },
+ {
+  "id": "s24-2",
+  "level": 2,
+  "key": "24.2. The worked chart: Śrīpati's ",
+  "text": "24.2. The worked chart: Śrīpati's madhyas and sandhis"
+ },
+ {
+  "id": "s24-3",
+  "level": 2,
+  "key": "24.3. Each graha's bhāva",
+  "text": "24.3. Each graha's bhāva"
+ },
+ {
+  "id": "s24-4",
+  "level": 2,
+  "key": "24.4. Bhāva-bala",
+  "text": "24.4. Bhāva-bala"
+ },
+ {
+  "id": "s25",
+  "level": 1,
+  "key": "25. Avasthā, the states of the gra",
+  "text": "25. Avasthā, the states of the grahas · अवस्था"
+ },
+ {
+  "id": "s25-1",
+  "level": 2,
+  "key": "25.1. The families",
+  "text": "25.1. The families"
+ },
+ {
+  "id": "s25-2",
+  "level": 2,
+  "key": "25.2. The worked chart",
+  "text": "25.2. The worked chart"
+ },
+ {
+  "id": "s26",
+  "level": 1,
+  "key": "26. Bala, the strengths",
+  "text": "26. Bala, the strengths · बल"
+ },
+ {
+  "id": "s26-1",
+  "level": 2,
+  "key": "26.1. The six strengths in each en",
+  "text": "26.1. The six strengths in each engine"
+ },
+ {
+  "id": "s26-2",
+  "level": 2,
+  "key": "26.2. The worked chart: totals",
+  "text": "26.2. The worked chart: totals"
+ },
+ {
+  "id": "s26-3",
+  "level": 2,
+  "key": "26.3. The components in the three ",
+  "text": "26.3. The components in the three full implementations"
+ },
+ {
+  "id": "s26-4",
+  "level": 2,
+  "key": "26.4. Aṣṭakavarga",
+  "text": "26.4. Aṣṭakavarga"
+ },
+ {
+  "id": "s26-5",
+  "level": 2,
+  "key": "26.5. Iṣṭa-kaṣṭa and viṃśopaka",
+  "text": "26.5. Iṣṭa-kaṣṭa and viṃśopaka"
+ },
+ {
+  "id": "s27",
+  "level": 1,
+  "key": "27. Varga, the divisions",
+  "text": "27. Varga, the divisions · वर्ग"
+ },
+ {
+  "id": "s27-1",
+  "level": 2,
+  "key": "27.1. The vargas and their rules",
+  "text": "27.1. The vargas and their rules"
+ },
+ {
+  "id": "s27-2",
+  "level": 2,
+  "key": "27.2. The worked chart in every va",
+  "text": "27.2. The worked chart in every varga"
+ },
+ {
+  "id": "s27-3",
+  "level": 2,
+  "key": "27.3. Where the engines part",
+  "text": "27.3. Where the engines part"
+ },
+ {
+  "id": "s28",
+  "level": 1,
+  "key": "28. Daśā, the periods",
+  "text": "28. Daśā, the periods · दशा"
+ },
+ {
+  "id": "s28-1",
+  "level": 2,
+  "key": "28.1. The systems",
+  "text": "28.1. The systems"
+ },
+ {
+  "id": "s28-2",
+  "level": 2,
+  "key": "28.2. Viṃśottarī: the worked chart",
+  "text": "28.2. Viṃśottarī: the worked chart as a birth"
+ },
+ {
+  "id": "s28-3",
+  "level": 2,
+  "key": "28.3. The other systems, ten years",
+  "text": "28.3. The other systems, ten years on"
+ },
+ {
+  "id": "s29",
+  "level": 1,
+  "key": "29. Jaimini, Tājika, special lagna",
+  "text": "29. Jaimini, Tājika, special lagnas, upagrahas, yogas and sahams"
+ },
+ {
+  "id": "s29-1",
+  "level": 2,
+  "key": "29.1. Inventory",
+  "text": "29.1. Inventory"
+ },
+ {
+  "id": "s29-2",
+  "level": 2,
+  "key": "29.2. Chara kārakas",
+  "text": "29.2. Chara kārakas"
+ },
+ {
+  "id": "s29-3",
+  "level": 2,
+  "key": "29.3. Ārūḍha padas",
+  "text": "29.3. Ārūḍha padas"
+ },
+ {
+  "id": "s29-4",
+  "level": 2,
+  "key": "29.4. The special lagnas (BPHS 5)",
+  "text": "29.4. The special lagnas (BPHS 5)"
+ },
+ {
+  "id": "s29-5",
+  "level": 2,
+  "key": "29.5. Upagrahas (BPHS 25)",
+  "text": "29.5. Upagrahas (BPHS 25)"
+ },
+ {
+  "id": "s29-6",
+  "level": 2,
+  "key": "29.6. Yogas",
+  "text": "29.6. Yogas"
+ },
+ {
+  "id": "s29-7",
+  "level": 2,
+  "key": "29.7. Sahams and the Tājika aspect",
+  "text": "29.7. Sahams and the Tājika aspects"
+ },
+ {
+  "id": "s30",
+  "level": 1,
+  "key": "30. Gocara, the transits",
+  "text": "30. Gocara, the transits · गोचर"
+ },
+ {
+  "id": "s30-1",
+  "level": 2,
+  "key": "30.1. Śani, Guru and Rāhu in 2026",
+  "text": "30.1. Śani, Guru and Rāhu in 2026"
+ },
+ {
+  "id": "s30-2",
+  "level": 2,
+  "key": "30.2. The rules",
+  "text": "30.2. The rules"
+ },
+ {
+  "id": "s30-3",
+  "level": 2,
+  "key": "30.3. The worked chart as a birth:",
+  "text": "30.3. The worked chart as a birth: each month of 2026"
+ },
+ {
+  "id": "k5",
+  "level": 1,
+  "key": "Khaṇḍa V",
+  "text": "Khaṇḍa V · Śāstra-bhaṇḍāra and śāstra-gaṇita, the library and its mathematics · शास्त्र-भण्डार और शास्त्र-गणित"
+ },
+ {
+  "id": "s31",
+  "level": 1,
+  "key": "31. The library",
+  "text": "31. The library · ग्रन्थागार"
+ },
+ {
+  "id": "s31-1",
+  "level": 2,
+  "key": "31.1. The editions",
+  "text": "31.1. The editions"
+ },
+ {
+  "id": "s31-2",
+  "level": 2,
+  "key": "31.2. The Bṛhat-Pārāśara-Horāśāstr",
+  "text": "31.2. The Bṛhat-Pārāśara-Horāśāstra: two witnesses, one canon"
+ },
+ {
+  "id": "s31-3",
+  "level": 2,
+  "key": "31.3. The Mahābhāṣya",
+  "text": "31.3. The Mahābhāṣya"
+ },
+ {
+  "id": "s31-4",
+  "level": 2,
+  "key": "31.4. The records of the corpus",
+  "text": "31.4. The records of the corpus"
+ },
+ {
+  "id": "s31-5",
+  "level": 2,
+  "key": "31.5. The scripts that build the l",
+  "text": "31.5. The scripts that build the library"
+ },
+ {
+  "id": "s32",
+  "level": 1,
+  "key": "32. The gaṇita of the ācāryas, wor",
+  "text": "32. The gaṇita of the ācāryas, worked · आचार्य-गणित"
+ },
+ {
+  "id": "s32-1",
+  "level": 2,
+  "key": "32.1. Āryabhaṭa",
+  "text": "32.1. Āryabhaṭa"
+ },
+ {
+  "id": "s32-2",
+  "level": 2,
+  "key": "32.2. Brahmagupta",
+  "text": "32.2. Brahmagupta"
+ },
+ {
+  "id": "s32-3",
+  "level": 2,
+  "key": "32.3. Bhāskara",
+  "text": "32.3. Bhāskara"
+ },
+ {
+  "id": "s32-4",
+  "level": 2,
+  "key": "32.4. Mādhava",
+  "text": "32.4. Mādhava"
+ },
+ {
+  "id": "s32-5",
+  "level": 2,
+  "key": "32.5. Piṅgala",
+  "text": "32.5. Piṅgala"
+ },
+ {
+  "id": "s32-6",
+  "level": 2,
+  "key": "32.6. Baudhāyana",
+  "text": "32.6. Baudhāyana"
+ },
+ {
+  "id": "s33",
+  "level": 1,
+  "key": "33. Kaṭapayādi and bhūta-saṅkhyā, ",
+  "text": "33. Kaṭapayādi and bhūta-saṅkhyā, numbers written as words · कटपयादि और भूतसंख्या"
+ },
+ {
+  "id": "s33-1",
+  "level": 2,
+  "key": "33.1. The letters and their digits",
+  "text": "33.1. The letters and their digits"
+ },
+ {
+  "id": "s33-2",
+  "level": 2,
+  "key": "33.2. The words of the texts",
+  "text": "33.2. The words of the texts"
+ },
+ {
+  "id": "s33-2-1",
+  "level": 3,
+  "key": "33.2.1. The π verse",
+  "text": "33.2.1. The π verse"
+ },
+ {
+  "id": "s33-3",
+  "level": 2,
+  "key": "33.3. Āryabhaṭa's letter-numerals",
+  "text": "33.3. Āryabhaṭa's letter-numerals"
+ },
+ {
+  "id": "s33-4",
+  "level": 2,
+  "key": "33.4. The Moon's vākyas, regenerat",
+  "text": "33.4. The Moon's vākyas, regenerated"
+ },
+ {
+  "id": "s33-5",
+  "level": 2,
+  "key": "33.5. Bhūta-saṅkhyā",
+  "text": "33.5. Bhūta-saṅkhyā"
+ },
+ {
+  "id": "s33-6",
+  "level": 2,
+  "key": "33.6. math-core's one-letter codec",
+  "text": "33.6. math-core's one-letter codec"
+ },
+ {
+  "id": "s34",
+  "level": 1,
+  "key": "34. The Veda, Upaniṣad and Purāṇa ",
+  "text": "34. The Veda, Upaniṣad and Purāṇa sources · वेद, उपनिषद् और पुराण"
+ },
+ {
+  "id": "s34-1",
+  "level": 2,
+  "key": "34.1. What the time record attests",
+  "text": "34.1. What the time record attests, and from where"
+ },
+ {
+  "id": "s34-2",
+  "level": 2,
+  "key": "34.2. The owner's attributions",
+  "text": "34.2. The owner's attributions"
+ },
+ {
+  "id": "s34-3",
+  "level": 2,
+  "key": "34.3. The research book's source a",
+  "text": "34.3. The research book's source atlas"
+ },
+ {
+  "id": "s34-4",
+  "level": 2,
+  "key": "34.4. The session records",
+  "text": "34.4. The session records · सत्र-अभिलेख"
+ },
+ {
+  "id": "k6",
+  "level": 1,
+  "key": "Khaṇḍa VI",
+  "text": "Khaṇḍa VI · Vedha, gurutva and bhautikī, the observation, gravitation and the physics · वेध, गुरुत्व और भौतिकी"
+ },
+ {
+  "id": "s35",
+  "level": 1,
+  "key": "35. Vedha-yantra, the observation ",
+  "text": "35. Vedha-yantra, the observation engine · वेध-यन्त्र"
+ },
+ {
+  "id": "s35-1",
+  "level": 2,
+  "key": "35.1. The slices of the design",
+  "text": "35.1. The slices of the design"
+ },
+ {
+  "id": "s35-2",
+  "level": 2,
+  "key": "35.2. The chain of time and the fi",
+  "text": "35.2. The chain of time and the fixed point"
+ },
+ {
+  "id": "s35-3",
+  "level": 2,
+  "key": "35.3. The instruments",
+  "text": "35.3. The instruments"
+ },
+ {
+  "id": "s35-4",
+  "level": 2,
+  "key": "35.4. The owner's ledger",
+  "text": "35.4. The owner's ledger"
+ },
+ {
+  "id": "s36",
+  "level": 1,
+  "key": "36. The text tier's phenomena, com",
+  "text": "36. The text tier's phenomena, computed for 2026 · दृश्य, उदय, छाया, परिलेख, युति"
+ },
+ {
+  "id": "s36-1",
+  "level": 2,
+  "key": "36.1. Heliacal rising and setting ",
+  "text": "36.1. Heliacal rising and setting of the planets"
+ },
+ {
+  "id": "s36-2",
+  "level": 2,
+  "key": "36.2. The rising-times of the rāśi",
+  "text": "36.2. The rising-times of the rāśis"
+ },
+ {
+  "id": "s36-3",
+  "level": 2,
+  "key": "36.3. The noon shadow of 2026-10-2",
+  "text": "36.3. The noon shadow of 2026-10-24"
+ },
+ {
+  "id": "s36-4",
+  "level": 2,
+  "key": "36.4. The eclipses of 2026, drawn",
+  "text": "36.4. The eclipses of 2026, drawn"
+ },
+ {
+  "id": "s36-5",
+  "level": 2,
+  "key": "36.5. Conjunctions and wars of the",
+  "text": "36.5. Conjunctions and wars of the planets"
+ },
+ {
+  "id": "s36-6",
+  "level": 2,
+  "key": "36.6. Retrograde spans",
+  "text": "36.6. Retrograde spans"
+ },
+ {
+  "id": "s37",
+  "level": 1,
+  "key": "37. Gurutva, the Moon by gravitati",
+  "text": "37. Gurutva, the Moon by gravitation from the text's numbers · गुरुत्व"
+ },
+ {
+  "id": "s37-1",
+  "level": 2,
+  "key": "37.1. The rates",
+  "text": "37.1. The rates"
+ },
+ {
+  "id": "s37-2",
+  "level": 2,
+  "key": "37.2. The elements fitted",
+  "text": "37.2. The elements fitted"
+ },
+ {
+  "id": "s37-3",
+  "level": 2,
+  "key": "37.3. The terms gravitation adds t",
+  "text": "37.3. The terms gravitation adds to the text's Moon"
+ },
+ {
+  "id": "s37-4",
+  "level": 2,
+  "key": "37.4. What each part of the law co",
+  "text": "37.4. What each part of the law contributes"
+ },
+ {
+  "id": "s38",
+  "level": 1,
+  "key": "38. Integrators and physics module",
+  "text": "38. Integrators and physics modules · भौतिकी"
+ },
+ {
+  "id": "s39",
+  "level": 1,
+  "key": "39. The other engines and their mo",
+  "text": "39. The other engines and their modules · अन्य यन्त्र"
+ },
+ {
+  "id": "s39-s-rya-siddh-nta-p-r-ka-ssp",
+  "level": 2,
+  "key": "Sūrya-Siddhānta Pūrṇāṅka (SSP)",
+  "text": "Sūrya-Siddhānta Pūrṇāṅka (SSP) · dd035c9"
+ },
+ {
+  "id": "s39-vedic-gha",
+  "level": 2,
+  "key": "Vedic Ghaḍī",
+  "text": "Vedic Ghaḍī · cbb6a4b"
+ },
+ {
+  "id": "s39-sphuta",
+  "level": 2,
+  "key": "sphuta",
+  "text": "sphuta · 516bf54"
+ },
+ {
+  "id": "s39-bharatephemeris-com-bharat-ephemeris-web",
+  "level": 2,
+  "key": "bharatephemeris.com (bharat-epheme",
+  "text": "bharatephemeris.com (bharat-ephemeris-web) · 2309ac0"
+ },
+ {
+  "id": "s39-mangalkaalyantra",
+  "level": 2,
+  "key": "mangalkaalyantra",
+  "text": "mangalkaalyantra · e950b74"
+ },
+ {
+  "id": "s39-jyotish-deep-report",
+  "level": 2,
+  "key": "jyotish-deep-report",
+  "text": "jyotish-deep-report · 16aa573"
+ },
+ {
+  "id": "s39-bh-rat-sovereign-engine",
+  "level": 2,
+  "key": "Bhārat Sovereign Engine",
+  "text": "Bhārat Sovereign Engine · d45dfdf"
+ },
+ {
+  "id": "k7",
+  "level": 1,
+  "key": "Khaṇḍa VII",
+  "text": "Khaṇḍa VII · Eka-yantra, the one engine · एक यन्त्र"
+ },
+ {
+  "id": "s40",
+  "level": 1,
+  "key": "40. The one engine and its lattice",
+  "text": "40. The one engine and its lattice · एक यन्त्र, स्पन्द-जालक"
+ },
+ {
+  "id": "s40-1",
+  "level": 2,
+  "key": "40.1. The ladder",
+  "text": "40.1. The ladder"
+ },
+ {
+  "id": "s40-2",
+  "level": 2,
+  "key": "40.2. The two tiers",
+  "text": "40.2. The two tiers"
+ },
+ {
+  "id": "s40-3",
+  "level": 2,
+  "key": "40.3. The commits since edition 2",
+  "text": "40.3. The commits since edition 2"
+ },
+ {
+  "id": "s41",
+  "level": 1,
+  "key": "41. The bandha, and the month to 2",
+  "text": "41. The bandha, and the month to 27 decimals · बन्ध और चान्द्र मास"
+ },
+ {
+  "id": "s41-1",
+  "level": 2,
+  "key": "41.1. The counts of a para",
+  "text": "41.1. The counts of a para"
+ },
+ {
+  "id": "s41-2",
+  "level": 2,
+  "key": "41.2. How many decimals a span can",
+  "text": "41.2. How many decimals a span can fix"
+ },
+ {
+  "id": "s42",
+  "level": 1,
+  "key": "42. NASA-JPL in one frame",
+  "text": "42. NASA-JPL in one frame · एक फ़्रेम"
+ },
+ {
+  "id": "s43",
+  "level": 1,
+  "key": "43. The text tier, bound",
+  "text": "43. The text tier, bound · पाठ-बन्ध"
+ },
+ {
+  "id": "s43-1",
+  "level": 2,
+  "key": "43.1. Where the text's formulas st",
+  "text": "43.1. Where the text's formulas stop"
+ },
+ {
+  "id": "s44",
+  "level": 1,
+  "key": "44. The text's cycles and locks",
+  "text": "44. The text's cycles and locks · चक्र"
+ },
+ {
+  "id": "s45",
+  "level": 1,
+  "key": "45. Rāhu and Ketu, the line and th",
+  "text": "45. Rāhu and Ketu, the line and the crossings · राहु-केतु सन्धि"
+ },
+ {
+  "id": "s45-1",
+  "level": 2,
+  "key": "45.1. Against NASA's own crossings",
+  "text": "45.1. Against NASA's own crossings"
+ },
+ {
+  "id": "s46",
+  "level": 1,
+  "key": "46. The engines ranked, and what i",
+  "text": "46. The engines ranked, and what is open · तुलना"
+ },
+ {
+  "id": "s46-1",
+  "level": 2,
+  "key": "46.1. What is open",
+  "text": "46.1. What is open"
+ },
+ {
+  "id": "sA",
+  "level": 1,
+  "key": "Appendix",
+  "text": "Appendix · परिशिष्ट"
+ },
+ {
+  "id": "sA-a",
+  "level": 2,
+  "key": "A. The deflection of light by the ",
+  "text": "A. The deflection of light by the Sun"
+ },
+ {
+  "id": "sA-b",
+  "level": 2,
+  "key": "B. The grahas and their names",
+  "text": "B. The grahas and their names · नवग्रह"
+ },
+ {
+  "id": "sA-c",
+  "level": 2,
+  "key": "C. How to compare Bharat Ephemeris",
+  "text": "C. How to compare Bharat Ephemeris with JPL Horizons and the Swiss Ephemeris"
+ },
+ {
+  "id": "sA-d",
+  "level": 2,
+  "key": "D. How to compare the Citrā-pakṣa ",
+  "text": "D. How to compare the Citrā-pakṣa ayanāṃśa with the Indian Astronomical Ephemeris"
+ },
+ {
+  "id": "sA-e",
+  "level": 2,
+  "key": "E. Sources",
+  "text": "E. Sources · ग्रन्थ और ग्रन्थकार"
+ },
+ {
+  "id": "sA-f",
+  "level": 2,
+  "key": "F. Glossary",
+  "text": "F. Glossary · शब्द-कोश"
+ },
+ {
+  "id": "sA-g",
+  "level": 2,
+  "key": "G. Examples",
+  "text": "G. Examples · उदाहरण"
+ },
+ {
+  "id": "sA-h",
+  "level": 2,
+  "key": "H. The module index",
+  "text": "H. The module index"
+ },
+ {
+  "id": "sA-i",
+  "level": 2,
+  "key": "I. The app's pages",
+  "text": "I. The app's pages"
+ },
+ {
+  "id": "sA-i-index",
+  "level": 3,
+  "key": "index.html",
+  "text": "index.html"
+ },
+ {
+  "id": "sA-i-panchang",
+  "level": 3,
+  "key": "panchang.html",
+  "text": "panchang.html"
+ },
+ {
+  "id": "sA-i-siddhanta-panchanga",
+  "level": 3,
+  "key": "siddhanta-panchanga.html",
+  "text": "siddhanta-panchanga.html"
+ },
+ {
+  "id": "sA-i-ganita-shala",
+  "level": 3,
+  "key": "ganita-shala.html",
+  "text": "ganita-shala.html"
+ },
+ {
+  "id": "sA-i-panchang-kalamanasection",
+  "level": 3,
+  "key": "panchang.html",
+  "text": "panchang.html · #kalaManaSection"
+ },
+ {
+  "id": "sA-i-vedha",
+  "level": 3,
+  "key": "vedha.html",
+  "text": "vedha.html"
+ },
+ {
+  "id": "sA-i-museum",
+  "level": 3,
+  "key": "museum.html",
+  "text": "museum.html"
+ },
+ {
+  "id": "sA-i-library",
+  "level": 3,
+  "key": "library.html",
+  "text": "library.html"
+ },
+ {
+  "id": "sA-i-shunyabheda",
+  "level": 3,
+  "key": "shunyabheda.html",
+  "text": "shunyabheda.html"
+ },
+ {
+  "id": "sA-j",
+  "level": 2,
+  "key": "J. The session records",
+  "text": "J. The session records"
+ }
+]

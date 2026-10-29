@@ -11,13 +11,14 @@
  *         and the twelfth (Āśvina);  14.18 the civil day is sunrise to sunrise.
  * End times are found by bisection on the true places (to a few milliseconds), where the text divides the remaining arc by
  * the daily motions (2.65-2.66) — the same quantity, without the linear approximation.
- * Sunrise is the instant the Sun's centre meets the horizon (the text has no refraction; pass `dip` in arc-minutes to
+ * Sunrise (on the text's table, the default) by the text's own rule — 2.60-2.63 and 3.42, as vedha-lekha.js; with Mādhava's sine,
+ * a measured frame, or opts.sunrise "sphere": the instant the Sun's centre meets the horizon on the sphere (the text has no refraction; pass `dip` in arc-minutes to
  * include one). Method "dhruva" finds it on the turn, using the true Sun's right ascension; method "surya-siddhanta"
  * uses the true longitude instead, which is what the text's bhujāntara (2.46) does and drops the part of the day's
  * inequality that comes from the obliquity.
  * Times are days since the Kali epoch, midnight at Laṅkā (the SS ahargaṇa); a site is { latitude, deshantara } in degrees,
  * deśāntara east of the Laṅkā–Ujjayinī meridian positive. Names other than the text's are marked in NAMES_SOURCE.
- * Lagna (default "madhava"): each point's own rising, 3.42 at the point and the cara of its declination (2.61-2.63),
+ * Lagna (default "text", the table; "madhava" selectable): each point's own rising, 3.42 at the point and the cara of its declination (2.61-2.63),
  * with Mādhava's sine on R = 3438 — the sphere's ascendant to 0.05″ with the text's obliquity, and no trigonometry
  * (ss-madhava.test.js); { lagna: "text" } the same rule by the SS table (within 0.29°); { lagna: "text-linear" } 3.46-3.48
  * as worded, in proportion within a sign (within 1.1° at Ujjayinī); { lagna: "sphere" } (or any opts.epsilon) the
@@ -94,8 +95,31 @@
     return { H: hMean + wrap180(alphaMean - alphaTrue), delta };
   }
   /** Sunrise ("rise") or sunset ("set") of civil day N at the site, in days since the Kali epoch. null if the Sun does not cross. */
+  /** The text's own rule (2.60-2.63, 3.42; council G-3, as vedha-lekha.js): the Sun's asus since rising — the meridian's asus
+   *  on the turn less the Sun's right ascension plus its half-day — is 0 at sunrise and the whole day (twice the half-day) at
+   *  sunset; the sine is this instance's (the 24 jyās by default). */
+  function sunEventText(N, site, kind, opts) {
+    const pb = typeof site.palabha === "number" ? site.palabha : U.palabhaOf(site.latitude), TURN = 21600, HALF = 10800;
+    let t = N + (kind === "rise" ? 0.25 : 0.75) - site.deshantara / 360;
+    for (let i = 0; i < 16; i++) {
+      const p = placesAt(t), A = ayanamshaAt(t, opts), sun = mod(p.sun + A, 360);
+      const kj = U.krantiJya(sun), cj = (kj * pb / 12) * S.R / U.dyujya(kj);                 // 2.61: the cara's R-sine
+      if (!(Math.abs(cj) < S.R)) return null;                                                  // no rising: a polar day or night
+      const meridian = mod((p.mean.sun + A) * 60 + TURN * mod(t + site.deshantara / 360, 1) - HALF, TURN);
+      const since = U.sinceSunrise(sun, meridian, pb) - (kind === "rise" ? 0 : 2 * U.halfDay(sun, pb));
+      const step = -(mod(since + HALF, TURN) - HALF) / TURN;
+      t += step;
+      if (Math.abs(step) < 1e-11) break;
+    }
+    return t;
+  }
+  /** Which rule a sunrise follows: the text's (default on the text's table, with no measured frame) or the sphere's
+   *  (opts.sunrise "sphere"; Mādhava's sine; a measured ramc or obliquity; a dip; opts.sunriseMethod). */
+  const textRule = (site, opts) => (!opts || (opts.sunrise !== "sphere" && opts.sunriseMethod === undefined)) && S.sine === "table" && U
+    && typeof ramcFn !== "function" && typeof epsilonFn !== "function" && !site.dip;
   function sunEvent(N, site, kind, opts) {
     checkSite(site);
+    if (textRule(site, opts)) return sunEventText(N, site, kind, opts);
     let t = N + (kind === "rise" ? 0.25 : 0.75) - site.deshantara / 360;
     const phi = site.latitude * D2R, dip = ((site.dip || 0) / 60) * D2R;
     for (let i = 0; i < 8; i++) {
@@ -231,12 +255,12 @@
    *  lagnaAt and meridianAt. */
   function ramcOf(t, site, opts) { checkSite(site); const q = meridianParts(t, site, opts); return { A: q.A, ramcDeg: q.ramcDeg }; }
   function lagnaHow(opts) {
-    const how = (opts && opts.lagna) || ((opts && typeof opts.epsilon === "number") || typeof epsilonFn === "function" ? "sphere" : (U ? "madhava" : "sphere"));   // a measured obliquity: the sphere
+    const how = (opts && opts.lagna) || ((opts && typeof opts.epsilon === "number") || typeof epsilonFn === "function" ? "sphere" : (U ? (S.sine === "madhava" ? "madhava" : "text") : "sphere"));   // the build's own sine: the table by default (owner, 2026-10-27), Mādhava's in withSine("madhava")   // a measured obliquity: the sphere
     if (!LAGNAS.includes(how)) throw new RangeError("panchanga: lagna is one of " + LAGNAS.join(", "));
     return how;
   }
   /** Sidereal rising sign (lagna) at t: the ecliptic point on the eastern horizon, found on the turn about the dhruva —
-   *  by SS 3.42 at the point with 2.61-2.63 (Mādhava's sine by default, the table with "text"), by 3.42-3.48 as worded
+   *  by SS 3.42 at the point with 2.61-2.63 (the table by default, "text"; Mādhava's sine with "madhava"), by 3.42-3.48 as worded
    *  ("text-linear"), or by the sphere ("sphere", or any opts.epsilon); site.palabha if the owner measured it, else from
    *  the latitude by the same sine. */
   function lagnaAt(t, site, opts) {

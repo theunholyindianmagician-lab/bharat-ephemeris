@@ -1,0 +1,88 @@
+/* Bharat Ephemeris — general documentation (print stylesheet). Ivory page, deep-ink text, saffron and gold rules. */
+@page { size: A4; margin: 21mm 17mm 19mm 17mm; }
+:root {
+  --ink: #1d1a16; --soft: #5a5146; --gold: #a8741a; --saffron: #c4570f; --rule: #d9c7a3; --ivory: #fffdf7;
+  --box: #fbf5e8; --extra: #fff6e0; --limit: #f3f1ee;
+  --lat: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif;
+  --dev: "Kohinoor Devanagari", "Devanagari Sangam MN", "ITF Devanagari", "Noto Serif Devanagari", serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: #fff; }
+body { font-family: var(--lat), var(--dev); color: var(--ink); font-size: 10.4pt; line-height: 1.42; margin: 0; }
+.dev, [lang="sa"], [lang="hi"] { font-family: var(--dev); }
+p { margin: 0 0 6pt 0; text-align: justify; hyphens: auto; }
+a { color: inherit; text-decoration: none; }
+
+/* cover */
+.cover { height: 252mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  border: 1.2pt solid var(--gold); outline: 0.5pt solid var(--gold); outline-offset: 3pt; padding: 18mm 14mm; page-break-after: always; }
+.cover .om { font-family: var(--dev); font-size: 30pt; color: var(--saffron); margin-bottom: 8mm; }
+.cover h1.title { page-break-before: avoid; font-size: 34pt; letter-spacing: 1.5pt; margin: 0; color: var(--ink); border: 0; padding: 0; }
+.cover .title-sa { font-family: var(--dev); font-size: 24pt; color: var(--gold); margin: 4mm 0 8mm; }
+.cover .sub { font-size: 13pt; color: var(--soft); max-width: 140mm; }
+.cover .verse { font-family: var(--dev); font-size: 13pt; margin: 12mm 0 3mm; color: var(--ink); }
+.cover .verse-en { font-size: 9.5pt; color: var(--soft); font-style: italic; max-width: 135mm; }
+.cover .meta { margin-top: 14mm; font-size: 9.5pt; color: var(--soft); line-height: 1.6; }
+
+/* headings */
+h1 { font-size: 17pt; margin: 0 0 8pt 0; padding: 0 0 4pt 0; border-bottom: 1.2pt solid var(--gold); page-break-before: always; color: var(--ink); }
+h1 .sa, h2 .sa, h3 .sa { font-family: var(--dev); color: var(--gold); font-weight: 600; margin-left: 6pt; font-size: 0.92em; }
+h2 { font-size: 13pt; margin: 14pt 0 5pt; color: var(--ink); border-bottom: 0.5pt solid var(--rule); padding-bottom: 2pt; page-break-after: avoid; }
+h3 { font-size: 11.2pt; margin: 11pt 0 4pt; color: var(--saffron); page-break-after: avoid; }
+h4 { font-size: 10.4pt; margin: 9pt 0 3pt; color: var(--ink); page-break-after: avoid; }
+.nobreak { page-break-before: auto !important; }
+
+/* boxes */
+.shastra { background: var(--box); border-left: 3pt solid var(--saffron); padding: 6pt 9pt; margin: 7pt 0 9pt; page-break-inside: avoid; }
+.shastra .loc { font-size: 8.6pt; color: var(--saffron); font-weight: 700; letter-spacing: 0.4pt; text-transform: uppercase; }
+.shastra .v { font-family: var(--dev); font-size: 11.6pt; line-height: 1.55; margin: 2pt 0 3pt; }
+.shastra .t { font-size: 9.6pt; color: var(--soft); font-style: italic; }
+.extra { background: var(--extra); border: 0.9pt solid var(--gold); padding: 6pt 9pt; margin: 7pt 0 9pt; page-break-inside: avoid; }
+.extra::before { content: "अतिरिक्त · BEYOND THE SWISS EPHEMERIS"; display: block; font-size: 8pt; letter-spacing: 0.8pt; color: var(--gold); font-weight: 700; margin-bottom: 3pt; font-family: var(--lat), var(--dev); }
+.limit { background: var(--limit); border: 0.6pt solid #b9b2a7; padding: 6pt 9pt; margin: 7pt 0 9pt; page-break-inside: avoid; }
+.limit::before { content: "मर्यादा · THE PROJECT'S OWN LIMITS"; display: block; font-size: 8pt; letter-spacing: 0.8pt; color: #6b645b; font-weight: 700; margin-bottom: 3pt; }
+.note { font-size: 9.2pt; color: var(--soft); }
+.k { font-family: var(--mono); font-size: 8.8pt; background: #f4efe4; padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: var(--mono); font-size: 8.4pt; background: #f7f3ea; border: 0.5pt solid var(--rule); padding: 6pt 8pt; white-space: pre-wrap; page-break-inside: avoid; margin: 5pt 0 8pt; }
+ul, ol { margin: 2pt 0 6pt 16pt; padding: 0; }
+li { margin: 0 0 2pt 0; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 8.7pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.45pt solid #cdbf9f; padding: 2.4pt 4pt; vertical-align: top; text-align: left; }
+th { background: #f3e8cf; font-weight: 700; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.c, th.c { text-align: center; }
+caption { caption-side: top; text-align: left; font-size: 8.6pt; color: var(--soft); padding-bottom: 2pt; font-style: italic; }
+tr.hl td { background: #fff3d6; }
+.small { font-size: 8.2pt; }
+
+/* contents */
+.toc { page-break-after: always; }
+.toc h1 { page-break-before: avoid; }
+.toc .row { display: flex; align-items: baseline; font-size: 9.6pt; margin: 1.2pt 0; }
+.toc .row.l1 { font-weight: 700; margin-top: 5pt; font-size: 10.2pt; }
+.toc .row.l2 { padding-left: 12pt; }
+.toc .row.l3 { padding-left: 26pt; font-size: 9pt; color: var(--soft); }
+.toc .num { min-width: 34pt; }
+.toc .ttl { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 auto; border-bottom: 0.6pt dotted #b8a679; margin: 0 4pt 2.5pt; min-width: 10pt; }
+.toc .pg { min-width: 16pt; text-align: right; font-variant-numeric: tabular-nums; }
+.two { columns: 2; column-gap: 14pt; }
+.mk { font-size: 1px; color: #ffffff; letter-spacing: 0; }
+
+/* edition 2 */
+.khanda h1 { font-size: 20pt; text-align: center; border-bottom: 1.6pt double var(--gold); padding-bottom: 6pt; margin-bottom: 12pt; }
+.src { font-style: normal; color: #8a7b62; font-size: 7.8pt; }
+.st { font-family: var(--dev); font-size: 8pt; color: var(--saffron); border: 0.5pt solid var(--gold); padding: 0 2.5pt; border-radius: 2pt; white-space: nowrap; font-style: normal; }
+.sep { border-top: 0.4pt dotted #cdbf9f; margin: 2pt 0; }
+table.units td { font-size: 8pt; }
+table.units td:last-child { width: 46%; }
+table.tight th, table.tight td { padding: 1.6pt 2.4pt; font-size: 7.9pt; }
+ol.small li { margin-bottom: 1.5pt; }
+table.keep { page-break-inside: avoid; }
+.sankalpa .v { font-size: 10.4pt; line-height: 1.5; }
+table.tight td:first-child { white-space: nowrap; }

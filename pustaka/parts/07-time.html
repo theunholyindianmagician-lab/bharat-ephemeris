@@ -1,0 +1,101 @@
+<h1 id="s7">7. ΔT and the time scales · <span class="sa">काल-मान का भेद</span></h1>
+<p>The planets move in uniform time (TT); the day, the sunrise and the lagna follow the Earth's rotation (UT). Their difference ΔT = TT − UT grows irregularly as the tides slow the Earth; one second of ΔT moves the Moon by about 0.55″. Each tier treats this according to its nature:</p>
+<ul>
+  <li><b>The Sūrya-Siddhānta tier</b> counts civil days, t = JD − 588465.5 + 75.7885/360 (days from midnight at Laṅkā), and needs no ΔT: the text's rates are rates per civil day. No clock correction of any kind is applied — the text's day is the civil day.</li>
+  <li><b>The measured text tiers</b> run their measured forms in dynamical time, t + ΔT, on the record's ΔT table (−1000 … +3000, held at its edges outside) and on the recorded civil time scale for modern dates.</li>
+  <li><b>The dṛk tier</b> uses the observed annual ΔT table 1800–2027 (IERS) and the Espenak–Meeus polynomials outside it, joined continuously (<span class="k">observedDeltaTSeconds</span>); for civil time it uses the IERS record itself — the leap seconds (TAI − UTC) and UT1 − TAI every ten days up to the last observed value (MJD 61300, mid-September 2026) — so that UTC, UT1 and TT are kept apart (<span class="k">civilDeltaTSeconds</span>, <span class="k">IERS_TIME</span>).</li>
+</ul>
+<table>
+  <caption>ΔT in seconds: Bharat Ephemeris (math-core observedDeltaTSeconds, also used by the dṛk tier) beside the values of the Swiss Ephemeris 2.06+ (Stephenson–Morrison–Hohenkerk 2016 and its extrapolation, from the Swiss documentation, ch. 7).</caption>
+  <thead><tr><th>Year</th><th class="n">Bharat Ephemeris</th><th class="n">Swiss Ephemeris</th><th>Year</th><th class="n">Bharat Ephemeris</th><th class="n">Swiss Ephemeris</th></tr></thead>
+  <tbody>
+    <tr><td>−3000</td><td class="n">74,328</td><td class="n">75,051</td><td>1900</td><td class="n">−2.0</td><td class="n">−2.0</td></tr>
+    <tr><td>−1000</td><td class="n">25,430</td><td class="n">25,398</td><td>1950</td><td class="n">28.9</td><td class="n">—</td></tr>
+    <tr><td>0</td><td class="n">10,584</td><td class="n">10,557</td><td>2000</td><td class="n">63.8</td><td class="n">64</td></tr>
+    <tr><td>1000</td><td class="n">1,575</td><td class="n">1,464</td><td>2026</td><td class="n">69.1 (dṛk 69.18)</td><td class="n">—</td></tr>
+    <tr><td>1600</td><td class="n">120.3</td><td class="n">89</td><td>2050</td><td class="n">86.6</td><td class="n">78</td></tr>
+    <tr><td>1800</td><td class="n">18.6</td><td class="n">19</td><td>2100</td><td class="n">196.3</td><td class="n">94</td></tr>
+    <tr><td>1850</td><td class="n">9.3</td><td class="n">—</td><td>3000</td><td class="n">4,429</td><td class="n">3,292</td></tr>
+  </tbody>
+</table>
+<div class="limit"><p>ΔT is not ours: it is a measured property of the Earth's rotation, known after 720 BCE from recorded eclipses and since 1962 from the IERS. Future values are predictions; the two predictions in the table already differ by 102 s in 2100, which moves the Moon by about 56″. The dṛk tier therefore does not claim arc-second accuracy for civil times after 2027. The text tier is unaffected: it lives on the civil day.</p></div>
+
+<h2 id="s7-1">7.1. The epoch of Kali · <span class="sa">कलि-आरम्भ</span></h2>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.45–1.47</div>
+<div class="v">षण्मनूनां तु सम्पीड्य कालं तत्सन्धिभिः सह । कल्पादिसन्धिना सार्धं वैवस्वतमनोस्तथा ॥<br>युगानां त्रिघनं यातं तथा कृतयुगं त्विदम् । प्रोज्झ्य सृष्टेस्ततः कालं पूर्वोक्तं दिव्यसंख्यया ॥<br>सूर्याब्दसंख्यया ज्ञेयाः कृतस्यान्ते गता अमी । खचतुष्कयमाद्र्यग्निशररन्ध्रनिशाकराः ॥</div>
+<div class="t">“Add the time of six Manus with their sandhis, the sandhi at the kalpa's start, and of Vaivasvata Manu twenty-seven (three cubed) yugas and this Kṛta; take away the time of creation told before in divine years: in solar years these have passed at the end of the Kṛta — kha-catuṣka-yama-adri-agni-śara-randhra-niśākara: 1,953,720,000.”</div></div>
+<table class="small">
+  <thead><tr><th style="width:34%">Epoch</th><th>Definition</th><th style="width:28%">JD (UT)</th></tr></thead>
+  <tbody>
+    <tr><td>Sūrya-Siddhānta (the text tiers)</td><td>midnight at Laṅkā, 18 February 3102 BCE (Julian), the meridian 75.7885° E</td><td>588465.5 − 75.7885/360 = 588465.289476</td></tr>
+    <tr><td>Āryabhaṭa (the Kerala tier)</td><td>sunrise at Laṅkā of the same day</td><td>a quarter-day later</td></tr>
+    <tr><td>From creation to the Kali epoch</td><td>1,955,880,000 years of motion = 452¾ yugas = 714,402,296,627 civil days</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h1 id="s8">8. Kāla-māna, the kalpa ledger and the spanda lattice · <span class="sa">काल-मान, कल्प-लेखा, स्पन्द-जालक</span></h1>
+<div class="extra"><p>The Swiss Ephemeris has no counterpart to this chapter. The time ladder of the śāstra — from the truṭi to the life of Brahmā — is computed here exactly, as rationals and integers, and is the clock of the text tiers.</p></div>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 14.1–14.2</div>
+<div class="v">ब्राह्मं दिव्यं तथा पित्र्यं प्राजापत्यं गुरोस्तथा । सौरं च सावनं चान्द्रमार्क्षं मानानि वै नव ॥<br>चतुर्भिर्व्यवहारोऽत्र सौरचान्द्रार्क्षसावनैः । बार्हस्पत्येन षष्ट्यब्दं ज्ञेयं नान्यैस्तु नित्यशः ॥</div>
+<div class="t">“Brāhma, divya, pitrya, prājāpatya, that of Guru, saura, sāvana, cāndra and ārkṣa — these are the nine measures. Here practice goes by four: saura, cāndra, ārkṣa and sāvana; the sixty-year cycle is to be known by the Bārhaspatya, not by the others.”</div></div>
+
+<h2 id="s8-1">8.1. The measures as exact rationals</h2>
+<table class="small">
+  <caption>Every period of the text as the exact ratio of its yuga integers (kala-mana.js kalaManaTable), beside the modern mean value for reference.</caption>
+  <thead><tr><th>Measure</th><th>Ratio (civil days ÷ revolutions)</th><th class="n">Days (text)</th><th class="n">Modern mean</th><th class="n">Text − modern</th></tr></thead>
+  <tbody>
+    <tr><td>Sidereal year · saura varṣa</td><td>1,577,917,828 / 4,320,000</td><td class="n">365.2587565</td><td class="n">365.256363</td><td class="n">+3 min 27 s</td></tr>
+    <tr><td>Synodic month · cāndra māsa</td><td>1,577,917,828 / 53,433,336</td><td class="n">29.5305879</td><td class="n">29.5305889</td><td class="n">−0.08 s</td></tr>
+    <tr><td>Sidereal month · nākṣatra māsa</td><td>1,577,917,828 / 57,753,336</td><td class="n">27.3216742</td><td class="n">27.3216615</td><td class="n">+1.1 s</td></tr>
+    <tr><td>Anomalistic month · kendra-māsa</td><td>1,577,917,828 / 57,265,133</td><td class="n">27.5545999</td><td class="n">27.5545499</td><td class="n">+4.3 s</td></tr>
+    <tr><td>Draconic month · pāta-māsa</td><td>1,577,917,828 / 57,985,574</td><td class="n">27.2122481</td><td class="n">27.2122208</td><td class="n">+2.4 s</td></tr>
+    <tr><td>Mean tithi</td><td>1,577,917,828 / 1,603,000,080</td><td class="n">0.9843529</td><td class="n">—</td><td class="n">—</td></tr>
+    <tr><td>Sidereal day · nākṣatra ahorātra</td><td>1,577,917,828 / 1,582,237,828</td><td class="n">0.99726969</td><td class="n">0.99726966</td><td class="n">+0.002 s</td></tr>
+    <tr><td>Mean solar month · saura māsa</td><td>1,577,917,828 / 51,840,000</td><td class="n">30.4382297</td><td class="n">—</td><td class="n">—</td></tr>
+  </tbody>
+</table>
+<p class="note">The synodic month of the text is right to a tenth of a second; its sidereal year is longer than the sky's by 3 min 27 s, which the measured tiers correct by bīja (restored in the measured tier on 15 October 2026, commit 3475197).</p>
+
+<h2 id="s8-2">8.2. The kalpa ledger · <span class="sa">कल्प-लेखा</span></h2>
+<p><span class="k">ss-kalpa.js</span> and <span class="k">kala-mana.js</span> compute the whole hierarchy in BigInt — prāṇa (4 s), vināḍī (24 s), nāḍī (24 min), ahorātra, māsa, varṣa, the yugas (Kṛta 1,728,000, Tretā 1,296,000, Dvāpara 864,000, Kali 432,000 years), the mahāyuga, the manvantara and its sandhi, the kalpa (a day of Brahmā) and Brahmā's life of a hundred years. For Kali year 5127:</p>
+<p class="note">The ledger of the years gone from the kalpa's dawn, the fourteen Manus, Brahmā's clock and the breaths are computed in full in chapter 16, for the year of this edition (Khaṇḍa II).</p>
+
+<h2 id="s8-3">8.3. The spanda lattice · <span class="sa">स्पन्द-जालक</span></h2>
+<p>Because the text equates a prāṇa of time with a kalā of the turn (1.11–1.12), time and angle can share one lattice. Our engines use N = 328,050,000,000 = 2⁷ · 3⁸ · 5⁸ spandas to a turn: then 1″ = 253,125 = 3⁴ · 5⁵ spandas, 1′ = 1 prāṇa = 15,187,500, 1 nāḍī = 6°, and every mean place of the text, every limb of the pañcāṅga and every time-measure of the ladder is an exact integer or rational on it (<span class="k">kala-dvara.js</span>, <span class="k">spanda-ganita.js</span>). A body's mean place is frac(R · (1811/4 + τ / 1,582,237,828)) with τ the turns since the Kali epoch — time is the turn.</p>
+<div class="note">Float64 arithmetic is not the source of the text tier's differences from the sky: at 50,000 years the mean Moon computed in float64 differs from the exact rational by 6.6 × 10⁻⁵″. The lattice is used because it makes every identity of the text exact and testable, not because floating point would drift.</div>
+<p class="note">The lattice in full, one day of the pañcāṅga computed on it beside the float path, the parity with the Pūrṇāṅka engine and the council's ledgers: chapter 15.</p>
+
+<h2 id="s8-4">8.4. The ladder of time, from the spanda to the life of Brahmā · <span class="sa">काल-सोपान</span></h2>
+<p>The time-unit registry (<span class="k">corpus/sources/time-units.json</span>) records for every unit its size, its place on the lattice, and every attestation, each with its tag. The lower rungs below the truṭi carry the code's label but await an edition, and are marked so; nothing is promoted to <b>[text]</b> until a local edition gives its verse.</p>
+<p class="note">The whole record, with every attestation and its quotation, the other ladders, the conflicts and the owner's decisions: chapter 14.</p>
+<table class="small">
+  <thead><tr><th>Unit</th><th>Size</th><th class="n">Spandas</th><th class="n">Seconds (86,400 to the ahorātra)</th><th>Status · attestation</th></tr></thead>
+  <tbody>
+    <tr><td>spanda · <span class="dev">स्पन्द</span></td><td>1/100 paramāṇu</td><td class="n">1</td><td class="n">2.63 × 10⁻⁷</td><td>canonical in the code; [owner-statement] (Gītā synthesis, awaiting edition)</td></tr>
+    <tr><td>paramāṇu · <span class="dev">परमाणु</span></td><td>100 spanda</td><td class="n">100</td><td class="n">2.63 × 10⁻⁵</td><td>[claim-only] code (labelled after Bhāgavata 3.11)</td></tr>
+    <tr><td>aṇu · trasareṇu</td><td>2 paramāṇu · 3 aṇu</td><td class="n">200 · 600</td><td class="n">5.3 × 10⁻⁵ · 1.6 × 10⁻⁴</td><td>[claim-only] code</td></tr>
+    <tr><td>truṭi · <span class="dev">त्रुटि</span></td><td>3 trasareṇu</td><td class="n">1,800</td><td class="n">4.74 × 10⁻⁴</td><td>[text] SS 1.11</td></tr>
+    <tr><td>vedha · lava</td><td>100 truṭi · 3 vedha</td><td class="n">180,000 · 540,000</td><td class="n">0.047 · 0.142</td><td>[claim-only] code</td></tr>
+    <tr><td>nimeṣa · <span class="dev">निमेष</span></td><td>3 lava</td><td class="n">1,620,000</td><td class="n">0.427</td><td>[text] Kālanirṇaya (quoted in the Jyotirmīmāṃsā)</td></tr>
+    <tr><td>kṣaṇa · <span class="dev">क्षण</span></td><td>3 nimeṣa</td><td class="n">4,860,000</td><td class="n">1.28</td><td>[text] BPHS 3.33</td></tr>
+    <tr><td>kāṣṭhā · laghu</td><td>5 kṣaṇa · 15 kāṣṭhā</td><td class="n">24,300,000 · 364,500,000</td><td class="n">6.4 · 96</td><td>[claim-only] code</td></tr>
+    <tr><td>gurvakṣara (vipala)</td><td>1/60 vināḍī</td><td class="n">1,518,750</td><td class="n">0.4</td><td>[text] Āryabhaṭīya, Kālakriyā 2 (vipala: [standard])</td></tr>
+    <tr class="hl"><td>prāṇa (asu) · <span class="dev">प्राण</span></td><td>1/6 vināḍī = 1 kalā of the turn</td><td class="n">15,187,500</td><td class="n">4</td><td>[text] SS 1.11, 3.47</td></tr>
+    <tr><td>vināḍī · <span class="dev">विनाडी</span></td><td>6 prāṇa</td><td class="n">91,125,000</td><td class="n">24</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 2</td></tr>
+    <tr><td>nāḍikā (ghaṭī) · <span class="dev">नाडिका</span></td><td>60 vināḍī</td><td class="n">5,467,500,000</td><td class="n">1,440</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 1</td></tr>
+    <tr><td>muhūrta · <span class="dev">मुहूर्त</span></td><td>2 nāḍikā</td><td class="n">10,935,000,000</td><td class="n">2,880</td><td>[standard]</td></tr>
+    <tr class="hl"><td>ahorātra · <span class="dev">अहोरात्र</span></td><td>60 nāḍikā — one turn of the star-wheel</td><td class="n">328,050,000,000</td><td class="n">86,400</td><td>[text] SS 1.12; Āryabhaṭīya, Kālakriyā 1</td></tr>
+  </tbody>
+</table>
+<table class="small">
+  <thead><tr><th>Unit</th><th>Size</th><th>Attestation</th><th>Unit</th><th>Size</th><th>Attestation</th></tr></thead>
+  <tbody>
+    <tr><td>tithi</td><td>1/30 of the lunar month</td><td>SS 14.12, 14.14</td><td>divya ahorātra</td><td>1 human year</td><td>SS 1.13, 14.20</td></tr>
+    <tr><td>pakṣa</td><td>15 tithis</td><td>BPHS 3.33</td><td>divya varṣa</td><td>360 years</td><td>SS 1.14</td></tr>
+    <tr><td>māsa (sāvana)</td><td>30 ahorātras</td><td>SS 1.12–1.13</td><td>caturyuga</td><td>4,320,000 years</td><td>SS 1.15–1.17</td></tr>
+    <tr><td>ṛtu</td><td>2 solar months</td><td>SS 14.10</td><td>manvantara</td><td>308,448,000 years with its sandhi</td><td>SS 1.18, 14.21</td></tr>
+    <tr><td>ayana</td><td>6 solar months</td><td>SS 14.9</td><td>kalpa</td><td>1,000 caturyugas</td><td>SS 1.19–1.20, 14.21</td></tr>
+    <tr><td>varṣa</td><td>12 solar months</td><td>SS 1.13, 14.10</td><td>brāhma ahorātra</td><td>2 kalpas</td><td>SS 1.20</td></tr>
+    <tr><td>pitrya ahorātra</td><td>1 lunar month</td><td>SS 14.14</td><td>Brahmā's life</td><td>100 of his years of 360 days</td><td>SS 1.21</td></tr>
+  </tbody>
+</table>

@@ -77,6 +77,22 @@
   bina, aur badlav ka praman (measured cross-check) saath rakh kar.
 - **Sealed:** 2026-10-09, owner.
 
+## BE-S08c · Anchors on the text's 24 jyās
+- **Decision:** 2026-10-27 owner ka formulary ("align 100% with this Shastra"):
+  text tier ('ss') ab text ke apne 24 jyā par chalta hai (SS 2.17-2.22, 2.31-2.32,
+  linear interpolation; har arc usi table se), Mādhava's sine ki jagah. BE-S08b
+  ke anchors sirf sine ke badlav se hile; Rāhu/Ketu wahi. Naye anchors
+  scripts/refreeze-text-tier.cjs se (sovereign modules withSine("table")) derive
+  kiye gaye aur formulary ke apne engine (surya-siddhanta-purnanka-engine
+  purnanka-graha-engine.js, exact rationals) se independently cross-check:
+  max |Δ| = 4.93e-9°. BE-S08b ke (Mādhava's sine) anchors audit ke liye
+  kernel-regression.test.js aur test-fixtures/engine-mode-regressions.json
+  (classicalMadhava) me rakhe gaye. Paramparā tiers aur measured default
+  Mādhava's sine par hi rahe — unke records (samskara.json, parampara-apply.json)
+  wahin fit hue. BE-S08b ka text-tier part is badlav par supersede.
+- **Sealed:** 2026-10-27, owner.
+- **Seal:** SIDDHA
+
 ---
 *Append-only. Supersede karne ke liye naya entry likho, purana kabhi mitao mat.*
 *ॐ कालाय नमः*

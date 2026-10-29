@@ -11,8 +11,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const M = require(process.env.ENGINE_CORE_PATH || './math-core.js');
-const S = require('./sphuta.js');
-const G = require('./ss-graha.js');
+// the text tier is the sovereign modules on the text's 24 jyās (owner, 2026-10-27, the formulary)
+const S = require('./sphuta.js').withSine('table');
+const G = require('./ss-graha.js').withSine('table');
 const fixture = require('./test-fixtures/engine-mode-regressions.json');
 const jd = 2461290.7708333335;
 const SOVEREIGN = ['kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js',
@@ -103,7 +104,10 @@ test('the text tiers: pañcāṅga, extended pañcāṅga, bhāva rows and veloc
   const SST = require('./ss-tier.js'), w = (x) => ((x + 540) % 360) - 180;
   const a = M.canonicalGrahaModel(jd, { mode: 'ss' }), b = M.canonicalGrahaModel(jd, { mode: 'ss+parameshvara' }), d = M.canonicalGrahaModel(jd, { mode: 'drik' });
   const bare = SST.grahas(jd, { samskara: 'parameshvara', measured: false });
-  for (const i of [0, 2, 3, 4, 5, 6]) assert.ok(Math.abs(w(bare[a[i].key] - a[i].longitude)) < 1e-9, `${a[i].key}: the bare tier keeps the text's`);
+  // the paramparā tiers stay on Mādhava's sine (the Kerala line's own, the base the record was fitted on); the plain text tier
+  // runs on the 24 jyās since 2026-10-27 — so the bare tier keeps the text's on Mādhava's sine
+  const am = M.canonicalGrahaModel(jd, { mode: 'ss', sine: 'madhava' });
+  for (const i of [0, 2, 3, 4, 5, 6]) assert.ok(Math.abs(w(bare[am[i].key] - am[i].longitude)) < 1e-9, `${am[i].key}: the bare tier keeps the text's`);
   for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) assert.ok(Math.abs(w(b[i].longitude - d[i].longitude)) * 3600 < 60, `${a[i].key}: the default is on the own series (${(w(b[i].longitude - d[i].longitude) * 3600).toFixed(2)}″)`);
   for (const i of [1, 7, 8]) assert.notEqual(b[i].longitude, a[i].longitude, a[i].key);
 });

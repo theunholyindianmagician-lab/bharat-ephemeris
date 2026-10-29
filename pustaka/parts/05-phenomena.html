@@ -1,0 +1,73 @@
+<h1 id="s3">3. Apparent and true places · <span class="sa">स्पष्ट, दृश्य और वास्तव</span></h1>
+<p>In the text tiers the spaṣṭa graha — the mean place carried through the manda and śīghra equations — is the place the text predicts the graha to be seen at; the text then applies the dṛkkarma (āyana and ākṣa, 7.8–7.10 and ch. 9) where a body's visibility at a horizon is the question. In the dṛk tier every served place is apparent: light-time, the Sun's gravitational deflection and relativistic annual aberration are applied, and the places are referred to the true equator and equinox of date before the ayanāṃśa is taken off. The geometric places of the series are available for comparison (they are what the DE440s certification measures).</p>
+
+<h1 id="s4" class="nobreak">4. Geocentric, topocentric and heliocentric places · <span class="sa">भूकेन्द्रीय, स्थानीय, सूर्यकेन्द्रीय</span></h1>
+<ul>
+  <li><b>Geocentric</b> places are the default of every tier, as in the Swiss Ephemeris.</li>
+  <li><b>Topocentric.</b> The text corrects the Sun and the Moon for the observer in the solar eclipse by lambana (parallax in longitude) and nati (parallax in latitude), ch. 5; our text tier does this exactly, and the measured tiers hold the chapter-5 parallax at the text's value. The dṛk tier computes the local circumstances of solar eclipses with topocentric discs on the IERS 2010 ellipsoid, and moonrise with a net +7′ geocentric horizon (parallax − refraction − semi-diameter).</li>
+  <li><b>Heliocentric.</b> The dṛk tier's planets are heliocentric vectors before reduction. On the text side, the Kerala tier and the measured default carry the planets on <b>Nīlakaṇṭha's placement</b> (Tantrasaṅgraha 2.68b–74): the manda equation on the planet's own heliocentric mean (the śīghrocca for Mercury and Venus, the mean for the outer three), then the śīghra about the Sun. Taking the true Sun as the centre, where the text takes the mean Sun (2.70, 2.73–74), is our measured choice, recorded as such in the code.</li>
+  <li><b>The Earth–Moon pair.</b> The Earth is not at the centre of the Earth–Moon pair; the measured text tiers carry this as a measured term (<span class="k">moonPull</span>), the part of the offset along the Sun's line seen from every planet. The paramparā places the observer at the pair's centre.</li>
+</ul>
+
+<h1 id="s5">5. Udaya–asta, eclipses, conjunctions and other phenomena · <span class="sa">उदयास्त, ग्रहण, युति</span></h1>
+
+<h2 id="s5-1">5.1. Heliacal rising and setting (Sūrya-Siddhānta ch. 9–10)</h2>
+<p>The Swiss Ephemeris computes heliacal events with Schaefer's visibility model (contrast, extinction, the observer's eye). The Sūrya-Siddhānta gives its own criterion, the <b>kālāṃśa</b> — the time-degrees between the body and the Sun on the horizon, below which a body is lost in the Sun's light — and our text tier implements it with the text's own rising-times, sine table and dṛkkarma (<span class="k">ss-drishya.js</span>):</p>
+<table class="small">
+  <thead><tr><th style="width:22%">Body</th><th>Kālāṃśa (time-degrees)</th><th style="width:12%">Verse</th></tr></thead>
+  <tbody>
+    <tr><td>Guru · Śani · Maṅgala</td><td>11 · 15 · 17</td><td>9.6</td></tr>
+    <tr><td>Śukra</td><td>8 when setting in the west and rising in the east (while retrograde); 10 when setting in the east and rising in the west</td><td>9.7</td></tr>
+    <tr><td>Budha</td><td>12 when retrograde, 14 when fast</td><td>9.8</td></tr>
+    <tr><td>Candra</td><td>12: first seen in the west, last seen in the east</td><td>10.1</td></tr>
+    <tr><td>The junction stars</td><td>13 (Svātī, Agastya, Mṛgavyādha, Citrā, Jyeṣṭhā, Punarvasu, Abhijit, Brahmahṛdaya); 14 (Hasta, Śravaṇa, both Phalgunīs, Śraviṣṭhā, Rohiṇī, Maghā, Viśākhā, Aśvinī); 15 (Kṛttikā, Maitra, Mūla, Sārpa, Raudra, both Āṣāḍhās); 21 (Bharaṇī, Tiṣya, Saumya); 17 the rest</td><td>9.12–9.15</td></tr>
+  </tbody>
+</table>
+<p>The days to go to or since an udaya or asta follow 9.10–9.11 (the kalās of the difference of the kālāṃśas divided by the difference of the kālagatis). The northern stars of 9.18 — Abhijit, Brahmahṛdaya, Svātī, Śravaṇa, Dhaniṣṭhā, Uttarabhādrapadā — are never lost where their ākṣa shift exceeds the limit. The elevation of the Moon's horns with its bright part (śṛṅgonnati, 10.6–10.15) is computed as the text describes.</p>
+<div class="extra"><p>The heliacal criterion of the śāstra, implemented in the śāstra's own arithmetic, for the planets, the Moon and all 28 junction stars, with the dṛkkarma of the text.</p></div>
+
+<h2 id="s5-2">5.2. Eclipses · <span class="sa">ग्रहण</span></h2>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 4.1</div>
+<div class="v">सार्धानि षट्सहस्राणि योजनानि विवस्वतः ।<br>विष्कम्भो मण्डलस्येन्दोः सहाशीत्या चतुश्शतम् ॥</div>
+<div class="t">“The diameter of the Sun's orb is six thousand and a half yojanas; of the Moon's, four hundred with eighty.”</div></div>
+<p><b>On the text tiers</b> the lunar eclipse is computed by chapter 4 (the discs of 6,500 and 480 yojanas, the Earth of 1,600, the shadow, the sixty, the Moon's greatest latitude of 270′), the solar eclipse by chapter 5 with lambana and nati, and the eclipse is drawn by chapter 6 with ruler and cord only (the parilekha, <span class="k">ss-parilekha.js</span>) — no spherical trigonometry anywhere on this path; the square roots are the text's own. Magnitude is the text's grāsa: the covered part divided by the eclipsed disc at the middle (4.11); the text has no penumbra. A solar eclipse is reported as seen at the site by the text's threshold (6.13) with the Sun above the text's horizon.</p>
+<p><b>On the dṛk tier</b> eclipses are searched on the tier's own Sun and Moon (<span class="k">drik-grahana.js</span>): lunar with Danjon's shadow (the Earth's radius + 1/85, oblateness 1/594), solar by the shadow cone of the Sun and the Moon on the IERS 2010 ellipsoid; k = 0.2725076 (0.272281 for the umbral contacts), the solar semi-diameter 959.63″ at 1 AU. Every eclipse carries its contacts (P1, U1, U2, U3, U4, P4; C1–C4 locally), magnitude, obscuration, γ and its visibility at the site.</p>
+<table class="small">
+  <caption>Validation. 1900–2100: 457 lunar and 452 solar eclipses of the dṛk tier, one-to-one with Astronomy Engine's searches (none missing or extra), peaks within 10 s on average (drik-bharatiya.test.js). The Kerala default against the dṛk tier, 1900–2100 at Ujjayinī (validate-oos.json).</caption>
+  <thead><tr><th>Comparison</th><th class="n">Matched</th><th class="n">Middle-time difference, minutes (mean / rms / max)</th><th class="n">Magnitude difference (rms / max)</th></tr></thead>
+  <tbody>
+    <tr><td>Kerala default − dṛk, lunar (umbral)</td><td class="n">284 of 288</td><td class="n">−0.005 / 0.041 / 0.13</td><td class="n">0.061 / 0.13</td></tr>
+    <tr><td>Kerala default − dṛk, solar seen at Ujjayinī</td><td class="n">75 of 75</td><td class="n">0.003 / 0.086 / 0.27</td><td class="n">—</td></tr>
+  </tbody>
+</table>
+<table class="small">
+  <caption>The eclipses of 2026–2027 as Bharat Ephemeris gives them (IST). Solar eclipses: the type and magnitude at global greatest, and at Ujjayinī the local maximum and magnitude (the text tiers compute the solar eclipse at the site, SS ch. 5). Computed 18 Oct 2026 with SiddhantaTier.eclipses and math-core tierEclipses. Δ = the tier's middle minus the dṛk middle at the site.</caption>
+  <thead><tr><th>Eclipse</th><th>dṛk greatest (IST)</th><th class="n">mag. (global · site)</th><th>Seen at Ujjayinī</th><th class="n">SS + Parameśvara Δ</th><th class="n">pure SS Δ</th></tr></thead>
+  <tbody>
+    <tr><td>Solar, annular</td><td>2026-02-17 17:41:56 global</td><td class="n">0.964</td><td>no (not over India)</td><td class="n">— (not at the site)</td><td class="n">—</td></tr>
+    <tr><td>Lunar, total</td><td>2026-03-03 17:03:42</td><td class="n">1.151</td><td>yes (moonrise near the end)</td><td class="n">+0.05 min</td><td class="n">−15.7 min</td></tr>
+    <tr><td>Solar, total (partial at the site)</td><td>2026-08-12 23:15:56 global; 23:16:35 at the site</td><td class="n">1.040 · 0.581</td><td>no (night)</td><td class="n">−0.00 min</td><td class="n">not found</td></tr>
+    <tr><td>Lunar, partial</td><td>2026-08-28 09:42:56</td><td class="n">0.930</td><td>no (day)</td><td class="n">−0.02 min</td><td class="n">−49.7 min (total by the text)</td></tr>
+    <tr><td>Solar, annular (partial at the site)</td><td>2027-02-06 21:29:38 global; 22:29:31 at the site</td><td class="n">0.929 · 0.535</td><td>no (night)</td><td class="n">+0.06 min</td><td class="n">not found</td></tr>
+    <tr><td>Lunar, penumbral</td><td>2027-02-21 04:42:52</td><td class="n">—</td><td>yes</td><td class="n">+0.09 min (a 0.049 partial by the text's shadow)</td><td class="n">+31.6 min</td></tr>
+    <tr><td>Lunar, penumbral</td><td>2027-07-18 21:32:59</td><td class="n">—</td><td>yes</td><td class="n">— (no penumbra in the text)</td><td class="n">—</td></tr>
+    <tr><td>Solar, total (partial at the site)</td><td>2027-08-02 15:36:40 global; 16:37:08 at the site</td><td class="n">1.080 · 0.296</td><td>yes</td><td class="n">−0.04 min</td><td class="n">+50.0 min (total by the text)</td></tr>
+    <tr><td>Lunar, penumbral</td><td>2027-08-17 12:43:51</td><td class="n">—</td><td>no</td><td class="n">—</td><td class="n">−94.0 min (a 0.356 partial)</td></tr>
+  </tbody>
+</table>
+<div class="extra"><p><b>The paramparā's own eclipses.</b> The default tier's saṃskāra was derived from the dated eclipses that Parameśvara and Nīlakaṇṭha recorded — fifteen records in <span class="k">corpus/jyotirmimamsa/eclipses.json</span>, each pointed to by a registry record with its Sanskrit quotation and locus — the way the tradition itself corrected the text: by bīja and dhruva, entering every observation through the text's own forward model (<span class="k">samskara.js</span>), with its σ, the sensitivity to a man's height in padas, and a leave-one-out test.</p></div>
+
+<h2 id="s5-3">5.3. Conjunctions, stations, the pātas</h2>
+<ul>
+  <li><b>Graha-yuti</b> (Sūrya-Siddhānta ch. 7): the conjunctions of the planets, and with the junction stars (ch. 8), by the text's arithmetic (<span class="k">ss-graha.js</span>); graha-yuddha (the planetary war) on the jyotiṣa side.</li>
+  <li><b>Vakra and mārga</b>: the true daily motion of 2.47–2.51, negative when retrograde; the stations by the text's station kendras (2.53–2.55: Mars 164°, Mercury 144°, Jupiter 130°, Venus 83° from the verse word guṇa-aṣṭa, Saturn 115°; retrogression ends at 360° − κ) or by the four-step place's own motion. On the seven test dates of 2.1.2 every tier and engine that computes the motion found the same vakrī grahas.</li>
+  <li><b>Vyatīpāta and Vaidhṛta</b> (ch. 11): the instants when the Sun's and the Moon's declinations are equal with their sāyana longitudes summing to half a circle or a whole circle, the Moon's declination taken with her latitude (11.7); the middle instant (11.12), both instants where the equality happens twice (11.19) (<span class="k">muhurta.js</span>).</li>
+</ul>
+
+<h2 id="s5-4">5.4. Rising, setting, the shadow and the instruments</h2>
+<ul>
+  <li><b>Sunrise and sunset.</b> Text tiers: the text's own (the turn about the dhruva, the cara of 2.61–2.63). dṛk tier: the Sun's upper limb on the horizon with 34′ refraction (the centre at −50′), IAU 2006 sidereal time. <b>Moonrise and moonset</b>: the Moon's centre on a net +7′ horizon.</li>
+  <li><b>The shadow</b> (chāyā, ch. 3, the tripraśna — direction, place and time): the gnomon on a levelled slab, the fish-figure, the palabhā, the latitude, the Sun's declination, the observed ayanāṃśa (3.11–3.12), the time from the shadow (<span class="k">ss-chaya.js</span>).</li>
+  <li><b>The instruments</b> (ch. 13, Jyotiṣopaniṣad): every yantra as a factory — give it the place and its own sizes and it returns its construction for that latitude, its graduation, the reading the text predicts for a Kali day and time, and the inverse from a reading back to hour angle, declination, altitude and azimuth (<span class="k">yantra.js</span>).</li>
+  <li><b>Phase, elongation, apparent diameter.</b> The elongation and the discs from the text's yojanas and the dṛk tier's distances are computed; planetary apparent magnitudes are not.</li>
+</ul>

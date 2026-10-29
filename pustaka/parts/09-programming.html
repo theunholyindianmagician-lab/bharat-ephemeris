@@ -1,0 +1,70 @@
+<h1 id="s11">11. Programming environment · <span class="sa">यन्त्र-संरचना</span></h1>
+<table class="small">
+  <thead><tr><th style="width:22%">Engine</th><th>Language and form</th><th style="width:30%">Verification</th></tr></thead>
+  <tbody>
+    <tr><td>Bharat Ephemeris Offline</td><td>Plain JavaScript modules that run unchanged in the browser and in Node (no build step for the engine); an offline progressive web application with a service worker; served locally by <span class="k">python3 serve.py</span> (127.0.0.1:8877). Pages: the observatory home, the pañcāṅga, the Siddhānta pañcāṅga, the vedha instrument, the library, the museum, the gaṇita-śālā, the kāla-māna exhibit and ShunyaBheda.</td><td><span class="k">npm test</span>: 58 registered suites; browser checks with Playwright Chromium; <span class="k">npm run verify:release</span></td></tr>
+    <tr><td>Bhārat Sovereign Engine</td><td>Node (CommonJS); the integrators, frames, ephemeris and chart layers; harnesses for fitting and certification; a browser build of the dṛk-siddhānta evaluator.</td><td><span class="k">npm test</span> (units, self-test, Swiss/JPL certification)</td></tr>
+    <tr><td>bharatephemeris.com</td><td>Next.js / TypeScript, deployed as the public site.</td><td>its own unit tests and accuracy benches</td></tr>
+    <tr><td>Vedic Ghaḍī</td><td>Python package with a FastAPI service and a Next.js interface; a command line.</td><td>pytest, the substrate audit, Py↔TS parity, Playwright end-to-end</td></tr>
+    <tr><td>Pūrṇāṅka Engine</td><td>Node (CommonJS), BigInt rational arithmetic on the spanda lattice.</td><td>its test suites (<span class="k">npm run test:all</span>)</td></tr>
+  </tbody>
+</table>
+<div class="extra"><p>The offline app needs no network after its first load and no ephemeris files at all: the entire computation — four tiers, eclipses, the calendar — ships as source code in the page. A copy on a laptop in a village computes the same pañcāṅga as the server.</p></div>
+
+<h1 id="s12">12. Functions · <span class="sa">कार्य-सूची</span></h1>
+<p>As the Swiss documentation gives a short overview of its API, so here; the full contract of every function is in the header of its module.</p>
+
+<h2 id="s12-1">12.1. Places of the grahas</h2>
+<pre>M.tierGrahaRows(jd, tier)            // rows of the nine grahas on a tier: longitude, latitude, speed, source
+M.sphutaGrahaModel(jd, options)      // the tier's model with every intermediate (mean, equations, kendra)
+SiddhantaTier.grahas(jd)             // the dṛk tier, sidereal, 1850–2150 (null outside)
+SiddhantaTier.tropicalGrahas(jd)     // the dṛk tier, apparent tropical of date
+SiddhantaTier.trueNode(jd)           // our own true node by the crossing method
+SSTier.grahas(jd, { samskara, measured })   // a text tier; samskara: 'parameshvara' | 'kerala' | null
+SSGraha.truePlaces(t) · trueMotion(t, name) · stations(t1, t2, name)   // the text's four-step places, motions, stations
+BSE.computeSovereignChart(birth)     // the N-body chart: grahas, lagna, madhya, vargas D1–D60 + D81
+Purnanka.computeAllSpashtaGrahasSS(t) // the exact-rational classical tier</pre>
+
+<h2 id="s12-2">12.2. Date, time and the day count</h2>
+<pre>M.civilToJd · M.jdToCivil · M.gregorianToJulianDay · M.julianDayToIsoDate
+M.ssDaysOfJd(jd)                     // Kali civil days from midnight at Laṅkā
+M.jdToAharganaSpandas · M.aharganaSpandasFromCivil   // the day count on the spanda lattice
+KalaDvara.kaliDayFromCivil({ calendar, year, month, day })
+M.observedDeltaTSeconds(ut) · M.civilDeltaTSeconds · M.ut1MinusUtcSeconds · M.taiMinusUtcSeconds
+KalaMana.kalpaChronology(kaliYear) · KalaMana.kalaManaTable()</pre>
+
+<h2 id="s12-3">12.3. Pañcāṅga and calendar</h2>
+<pre>M.panchangAtJd(jd, tz, tier)         // the five limbs with end times, masa, saura masa, vara
+M.panchangExtended(jd, lat, lon, tz, tier)   // + years, samvatsara, ayana, ritu, lagna, bhavas, grahas
+M.tierDay(jd, lat, lon, tz, tier)    // sunrise, sunset, next sunrise, the vara of the day
+M.solarRiseSet · M.lunarRiseSet · M.skyLunarMonth · M.karanaIndexSS
+SSAhargana.yearOfKali(k, Panchanga)  // one year of the calendar, as the 100,000-year generator builds it
+Utsava.*                             // sankranti, ayana, vishuva, sadasitimukha, festival days</pre>
+
+<h2 id="s12-4">12.4. Ayanāṃśa, lagna and bhāva</h2>
+<pre>M.tierAyanamsha(jd, tier) · M.ayanamshaDeg(jd, mode) · M.AYANAMSHA_MODES
+M.siderealAscendantDeg(jd, lat, lon, tier) · M.tropicalAscendantDeg · M.tropicalMidheavenDeg · M.tierMeridian
+M.bhavaModel(jd, lat, lon, tier)     // Sripati madhyas and sandhis, with its reliability flags
+M.bhavaOf · M.bhavaIndexForLongitude</pre>
+
+<h2 id="s12-5">12.5. Eclipses</h2>
+<pre>M.tierEclipses(fromJd, toJd, lat, lon, tier)  // rows: kind, middleJd, contacts, magnitude, penumbral, grasa, seenAtSite
+SiddhantaTier.eclipses(...)          // the dṛk search with every contact and local circumstance
+SSGrahana.* · SSParilekha.*          // chapters 4–5 and the chapter-6 drawing</pre>
+
+<h2 id="s12-6">12.6. Jyotiṣa</h2>
+<pre>M.computeVarga · M.vimshottariBirthState · M.vimshottariAtJd · M.yoginiAtJd · Kalachakra.*
+M.computeAshtakavarga · M.computeAshtakavargaShodhana · M.computeShadbala · M.computeJaiminiCharaKarakas
+M.computeClassicalYogas · M.computeUpagrahas · M.computeSpecialLagnas · M.computeArudhaPadas · M.computeArgala
+M.computeNakshatraDetails · M.computePushkaraAndMrityuBhaga · M.computeBirthDoshasAndShanti
+M.scanAuspiciousMuhurtas · M.rahuKaal · M.abhijitMuhurta · M.placementPrecision · M.vargaMarginArcsec</pre>
+
+<h2 id="s12-7">12.7. The gaṇita of the ācāryas · <span class="sa">आचार्य-गणित</span></h2>
+<div class="extra"><pre>M.aryabhataSineTable · M.aryabhataKuttaka · M.aryabhataPi        // Āryabhaṭīya
+M.brahmaguptaBhavana · M.brahmaguptaQuadrilateralArea · M.brahmaguptaZeroAlgebra
+M.bhaskaraChakravala · M.bhaskaraDifferentialElement              // Bhāskara II
+M.madhavaSineSeries · M.madhavaCosineSeries · M.madhavaPiSeries    // Mādhava (Yuktibhāṣā)
+M.pingalaMeruPrastara · M.pingalaMatrameru · M.pingalaPratyayaBinary  // Piṅgala
+M.baudhayanaSquareRoot2 · M.baudhayanaPythagoreanTriple             // Śulba
+M.katapayadiEncodeInteger · M.katapayadiDecodeInteger              // Kaṭapayādi</pre>
+<p>The library pages execute these in front of the reader beside the verses they implement.</p></div>

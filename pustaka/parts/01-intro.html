@@ -1,0 +1,117 @@
+<h1 id="s1">1. Introduction · <span class="sa">प्रस्तावना</span></h1>
+
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.3</div>
+<div class="v">वेदाङ्गमग्र्यमखिलं ज्योतिषां गतिकारणम् ।</div>
+<div class="t">“…the foremost Vedāṅga, the whole of it, the cause of the motions of the luminaries.”</div></div>
+
+<p><b>Bharat Ephemeris</b> (<span class="dev">भारत पञ्चाङ्ग-गणित</span>) is a family of computation engines, and an offline application built on them, that compute the places of the nine grahas, the pañcāṅga, the eclipses, the saṅkrāntis, the lunisolar calendar and the products of jyotiṣa. The computation starts from the śāstra — the Sūrya-Siddhānta and the paramparā that corrected it from observation (Āryabhaṭa, Parameśvara, Nīlakaṇṭha, Mādhava) — and, as a separate and labelled choice, from our own physical (dṛk) ephemeris. Every value that a page or a function returns is computed by our own code at the moment it is asked for. No ephemeris file is downloaded, no web service is called, and nothing is copied from a printed almanac.</p>
+
+<h2 id="s1-1">1.1. Our ephemeris service — computed by us · <span class="sa">गणना-सेवा</span></h2>
+<p>Bharat Ephemeris is first of all an ephemeris service. Calendar makers, jyotiṣīs, temples, software and researchers receive from it the places of the grahas, the pañcāṅga, the eclipses, the saṅkrāntis and the calendar. All of it is <b>computed by our own engines</b>, at the moment it is asked for, on the reader's own machine if they wish: when the eclipse of 3 March 2026 is asked for, no file or web service of NASA, of the Swiss Ephemeris or of anyone else is consulted; the engine computes the Sun and the Moon from its own series (or from the Sūrya-Siddhānta's own numbers, on the text tiers) and finds the eclipse, its contacts and its magnitude itself. That is the difference this document is about.</p>
+<p>We provide:</p>
+<ul>
+  <li><b>Graha places</b> — sidereal (nirayaṇa) and tropical (sāyana) longitude, latitude (vikṣepa), distance, daily motion, vakrī (retrograde) state and stations, for Sūrya, Candra, Maṅgala, Budha, Guru, Śukra, Śani, Rāhu and Ketu, on four tiers (chapter 2).</li>
+  <li><b>Eclipses</b> (grahaṇa) — lunar and solar, with contacts (sparśa, sammīlana, unmīlana, mokṣa), magnitude (grāsa), and visibility at a given place; on every tier (chapter 5).</li>
+  <li><b>Pañcāṅga</b> — tithi, vāra, nakṣatra with pāda, yoga, karaṇa, with their end times; sunrise and sunset; lunar month (amānta and pūrṇimānta), adhika and kṣaya months, solar month, ṛtu, ayana, saṃvatsara; saṅkrāntis and festival days (chapter 9).</li>
+  <li><b>A lunisolar calendar for 99,997 years</b> (−50,000 … +50,000), generated on each text tier with zero failures, its year records sealed shard by shard with SHA-256 in the manifests (chapter 9).</li>
+  <li><b>Lagna, madhya-lagna, bhāva</b>, the sixteen Parāśarī vargas and more, Vimśottarī to five levels, Yoginī and Kālacakra daśā, Aṣṭakavarga, Ṣaḍbala, Jaimini kārakas, upagrahas, special lagnas, muhūrta windows (chapter 6).</li>
+  <li><b>Time</b> — the Kali ahargaṇa, the kalpa ledger, the spanda lattice, ΔT, civil time scales, the nine measures of time (chapters 7–8).</li>
+</ul>
+
+<h2 id="s1-2">1.2. Our own computation · <span class="sa">स्वाधीन गणना</span></h2>
+<p>The table states, for each tier, what runs when a value is asked for and what entered once, when the tier was built. It is copied from the provenance that each module carries in its own code (<span class="k">siddhanta-tier.js</span> <span class="k">PROVENANCE</span>, the <span class="k">ss-tier.js</span> header, the Bhārat Sovereign Engine README), so that this document and the engines cannot say different things.</p>
+<table>
+  <thead><tr><th style="width:17%">Tier</th><th style="width:41%">What runs at run time</th><th>What entered once, when the tier was built</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sūrya-Siddhānta</b> <span class="k">ss</span></td><td>The text's numbers and procedures only, in our code (<span class="k">sphuta.js</span>, <span class="k">ss-graha.js</span> and the chapter modules).</td><td>Nothing. No modern ephemeris seeds or referees this path.</td></tr>
+    <tr><td><b>SS + Parameśvara</b> <span class="k">ss+parameshvara</span> (default)</td><td>The text's model; Parameśvara's saṃskāra read from the paramparā record; the tier's joint measurement (frame, bīja, forms and terms) from <span class="k">corpus/research/parampara-apply.json</span>.</td><td>The saṃskāra was derived from Parameśvara's recorded eclipses. The joint measurement was fitted against our own dṛk series over 1820–2180 and kept term by term only where it also improves a held-out grid.</td></tr>
+    <tr><td><b>Kerala paramparā</b> <span class="k">kerala</span></td><td>Āryabhaṭa's integers with Haridatta's and Parameśvara's corrections (<span class="k">parahita-madhyama.js</span>), the text's equations, Nīlakaṇṭha's placement of the planets; its joint measurement.</td><td>As for the default tier; validated out of sample in <span class="k">corpus/research/validate-oos.json</span>.</td></tr>
+    <tr><td><b>Modern Bhāratīya (dṛk)</b> <span class="k">drik</span></td><td>Our 12,901-term series and its bīja table, our light-time, deflection and aberration reduction, our implementation of IAU 2006/2000A Earth orientation, Citrā-pakṣa ayanāṃśa, our eclipse search (<span class="k">siddhanta-tier.js</span>, <span class="k">siddhanta-drik.js</span>, <span class="k">siddhanta-bija.js</span>, <span class="k">drik-grahana.js</span>).</td><td>The series was fitted to our own N-body (DOP853, Newton + EIH 1PN, the Earth's J2–J4 and tides, the lunar figure, LLR tide, the Sun's J2, Pluto and four asteroids), which was restarted from 154 NASA-JPL DE440s states 720 days apart; DE440 GM values and constants; the IAU 2006/2000A models; the ΔT data; the IAE ayanāṃśa constant.</td></tr>
+  </tbody>
+</table>
+<div class="extra"><p><b>Paths to full independence, already built.</b> The Bhārat Sovereign Engine carries a second anchor set seeded with no JPL data at all (<span class="k">data/bija-anchors-theory.json</span>, fitted to the analytical theories; worst 0.58″ against the Swiss/JPL reference set) and a refit tool that fits the anchors to one's own observations (<span class="k">harnesses/refit-anchors.cjs --mode obs</span>): occultation, conjunction and meridian-transit timings become astrometry. The offline app keeps a sealed observation ledger (<span class="k">vedha-lekha.js</span>, <span class="k">corpus/vedha/LEDGER.md</span>) for the loop of the tradition — <i>gaṇita → vedha → antara → saṃskāra → parīkṣā</i>. The ledger has no observations yet; the first season of the owner's own vedha closes the last link.</p></div>
+<div class="limit"><p>The dṛk tier's own provenance lists what may not be claimed for it: independence of JPL; prediction outside 1850–2150; greater accuracy than VSOP87B + ELP for positions; Earth orientation from first principles; ΔT as ours; arcsecond accuracy for civil times after 2027; a true node; 2PN terms in the force model; Mādhava's sine throughout. The offline app's README adds: a text-faithful result and an observed-sky result measure different things; the fitted series shares DE440s ancestry with its comparison data, so that agreement is not wholly independent validation. This document keeps to those limits.</p></div>
+
+<h2 id="s1-3">1.3. The mission · <span class="sa">सङ्कल्प</span></h2>
+<p>Our first loyalty is to the śāstra. The Sūrya-Siddhānta is implemented as it is written: its own revolution numbers, its own epicycles, its own 24 sines on R = 3438, its own order of operations, its own epoch at midnight of Laṅkā, in exact integer and rational arithmetic where the text is exact. Where the text is corrected, it is corrected only in the way the paramparā itself corrected it — by <i>bīja</i> (a small change to a revolution number) and <i>saṃskāra</i> (a new mean place at a declared epoch) derived from recorded observations, beginning with the paramparā's own dated eclipses. Modern physics enters as a distinct tier and as a measuring rod; it never silently replaces a number of the text.</p>
+<p>Much of the mathematics that the tradition encoded in Sanskrit — in word-numerals (bhūtasaṅkhyā), in Kaṭapayādi, in the time ladder that runs from the truṭi to the life of Brahmā — is decoded and executable here, and every decode is tested against the verse words. Much is not yet decoded. That search continues, and chapter 13 records where it stands.</p>
+
+<h2 id="s1-4">1.4. The Swiss Ephemeris and Bharat Ephemeris at a glance</h2>
+<p>Every chapter of the Swiss Ephemeris documentation has its place here. The right-hand column says where; <b>अतिरिक्त</b> marks what Bharat Ephemeris has and the Swiss Ephemeris does not. Chapters 1–13 are Khaṇḍa I; chapters 14–46 (Khaṇḍas II–VII) and Appendices H–J are new in the second edition, and the Swiss Ephemeris has none of them.</p>
+<table class="small">
+  <thead><tr><th style="width:30%">Swiss Ephemeris 2.10</th><th style="width:38%">Bharat Ephemeris</th><th>Chapter</th></tr></thead>
+  <tbody>
+    <tr><td>Three ephemerides: compressed JPL DE431, Moshier, full JPL</td><td>Four tiers: Sūrya-Siddhānta, SS + Parameśvara, Kerala paramparā, dṛk; and six engines</td><td>2.1</td></tr>
+    <tr><td>Comparison with Astronomical Almanac and JPL Horizons</td><td>Certification against DE440s, Swiss/DE431, JPL Horizons; text tiers against our dṛk series on fit and held-out grids</td><td>2.1.2, App. C</td></tr>
+    <tr><td>Coordinate transformation; compression; extension in time</td><td>The same reductions; the series + bīja table; the text tiers to ±50,000 years</td><td>2.1.3–2.1.6</td></tr>
+    <tr><td>Mean and true node, apogee, planetary nodes and apsides</td><td>Rāhu–Ketu (text, mean, true), mandocca and śīghrocca, the text's pātas of the five planets</td><td>2.2</td></tr>
+    <tr><td>Asteroids, planetary moons, comets</td><td>Not provided as bodies; Ceres, Pallas, Juno, Vesta and Pluto act inside the N-body as perturbers</td><td>2.3</td></tr>
+    <tr><td>Hypothetical bodies</td><td>The upagrahas of Parāśara (Dhūma, Vyatīpāta, Pariveṣa, Indracāpa, Upaketu; Gulika, Māndi and the other time-parts)</td><td>2.3</td></tr>
+    <tr><td>Fixed stars</td><td>The 28 yogatārās and the named stars of Sūrya-Siddhānta ch. 8, from the verse words</td><td>2.4</td></tr>
+    <tr><td>Sidereal ephemerides and ayanāṃśas</td><td>Nirayaṇa as the native frame; the text's ayana libration; Āryabhaṭa's zero; Parameśvara's and Nīlakaṇṭha's determinations; Citrā-pakṣa; KP, Raman, Yukteshwar and linear modes</td><td>2.5, App. D</td></tr>
+    <tr><td>Apparent/true; geocentric, topocentric, heliocentric</td><td>The same, and the text's own dṛkkarma, lambana and nati</td><td>3, 4</td></tr>
+    <tr><td>Heliacal events; eclipses; occultations; risings</td><td>Udaya–asta and śṛṅgonnati by the text (ch. 9–10); eclipses by the text (ch. 4–6, with the parilekha drawing) and by the dṛk tier; graha-yuti (ch. 7); the pātas (ch. 11)</td><td>5</td></tr>
+    <tr><td>Sidereal time, ascendant, MC, houses</td><td>Lagna and madhya-lagna by the text's rising-times and by the dṛk tier; Śrīpati bhāva with sandhis; rāśi-bhāva; vargas; daśā; the jyotiṣa products</td><td>6</td></tr>
+    <tr><td>ΔT</td><td>ΔT and the civil time scale; the text's civil day, which needs no ΔT</td><td>7</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: kāla-māna, the kalpa ledger and the spanda lattice</td><td>8</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: pañcāṅga, saṅkrānti, festivals, the 100,000-year calendar</td><td>9</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: the gaṇita of the text step by step; the engines in detail</td><td>2.6, 2.7</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: ephemeris tables computed by our engines — daily places, ingresses, stations, a month's pañcāṅga, eclipses 2025–2035, saṅkrāntis, adhika months 2000–2100, ayanāṃśa and ΔT</td><td>10</td></tr>
+    <tr><td>Programming environment; functions</td><td>JavaScript for browser and Node, Python; offline application; the function lists</td><td>11, 12</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: anusandhāna — the research in progress</td><td>13</td></tr>
+    <tr><td>Appendices A–E</td><td>Deflection; the grahas and their names; how to compare with JPL and Swiss; with the Indian Astronomical Ephemeris; sources and glossary</td><td>App. A–F</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa II · Kāla-vijñāna, the science of time</b> · <span class="sa">काल-विज्ञान</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Kāla-sopāna, the ladder of time · <span class="sa">काल-सोपान</span></td><td>14</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Spanda-gaṇita, the lattice of time and arc · <span class="sa">स्पन्द-गणित</span></td><td>15</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Kalpa, manvantara and Brahmā's clock · <span class="sa">कल्प, मन्वन्तर, ब्रह्मा की घड़ी</span></td><td>16</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The two days, the ahargaṇa and the lords · <span class="sa">अहर्गण और अधिपति</span></td><td>17</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Sūkṣma-kāla, the time the vargas demand · <span class="sa">सूक्ष्म-काल</span></td><td>18</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa III · Utsava and muhūrta, the festivals and the hours</b> · <span class="sa">उत्सव और मुहूर्त</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Utsava-nirṇaya, the rules of the festivals · <span class="sa">उत्सव-निर्णय</span></td><td>19</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The festival calendar, 2026–2030 · <span class="sa">उत्सव-पञ्जिका</span></td><td>20</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Muhūrta, the parts of the day and the windows to avoid · <span class="sa">मुहूर्त</span></td><td>21</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Saṅkalpa · <span class="sa">सङ्कल्प</span></td><td>22</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa IV · Jyotiṣa-mapana, the jyotiṣa measurements</b> · <span class="sa">ज्योतिष-मापन</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Dṛṣṭi, the glances of the grahas · <span class="sa">दृष्टि</span></td><td>23</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Bhāva, the houses · <span class="sa">भाव</span></td><td>24</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Avasthā, the states of the grahas · <span class="sa">अवस्था</span></td><td>25</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Bala, the strengths · <span class="sa">बल</span></td><td>26</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Varga, the divisions · <span class="sa">वर्ग</span></td><td>27</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Daśā, the periods · <span class="sa">दशा</span></td><td>28</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Jaimini, Tājika, special lagnas, upagrahas, yogas and sahams</td><td>29</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Gocara, the transits · <span class="sa">गोचर</span></td><td>30</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa V · Śāstra-bhaṇḍāra and śāstra-gaṇita, the library and its mathematics</b> · <span class="sa">शास्त्र-भण्डार और शास्त्र-गणित</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The library · <span class="sa">ग्रन्थागार</span></td><td>31</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The gaṇita of the ācāryas, worked · <span class="sa">आचार्य-गणित</span></td><td>32</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Kaṭapayādi and bhūta-saṅkhyā, numbers written as words · <span class="sa">कटपयादि और भूतसंख्या</span></td><td>33</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The Veda, Upaniṣad and Purāṇa sources · <span class="sa">वेद, उपनिषद् और पुराण</span></td><td>34</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa VI · Vedha, gurutva and bhautikī, the observation, gravitation and the physics</b> · <span class="sa">वेध, गुरुत्व और भौतिकी</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Vedha-yantra, the observation engine · <span class="sa">वेध-यन्त्र</span></td><td>35</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The text tier's phenomena, computed for 2026 · <span class="sa">दृश्य, उदय, छाया, परिलेख, युति</span></td><td>36</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Gurutva, the Moon by gravitation from the text's numbers · <span class="sa">गुरुत्व</span></td><td>37</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Integrators and physics modules · <span class="sa">भौतिकी</span></td><td>38</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The other engines and their modules · <span class="sa">अन्य यन्त्र</span></td><td>39</td></tr>
+    <tr><td colspan="3"><b>Khaṇḍa VII · Eka-yantra, the one engine</b> · <span class="sa">एक यन्त्र</span></td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The one engine and its lattice · <span class="sa">एक यन्त्र, स्पन्द-जालक</span></td><td>40</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The bandha, and the month to 27 decimals · <span class="sa">बन्ध और चान्द्र मास</span></td><td>41</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: NASA-JPL in one frame · <span class="sa">एक फ़्रेम</span></td><td>42</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The text tier, bound · <span class="sa">पाठ-बन्ध</span></td><td>43</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The text's cycles and locks · <span class="sa">चक्र</span></td><td>44</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: Rāhu and Ketu, the line and the crossings · <span class="sa">राहु-केतु सन्धि</span></td><td>45</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: The engines ranked, and what is open · <span class="sa">तुलना</span></td><td>46</td></tr>
+    <tr><td>—</td><td><b>अतिरिक्त</b>: the module index; the app's pages; the session records</td><td>App. H–J</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s1-5">1.5. Licensing</h2>
+<p>Copyright © 2026 theunholyindianmagician-lab (Bharat Ephemeris). All rights reserved. The repository's own code, editions, translations, commentary, data compilations and arrangement are the property of the copyright holder; no licence is granted to copy, modify, distribute, publish or use them except as the copyright holder permits in writing. Reading the published source and using the public website are not restricted. The notice claims no rights over the ancient works themselves — the Sūrya-Siddhānta, the Āryabhaṭīya, the Bṛhat-Parāśara-Horāśāstra and the others quoted or edited. Third-party material keeps its own licence and is named in the repository's <span class="k">LICENSE</span> (Astronomy Engine and the astronomia VSOP87B and ELP/MPP02 coefficients, MIT, which serve only as referees and legacy checks).</p>
+
+<h2 id="s1-6">1.6. Conventions of this document</h2>
+<ul>
+  <li><b>Names.</b> The Indian name of every method is primary and the Western name, where one is needed, follows in brackets (the project's <span class="k">NAMAKARANA.md</span>). Each name carries a seal: <b>KOSH</b> — established in our own texts and editions; <b>SHASTRA-SMRIT</b> — classical, not yet checked here; <b>VYAKHYA</b> — a name we coined, recorded as such.</li>
+  <li><b>Tags.</b> Statements in the engines carry <b>[text]</b> (the source says it), <b>[reading]</b> (our reading of the source), <b>[measured]</b> (fitted or measured by us), <b>[standard]</b> (a common convention), <b>[owner-statement]</b> (awaiting an edition). This document uses the same words.</li>
+  <li><b>Angles.</b> 1 kalā (arc-minute, ′) = 60 vikalā (″). A circle is 21,600 kalā; on the spanda lattice it is 328,050,000,000 spandas, so 1″ = 253,125 spandas.</li>
+  <li><b>Time.</b> IST = UT + 5 h 30 m. UT is the Earth's rotation; TT is uniform; ΔT = TT − UT. A Kali day is a civil day counted from the epoch of the Sūrya-Siddhānta.</li>
+  <li><b>Years.</b> As in the Swiss documentation: a negative year is astronomical (year 0 = 1 BCE, year −3101 = 3102 BCE); BCE is historical.</li>
+  <li><b>Places.</b> The prime meridian of the text is Laṅkā–Ujjayinī, 75.7885° east of Greenwich in our code; the default observing site is Ujjayinī (23.1765° N, 75.7885° E).</li>
+</ul>

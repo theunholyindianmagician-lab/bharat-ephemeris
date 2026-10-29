@@ -8321,7 +8321,9 @@
        "s": 35,
        "e": 65,
        "h": "05e4c6ca235a",
-       "rejected": "meta-commentary opener"
+       "en": "There the genitive case (ṣaṣṭhī) would apply; a prohibition against it must be stated. In that case, an injunction of the nominative (prathamā) is needed: having prohibited the genitive, the nominative should be enjoined: 'one should not approach an outcaste woman at night' (rātrau vṛṣalīṃ na gaccheta); 'one should not approach an outcaste woman by day' (ahani vṛṣalīṃ na gaccheta). If it were an agent/kāraka, the accusative (dvitīyā) would apply. But the accusative is not desired either. What is desired? The locative (saptamī). How so? A locative compound by 'saptamī śauṇḍaiḥ'. In this regard, it must be stated: it does not occur because of being an end of kṛt or taddhita. For what reason? Because the prohibition of kṛt and taddhita words is made in a general manner.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       },
       {
        "s": 65,

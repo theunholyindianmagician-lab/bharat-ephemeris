@@ -20,15 +20,22 @@
  * differs from the sovereign one by more than 2e-6° (measured ≤ 1.07e-6° over −2000…+4000 in the plan's critic run;
  * this script prints its own maximum). Without the git history (the public snapshot) it says the check was skipped.
  *
- * Usage: node scripts/refreeze-text-tier.cjs [--write] [--rev 68905b9]
+ * 2026-10-27 (owner, the formulary): the text tier runs on the text's 24 jyās, so the sovereign modules are read with
+ * withSine("table") and the independent path is the formulary's own engine — surya-siddhanta-purnanka-engine's
+ * purnanka-graha-engine.js (exact rationals, a separate implementation; SSP_ENGINE or ../surya-siddhanta-purnanka-engine).
+ * `--sine madhava` derives the Mādhava pins of 2026-10-08 again, with the 68905b9 cross-check as before.
+ *
+ * Usage: node scripts/refreeze-text-tier.cjs [--write] [--rev 68905b9] [--sine table|madhava]
  */
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
-const S = require('../sphuta.js');
-const G = require('../ss-graha.js');
+const SINE = process.argv.includes('--sine') ? process.argv[process.argv.indexOf('--sine') + 1] : 'table';
+if (SINE !== 'table' && SINE !== 'madhava') throw new RangeError('--sine is table or madhava');
+const S = require('../sphuta.js').withSine(SINE);
+const G = require('../ss-graha.js').withSine(SINE);
 const M = require('../math-core.js');
 
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu', 'ketu'];
@@ -46,8 +53,27 @@ function sovereign(jd) {
   return KEYS.map((k) => out[k]);
 }
 
+/** The formulary's own engine (exact rationals): the independent path for the text's 24 jyās, or a skip note. */
+function formularyPath() {
+  const dir = process.env.SSP_ENGINE || path.resolve(ROOT, '..', 'surya-siddhanta-purnanka-engine');
+  let Q, GE;
+  try { ({ Q } = require(path.join(dir, 'spanda-lattice.js'))); GE = require(path.join(dir, 'purnanka-graha-engine.js')); }
+  catch (e) { return { skipped: `the independent cross-check was skipped: the formulary's engine is not at ${dir}` }; }
+  const NAME = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn', rahu: 'rahu' };
+  return {
+    rev: 'purnanka-graha-engine.js (the formulary, exact rationals)',
+    at(jd) {
+      const q = Q(BigInt(Math.round(daysOf(jd) * 1e9)), 1000000000n);
+      const v = Object.fromEntries(Object.entries(NAME).map(([k, n]) => [k, GE.computeSpashtaGrahaSS(n, q).spashtaDeg]));
+      v.ketu = (v.rahu + 180) % 360;
+      return KEYS.map((k) => v[k]);
+    },
+  };
+}
+
 /** The independent path, or null when the history is not available. */
 function independentPath(rev) {
+  if (SINE === 'table') return formularyPath();
   let dir;
   try {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refreeze-text-tier-'));
@@ -119,18 +145,27 @@ function main(argv) {
     kernelAnchors: anchors,
     triveniEmpiricalSun: anchors.surya,
     beS09: { jdUT: J2000_UT, sun: gate[0], moon: gate[1], lagna, offsetsDeg: offsets, lagnaNakshatraIndex: Math.floor(lagna / (360 / 27)) },
-    independent: ind && ind.skipped ? ind.skipped : { rev, maxAbsDiffDeg: maxDiff, worst, toleranceDeg: TOL_DEG },
+    independent: ind && ind.skipped ? ind.skipped : { rev: ind.rev || rev, maxAbsDiffDeg: maxDiff, worst, toleranceDeg: TOL_DEG },
   };
   console.log(JSON.stringify(report, (k, v) => (typeof v === 'number' ? v : v), 1));
   if (ind && !ind.skipped && maxDiff > TOL_DEG) { console.error(`independent path differs by ${maxDiff}° (> ${TOL_DEG}°) at ${worst}`); process.exit(1); }
 
   if (write) {
     if (!fixture.classicalPreD2) fixture.classicalPreD2 = fixture.classical;
+    if (SINE === 'table') {
+      // append-only (SANKALP): the 2026-10-08 values on Mādhava's sine stay beside the new ones, and D2's record is not rewritten
+      if (!fixture.classicalMadhava) fixture.classicalMadhava = fixture.classical;
+      fixture.provenance.classicalRepinnedFormulary = `2026-10-27 (owner, the formulary; SANKALP BE-S08c): the text tier ('ss') on the text's 24 jyās (SS 2.17-2.22, 2.31-2.32), ` +
+        `otherwise as D2; values from the sovereign modules withSine("table") (sphuta.js, ss-graha.js) by scripts/refreeze-text-tier.cjs; ` +
+        (ind && !ind.skipped ? `independent path (${ind.rev}) max |Δ| = ${maxDiff.toExponential(3)}°.` : 'independent cross-check skipped (the formulary\'s engine not found).') +
+        " The 2026-10-08 values (Mādhava's sine) are kept under classicalMadhava. Numerical regression, not accuracy evidence.";
+    } else {
+      fixture.provenance.classicalRepinnedD2 = `2026-10-08 (owner D2): 'classical' is now the text tier ('ss'): the Sūrya-Siddhānta's own day count (midnight at Laṅkā, no ΔT), ` +
+        `no modern lunar terms, Mādhava's sine; values from the sovereign modules (sphuta.js, ss-graha.js) by scripts/refreeze-text-tier.cjs; ` +
+        (ind && !ind.skipped ? `independent-path (math-core.js of ${rev}, ΔT cancelled, epoch moved to Laṅkā, three-term total removed) max |Δ| = ${maxDiff.toExponential(3)}°.`
+          : 'independent cross-check skipped (no history).') + ' The pre-D2 values are kept under classicalPreD2. Numerical regression, not accuracy evidence.';
+    }
     fixture.classical = classical;
-    fixture.provenance.classicalRepinnedD2 = `2026-10-08 (owner D2): 'classical' is now the text tier ('ss'): the Sūrya-Siddhānta's own day count (midnight at Laṅkā, no ΔT), ` +
-      `no modern lunar terms, Mādhava's sine; values from the sovereign modules (sphuta.js, ss-graha.js) by scripts/refreeze-text-tier.cjs; ` +
-      (ind && !ind.skipped ? `independent-path (math-core.js of ${rev}, ΔT cancelled, epoch moved to Laṅkā, three-term total removed) max |Δ| = ${maxDiff.toExponential(3)}°.`
-        : 'independent cross-check skipped (no history).') + ' The pre-D2 values are kept under classicalPreD2. Numerical regression, not accuracy evidence.';
     fs.writeFileSync(fixturePath, JSON.stringify(fixture, null, 1) + '\n');
     console.log(`wrote ${path.relative(ROOT, fixturePath)}`);
   }

@@ -1,0 +1,146 @@
+<h1 id="sA">Appendix · <span class="sa">परिशिष्ट</span></h1>
+
+<h2 id="sA-a">A. The deflection of light by the Sun</h2>
+<p>The apparent place of a planet includes the bending of its light by the Sun's gravity (never more than 1.8″ for bodies seen away from the solar disc). The dṛk tier applies it in its apparent reduction (<span class="k">drik-siddhanta-core apparent()</span>) together with light-time and relativistic aberration; the Bhārat Sovereign Engine applies the same reduction vectorially. The text tiers have no deflection, because the text has none.</p>
+
+<h2 id="sA-b">B. The grahas and their names · <span class="sa">नवग्रह</span></h2>
+<table class="small">
+  <thead><tr><th>Key</th><th>Name</th><th>Devanāgarī</th><th>English</th><th>Vāra</th><th class="n">Viṃśottarī years</th><th class="n">Greatest latitude (SS 1.68–1.70)</th></tr></thead>
+  <tbody>
+    <tr><td>surya</td><td>Sūrya</td><td class="dev">सूर्य</td><td>Sun</td><td>Ravivāra</td><td class="n">6</td><td class="n">—</td></tr>
+    <tr><td>candra</td><td>Candra</td><td class="dev">चन्द्र</td><td>Moon</td><td>Somavāra</td><td class="n">10</td><td class="n">270′</td></tr>
+    <tr><td>mangala</td><td>Maṅgala (Kuja, Bhauma)</td><td class="dev">मङ्गल</td><td>Mars</td><td>Maṅgalavāra</td><td class="n">7</td><td class="n">90′</td></tr>
+    <tr><td>budha</td><td>Budha</td><td class="dev">बुध</td><td>Mercury</td><td>Budhavāra</td><td class="n">17</td><td class="n">120′</td></tr>
+    <tr><td>guru</td><td>Guru (Bṛhaspati)</td><td class="dev">गुरु</td><td>Jupiter</td><td>Guruvāra</td><td class="n">16</td><td class="n">60′</td></tr>
+    <tr><td>shukra</td><td>Śukra</td><td class="dev">शुक्र</td><td>Venus</td><td>Śukravāra</td><td class="n">20</td><td class="n">120′</td></tr>
+    <tr><td>shani</td><td>Śani</td><td class="dev">शनि</td><td>Saturn</td><td>Śanivāra</td><td class="n">19</td><td class="n">120′</td></tr>
+    <tr><td>rahu</td><td>Rāhu</td><td class="dev">राहु</td><td>ascending lunar node</td><td>—</td><td class="n">18</td><td class="n">—</td></tr>
+    <tr><td>ketu</td><td>Ketu</td><td class="dev">केतु</td><td>descending lunar node</td><td>—</td><td class="n">7</td><td class="n">—</td></tr>
+  </tbody>
+</table>
+<p class="note">The repository's naming layer from the Bṛhat-Parāśara-Horāśāstra (<span class="k">corpus/parampara/graha.json</span>) carries for each graha its colour, deity, avatāra, iconography, mantra pratīka, japa count, time measure and season.</p>
+
+<h2 id="sA-c">C. How to compare Bharat Ephemeris with JPL Horizons and the Swiss Ephemeris</h2>
+<ol>
+  <li><b>Use the dṛk tier, inside 1850–2150</b>, for a comparison with a modern ephemeris. The text tiers answer a different question (what the text gives) and are compared with the dṛk tier instead (2.1.2 C).</li>
+  <li><b>Compare like with like.</b> Horizons' "ObsEcLon" is the apparent ecliptic longitude on the true equinox of date, with the IAU 1976/1980 models (a slope of a few hundredths of an arc-second against IAU 2006 over a century). Compare it with <span class="k">SiddhantaTier.tropicalGrahas(jd)</span>, not with a sidereal value.</li>
+  <li><b>For sidereal places, never mix the true and the mean.</b> Apparent tropical − true ayanāṃśa = mean-equinox tropical − mean ayanāṃśa. Apparent tropical − mean ayanāṃśa is wrong by Δψ. Example, 17 Oct 2026 15:58 UT: Horizons' Sun 204.3000° tropical, Swiss 204.3001°, ours 204.300019°; the mean Citrā-pakṣa ayanāṃśa 24.2313834°, Δψ = +8.19″, the true value 24.2336572°. The sidereal Sun is 180.066362° (ours), 180.066442° (Swiss); subtracting the mean value from the apparent longitude gives 180.0687° — every body then appears about 8.3″ ahead.</li>
+  <li><b>Use one time scale.</b> Compare in TT, or with the same ΔT; Horizons' "UT" is UTC, while an ephemeris argument in UT is UT1.</li>
+  <li><b>For the Swiss Ephemeris</b>, compute sidereal places with the sidereal flag (it applies the true ayanāṃśa internally) and note which mode is in use: without its data files it runs on the Moshier ephemeris (which refuses the Moon before −2999).</li>
+  <li><b>The repository's own comparisons</b>: <span class="k">scripts/drik-dense-check.cjs</span> (the dṛk tier against DE440s), <span class="k">drik-bharatiya.test.js</span> (eclipses), <span class="k">corpus/research/validate-oos.json</span> (the text tiers out of sample); in the Bhārat Sovereign Engine <span class="k">test/certify-vs-de440.cjs</span>, <span class="k">test/crosscheck-vs-swiss.cjs</span>, <span class="k">test/certify-vs-horizons.cjs</span>.</li>
+</ol>
+
+<h2 id="sA-d">D. How to compare the Citrā-pakṣa ayanāṃśa with the Indian Astronomical Ephemeris</h2>
+<p>The IAE defines the ayanāṃśa as 23°15′00.658″ (true) on 1956 March 21, 0h TT, and since 1985 carries it with the IAU 1976 precession and the IAU 1980 nutation. Our dṛk tier takes the same constant, adds the 0.138″ by which the Swiss Ephemeris realises it, and carries it with the IAU 2006 precession and the IAU 2000A nutation. The table in 2.5.4 shows the result: the IAE's own 1956 definition reproduced to the Swiss realisation, its mean value for J2000 to 0.00″, its 2019 values and the Rashtriya Panchang's to 0.06–0.07″ — the difference of the precession models. As the Swiss documentation also advises, the purpose of such a comparison is to show consistency, not to adopt an outdated precession model.</p>
+
+<h2 id="sA-e">E. Sources · <span class="sa">ग्रन्थ और ग्रन्थकार</span></h2>
+<table class="small">
+  <thead><tr><th style="width:30%">Ṛṣi / ācārya · work</th><th>What Bharat Ephemeris takes from it</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sūrya-Siddhānta</b>, revealed by Sūrya to Maya at the end of the Kṛta (1.2–1.9)</td><td>The whole of the text tiers: all fourteen adhikāras (madhyama, spaṣṭa, tripraśna, candra- and sūrya-grahaṇa, parilekha, graha-yuti, nakṣatra-graha-yuti, udayāsta, śṛṅgonnati, pāta, bhūgola, jyotiṣopaniṣad, māna), in the local edition, every number decoded from the verse words.</td></tr>
+    <tr><td><b>Āryabhaṭa</b>, Āryabhaṭīya (499 CE)</td><td>The Kerala tier's integer mean motions and day count from sunrise; the sine table; kuṭṭaka; the circumference "āsanna" (Gaṇitapāda 10).</td></tr>
+    <tr><td><b>Haridatta</b>, the Parahita system</td><td>The Śakābda-saṃskāra of the Kerala tier.</td></tr>
+    <tr><td><b>Brahmagupta</b>, Brāhmasphuṭasiddhānta (628 CE)</td><td>The bhāvanā, the quadrilateral, the algebra of zero (library functions).</td></tr>
+    <tr><td><b>Muñjāla</b>, Laghumānasa (932 CE)</td><td>The form of the Moon's second inequality (evection); its amplitude in our tiers is measured.</td></tr>
+    <tr><td><b>Bhāskara II</b>, Siddhānta-Śiromaṇi (1150 CE)</td><td>Cakravāla; the instantaneous motion (tātkālika-gati).</td></tr>
+    <tr><td><b>Mādhava</b> of Saṅgamagrāma and <b>Jyeṣṭhadeva</b>, Yuktibhāṣā (c. 1530)</td><td>The sine series that evaluates the dṛk series; the series for π and their end-corrections.</td></tr>
+    <tr><td><b>Parameśvara</b>, Dṛggaṇita (1431 CE) and Siddhāntadīpikā</td><td>The saṃskāra of the default tier from his recorded eclipses; his ayanāṃśa determination; his fractions in the Kerala tier.</td></tr>
+    <tr><td><b>Nīlakaṇṭha Somayājī</b>, Tantrasaṅgraha (1500 CE)</td><td>The placement of the five planets (2.68b–74); the linear ayanāṃśa rule; his recorded eclipses.</td></tr>
+    <tr><td><b>Parāśara</b>, Bṛhat-Parāśara-Horāśāstra</td><td>Vargas, daśās (Viṃśottarī, Kālacakra), upagrahas, Aṣṭakavarga, Ṣaḍbala, Ārūḍha, yogas — the two-witness canon of 3,943 verses.</td></tr>
+    <tr><td><b>Piṅgala</b>, Chandaḥśāstra; the <b>Śulbasūtras</b>; <b>Pāṇini</b> and <b>Patañjali</b> (Mahābhāṣya)</td><td>The library: meru-prastāra and mātrāmeru, the √2 of Baudhāyana, the complete Mahābhāṣya.</td></tr>
+  </tbody>
+</table>
+<p class="small">Modern sources used as stated in the text: the NASA-JPL DE440/DE440s ephemerides (initial states of the N-body, constants); the IAU 2006 precession and IAU 2000A/2006 nutation; the IERS Conventions 2010 and the IERS Earth-orientation and leap-second records; the Espenak–Meeus ΔT polynomials; Danjon's shadow; Astronomy Engine (Don Cross), VSOP87B and ELP/MPP02 (via astronomia) as referees only; the Swiss Ephemeris (Koch and Treindl) for cross-checks and for the structure of this document; L. Chiodo (2021) for the optimal Śrī Yantra.</p>
+
+<h2 id="sA-f">F. Glossary · <span class="sa">शब्द-कोश</span></h2>
+<div class="two small">
+<p><b>Ahargaṇa</b> — the count of civil days from an epoch.</p>
+<p><b>Ayana, ayanāṃśa</b> — the motion of the equinox; the arc between the equinox and the sidereal Meṣa 0°.</p>
+<p><b>Bhagaṇa</b> — the number of revolutions of a body in a yuga.</p>
+<p><b>Bhoga</b> — the portion of a nakṣatra, 800′.</p>
+<p><b>Bīja</b> — a small correction to a revolution number.</p>
+<p><b>Cara</b> — the ascensional difference; it lengthens or shortens the half-day.</p>
+<p><b>Dhruva</b> — the pole; also a mean place at an epoch.</p>
+<p><b>Dhruvaka</b> — the polar longitude of a junction star.</p>
+<p><b>Dṛk, dṛkkarma</b> — the seen; the correction that brings a place to the horizon where it is seen.</p>
+<p><b>Ghaṭī, nāḍī</b> — 24 minutes, a sixtieth of the day.</p>
+<p><b>Grāsa</b> — the eclipsed part of a disc.</p>
+<p><b>Kalā</b> — an arc-minute; one prāṇa of the star-wheel's turn.</p>
+<p><b>Kālāṃśa</b> — the time-degrees from the Sun below which a body is not seen.</p>
+<p><b>Karṇa</b> — the hypotenuse; the distance in the śīghra figure.</p>
+<p><b>Kendra</b> — the anomaly: ucca minus planet.</p>
+<p><b>Lambana, nati</b> — the parallax in longitude and in latitude.</p>
+<p><b>Madhyama</b> — the mean place.</p>
+<p><b>Manda, mandocca</b> — the slow equation (of the centre); its apsis.</p>
+<p><b>Pāta</b> — the node.</p>
+<p><b>Prāṇa (asu)</b> — 4 seconds, a 21,600th of the sidereal day.</p>
+<p><b>Saṃskāra</b> — a correction of the text's own numbers from observation.</p>
+<p><b>Śīghra, śīghrocca</b> — the fast equation (the synodic); its apex.</p>
+<p><b>Spaṣṭa (sphuṭa)</b> — the true place.</p>
+<p><b>Spanda</b> — the lattice unit: 328,050,000,000 to a turn.</p>
+<p><b>Vedha</b> — observation with an instrument.</p>
+<p><b>Vikṣepa</b> — latitude.</p>
+<p><b>Yogatārā</b> — the junction star of a nakṣatra.</p>
+<p><b>Yojana</b> — the text's unit of length.</p>
+</div>
+
+
+
+<h2 id="sA-g">G. Examples · <span class="sa">उदाहरण</span></h2>
+<p>As the Swiss documentation gives <span class="k">swetest</span> calls with their output, here are calls to our engines with the output they gave on 18 October 2026, for 17 October 2026 21:28 IST (JD 2461331.165278 UT) at Ujjayinī. Run from the repository root with Node.</p>
+<h4>G.1. The nine grahas on the dṛk tier: longitude, latitude, daily motion</h4>
+<pre>const M = require('./math-core.js');
+for (const r of M.tierGrahaRows(2461331.165278, 'drik')) console.log(r.key, r.longitude, r.latitudeDeg, r.speedDegDay);
+
+surya    180.0664  -0.0001   0.99229
+candra   259.0896  -3.5984  11.83173
+mangala  106.8641   1.3154   0.54454
+budha    204.2854  -3.1706   0.67552
+guru     118.1248   0.6440   0.15148
+shukra   190.2886  -7.3334  -0.52293      (vakrī)
+shani    346.0501  -2.7088  -0.07498      (vakrī)
+rahu     302.6009   0.0000  -0.05299
+ketu     122.6009   0.0000  -0.05299</pre>
+<h4>G.2. The bare paramparā — Parameśvara's saṃskāra without our measurement</h4>
+<pre>const SS = require('./ss-tier.js');
+SS.grahas(2461331.165278, { samskara: 'parameshvara', measured: false });
+
+surya 179.4689 · candra 259.7276 · mangala 105.3834 · shukra 165.7276 · rahu 305.3274</pre>
+<h4>G.3. The pañcāṅga</h4>
+<pre>M.panchangExtended(2461331.165278, 23.1765, 75.7885, 5.5, 'drik');
+
+vāra शनिवार · tithi शुक्ल सप्तमी · nakṣatra पू.आषाढ़ा 2 · yoga अतिगण्ड · karaṇa वणिज · māsa Āśvina
+saṃvatsara रौद्र · ṛtu शरद् · ayana दक्षिणायन · lagna वृषभ · Kali 5127 · Vikrama 2083 · Śaka 1948</pre>
+<h4>G.4. The eclipses of 2026 with their visibility at Ujjayinī</h4>
+<pre>const S = require('./siddhanta-tier.js');
+S.eclipses(2461041.5, 2461406.5, { latitude: 23.1765, longitude: 75.7885 });
+
+solar annular  2461089.00829  0.964  seen: false
+lunar total    2461102.98174  1.151  seen: true
+solar total    2461265.24024  1.040  seen: false
+lunar partial  2461280.67565  0.930  seen: false</pre>
+<h4>G.5. The ayanāṃśa of every tier</h4>
+<pre>for (const t of ['drik', 'ss+parameshvara', 'kerala', 'ss']) M.tierAyanamsha(2461331.165278, t);
+
+drik             24.233657  Citrā-pakṣa (Lahiri), true
+ss+parameshvara  24.233667  measured from the own series: its Citrā-pakṣa precession and nutation
+kerala           24.233666  measured from the own series: its Citrā-pakṣa precession and nutation
+ss               22.912566  SS 3.9-3.10</pre>
+<h4>G.6. The kalpa ledger</h4>
+<pre>const KM = require('./kala-mana.js');
+KM.kalpaChronology(5127);
+
+kalpa Śveta Vārāha · years gone 1,972,949,127 · manvantara Vaivasvata · mahāyuga 28 · Brahmā's year 51 · Brahmā's clock 10:57:38</pre>
+<h4>G.7. The text's four steps for Maṅgala</h4>
+<pre>const G = require('./ss-graha.js');
+G.truePlace(2461331.165278 - 588465.5 + 75.7885 / 360, 'mars');
+
+days 1872865.8758 · steps 77.9779 → 82.5564 → 66.5846 → 105.3834 · longitude 105.3834 · latitude 43.08′</pre>
+<h4>G.8. The Bhārat Sovereign Engine</h4>
+<pre>const BSE = require('~/Desktop/BHARAT-SOVEREIGN-ENGINE/src/index.cjs');
+BSE.computeSovereignChart({ year: 2026, month: 10, day: 17, hour: 21, minute: 28, second: 0,
+                            tzOffsetHours: 5.5, latDeg: 23.1765, lonDegEast: 75.7885 }).grahas.chandra;
+
+siderealLon 259.089576 · rashi Dhanu · nakshatra P.Āṣāḍhā, pāda 2 · retrograde false · D9 Kanyā</pre>
+
+<p style="margin-top:14pt; text-align:center;" class="dev">॥ इति भारत पञ्चाङ्ग-गणितस्य सामान्य-प्रलेखः समाप्तः ॥</p>

@@ -1,0 +1,4694 @@
+{
+  "title": "पातञ्जल-योगसूत्राणि (Pātañjala Yoga Sūtras)",
+  "author": "महर्षि पतञ्जलि (Maharshi Patañjali)",
+  "total_padas": 4,
+  "total_sutras": 195,
+  "padas": {
+    "1": {
+      "pada": 1,
+      "nameSa": "समाधिपादः",
+      "nameEn": "Samādhi Pāda (Absorption & Consciousness)",
+      "sutras_count": 51,
+      "sutras": [
+        {
+          "id": "1.1",
+          "num": 1,
+          "deva": "अथ योगानुशासनम्॥",
+          "translit": "atha yogānuśāsanam.",
+          "padaccheda": "अथ योग-अनुशासनम्",
+          "anvaya": [
+            {
+              "sa": "अथ",
+              "en": "now, auspicious commencement"
+            },
+            {
+              "sa": "योग-अनुशासनम्",
+              "en": "the authoritative instruction of Yoga"
+            }
+          ],
+          "translation": "Now begins the authoritative instruction on Yoga."
+        },
+        {
+          "id": "1.2",
+          "num": 2,
+          "deva": "योगश्चित्तवृत्तिनिरोधः॥",
+          "translit": "yogaś citta-vṛtti-nirodhaḥ.",
+          "padaccheda": "योगः चित्त-वृत्ति-निरोधः",
+          "anvaya": [
+            {
+              "sa": "योगः",
+              "en": "Yoga is"
+            },
+            {
+              "sa": "चित्त-वृत्ति",
+              "en": "of the modifications / fluctuations of the mind-field"
+            },
+            {
+              "sa": "निरोधः",
+              "en": "the restraint, stilling, cessation"
+            }
+          ],
+          "translation": "Yoga is the cessation of the fluctuations of the mind-stuff."
+        },
+        {
+          "id": "1.3",
+          "num": 3,
+          "deva": "तदा द्रष्टुः स्वरूपेऽवस्थानम्॥",
+          "translit": "tadā draṣṭuḥ svarūpe'vasthānam.",
+          "padaccheda": "तदा द्रष्टुः स्वरूपे अवस्थानम्",
+          "anvaya": [
+            {
+              "sa": "तदा",
+              "en": "then"
+            },
+            {
+              "sa": "द्रष्टुः",
+              "en": "of the Seer / pure consciousness"
+            },
+            {
+              "sa": "स्वरूपे",
+              "en": "in its own essential nature"
+            },
+            {
+              "sa": "अवस्थानम्",
+              "en": "abiding, resting"
+            }
+          ],
+          "translation": "Then the Seer abides in its own true, unperturbed nature."
+        },
+        {
+          "id": "1.4",
+          "num": 4,
+          "deva": "वृत्तिसारूप्यमितरत्र॥",
+          "translit": "vṛtti-sārūpyam itaratra.",
+          "padaccheda": "वृत्ति-सारूप्यम् इतरत्र",
+          "anvaya": [
+            {
+              "sa": "वृत्ति-सारूप्यम्",
+              "en": "identification with the mental modifications"
+            },
+            {
+              "sa": "इतरत्र",
+              "en": "at other times"
+            }
+          ],
+          "translation": "At other times, the Seer identifies with the fluctuations of the mind."
+        },
+        {
+          "id": "1.5",
+          "num": 5,
+          "deva": "वृत्तयः पञ्चतय्यः क्लिष्टाऽक्लिष्टाः॥",
+          "translit": "vṛttayaḥ pañcatayyaḥ kliṣṭākliṣṭāḥ.",
+          "padaccheda": "वृत्तयः पञ्चतय्यः क्लिष्टाः अक्लिष्टाः",
+          "anvaya": [
+            {
+              "sa": "वृत्तयः",
+              "en": "the modifications"
+            },
+            {
+              "sa": "पञ्चतय्यः",
+              "en": "are fivefold"
+            },
+            {
+              "sa": "क्लिष्टाः",
+              "en": "afflicted / painful"
+            },
+            {
+              "sa": "अक्लिष्टाः",
+              "en": "unafflicted / non-painful"
+            }
+          ],
+          "translation": "The modifications of the mind are fivefold; they are either afflicted or unafflicted."
+        },
+        {
+          "id": "1.6",
+          "num": 6,
+          "deva": "प्रमाणविपर्ययविकल्पनिद्रास्मृतयः॥",
+          "translit": "pramāṇa-viparyaya-vikalpa-nidrā-smṛtayaḥ.",
+          "padaccheda": "प्रमाण-विपर्यय-विकल्प-निद्रा-स्मृतयः",
+          "anvaya": [
+            {
+              "sa": "प्रमाण",
+              "en": "right knowledge"
+            },
+            {
+              "sa": "विपर्यय",
+              "en": "misconception / error"
+            },
+            {
+              "sa": "विकल्प",
+              "en": "imagination / conceptual delusion"
+            },
+            {
+              "sa": "निद्रा",
+              "en": "deep sleep"
+            },
+            {
+              "sa": "स्मृतयः",
+              "en": "memory"
+            }
+          ],
+          "translation": "These five modifications are: valid cognition, misconception, conceptualization/imagination, deep sleep, and memory."
+        },
+        {
+          "id": "1.7",
+          "num": 7,
+          "deva": "प्रत्यक्षानुमानागमाः प्रमाणानि॥",
+          "translit": "pratyakṣānumānāgamāḥ pramāṇāni.",
+          "padaccheda": "प्रत्यक्ष-अनुमान-आगमाः प्रमाणानि",
+          "anvaya": [
+            {
+              "sa": "प्रत्यक्ष",
+              "en": "direct perception"
+            },
+            {
+              "sa": "अनुमान",
+              "en": "inference"
+            },
+            {
+              "sa": "आगमाः",
+              "en": "authoritative testimony / scriptural evidence"
+            },
+            {
+              "sa": "प्रमाणानि",
+              "en": "are the sources of valid cognition"
+            }
+          ],
+          "translation": "Direct sensory perception, logical inference, and authoritative testimony constitute valid cognition."
+        },
+        {
+          "id": "1.8",
+          "num": 8,
+          "deva": "विपर्ययो मिथ्याज्ञानमतद्रूपप्रतिष्ठम्॥",
+          "translit": "viparyayo mithyā-jñānam atad-rūpa-pratiṣṭham.",
+          "padaccheda": "विपर्ययः मिथ्या-ज्ञानम् अ-तत्-रूप-प्रतिष्ठम्",
+          "anvaya": [
+            {
+              "sa": "विपर्ययः",
+              "en": "misconception is"
+            },
+            {
+              "sa": "मिथ्या-ज्ञानम्",
+              "en": "illusory / false knowledge"
+            },
+            {
+              "sa": "अ-तत्-रूप-प्रतिष्ठम्",
+              "en": "not established in the real form of the object"
+            }
+          ],
+          "translation": "Misconception is false knowledge founded on a form that does not correspond to reality."
+        },
+        {
+          "id": "1.9",
+          "num": 9,
+          "deva": "शब्दज्ञानानुपाती वस्तुशून्यो विकल्पः॥",
+          "translit": "śabda-jñānānupātī vastu-śūnyo vikalpaḥ.",
+          "padaccheda": "शब्द-ज्ञान-अनुपाती वस्तु-शून्यः विकल्पः",
+          "anvaya": [
+            {
+              "sa": "शब्द-ज्ञान-अनुपाती",
+              "en": "following upon verbal cognition"
+            },
+            {
+              "sa": "वस्तु-शून्यः",
+              "en": "devoid of objective reality"
+            },
+            {
+              "sa": "विकल्पः",
+              "en": "conceptualization / verbal delusion"
+            }
+          ],
+          "translation": "Conceptualization is a mental construct evoked by words, devoid of any objective substance."
+        },
+        {
+          "id": "1.10",
+          "num": 10,
+          "deva": "अभावप्रत्ययालम्बना तमोवृत्तिर्निद्रा॥",
+          "translit": "abhāva-pratyayālambanā tamo-vṛttir nidrā.",
+          "padaccheda": "अभाव-प्रत्यय-आलम्बना तमः-वृत्तिः निद्रा",
+          "anvaya": [
+            {
+              "sa": "अभाव-प्रत्यय-आलम्बना",
+              "en": "supported by the cognition of negation / absence"
+            },
+            {
+              "sa": "तमः-वृत्तिः",
+              "en": "modification resting on inertia/tamas"
+            },
+            {
+              "sa": "निद्रा",
+              "en": "is deep sleep"
+            }
+          ],
+          "translation": "Deep sleep is a mental modification sustained by the apprehension of the absence of waking contents, dominated by tamas."
+        },
+        {
+          "id": "1.11",
+          "num": 11,
+          "deva": "अनुभूतविषयासंप्रमोषः स्मृतिः॥",
+          "translit": "anubhūta-viṣayāsaṃpramoṣaḥ smṛtiḥ.",
+          "padaccheda": "अनुभूत-विषय-अ-सं Ego-प्रमोषः स्मृतिः",
+          "anvaya": [
+            {
+              "sa": "अनुभूत-विषय",
+              "en": "experienced objects"
+            },
+            {
+              "sa": "अ-सं Ego-प्रमोषः",
+              "en": "not slipping away / non-theft"
+            },
+            {
+              "sa": "स्मृतिः",
+              "en": "is memory"
+            }
+          ],
+          "translation": "Memory is the retention of previously experienced objects without allowing them to slip away."
+        },
+        {
+          "id": "1.12",
+          "num": 12,
+          "deva": "अभ्यासवैराग्याभ्यां तन्निरोधः॥",
+          "translit": "abhyāsa-vairāgyābhyāṃ tan-nirodhaḥ.",
+          "padaccheda": "अभ्यास-वैराग्याभ्याम् तत्-निरोधः",
+          "anvaya": [
+            {
+              "sa": "अभ्यास-वैराग्याभ्याम्",
+              "en": "by sustained practice and non-attachment"
+            },
+            {
+              "sa": "तत्-निरोधः",
+              "en": "the stilling of those mental modifications is achieved"
+            }
+          ],
+          "translation": "Their restraint and cessation are accomplished through sustained practice (abhyāsa) and dispassion/non-attachment (vairāgya)."
+        },
+        {
+          "id": "1.13",
+          "num": 13,
+          "deva": "तत्र स्थितौ यत्नोऽभ्यासः॥",
+          "translit": "tatra sthitau yatno'bhyāsaḥ.",
+          "padaccheda": "तत्र स्थितौ यत्नः अभ्यासः",
+          "anvaya": [
+            {
+              "sa": "तत्र",
+              "en": "therein"
+            },
+            {
+              "sa": "स्थितौ",
+              "en": "for stillness / steadiness in the state"
+            },
+            {
+              "sa": "यत्नः",
+              "en": "continuous effort"
+            },
+            {
+              "sa": "अभ्यासः",
+              "en": "is practice"
+            }
+          ],
+          "translation": "Practice is the deliberate, continuous effort toward securing unwavering stillness of the mind."
+        },
+        {
+          "id": "1.14",
+          "num": 14,
+          "deva": "स तु दीर्घकालनैरन्तर्यसत्कारासेवितो दृढभूमिः॥",
+          "translit": "sa tu dīrgha-kāla-nairantarya-satkārāsevito dṛḍha-bhūmiḥ.",
+          "padaccheda": "सः तु दीर्घ-काल-नैरन्तर्य-सत्कार-आसेवितः दृढ-भूमिः",
+          "anvaya": [
+            {
+              "sa": "दीर्घ-काल",
+              "en": "for a prolonged duration"
+            },
+            {
+              "sa": "नैरन्तर्य",
+              "en": "without interruption"
+            },
+            {
+              "sa": "सत्कार",
+              "en": "with devotion and reverence"
+            },
+            {
+              "sa": "आसेवितः",
+              "en": "faithfully cultivated"
+            },
+            {
+              "sa": "दृढ-भूमिः",
+              "en": "becomes firmly grounded"
+            }
+          ],
+          "translation": "Practice becomes firmly grounded when cultivated with unwavering devotion, uninterrupted continuity, and earnest reverence over a prolonged period."
+        },
+        {
+          "id": "1.15",
+          "num": 15,
+          "deva": "दृष्टानुश्रविकविषयवितृष्णस्य वशीकारसंज्ञा वैराग्यम्॥",
+          "translit": "dṛṣṭānuśravika-viṣaya-vitṛṣṇasya vaśīkāra-saṃjñā vairāgyam.",
+          "padaccheda": "दृष्ट-आनुश्रविक-विषय-वितृष्णस्य वशीकार-संज्ञा वैराग्यम्",
+          "anvaya": [
+            {
+              "sa": "दृष्ट-आनुश्रविक",
+              "en": "seen (empirical) and heard (scriptural/celestial)"
+            },
+            {
+              "sa": "विषय-वितृष्णस्य",
+              "en": "of one who is free from thirst for objects"
+            },
+            {
+              "sa": "वशीकार-संज्ञा",
+              "en": "the state of conscious mastery"
+            },
+            {
+              "sa": "वैराग्यम्",
+              "en": "is dispassion"
+            }
+          ],
+          "translation": "Dispassion (vairāgya) is the consciousness of absolute mastery in one who has quenched all thirst for both perceptible empirical objects and scripturally promised rewards."
+        },
+        {
+          "id": "1.16",
+          "num": 16,
+          "deva": "तत्परं पुरुषख्यातेर्गुणवैतृष्ण्यम्॥",
+          "translit": "tat paraṃ puruṣa-khyāter guṇa-vaitṛṣṇyam.",
+          "padaccheda": "तत् परम् पुरुष-ख्यातेः गुण-वैतृष्ण्यम्",
+          "anvaya": [
+            {
+              "sa": "तत् परम्",
+              "en": "that supreme dispassion is"
+            },
+            {
+              "sa": "पुरुष-ख्यातेः",
+              "en": "from the realization of the Purusha / Pure Consciousness"
+            },
+            {
+              "sa": "गुण-वैतृष्ण्यम्",
+              "en": "freedom from thirst for the three gunas themselves"
+            }
+          ],
+          "translation": "Supreme dispassion (para-vairāgya) arises from direct realization of the Puruṣa, wherein even the desire for the primordial Guṇas of Nature dissolves completely."
+        },
+        {
+          "id": "1.17",
+          "num": 17,
+          "deva": "वितर्कविचारानन्दास्मितारूपानुगमात्संप्रज्ञातः॥",
+          "translit": "vitarka-vicārānandāsmitā-rūpānugamāt saṃprajñātaḥ.",
+          "padaccheda": "वितर्क-विचार-आनन्द-अस्मिता-रूप-अनुगमात् संप्रज्ञातः",
+          "anvaya": [
+            {
+              "sa": "वितर्क",
+              "en": "gross analytical reflection"
+            },
+            {
+              "sa": "विचार",
+              "en": "subtle inquiry"
+            },
+            {
+              "sa": "आनन्द",
+              "en": "bliss / joy"
+            },
+            {
+              "sa": "अस्मिता",
+              "en": "pure I-am-ness"
+            },
+            {
+              "sa": "रूप-अनुगमात्",
+              "en": "accompanied by these successive forms"
+            },
+            {
+              "sa": "संप्रज्ञातः",
+              "en": "is cognitive absorption (Samprajñāta Samādhi)"
+            }
+          ],
+          "translation": "Cognitive Samādhi (samprajñāta) is attained through four successive stages of absorption: gross analytical inquiry (vitarka), subtle reflection (vicāra), ecstacy/bliss (ānanda), and pure I-am-ness (asmitā)."
+        },
+        {
+          "id": "1.18",
+          "num": 18,
+          "deva": "विरामप्रत्ययाभ्यासपूर्वः संस्कारशेषोऽन्यः॥",
+          "translit": "virāma-pratyayābhyāsa-pūrvaḥ saṃskāra-śeṣo'nyaḥ.",
+          "padaccheda": "विराम-प्रत्यय-अभ्यास-पूर्वः संस्कार-शेषः अन्यः",
+          "anvaya": [
+            {
+              "sa": "विराम-प्रत्यय",
+              "en": "the mental cause of cessation"
+            },
+            {
+              "sa": "अभ्यास-पूर्वः",
+              "en": "preceded by the repeated practice of"
+            },
+            {
+              "sa": "संस्कार-शेषः",
+              "en": "in which only latent impressions remain"
+            },
+            {
+              "sa": "अन्यः",
+              "en": "is the other (Asamprajñāta Samādhi)"
+            }
+          ],
+          "translation": "The other Samādhi (asamprajñāta) is preceded by the practice of complete cessation of mental content, wherein only latent impressions (saṃskāras) remain."
+        },
+        {
+          "id": "1.19",
+          "num": 19,
+          "deva": "भवप्रत्ययो विदेहप्रकृतिलयानाम्॥",
+          "translit": "bhava-pratyayo videha-prakṛti-layānām.",
+          "padaccheda": "भव-प्रत्ययः विदेह-प्रकृति-लयानाम्",
+          "anvaya": [
+            {
+              "sa": "भव-प्रत्ययः",
+              "en": "caused by birth/nature"
+            },
+            {
+              "sa": "विदेह",
+              "en": "of the bodiless spirits"
+            },
+            {
+              "sa": "प्रकृति-लयानाम्",
+              "en": "and those merged into primordial matter"
+            }
+          ],
+          "translation": "For bodiless beings and those merged into primordial Nature, absorption is caused by empirical existence alone."
+        },
+        {
+          "id": "1.20",
+          "num": 20,
+          "deva": "श्रद्धावीर्यस्मृतिसमाधिप्रज्ञापूर्वक इतरेषाम्॥",
+          "translit": "śraddhā-vīrya-smṛti-samādhi-prajñā-pūrvaka itareṣām.",
+          "padaccheda": "श्रद्धा-वीर्य-स्मृति-समाधि-प्रज्ञा-पूर्वकः इतरेषाम्",
+          "anvaya": [
+            {
+              "sa": "श्रद्धा",
+              "en": "faith/conviction"
+            },
+            {
+              "sa": "वीर्य",
+              "en": "dynamic energy/vitality"
+            },
+            {
+              "sa": "स्मृति",
+              "en": "mindfulness/memory"
+            },
+            {
+              "sa": "समाधि",
+              "en": "absorption"
+            },
+            {
+              "sa": "प्रज्ञा-पूर्वकः",
+              "en": "accompanied by discriminative wisdom"
+            },
+            {
+              "sa": "इतरेषाम्",
+              "en": "for others"
+            }
+          ],
+          "translation": "For other practitioners, it is preceded by faith (śraddhā), dynamic energy (vīrya), mindful retentive memory (smṛti), deep absorption (samādhi), and discriminative wisdom (prajñā)."
+        },
+        {
+          "id": "1.21",
+          "num": 21,
+          "deva": "तीव्रसंवेगानामासन्नः॥",
+          "translit": "tīvra-saṃvegānām āsannaḥ.",
+          "padaccheda": "तीव्र-संवेगानाम् आसन्नः",
+          "anvaya": [
+            {
+              "sa": "तीव्र-संवेगानाम्",
+              "en": "for those of intense spiritual momentum and urgency"
+            },
+            {
+              "sa": "आसन्नः",
+              "en": "it is near / immediately at hand"
+            }
+          ],
+          "translation": "Samādhi is nearest to those of intense spiritual momentum and vehement dedication."
+        },
+        {
+          "id": "1.22",
+          "num": 22,
+          "deva": "मृदुमध्याधिमात्रत्वात्ततोऽपि विशेषः॥",
+          "translit": "mṛdu-madhyādhimātratvāt tato'pi viśeṣaḥ.",
+          "padaccheda": "मृदु-मध्य-अधिमात्रत्वात् ततः अपि विशेषः",
+          "anvaya": [
+            {
+              "sa": "मृदु",
+              "en": "mild"
+            },
+            {
+              "sa": "मध्य",
+              "en": "moderate"
+            },
+            {
+              "sa": "अधिमात्रत्वात्",
+              "en": "and intense/ardent"
+            },
+            {
+              "sa": "ततः अपि",
+              "en": "even therein"
+            },
+            {
+              "sa": "विशेषः",
+              "en": "there is further differentiation"
+            }
+          ],
+          "translation": "A further distinction exists according to whether the practice is mild, moderate, or intensely ardent."
+        },
+        {
+          "id": "1.23",
+          "num": 23,
+          "deva": "ईश्वरप्रणिधानाद्वा॥",
+          "translit": "īśvara-praṇidhānād vā.",
+          "padaccheda": "ईश्वर-प्रणिधानात् वा",
+          "anvaya": [
+            {
+              "sa": "ईश्वर-प्रणिधानात्",
+              "en": "through devotion and total surrender to Ishvara"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            }
+          ],
+          "translation": "Or Samādhi is attained through profound devotion and total surrender to Īśvara (the Supreme Lord)."
+        },
+        {
+          "id": "1.24",
+          "num": 24,
+          "deva": "क्लेशकर्मविपाकाशयैरपरामृष्टः पुरुषविशेष ईश्वरः॥",
+          "translit": "kleśa-karma-vipākāśayair aparāmṛṣṭaḥ puruṣa-viśeṣa īśvaraḥ.",
+          "padaccheda": "क्लेश-कर्म-विपाक-आशयैः अपरामृष्टः पुरुष-विशेषः ईश्वरः",
+          "anvaya": [
+            {
+              "sa": "क्लेश",
+              "en": "afflictions"
+            },
+            {
+              "sa": "कर्म",
+              "en": "actions"
+            },
+            {
+              "sa": "विपाक",
+              "en": "fruitions/results"
+            },
+            {
+              "sa": "आशयैः",
+              "en": "latent store of karma"
+            },
+            {
+              "sa": "अपरामृष्टः",
+              "en": "untouched / unstained"
+            },
+            {
+              "sa": "पुरुष-विशेषः",
+              "en": "a distinct / singular Consciousness"
+            },
+            {
+              "sa": "ईश्वरः",
+              "en": "is Ishvara"
+            }
+          ],
+          "translation": "Īśvara is a singular, distinct Consciousness (Puruṣa-viśeṣa), perpetually untouched by afflictions, karmic actions, their fruitions, or latent impressions."
+        },
+        {
+          "id": "1.25",
+          "num": 25,
+          "deva": "तत्र निरतिशयं सर्वज्ञबीजम्॥",
+          "translit": "tatra niratiśayaṃ sarvajña-bījam.",
+          "padaccheda": "तत्र निरतिशयम् सर्वज्ञ-बीजम्",
+          "anvaya": [
+            {
+              "sa": "तत्र",
+              "en": "in Him"
+            },
+            {
+              "sa": "निरतिशयम्",
+              "en": "unexcelled, infinite, supreme"
+            },
+            {
+              "sa": "सर्वज्ञ-बीजम्",
+              "en": "the seed of omniscience"
+            }
+          ],
+          "translation": "In Him, the seed of omniscience reaches its ultimate, unsurpassable infinity."
+        },
+        {
+          "id": "1.26",
+          "num": 26,
+          "deva": "पूर्वेषामपि गुरुः कालेनानवच्छेदात्॥",
+          "translit": "pūrveṣām api guruḥ kālenānavacchedāt.",
+          "padaccheda": "पूर्वेषाम् अपि गुरुः कालेन अनवच्छेदात्",
+          "anvaya": [
+            {
+              "sa": "पूर्वेषाम् अपि",
+              "en": "even of the ancient ancients"
+            },
+            {
+              "sa": "गुरुः",
+              "en": "the preceptor / Master"
+            },
+            {
+              "sa": "कालेन",
+              "en": "by time"
+            },
+            {
+              "sa": "अनवच्छेदात्",
+              "en": "due to not being conditioned/limited"
+            }
+          ],
+          "translation": "Being unconditioned and uncircumscribed by Time, He is the Teacher even of the most ancient masters."
+        },
+        {
+          "id": "1.27",
+          "num": 27,
+          "deva": "तस्य वाचकः प्रणवः॥",
+          "translit": "tasya vācakaḥ praṇavaḥ.",
+          "padaccheda": "तस्य वाचकः प्रणवः",
+          "anvaya": [
+            {
+              "sa": "तस्य",
+              "en": "of Him"
+            },
+            {
+              "sa": "वाचकः",
+              "en": "the designator / sacred sound-symbol"
+            },
+            {
+              "sa": "प्रणवः",
+              "en": "is the sacred syllable OM (Pranava)"
+            }
+          ],
+          "translation": "His designating sacred sound is the primordial syllable OM (Praṇava)."
+        },
+        {
+          "id": "1.28",
+          "num": 28,
+          "deva": "तज्जपस्तदर्थभावनम्॥",
+          "translit": "taj-japas tad-artha-bhāvanam.",
+          "padaccheda": "तत्-जपः तत्-अर्थ-भावनम्",
+          "anvaya": [
+            {
+              "sa": "तत्-जपः",
+              "en": "its recitation / repetition"
+            },
+            {
+              "sa": "तत्-अर्थ-भावनम्",
+              "en": "the deep meditative absorption in its meaning"
+            }
+          ],
+          "translation": "Its rhythmic recitation and profound contemplation on its divine meaning must be cultivated."
+        },
+        {
+          "id": "1.29",
+          "num": 29,
+          "deva": "ततः प्रत्यक्चेतनाधिगमोऽप्यन्तरायाभावश्च॥",
+          "translit": "tataḥ pratyak-cetanādhigamo'py antarāyābhāvaś ca.",
+          "padaccheda": "ततः प्रत्यक्-चेतना-अधिगमः अपि अन्तराय-अभावः च",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "from that"
+            },
+            {
+              "sa": "प्रत्यक्-चेतना-अधिगमः",
+              "en": "the attainment of inner introspective consciousness"
+            },
+            {
+              "sa": "अपि",
+              "en": "and also"
+            },
+            {
+              "sa": "अन्तराय-अभावः",
+              "en": "the disappearance of all obstacles"
+            }
+          ],
+          "translation": "From that practice, inward-directed consciousness is awakened, and all spiritual obstacles are annihilated."
+        },
+        {
+          "id": "1.30",
+          "num": 30,
+          "deva": "व्याधिस्त्यानसंशयप्रमादालस्याविरतिभ्रान्तिदर्शनालब्धभूमिकत्वानवस्थितत्वानि चित्तविक्षेपास्तेऽन्तरायाः॥",
+          "translit": "vyādhi-styāna-saṃśaya-pramādālasyāvirati-bhrāntidarśanālabdhabhūmikatvānavasthitatvāni citta-vikṣepās te'ntarāyāḥ.",
+          "padaccheda": "व्याधि-स्त्यान-संशय-प्रमाद-आलस्य-अविरति-भ्रान्तिदर्शन-अलब्धभूमिकत्व-अनवस्थितत्वानि चित्त-विक्षेपाः ते अन्तरायाः",
+          "anvaya": [
+            {
+              "sa": "व्याधि",
+              "en": "illness"
+            },
+            {
+              "sa": "स्त्यान",
+              "en": "mental inertia / apathy"
+            },
+            {
+              "sa": "संशय",
+              "en": "doubt"
+            },
+            {
+              "sa": "प्रमाद",
+              "en": "carelessness"
+            },
+            {
+              "sa": "आलस्य",
+              "en": "laziness"
+            },
+            {
+              "sa": "अविरति",
+              "en": "craving / sensuality"
+            },
+            {
+              "sa": "भ्रान्तिदर्शन",
+              "en": "delusion / false perception"
+            },
+            {
+              "sa": "अलब्धभूमिकत्व",
+              "en": "failure to attain a ground"
+            },
+            {
+              "sa": "अनवस्थितत्वानि",
+              "en": "instability in maintaining it"
+            },
+            {
+              "sa": "चित्त-विक्षेपाः",
+              "en": "these mental distractions"
+            },
+            {
+              "sa": "ते अन्तरायाः",
+              "en": "are the obstacles"
+            }
+          ],
+          "translation": "The obstacles that scatter the mind are: disease, dullness, doubt, heedlessness, indolence, worldly craving, erroneous vision, failure to attain a spiritual ground, and instability in retaining it."
+        },
+        {
+          "id": "1.31",
+          "num": 31,
+          "deva": "दुःखदौर्मनस्याङ्गमेजयत्वश्वासप्रश्वासा विक्षेपसहभुवः॥",
+          "translit": "duḥkha-daurmanasyāṅgam-ejayatva-śvāsapraśvāsā vikṣepa-sahabhuvaḥ.",
+          "padaccheda": "दुःख-दौर्मनस्य-अङ्गमेजयत्व-श्वासप्रश्वासाः विक्षेप-सहभुवः",
+          "anvaya": [
+            {
+              "sa": "दुःख",
+              "en": "pain / suffering"
+            },
+            {
+              "sa": "दौर्मनस्य",
+              "en": "dejection / despair"
+            },
+            {
+              "sa": "अङ्गमेजयत्व",
+              "en": "trembling of the limbs"
+            },
+            {
+              "sa": "श्वासप्रश्वासाः",
+              "en": "irregular inhalation and exhalation"
+            },
+            {
+              "sa": "विक्षेप-सहभुवः",
+              "en": "are the companions of mental distraction"
+            }
+          ],
+          "translation": "Pain, mental depression, unsteadiness of the body, and irregular inhalation/exhalation accompany these mental distractions."
+        },
+        {
+          "id": "1.32",
+          "num": 32,
+          "deva": "तत्प्रतिषेधार्थमेकतत्त्वाभ्यासः॥",
+          "translit": "tat-pratiṣedhārtham eka-tattvābhyāsaḥ.",
+          "padaccheda": "तत्-प्रतिषेध-अर्थम् एक-तत्त्व-अभ्यासः",
+          "anvaya": [
+            {
+              "sa": "तत्-प्रतिषेध-अर्थम्",
+              "en": "for preventing and warding off these distractions"
+            },
+            {
+              "sa": "एक-तत्त्व-अभ्यासः",
+              "en": "the practice of focusing on a single principle / reality"
+            }
+          ],
+          "translation": "To overcome and eradicate these obstacles, the practice of focusing on a single truth or principle should be pursued."
+        },
+        {
+          "id": "1.33",
+          "num": 33,
+          "deva": "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम्॥",
+          "translit": "maitrī-karuṇā-muditopekṣāṇāṃ sukha-duḥkha-puṇyāpuṇya-viṣayāṇāṃ bhāvanātaś citta-prasādanam.",
+          "padaccheda": "मैत्री-करुणा-मुदिता-उपेक्षाणाम् सुख-दुःख-पुण्य-अपुण्य-विषयाणाम् भावनातः चित्त-प्रसादनम्",
+          "anvaya": [
+            {
+              "sa": "मैत्री",
+              "en": "friendliness toward the happy"
+            },
+            {
+              "sa": "करुणा",
+              "en": "compassion toward the suffering"
+            },
+            {
+              "sa": "मुदिता",
+              "en": "gladness toward the virtuous"
+            },
+            {
+              "sa": "उपेक्षाणाम्",
+              "en": "equanimity toward the non-virtuous"
+            },
+            {
+              "sa": "चित्त-प्रसादनम्",
+              "en": "the mind attains supreme serenity and clarity"
+            }
+          ],
+          "translation": "The mind becomes clarified and serene by cultivating friendliness toward the joyful, compassion for the sorrowful, delight in the virtuous, and neutral equanimity toward the unvirtuous."
+        },
+        {
+          "id": "1.34",
+          "num": 34,
+          "deva": "प्रच्छर्दनविधारणाभ्यां वा प्राणस्य॥",
+          "translit": "pracchardana-vidhāraṇābhyāṃ vā prāṇasya.",
+          "padaccheda": "प्रच्छर्दन-विधारणाभ्याम् वा प्राणस्य",
+          "anvaya": [
+            {
+              "sa": "प्रच्छर्दन-विधारणाभ्याम्",
+              "en": "by controlled expulsion and retention"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            },
+            {
+              "sa": "प्राणस्य",
+              "en": "of the breath / vital life force"
+            }
+          ],
+          "translation": "Or serenity is attained by the controlled expulsion and calm retention of the breath (prāṇa)."
+        },
+        {
+          "id": "1.35",
+          "num": 35,
+          "deva": "विषयवती वा प्रवृत्तिरुत्पन्ना मनसः स्थितिनिबन्धनी॥",
+          "translit": "viṣayavatī vā pravṛttir utpannā manasaḥ sthiti-nibandhanī.",
+          "padaccheda": "विषयवती वा प्रवृत्तिः उत्पन्ना मनसः स्थिति-निबन्धनी",
+          "anvaya": [
+            {
+              "sa": "विषयवती",
+              "en": "higher sensory perception"
+            },
+            {
+              "sa": "उत्पन्ना",
+              "en": "arising"
+            },
+            {
+              "sa": "मनसः",
+              "en": "of the mind"
+            },
+            {
+              "sa": "स्थिति-निबन्धनी",
+              "en": "binds and stabilizes the mind in steadiness"
+            }
+          ],
+          "translation": "Or steadiness of mind is anchored when higher, supersensuous perception arises."
+        },
+        {
+          "id": "1.36",
+          "num": 36,
+          "deva": "विशोका वा ज्योतिष्मती॥",
+          "translit": "viśokā vā jyotiṣmatī.",
+          "padaccheda": "विशोका वा ज्योतिष्मती",
+          "anvaya": [
+            {
+              "sa": "विशोका",
+              "en": "sorrowless, beyond grief"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            },
+            {
+              "sa": "ज्योतिष्मती",
+              "en": "the effulgent, radiant inner light"
+            }
+          ],
+          "translation": "Or by contemplating the inner, sorrowless, radiant light of consciousness."
+        },
+        {
+          "id": "1.37",
+          "num": 37,
+          "deva": "वीतरागविषयं वा चित्तम्॥",
+          "translit": "vīta-rāga-viṣayaṃ vā cittam.",
+          "padaccheda": "वीत-राग-विषयम् वा चित्तम्",
+          "anvaya": [
+            {
+              "sa": "वीत-राग-विषयम्",
+              "en": "having as its object one free from desire"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            },
+            {
+              "sa": "चित्तम्",
+              "en": "the mind takes on that dispassionate quality"
+            }
+          ],
+          "translation": "Or by meditating on a mind that has transcended all worldly attachment."
+        },
+        {
+          "id": "1.38",
+          "num": 38,
+          "deva": "स्वप्ननिद्राज्ञानालम्बनं वा॥",
+          "translit": "svapna-nidrā-jñānālambanaṃ vā.",
+          "padaccheda": "स्वप्न-निद्रा-ज्ञान-आलम्बनम् वा",
+          "anvaya": [
+            {
+              "sa": "स्वप्न-निद्रा-ज्ञान-आलम्बनम्",
+              "en": "resting on knowledge gained in dreams or deep sleep"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            }
+          ],
+          "translation": "Or by meditating on the wisdom and insights revealed in dream states or deep restful sleep."
+        },
+        {
+          "id": "1.39",
+          "num": 39,
+          "deva": "यथाभिमतध्यानाद्वा॥",
+          "translit": "yathābhimata-dhyānād vā.",
+          "padaccheda": "यथा-अभिमत-ध्यानात् वा",
+          "anvaya": [
+            {
+              "sa": "यथा-अभिमत-ध्यानात्",
+              "en": "by meditating on whatever is agreeable and elevating"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            }
+          ],
+          "translation": "Or by meditating on whatever sacred object or form resonates most harmoniously with one's aspiration."
+        },
+        {
+          "id": "1.40",
+          "num": 40,
+          "deva": "परमाणुपरममहत्त्वान्तोऽस्य वशीकारः॥",
+          "translit": "paramāṇu-parama-mahattvānto'sya vaśīkāraḥ.",
+          "padaccheda": "परमाणु-परम-महत्त्व-अन्तः अस्य वशीकारः",
+          "anvaya": [
+            {
+              "sa": "परमाणु",
+              "en": "from the subtlest subatomic particle"
+            },
+            {
+              "sa": "परम-महत्त्व-अन्तः",
+              "en": "up to the greatest cosmological infinity"
+            },
+            {
+              "sa": "अस्य वशीकारः",
+              "en": "the mind gains absolute mastery over all magnitudes"
+            }
+          ],
+          "translation": "The mind's mastery then extends unobstructed from the subtlest subatomic quantum particle (paramāṇu) to the infinite cosmic totality (parama-mahattva)."
+        },
+        {
+          "id": "1.41",
+          "num": 41,
+          "deva": "क्षीणवृत्तेरभिजातस्येव मणेर्ग्रहीतृग्रहणग्राह्येषु तत्स्थतदञ्जनता समापत्तिः॥",
+          "translit": "kṣīṇa-vṛtter abhijātasyeva maṇer grahītṛ-grahaṇa-grāhyeṣu tatstha-tadañjanatā samāpattiḥ.",
+          "padaccheda": "क्षीण-वृत्तेः अभिजातस्य इव मणेः ग्रहीतृ-ग्रहण-ग्राह्येषु तत्स्थ-तदञ्जनता समापत्तिः",
+          "anvaya": [
+            {
+              "sa": "क्षीण-वृत्तेः",
+              "en": "of one whose fluctuations have subsided"
+            },
+            {
+              "sa": "अभिजातस्य मणेः इव",
+              "en": "like a transparent flawless crystal"
+            },
+            {
+              "sa": "ग्रहीतृ-ग्रहण-ग्राह्येषु",
+              "en": "in the knower, the knowing, and the known"
+            },
+            {
+              "sa": "तत्स्थ-तदञ्जनता",
+              "en": "taking on the coloring of whatever it rests upon"
+            },
+            {
+              "sa": "समापत्तिः",
+              "en": "is cognitive absorption (samāpatti)"
+            }
+          ],
+          "translation": "When fluctuations are stilled, the mind becomes like a flawless transparent crystal: it assumes the identical resonance of whatever it rests upon—whether the perceiver (grahītṛ), the instrument of perception (grahaṇa), or the perceived object (grāhya). This is cognitive absorption (samāpatti)."
+        },
+        {
+          "id": "1.42",
+          "num": 42,
+          "deva": "तत्र शब्दार्थज्ञानविकल्पैः संकीर्णा सवितर्का समापत्तिः॥",
+          "translit": "tatra śabdārtha-jñāna-vikalpaiḥ saṃkīrṇā savitarkā samāpattiḥ.",
+          "padaccheda": "तत्र शब्द-अर्थ-ज्ञान-विकल्पैः संकीर्णा सवितर्का समापत्तिः",
+          "anvaya": [
+            {
+              "sa": "शब्द-अर्थ-ज्ञान-विकल्पैः",
+              "en": "with conceptual distinctions of word, meaning, and idea"
+            },
+            {
+              "sa": "संकीर्णा",
+              "en": "commingled"
+            },
+            {
+              "sa": "सवितर्का समापत्तिः",
+              "en": "is savitarka absorption"
+            }
+          ],
+          "translation": "Therein, absorption commingled with conceptual distinctions of word (śabda), object (artha), and idea (jñāna) is called Savitarkā Samāpatti."
+        },
+        {
+          "id": "1.43",
+          "num": 43,
+          "deva": "स्मृतिपरिशुद्धौ स्वरूपशून्येवार्थमात्रनिर्भासा निर्वितर्का॥",
+          "translit": "smṛti-pariśuddhau svarūpa-śūnyevārtha-mātra-nirbhāsā nirvitarkā.",
+          "padaccheda": "स्मृति-परिशुद्धौ स्वरूप-शून्या इव अर्थ-मात्र-निर्भासा निर्वितर्का",
+          "anvaya": [
+            {
+              "sa": "स्मृति-परिशुद्धौ",
+              "en": "upon the purification of memory"
+            },
+            {
+              "sa": "स्वरूप-शून्या इव",
+              "en": "as if devoid of its own form"
+            },
+            {
+              "sa": "अर्थ-मात्र-निर्भासा",
+              "en": "illuminating only the object in its stark reality"
+            },
+            {
+              "sa": "निर्वितर्का",
+              "en": "is nirvitarka absorption"
+            }
+          ],
+          "translation": "When memory is purified of conceptual habit and the mind shines as if devoid of its own identity, illuminating only the bare essence of the object, that is Nirvitarkā Samāpatti."
+        },
+        {
+          "id": "1.44",
+          "num": 44,
+          "deva": "एतयैव सविचारा निर्विचारा च सूक्ष्मविषया व्याख्याता॥",
+          "translit": "etayaiva savicārā nirvicārā ca sūkṣma-viṣayā vyākhyātā.",
+          "padaccheda": "एतया एव सविचारा निर्विचारा च सूक्ष्म-विषया व्याख्याता",
+          "anvaya": [
+            {
+              "sa": "एतया एव",
+              "en": "by this very explanation"
+            },
+            {
+              "sa": "सविचारा",
+              "en": "reflective (savicārā)"
+            },
+            {
+              "sa": "निर्विचारा च",
+              "en": "and non-reflective (nirvicārā)"
+            },
+            {
+              "sa": "सूक्ष्म-विषया",
+              "en": "operating on subtle elemental/quantum realms"
+            },
+            {
+              "sa": "व्याख्याता",
+              "en": "are explained"
+            }
+          ],
+          "translation": "By this very explanation, reflective (savicārā) and supra-reflective (nirvicārā) absorptions operating upon subtle quantum realms are also defined."
+        },
+        {
+          "id": "1.45",
+          "num": 45,
+          "deva": "सूक्ष्मविषयत्वं चालिङ्गपर्यवसानम्॥",
+          "translit": "sūkṣma-viṣayatvaṃ cāliṅga-paryavasānam.",
+          "padaccheda": "सूक्ष्म-विषयत्वम् च अलिङ्ग-पर्यवसानम्",
+          "anvaya": [
+            {
+              "sa": "सूक्ष्म-विषयत्वम्",
+              "en": "the subtleness of objects"
+            },
+            {
+              "sa": "अलिङ्ग-पर्यवसानम्",
+              "en": "terminates only in the unmanifest primordial Nature (Alinga/Prakriti)"
+            }
+          ],
+          "translation": "The subtlety of objects extends all the way to the unmanifest ground of primordial Nature (aliṅga-prakṛti)."
+        },
+        {
+          "id": "1.46",
+          "num": 46,
+          "deva": "ता एव सबीजः समाधिः॥",
+          "translit": "tā eva sabījaḥ samādhiḥ.",
+          "padaccheda": "ताः एव सबीजः समाधिः",
+          "anvaya": [
+            {
+              "sa": "ताः एव",
+              "en": "these absorptions alone"
+            },
+            {
+              "sa": "सबीजः समाधिः",
+              "en": "constitute Samādhi with seed (Sabīja Samādhi)"
+            }
+          ],
+          "translation": "These absorptions alone constitute Samādhi with seed (sabīja-samādhi), for latent seeds of future becoming still persist."
+        },
+        {
+          "id": "1.47",
+          "num": 47,
+          "deva": "निर्विचारवैशारद्येऽध्यात्मप्रसादः॥",
+          "translit": "nirvicāra-vaiśāradye'dhyātma-prasādaḥ.",
+          "padaccheda": "निर्विचार-वैशारद्ये अध्यात्म-प्रसादः",
+          "anvaya": [
+            {
+              "sa": "निर्विचार-वैशारद्ये",
+              "en": "upon attaining supreme clarity in nirvicāra"
+            },
+            {
+              "sa": "अध्यात्म-प्रसादः",
+              "en": "there dawns the unclouded purity of the spiritual Self"
+            }
+          ],
+          "translation": "Upon attaining supreme, effortless lucidity in Nirvicārā absorption, the immaculate radiance of the inner Self dawns."
+        },
+        {
+          "id": "1.48",
+          "num": 48,
+          "deva": "ऋतम्भरा तत्र प्रज्ञा॥",
+          "translit": "ṛtambharā tatra prajñā.",
+          "padaccheda": "ऋतम्भरा तत्र प्रज्ञा",
+          "anvaya": [
+            {
+              "sa": "ऋतम्भरा",
+              "en": "truth-bearing, cosmic-order-bearing"
+            },
+            {
+              "sa": "तत्र",
+              "en": "therein"
+            },
+            {
+              "sa": "प्रज्ञा",
+              "en": "is the intuitive consciousness"
+            }
+          ],
+          "translation": "Therein dawns the truth-bearing intuitive wisdom (Ṛtambharā Prajñā)."
+        },
+        {
+          "id": "1.49",
+          "num": 49,
+          "deva": "श्रुतानुमानप्रज्ञाभ्यामन्यविषया विशेषार्थत्वात्॥",
+          "translit": "śrutānumāna-prajñābhyām anya-viṣayā viśeṣārthatvāt.",
+          "padaccheda": "श्रुत-अनुमान-प्रज्ञाभ्याम् अन्य-विषया विशेष-अर्थत्वात्",
+          "anvaya": [
+            {
+              "sa": "श्रुत-अनुमान-प्रज्ञाभ्याम्",
+              "en": "than the wisdom from scriptures and inference"
+            },
+            {
+              "sa": "अन्य-विषया",
+              "en": "has a distinct domain"
+            },
+            {
+              "sa": "विशेष-अर्थत्वात्",
+              "en": "because it grasps the specific individual essence of reality"
+            }
+          ],
+          "translation": "This intuitive wisdom has a completely different scope than knowledge derived from testimony or inference, for it grasps the unique, concrete essence of reality directly."
+        },
+        {
+          "id": "1.50",
+          "num": 50,
+          "deva": "तज्जः संस्कारोऽन्यसंस्कारप्रतिबन्धी॥",
+          "translit": "taj-jaḥ saṃskāro'nya-saṃskāra-pratibandhī.",
+          "padaccheda": "तत्-जः संस्कारः अन्य-संस्कार-प्रतिबन्धी",
+          "anvaya": [
+            {
+              "sa": "तत्-जः",
+              "en": "born of that truth-bearing wisdom"
+            },
+            {
+              "sa": "संस्कारः",
+              "en": "the latent impression"
+            },
+            {
+              "sa": "अन्य-संस्कार-प्रतिबन्धी",
+              "en": "overrides, neutralizes and blocks all other latent impressions"
+            }
+          ],
+          "translation": "The latent impression (saṃskāra) generated by this truth-bearing wisdom neutralizes and supersedes all other conditioning impressions."
+        },
+        {
+          "id": "1.51",
+          "num": 51,
+          "deva": "तस्यापि निरोधे सर्वनिरोधान्निर्बीजः समाधिः॥",
+          "translit": "tasyāpi nirodhe sarva-nirodhān nirbījaḥ samādhiḥ.",
+          "padaccheda": "तस्य अपि निरोधे सर्व-निरोधात् निर्बीजः समाधिः",
+          "anvaya": [
+            {
+              "sa": "तस्य अपि निरोधे",
+              "en": "upon the cessation even of that impression"
+            },
+            {
+              "sa": "सर्व-निरोधात्",
+              "en": "through the cessation of all fluctuations"
+            },
+            {
+              "sa": "निर्बीजः समाधिः",
+              "en": "seedless Samadhi (Nirbīja) is realized"
+            }
+          ],
+          "translation": "When even this impression of truth-bearing wisdom is stilled through the cessation of all mental activity, seedless absorption (Nirbīja Samādhi) is realized."
+        }
+      ]
+    },
+    "2": {
+      "pada": 2,
+      "nameSa": "साधनपादः",
+      "nameEn": "Sādhana Pāda (Practice & Discipline)",
+      "sutras_count": 55,
+      "sutras": [
+        {
+          "id": "2.1",
+          "num": 1,
+          "deva": "तपःस्वाध्यायेश्वरप्रणिधानानि क्रियायोगः॥",
+          "translit": "tapaḥ-svādhyāyeśvara-praṇidhānāni kriyā-yogaḥ.",
+          "padaccheda": "तपः-स्वाध्याय-ईश्वरप्रणिधानानि क्रिया-योगः",
+          "anvaya": [
+            {
+              "sa": "तपः",
+              "en": "ascetic discipline / austerity"
+            },
+            {
+              "sa": "स्वाध्याय",
+              "en": "self-study and sacred chanting"
+            },
+            {
+              "sa": "ईश्वर-प्रणिधानानि",
+              "en": "and surrender to Ishvara"
+            },
+            {
+              "sa": "क्रिया-योगः",
+              "en": "constitute the Yoga of action (Kriyā-Yoga)"
+            }
+          ],
+          "translation": "Austerity, sacred self-study, and devotion to Īśvara constitute the Yoga of action (Kriyā-Yoga)."
+        },
+        {
+          "id": "2.2",
+          "num": 2,
+          "deva": "समाधिभावनार्थः क्लेशतनूकरणार्थश्च॥",
+          "translit": "samādhi-bhāvanārthaḥ kleśa-tanū-karaṇārthaś ca.",
+          "padaccheda": "समाधि-भावन-अर्थः क्लेश-तनूकरण-अर्थः च",
+          "anvaya": [
+            {
+              "sa": "समाधि-भावन-अर्थः",
+              "en": "for cultivating absorption (samādhi)"
+            },
+            {
+              "sa": "क्लेश-तनूकरण-अर्थः च",
+              "en": "and for attenuating the afflictions (kleśas)"
+            }
+          ],
+          "translation": "Kriyā-Yoga is practiced for cultivating absorption and for attenuating the afflictions."
+        },
+        {
+          "id": "2.3",
+          "num": 3,
+          "deva": "अविद्यास्मितारागद्वेषाभिनिवेशाः क्लेशाः॥",
+          "translit": "avidyāsmitā-rāga-dveṣābhiniveśāḥ kleśāḥ.",
+          "padaccheda": "अविद्या-अस्मिता-राग-द्वेष-अभिनिवेशाः क्लेशाः",
+          "anvaya": [
+            {
+              "sa": "अविद्या",
+              "en": "ignorance / primal delusion"
+            },
+            {
+              "sa": "अस्मिता",
+              "en": "egoism / false identity"
+            },
+            {
+              "sa": "राग",
+              "en": "attachment"
+            },
+            {
+              "sa": "द्वेष",
+              "en": "aversion"
+            },
+            {
+              "sa": "अभिनिवेशाः",
+              "en": "clinging to life / fear of extinction"
+            },
+            {
+              "sa": "क्लेशाः",
+              "en": "are the five afflictions"
+            }
+          ],
+          "translation": "The five afflictions (kleśas) are: ignorance, egoism, attachment, aversion, and the instinctive clinging to life."
+        },
+        {
+          "id": "2.4",
+          "num": 4,
+          "deva": "अविद्या क्षेत्रमुत्तरेषां प्रसुप्ततनुविच्छिन्नोदाराणाम्॥",
+          "translit": "avidyā kṣetram uttareṣāṃ prasupta-tanu-vicchinnodārāṇām.",
+          "padaccheda": "अविद्या क्षेत्रम् उत्तरेषाम् प्रसुप्त-तनु-विच्छिन्न-उदाराणाम्",
+          "anvaya": [
+            {
+              "sa": "अविद्या",
+              "en": "ignorance is"
+            },
+            {
+              "sa": "क्षेत्रम्",
+              "en": "the breeding ground"
+            },
+            {
+              "sa": "उत्तरेषाम्",
+              "en": "for the subsequent afflictions"
+            },
+            {
+              "sa": "प्रसुप्त",
+              "en": "dormant"
+            },
+            {
+              "sa": "तनु",
+              "en": "attenuated"
+            },
+            {
+              "sa": "विच्छिन्न",
+              "en": "intercepted/alternating"
+            },
+            {
+              "sa": "उदाराणाम्",
+              "en": "or fully active"
+            }
+          ],
+          "translation": "Ignorance (avidyā) is the fertile soil for the other afflictions, whether they are dormant, attenuated, intercepted, or fully active."
+        },
+        {
+          "id": "2.5",
+          "num": 5,
+          "deva": "अनित्याशुचिदुःखानात्मसु नित्यशुचिसुखात्मख्यातिरविद्या॥",
+          "translit": "anityāśuci-duḥkhānātmasu nitya-śuci-sukhātma-khyātir avidyā.",
+          "padaccheda": "अनित्य-अशुचि-दुःख-अनात्मसु नित्य-शुचि-सुख-आत्म-ख्यातिः अविद्या",
+          "anvaya": [
+            {
+              "sa": "अनित्य-अशुचि-दुःख-अनात्मसु",
+              "en": "in the impermanent, impure, painful, and non-self"
+            },
+            {
+              "sa": "नित्य-शुचि-सुख-आत्म-ख्यातिः",
+              "en": "mistaking them for permanent, pure, pleasant, and the Self"
+            },
+            {
+              "sa": "अविद्या",
+              "en": "is ignorance"
+            }
+          ],
+          "translation": "Ignorance is mistaking the impermanent for the eternal, the impure for the pure, the painful for the joyful, and the non-Self for the true Self."
+        },
+        {
+          "id": "2.6",
+          "num": 6,
+          "deva": "दृग्दर्शनशक्त्योरेकात्मतेवास्मिता॥",
+          "translit": "dṛg-darśana-śaktyor ekātmatevāsmitā.",
+          "padaccheda": "दृक्-दर्शन-शक्त्योः एकात्मता इव अस्मिता",
+          "anvaya": [
+            {
+              "sa": "दृक्-दर्शन-शक्त्योः",
+              "en": "of the power of Consciousness and the instrument of seeing"
+            },
+            {
+              "sa": "एकात्मता इव",
+              "en": "the apparent identity / fusion"
+            },
+            {
+              "sa": "अस्मिता",
+              "en": "is egoism (asmitā)"
+            }
+          ],
+          "translation": "Egoism is the false identification of the power of pure consciousness (the Seer) with the instrument of seeing (the mind and intellect)."
+        },
+        {
+          "id": "2.7",
+          "num": 7,
+          "deva": "सुखानुशयी रागः॥",
+          "translit": "sukhānuśayī rāgaḥ.",
+          "padaccheda": "सुख-अनुशयी रागः",
+          "anvaya": [
+            {
+              "sa": "सुख-अनुशयी",
+              "en": "trailing upon pleasure"
+            },
+            {
+              "sa": "रागः",
+              "en": "is attachment (rāga)"
+            }
+          ],
+          "translation": "Attachment is the residual craving that clings to past experiences of pleasure."
+        },
+        {
+          "id": "2.8",
+          "num": 8,
+          "deva": "दुःखानुशयी द्वेषः॥",
+          "translit": "duḥkhānuśayī dveṣaḥ.",
+          "padaccheda": "दुःख-अनुशयी द्वेषः",
+          "anvaya": [
+            {
+              "sa": "दुःख-अनुशयी",
+              "en": "trailing upon pain"
+            },
+            {
+              "sa": "द्वेषः",
+              "en": "is aversion (dveṣa)"
+            }
+          ],
+          "translation": "Aversion is the repulsive reaction that clings to past experiences of pain."
+        },
+        {
+          "id": "2.9",
+          "num": 9,
+          "deva": "स्वरसवाही विदुषोऽपि तथारूढोऽभिनिवेशः॥",
+          "translit": "sva-rasa-vāhī viduṣo'pi tathā-rūḍho'bhiniveśaḥ.",
+          "padaccheda": "स्व-रस-वाही विदुषः अपि तथा-रूढः अभिनिवेशः",
+          "anvaya": [
+            {
+              "sa": "स्व-रस-वाही",
+              "en": "flowing by its own inherent momentum"
+            },
+            {
+              "sa": "विदुषः अपि",
+              "en": "even in the wise/learned"
+            },
+            {
+              "sa": "तथा-रूढः",
+              "en": "equally rooted"
+            },
+            {
+              "sa": "अभिनिवेशः",
+              "en": "is the clinging to existence / fear of death"
+            }
+          ],
+          "translation": "The instinctive clinging to bodily existence, sustained by its own momentum, is deeply rooted even in the learned and wise."
+        },
+        {
+          "id": "2.10",
+          "num": 10,
+          "deva": "ते प्रतिप्रसवहेयाः सूक्ष्माः॥",
+          "translit": "te pratiprasava-heyāḥ sūkṣmāḥ.",
+          "padaccheda": "ते प्रतिप्रसव-हेयाः सूक्ष्माः",
+          "anvaya": [
+            {
+              "sa": "ते सूक्ष्माः",
+              "en": "those subtle afflictions"
+            },
+            {
+              "sa": "प्रतिप्रसव-हेयाः",
+              "en": "are to be dissolved by re-merging into their cause (pratiprasava)"
+            }
+          ],
+          "translation": "These afflictions, when subtle, are to be eliminated by resolving them back into their primal causal source."
+        },
+        {
+          "id": "2.11",
+          "num": 11,
+          "deva": "ध्यानहेयास्तद्वृत्तयः॥",
+          "translit": "dhyāna-heyās tad-vṛttayaḥ.",
+          "padaccheda": "ध्यान-हेयाः तत्-वृत्तयः",
+          "anvaya": [
+            {
+              "sa": "ध्यान-हेयाः",
+              "en": "are to be abandoned through meditation"
+            },
+            {
+              "sa": "तत्-वृत्तयः",
+              "en": "their active fluctuations"
+            }
+          ],
+          "translation": "Their active manifestations are to be overcome and stilled through meditation."
+        },
+        {
+          "id": "2.12",
+          "num": 12,
+          "deva": "क्लेशमूलः कर्माशयो दृष्टादृष्टजन्मवेदनीयः॥",
+          "translit": "kleśa-mūlaḥ karmāśayo dṛṣṭādṛṣṭa-janma-vedanīyaḥ.",
+          "padaccheda": "क्लेश-मूलः कर्म-आशयः दृष्ट-अदृष्ट-जन्म-वेदनीयः",
+          "anvaya": [
+            {
+              "sa": "क्लेश-मूलः",
+              "en": "rooted in afflictions"
+            },
+            {
+              "sa": "कर्म-आशयः",
+              "en": "the reservoir of karma"
+            },
+            {
+              "sa": "दृष्ट-अदृष्ट-जन्म-वेदनीयः",
+              "en": "to be experienced in present or future births"
+            }
+          ],
+          "translation": "The karmic reservoir, rooted in afflictions, produces experiences to be felt in both visible (present) and invisible (future) lifetimes."
+        },
+        {
+          "id": "2.13",
+          "num": 13,
+          "deva": "सति मूले तद्विपाको जात्यायुर्भोगाः॥",
+          "translit": "sati mūle tad-vipāko jāty-āyur-bhogāḥ.",
+          "padaccheda": "सति मूले तत्-विपाकः जाति-आयुः-भोगाः",
+          "anvaya": [
+            {
+              "sa": "सति मूले",
+              "en": "so long as the root persists"
+            },
+            {
+              "sa": "तत्-विपाकः",
+              "en": "its fruition manifests as"
+            },
+            {
+              "sa": "जाति",
+              "en": "birth/species"
+            },
+            {
+              "sa": "आयुः",
+              "en": "lifespan"
+            },
+            {
+              "sa": "भोगाः",
+              "en": "and experiential enjoyment/suffering"
+            }
+          ],
+          "translation": "So long as the root of afflictions remains, karma bears fruit in three forms: species of birth (jāti), length of lifespan (āyus), and experiential quality of life (bhoga)."
+        },
+        {
+          "id": "2.14",
+          "num": 14,
+          "deva": "ते ह्लादपरितापफलाः पुण्यापुण्यहेतुत्वात्॥",
+          "translit": "te hlāda-paritāpa-phalāḥ puṇyāpuṇya-hetutvāt.",
+          "padaccheda": "ते ह्लाद-परिताप-फलाः पुण्य-अपुण्य-हेतुत्वात्",
+          "anvaya": [
+            {
+              "sa": "ते",
+              "en": "they (birth, span, experience)"
+            },
+            {
+              "sa": "ह्लाद-परिताप-फलाः",
+              "en": "have joy or anguish as their fruits"
+            },
+            {
+              "sa": "पुण्य-अपुण्य-हेतुत्वात्",
+              "en": "depending on whether caused by virtue or vice"
+            }
+          ],
+          "translation": "These fruits result in joy or sorrow according to whether their cause was meritorious or unmeritorious action."
+        },
+        {
+          "id": "2.15",
+          "num": 15,
+          "deva": "परिणामतापसंस्कारदुःखैर्गुणवृत्तिविरोधाच्च दुःखमेव सर्वं विवेकिनः॥",
+          "translit": "pariṇāma-tāpa-saṃskāra-duḥkhair guṇa-vṛtti-virodhāc ca duḥkham eva sarvaṃ vivekinaḥ.",
+          "padaccheda": "परिणाम-ताप-संस्कार-दुःखैः गुण-वृत्ति-विरोधात् च दुःखम् एव सर्वम् विवेकिनः",
+          "anvaya": [
+            {
+              "sa": "परिणाम-ताप-संस्कार-दुःखैः",
+              "en": "due to the sorrows of change, longing, and conditioning"
+            },
+            {
+              "sa": "गुण-वृत्ति-विरोधात् च",
+              "en": "and the conflict of the gunas' movements"
+            },
+            {
+              "sa": "दुःखम् एव सर्वम्",
+              "en": "everything is suffering indeed"
+            },
+            {
+              "sa": "विवेकिनः",
+              "en": "to the person of clear discrimination"
+            }
+          ],
+          "translation": "To the person of refined discrimination, all worldly experience is suffering, owing to the inevitable pain of change (pariṇāma), anxiety/longing (tāpa), latent subconscious conditioning (saṃskāra), and the perpetual contradiction of the movements of the Guṇas."
+        },
+        {
+          "id": "2.16",
+          "num": 16,
+          "deva": "हेयं दुःखमनागतम्॥",
+          "translit": "heyaṃ duḥkham anāgatam.",
+          "padaccheda": "हेयम् दुःखम् अनागतम्",
+          "anvaya": [
+            {
+              "sa": "हेयम्",
+              "en": "is to be avoided / averted"
+            },
+            {
+              "sa": "दुःखम् अनागतम्",
+              "en": "future suffering that has not yet arrived"
+            }
+          ],
+          "translation": "Future suffering, which has not yet manifested, is that which can and must be avoided."
+        },
+        {
+          "id": "2.17",
+          "num": 17,
+          "deva": "द्रष्टृदृश्ययोः संयोगो हेयहेतुः॥",
+          "translit": "draṣṭṛ-dṛśyayoḥ saṃyogo heya-hetuḥ.",
+          "padaccheda": "द्रष्टृ-दृश्ययोः संयोगः हेय-हेतुः",
+          "anvaya": [
+            {
+              "sa": "द्रष्टृ-दृश्ययोः",
+              "en": "of the Seer and the seen"
+            },
+            {
+              "sa": "संयोगः",
+              "en": "the false conjunction / entanglement"
+            },
+            {
+              "sa": "हेय-हेतुः",
+              "en": "is the cause of what is to be avoided"
+            }
+          ],
+          "translation": "The cause of that avoidable suffering is the false entanglement and identification between the Seer (pure awareness) and the Seen (objective phenomena)."
+        },
+        {
+          "id": "2.18",
+          "num": 18,
+          "deva": "प्रकाशक्रियास्थितिशीलं भूतेन्द्रियात्मकं भोगापवर्गार्थं दृश्यम्॥",
+          "translit": "prakāśa-kriyā-sthiti-śīlaṃ bhūtendriyātmakaṃ bhogāpavargārthaṃ dṛśyam.",
+          "padaccheda": "प्रकाश-क्रिया-स्थिति-शीलम् भूत-इन्द्रिय-आत्मकम् भोग-अपवर्ग-अर्थम् दृश्यम्",
+          "anvaya": [
+            {
+              "sa": "प्रकाश-क्रिया-स्थिति-शीलम्",
+              "en": "having the nature of illumination (sattva), activity (rajas), and inertia (tamas)"
+            },
+            {
+              "sa": "भूत-इन्द्रिय-आत्मकम्",
+              "en": "composed of elements and sense organs"
+            },
+            {
+              "sa": "भोग-अपवर्ग-अर्थम्",
+              "en": "existing for the purpose of experience and liberation"
+            },
+            {
+              "sa": "दृश्यम्",
+              "en": "is the Seen"
+            }
+          ],
+          "translation": "The Seen consists of the elements and sense organs, is characterized by illumination, activity, and inertia (the three Guṇas), and exists solely to provide experiential enjoyment and ultimate liberation to consciousness."
+        },
+        {
+          "id": "2.19",
+          "num": 19,
+          "deva": "विशेषाविशेषलिङ्गमात्रालिङ्गानि गुणपर्वाणि॥",
+          "translit": "viśeṣāviśeṣa-liṅgamātrāliṅgāni guṇa-parvāṇi.",
+          "padaccheda": "विशेष-अविशेष-लिङ्गमात्र-अलिङ्गानि गुण-पर्वाणि",
+          "anvaya": [
+            {
+              "sa": "विशेष",
+              "en": "particularized / gross elements"
+            },
+            {
+              "sa": "अविशेष",
+              "en": "unparticularized / subtle tanmātras"
+            },
+            {
+              "sa": "लिङ्गमात्र",
+              "en": "marked / cosmic intellect (Mahat)"
+            },
+            {
+              "sa": "अलिङ्गानि",
+              "en": "unmarked / unmanifest ground (Prakṛti)"
+            },
+            {
+              "sa": "गुण-पर्वाणि",
+              "en": "are the stages of the Guṇas"
+            }
+          ],
+          "translation": "The stages of the Guṇas are the differentiated/gross, the undifferentiated/subtle, the phenomenal mark (cosmic intellect), and the signless unmanifest ground."
+        },
+        {
+          "id": "2.20",
+          "num": 20,
+          "deva": "द्रष्टा दृशिमात्रः शुद्धोऽपि प्रत्ययानुपश्यः॥",
+          "translit": "draṣṭā dṛśi-mātraḥ śuddho'pi pratyayānupaśyaḥ.",
+          "padaccheda": "द्रष्टा दृशि-मात्रः शुद्धः अपि प्रत्यय-अनुपश्यः",
+          "anvaya": [
+            {
+              "sa": "द्रष्टा",
+              "en": "the Seer"
+            },
+            {
+              "sa": "दृशि-मात्रः",
+              "en": "is pure seeing / awareness alone"
+            },
+            {
+              "sa": "शुद्धः अपि",
+              "en": "though immaculate and unconditioned"
+            },
+            {
+              "sa": "प्रत्यय-अनुपश्यः",
+              "en": "perceives through the lens of mental representations"
+            }
+          ],
+          "translation": "The Seer is pure awareness alone; although immaculate and free from change, it appears to perceive through the medium of the mind's reflections."
+        },
+        {
+          "id": "2.21",
+          "num": 21,
+          "deva": "तदर्थ एव दृश्यस्यात्मा॥",
+          "translit": "tad-artha eva dṛśyasyātmā.",
+          "padaccheda": "तत्-अर्थः एव दृश्यस्य आत्मा",
+          "anvaya": [
+            {
+              "sa": "तत्-अर्थः एव",
+              "en": "for its sake alone"
+            },
+            {
+              "sa": "दृश्यस्य आत्मा",
+              "en": "the essence of the Seen exists"
+            }
+          ],
+          "translation": "The very essence of the Seen exists solely for the sake of the Seer."
+        },
+        {
+          "id": "2.22",
+          "num": 22,
+          "deva": "कृतार्थं प्रति नष्टमप्यनष्टं तदन्यसाधारणत्वात्॥",
+          "translit": "kṛtārthaṃ prati naṣṭam apy anaṣṭaṃ tad-anya-sādhāraṇatvāt.",
+          "padaccheda": "कृत-अर्थम् प्रति नष्टम् अपि अ-नष्टम् तत्-अन्य-साधारणत्वात्",
+          "anvaya": [
+            {
+              "sa": "कृत-अर्थम् प्रति",
+              "en": "toward one who has achieved the goal"
+            },
+            {
+              "sa": "नष्टम् अपि",
+              "en": "although ceased/destroyed"
+            },
+            {
+              "sa": "अ-नष्टम्",
+              "en": "it is not destroyed"
+            },
+            {
+              "sa": "तत्-अन्य-साधारणत्वात्",
+              "en": "due to being common to all other beings"
+            }
+          ],
+          "translation": "Although the objective universe ceases to exist for one who has attained liberation, it remains undestroyed for others, being common to all conscious beings."
+        },
+        {
+          "id": "2.23",
+          "num": 23,
+          "deva": "स्वस्वामिशक्त्योः स्वरूपोपलब्धिहेतुः संयोगः॥",
+          "translit": "sva-svāmi-śaktyoḥ svarūpopalabdhi-hetuḥ saṃyogaḥ.",
+          "padaccheda": "स्व-स्वामि-शक्त्योः स्वरूप-उपलब्धि-हेतुः संयोगः",
+          "anvaya": [
+            {
+              "sa": "स्व-स्वामि-शक्त्योः",
+              "en": "of the powers of the owned (matter) and the owner (spirit)"
+            },
+            {
+              "sa": "स्वरूप-उपलब्धि-हेतुः",
+              "en": "the cause of realizing their respective natures"
+            },
+            {
+              "sa": "संयोगः",
+              "en": "is conjunction"
+            }
+          ],
+          "translation": "Conjunction (saṃyoga) is the condition that enables the manifestation and realization of the inherent natures of both the Seen (the objective power) and the Seer (the conscious owner)."
+        },
+        {
+          "id": "2.24",
+          "num": 24,
+          "deva": "तस्य हेतुरविद्या॥",
+          "translit": "tasya hetur avidyā.",
+          "padaccheda": "तस्य हेतुः अविद्या",
+          "anvaya": [
+            {
+              "sa": "तस्य हेतुः",
+              "en": "the root cause of that conjunction"
+            },
+            {
+              "sa": "अविद्या",
+              "en": "is ignorance"
+            }
+          ],
+          "translation": "The cause of this false conjunction is primal ignorance (avidyā)."
+        },
+        {
+          "id": "2.25",
+          "num": 25,
+          "deva": "तदभावात्संयोगाभावो हानं तद्दृशेः कैवल्यम्॥",
+          "translit": "tad-abhāvāt saṃyogābhāvo hānaṃ tad dṛśeḥ kaivalyam.",
+          "padaccheda": "तत्-अभावात् संयोग-अभावः हानम् तत् दृशेः कैवल्यम्",
+          "anvaya": [
+            {
+              "sa": "तत्-अभावात्",
+              "en": "by the absence of that ignorance"
+            },
+            {
+              "sa": "संयोग-अभावः",
+              "en": "the conjunction ceases"
+            },
+            {
+              "sa": "हानम्",
+              "en": "this is the Great Release (Hāna)"
+            },
+            {
+              "sa": "तत् दृशेः कैवल्यम्",
+              "en": "which is the absolute freedom (Kaivalya) of the Seer"
+            }
+          ],
+          "translation": "With the eradication of ignorance, the false conjunction dissolves; this cessation is the Great Release (hāna), the absolute freedom (kaivalya) of the Seer."
+        },
+        {
+          "id": "2.26",
+          "num": 26,
+          "deva": "विवेकख्यातिरविप्लवा हानोपायः॥",
+          "translit": "viveka-khyātir aviplavā hānopāyaḥ.",
+          "padaccheda": "विवेक-ख्यातिः अ-विप्लवा हान-उपायः",
+          "anvaya": [
+            {
+              "sa": "विवेक-ख्यातिः",
+              "en": "discriminative discernment between spirit and matter"
+            },
+            {
+              "sa": "अ-विप्लवा",
+              "en": "unwavering, undisturbed"
+            },
+            {
+              "sa": "हान-उपायः",
+              "en": "is the means of release"
+            }
+          ],
+          "translation": "Unwavering, continuous discriminative discernment (viveka-khyāti) between Consciousness and Nature is the direct means of release."
+        },
+        {
+          "id": "2.27",
+          "num": 27,
+          "deva": "तस्य सप्तधा प्रान्तभूमिः प्रज्ञा॥",
+          "translit": "tasya saptadhā prānta-bhūmiḥ prajñā.",
+          "padaccheda": "तस्य सप्तधा प्रान्त-भूमिः प्रज्ञा",
+          "anvaya": [
+            {
+              "sa": "तस्य",
+              "en": "for that practitioner"
+            },
+            {
+              "sa": "सप्तधा",
+              "en": "sevenfold"
+            },
+            {
+              "sa": "प्रान्त-भूमिः",
+              "en": "culminating stages of realization"
+            },
+            {
+              "sa": "प्रज्ञा",
+              "en": "wisdom"
+            }
+          ],
+          "translation": "The intuitive wisdom of such a practitioner matures through seven culminating stages of realization."
+        },
+        {
+          "id": "2.28",
+          "num": 28,
+          "deva": "योगाङ्गानुष्ठानादशुद्धिक्षये ज्ञानदीप्तिरा विवेकख्यातेः॥",
+          "translit": "yogāṅgānuṣṭhānād aśuddhi-kṣaye jñāna-dīptir ā viveka-khyāteḥ.",
+          "padaccheda": "योग-अङ्ग-अनुष्ठानात् अशुद्धि-क्षये ज्ञान-दीप्तिः आ विवेक-ख्यातेः",
+          "anvaya": [
+            {
+              "sa": "योग-अङ्ग-अनुष्ठानात्",
+              "en": "through dedicated practice of the limbs of yoga"
+            },
+            {
+              "sa": "अशुद्धि-क्षये",
+              "en": "upon the destruction of impurities"
+            },
+            {
+              "sa": "ज्ञान-दीप्तिः",
+              "en": "the radiance of wisdom increases"
+            },
+            {
+              "sa": "आ विवेक-ख्यातेः",
+              "en": "up to unwavering discriminative discernment"
+            }
+          ],
+          "translation": "Through dedicated practice of the limbs of Yoga, as impurities are eradicated, the effulgence of spiritual wisdom shines forth up to illuminative discriminative discernment."
+        },
+        {
+          "id": "2.29",
+          "num": 29,
+          "deva": "यमनियमासनप्राणायामप्रत्याहारधारणाध्यानसमाधयोऽष्टावङ्गानि॥",
+          "translit": "yama-niyamāsana-prāṇāyāma-pratyāhāra-dhāraṇā-dhyāna-samādhayo'ṣṭāv aṅgāni.",
+          "padaccheda": "यम-नियम-आसन-प्राणायाम-प्रत्याहार-धारणा-ध्यान-समाधयः अष्टौ अङ्गानि",
+          "anvaya": [
+            {
+              "sa": "यम",
+              "en": "restraints / ethics"
+            },
+            {
+              "sa": "नियम",
+              "en": "observances"
+            },
+            {
+              "sa": "आसन",
+              "en": "posture"
+            },
+            {
+              "sa": "प्राणायाम",
+              "en": "breath regulation"
+            },
+            {
+              "sa": "प्रत्याहार",
+              "en": "sensory withdrawal"
+            },
+            {
+              "sa": "धारणा",
+              "en": "concentration"
+            },
+            {
+              "sa": "ध्यान",
+              "en": "meditation"
+            },
+            {
+              "sa": "समाधयः",
+              "en": "and absorption"
+            },
+            {
+              "sa": "अष्टौ अङ्गानि",
+              "en": "are the eight limbs"
+            }
+          ],
+          "translation": "The eight limbs of Yoga are: ethical restraints (yama), inward observances (niyama), steady posture (āsana), breath mastery (prāṇāyāma), sensory withdrawal (pratyāhāra), fixed concentration (dhāraṇā), unbroken meditation (dhyāna), and transcendental absorption (samādhi)."
+        },
+        {
+          "id": "2.30",
+          "num": 30,
+          "deva": "अहिंसासत्यास्तेयब्रह्मचर्यापरिग्रहा यमाः॥",
+          "translit": "ahiṃsā-satyāsteya-brahmacaryāparigrahā yamāḥ.",
+          "padaccheda": "अहिंसा-सत्य-अस्तेय-ब्रह्मचर्य-अपरिग्रहाः यमाः",
+          "anvaya": [
+            {
+              "sa": "अहिंसा",
+              "en": "non-violence"
+            },
+            {
+              "sa": "सत्य",
+              "en": "truthfulness"
+            },
+            {
+              "sa": "अस्तेय",
+              "en": "non-stealing"
+            },
+            {
+              "sa": "ब्रह्मचर्य",
+              "en": "continence / conservation of vital energy"
+            },
+            {
+              "sa": "अपरिग्रहाः",
+              "en": "and non-possessiveness / non-greed"
+            },
+            {
+              "sa": "यमाः",
+              "en": "are the ethical restraints"
+            }
+          ],
+          "translation": "The ethical restraints (yamas) are: non-violence (ahiṃsā), truthfulness (satya), non-stealing (asteya), spiritual continence (brahmacarya), and non-possessiveness (aparigraha)."
+        },
+        {
+          "id": "2.31",
+          "num": 31,
+          "deva": "जातिदेशकालसमयानवच्छिन्नाः सार्वभौमा महाव्रतम्॥",
+          "translit": "jāti-deśa-kāla-samayānavacchinnāḥ sārva-bhaumā mahā-vratam.",
+          "padaccheda": "जाति-देश-काल-समय-अनवच्छिन्नाः सार्वभौमाः महा-व्रतम्",
+          "anvaya": [
+            {
+              "sa": "जाति-देश-काल-समय-अनवच्छिन्नाः",
+              "en": "unrestricted by class, place, time, or circumstance"
+            },
+            {
+              "sa": "सार्वभौमाः",
+              "en": "universal across all conditions"
+            },
+            {
+              "sa": "महा-व्रतम्",
+              "en": "constitute the Great Vow (Mahā-Vrata)"
+            }
+          ],
+          "translation": "These yamas, unconditioned and unrestricted by social class, geographic location, era, or circumstance, constitute the Universal Great Vow (Mahāvrata)."
+        },
+        {
+          "id": "2.32",
+          "num": 32,
+          "deva": "शौचसंतोषतपःस्वाध्यायेश्वरप्रणिधानानि नियमाः॥",
+          "translit": "śauca-saṃtoṣa-tapaḥ-svādhyāyeśvara-praṇidhānāni niyamāḥ.",
+          "padaccheda": "शौच-संतोष-तपः-स्वाध्याय-ईश्वरप्रणिधानानि नियमाः",
+          "anvaya": [
+            {
+              "sa": "शौच",
+              "en": "purity / cleanliness"
+            },
+            {
+              "sa": "संतोष",
+              "en": "contentment"
+            },
+            {
+              "sa": "तपः",
+              "en": "ascetic discipline"
+            },
+            {
+              "sa": "स्वाध्याय",
+              "en": "sacred self-study"
+            },
+            {
+              "sa": "ईश्वर-प्रणिधानानि",
+              "en": "surrender to Ishvara"
+            },
+            {
+              "sa": "नियमाः",
+              "en": "are the observances"
+            }
+          ],
+          "translation": "The observances (niyamas) are: purity (śauca), contentment (saṃtoṣa), austerity (tapas), self-study of wisdom teachings (svādhyāya), and devotion to Īśvara (īśvara-praṇidhāna)."
+        },
+        {
+          "id": "2.33",
+          "num": 33,
+          "deva": "वितर्कबाधने प्रतिपक्षभावनम्॥",
+          "translit": "vitarka-bādhane pratipakṣa-bhāvanam.",
+          "padaccheda": "वितर्क-बाधने प्रतिपक्ष-भावनम्",
+          "anvaya": [
+            {
+              "sa": "वितर्क-बाधने",
+              "en": "when harassed by negative or violent thoughts"
+            },
+            {
+              "sa": "प्रतिपक्ष-भावनम्",
+              "en": "cultivation of the opposite virtue"
+            }
+          ],
+          "translation": "When harassed by negative or violent thoughts, cultivation of the opposite virtuous disposition should be invoked."
+        },
+        {
+          "id": "2.34",
+          "num": 34,
+          "deva": "वितर्का हिंसादयः कृतकारितानुमोदिता लोभक्रोधमोहपूर्वका मृदुमध्याधिमात्रा दुःखाज्ञानानन्तफला इति प्रतिपक्षभावनम्॥",
+          "translit": "vitarkā hiṃsādayaḥ kṛta-kāritānumoditā lobha-krodha-moha-pūrvakā mṛdu-madhyādhimātrā duḥkhājñānānanta-phalā iti pratipakṣa-bhāvanam.",
+          "padaccheda": "वितर्काः हिंसा-आदयः कृत-कारित-अनुमोदिताः लोभ-क्रोध-मोह-पूर्वकाः मृदु-मध्य-अधिमात्राः दुःख-अज्ञान-अनन्त-फलाः इति प्रतिपक्ष-भावनम्",
+          "anvaya": [
+            {
+              "sa": "वितर्काः हिंसा-आदयः",
+              "en": "negative thoughts such as violence"
+            },
+            {
+              "sa": "कृत-कारित-अनुमोदिताः",
+              "en": "whether done personally, incited in others, or condoned"
+            },
+            {
+              "sa": "लोभ-क्रोध-मोह-पूर्वकाः",
+              "en": "stemming from greed, anger, or delusion"
+            },
+            {
+              "sa": "मृदु-मध्य-अधिमात्राः",
+              "en": "mild, moderate, or extreme"
+            },
+            {
+              "sa": "दुःख-अज्ञान-अनन्त-फलाः",
+              "en": "bearing endless fruits of suffering and ignorance"
+            },
+            {
+              "sa": "इति प्रतिपक्ष-भावनम्",
+              "en": "is the counter-meditation"
+            }
+          ],
+          "translation": "Negative thoughts, such as violence—whether performed directly, incited in others, or condoned, whether driven by greed, wrath, or delusion, and whether mild, moderate, or intense—bear endless fruits of suffering and darkness; meditating upon this constitutes the cultivation of the opposite (pratipakṣa-bhāvanā)."
+        },
+        {
+          "id": "2.35",
+          "num": 35,
+          "deva": "अहिंसाप्रतिष्ठायां तत्संनिधौ वैरत्यागः॥",
+          "translit": "ahiṃsā-pratiṣṭhāyāṃ tat-saṃnidhau vaira-tyāgaḥ.",
+          "padaccheda": "अहिंसा-प्रतिष्ठायाम् तत्-संनिधौ वैर-त्यागः",
+          "anvaya": [
+            {
+              "sa": "अहिंसा-प्रतिष्ठायाम्",
+              "en": "upon being firmly established in non-violence"
+            },
+            {
+              "sa": "तत्-संनिधौ",
+              "en": "in one's presence"
+            },
+            {
+              "sa": "वैर-त्यागः",
+              "en": "all beings renounce hostility"
+            }
+          ],
+          "translation": "When one is firmly grounded in non-violence, all creatures renounce enmity in one's presence."
+        },
+        {
+          "id": "2.36",
+          "num": 36,
+          "deva": "सत्यप्रतिष्ठायां क्रियाफलाश्रयत्वम्॥",
+          "translit": "satya-pratiṣṭhāyāṃ kriyā-phalāśrayatvam.",
+          "padaccheda": "सत्य-प्रतिष्ठायाम् क्रिया-फल-आश्रयत्वम्",
+          "anvaya": [
+            {
+              "sa": "सत्य-प्रतिष्ठायाम्",
+              "en": "upon being firmly established in truthfulness"
+            },
+            {
+              "sa": "क्रिया-फल-आश्रयत्वम्",
+              "en": "actions effortlessly bear their fruits according to one's word"
+            }
+          ],
+          "translation": "When established in truthfulness, the fruits of action manifest in accordance with one's words."
+        },
+        {
+          "id": "2.37",
+          "num": 37,
+          "deva": "अस्तेयप्रतिष्ठायां सर्वरत्नोपस्थानम्॥",
+          "translit": "asteya-pratiṣṭhāyāṃ sarva-ratnopasthānam.",
+          "padaccheda": "अस्तेय-प्रतिष्ठायाम् सर्व-रत्न-उपस्थानम्",
+          "anvaya": [
+            {
+              "sa": "अस्तेय-प्रतिष्ठायाम्",
+              "en": "upon being established in non-stealing"
+            },
+            {
+              "sa": "सर्व-रत्न-उपस्थानम्",
+              "en": "all precious treasures present themselves"
+            }
+          ],
+          "translation": "When established in non-stealing, all treasures spontaneously appear."
+        },
+        {
+          "id": "2.38",
+          "num": 38,
+          "deva": "ब्रह्मचर्यप्रतिष्ठायां वीर्यलाभः॥",
+          "translit": "brahmacarya-pratiṣṭhāyāṃ vīrya-lābhaḥ.",
+          "padaccheda": "ब्रह्मचर्य-प्रतिष्ठायाम् वीर्य-लाभः",
+          "anvaya": [
+            {
+              "sa": "ब्रह्मचर्य-प्रतिष्ठायाम्",
+              "en": "upon being established in continence"
+            },
+            {
+              "sa": "वीर्य-लाभः",
+              "en": "vital spiritual vigor is gained"
+            }
+          ],
+          "translation": "When established in continence and energy conservation, invincible vigor and spiritual power are acquired."
+        },
+        {
+          "id": "2.39",
+          "num": 39,
+          "deva": "अपरिग्रहस्थैर्ये जन्मकथंतासंबोधः॥",
+          "translit": "aparigraha-sthairye janma-kathaṃtā-saṃbodhaḥ.",
+          "padaccheda": "अपरिग्रह-स्थैर्ये जन्म-कथंता-संबोधः",
+          "anvaya": [
+            {
+              "sa": "अपरिग्रह-स्थैर्ये",
+              "en": "when steadfast in non-possessiveness"
+            },
+            {
+              "sa": "जन्म-कथंता-संबोधः",
+              "en": "illumination regarding the mystery of past and future births"
+            }
+          ],
+          "translation": "When firmly grounded in non-possessiveness, illumination regarding the mystery of birth and existence arises."
+        },
+        {
+          "id": "2.40",
+          "num": 40,
+          "deva": "शौचात्स्वाङ्गजुगुप्सा परैरसंसर्गः॥",
+          "translit": "śaucāt svāṅga-jugupsā parair asaṃsargaḥ.",
+          "padaccheda": "शौचात् स्व-अङ्ग-जुगुप्सा परैः अ-संसर्गः",
+          "anvaya": [
+            {
+              "sa": "शौचात्",
+              "en": "from physical purity"
+            },
+            {
+              "sa": "स्व-अङ्ग-जुगुप्सा",
+              "en": "detachment from one's own body"
+            },
+            {
+              "sa": "परैः अ-संसर्गः",
+              "en": "and cessation of unchaste contact with others"
+            }
+          ],
+          "translation": "From bodily purity arises detachment from one's physical form and freedom from impure contact with others."
+        },
+        {
+          "id": "2.41",
+          "num": 41,
+          "deva": "सत्त्वशुद्धिसौमनस्यैकाग्र्येन्द्रियजयआत्मदर्शनयोग्यत्वानि च॥",
+          "translit": "sattva-śuddhi-saumanasyaikāgryendriyajayātmadarśana-yogyatvāni ca.",
+          "padaccheda": "सत्त्व-शुद्धि-सौमनस्य-ऐकाग्र्य-इन्द्रियजय-आत्मदर्शन-योग्यत्वानि च",
+          "anvaya": [
+            {
+              "sa": "सत्त्व-शुद्धि",
+              "en": "purification of the mental essence"
+            },
+            {
+              "sa": "सौमनस्य",
+              "en": "cheerfulness / serenity"
+            },
+            {
+              "sa": "ऐकाग्र्य",
+              "en": "one-pointedness"
+            },
+            {
+              "sa": "इन्द्रिय-जय",
+              "en": "mastery over senses"
+            },
+            {
+              "sa": "आत्मदर्शन-योग्यत्वानि च",
+              "en": "and fitness for direct vision of the Self"
+            }
+          ],
+          "translation": "Furthermore, inner purity yields lucidity of the mind's essence, serenity of spirit, one-pointed focus, control of the senses, and fitness for direct vision of the Self."
+        },
+        {
+          "id": "2.42",
+          "num": 42,
+          "deva": "संतोषादनुत्तमः सुखलाभः॥",
+          "translit": "saṃtoṣād anuttamaḥ sukha-lābhaḥ.",
+          "padaccheda": "संतोषात् अनूत्तमः सुख-लाभः",
+          "anvaya": [
+            {
+              "sa": "संतोषात्",
+              "en": "from contentment"
+            },
+            {
+              "sa": "अनूत्तमः सुख-लाभः",
+              "en": "unexcelled supreme happiness is attained"
+            }
+          ],
+          "translation": "From contentment, unexcelled, peerless happiness is attained."
+        },
+        {
+          "id": "2.43",
+          "num": 43,
+          "deva": "कायेन्द्रियसिद्धिरशुद्धिक्षयात्तपसः॥",
+          "translit": "kāyendriya-siddhir aśuddhi-kṣayāt tapasaḥ.",
+          "padaccheda": "काय-इन्द्रिय-सिद्धिः अशुद्धि-क्षयात् तपसः",
+          "anvaya": [
+            {
+              "sa": "काय-इन्द्रिय-सिद्धिः",
+              "en": "perfection of the body and sense organs"
+            },
+            {
+              "sa": "अशुद्धि-क्षयात्",
+              "en": "through destruction of impurities"
+            },
+            {
+              "sa": "तपसः",
+              "en": "from austerity (tapas)"
+            }
+          ],
+          "translation": "Through austerity (tapas), as impurities are consumed, extraordinary perfections of the body and the senses are awakened."
+        },
+        {
+          "id": "2.44",
+          "num": 44,
+          "deva": "स्वाध्यायादिष्टदेवतासंप्रयोगः॥",
+          "translit": "svādhyāyād iṣṭa-devatā-saṃprayogaḥ.",
+          "padaccheda": "स्वाध्यायात् इष्ट-देवता-संप्रयोगः",
+          "anvaya": [
+            {
+              "sa": "स्वाध्यायात्",
+              "en": "from sacred self-study and mantra repetition"
+            },
+            {
+              "sa": "इष्ट-देवता-संप्रयोगः",
+              "en": "communion with one's chosen divinity is achieved"
+            }
+          ],
+          "translation": "From sacred self-study and mantra repetition, direct communion with one's chosen divinity is realized."
+        },
+        {
+          "id": "2.45",
+          "num": 45,
+          "deva": "समाधिसिद्धिरीश्वरप्रणिधानात्॥",
+          "translit": "samādhi-siddhir īśvara-praṇidhānāt.",
+          "padaccheda": "समाधि-सिद्धिः ईश्वर-प्रणिधानात्",
+          "anvaya": [
+            {
+              "sa": "समाधि-सिद्धिः",
+              "en": "perfection in absorption (samādhi)"
+            },
+            {
+              "sa": "ईश्वर-प्रणिधानात्",
+              "en": "is attained through surrender to Ishvara"
+            }
+          ],
+          "translation": "The perfection of Samādhi is achieved through total surrender to Īśvara."
+        },
+        {
+          "id": "2.46",
+          "num": 46,
+          "deva": "स्थिरसुखमासनम्॥",
+          "translit": "sthira-sukham āsanam.",
+          "padaccheda": "स्थिर-सुखम् आसनम्",
+          "anvaya": [
+            {
+              "sa": "स्थिर-सुखम्",
+              "en": "steady and comfortable"
+            },
+            {
+              "sa": "आसनम्",
+              "en": "is posture (āsana)"
+            }
+          ],
+          "translation": "Posture (āsana) should be steady and joyful."
+        },
+        {
+          "id": "2.47",
+          "num": 47,
+          "deva": "प्रयत्नशैथिल्यानन्तसमापत्तिभ्याम्॥",
+          "translit": "prayatna-śaithilyānanta-samāpattibhyām.",
+          "padaccheda": "प्रयत्न-शैथिल्य-अनन्त-समापत्तिभ्याम्",
+          "anvaya": [
+            {
+              "sa": "प्रयत्न-शैथिल्य",
+              "en": "by relaxation of muscular effort"
+            },
+            {
+              "sa": "अनन्त-समापत्तिभ्याम्",
+              "en": "and meditative absorption in the Infinite"
+            }
+          ],
+          "translation": "Posture is mastered by releasing all strain and effort, and by merging into contemplation of the Infinite."
+        },
+        {
+          "id": "2.48",
+          "num": 48,
+          "deva": "ततो द्वन्द्वानभिघातः॥",
+          "translit": "tato dvandvānabhighātaḥ.",
+          "padaccheda": "ततः द्वन्द्व-अनभिघातः",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "thenceforth"
+            },
+            {
+              "sa": "द्वन्द्व-अनभिघातः",
+              "en": "unassailability by the pairs of opposites (heat/cold, etc.)"
+            }
+          ],
+          "translation": "Thereafter, the practitioner is no longer afflicted by the pairs of opposites (such as heat and cold, pleasure and pain)."
+        },
+        {
+          "id": "2.49",
+          "num": 49,
+          "deva": "तस्मिन्सति श्वासप्रश्वासयोर्गतिविच्छेदः प्राणायामः॥",
+          "translit": "tasmin sati śvāsa-praśvāsayor gati-vicchedaḥ prāṇāyāmaḥ.",
+          "padaccheda": "तस्मिन् सति श्वास-प्रश्वासयोः गति-विच्छेदः प्राणायामः",
+          "anvaya": [
+            {
+              "sa": "तस्मिन् सति",
+              "en": "that posture being established"
+            },
+            {
+              "sa": "श्वास-प्रश्वासयोः",
+              "en": "of inhalation and exhalation"
+            },
+            {
+              "sa": "गति-विच्छेदः",
+              "en": "the suspension / regulation of movement"
+            },
+            {
+              "sa": "प्राणायामः",
+              "en": "is breath mastery (prāṇāyāma)"
+            }
+          ],
+          "translation": "Posture being firmly established, breath regulation (prāṇāyāma) is the conscious control and suspension of inhalation and exhalation."
+        },
+        {
+          "id": "2.50",
+          "num": 50,
+          "deva": "बाह्याभ्यन्तरस्तम्भवृत्तिर्देशकालसंख्याभिः परिदृष्टो दीर्घसूक्ष्मः॥",
+          "translit": "bāhyābhyantara-stambha-vṛttir deśa-kāla-saṃkhyābhiḥ paridṛṣṭo dīrgha-sūkṣmaḥ.",
+          "padaccheda": "बाह्य-आभ्यन्तर-स्तम्भ-वृत्तिः देश-काल-संख्याभिः परिदृष्टः दीर्घ-सूक्ष्मः",
+          "anvaya": [
+            {
+              "sa": "बाह्य-आभ्यन्तर-स्तम्भ-वृत्तिः",
+              "en": "external (recaka), internal (pūraka), and stationary (kumbhaka)"
+            },
+            {
+              "sa": "देश-काल-संख्याभिः",
+              "en": "regulated by space, duration, and count"
+            },
+            {
+              "sa": "परिदृष्टः",
+              "en": "measured and observed"
+            },
+            {
+              "sa": "दीर्घ-सूक्ष्मः",
+              "en": "becomes prolonged and subtle"
+            }
+          ],
+          "translation": "Prāṇāyāma operates as external (exhalation), internal (inhalation), or suspended (retention); when regulated according to location, time duration, and count, it becomes deeply prolonged and refinedly subtle."
+        },
+        {
+          "id": "2.51",
+          "num": 51,
+          "deva": "बाह्याभ्यन्तरविषयाक्षेपी चतुर्थः॥",
+          "translit": "bāhyābhyantara-viṣayākṣepī caturthaḥ.",
+          "padaccheda": "बाह्य-आभ्यन्तर-विषय-आक्षेपी चतुर्थः",
+          "anvaya": [
+            {
+              "sa": "बाह्य-आभ्यन्तर-विषय-आक्षेपी",
+              "en": "transcending the spheres of external and internal breath"
+            },
+            {
+              "sa": "चतुर्थः",
+              "en": "is the fourth prāṇāyāma"
+            }
+          ],
+          "translation": "The fourth stage of prāṇāyāma transcends both the internal and external spheres, arising spontaneously from inner absorption."
+        },
+        {
+          "id": "2.52",
+          "num": 52,
+          "deva": "ततः क्षीयते प्रकाशावरणम्॥",
+          "translit": "tataḥ kṣīyate prakāśāvaraṇam.",
+          "padaccheda": "ततः क्षीयते प्रकाश-आवरणम्",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "thereby"
+            },
+            {
+              "sa": "क्षीयते",
+              "en": "is dissolved / attenuated"
+            },
+            {
+              "sa": "प्रकाश-आवरणम्",
+              "en": "the veil over the inner light of consciousness"
+            }
+          ],
+          "translation": "Thereby, the veil that conceals the inner light of illuminating wisdom is dissolved."
+        },
+        {
+          "id": "2.53",
+          "num": 53,
+          "deva": "धारणासु च योग्यता मनसः॥",
+          "translit": "dhāraṇāsu ca yogyatā manasaḥ.",
+          "padaccheda": "धारणासु च योग्यता मनसः",
+          "anvaya": [
+            {
+              "sa": "धारणासु च",
+              "en": "and for concentration states"
+            },
+            {
+              "sa": "योग्यता",
+              "en": "fitness / capability"
+            },
+            {
+              "sa": "मनसः",
+              "en": "of the mind"
+            }
+          ],
+          "translation": "And the mind acquires absolute fitness for concentration (dhāraṇā)."
+        },
+        {
+          "id": "2.54",
+          "num": 54,
+          "deva": "स्वविषयासंप्रयोगे चित्तस्य स्वरूपानुकार इवेन्द्रियाणां प्रत्याहारः॥",
+          "translit": "sva-viṣayāsaṃprayoge cittasya svarūpānukāra ivendriyāṇāṃ pratyāhāraḥ.",
+          "padaccheda": "स्व-विषय-अ-संप्रयोगे चित्तस्य स्वरूप-अनुकारः इव इन्द्रियाणाम् प्रत्याहारः",
+          "anvaya": [
+            {
+              "sa": "स्व-विषय-अ-संप्रयोगे",
+              "en": "when disengaged from their respective sensory objects"
+            },
+            {
+              "sa": "चित्तस्य स्वरूप-अनुकारः इव",
+              "en": "as if imitating the true nature of the stilled mind"
+            },
+            {
+              "sa": "इन्द्रियाणाम् प्रत्याहारः",
+              "en": "is sensory withdrawal (pratyāhāra)"
+            }
+          ],
+          "translation": "Sensory withdrawal (pratyāhāra) occurs when the senses disengage from their external objects and assume, as it were, the intrinsic quiescent form of the mind-field itself."
+        },
+        {
+          "id": "2.55",
+          "num": 55,
+          "deva": "ततः परमा वश्यतेन्द्रियाणाम्॥",
+          "translit": "tataḥ paramā vaśyatendriyāṇām.",
+          "padaccheda": "ततः परमा वश्यता इन्द्रियाणाम्",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "from that"
+            },
+            {
+              "sa": "परमा वश्यता",
+              "en": "the supreme mastery"
+            },
+            {
+              "sa": "इन्द्रियाणाम्",
+              "en": "over the senses is attained"
+            }
+          ],
+          "translation": "From that practice arises supreme, unshakeable mastery over the senses."
+        }
+      ]
+    },
+    "3": {
+      "pada": 3,
+      "nameSa": "विभूतिपादः",
+      "nameEn": "Vibhūti Pāda (Powers & Holographic Knowledge)",
+      "sutras_count": 55,
+      "sutras": [
+        {
+          "id": "3.1",
+          "num": 1,
+          "deva": "देशबन्धश्चित्तस्य धारणा॥",
+          "translit": "deśa-bandhaś cittasya dhāraṇā.",
+          "padaccheda": "देश-बन्धः चित्तस्य धारणा",
+          "anvaya": [
+            {
+              "sa": "देश-बन्धः",
+              "en": "binding to a single spatial focal point"
+            },
+            {
+              "sa": "चित्तस्य",
+              "en": "of the mind"
+            },
+            {
+              "sa": "धारणा",
+              "en": "is concentration (dhāraṇā)"
+            }
+          ],
+          "translation": "Concentration (dhāraṇā) is the fixing of the mind's attention upon a single chosen focal point."
+        },
+        {
+          "id": "3.2",
+          "num": 2,
+          "deva": "तत्र प्रत्ययैकतानता ध्यानम्॥",
+          "translit": "tatra pratyayaikatānatā dhyānam.",
+          "padaccheda": "तत्र प्रत्यय-एकतानता ध्यानम्",
+          "anvaya": [
+            {
+              "sa": "तत्र",
+              "en": "therein"
+            },
+            {
+              "sa": "प्रत्यय-एकतानता",
+              "en": "a continuous, unbroken flow of the same mental cognition"
+            },
+            {
+              "sa": "ध्यानम्",
+              "en": "is meditation (dhyāna)"
+            }
+          ],
+          "translation": "Meditation (dhyāna) is the uninterrupted, continuous stream of awareness directed toward that singular object."
+        },
+        {
+          "id": "3.3",
+          "num": 3,
+          "deva": "तदेवार्थमात्रनिर्भासं स्वरूपशून्यमिव समाधिः॥",
+          "translit": "tad evārtha-mātra-nirbhāsaṃ svarūpa-śūnyam iva samādhiḥ.",
+          "padaccheda": "तत् एव अर्थ-मात्र-निर्भासम् स्वरूप-शून्यम् इव समाधिः",
+          "anvaya": [
+            {
+              "sa": "तत् एव",
+              "en": "that very meditation"
+            },
+            {
+              "sa": "अर्थ-मात्र-निर्भासम्",
+              "en": "shining forth solely as the object"
+            },
+            {
+              "sa": "स्वरूप-शून्यम् इव",
+              "en": "as if empty of its own subjective form"
+            },
+            {
+              "sa": "समाधिः",
+              "en": "is absorption (samādhi)"
+            }
+          ],
+          "translation": "When that very meditation shines forth solely as the unmediated reality of the object, as if the subjective mind were empty of its own form, that is absorption (samādhi)."
+        },
+        {
+          "id": "3.4",
+          "num": 4,
+          "deva": "त्रयमेकत्र संयमः॥",
+          "translit": "trayam ekatra saṃyamaḥ.",
+          "padaccheda": "त्रयम् एकत्र संयमः",
+          "anvaya": [
+            {
+              "sa": "त्रयम् एकत्र",
+              "en": "the three practiced together upon a single object"
+            },
+            {
+              "sa": "संयमः",
+              "en": "constitute Samyama"
+            }
+          ],
+          "translation": "The practice of these three (dhāraṇā, dhyāna, and samādhi) simultaneously on the same object constitutes Saṃyama."
+        },
+        {
+          "id": "3.5",
+          "num": 5,
+          "deva": "तज्जयात्प्रज्ञालोकः॥",
+          "translit": "taj-jayāt prajñālokaḥ.",
+          "padaccheda": "तत्-जयात् प्रज्ञा-आलोकः",
+          "anvaya": [
+            {
+              "sa": "तत्-जयात्",
+              "en": "by mastery of that Samyama"
+            },
+            {
+              "sa": "प्रज्ञा-आलोकः",
+              "en": "the luminous flash of intuitive higher wisdom awakens"
+            }
+          ],
+          "translation": "Through the mastery of Saṃyama, the radiant effulgence of intuitive wisdom (prajñāloka) is unveiled."
+        },
+        {
+          "id": "3.6",
+          "num": 6,
+          "deva": "तस्य भूमिषु विनियोगः॥",
+          "translit": "tasya bhūmiṣu viniyogaḥ.",
+          "padaccheda": "तस्य भूमिषु विनियोगः",
+          "anvaya": [
+            {
+              "sa": "तस्य",
+              "en": "its"
+            },
+            {
+              "sa": "भूमिषु",
+              "en": "to the successive stages / planes of consciousness"
+            },
+            {
+              "sa": "विनियोगः",
+              "en": "application"
+            }
+          ],
+          "translation": "Its application is to be unfolded progressively through the successive stages and planes of consciousness."
+        },
+        {
+          "id": "3.7",
+          "num": 7,
+          "deva": "त्रयमन्तरङ्गं पूर्वेभ्यः॥",
+          "translit": "trayam antaraṅgaṃ pūrvebhyaḥ.",
+          "padaccheda": "त्रयम् अन्तरङ्गम् पूर्वेभ्यः",
+          "anvaya": [
+            {
+              "sa": "त्रयम्",
+              "en": "these three (dhāraṇā, dhyāna, samādhi)"
+            },
+            {
+              "sa": "अन्तरङ्गम्",
+              "en": "are internal limbs"
+            },
+            {
+              "sa": "पूर्वेभ्यः",
+              "en": "in comparison to the preceding five"
+            }
+          ],
+          "translation": "These three limbs are internal (antaraṅga) compared to the preceding five external limbs."
+        },
+        {
+          "id": "3.8",
+          "num": 8,
+          "deva": "तदपि बहिरङ्गं निर्बीजस्य॥",
+          "translit": "tad api bahir-aṅgaṃ nirbījasya.",
+          "padaccheda": "तत् अपि बहिर्-अङ्गम् निर्बीजस्य",
+          "anvaya": [
+            {
+              "sa": "तत् अपि",
+              "en": "even these three"
+            },
+            {
+              "sa": "बहिर्-अङ्गम्",
+              "en": "are external limbs"
+            },
+            {
+              "sa": "निर्बीजस्य",
+              "en": "in relation to Seedless Samadhi (Nirbīja)"
+            }
+          ],
+          "translation": "Yet even these three are external in relation to Seedless Absorption (Nirbīja Samādhi)."
+        },
+        {
+          "id": "3.9",
+          "num": 9,
+          "deva": "व्युत्थाननिरोधसंस्कारयोरभिभवप्रादुर्भावौ निरोधक्षणचित्तान्वयो निरोधपरिणामः॥",
+          "translit": "vyutthāna-nirodha-saṃskārayor abhibhava-prādurbhāvau nirodha-kṣaṇa-cittānvayo nirodha-pariṇāmaḥ.",
+          "padaccheda": "व्युत्थान-निरोध-संस्कारयोः अभिभव-प्रादुर्भावौ निरोध-क्षण-चित्त-अन्वयः निरोध-परिणामः",
+          "anvaya": [
+            {
+              "sa": "व्युत्थान-निरोध-संस्कारयोः",
+              "en": "of the outgoing and restraining impressions"
+            },
+            {
+              "sa": "अभिभव-प्रादुर्भावौ",
+              "en": "disappearance and emergence"
+            },
+            {
+              "sa": "निरोध-क्षण-चित्त-अन्वयः",
+              "en": "the mind permeating each moment of restraint"
+            },
+            {
+              "sa": "निरोध-परिणामः",
+              "en": "is the transformation of restraint"
+            }
+          ],
+          "translation": "The transformation of restraint (nirodha-pariṇāma) occurs when outgoing impressions subside and restraining impressions arise, so that consciousness connects continuously through each discrete moment (kṣaṇa) of stillness."
+        },
+        {
+          "id": "3.10",
+          "num": 10,
+          "deva": "तस्य प्रशान्तवाहिता संस्कारात्॥",
+          "translit": "tasya praśānta-vāhitā saṃskārāt.",
+          "padaccheda": "तस्य प्रशान्त-वाहिता संस्कारात्",
+          "anvaya": [
+            {
+              "sa": "तस्य",
+              "en": "its"
+            },
+            {
+              "sa": "प्रशान्त-वाहिता",
+              "en": "unbroken, tranquil flow"
+            },
+            {
+              "sa": "संस्कारात्",
+              "en": "is sustained by the momentum of repeated impressions"
+            }
+          ],
+          "translation": "Its peaceful, tranquil flow becomes steady and habitual through the accumulation of these impressions."
+        },
+        {
+          "id": "3.11",
+          "num": 11,
+          "deva": "सर्वार्थतैकाग्रतयोः क्षयोदयौ चित्तस्य समाधिपरिणामः॥",
+          "translit": "sarvārthataikāgratayoḥ kṣayodayau cittasya samādhi-pariṇāmaḥ.",
+          "padaccheda": "सर्वार्थता-ऐकाग्रतयोः क्षय-उदयौ चित्तस्य समाधि-परिणामः",
+          "anvaya": [
+            {
+              "sa": "सर्वार्थता",
+              "en": "all-pointedness / scattering"
+            },
+            {
+              "sa": "ऐकाग्रतयोः",
+              "en": "and one-pointed focus"
+            },
+            {
+              "sa": "क्षय-उदयौ",
+              "en": "the decline and the rise"
+            },
+            {
+              "sa": "चित्तस्य समाधि-परिणामः",
+              "en": "is the absorption transformation of the mind"
+            }
+          ],
+          "translation": "The transformation of absorption (samādhi-pariṇāma) is the gradual decline of the mind's tendency to disperse toward all objects, and the simultaneous ascendancy of one-pointed focus."
+        },
+        {
+          "id": "3.12",
+          "num": 12,
+          "deva": "ततः पुनः शान्तोदितौ तुल्यप्रत्ययौ चित्तस्यैकाग्रतापरिणामः॥",
+          "translit": "tataḥ punaḥ śāntoditau tulya-pratyayau cittasyaikāgratā-pariṇāmaḥ.",
+          "padaccheda": "ततः पुनः शान्त-उदितौ तुल्य-प्रत्ययौ चित्तस्य एकाग्रता-परिणामः",
+          "anvaya": [
+            {
+              "sa": "शान्त-उदितौ",
+              "en": "the past and present mental cognitions"
+            },
+            {
+              "sa": "तुल्य-प्रत्ययौ",
+              "en": "becoming identical"
+            },
+            {
+              "sa": "चित्तस्य एकाग्रता-परिणामः",
+              "en": "is the one-pointed transformation"
+            }
+          ],
+          "translation": "Then, when the past cognition that has set and the present cognition that has arisen are completely identical in focus, the mind attains the transformation of one-pointedness (ekāgratā-pariṇāma)."
+        },
+        {
+          "id": "3.13",
+          "num": 13,
+          "deva": "एतेन भूतेन्द्रियेषु धर्मलक्षणावस्थापरिणामा व्याख्याताः॥",
+          "translit": "etena bhūtendriyeṣu dharma-lakṣaṇāvasthā-pariṇāmā vyākhyātāḥ.",
+          "padaccheda": "एतेन भूत-इन्द्रियेषु धर्म-लक्षण-अवस्था-परिणामाः व्याख्याताः",
+          "anvaya": [
+            {
+              "sa": "एतेन",
+              "en": "by this principle"
+            },
+            {
+              "sa": "भूत-इन्द्रियेषु",
+              "en": "in elements and sense organs"
+            },
+            {
+              "sa": "धर्म-लक्षण-अवस्था-परिणामाः",
+              "en": "transformations of essential property, temporal phase, and qualitative state"
+            },
+            {
+              "sa": "व्याख्याताः",
+              "en": "are explained"
+            }
+          ],
+          "translation": "By this, the three levels of transformation in the elements and the senses—transformation of essential property (dharma), temporal phase (lakṣaṇa), and qualitative state (avasthā)—are fully elucidated."
+        },
+        {
+          "id": "3.14",
+          "num": 14,
+          "deva": "शान्तोदिताव्यपदेश्यधर्मानुपाती धर्मी॥",
+          "translit": "śāntoditāvyapadeśya-dharmānupātī dharmī.",
+          "padaccheda": "शान्त-उदित-अव्यपदेश्य-धर्म-अनुपाती धर्मी",
+          "anvaya": [
+            {
+              "sa": "शान्त",
+              "en": "past / latent"
+            },
+            {
+              "sa": "उदित",
+              "en": "present / active"
+            },
+            {
+              "sa": "अव्यपदेश्य",
+              "en": "unmanifest / future potential"
+            },
+            {
+              "sa": "धर्म-अनुपाती",
+              "en": "that which underlies and coordinates these properties"
+            },
+            {
+              "sa": "धर्मी",
+              "en": "is the substantial substrate (dharmī)"
+            }
+          ],
+          "translation": "The substantial substrate (dharmī) is that which underlies and coordinates all its properties, whether past (subsided), present (manifest), or future (unmanifest potential)."
+        },
+        {
+          "id": "3.15",
+          "num": 15,
+          "deva": "क्रमान्यत्वं परिणामान्यत्वे हेतुः॥",
+          "translit": "kramānyatvaṃ pariṇāmānyatve hetuḥ.",
+          "padaccheda": "क्रम-अन्यत्वम् परिणाम-अन्यत्वे हेतुः",
+          "anvaya": [
+            {
+              "sa": "क्रम-अन्यत्वम्",
+              "en": "difference in the temporal succession / sequence"
+            },
+            {
+              "sa": "परिणाम-अन्यत्वे हेतुः",
+              "en": "is the cause of difference in transformation"
+            }
+          ],
+          "translation": "Difference in the temporal succession (krama) of moments is the cause of the manifold variety of transformations in Nature."
+        },
+        {
+          "id": "3.16",
+          "num": 16,
+          "deva": "परिणामत्रयसंयमादतीतानागतज्ञानम्॥",
+          "translit": "pariṇāma-traya-saṃyamād atītānāgata-jñānam.",
+          "padaccheda": "परिणाम-त्रय-संयमात् अतीत-अनागत-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "परिणाम-त्रय-संयमात्",
+              "en": "by Samyama on the threefold transformation (property, phase, condition)"
+            },
+            {
+              "sa": "अतीत-अनागत-ज्ञानम्",
+              "en": "knowledge of the past and the future is unveiled"
+            }
+          ],
+          "translation": "By performing Saṃyama on the threefold transformation (property, time-phase, and state), direct knowledge of the past and the future is attained."
+        },
+        {
+          "id": "3.17",
+          "num": 17,
+          "deva": "शब्दार्थप्रत्ययानामितरेतराध्यासात्संकरस्तत्प्रविभागसंयमात्सर्वभूतरुतज्ञानम्॥",
+          "translit": "śabdārtha-pratyayānām itaretarādhyāsāt saṃkaras tat-pravibhāga-saṃyamāt sarva-bhūta-ruta-jñānam.",
+          "padaccheda": "शब्द-अर्थ-प्रत्ययानाम् इतरेतर-अध्यासात् संकरः तत्-प्रविभाग-संयमात् सर्व-भूत-रुत-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "शब्द-अर्थ-प्रत्ययानाम्",
+              "en": "of word, object, and concept"
+            },
+            {
+              "sa": "इतरेतर-अध्यासात्",
+              "en": "due to superimposition upon one another"
+            },
+            {
+              "sa": "संकरः",
+              "en": "there is confusion/intermingling"
+            },
+            {
+              "sa": "तत्-प्रविभाग-संयमात्",
+              "en": "by Samyama on their distinction"
+            },
+            {
+              "sa": "सर्व-भूत-रुत-ज्ञानम्",
+              "en": "knowledge of the vocal sounds of all living beings"
+            }
+          ],
+          "translation": "Word, meaning, and mental concept are conventionally confused through mutual superimposition; by performing Saṃyama on their distinct components, comprehension of the language and sounds of all living beings is attained."
+        },
+        {
+          "id": "3.18",
+          "num": 18,
+          "deva": "संस्कारसाक्षात्करणात्पूर्वजातिज्ञानम्॥",
+          "translit": "saṃskāra-sākṣātkaraṇāt pūrva-jāti-jñānam.",
+          "padaccheda": "संस्कार-साक्षात्करणात् पूर्व-जाति-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "संस्कार-साक्षात्करणात्",
+              "en": "by direct perception of latent subconscious impressions"
+            },
+            {
+              "sa": "पूर्व-जाति-ज्ञानम्",
+              "en": "knowledge of prior lifetimes"
+            }
+          ],
+          "translation": "Through direct meditative perception of latent subconscious impressions (saṃskāras), knowledge of prior births is awakened."
+        },
+        {
+          "id": "3.19",
+          "num": 19,
+          "deva": "प्रत्ययस्य परचित्तज्ञानम्॥",
+          "translit": "pratyayasya para-citta-jñānam.",
+          "padaccheda": "प्रत्ययस्य पर-चित्त-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "प्रत्ययस्य",
+              "en": "by Samyama on the mental signs / thoughts of another"
+            },
+            {
+              "sa": "पर-चित्त-ज्ञानम्",
+              "en": "knowledge of another's mind is gained"
+            }
+          ],
+          "translation": "By performing Saṃyama on the mental impressions of another person, direct telepathic knowledge of their mind-state is obtained."
+        },
+        {
+          "id": "3.20",
+          "num": 20,
+          "deva": "न च तत्सालम्बनं तस्याविषयीभूतत्वात्॥",
+          "translit": "na ca tat sālambanaṃ tasyāviṣayī-bhūtatvāt.",
+          "padaccheda": "न च तत् स-आलम्बनम् तस्य अ-विषयीभूतत्वात्",
+          "anvaya": [
+            {
+              "sa": "न च तत् स-आलम्बनम्",
+              "en": "yet not the objective content upon which it rests"
+            },
+            {
+              "sa": "तस्य अ-विषयीभूतत्वात्",
+              "en": "because that content was not the object of the Samyama"
+            }
+          ],
+          "translation": "However, this does not include knowledge of the external object supporting their thought, as that was not the focus of the Saṃyama."
+        },
+        {
+          "id": "3.21",
+          "num": 21,
+          "deva": "कायरूपसंयमात्तद्ग्राह्यशक्तिस्तम्भे चक्षुःप्रकाशासंप्रयोगेऽन्तर्धानम्॥",
+          "translit": "kāya-rūpa-saṃyamāt tad-grāhya-śakti-stambhe cakṣuḥ-prakāśāsaṃprayoge'ntardhānam.",
+          "padaccheda": "काय-रूप-संयमात् तत्-ग्राह्य-शक्ति-स्तम्भे चक्षुः-प्रकाश-अ-सं Ego-प्रयोगे अन्तर्धानम्",
+          "anvaya": [
+            {
+              "sa": "काय-रूप-संयमात्",
+              "en": "by Samyama on the visible form of the physical body"
+            },
+            {
+              "sa": "तत्-ग्राह्य-शक्ति-स्तम्भे",
+              "en": "upon suspending its perceptibility to light"
+            },
+            {
+              "sa": "चक्षुः-प्रकाश-अ-सं Ego-प्रयोगे",
+              "en": "disconnecting light rays from the observer's eye"
+            },
+            {
+              "sa": "अन्तर्धानम्",
+              "en": "invisibility occurs"
+            }
+          ],
+          "translation": "By performing Saṃyama on the visual form of the body, the power of light perception is suspended; the rays of light no longer connect with the observer's eyes, and invisibility is achieved."
+        },
+        {
+          "id": "3.22",
+          "num": 22,
+          "deva": "सोपक्रमं निरुपक्रमं च कर्म तत्संयमादपरान्तज्ञानमरिष्टेभ्यो वा॥",
+          "translit": "sopakramaṃ nirupakramaṃ ca karma tat-saṃyamād aparānta-jñānam ariṣṭebhyo vā.",
+          "padaccheda": "स-उपक्रमम् निर्-उपक्रमम् च कर्म तत्-संयमात् अपर-अन्त-ज्ञानम् अरिष्टेभ्यः वा",
+          "anvaya": [
+            {
+              "sa": "स-उपक्रमम्",
+              "en": "fast-ripening / active"
+            },
+            {
+              "sa": "निर्-उपक्रमम् च कर्म",
+              "en": "and slow-ripening karma"
+            },
+            {
+              "sa": "तत्-संयमात्",
+              "en": "by Samyama upon them"
+            },
+            {
+              "sa": "अपर-अन्त-ज्ञानम्",
+              "en": "knowledge of the precise moment of physical death"
+            },
+            {
+              "sa": "अरिष्टेभ्यः वा",
+              "en": "or through portents/omens"
+            }
+          ],
+          "translation": "Karma is twofold: active (fast-ripening) and dormant (slow-ripening); by performing Saṃyama upon it, or through portents (ariṣṭas), the exact time of one's departure from the physical body is known."
+        },
+        {
+          "id": "3.23",
+          "num": 23,
+          "deva": "मैत्र्यादिषु बलानि॥",
+          "translit": "maitry-ādiṣu balāni.",
+          "padaccheda": "मैत्री-आदिषु बलानि",
+          "anvaya": [
+            {
+              "sa": "मैत्री-आदिषु",
+              "en": "by Samyama upon friendliness, compassion, and joy"
+            },
+            {
+              "sa": "बलानि",
+              "en": "powers / strengths of those virtues are acquired"
+            }
+          ],
+          "translation": "By performing Saṃyama on friendliness, compassion, and gladness, irresistible spiritual powers of those virtues are acquired."
+        },
+        {
+          "id": "3.24",
+          "num": 24,
+          "deva": "बलेषु हस्तिबलादीनि॥",
+          "translit": "baleṣu hasti-balādīni.",
+          "padaccheda": "बलेषु हस्ति-बल-आदीनि",
+          "anvaya": [
+            {
+              "sa": "बलेषु",
+              "en": "by Samyama upon physical strengths"
+            },
+            {
+              "sa": "हस्ति-बल-आदीनि",
+              "en": "the immense physical strength of an elephant is attained"
+            }
+          ],
+          "translation": "By performing Saṃyama upon physical strengths, such as the strength of an elephant, that very power is obtained."
+        },
+        {
+          "id": "3.25",
+          "num": 25,
+          "deva": "प्रवृत्त्यालोकन्यासात्सूक्ष्मव्यवहितविप्रकृष्टज्ञानम्॥",
+          "translit": "pravṛtty-āloka-nyāsāt sūkṣma-vyavahita-viprakṛṣṭa-jñānam.",
+          "padaccheda": "प्रवृत्ति-आलोक-न्यासात् सूक्ष्म-व्यवहित-विप्रकृष्ट-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "प्रवृत्ति-आलोक-न्यासात्",
+              "en": "by directing the light of the higher sensory faculty"
+            },
+            {
+              "sa": "सूक्ष्म",
+              "en": "subtle"
+            },
+            {
+              "sa": "व्यवहित",
+              "en": "hidden/occluded"
+            },
+            {
+              "sa": "विप्रकृष्ट-ज्ञानम्",
+              "en": "and distant objects are perceived"
+            }
+          ],
+          "translation": "By projecting the inner light of higher supersensuous intuition, direct perception of subtle, occluded, and infinitely distant objects is achieved."
+        },
+        {
+          "id": "3.26",
+          "num": 26,
+          "deva": "भुवनज्ञानं सूर्ये संयमात्॥",
+          "translit": "bhuvana-jñānaṃ sūrye saṃyamāt.",
+          "padaccheda": "भुवन-ज्ञानम् सूर्ये संयमात्",
+          "anvaya": [
+            {
+              "sa": "भुवन-ज्ञानम्",
+              "en": "cosmological knowledge of all realms and planetary orbits"
+            },
+            {
+              "sa": "सूर्ये संयमात्",
+              "en": "by performing Samyama on the Sun"
+            }
+          ],
+          "translation": "By performing Saṃyama on the Sun, complete cosmological knowledge of all planetary orbits and celestial realms (the Sūrya-Siddhānta architecture) is attained."
+        },
+        {
+          "id": "3.27",
+          "num": 27,
+          "deva": "चन्द्रे ताराव्यूहज्ञानम्॥",
+          "translit": "candre tārā-vyūha-jñānam.",
+          "padaccheda": "चन्द्रे तारा-व्यूह-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "चन्द्रे",
+              "en": "on the Moon"
+            },
+            {
+              "sa": "तारा-व्यूह-ज्ञानम्",
+              "en": "knowledge of the asterisms and stellar constellations (the 27 Nakshatras)"
+            }
+          ],
+          "translation": "By performing Saṃyama on the Moon, the structural mapping of the entire star-field and the 27 Nakṣatras is directly understood."
+        },
+        {
+          "id": "3.28",
+          "num": 28,
+          "deva": "ध्रुवे तद्गतिज्ञानम्॥",
+          "translit": "dhruve tad-gati-jñānam.",
+          "padaccheda": "ध्रुवे तत्-गति-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "ध्रुवे",
+              "en": "on the Pole Star (Dhruva)"
+            },
+            {
+              "sa": "तत्-गति-ज्ञानम्",
+              "en": "knowledge of the celestial rotational motions and planetary cycles"
+            }
+          ],
+          "translation": "By performing Saṃyama on the Pole Star (Dhruva), the sidereal rotational mechanics and the precise celestial motions of the cosmos are mastered."
+        },
+        {
+          "id": "3.29",
+          "num": 29,
+          "deva": "नाभिचक्रे कायव्यूहज्ञानम्॥",
+          "translit": "nābhi-cakre kāya-vyūha-jñānam.",
+          "padaccheda": "नाभि-चक्रे काय-व्यूह-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "नाभि-चक्रे",
+              "en": "on the navel center (Manipura chakra)"
+            },
+            {
+              "sa": "काय-व्यूह-ज्ञानम्",
+              "en": "complete knowledge of the physiological systems of the body"
+            }
+          ],
+          "translation": "By performing Saṃyama on the navel center, complete knowledge of the anatomy, physiology, and constitutional networks of the physical body is attained."
+        },
+        {
+          "id": "3.30",
+          "num": 30,
+          "deva": "कण्ठकूपे क्षुत्पिपासानिवृत्तिः॥",
+          "translit": "kaṇṭha-kūpe kṣut-pipāsā-nivṛttiḥ.",
+          "padaccheda": "कण्ठ-कूपे क्षुत्-पिपासा-निवृत्तिः",
+          "anvaya": [
+            {
+              "sa": "कण्ठ-कूपे",
+              "en": "on the pit of the throat"
+            },
+            {
+              "sa": "क्षुत्-पिपासा-निवृत्तिः",
+              "en": "cessation of hunger and thirst"
+            }
+          ],
+          "translation": "By performing Saṃyama on the pit of the throat, hunger and thirst are completely stilled."
+        },
+        {
+          "id": "3.31",
+          "num": 31,
+          "deva": "कूर्मनाड्यां स्थैर्यम्॥",
+          "translit": "kūrma-nāḍyāṃ sthairyam.",
+          "padaccheda": "कूर्म-नाड्याम् स्थैर्यम्",
+          "anvaya": [
+            {
+              "sa": "कूर्म-नाड्याम्",
+              "en": "on the kurma-nadi (the bronchial/cardiac subtle channel)"
+            },
+            {
+              "sa": "स्थैर्यम्",
+              "en": "absolute physical and mental immobility/steadfastness"
+            }
+          ],
+          "translation": "By performing Saṃyama on the Kūrma-nāḍī, absolute steadfastness and immobility of body and mind are acquired."
+        },
+        {
+          "id": "3.32",
+          "num": 32,
+          "deva": "मूर्धज्योतिषि सिद्धदर्शनम्॥",
+          "translit": "mūrdha-jyotiṣi siddha-darśanam.",
+          "padaccheda": "मूर्ध-ज्योतिषि सिद्ध-दर्शनम्",
+          "anvaya": [
+            {
+              "sa": "मूर्ध-ज्योतिषि",
+              "en": "on the coronal light at the crown of the head"
+            },
+            {
+              "sa": "सिद्ध-दर्शनम्",
+              "en": "vision of the perfected Masters (Siddhas)"
+            }
+          ],
+          "translation": "By performing Saṃyama on the coronal radiance at the crown of the head, communion and direct vision of the perfected Masters (Siddhas) is obtained."
+        },
+        {
+          "id": "3.33",
+          "num": 33,
+          "deva": "प्रातिभाद्वा सर्वम्॥",
+          "translit": "prātibhād vā sarvam.",
+          "padaccheda": "प्रातिभात् वा सर्वम्",
+          "anvaya": [
+            {
+              "sa": "प्रातिभात्",
+              "en": "through spontaneous intuitive illumination"
+            },
+            {
+              "sa": "वा",
+              "en": "or"
+            },
+            {
+              "sa": "सर्वम्",
+              "en": "all knowledge is revealed"
+            }
+          ],
+          "translation": "Or through the dawn of spontaneous, unconditioned spiritual intuition (prātibha), all knowledge becomes immediately self-evident."
+        },
+        {
+          "id": "3.34",
+          "num": 34,
+          "deva": "हृदये चित्तसंवित्॥",
+          "translit": "hṛdaye citta-saṃvit.",
+          "padaccheda": "हृदये चित्त-संवित्",
+          "anvaya": [
+            {
+              "sa": "हृदये",
+              "en": "on the spiritual heart center"
+            },
+            {
+              "sa": "चित्त-संवित्",
+              "en": "direct understanding of the nature of the mind"
+            }
+          ],
+          "translation": "By performing Saṃyama on the heart center, direct intuitive understanding of the mind's intrinsic nature is revealed."
+        },
+        {
+          "id": "3.35",
+          "num": 35,
+          "deva": "सत्त्वपुरुषयोरत्यन्तासंकीर्णयोः प्रत्ययाविशेषो भोगः परार्थत्वात्स्वार्थसंयमात्पुरुषज्ञानम्॥",
+          "translit": "sattva-puruṣayor atyantāsaṃkīrṇayoḥ pratyayāviśeṣo bhogaḥ parārthatvāt svārtha-saṃyamāt puruṣa-jñānam.",
+          "padaccheda": "सत्त्व-पुरुषयोः अत्यन्त-असंकीर्णयोः प्रत्यय-अविशेषः भोगः परार्थत्वात् स्वार्थ-संयमात् पुरुष-ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "सत्त्व-पुरुषयोः",
+              "en": "of the intellect (sattva) and the pure consciousness (Puruṣa)"
+            },
+            {
+              "sa": "अत्यन्त-असंकीर्णयोः",
+              "en": "which are utterly distinct"
+            },
+            {
+              "sa": "प्रत्यय-अविशेषः",
+              "en": "their apparent non-distinction"
+            },
+            {
+              "sa": "भोगः",
+              "en": "is worldly experience"
+            },
+            {
+              "sa": "परार्थत्वात्",
+              "en": "the intellect existing for another"
+            },
+            {
+              "sa": "स्वार्थ-संयमात्",
+              "en": "by Samyama on that which exists for itself (Puruṣa)"
+            },
+            {
+              "sa": "पुरुष-ज्ञानम्",
+              "en": "knowledge of the Puruṣa arises"
+            }
+          ],
+          "translation": "Experience consists in the apparent non-distinction between the intellect (sattva) and pure consciousness (Puruṣa), which are utterly distinct; by performing Saṃyama on that which exists for itself alone (the Puruṣa), direct realization of Consciousness is unveiled."
+        },
+        {
+          "id": "3.36",
+          "num": 36,
+          "deva": "ततः प्रातिभश्रावणवेदनादर्शास्वादवार्ता जायन्ते॥",
+          "translit": "tataḥ prātibha-śrāvaṇa-vedanādarśāsvāda-vārtā jāyante.",
+          "padaccheda": "ततः प्रातिभ-श्रावण-वेदना-आदर्श-आस्वाद-वार्ताः जायन्ते",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "from that realization"
+            },
+            {
+              "sa": "प्रातिभ",
+              "en": "intuitive higher hearing"
+            },
+            {
+              "sa": "श्रावण",
+              "en": "celestial audition"
+            },
+            {
+              "sa": "वेदना",
+              "en": "subtle touch"
+            },
+            {
+              "sa": "आदर्श",
+              "en": "divine vision"
+            },
+            {
+              "sa": "आस्वाद",
+              "en": "supernal taste"
+            },
+            {
+              "sa": "वार्ताः",
+              "en": "celestial smell"
+            },
+            {
+              "sa": "जायन्ते",
+              "en": "arise"
+            }
+          ],
+          "translation": "Thence arise spontaneous higher intuitive faculties: celestial hearing (śrāvaṇa), divine sensation/touch (vedanā), transmundane vision (ādarśa), sublime taste (āsvāda), and celestial smell (vārtā)."
+        },
+        {
+          "id": "3.37",
+          "num": 37,
+          "deva": "ते समाधावुपसर्गा व्युत्थाने सिद्धयः॥",
+          "translit": "te samādhāv upasargā vyutthāne siddhayaḥ.",
+          "padaccheda": "ते समाधौ उपसर्गाः व्युत्थाने सिद्धयः",
+          "anvaya": [
+            {
+              "sa": "ते",
+              "en": "these extraordinary faculties"
+            },
+            {
+              "sa": "समाधौ उपसर्गाः",
+              "en": "are obstacles to the highest absorption"
+            },
+            {
+              "sa": "व्युत्थाने सिद्धयः",
+              "en": "though considered miraculous powers in the outward worldly state"
+            }
+          ],
+          "translation": "These extraordinary faculties are obstacles to ultimate absorption, though appearing as miraculous powers (siddhis) to the outward worldly mind."
+        },
+        {
+          "id": "3.38",
+          "num": 38,
+          "deva": "बन्धकारणशैथिल्यात्प्रचारसंवेदनाच्च चित्तस्य परशरीरावेशः॥",
+          "translit": "bandha-kāraṇa-śaithilyāt pracāra-saṃvedanāc ca cittasya para-śarīrāveśaḥ.",
+          "padaccheda": "बन्ध-कारण-शैथिल्यात् प्रचार-संवेदनात् च चित्तस्य पर-शरीर-आवेशः",
+          "anvaya": [
+            {
+              "sa": "बन्ध-कारण-शैथिल्यात्",
+              "en": "through loosening the causes of bodily bondage"
+            },
+            {
+              "sa": "प्रचार-संवेदनात् च",
+              "en": "and knowing the pathways of subtle flow"
+            },
+            {
+              "sa": "चित्तस्य",
+              "en": "of the mind"
+            },
+            {
+              "sa": "पर-शरीर-आवेशः",
+              "en": "entry into another physical body"
+            }
+          ],
+          "translation": "By relaxing the karmic bonds that tie consciousness to the physical form and understanding the pathways of subtle flow, the mind can enter another body."
+        },
+        {
+          "id": "3.39",
+          "num": 39,
+          "deva": "उदानजयाज्जलपङ्ककण्टकादिष्वसङ्ग उत्क्रान्तिश्च॥",
+          "translit": "udāna-jayāj jala-paṅka-kaṇṭakādiṣv asaṅga utkrāntiś ca.",
+          "padaccheda": "उदान-जयात् जल-पङ्क-कण्टक-आदिषु अ-सङ्गः उत्क्रान्तिः च",
+          "anvaya": [
+            {
+              "sa": "उदान-जयात्",
+              "en": "by mastery over the upward-moving vital life force (udāna)"
+            },
+            {
+              "sa": "जल-पङ्क-कण्टक-आदिषु",
+              "en": "over water, mud, thorns, and obstacles"
+            },
+            {
+              "sa": "अ-सङ्गः",
+              "en": "non-contact / levitation"
+            },
+            {
+              "sa": "उत्क्रान्तिः च",
+              "en": "and voluntary departure at death"
+            }
+          ],
+          "translation": "By mastery of the upward prāṇa (udāna), levitation above water, mud, and thorns is achieved, along with the mastery of conscious exit from the body at death."
+        },
+        {
+          "id": "3.40",
+          "num": 40,
+          "deva": "समानजयाज्ज्वलनम्॥",
+          "translit": "samāna-jayāj jvalanam.",
+          "padaccheda": "समान-जयात् ज्वलनम्",
+          "anvaya": [
+            {
+              "sa": "समान-जयात्",
+              "en": "by mastery over the central digestive/balancing prāṇa (samāna)"
+            },
+            {
+              "sa": "ज्वलनम्",
+              "en": "radiance / inner digestive and metabolic fire effulgence"
+            }
+          ],
+          "translation": "By mastery of the equilibrating prāṇa (samāna), an effulgent aura of radiant metabolic fire bursts forth."
+        },
+        {
+          "id": "3.41",
+          "num": 41,
+          "deva": "श्रोत्राकाशयोः संबंधसंयमाद्दिव्यं श्रोत्रम्॥",
+          "translit": "śrotrākāśayoḥ saṃbandha-saṃyamād divyaṃ śrotram.",
+          "padaccheda": "श्रोत्र-आकाशयोः संबंध-संयमात् दिव्यम् श्रोत्रम्",
+          "anvaya": [
+            {
+              "sa": "श्रोत्र-आकाशयोः",
+              "en": "between the ear and the ether (ākāśa)"
+            },
+            {
+              "sa": "संबंध-संयमात्",
+              "en": "by Samyama on the relationship"
+            },
+            {
+              "sa": "दिव्यम् श्रोत्रम्",
+              "en": "divine celestial audition is attained"
+            }
+          ],
+          "translation": "By performing Saṃyama on the relationship between the ear and the surrounding ether (ākāśa), divine celestial hearing is attained."
+        },
+        {
+          "id": "3.42",
+          "num": 42,
+          "deva": "कायाकाशयोः संबंधसंयमाल्लघुतूलसमापत्तेश्चाकाशगमनम्॥",
+          "translit": "kāyākāśayoḥ saṃbandha-saṃyamāl laghu-tūla-samāpatteś cākāśa-gamanam.",
+          "padaccheda": "काय-आकाशयोः संबंध-संयमात् लघु-तूल-समापत्तेः च आकाश-गमनम्",
+          "anvaya": [
+            {
+              "sa": "काय-आकाशयोः",
+              "en": "between body and space"
+            },
+            {
+              "sa": "संबंध-संयमात्",
+              "en": "by Samyama on the relation"
+            },
+            {
+              "sa": "लघु-तूल-समापत्तेः च",
+              "en": "and identifying with the lightness of cotton down"
+            },
+            {
+              "sa": "आकाश-गमनम्",
+              "en": "motion through the sky/space"
+            }
+          ],
+          "translation": "By performing Saṃyama on the relationship between the body and space, and by identifying with the lightness of cotton down, passage through the sky is achieved."
+        },
+        {
+          "id": "3.43",
+          "num": 43,
+          "deva": "बहिरकल्पिता वृत्तिर्महाविदेहा ततः प्रकाशावरणक्षयः॥",
+          "translit": "bahir akalpitā vṛttir mahā-videhā tataḥ prakāśāvaraṇa-kṣayaḥ.",
+          "padaccheda": "बहिः अ-कल्पिता वृत्तिः महा-विदेहा ततः प्रकाश-आवरण-क्षयः",
+          "anvaya": [
+            {
+              "sa": "बहिः अ-कल्पिता वृत्तिः",
+              "en": "the unconditioned mental projection operating outside the body"
+            },
+            {
+              "sa": "महा-विदेहा",
+              "en": "called the Great Bodiless state"
+            },
+            {
+              "sa": "ततः",
+              "en": "therefrom"
+            },
+            {
+              "sa": "प्रकाश-आवरण-क्षयः",
+              "en": "the destruction of the veil covering the inner light"
+            }
+          ],
+          "translation": "When the mind operates unconditioned beyond the physical vessel, this is the Great Bodiless State (mahā-videhā); through it, the veil over the light of consciousness is permanently destroyed."
+        },
+        {
+          "id": "3.44",
+          "num": 44,
+          "deva": "स्थूलस्वरूपसूक्ष्मान्वयार्थवत्त्वसंयमाद्भूतजयः॥",
+          "translit": "sthūla-svarūpa-sūkṣmānvayārthavattva-saṃyamād bhūta-jayaḥ.",
+          "padaccheda": "स्थूल-स्वरूप-सूक्ष्म-अन्वय-अर्थवत्त्व-संयमात् भूत-जयः",
+          "anvaya": [
+            {
+              "sa": "स्थूल",
+              "en": "gross form"
+            },
+            {
+              "sa": "स्वरूप",
+              "en": "essential nature"
+            },
+            {
+              "sa": "सूक्ष्म",
+              "en": "subtle essence"
+            },
+            {
+              "sa": "अन्वय",
+              "en": "inherent gunas"
+            },
+            {
+              "sa": "अर्थवत्त्व",
+              "en": "and teleological purpose"
+            },
+            {
+              "sa": "संयमात्",
+              "en": "by Samyama upon these five"
+            },
+            {
+              "sa": "भूत-जयः",
+              "en": "mastery over all physical elements (Bhuta-Jaya)"
+            }
+          ],
+          "translation": "By performing Saṃyama on the five stages of the elements—their gross form, essential constitution, subtle matrix, inherent qualities, and ultimate teleological purpose—mastery over all matter (bhūta-jaya) is accomplished."
+        },
+        {
+          "id": "3.45",
+          "num": 45,
+          "deva": "ततोऽणिमादिप्रादुर्भावः कायसंपत्तद्धर्मानभिघातश्च॥",
+          "translit": "tato'ṇimādi-prādurbhāvaḥ kāya-saṃpat tad-dharmānabhighātaś ca.",
+          "padaccheda": "ततः अणिमा-आदि-प्रादुर्भावः काय-संपत् तत्-धर्म-अनभिघातः च",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "therefrom"
+            },
+            {
+              "sa": "अणिमा-आदि-प्रादुर्भावः",
+              "en": "emergence of the eightfold perfections (Aṇimā, etc.)"
+            },
+            {
+              "sa": "काय-संपत्",
+              "en": "perfection of the body"
+            },
+            {
+              "sa": "तत्-धर्म-अनभिघातः च",
+              "en": "and unassailability by elemental limitations"
+            }
+          ],
+          "translation": "Therefrom arises the manifestation of the eight classical perfections (aṇimā, laghimā, etc.), supreme bodily perfection, and freedom from obstruction by the laws of matter."
+        },
+        {
+          "id": "3.46",
+          "num": 46,
+          "deva": "रूपलावण्यबलवज्रसंहननत्वानि कायसंपत्॥",
+          "translit": "rūpa-lāvaṇya-bala-vajra-saṃhananatvāni kāya-saṃpat.",
+          "padaccheda": "रूप-लावण्य-बल-वज्र-संहननत्वानि काय-संपत्",
+          "anvaya": [
+            {
+              "sa": "रूप",
+              "en": "radiant form"
+            },
+            {
+              "sa": "लावण्य",
+              "en": "grace / charm"
+            },
+            {
+              "sa": "बल",
+              "en": "indomitable strength"
+            },
+            {
+              "sa": "वज्र-संहननत्वानि",
+              "en": "and adamantine hardness"
+            },
+            {
+              "sa": "काय-संपत्",
+              "en": "constitute bodily perfection"
+            }
+          ],
+          "translation": "Bodily perfection consists of beauty of form, luminous grace, immense physical power, and adamantine diamond-like resilience."
+        },
+        {
+          "id": "3.47",
+          "num": 47,
+          "deva": "ग्रहणस्वरूपास्मितान्वयार्थवत्त्वसंयमादिन्द्रियजयः॥",
+          "translit": "grahaṇa-svarūpāsmitānvayārthavattva-saṃyamād indriya-jayaḥ.",
+          "padaccheda": "ग्रहण-स्वरूप-अस्मिता-अन्वय-अर्थवत्त्व-संयमात् इन्द्रिय-जयः",
+          "anvaya": [
+            {
+              "sa": "ग्रहण",
+              "en": "the act of sensory apprehension"
+            },
+            {
+              "sa": "स्वरूप",
+              "en": "its essential nature"
+            },
+            {
+              "sa": "अस्मिता",
+              "en": "ego-ground"
+            },
+            {
+              "sa": "अन्वय",
+              "en": "gunas"
+            },
+            {
+              "sa": "अर्थवत्त्व",
+              "en": "and purpose"
+            },
+            {
+              "sa": "संयमात्",
+              "en": "by Samyama upon these five"
+            },
+            {
+              "sa": "इन्द्रिय-जयः",
+              "en": "mastery over the sense organs"
+            }
+          ],
+          "translation": "By performing Saṃyama on the five aspects of the senses—the act of grasping, their essential nature, identity/ego-ground, inherence, and purpose—mastery over all sense organs is achieved."
+        },
+        {
+          "id": "3.48",
+          "num": 48,
+          "deva": "ततो मनोजवित्वं विकरणभावः प्रधानजयश्च॥",
+          "translit": "tato mano-javitvaṃ vikaraṇa-bhāvaḥ pradhāna-jayaś ca.",
+          "padaccheda": "ततः मनः-जवित्वम् विकरण-भावः प्रधान-जयः च",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "therefrom"
+            },
+            {
+              "sa": "मनः-जवित्वम्",
+              "en": "speed of thought / instantaneous action"
+            },
+            {
+              "sa": "विकरण-भावः",
+              "en": "perception without physical sensory organs"
+            },
+            {
+              "sa": "प्रधान-जयः च",
+              "en": "and mastery over primordial Nature (Prakriti)"
+            }
+          ],
+          "translation": "Thence arises velocity equal to thought (mano-javitva), perception independent of physical sense organs (vikaraṇa-bhāva), and complete mastery over primordial Nature (pradhāna-jaya)."
+        },
+        {
+          "id": "3.49",
+          "num": 49,
+          "deva": "सत्त्वपुरुषान्यथाख्यातिमात्रस्य सर्वभावाधिष्ठातृत्वं सर्वज्ञातृत्वं च॥",
+          "translit": "sattva-puruṣānyathā-khyāti-mātrasya sarva-bhāvādhiṣṭhātṛtvaṃ sarva-jñātṛtvaṃ ca.",
+          "padaccheda": "सत्त्व-पुरुष-अन्यथा-ख्याति-मात्रस्य सर्व-भाव-अधिष्ठातृत्वम् सर्व-ज्ञातृत्वम् च",
+          "anvaya": [
+            {
+              "sa": "सत्त्व-पुरुष-अन्यथा-ख्याति-मात्रस्य",
+              "en": "to one established solely in the awareness of distinction between intellect and Purusha"
+            },
+            {
+              "sa": "सर्व-भाव-अधिष्ठातृत्वम्",
+              "en": "sovereignty over all states of existence"
+            },
+            {
+              "sa": "सर्व-ज्ञातृत्वम् च",
+              "en": "and omniscience arise"
+            }
+          ],
+          "translation": "To one established solely in the discriminative realization of the distinction between pure sattva (intellect) and the Puruṣa (Consciousness), supreme sovereignty over all states of existence and complete omniscience are granted."
+        },
+        {
+          "id": "3.50",
+          "num": 50,
+          "deva": "तद्वैराग्यादपि दोषबीजक्षये कैवल्यम्॥",
+          "translit": "tad-vairāgyād api doṣa-bīja-kṣaye kaivalyam.",
+          "padaccheda": "तत्-वैराग्यात् अपि दोष-बीज-क्षये कैवल्यम्",
+          "anvaya": [
+            {
+              "sa": "तत्-वैराग्यात् अपि",
+              "en": "by dispassion even toward that omniscience"
+            },
+            {
+              "sa": "दोष-बीज-क्षये",
+              "en": "upon the annihilation of the seeds of defect"
+            },
+            {
+              "sa": "कैवल्यम्",
+              "en": "absolute liberation (Kaivalya) is attained"
+            }
+          ],
+          "translation": "By cultivating dispassion even toward that supreme status, upon the destruction of the very seeds of imperfection, absolute liberation (Kaivalya) is attained."
+        },
+        {
+          "id": "3.51",
+          "num": 51,
+          "deva": "स्थान्युपनिमन्त्रणे संगस्मयाकरणं पुनरनिष्टप्रसङ्गात्॥",
+          "translit": "sthāny-upanimantraṇe saṅga-smayākaraṇaṃ punar aniṣṭa-prasaṅgāt.",
+          "padaccheda": "स्थानि-उपनिमन्त्रणे सङ्ग-स्मय-अ-करणम् पुनः अनिष्ट-प्रसङ्गात्",
+          "anvaya": [
+            {
+              "sa": "स्थानि-उपनिमन्त्रणे",
+              "en": "when invited by celestial beings in high stations"
+            },
+            {
+              "sa": "सङ्ग-स्मय-अ-करणम्",
+              "en": "refraining from attachment or pride"
+            },
+            {
+              "sa": "पुनः अनिष्ट-प्रसङ्गात्",
+              "en": "lest undesirable regression recur"
+            }
+          ],
+          "translation": "When invited by celestial beings holding cosmic stations, one should avoid attachment and pride, lest the risk of spiritual regression recur."
+        },
+        {
+          "id": "3.52",
+          "num": 52,
+          "deva": "क्षणतत्क्रमयोः संयमाद्विवेकजं ज्ञानम्॥",
+          "translit": "kṣaṇa-tat-kramayoḥ saṃyamād viveka-jaṃ jñānam.",
+          "padaccheda": "क्षण-तत्-क्रमयोः संयमात् विवेक-जम् ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "क्षण",
+              "en": "the indivisible quantum of time (kṣaṇa)"
+            },
+            {
+              "sa": "तत्-क्रमयोः",
+              "en": "and its sequential succession (krama)"
+            },
+            {
+              "sa": "संयमात्",
+              "en": "by Samyama upon them"
+            },
+            {
+              "sa": "विवेक-जम् ज्ञानम्",
+              "en": "intuitive wisdom born of discriminative insight is born"
+            }
+          ],
+          "translation": "By performing Saṃyama on the discrete time quantum (kṣaṇa) and its sequential succession (krama), the ultimate intuitive wisdom born of discrimination is unveiled."
+        },
+        {
+          "id": "3.53",
+          "num": 53,
+          "deva": "जातिलक्षणदेशैरन्यतानवच्छेदात्तुल्ययोस्ततः प्रतिपत्तिः॥",
+          "translit": "jāti-lakṣaṇa-deśair anyatānavacchedāt tulyayos tataḥ pratipattiḥ.",
+          "padaccheda": "जाति-लक्षण-देशैः अन्यता-अनवच्छेदात् तुल्ययोः ततः प्रतिपत्तिः",
+          "anvaya": [
+            {
+              "sa": "जाति-लक्षण-देशैः",
+              "en": "by species, temporal mark, or spatial coordinate"
+            },
+            {
+              "sa": "अन्यता-अनवच्छेदात्",
+              "en": "where distinction cannot be determined"
+            },
+            {
+              "sa": "तुल्ययोः",
+              "en": "between two identical atoms/objects"
+            },
+            {
+              "sa": "ततः प्रतिपत्तिः",
+              "en": "exact distinction is perceived by this wisdom"
+            }
+          ],
+          "translation": "Where two identical objects cannot be distinguished by class, characteristics, or spatial position, this discriminative wisdom discerns their exact uniqueness."
+        },
+        {
+          "id": "3.54",
+          "num": 54,
+          "deva": "तारकं सर्वविषयं सर्वथाविषयमक्रमं चेति विवेकजं ज्ञानम्॥",
+          "translit": "tārakaṃ sarva-viṣayaṃ sarvathā-viṣayam akramaṃ ceti viveka-jaṃ jñānam.",
+          "padaccheda": "तारकम् सर्व-विषयम् सर्वथा-विषयम् अ-क्रमम् च इति विवेक-जम् ज्ञानम्",
+          "anvaya": [
+            {
+              "sa": "तारकम्",
+              "en": "the deliverer / liberating knowledge"
+            },
+            {
+              "sa": "सर्व-विषयम्",
+              "en": "encompassing all objects"
+            },
+            {
+              "sa": "सर्वथा-विषयम्",
+              "en": "in all dimensions and times"
+            },
+            {
+              "sa": "अ-क्रमम् च",
+              "en": "simultaneous, beyond sequential time"
+            },
+            {
+              "sa": "इति विवेक-जम् ज्ञानम्",
+              "en": "such is the wisdom born of discrimination"
+            }
+          ],
+          "translation": "This discriminative wisdom is the Deliverer (tāraka); it encompasses all objects across all dimensions and times, grasping the totality of existence simultaneously and non-sequentially."
+        },
+        {
+          "id": "3.55",
+          "num": 55,
+          "deva": "सत्त्वपुरुषयोः शुद्धिसाम्ये कैवल्यमिति॥",
+          "translit": "sattva-puruṣayoḥ śuddhi-sāmye kaivalyam iti.",
+          "padaccheda": "सत्त्व-पुरुषयोः शुद्धि-साम्ये कैवल्यम् इति",
+          "anvaya": [
+            {
+              "sa": "सत्त्व-पुरुषयोः",
+              "en": "between the pure intellect (sattva) and the pure consciousness (Puruṣa)"
+            },
+            {
+              "sa": "शुद्धि-साम्ये",
+              "en": "upon attainment of equal purity"
+            },
+            {
+              "sa": "कैवल्यम् इति",
+              "en": "comes absolute liberation (Kaivalya)"
+            }
+          ],
+          "translation": "When the purity of the tranquil intellect matches the stainless purity of Consciousness, absolute liberation (Kaivalya) is realized."
+        }
+      ]
+    },
+    "4": {
+      "pada": 4,
+      "nameSa": "कैवल्यपादः",
+      "nameEn": "Kaivalya Pāda (Absolute Liberation)",
+      "sutras_count": 34,
+      "sutras": [
+        {
+          "id": "4.1",
+          "num": 1,
+          "deva": "जन्मौषधिमन्त्रतपःसमाधिजाः सिद्धयः॥",
+          "translit": "janmauṣadhi-mantra-tapaḥ-samādhijāḥ siddhayaḥ.",
+          "padaccheda": "जन्म-ओषधि-मन्त्र-तपः-समाधि-जाः सिद्धयः",
+          "anvaya": [
+            {
+              "sa": "जन्म",
+              "en": "by birth / innate endowment"
+            },
+            {
+              "sa": "ओषधि",
+              "en": "herbs / alchemical elixirs"
+            },
+            {
+              "sa": "मन्त्र",
+              "en": "incantations / sacred sound codes"
+            },
+            {
+              "sa": "तपः",
+              "en": "ascetic heat / austerity"
+            },
+            {
+              "sa": "समाधि-जाः",
+              "en": "and born of absorption (samādhi)"
+            },
+            {
+              "sa": "सिद्धयः",
+              "en": "are the supernormal powers (siddhis)"
+            }
+          ],
+          "translation": "Supernormal powers (siddhis) are born of five sources: innate birth endowment, alchemical herbs, sacred mantra codes, ascetic austerity, and meditative absorption (samādhi)."
+        },
+        {
+          "id": "4.2",
+          "num": 2,
+          "deva": "जात्यन्तरपरिणामः प्रकृत्यापूरात्॥",
+          "translit": "jāty-antara-pariṇāmaḥ prakṛty-āpūrāt.",
+          "padaccheda": "जाति-अन्तर-परिणामः प्रकृति-आपूरात्",
+          "anvaya": [
+            {
+              "sa": "जाति-अन्तर-परिणामः",
+              "en": "the transformation from one species or state to another"
+            },
+            {
+              "sa": "प्रकृति-आपूरात्",
+              "en": "by the inflow of creative potential from Nature (Prakṛti)"
+            }
+          ],
+          "translation": "The evolutionary transformation of forms from one species or state into another occurs through the natural infilling of creative potential from primordial Nature."
+        },
+        {
+          "id": "4.3",
+          "num": 3,
+          "deva": "निमित्तमप्रयोजकं प्रकृतीनां वरणभेदस्तु ततः क्षेत्रिकवत्॥",
+          "translit": "nimittam aprayojakaṃ prakṛtīnāṃ varaṇa-bhedas tu tataḥ kṣetrikavat.",
+          "padaccheda": "निमित्तम् अ-प्रयोजकम् प्रकृतीनाम् वरण-भेदः तु ततः क्षेत्रिकवत्",
+          "anvaya": [
+            {
+              "sa": "निमित्तम्",
+              "en": "incidental / external causes"
+            },
+            {
+              "sa": "अ-प्रयोजकम्",
+              "en": "do not directly set Nature in motion"
+            },
+            {
+              "sa": "वरण-भेदः तु",
+              "en": "they merely remove the obstacles / barriers"
+            },
+            {
+              "sa": "ततः क्षेत्रिकवत्",
+              "en": "just like a farmer opening a sluice-gate to irrigate a field"
+            }
+          ],
+          "translation": "External causes do not directly impel Nature into activity; they merely remove the barriers to her flow, just as a farmer opens an irrigation sluice-gate to let water flood the fields."
+        },
+        {
+          "id": "4.4",
+          "num": 4,
+          "deva": "निर्माणचित्तान्यस्मितामात्रात्॥",
+          "translit": "nirmāṇa-cittāny asmitā-mātrāt.",
+          "padaccheda": "निर्माण-चित्तानि अस्मिता-मात्रात्",
+          "anvaya": [
+            {
+              "sa": "निर्माण-चित्तानि",
+              "en": "individuated constructed minds / cognitive instances"
+            },
+            {
+              "sa": "अस्मिता-मात्रात्",
+              "en": "arise solely from the primal I-sense (asmitā)"
+            }
+          ],
+          "translation": "Individuated, constructed minds (nirmāṇa-cittas) are projected exclusively from the primal I-sense (asmitā)."
+        },
+        {
+          "id": "4.5",
+          "num": 5,
+          "deva": "प्रवृत्तिभेदे प्रयोजकं चित्तमेकमनेकेषाम्॥",
+          "translit": "pravṛtti-bhede prayojakaṃ cittam ekam anekeṣām.",
+          "padaccheda": "प्रवृत्ति-भेदे प्रयोजकम् चित्तम् एकम् अनेकेषाम्",
+          "anvaya": [
+            {
+              "sa": "प्रवृत्ति-भेदे",
+              "en": "in the variety of their different activities"
+            },
+            {
+              "sa": "प्रयोजकम्",
+              "en": "the coordinating / directing principle"
+            },
+            {
+              "sa": "चित्तम् एकम्",
+              "en": "is the single master mind"
+            },
+            {
+              "sa": "अनेकेषाम्",
+              "en": "of the many subordinate minds"
+            }
+          ],
+          "translation": "Although the activities of these manifold minds vary, a single master mind governs and directs them all."
+        },
+        {
+          "id": "4.6",
+          "num": 6,
+          "deva": "तत्र ध्यानजमनाशयम्॥",
+          "translit": "tatra dhyāna-jam anāśayam.",
+          "padaccheda": "तत्र ध्यान-जम् अन-आशयम्",
+          "anvaya": [
+            {
+              "sa": "तत्र",
+              "en": "among these minds"
+            },
+            {
+              "sa": "ध्यान-जम्",
+              "en": "that which is born of meditative absorption"
+            },
+            {
+              "sa": "अन-आशयम्",
+              "en": "is free from latent karmic impressions (anāśaya)"
+            }
+          ],
+          "translation": "Among these minds, that which is born of pure meditative absorption is alone free from latent karmic deposits."
+        },
+        {
+          "id": "4.7",
+          "num": 7,
+          "deva": "कर्माशुक्लाकृष्णं योगिनस्त्रिविधमितरेषाम्॥",
+          "translit": "karmāśuklākṛṣṇaṃ yoginas tri-vidham itareṣām.",
+          "padaccheda": "कर्म अ-शुक्ल-अ-कृष्णम् योगिनः त्रि-विधम् इतरेषाम्",
+          "anvaya": [
+            {
+              "sa": "कर्म अ-शुक्ल-अ-कृष्णम्",
+              "en": "the action is neither white (meritorious) nor black (demerit)"
+            },
+            {
+              "sa": "योगिनः",
+              "en": "of the liberated yogi"
+            },
+            {
+              "sa": "त्रि-विधम्",
+              "en": "is threefold (white, black, mixed)"
+            },
+            {
+              "sa": "इतरेषाम्",
+              "en": "for all other beings"
+            }
+          ],
+          "translation": "The karma of a liberated yogi is neither white (meritorious) nor black (demerit); for all other beings, it is threefold (white, black, or mixed)."
+        },
+        {
+          "id": "4.8",
+          "num": 8,
+          "deva": "ततस्तद्विपाकानुगुणानामेवाभिव्यक्तिर्वासनानाम्॥",
+          "translit": "tatas tad-vipākānuguṇānām evābhivyaktir vāsanānām.",
+          "padaccheda": "ततः तत्-विपाक-अनुगुणानाम् एव अभिव्यक्तिः वासनानाम्",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "from that threefold karma"
+            },
+            {
+              "sa": "तत्-विपाक-अनुगुणानाम् एव",
+              "en": "only those corresponding to the fruition of that specific karma"
+            },
+            {
+              "sa": "अभिव्यक्तिः वासनानाम्",
+              "en": "manifest as latent subconscious traits (vāsanās)"
+            }
+          ],
+          "translation": "From that threefold karma, only those subconscious tendencies (vāsanās) manifest which correspond to the specific conditions of its ripening fruition."
+        },
+        {
+          "id": "4.9",
+          "num": 9,
+          "deva": "जातिदेशकालव्यवहितानामप्यानन्तर्यं स्मृतिसंस्कारयोरेकरूपत्वात्॥",
+          "translit": "jāti-deśa-kāla-vyavahitānām apy ānantaryaṃ smṛti-saṃskārayor eka-rūpatvāt.",
+          "padaccheda": "जाति-देश-काल-व्यवहितानाम् अपि आनन्तर्यम् स्मृति-संस्कारयोः एक-रूपत्वात्",
+          "anvaya": [
+            {
+              "sa": "जाति-देश-काल-व्यवहितानाम् अपि",
+              "en": "even though separated by species, space, and time"
+            },
+            {
+              "sa": "आनन्तर्यम्",
+              "en": "there is unbroken continuity"
+            },
+            {
+              "sa": "स्मृति-संस्कारयोः एक-रूपत्वात्",
+              "en": "because memory and latent impression are identical in form"
+            }
+          ],
+          "translation": "Even though separated by different species, distant locations, and vast epochs of time, there is unbroken continuity of karmic inheritance, because memory and latent subconscious impressions share identical constitutional form."
+        },
+        {
+          "id": "4.10",
+          "num": 10,
+          "deva": "तासामनादित्वं चाशिषो नित्यत्वात्॥",
+          "translit": "tāsām anāditvaṃ cāśiṣo nityatvāt.",
+          "padaccheda": "तासाम् अनादित्वम् च आशिषः नित्यत्वात्",
+          "anvaya": [
+            {
+              "sa": "तासाम् अनादित्वम्",
+              "en": "their beginninglessness"
+            },
+            {
+              "sa": "च",
+              "en": "and"
+            },
+            {
+              "sa": "आशिषः नित्यत्वात्",
+              "en": "due to the perpetual nature of the primal will to live / thirst for life"
+            }
+          ],
+          "translation": "These subconscious tendencies are beginningless, because the primal will to exist is eternal."
+        },
+        {
+          "id": "4.11",
+          "num": 11,
+          "deva": "हेतुफलाश्रयालम्बनैः संगृहीतत्वादेषामभावे तदभावः॥",
+          "translit": "hetu-phalāśrayālambanaiḥ saṃgṛhītatvād eṣām abhāve tad-abhāvaḥ.",
+          "padaccheda": "हेतु-फल-आश्रय-आलम्बनैः संगृहीतत्वात् एषाम् अभावे तत्-अभावः",
+          "anvaya": [
+            {
+              "sa": "हेतु",
+              "en": "cause"
+            },
+            {
+              "sa": "फल",
+              "en": "effect / fruition"
+            },
+            {
+              "sa": "आश्रय",
+              "en": "substrate (the mind)"
+            },
+            {
+              "sa": "आलम्बनैः",
+              "en": "and supporting object"
+            },
+            {
+              "sa": "संगृहीतत्वात्",
+              "en": "being held together by these four"
+            },
+            {
+              "sa": "एषाम् अभावे",
+              "en": "upon the disappearance of these"
+            },
+            {
+              "sa": "तत्-अभावः",
+              "en": "their disappearance follows"
+            }
+          ],
+          "translation": "Subconscious impressions are held together by cause, effect, substrate, and external object; upon the eradication of these four, the impressions themselves dissolve entirely."
+        },
+        {
+          "id": "4.12",
+          "num": 12,
+          "deva": "अतीतानागतं स्वरूपतोऽस्त्यध्वभेदाद्धर्माणाम्॥",
+          "translit": "atītānāgataṃ svarūpato'sty adhdva-bhedād dharmāṇām.",
+          "padaccheda": "अतीत-अनागतम् स्वरूपतः अस्ति अध्व-भेदात् धर्माणाम्",
+          "anvaya": [
+            {
+              "sa": "अतीत-अनागतम्",
+              "en": "the past and the future"
+            },
+            {
+              "sa": "स्वरूपतः अस्ति",
+              "en": "exist in their inherent essence"
+            },
+            {
+              "sa": "अध्व-भेदात्",
+              "en": "due to differences in the temporal continuum / pathways"
+            },
+            {
+              "sa": "धर्माणाम्",
+              "en": "of properties"
+            }
+          ],
+          "translation": "The past and the future exist in their true essence; their apparent difference lies merely in the temporal pathway of the properties being traversed."
+        },
+        {
+          "id": "4.13",
+          "num": 13,
+          "deva": "ते व्यक्तसूक्ष्मा गुणात्मानः॥",
+          "translit": "te vyakta-sūkṣmā guṇātmānaḥ.",
+          "padaccheda": "ते व्यक्त-सूक्ष्माः गुण-आत्मानः",
+          "anvaya": [
+            {
+              "sa": "ते",
+              "en": "they (all properties)"
+            },
+            {
+              "sa": "व्यक्त-सूक्ष्माः",
+              "en": "manifest or subtle"
+            },
+            {
+              "sa": "गुण-आत्मानः",
+              "en": "are comprised of the nature of the three Guṇas"
+            }
+          ],
+          "translation": "All properties, whether manifest or subtle, are comprised of the intrinsic nature of the three Guṇas (Sattva, Rajas, and Tamas)."
+        },
+        {
+          "id": "4.14",
+          "num": 14,
+          "deva": "परिणामैकत्वाद्वस्तुतत्त्वम्॥",
+          "translit": "pariṇāmaikatvād vastu-tattvam.",
+          "padaccheda": "परिणाम-एकत्वात् वस्तु-तत्त्वम्",
+          "anvaya": [
+            {
+              "sa": "परिणाम-एकत्वात्",
+              "en": "owing to the coordinated unity of transformation"
+            },
+            {
+              "sa": "वस्तु-तत्त्वम्",
+              "en": "the objective reality of a thing is established"
+            }
+          ],
+          "translation": "The objective reality of a physical object is verified by the coordinated, unified transformation of its constituent Guṇas."
+        },
+        {
+          "id": "4.15",
+          "num": 15,
+          "deva": "वस्तुसाम्ये चित्तभेदात्तयोर्विभक्तः पन्थाः॥",
+          "translit": "vastu-sāmye citta-bhedāt tayor vibhaktaḥ panthāḥ.",
+          "padaccheda": "वस्तु-साम्ये चित्त-भेदात् तयोः विभक्तः पन्थाः",
+          "anvaya": [
+            {
+              "sa": "वस्तु-साम्ये",
+              "en": "the external object remaining identical"
+            },
+            {
+              "sa": "चित्त-भेदात्",
+              "en": "due to the difference among perceiving minds"
+            },
+            {
+              "sa": "तयोः विभक्तः पन्थाः",
+              "en": "their respective paths are utterly distinct"
+            }
+          ],
+          "translation": "Since the external object remains identical while perceived differently by different minds, the realm of the object and the realm of the perceiving mind follow completely separate paths."
+        },
+        {
+          "id": "4.16",
+          "num": 16,
+          "deva": "न चैकचित्ततन्त्रं वस्तु तदप्रमाणकं तदा किं स्यात्॥",
+          "translit": "na caika-citta-tantraṃ vastu tad-apramāṇakaṃ tadā kiṃ syāt.",
+          "padaccheda": "न च एक-चित्त-तन्त्रम् वस्तु तत्-अ-प्रमाणकम् तदा किम् स्यात्",
+          "anvaya": [
+            {
+              "sa": "न च",
+              "en": "nor is"
+            },
+            {
+              "sa": "एक-चित्त-तन्त्रम्",
+              "en": "dependent upon a single mind"
+            },
+            {
+              "sa": "वस्तु",
+              "en": "the physical object"
+            },
+            {
+              "sa": "तत्-अ-प्रमाणकम्",
+              "en": "when unperceived by that mind"
+            },
+            {
+              "sa": "तदा किम् स्यात्",
+              "en": "what would then become of it?"
+            }
+          ],
+          "translation": "Nor is an object dependent upon a single mind; for if it were, what would become of it when unperceived by that mind?"
+        },
+        {
+          "id": "4.17",
+          "num": 17,
+          "deva": "तदुपरागापेक्षित्वाच्चित्तस्य वस्तु ज्ञाताज्ञातम्॥",
+          "translit": "tad-uparāgāpekṣitvāc cittasya vastu jñātājñātam.",
+          "padaccheda": "तत्-उपराग-अपेक्षित्वात् चित्तस्य वस्तु ज्ञात-अज्ञातम्",
+          "anvaya": [
+            {
+              "sa": "तत्-उपराग-अपेक्षित्वात्",
+              "en": "depending on whether it colors the mind"
+            },
+            {
+              "sa": "चित्तस्य",
+              "en": "of consciousness"
+            },
+            {
+              "sa": "वस्तु",
+              "en": "an object"
+            },
+            {
+              "sa": "ज्ञात-अज्ञातम्",
+              "en": "is known or unknown"
+            }
+          ],
+          "translation": "An object is known or unknown to the mind depending on whether the mind is colored and imprinted by its form."
+        },
+        {
+          "id": "4.18",
+          "num": 18,
+          "deva": "सदा ज्ञाताश्चित्तवृत्तयस्तत्प्रभोः पुरुषस्यापरिणामित्वात्॥",
+          "translit": "sadā jñātāś citta-vṛttayas tat-prabhoḥ puruṣasyāpariṇāmitvāt.",
+          "padaccheda": "सदा ज्ञाताः चित्त-वृत्तयः तत्-प्रभोः पुरुषस्य अ-परिणामित्वात्",
+          "anvaya": [
+            {
+              "sa": "सदा ज्ञाताः",
+              "en": "are perpetually known"
+            },
+            {
+              "sa": "चित्त-वृत्तयः",
+              "en": "the modifications of the mind"
+            },
+            {
+              "sa": "तत्-प्रभोः",
+              "en": "by its master"
+            },
+            {
+              "sa": "पुरुषस्य",
+              "en": "the Puruṣa"
+            },
+            {
+              "sa": "अ-परिणामित्वात्",
+              "en": "due to its immutable, changeless nature"
+            }
+          ],
+          "translation": "The modifications of the mind are perpetually known by their master, the Puruṣa, owing to the changeless, immutable nature of Consciousness."
+        },
+        {
+          "id": "4.19",
+          "num": 19,
+          "deva": "न तत्स्वाभासं दृश्यत्वात्॥",
+          "translit": "na tat svābhāsaṃ dṛśyatvāt.",
+          "padaccheda": "न तत् स्व-आभासम् दृश्यत्वात्",
+          "anvaya": [
+            {
+              "sa": "न तत्",
+              "en": "the mind is not"
+            },
+            {
+              "sa": "स्व-आभासम्",
+              "en": "self-luminous / self-revealing"
+            },
+            {
+              "sa": "दृश्यत्वात्",
+              "en": "because it is an object of perception (the Seen)"
+            }
+          ],
+          "translation": "The mind is not self-luminous, because it is itself an object of perception (the Seen)."
+        },
+        {
+          "id": "4.20",
+          "num": 20,
+          "deva": "एकसमये चोभयानवधारणम्॥",
+          "translit": "eka-samaye cobhayānavadhāraṇam.",
+          "padaccheda": "एक-समये च उभय-अनवधारणम्",
+          "anvaya": [
+            {
+              "sa": "एक-समये च",
+              "en": "and at one and the same moment"
+            },
+            {
+              "sa": "उभय-अनवधारणम्",
+              "en": "there cannot be comprehension of both itself and its object"
+            }
+          ],
+          "translation": "Nor can the mind comprehend both itself and an external object simultaneously."
+        },
+        {
+          "id": "4.21",
+          "num": 21,
+          "deva": "चित्तान्तरदृश्ये बुद्धिबुद्धेरतिप्रसङ्गः स्मृतिसंकरश्च॥",
+          "translit": "cittāntara-dṛśye buddhi-buddher atiprasaṅgaḥ smṛti-saṃkaraś ca.",
+          "padaccheda": "चित्त-अन्तर-दृश्ये बुद्धि-बुद्धेः अतिप्रसङ्गः स्मृति-संकरः च",
+          "anvaya": [
+            {
+              "sa": "चित्त-अन्तर-दृश्ये",
+              "en": "if one mind were perceived by another mind"
+            },
+            {
+              "sa": "बुद्धि-बुद्धेः",
+              "en": "of intellect perceiving intellect"
+            },
+            {
+              "sa": "अतिप्रसङ्गः",
+              "en": "an infinite regress (reductio ad absurdum)"
+            },
+            {
+              "sa": "स्मृति-संकरः च",
+              "en": "and chaos/confusion of memories would result"
+            }
+          ],
+          "translation": "If one mind were assumed to be perceived by another, there would be an infinite regress of perceiving intellects, and hopeless confusion of memories."
+        },
+        {
+          "id": "4.22",
+          "num": 22,
+          "deva": "चितेरप्रतिसंक्रमायास्तदाकारापत्तौ स्वबुद्धिसंवेदनम्॥",
+          "translit": "citer apratisaṃkramāyās tad-ākārāpattau sva-buddhi-saṃvedanam.",
+          "padaccheda": "चितेः अ-प्रतिसंक्रमायाः तत्-आकार-आपत्तौ स्व-बुद्धि-संवेदनम्",
+          "anvaya": [
+            {
+              "sa": "चितेः",
+              "en": "of Pure Consciousness"
+            },
+            {
+              "sa": "अ-प्रतिसंक्रमायाः",
+              "en": "which does not migrate or change"
+            },
+            {
+              "sa": "तत्-आकार-आपत्तौ",
+              "en": "upon assuming the reflection of that intellect's form"
+            },
+            {
+              "sa": "स्व-बुद्धि-संवेदनम्",
+              "en": "awareness of its own intellect arises"
+            }
+          ],
+          "translation": "Consciousness, though immutable and unmoving, shines through the reflected form of the intellect, wherefrom awareness of one's own cognition arises."
+        },
+        {
+          "id": "4.23",
+          "num": 23,
+          "deva": "द्रष्टृदृश्योपरक्तं चित्तं सर्वार्थम्॥",
+          "translit": "draṣṭṛ-dṛśyoparaktaṃ cittaṃ sarvārtham.",
+          "padaccheda": "द्रष्टृ-दृश्य-उपरक्तम् चित्तम् सर्व-अर्थम्",
+          "anvaya": [
+            {
+              "sa": "द्रष्टृ-दृश्य-उपरक्तम्",
+              "en": "colored simultaneously by the Seer and the Seen"
+            },
+            {
+              "sa": "चित्तम्",
+              "en": "the mind"
+            },
+            {
+              "sa": "सर्व-अर्थम्",
+              "en": "is all-comprehending / grasps every object"
+            }
+          ],
+          "translation": "Colored simultaneously by both the Seer (pure awareness) and the Seen (objective phenomena), the mind-field is all-comprehending."
+        },
+        {
+          "id": "4.24",
+          "num": 24,
+          "deva": "तदसङ्ख्येयवासनाभिश्चित्रमपि परार्थं संहत्यकारित्वात्॥",
+          "translit": "tad asaṅkhyeya-vāsanābhiś citram api parārthaṃ saṃhatyakāritvāt.",
+          "padaccheda": "तत् असङ्ख्येय-वासनाभिः चित्रम् अपि पर-अर्थम् संहत्य-कारित्वात्",
+          "anvaya": [
+            {
+              "sa": "तत्",
+              "en": "that mind"
+            },
+            {
+              "sa": "असङ्ख्येय-वासनाभिः",
+              "en": "by countless latent subconscious traits"
+            },
+            {
+              "sa": "चित्रम् अपि",
+              "en": "variegated and interlaced though it be"
+            },
+            {
+              "sa": "पर-अर्थम्",
+              "en": "exists for another (the Puruṣa)"
+            },
+            {
+              "sa": "संहत्य-कारित्वात्",
+              "en": "because it operates as a composite instrument"
+            }
+          ],
+          "translation": "Though variegated by countless latent subconscious impressions, the mind exists for Another (the Puruṣa), because it acts as a composite instrument."
+        },
+        {
+          "id": "4.25",
+          "num": 25,
+          "deva": "विशेषदर्शिन आत्मभावभावनाविनिवृत्तिः॥",
+          "translit": "viśeṣa-darśina ātma-bhāva-bhāvanā-vinivṛttiḥ.",
+          "padaccheda": "विशेष-दर्शिनः आत्म-भाव-भावना-विनिवृत्तिः",
+          "anvaya": [
+            {
+              "sa": "विशेष-दर्शिनः",
+              "en": "for one who perceives the distinction between mind and Consciousness"
+            },
+            {
+              "sa": "आत्म-भाव-भावना-विनिवृत्तिः",
+              "en": "cessation of all brooding inquiries regarding the personal self"
+            }
+          ],
+          "translation": "For one who directly perceives this distinction, all brooding questions concerning the personal self ('Who was I? What am I? What shall I become?') cease forever."
+        },
+        {
+          "id": "4.26",
+          "num": 26,
+          "deva": "तदा विवेकनिम्नं कैवल्यप्राग्भारं चित्तम्॥",
+          "translit": "tadā viveka-nimnaṃ kaivalya-prāgbhāraṃ cittam.",
+          "padaccheda": "तदा विवेक-निम्नम् कैवल्य-प्राग्भारम् चित्तम्",
+          "anvaya": [
+            {
+              "sa": "तदा",
+              "en": "then"
+            },
+            {
+              "sa": "विवेक-निम्नम्",
+              "en": "inclining gravitationally toward discriminative wisdom"
+            },
+            {
+              "sa": "कैवल्य-प्राग्भारम्",
+              "en": "and bearing toward absolute liberation (Kaivalya)"
+            },
+            {
+              "sa": "चित्तम्",
+              "en": "the mind flows"
+            }
+          ],
+          "translation": "Then the mind, gravitationally inclined toward discriminative wisdom, flows inexorably toward the ocean of absolute liberation (Kaivalya)."
+        },
+        {
+          "id": "4.27",
+          "num": 27,
+          "deva": "तच्छिद्रेषु प्रत्ययान्तराणि संस्कारेभ्यः॥",
+          "translit": "tac-chidreṣu pratyayāntarāṇi saṃskārebhyaḥ.",
+          "padaccheda": "तत्-छिद्रेषु प्रत्यय-अन्तराणि संस्कारेभ्यः",
+          "anvaya": [
+            {
+              "sa": "तत्-छिद्रेषु",
+              "en": "in the gaps / intervals of that flow"
+            },
+            {
+              "sa": "प्रत्यय-अन्तराणि",
+              "en": "alien distracting thoughts"
+            },
+            {
+              "sa": "संस्कारेभ्यः",
+              "en": "arise from residual latent impressions"
+            }
+          ],
+          "translation": "In the intervals and gaps of that flow, other distracting thoughts may still arise from residual latent impressions."
+        },
+        {
+          "id": "4.28",
+          "num": 28,
+          "deva": "हानमेषां क्लेशवदुक्तम्॥",
+          "translit": "hānam eṣāṃ kleśavad uktam.",
+          "padaccheda": "हानम् एषाम् क्लेशवत् उक्तम्",
+          "anvaya": [
+            {
+              "sa": "हानम् एषाम्",
+              "en": "their eradication / destruction"
+            },
+            {
+              "sa": "क्लेशवत् उक्तम्",
+              "en": "is declared to be like that of the afflictions (by burning the seeds in knowledge)"
+            }
+          ],
+          "translation": "Their eradication is accomplished in the same manner as described for the afflictions: by parching their seeds in the fire of meditative wisdom."
+        },
+        {
+          "id": "4.29",
+          "num": 29,
+          "deva": "प्रसंख्यानेऽप्यकुसीदस्य सर्वथा विवेकख्यातेर्धर्ममेघः समाधिः॥",
+          "translit": "prasaṃkhyāne'py akusīdasya sarvathā viveka-khyāter dharma-meghaḥ samādhiḥ.",
+          "padaccheda": "प्रसंख्याने अपि अ-कुसीदस्य सर्वथा विवेक-ख्यातेः धर्म-मेघः समाधिः",
+          "anvaya": [
+            {
+              "sa": "प्रसंख्याने अपि",
+              "en": "even in the highest transcendent illumination"
+            },
+            {
+              "sa": "अ-कुसीदस्य",
+              "en": "remaining unattached and disinterested in spiritual reward"
+            },
+            {
+              "sa": "सर्वथा विवेक-ख्यातेः",
+              "en": "from continuous unfluctuating discriminative discernment"
+            },
+            {
+              "sa": "धर्म-मेघः समाधिः",
+              "en": "there dawns the Cloud of Virtue Samadhi (Dharmamegha)"
+            }
+          ],
+          "translation": "When one remains unattached and disinterested even in the fruits of highest transcendent illumination, continuous discriminative discernment blossoms into the Cloud of Dharma Samādhi (Dharmamegha-Samādhi)."
+        },
+        {
+          "id": "4.30",
+          "num": 30,
+          "deva": "ततः क्लेशकर्मनिवृत्तिः॥",
+          "translit": "tataḥ kleśa-karma-nivṛttiḥ.",
+          "padaccheda": "ततः क्लेश-कर्म-निवृत्तिः",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "therefrom"
+            },
+            {
+              "sa": "क्लेश-कर्म-निवृत्तिः",
+              "en": "complete cessation of all afflictions and karmas"
+            }
+          ],
+          "translation": "Therefrom follows the total and absolute cessation of all afflictions and karmic causality."
+        },
+        {
+          "id": "4.31",
+          "num": 31,
+          "deva": "तदा सर्वावरणमलापेतस्य ज्ञानस्यानन्त्याज्ज्ञेयमल्पम्॥",
+          "translit": "tadā sarvāvaraṇa-malāpetasya jñānasyānantyāj jñeyam alpam.",
+          "padaccheda": "तदा सर्व-आवरण-मल-अपेतस्य ज्ञानस्य आनन्त्यात् ज्ञेयम् अल्पम्",
+          "anvaya": [
+            {
+              "sa": "तदा",
+              "en": "then"
+            },
+            {
+              "sa": "सर्व-आवरण-मल-अपेतस्य",
+              "en": "freed from all veils and impurities"
+            },
+            {
+              "sa": "ज्ञानस्य आनन्त्यात्",
+              "en": "due to the infinity of wisdom"
+            },
+            {
+              "sa": "ज्ञेयम् अल्पम्",
+              "en": "that which remains to be known is infinitesimal"
+            }
+          ],
+          "translation": "Then, stripped of all veils and impurities, wisdom expands into infinity, so that that which remains to be known is as nothing."
+        },
+        {
+          "id": "4.32",
+          "num": 32,
+          "deva": "ततः कृतार्थानां परिणामक्रमसमाप्तिर्गुणानाम्॥",
+          "translit": "tataḥ kṛtārthānāṃ pariṇāma-krama-samāptir guṇānām.",
+          "padaccheda": "ततः कृत-अर्थानाम् परिणाम-क्रम-समाप्तिः गुणानाम्",
+          "anvaya": [
+            {
+              "sa": "ततः",
+              "en": "thereafter"
+            },
+            {
+              "sa": "कृत-अर्थानाम्",
+              "en": "having fulfilled their purpose"
+            },
+            {
+              "sa": "परिणाम-क्रम-समाप्तिः",
+              "en": "the termination of the sequence of transformation"
+            },
+            {
+              "sa": "गुणानाम्",
+              "en": "of the Gunas"
+            }
+          ],
+          "translation": "Thereupon, having fulfilled their purpose, the three Guṇas terminate their sequential transformation forever."
+        },
+        {
+          "id": "4.33",
+          "num": 33,
+          "deva": "क्षणप्रतियोगी परिणामापरान्तनिर्ग्राह्यः क्रमः॥",
+          "translit": "kṣaṇa-pratiyogī pariṇāmāparānta-nirgrāhyaḥ kramaḥ.",
+          "padaccheda": "क्षण-प्रतियोगी परिणाम-अपर-अन्त-निर्ग्राह्यः क्रमः",
+          "anvaya": [
+            {
+              "sa": "क्षण-प्रतियोगी",
+              "en": "correlated with discrete moments (kṣaṇas)"
+            },
+            {
+              "sa": "परिणाम-अपर-अन्त-निर्ग्राह्यः",
+              "en": "cognizable only at the final terminus of transformation"
+            },
+            {
+              "sa": "क्रमः",
+              "en": "is the temporal sequence (krama)"
+            }
+          ],
+          "translation": "The sequence of time (krama) is the unbroken succession of discrete moments (kṣaṇa), cognizable in its entirety only at the ultimate terminus of transformation."
+        },
+        {
+          "id": "4.34",
+          "num": 34,
+          "deva": "पुरुषार्थशून्यानां गुणानां प्रतिप्रसवः कैवल्यं स्वरूपप्रतिष्ठा वा चितिशक्तिरिति॥",
+          "translit": "puruṣārtha-śūnyānāṃ guṇānāṃ pratiprasavaḥ kaivalyaṃ svarūpa-pratiṣṭhā vā citi-śaktir iti.",
+          "padaccheda": "पुरुष-अर्थ-शून्यानाम् गुणानाम् प्रतिप्रसवः कैवल्यम् स्वरूप-प्रतिष्ठा वा चिति-शक्तिः इति",
+          "anvaya": [
+            {
+              "sa": "पुरुष-अर्थ-शून्यानाम्",
+              "en": "devoid of further purpose for the Purusha"
+            },
+            {
+              "sa": "गुणानाम् प्रतिप्रसवः",
+              "en": "the re-absorption of the Gunas into primordial equilibrium"
+            },
+            {
+              "sa": "कैवल्यम्",
+              "en": "is Kaivalya (Absolute Freedom)"
+            },
+            {
+              "sa": "स्वरूप-प्रतिष्ठा वा",
+              "en": "or the abiding in its own true nature"
+            },
+            {
+              "sa": "चिति-शक्तिः इति",
+              "en": "of the Power of Pure Consciousness"
+            }
+          ],
+          "translation": "Absolute Freedom (Kaivalya) is the involution of the Guṇas back into primordial equilibrium, now that they are devoid of further purpose for Consciousness; or it is the Power of Pure Consciousness (Citi-śakti) eternally established in its own unconditioned, self-luminous nature. ॥ इति पातञ्जल-योगदर्शनम् समाप्तम् ॥"
+        }
+      ]
+    }
+  }
+}

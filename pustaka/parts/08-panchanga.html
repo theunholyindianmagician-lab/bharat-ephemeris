@@ -1,0 +1,70 @@
+<h1 id="s9">9. Pañcāṅga, saṅkrānti, festivals and the calendar · <span class="sa">पञ्चाङ्ग, संक्रान्ति, उत्सव, वर्ष-पत्र</span></h1>
+<div class="extra"><p>The Swiss Ephemeris provides positions from which a pañcāṅga could be computed; it does not compute one. Bharat Ephemeris computes the five limbs, their end times, the months, the years and the festivals on every tier, by the rules of the text, and generates a 99,997-year calendar.</p></div>
+
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 2.64–2.66</div>
+<div class="v">भभोगोऽष्टशतीलिप्ताः खाश्विशैलास्तथा तिथेः । ग्रहलिप्ताभभोगाप्ता भानि भुक्त्या दिनादिकम् ॥<br>रवीन्दुयोगलिप्ताभ्यो योगा भभोगभाजिताः । गता गम्याश्च षष्टिघ्न्यो भुक्तियोगाप्तनाडिकाः ॥<br>अर्कोनचन्द्रलिप्ताभ्यस्तिथयो भोगभाजिताः । गता गम्याश्च षष्टिघ्न्यो नाड्यो भुक्त्यन्तरोद्धृताः ॥</div>
+<div class="t">“The portion of an asterism is 800 minutes, of a tithi kha-aśvi-śaila (720). The graha's minutes divided by the asterism's portion give the asterisms; by the daily motion, the days and the rest. From the minutes of the Sun and Moon added, divided by the asterism's portion, the yogas; the gone and the to-come, multiplied by sixty and divided by the sum of the motions, give nāḍīs. From the minutes of the Moon less the Sun, divided by the portion, the tithis; the gone and the to-come, times sixty, divided by the difference of the motions, give nāḍīs.”</div></div>
+
+<h2 id="s9-1">9.1. The five limbs</h2>
+<table class="small">
+  <thead><tr><th style="width:15%">Limb</th><th>Rule</th><th style="width:16%">Source</th></tr></thead>
+  <tbody>
+    <tr><td>Tithi</td><td>(Moon − Sun) ÷ 720′; 30 in a month, Śukla 1–15 and Kṛṣṇa 1–15; the end time from the difference of the motions</td><td>SS 2.66</td></tr>
+    <tr><td>Nakṣatra, pāda</td><td>Moon ÷ 800′; four pādas of 200′; lord, deity, the part elapsed</td><td>SS 2.64</td></tr>
+    <tr><td>Yoga</td><td>(Sun + Moon) ÷ 800′</td><td>SS 2.65</td></tr>
+    <tr><td>Karaṇa</td><td>half a tithi: four fixed (Śakuni, Nāga, Catuṣpada, Kiṃstughna in the verse's order) from the second half of the dark fourteenth, and seven movable from Bava, each eight times in a month; named in the common order Śakuni, Catuṣpada, Nāga, Kiṃstughna (an unverified convention; the verse's order differs)</td><td>SS 2.67–2.69</td></tr>
+    <tr><td>Vāra</td><td>from sunrise to sunrise at the site (the civil vāra is reported beside it); the lords of the day, month, year and horā by the text's integers</td><td>SS 1.51–1.52; <span class="k">ss-ahargana.js</span></td></tr>
+  </tbody>
+</table>
+<p>The sunrise of each tier is its own (5.4). On six dates 1900–2100, two minutes after our dṛk sunrise at Ujjayinī, the four tiers, the Bhārat Sovereign Engine and the web engine gave the same tithi, nakṣatra, yoga and karaṇa; Vedic Ghaḍī differed on four of the six dates (its Sūrya-Siddhānta Moon). The web engine's sunrise was 1.4–3.3 minutes earlier than ours (a different horizon convention).</p>
+<table class="small">
+  <caption>Tithi ends: the Kerala default minus the dṛk tier, minutes (validate-oos.json; every tithi end of the year, found and matched one-to-one).</caption>
+  <thead><tr><th>Year</th><th class="n">Ends matched</th><th class="n">Measured tier: mean / rms / max</th><th class="n">Bare paramparā: mean / rms / max</th></tr></thead>
+  <tbody>
+    <tr><td>2026 (inside the fit window, instants never used by the fit)</td><td class="n">359 / 359</td><td class="n">0.018 / 0.024 / 0.05</td><td class="n">35.4 / 158.7 / 377.6</td></tr>
+    <tr><td>1810 (before the window)</td><td class="n">359 / 359</td><td class="n">−0.085 / 0.181 / 0.37</td><td class="n">20.5 / 156.6 / 353.9</td></tr>
+    <tr><td>2185 (after it)</td><td class="n">358 / 358</td><td class="n">0.004 / 0.079 / 0.17</td><td class="n">39.2 / 172.3 / 389.0</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s9-2">9.2. Months, years and the sixty-year cycle</h2>
+<ul>
+  <li><b>Lunar month</b>: amānta, named by the text's rule; pūrṇimānta naming beside it; the adhika month with its traditional names (Puruṣottama, Mala māsa) and the kṣaya month; the text's mean adhimāsa as an exact lattice instant, one every D/A civil days (<span class="k">kala-mana.js</span>).</li>
+  <li><b>Solar month</b> (saura māsa) from the saṅkrānti; <b>ṛtu</b> from the solar month; <b>ayana</b>: uttarāyaṇa from the Makara saṅkrānti, dakṣiṇāyana from the Karka (SS 14.7, 14.9).</li>
+  <li><b>Years</b>: Kali, Vikrama and Śaka; the year opens with the nija Caitra new moon (the amānta month that holds the Meṣa saṅkrānti), an adhika Caitra closing the previous year — an unverified convention, since no local text says which Caitra opens the year.</li>
+  <li><b>Saṃvatsara</b>: the sixty-year cycle from mean Jupiter since creation, exact in BigInt (SS 1.55: Jupiter's revolutions gone × 12 with the current signs, cleared of sixties, counted from Vijaya; two readings of which remainder is Vijaya are kept apart).</li>
+</ul>
+
+<h2 id="s9-3">9.3. Saṅkrānti and the festival days · <span class="sa">संक्रान्ति, उत्सव</span></h2>
+<p>SS 14.3–14.9: the solar measure gives the ṣaḍaśītimukhas, the ayanas, the viṣuvas and the saṅkrānti's puṇya time. From Tulā 0°, every 86 degrees of the Sun is a ṣaḍaśītimukha — Dhanu 26°, Mīna 22°, Mithuna 18°, Kanyā 14° (4 × 86 + 16 = 360; the sixteen left, Kanyā 14°–30°, are the pitṛ days). <span class="k">utsava.js</span> computes these, the viṣuvas and ayanas, and the festival days on the chosen tier.</p>
+<p class="note">The rules of every festival in the three engines that carry them, the five-year calendar at five places, and the monthly lists: chapters 19 and 20 (Khaṇḍa III).</p>
+<table class="small">
+  <caption>The saṅkrāntis of 2026 (IST) on the dṛk tier, and the other tiers' differences. Computed 18 Oct 2026 by bisection on each tier's own Sun.</caption>
+  <thead><tr><th>Saṅkrānti</th><th>dṛk</th><th class="n">SS + Parameśvara</th><th class="n">Kerala</th><th class="n">pure SS</th></tr></thead>
+  <tbody>
+    <tr><td>Makara</td><td>2026-01-14 15:07</td><td class="n">−0.30 min</td><td class="n">−0.30 min</td><td class="n">+5.80 h</td></tr>
+    <tr><td>Kumbha</td><td>2026-02-13 04:08</td><td class="n">−0.39 min</td><td class="n">−0.39 min</td><td class="n">+3.51 h</td></tr>
+    <tr><td>Mīna</td><td>2026-03-15 01:03</td><td class="n">−0.38 min</td><td class="n">−0.38 min</td><td class="n">+2.29 h</td></tr>
+    <tr class="hl"><td>Meṣa</td><td>2026-04-14 09:32</td><td class="n">−0.42 min</td><td class="n">−0.42 min</td><td class="n">+2.27 h</td></tr>
+    <tr><td>Vṛṣabha</td><td>2026-05-15 06:22</td><td class="n">−0.35 min</td><td class="n">−0.35 min</td><td class="n">+3.88 h</td></tr>
+    <tr><td>Mithuna</td><td>2026-06-15 12:53</td><td class="n">−0.25 min</td><td class="n">−0.25 min</td><td class="n">+7.44 h</td></tr>
+    <tr><td>Karka</td><td>2026-07-16 23:39</td><td class="n">−0.05 min</td><td class="n">−0.05 min</td><td class="n">+12.14 h</td></tr>
+    <tr><td>Siṃha</td><td>2026-08-17 07:58</td><td class="n">−0.02 min</td><td class="n">−0.02 min</td><td class="n">+15.23 h</td></tr>
+    <tr><td>Kanyā</td><td>2026-09-17 07:52</td><td class="n">−0.10 min</td><td class="n">−0.10 min</td><td class="n">+15.79 h</td></tr>
+    <tr><td>Tulā</td><td>2026-10-17 19:51</td><td class="n">−0.14 min</td><td class="n">−0.14 min</td><td class="n">+14.42 h</td></tr>
+    <tr><td>Vṛścika</td><td>2026-11-16 19:43</td><td class="n">−0.22 min</td><td class="n">−0.22 min</td><td class="n">+12.01 h</td></tr>
+    <tr><td>Dhanu</td><td>2026-12-16 10:25</td><td class="n">−0.17 min</td><td class="n">−0.17 min</td><td class="n">+9.09 h</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s9-4">9.4. The 100,000-year calendar · <span class="sa">लक्ष-वर्षीय वर्ष-पत्र</span></h2>
+<p><span class="k">scripts/calendar-100k.cjs</span> computes a lunisolar calendar for every Kali year whose span meets the proleptic Gregorian dates −50000-01-01 … 50000-12-31: Kali years −46,897 … 53,099, 99,997 years. It uses the sovereign modules only (<span class="k">kala-dvara</span>, <span class="k">sphuta</span>, <span class="k">panchanga</span>, <span class="k">ss-graha</span>, <span class="k">ss-ahargana</span>, with <span class="k">dhruva</span> and <span class="k">ss-udaya</span>); no library trigonometry enters a year record. Each year comes from <span class="k">SSAhargana.yearOfKali</span>, the same function a page's year panel calls. The year records are written outside the repository; their SHA-256 hashes are in the manifests (<span class="k">corpus/calendar/</span>). The dṛk tier is not generated, because it refuses dates outside 1850–2150.</p>
+<table class="small">
+  <thead><tr><th>Calendar</th><th class="n">Years</th><th class="n">Months</th><th class="n">Adhika</th><th class="n">Kṣaya</th><th class="n">Adhika − kṣaya (text rate: 36,881.671)</th><th class="n">Saṃvatsara skips</th><th class="n">Failures</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td>SS + Parameśvara (default)</td><td class="n">99,997</td><td class="n">1,236,845</td><td class="n">37,950</td><td class="n">1,069</td><td class="n">36,881</td><td class="n">2,338</td><td class="n">0</td></tr>
+    <tr><td>Sūrya-Siddhānta (plain)</td><td class="n">99,997</td><td class="n">1,236,845</td><td class="n">38,899</td><td class="n">2,018</td><td class="n">36,881</td><td class="n">2,336</td><td class="n">0</td></tr>
+    <tr><td>Kerala paramparā</td><td class="n">99,997</td><td class="n">1,236,845</td><td class="n">37,973</td><td class="n">1,092</td><td class="n">36,881</td><td class="n">2,329</td><td class="n">0</td></tr>
+  </tbody>
+</table>
+<p class="note">Month lengths range 29.27–29.84 days; saṅkrānti intervals 29.32–31.65 days; the smallest margin between a decisive event and a boundary is 0.001–0.03 minutes. In every calendar the adhika months exceed the kṣaya months by exactly the number the text's own rate requires, 36,881 — the yuga's 1,593,336 adhimāsas carried over 99,997 years.</p>

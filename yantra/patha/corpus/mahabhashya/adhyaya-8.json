@@ -4991,7 +4991,9 @@
        "s": 0,
        "e": 14,
        "h": "0e052db80544",
-       "rejected": "banned content (meta / Devanāgarī / credit)"
+       "en": "It is said 'when calling from a distance' (dūrāt hūte); but this word 'dūra' (distance) has an indeterminate referent. For the very same distance is far to one person and near to another. Thus someone says to another: 'bring that water-pot from nearby'. He replies: 'rise and take it yourself, I cannot reach that far'. Another says: 'Pāṭaliputra is far from Mathurā'. He replies: 'this is not far, it is near'. Thus this word 'dūra' has an indeterminate referent, and because its referent is indeterminate, it cannot be known in which situation pluta (prolation) should take place. If so, this specification is made with reference to calling: whatever is distant in the context of calling. What again is that? Where, when a special effort is employed beyond the ordinary vocal effort, a doubt arises whether the other will hear or not hear—that is understood here as 'distant'.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }

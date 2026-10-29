@@ -1,0 +1,61 @@
+<h2 id="s2-5">2.5. The nirayaṇa circle and the ayanāṃśa · <span class="sa">निरयण भचक्र और अयनांश</span></h2>
+
+<h3 id="s2-5-1">2.5.1. The star-wheel is the native frame</h3>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 12.73</div>
+<div class="v">भचक्रं ध्रुवयोर्बद्धमाक्षिप्तं प्रवहानिलैः ।<br>पर्येत्यजस्रं तन्नद्धा ग्रहकक्षा यथाक्रमम् ॥</div>
+<div class="t">“The star-wheel, bound at the two dhruvas and driven by the pravaha winds, revolves without pause; bound to it, in their order, are the orbits of the grahas.”</div></div>
+<p>The Swiss Ephemeris begins its chapter on sidereal ephemerides with "the problem of defining the zodiac", because its ephemerides are tropical and a sidereal place must be derived by subtracting an ayanāṃśa. In the Sūrya-Siddhānta the problem does not arise: every longitude is counted on the star-wheel itself, from the text's own Meṣa 0°, where all mean grahas stood together at the end of the Kṛta (1.57). The ayana enters only where the text needs the place of the equinox — for declination, the shadow, the day's half and the rising-times (3.10). That is why our text tiers are sidereal by construction, and why the nakṣatra, the rāśi and every varga of a text tier are computed without any ayanāṃśa at all.</p>
+
+<h3 id="s2-5-2">2.5.2. The text's ayana libration (SS 3.9–3.10)</h3>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 3.9–3.10</div>
+<div class="v">त्रिंशत्कृत्यो युगे भानां चक्रं प्राक्परिलम्बते । तद्गुणाद्भूदिनैर्भक्ताद्द्युगणाद्यदवाप्यते ॥<br>तद्दोस्त्रिघ्ना दशाप्तांशा विज्ञेया अयनाभिधाः । तत्संस्कृताद्ग्रहात्क्रान्तिच्छायाचरदलादिकम् ॥</div>
+<div class="t">“Thirty-twenty times (600) in a yuga the wheel of the asterisms swings eastward. Multiply the day-count by that and divide by the civil days: of what results, the bhuja multiplied by three and divided by ten gives the degrees called ayana. From the graha corrected by it, the declination, the shadow, the half-day and the rest.”</div></div>
+<p>The text tier implements this verse exactly (<span class="k">sphuta.js</span> <span class="k">ayanamshaSS</span>): a libration of 600 turns in a yuga whose value is three-tenths of the bhuja, so that it swings between +27° and −27°, at most 54″ a year. Its value is zero at the Kali epoch.</p>
+<table>
+  <caption>Ayanāṃśa of each tier on reference dates (tierAyanamsha; the dṛk tier is served only for 1850–2150).</caption>
+  <thead><tr><th>Date</th><th class="n">Sūrya-Siddhānta (3.9–3.10)</th><th class="n">SS + Parameśvara (measured frame)</th><th class="n">Kerala (measured frame)</th><th class="n">dṛk (Citrā-pakṣa, true)</th></tr></thead>
+  <tbody>
+    <tr><td>Kali epoch (−3101 Feb 18)</td><td class="n">−0°00′00.1″</td><td class="n">−47°20′21″</td><td class="n">−47°20′15″</td><td class="n">—</td></tr>
+    <tr><td>498 Dec 19 (JD 1903304.75)</td><td class="n">−0°00′13.6″</td><td class="n">2°54′17″</td><td class="n">2°54′15″</td><td class="n">—</td></tr>
+    <tr><td>1956 Mar 21</td><td class="n">21°51′14.3″</td><td class="n">23°15′00.78″</td><td class="n">23°15′00.78″</td><td class="n">23°15′00.80″</td></tr>
+    <tr><td>2000 Jan 1, 12h TT</td><td class="n">22°30′38.5″</td><td class="n">23°51′11.53″</td><td class="n">23°51′11.54″</td><td class="n">23°51′11.60″</td></tr>
+    <tr><td>2026 Oct 17, 21:28 IST</td><td class="n">22°54′45.2″</td><td class="n">24°14′01.20″</td><td class="n">24°14′01.20″</td><td class="n">24°14′01.17″</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-5-3">2.5.3. The paramparā's determinations</h3>
+<p><b>Parameśvara</b> (Dṛggaṇita, 1431 CE) determined the ayana himself: fifteen degrees complete in Kali 4536. The bare default tier takes the zero of the text's libration at that determination, as a phase of the text's own 600-per-yuga motion (<span class="k">sphuta.js</span> <span class="k">ayanamshaSS(spandas, phaseDeg)</span>), adopted on 9 October 2026 from the paramparā's three determinations recorded in the registry. <b>Nīlakaṇṭha</b> gave a linear rule (registry NIL-ayanamsha-rate), which the bare Kerala tier uses. The measured tiers then carry a frame onto Citrā: the line of (the tier's ayanāṃśa − the dṛk ayanāṃśa) on the fit grid, its constant 0.2053° at J2000 and its rate 7.43″ a year, added to every nirayaṇa longitude and taken off the tier's ayanāṃśa — a pure rotation, held beyond ±5 centuries like every bīja.</p>
+
+<h3 id="s2-5-4">2.5.4. Citrā-pakṣa · <span class="sa">चित्रा-पक्ष</span> (the dṛk tier)</h3>
+<p>The text places Citrā at 180° (8.3, table in 2.4). The Indian Calendar Reform Committee made the Citrā-anchored ayanāṃśa the national standard in 1955–56, and the Indian Astronomical Ephemeris carries it; it is widely called "Lahiri", after N. C. Lahiri of the Committee, but its Indian name is Citrā-pakṣa. The dṛk tier implements it as follows (<span class="k">siddhanta-tier.js</span>, ported from the Bhārat Sovereign Engine <span class="k">src/chart/chart.cjs</span>): the IAE value 23°15′00.658″ for 1956 March 21 (JD 2435553.5), true equinox; referred to the mean equinox by Δψ(t₀) = 0.004660222°; plus the 0.138235″ by which the Swiss Ephemeris realises the same ayanāṃśa; carried forward by the IAU 2006 general precession p<sub>A</sub>. It is applied true: sidereal λ = apparent λ − (mean ayanāṃśa + Δψ).</p>
+<table>
+  <caption>Our dṛk Citrā-pakṣa against the published values (the IAE and Rashtriya Panchang figures as reproduced in the Swiss Ephemeris documentation, Appendix E).</caption>
+  <thead><tr><th>Instant</th><th class="n">Ours</th><th class="n">Published / Swiss reproduction</th><th class="n">Δ</th></tr></thead>
+  <tbody>
+    <tr><td>1956 Mar 21, 0h TT (true; IAE definition)</td><td class="n">23°15′00.797″</td><td class="n">23°15′00.658″ (IAE)</td><td class="n">+0.139″ = Swiss realisation</td></tr>
+    <tr><td>2000 Jan 1, 12h TT (mean)</td><td class="n">23°51′25.532″</td><td class="n">23°51′25.53″ (IAE 2019, p. 429)</td><td class="n">0.00″</td></tr>
+    <tr><td>2019 Jan 1, 0h UT (true)</td><td class="n">24°07′05.920″</td><td class="n">24°07′05.986″ (Swiss, IAU 1976 option)</td><td class="n">−0.07″</td></tr>
+    <tr><td>2019 Mar 22, 0h TT (true; Rashtriya Panchang)</td><td class="n">24°07′16.142″</td><td class="n">24°07′16.205″ (Swiss, sid1)</td><td class="n">−0.06″</td></tr>
+  </tbody>
+</table>
+<p class="note">The remaining 0.06–0.07″ in 2019 is the difference between the IAU 2006 precession we use and the IAU 1976 precession of the IAE tables and the Swiss reproduction option.</p>
+
+<h3 id="s2-5-5">2.5.5. Other ayanāṃśas</h3>
+<table class="small">
+  <thead><tr><th style="width:22%">ID</th><th>Definition (as the code states it)</th><th style="width:22%">Use</th></tr></thead>
+  <tbody>
+    <tr><td><span class="k">spica_lahiri</span></td><td>ICRC 1956: 23.25° at JD 2435554.0, 50.2388475″ a year, linear</td><td>comparison row</td></tr>
+    <tr><td><span class="k">kp</span></td><td>Kṛṣṇamūrti-pakṣa: Citrā-pakṣa − 0.10°</td><td>comparison row</td></tr>
+    <tr><td><span class="k">raman_spica</span></td><td>Raman-pakṣa: Citrā-pakṣa − 0.373611°</td><td>comparison row</td></tr>
+    <tr><td><span class="k">yukteshwar</span></td><td>zero in 499 CE, 54″ a year</td><td>comparison row</td></tr>
+    <tr><td><span class="k">linear_54</span> · <span class="k">linear_50</span></td><td>zero at JD 1903304.75, 54″ or 50″ a year</td><td>comparison rows</td></tr>
+    <tr><td><span class="k">effective_49</span></td><td>54″ a year less the shared mahāyuga debt: 49.200″ a year</td><td>comparison row</td></tr>
+    <tr><td><span class="k">sinusoidal_27</span></td><td>±27° sinusoid, zero 498-12-19 06:00 UT — recorded as a hypothesis, not SS 3.9–3.10</td><td>research row</td></tr>
+  </tbody>
+</table>
+
+<p>The Swiss Ephemeris offers more than forty ayanāṃśas, among them several derived from the Sūrya-Siddhānta and Āryabhaṭa (zero in 499 CE at the mean or the true equinox; Revatī at 359°50′; Citrā at 180° in polar longitude), the "true" star-bound ones (Citrā, Revatī, Puṣya, Mūla), the Babylonian and Hipparchan ones and the galactic ones. Bharat Ephemeris does not reproduce that catalogue. It keeps the text's own ayana as a working tier, the paramparā's determinations, the Citrā-pakṣa of the national ephemeris and the comparison rows above, because those are the ones its tiers and its users need.</p>
+
+<h3 id="s2-5-6">2.5.6. On which ecliptic is the ayanāṃśa measured?</h3>
+<p>The Swiss documentation discusses at length that subtracting an ayanāṃśa measured on the ecliptic of one epoch from a longitude on the ecliptic of another is not strictly consistent. The dṛk tier works on the mean ecliptic of date throughout: the series is fitted on it, the ayanāṃśa is carried on it by p<sub>A</sub>, and the only conversion is the nutation, applied to both sides alike. The one inconsistency that does occur in practice is the mixing of conventions: an apparent (true-equinox) tropical longitude minus a <i>mean</i> ayanāṃśa is wrong by the nutation in longitude, Δψ, up to ±17.2″. On 17 October 2026 Δψ was +8.19″; a published comparison that subtracted the mean value 24.231345° from apparent JPL Horizons longitudes reported every planet 8.2–8.3″ "ahead" of the Swiss Ephemeris and of our tiers for exactly this reason (Appendix C).</p>
+<div class="extra"><p>Bharat Ephemeris keeps the <b>text's own ayana</b> as a working tier, not as a curiosity in a list of forty conventions: it drives the declinations, shadows, rising-times and eclipses of the Sūrya-Siddhānta tier exactly as the text prescribes, while the nakṣatras and rāśis stay on the star-wheel.</p></div>

@@ -1,0 +1,26 @@
+<section><h1 id="s45">45. Rāhu and Ketu, the line and the crossings · <span class="sa">राहु-केतु सन्धि</span></h1>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.33, 2.57 · editions/surya-siddhanta-full-edition.html:662, 1828 · 9b42fdc</div><div class="v">चन्द्रोच्चस्याग्निशून्याश्विवसुसर्पार्णवा युगे ।<br>वामं पातस्य वस्वग्नियमाश्विशिखिदस्रकाः ॥<br>स्वपातोनाद्ग्रहाज्जीवा शीघ्राद्भृगुजसौम्ययोः ।<br>विक्षेपघ्न्यन्त्यकर्णाप्ता विक्षेपस्त्रिज्यया विधोः ।।</div><div class="t">The pāta's revolutions (1.33) and the latitude from the planet less its pāta (2.57). Where that latitude is zero the Moon is on the Sun's path: that is the crossing.</div></div>
+<p>The owner asked why the world makes Rāhu and Ketu exactly 180° apart: Rāhu lies between 1 (the Moon) and 2 (the Sun), Ketu between 0 (the Earth) and 1. As a line, the pāta is exact. Two planes through the Earth meet in a line, and a line has two opposite ends.</p>
+<p>The crossings are different: they are events. The Moon on the Sun's path going north is Rāhu, and going south is Ketu, and the two are not opposite. <span class="k">rahu-ketu-sandhi.js</span> finds them from the engine's own Moon and measures two laws on its 8,053 crossings over 1850–2150.</p>
+<ul>
+<li><b>Place (Sūrya against the pāta, 1–2).</b> The next crossing falls short of the last one's opposite by 1.583° × sin²(Sūrya − pāta). They are opposite only when the Sun stands on the pāta line. The mean shortfall is 0.7209°: the pāta's own regression in half a draconic month, 180°·R☊/(R☾ + R☊) = 0.72102° from the bound counts, and 180° × 232,238 / 57,985,574 = 0.72092° in the text's integers.</li>
+<li><b>Time (dharti–Candra, 0–1).</b> A half draconic month is 13.6063 days + 0.944 days × sin ω, where ω is the Moon's apogee measured from the pāta the half starts at. The halves run 12.38 … 14.66 days.</li>
+</ul>
+<table class="small"><caption>Each crossing against its mean pāta (amplitudes). <span class="src">source: rahu-ketu-sandhi.json place · SSP 63fef47</span></caption><thead><tr><th>Argument</th><th class="n">Amplitude</th></tr></thead><tbody><tr><td>E2</td><td class="n">1.6275°</td></tr><tr><td>Ms</td><td class="n">0.1507°</td></tr><tr><td>Mm</td><td class="n">0.0585°</td></tr><tr><td>2Mm</td><td class="n">0.0764°</td></tr><tr><td>2D-Mm</td><td class="n">0.0510°</td></tr><tr><td>2D</td><td class="n">0.0026°</td></tr></tbody></table>
+<p><b>Served since 2026-10-29.</b> The bīja tier's Rāhu and Ketu are these crossing tracks: each is the line through its own last and next crossing, with the mean pāta beside it. Today, Laṅkā midnight 2026-10-29:</p>
+<ul>
+<li>Rāhu Kumbha 3°01′37.8″, 1.016° from the mean pāta.</li>
+<li>Ketu Siṃha 3°07′49.7″, 1.119° from it.</li>
+<li>Ketu − Rāhu − 180° = 0.103°.</li>
+</ul>
+<p>At one instant the two tracks stand 180° ± 0.34° apart. Each swings up to ±1.9° about the mean pāta, and about 9% of the time, near the eclipse seasons, a track goes mārgī.</p>
+<h2 id="s45-1">45.1. Against NASA's own crossings</h2>
+<p>NASA has the same events: DE432s's Moon crossing the ecliptic of date in our frame. Every one of its 2,684 crossings over 1950–2050 is matched to SSP's.</p>
+<table class="small"><caption>Crossing by crossing, rms / mean / max. <span class="src">source: scripts/bandha/compare-rahuketu-nasa.json · SSP 63fef47</span></caption><thead><tr><th></th><th class="n">Instant (s)</th><th class="n">Place (″)</th></tr></thead><tbody><tr><td>Rāhu</td><td class="n">3.37 / -0.29 / 13.0</td><td class="n">1.84 / -0.18 / 7.1</td></tr><tr><td>Ketu</td><td class="n">3.38 / -0.29 / 12.1</td><td class="n">1.81 / -0.17 / 7.5</td></tr></tbody></table>
+<p>NASA's own crossings keep both laws: next − this − 180° has mean -0.7203° and range -1.969° … 0.066°; the halves run 12.38 … 14.66 days.</p>
+<p><b>What the crossings found.</b> SSP's crossings first came 4.4 s after NASA's on the mean, 2.4″ further on. The Moon's latitude had no term for its own pāta running slowly off the mean pāta over the centuries. That term is koṭijyā(F) times an even polynomial in T, and over the whole window it cancels, so the whole-window fits never saw it. The record now carries <span class="k">moon.latVrddhi</span>: koṭijyā(F) × (0.2239″ + 0.1299″T² − 0.3188″T⁴), with T in centuries from the window's middle. It was fitted on the record's own fit grid.</p>
+<ul>
+<li>The Moon's latitude rms went 0.296″ → 0.163″ on the independent grid and 0.295″ → 0.163″ on the holdout.</li>
+<li>The crossings' mean lag went to -0.29 s.</li>
+</ul>
+</section>

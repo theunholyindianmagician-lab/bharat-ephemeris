@@ -2287,9 +2287,9 @@
   },
   {
    "id": "anchors",
-   "title": "Canonical regression anchors (BE-S08/BE-S08b) and the triveṇī envelope",
+   "title": "Canonical regression anchors (BE-S08/BE-S08b/BE-S08c) and the triveṇī envelope",
    "titleSa": "स्थिर-स्फुट एवं त्रिवेणी-सीमा",
-   "derives": "Nine sidereal longitudes at JD 2461269.4375 (2026-08-17 04:00 IST), frozen from the text tier: the Sūrya-Siddhānta's own day count from midnight at Laṅkā (t = jd − 588465.5 + 75.7885/360), no ΔT, no modern lunar terms, Mādhava's sine, through sphuta.js/ss-graha.js plus the empirical-2026-08-29 bīja; re-pinned under BE-S08b after a cross-check against an independent arithmetic (max |Δ| 1.07e-6°). The triveṇī gate (BE-S09) measures the same model at J2000.0, Ujjain, against the repository's own dṛk tier (VSOP87B/ELP, Lahiri). Both guard every later change to the sealed engine.",
+   "derives": "Nine sidereal longitudes at JD 2461269.4375 (2026-08-17 04:00 IST), frozen from the text tier: the Sūrya-Siddhānta's own day count from midnight at Laṅkā (t = jd − 588465.5 + 75.7885/360), no ΔT, no modern lunar terms, the text's 24 jyās (owner, 2026-10-27, the formulary; Mādhava's sine 2026-10-08 to 2026-10-27), through sphuta.js/ss-graha.js plus the empirical-2026-08-29 bīja; re-pinned under BE-S08b after a cross-check against an independent arithmetic (max |Δ| 1.07e-6°), and re-pinned 2026-10-27 on the 24 jyās against the formulary's own engine (purnanka-graha-engine.js, max |Δ| 4.93e-9°), sealed by the owner as SANKALP BE-S08c (2026-10-27). The triveṇī gate (BE-S09) measures the same model at J2000.0, Ujjain, against the repository's own dṛk tier (VSOP87B/ELP, Lahiri). Both guard every later change to the sealed engine.",
    "fromText": [
     "SS i.41-44: Śukra apsisKalpa 535 (was 635) — kernel-regression.test.js:63",
     "Candra mandocca bhagaṇa: 488,203 rev/mahāyuga — kernel-regression.test.js:66 (no verse cited there)",
@@ -2306,19 +2306,24 @@
      "verbatim": "assert.equal(ANCHOR_JD, 2461269.4375);"
     },
     {
-     "claim": "Sūrya at the anchor, with the empirical-2026-08-29 bīja, is 120.06344647404876° sidereal, held to 1e-9°.",
+     "claim": "Sūrya at the anchor, with the empirical-2026-08-29 bīja, is 120.0642449727925° sidereal, held to 1e-9° (120.06344647404876° on Mādhava's sine).",
      "where": "triveni.test.js:186",
-     "verbatim": "assert.ok(Math.abs(gg[0].longitude - 120.06344647404876) < 1e-9);"
+     "verbatim": "assert.ok(Math.abs(gg[0].longitude - 120.0642449727925) < 1e-9);"
     },
     {
-     "claim": "Candra at the anchor is frozen at 175.78451220752964° and asserted exactly equal (line 129).",
+     "claim": "Candra at the anchor is frozen at 175.78236476098726° and asserted exactly equal (line 129); 175.78451220752964° on Mādhava's sine.",
      "where": "kernel-regression.test.js:82",
-     "verbatim": "candra: 175.78451220752964,"
+     "verbatim": "candra: 175.78236476098726,"
     },
     {
-     "claim": "Re-pinned anchors agree with the independent arithmetic to max |Δ| 1.07e-6° (stated in the file's comment, not asserted).",
+     "claim": "The 2026-10-08 anchors (Mādhava's sine) agreed with the independent arithmetic to max |Δ| 1.07e-6° (stated in the file's comment, not asserted).",
      "where": "kernel-regression.test.js:75",
      "verbatim": "// 1.07e-6° over the fixture epochs and this anchor. Owner seal: SANKALP BE-S08 lets anchors change only byte-identically;"
+    },
+    {
+     "claim": "The 2026-10-27 anchors (the text's 24 jyās) agree with the formulary's own engine to max |Δ| 4.93e-9° (stated in the file's comment, not asserted).",
+     "where": "kernel-regression.test.js:80",
+     "verbatim": "const CANONICAL_ANCHORS = Object.freeze({   // 2026-10-27 (owner, the formulary:"
     },
     {
      "claim": "compareKernels float-vs-rational delta for Rāhu (and Ketu, line 119) is exactly 0 arcseconds.",
@@ -2326,9 +2331,9 @@
      "verbatim": "assert.equal(parseFloat(rahuRow.deltaArcsec), 0);"
     },
     {
-     "claim": "At J2000.0, Ujjain, the text-tier Moon sits −1.197° from the dṛk referee, pinned to 0.01° and inside the 3.5° envelope.",
+     "claim": "At J2000.0, Ujjain, the text-tier Moon sits −1.200° from the dṛk referee (−1.197° on Mādhava's sine), pinned to 0.01° and inside the 3.5° envelope.",
      "where": "triveni.test.js:116",
-     "verbatim": "assert.ok(Math.abs(moonOff - -1.197) < 0.01, `Moon offset ${moonOff.toFixed(3)}° changed from the measured −1.197°`);"
+     "verbatim": "assert.ok(Math.abs(moonOff - -1.200) < 0.01, `Moon offset ${moonOff.toFixed(3)}° changed from the measured −1.200° (2026-10-27, the text's 24 jyās; −1.197° on Mādhava's sine)`);"
     },
     {
      "claim": "At the same instant the text-tier Sun sits −0.238° from the dṛk referee, pinned to 0.01° and inside the 1° envelope.",
@@ -2336,9 +2341,9 @@
      "verbatim": "assert.ok(Math.abs(signed(sun - REF.sun) - -0.238) < 0.01, \"Sun offset changed from the measured −0.238°\");"
     },
     {
-     "claim": "At the same instant the text-tier lagna sits +0.105° from the referee, pinned to 0.01°, with the nakṣatra (Ārdrā) exact.",
+     "claim": "At the same instant the text-tier lagna sits +0.095° from the referee (+0.105° on Mādhava's sine), pinned to 0.01°, with the nakṣatra (Ārdrā) exact.",
      "where": "triveni.test.js:118",
-     "verbatim": "assert.ok(Math.abs(signed(asc - REF.lagna) - 0.105) < 0.01, \"lagna offset changed from the measured +0.105°\");"
+     "verbatim": "assert.ok(Math.abs(signed(asc - REF.lagna) - 0.095) < 0.01, \"lagna offset changed from the measured +0.095° (2026-10-27, the text's 24 jyās; +0.105° on Mādhava's sine)\");"
     }
    ],
    "tags": [

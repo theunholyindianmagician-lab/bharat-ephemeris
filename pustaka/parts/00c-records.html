@@ -1,0 +1,28 @@
+<h1 id="s0">0. Records of this document · <span class="sa">लेख-वृत्त</span></h1>
+
+<h2 id="s0-1">0.1. Editing history</h2>
+<table>
+  <thead><tr><th style="width:24%">Date</th><th>Change</th></tr></thead>
+  <tbody>
+    <tr><td>18 Oct 2026</td><td>First edition. Structure follows the general documentation of the Swiss Ephemeris (version 2.10, chapters 1–9 and appendices A–E) so that every topic that document treats has its counterpart here; every number is taken from this project's own certifications, measurement records and tests, or was measured for this edition with the project's own code (the scripts are named where the number appears). Topics that the Swiss Ephemeris does not have are marked <b>अतिरिक्त</b>.</td></tr>
+    <tr><td>29 Oct 2026</td><td>Second edition. Chapters 1–13 stand as Khaṇḍa I (gaṇita, the ephemeris), with an opening page of their own; Khaṇḍas II, III, IV, V, VI, VII are added (chapters 14–46: Kāla-vijñāna; Utsava and muhūrta; Jyotiṣa-mapana; Śāstra-bhaṇḍāra and śāstra-gaṇita; Vedha; Eka-yantra), with Appendices H (the module index), I (the app's pages), J (the session records). Every number in the new chapters is produced by a generator (gen-kala, gen-utsava, gen-muhurta, gen-jyotisha, gen-shastra, gen-vedha) that calls the engines at the commits named in each table's caption; nothing in the engines was changed for this edition, and what did not agree or did not run is printed where it was found. All of it is <b>अतिरिक्त</b>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s0-2">0.2. Release history</h2>
+<p>The engines were built in parallel. The table lists the releases that changed what the engines compute; the full history is in each repository (<span class="k">git log</span>, <span class="k">CHANGELOG.md</span>).</p>
+<table class="small">
+  <thead><tr><th style="width:15%">Date</th><th style="width:22%">Engine · version</th><th>What it brought</th></tr></thead>
+  <tbody>
+    <tr><td>17 Aug 2026</td><td>Offline app (first public pass)</td><td>Real computations on every page; the offline progressive web application (service worker).</td></tr>
+    <tr><td>20 Sep 2026</td><td>Bhārat Sovereign Engine 2.0.0</td><td>Graha positions from gravitation: N-body integration propagated from 154 stored epoch states (bīja anchors); IAU 2006/2000B vector reduction; 16 vargas + D81.</td></tr>
+    <tr><td>20 Sep 2026</td><td>BSE 2.1.0 – 2.2.2</td><td>Data sovereignty tools: anchor refit to theories or to one's own observations; a JPL-free anchor set; timed events (occultation, conjunction, transit) as observations; IERS ΔT refresh.</td></tr>
+    <tr><td>21–22 Sep 2026</td><td>BSE 2.3.0 – 2.4.2</td><td>The dṛk-siddhānta series: the Sūrya-Siddhānta's own structure (madhyama, manda, śīghra) with every coefficient fitted to the engine's N-body; all seven grahas ≤ 1″ in 1850–2150.</td></tr>
+    <tr><td>8 Oct 2026</td><td>Offline app</td><td>The tradition's records as data (paramparā registry); one Sūrya-Siddhānta engine (<span class="k">ss-tier.js</span>) with Parameśvara's saṃskāra as the default; the Modern Bhāratīya (dṛk) choice from our own series, refusing dates outside 1850–2150, with our own eclipse search.</td></tr>
+    <tr><td>9 Oct 2026</td><td>Offline app</td><td>Any year −50,000 … +50,000 on the text tiers; the Kerala paramparā as the fourth choice; Parameśvara's ayanāṃśa determination in the default; the Kālacakra daśā.</td></tr>
+    <tr><td>12–13 Oct 2026</td><td>Offline app</td><td>The joint measurement of the Kerala tier; Nīlakaṇṭha's placement of the planets (Tantrasaṅgraha 2.68b–74); our own true node; the fit validated out of sample (1862–2138) including tithi ends and eclipses.</td></tr>
+    <tr><td>14–15 Oct 2026</td><td>Offline app</td><td>Kāla-māna as exact rationals; the solar year's precision restored; the Moon and every graha on the default text tier as exact as the Sun; the complete Mahābhāṣya corpus.</td></tr>
+    <tr><td>16 Oct 2026</td><td>BSE 2.5.0 – 2.6.0 · offline app</td><td>The N-body's figures in their orientation of date, Pluto and the four largest asteroids, the Sun's J2, IAU 2006/2000A nutation: the dṛk tier λ ≤ 0.002″ against DE440s; the civil time scale; the bīja table; dynamical time in the text tier; the Sūrya-Siddhānta kalpa ledger.</td></tr>
+    <tr><td>17 Oct 2026</td><td>Offline app 801c8ae · 9b42fdc</td><td>Brahmā's clock and the prāṇa on both dials; a change to the text tier's Jupiter and Saturn at the ends of the served span (this commit is under review).</td></tr>
+  </tbody>
+</table>

@@ -5859,7 +5859,9 @@
        "s": 37,
        "e": 57,
        "h": "f4224640c2ca",
-       "rejected": "banned content (meta / Devanāgarī / credit)"
+       "en": "Then the affix śyan and parasmaipada apply. Just as śyan applies in the domain of yak, in the same way it would apply even in the domain of ciṇ: for 'akoṣi pādaḥ', the form 'akoṣṭa pādaḥ' would erroneously result. This fault does not arise. When śyan is enjoined in the domain of ciṇ, it blocks ciṇ. But how can ciṇ, being without another scope when enjoined in the passive and impersonal senses, be blocked? It is not without another scope; its scope is 'akāri kaṭaḥ' (the mat was made). Why should this not follow the maxim that between a rule of general definition and an expressly prescribed rule, only the expressly prescribed rule applies? If so, the teacher indicates that śyan does not apply in the domain of ciṇ.",
+       "model": "qwen2.5:14b",
+       "date": "2026-10-24"
       }
      ]
     }

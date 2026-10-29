@@ -60,7 +60,7 @@
       root.Dasha, root.Muhurta, root.Utsava, root.Parampara, null, () => root.Samskara || null, () => root.ParahitaMadhyama || null,
       () => (root.ParamparaRecord && root.ParamparaRecord.measured ? { measured: root.ParamparaRecord.measured } : null));
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function ssTierOf(K, S, D, U, G, C, GH, A, P, DA, MU, UT, PA, nodeCorpus, samskaraModule, parahitaModule, measuredModule) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function ssTierOf(K, S, D, U, G, C, GH, A, P, DA, MU, UT, PA, nodeCorpus, samskaraModule, parahitaModule, measuredModule, asTable) {
   "use strict";
   const need = { KalaDvara: K, Sphuta: S, Dhruva: D, SSUdaya: U, SSGraha: G, SSChaya: C, SSGrahana: GH, SSAhargana: A, Panchanga: P, Dasha: DA, Muhurta: MU, Utsava: UT };
   for (const [name, mod] of Object.entries(need)) if (!mod) throw new Error(`ss-tier: ${name} must be loaded before ss-tier.js`);
@@ -951,7 +951,7 @@
       : { id: "ss", label: "Sūrya-Siddhānta", labelSa: "सूर्य-सिद्धान्त", caption: "the text exactly as it stands" };
   }
 
-  return Object.freeze({
+  const API = {
     MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY, MEASURED_KEYS, AMPLITUDE_KEYS, BIJA_KEYS, TERM_KEYS, MOON_BASIS, PLANET_BASIS, DEFAULT_CANDIDATE, DEFAULT_CANDIDATES, X_TERM_KEYS, LP_TERM_KEYS, X_BASIS, A_BASIS, LP_BASIS, BIJA_SPAN_CENTURIES, useDynamicalTime, deltaTFromTable, timeScaleOf, trueNodeAt: (t, opts) => crossingNode(T_(opts), t), crossingNodeOf: (places, t, store = { crossings: [] }) => crossingNode({ places, crossings: store.crossings }, t), measuredOf, measuredFromRecord, planetWithBija, planetsAt, frameShiftOf, placesOf, centuriesOf, useMeasured, measuredRecord,
     daysOfJd, jdOfDays, spandasOfJd, meanAtDays, siteOf, useParampara, correction, label,
     calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), ayanamshaAt: (t, opts) => T_(opts).ayanamsha(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
@@ -959,5 +959,21 @@
     grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, ayanamshaRule, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,
     vimshottari, muhurtas, moonEvents, shadow, eclipsesNear,
     samskaraDeltas: (opts) => { const T = T_(opts); return T.correction ? samskaraDeltas(T.correction) : null; },
-  });
+  };
+  // The plain text (samskara: null) runs on the text's own sine, the 24 jyās of 2.17-2.22 (owner, 2026-10-27: the formulary); the
+  // paramparā tiers and the measured default keep Mādhava's sine, on which their records were measured. Every call that asks for
+  // the plain text by { samskara: null } is answered by one instance of this same factory built on the table's modules
+  // ({ samskara: null, sine: "madhava" } keeps Mādhava's); what is loaded into the tier (use*) is loaded into both.
+  if (asTable) return Object.freeze({ ...API, PLAIN_SINE: "table" });
+  let TABLE = null;
+  const tableTier = () => TABLE || (TABLE = ssTierOf(K, S.withSine("table"), D, U.withSine("table"), G.withSine("table"), C.withSine("table"), GH.withSine("table"), A,
+    P.withSine("table"), DA.withSine("table"), MU.withSine("table"), UT.withSine("table"), PA, nodeCorpus, samskaraModule, parahitaModule, measuredModule, true));
+  const plain = (args) => args.some((x) => x !== null && typeof x === "object" && !Array.isArray(x) && Object.prototype.hasOwnProperty.call(x, "samskara") && x.samskara === null && x.sine !== "madhava");
+  const routed = { PLAIN_SINE: "table" };
+  for (const [k, v] of Object.entries(API)) {
+    if (typeof v !== "function") routed[k] = v;
+    else if (/^use[A-Z]/.test(k)) routed[k] = (...args) => { const r = v(...args); tableTier()[k](...args); return r; };
+    else routed[k] = (...args) => (plain(args) ? tableTier()[k](...args) : v(...args));
+  }
+  return Object.freeze(routed);
 });

@@ -1,0 +1,57 @@
+<h1 id="s6">6. Sidereal time, lagna, bhāva, vargas and daśā · <span class="sa">नाक्षत्र काल, लग्न, भाव, वर्ग, दशा</span></h1>
+
+<h2 id="s6-1">6.1. Sidereal time · <span class="sa">नाक्षत्र अहोरात्र</span></h2>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 1.11–1.12</div>
+<div class="v">प्राणादिः कथितो मूर्तस्त्रुट्याद्योऽमूर्तसंज्ञकः । षड्भिः प्राणैर्विनाडी स्यात्तत्षष्ट्या नाडिका स्मृता ॥<br>नाडीषष्ट्या तु नाक्षत्रमहोरात्रं प्रकीर्तितम् । तत्त्रिंशता भवेन्मासः सावनोऽर्कोदयैस्तथा ॥</div>
+<div class="t">“Time beginning with the prāṇa is called embodied; beginning with the truṭi, unembodied. Six prāṇas make a vināḍī, sixty of these a nāḍikā; sixty nāḍīs are declared the sidereal day-and-night. Thirty of these make a month; the civil month likewise, by sunrises.”</div></div>
+<p>The text defines time by the star-wheel's turn: 21,600 prāṇas in a sidereal day, one prāṇa for each kalā of the turn — time is the angle the wheel has turned (<span class="k">kala-dvara.js</span>). In a yuga the wheel turns 1,582,237,828 times while 1,577,917,828 civil days pass (1.34–1.37). The dṛk tier uses the Earth Rotation Angle with the IAU 2006 GMST and the equation of the equinoxes (apparent sidereal time, GAST).</p>
+
+<h2 id="s6-2">6.2. Lagna and madhya-lagna · <span class="sa">लग्न, दशम</span></h2>
+<p>The text tier finds the lagna by the text's rising-times — the asus of each sign at the place, from the sine table and 1397 (2.28, 2.60–2.63; <span class="k">ss-udaya.js</span>) — and the time between two points of the ecliptic by the same arithmetic. The measured tiers hold a measured meridian correction. The dṛk tier computes the ascendant and the midheaven from the apparent sidereal time and the true obliquity, minus the true ayanāṃśa.</p>
+<table class="small">
+  <caption>Lagna on the seven test dates of 2.1.2 (Ujjayinī): the dṛk value and the difference of the other tiers and engines, arc-minutes (measured 17 Oct 2026).</caption>
+  <thead><tr><th>Date</th><th>dṛk lagna</th><th class="n">SS + Parameśvara</th><th class="n">Kerala</th><th class="n">pure SS</th><th class="n">BSE</th><th class="n">bharatephemeris.com</th><th class="n">Vedic Ghaḍī</th></tr></thead>
+  <tbody>
+    <tr><td>1900-01-01 06:00</td><td>Dhanu 0°59.7′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−6.67</td><td class="n">0.00</td><td class="n">0.03</td><td class="n">0.00</td></tr>
+    <tr><td>1950-01-26 06:00</td><td>Dhanu 23°17.7′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−28.02</td><td class="n">0.00</td><td class="n">0.08</td><td class="n">0.00</td></tr>
+    <tr><td>2000-01-01 06:00</td><td>Vṛścika 29°24.8′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−20.38</td><td class="n">−0.08</td><td class="n">−0.16</td><td class="n">−0.08</td></tr>
+    <tr><td>2026-10-17 06:00</td><td>Kanyā 23°01.4′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−12.72</td><td class="n">0.01</td><td class="n">0.03</td><td class="n">0.01</td></tr>
+    <tr><td>2026-10-17 17:37</td><td>Mīna 23°45.9′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−43.49</td><td class="n">0.01</td><td class="n">−0.05</td><td class="n">0.02</td></tr>
+    <tr><td>2050-06-21 06:00</td><td>Mithuna 8°32.0′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−0.59</td><td class="n">0.00</td><td class="n">0.09</td><td class="n">0.00</td></tr>
+    <tr><td>2100-01-01 06:00</td><td>Vṛścika 28°42.6′</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">−34.16</td><td class="n">0.00</td><td class="n">0.07</td><td class="n">0.00</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s6-3">6.3. Bhāva · <span class="sa">भाव-मध्य और भाव-सन्धि</span></h2>
+<p>The Swiss Ephemeris offers some twenty Western house systems. Bhāratīya jyotiṣa uses the rāśi itself as the bhāva (the whole-sign chart) and, for the bhāva-cakra, the method of Śrīpati: the four kendras — lagna, pātāla (IC), asta-lagna (DSC), madhya-lagna (MC) — are bhāva-madhyas; each quadrant between them is trisected for the other madhyas; each sandhi lies halfway between two madhyas (<span class="k">bhavaModel</span>, <span class="k">bhavaMadhyasFrom</span>, <span class="k">bhavaSandhisDeg</span>). The model reports its own reliability: a bhāva span under 1° is flagged degenerate, and a latitude at or beyond 66.5622° is flagged for caution. The Western systems (Placidus, Koch, Regiomontanus, Campanus, Alcabitius, Topocentric and the rest) are not implemented.</p>
+
+<h2 id="s6-4">6.4. Special lagnas and points</h2>
+<p>The Bhāva, Horā and Ghaṭī lagnas and Prāṇapada (<span class="k">computeSpecialLagnas</span>), the Indu lagna, the Bhṛgu bindu, the Ārūḍha padas (<span class="k">computeArudhaPadas</span>), Argala (<span class="k">computeArgala</span>), and the upagrahas of 2.3. These take the place of the Swiss Ephemeris' Vertex, East Point and the other derived points.</p>
+
+<h2 id="s6-5">6.5. Vargas · <span class="sa">षोडश-वर्ग और आगे</span></h2>
+<table class="small">
+  <thead><tr><th>Varga</th><th>Name</th><th>Varga</th><th>Name</th><th>Varga</th><th>Name</th><th>Varga</th><th>Name</th></tr></thead>
+  <tbody>
+    <tr><td>D1</td><td>Rāśi</td><td>D7</td><td>Saptāṃśa</td><td>D16</td><td>Ṣoḍaśāṃśa</td><td>D30</td><td>Triṃśāṃśa</td></tr>
+    <tr><td>D2</td><td>Horā</td><td>D9</td><td>Navāṃśa</td><td>D20</td><td>Viṃśāṃśa</td><td>D40</td><td>Khavedāṃśa</td></tr>
+    <tr><td>D3</td><td>Drekkāṇa</td><td>D10</td><td>Daśāṃśa</td><td>D24</td><td>Caturviṃśāṃśa</td><td>D45</td><td>Akṣavedāṃśa</td></tr>
+    <tr><td>D4</td><td>Caturthāṃśa</td><td>D12</td><td>Dvādaśāṃśa</td><td>D27</td><td>Saptaviṃśāṃśa</td><td>D60</td><td>Ṣaṣṭyāṃśa</td></tr>
+  </tbody>
+</table>
+<p>The sixteen Parāśarī vargas are computed by every engine; beyond them the offline app adds D144 (Dvādaśa-dvādaśāṃśa), the Bhārat Sovereign Engine D81, the web engine D144 and D150, Vedic Ghaḍī 21 vargas and the Pūrṇāṅka engine 24. Measured on a common set of placements (17 Oct 2026), the sixteen Parāśarī vargas agree 100% across all five engines. The vargas beyond them follow different conventions in different engines (D5, D11, D81, D108: 52–67% agreement between Vedic Ghaḍī and the Pūrṇāṅka engine; D144 in two conventions); each engine names its convention, and none is called "the" convention here.</p>
+<div class="extra"><p><b>सूक्ष्म-काल — the resolution the vargas demand.</b> A varga placement is decided only when the body is farther from the nearest part boundary than the uncertainty of its longitude. One ṣaṣṭyāṃśa (D60) is 30′, one nāḍyaṃśa (D150) is 12′; the lagna moves about a degree in four minutes of clock, the Moon 13° in a day. <span class="k">sukshma-kala.js</span> computes, with exact division arithmetic, how close each placement is to its boundary and what birth-time precision decides it; <span class="k">placementPrecision</span> and <span class="k">vargaMarginArcsec</span> report it for every chart.</p></div>
+
+<h2 id="s6-6">6.6. Daśā · <span class="sa">दशा</span></h2>
+<div class="shastra"><div class="loc">Bṛhat-Parāśara-Horāśāstra 46.3</div>
+<div class="v">दशाबहुविधास्तासु मुख्या विंशोत्तरी मता ।<br>कैश्चिदष्टोत्तरी कैश्चित् कथिता षोडशोत्तरी ॥</div>
+<div class="t">“The daśās are of many kinds; among them the Viṃśottarī is held to be the chief; some tell the Aṣṭottarī, some the Ṣoḍaśottarī.”</div></div>
+<ul>
+  <li><b>Viṃśottarī</b> to five levels (mahā, antar, pratyantar, sūkṣma, prāṇa), exact, as Parāśara computes it (46.12–46.15): from Kṛttikā, three rounds of the lords Sūrya, Candra, Kuja, Rāhu, Guru, Śani, Budha, Ketu, Śukra; the full life 120 years; years 6, 10, 7, 18, 16, 19, 17, 7, 20 (<span class="k">dasha.js</span>).</li>
+  <li><b>Yoginī</b>: Maṅgalā, Piṅgalā, Dhānyā, Bhrāmarī, Bhadrikā, Ulkā, Siddhā, Saṅkaṭā (1 to 8 years).</li>
+  <li><b>Kālacakra</b>, Parāśara 46.52–46.100, on the 108-cell lattice of 27 nakṣatras × 4 pādas, savya and apasavya triads (<span class="k">kalachakra.js</span>).</li>
+  <li>The web engine carries 12 daśā systems; the Pūrṇāṅka engine several more.</li>
+</ul>
+
+<h2 id="s6-7">6.7. The other products of jyotiṣa</h2>
+<p>Aṣṭakavarga with its śodhana, Ṣaḍbala with the required rūpas, the Jaimini chara-kārakas, the classical yogas, Puṣkara and Mṛtyu bhāga, the birth doṣas and their śānti, the nakṣatra details (lord, deity, pāda, bhukta), the muhūrta windows (Rāhu-kāla, Abhijit, the auspicious-window scan), tithi-dagdha, the nāḍī-aṃśa — on whichever tier the chart is cast. Their rules come from the Bṛhat-Parāśara-Horāśāstra, whose two-witness canon of 3,943 verses is part of the library (corpus/bphs/canon.json).</p>
+<p class="note">The muhūrta windows in full, with their sources, and a daily table for 2026: chapter 21; the saṅkalpa: chapter 22.</p>

@@ -1,0 +1,36 @@
+<h1 id="s13">13. Anusandhāna — the research in progress · <span class="sa">अनुसन्धान</span></h1>
+<div class="extra"><p>The śāstra encodes more than has yet been decoded. This chapter records, without claiming more than has been shown, where the search stands. Each item names what was tested and what the test found; the search continues on every one.</p></div>
+
+<h2 id="s13-1">13.1. The numbers of the text, decoded from the verse words</h2>
+<p>Every number that the Sūrya-Siddhānta states in word-numerals (bhūtasaṅkhyā) is decoded from the verse's own words — the first word is the units, a word worth more than nine contributes its digits reversed — and the test re-decodes each one and checks the text's own internal proofs: the versed-sine table is R minus the sine table read backwards, the yuga counts follow from three integers. Where printed editions once carried a slip that the verse words contradict, the slip is listed as forbidden and the test fails if it reappears (<span class="k">corpus/surya-siddhanta/numbers.json</span>). The same is done for Āryabhaṭa's letter-numerals (the Gītikāpāda words decoded by his own rule, <span class="k">katapayadi.js decodeAryabhata</span>) and for Kaṭapayādi.</p>
+
+<h2 id="s13-2">13.2. Cycles hidden in the yuga integers</h2>
+<p>Because every period of the text is a ratio of integers, the cycles that the tradition used to predict eclipses and conjunctions can be read off exactly:</p>
+<table class="small">
+  <thead><tr><th>Cycle</th><th>From the Sūrya-Siddhānta's integers</th><th class="n">Difference</th></tr></thead>
+  <tbody>
+    <tr><td>Saros (eclipse return)</td><td>223 synodic months = 6585.3211 d; 242 draconic months = 6585.3640 d; 239 anomalistic months = 6585.5494 d</td><td class="n">−0.043 d · −0.228 d</td></tr>
+    <tr><td>Inex</td><td>358 synodic months = 10571.9505 d; 388.5 draconic months = 10571.9584 d</td><td class="n">−0.008 d</td></tr>
+    <tr><td>235 lunations and 19 years</td><td>235 synodic months = 6939.6882 d; 19 sidereal years = 6939.9164 d</td><td class="n">−0.228 d</td></tr>
+    <tr><td>Guru–Śani conjunction</td><td>4,320,000 / (364,220 − 146,568) = 19.848 years</td><td class="n">—</td></tr>
+    <tr><td>Guru–Śani 1 : 2</td><td>4,320,000 / |364,220 − 2 × 146,568| = 60.77 years — the Bārhaspatya sixty</td><td class="n">—</td></tr>
+    <tr><td>Guru–Śani 2 : 5 (the great inequality)</td><td>2 × 364,220 − 5 × 146,568 = −4,400 revolutions a yuga: 981.8 years</td><td class="n">modern ≈ 883 years</td></tr>
+  </tbody>
+</table>
+<p>The 2 : 5 argument is the strongest planetary resonance of the solar system (in Saturn about 48′, in Jupiter about 20′, from the VSOP87 terms); the text's integers carry it, with a period of 981.8 years against the modern 883. The dṛk series contains it explicitly; the text tiers' measured layer carries it for Jupiter and Saturn inside the fit window, and the great inequality is why those two planets are the first to separate from the sky outside it (2.1.6).</p>
+
+<h2 id="s13-3">13.3. The Śrī Yantra and the orbits of the grahas</h2>
+<p>The hypothesis that the points where the lines of the Śrī Yantra (four Śiva and five Śakti triangles) intersect correspond to the meeting points of the grahas' orbits was tested on 17 October 2026: the yantra was built in its optimal form (the Kulaichev construction as published by Chiodo, 2021: 73 intersection points, 18 marma points, 43 small triangles), 28 mappings to orbital quantities were fixed in advance, and each was tested against thousands of random but valid yantras and random point sets, with a correction for the 28 tests. No orbits of the grahas actually cross (the least distance between any two is at least 0.26 AU); what crosses are the orbital planes — 30 mutual node lines, the 10 nodes of the five planets, Rāhu and Ketu. None of the 28 mappings was better than chance under the stated tests. The Sūrya-Siddhānta's own kakṣā radii, set in proportion to the periods (ch. 12), give the modern distances by Kepler's law to 0.1%; Venus' śīghra circle meets Venus' kakṣā at 46.4°, its greatest elongation. The next step is a mapping that a grantha itself states — which triangle or marma belongs to which graha — tested in the same way.</p>
+
+<h2 id="s13-4">13.4. The observation of our own sky · <span class="sa">वेध</span></h2>
+<p>The tradition's loop is <i>gaṇita → vedha → antara → saṃskāra → parīkṣā</i>. Bharat Ephemeris has built every part of it: the instruments of chapter 13 for the owner's latitude (<span class="k">yantra.js</span>), the shadow record of chapter 3 (<span class="k">ss-chaya.js</span>), a sealed, hash-chained observation ledger that refuses what an instrument cannot have produced (<span class="k">vedha-lekha.js</span>), and on the physical side a refit of the N-body's anchors to one's own timings (occultations ≈ 0.15″ per 0.3 s, conjunctions, meridian transits). The ledger holds no observations yet. The first season of the owner's own vedha — star transits, eclipse contacts, crescents, the Moon on a junction star, with the predictions written first — is what will make the corrections of Bharat Ephemeris its own in the full sense the paramparā meant.</p>
+
+<h2 id="s13-5">13.5. Readings still open</h2>
+<ul>
+  <li>Which Caitra opens the year when Caitra is adhika (no local text says; the convention is marked unverified).</li>
+  <li>The order of the four fixed karaṇas: the verse's order (Śakuni, Nāga, Catuṣpada, Kiṃstughna) and the common order (Śakuni, Catuṣpada, Nāga, Kiṃstughna).</li>
+  <li>Prajāpati's two placements in 8.20, and Uttarāṣāḍhā's vikṣepa in 8.8.</li>
+  <li>The saṃvatsara: which remainder of 1.55 is Vijaya.</li>
+  <li>The Moon's representation floor in the dṛk series and the span-limited deep pushes recorded in the Bhārat Sovereign Engine's changelog (2.4.7).</li>
+  <li>The text tier's Jupiter and Saturn at the ends of the served span (commit 9b42fdc, under review).</li>
+</ul>
