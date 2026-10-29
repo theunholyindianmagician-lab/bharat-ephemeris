@@ -1211,6 +1211,9 @@
   },
   {
    "v": "2.53",
+   "forbidden": [
+    "83"
+   ],
    "items": [
     {
      "what": "Mars turns retrograde at śīghra-kendra",
@@ -1243,12 +1246,14 @@
     },
     {
      "what": "Venus",
-     "words": "guṇa-aṣṭa",
+     "words": "guṇa-aṣṭi",
      "values": [
       3,
-      8
+      16
      ],
-     "n": 83
+     "n": 163,
+     "reading": "guṇāṣṭibhiḥ (Burgess 1860; owner decision D15, 2026-10-29); aṣṭi = 16 as in 3.44 kha-aga-aṣṭi",
+     "variant": {"words": "guṇa-aṣṭa", "values": [3, 8], "n": 83, "source": "transmitted e-text गुणाष्टभिः; contradicts 2.55 and the text's own model (≈167°)"}
     },
     {
      "what": "Saturn",

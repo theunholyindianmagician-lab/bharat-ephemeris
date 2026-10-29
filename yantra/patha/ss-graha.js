@@ -37,7 +37,7 @@
  *               subtracted from Makara.
  *   2.50-2.51   true motion: (śīghrocca's motion − manda motion) × (karṇa − R) ÷ karṇa, added to the manda motion when the
  *               karṇa exceeds R, subtracted when less; when the subtraction exceeds the motion, the remainder is retrograde.
- *   2.53-2.55   the texts' station kendras 164, 144, 130, 83 (the word guṇa-aṣṭa), 115; retrogression ends at 360° − κ; the
+ *   2.53-2.55   the texts' station kendras 164, 144, 130, 163 (guṇāṣṭibhiḥ, aṣṭi = 16; D15 — e-text guṇāṣṭabhiḥ = 83 is a variant), 115; retrogression ends at 360° − κ; the
  *               planet then stands in the 7th, 8th, 8th, 7th, 9th sign from its śīghrocca. These are compared, not imposed.
  *   2.56-2.57   the node of Mars, Jupiter, Saturn takes the (final) śīghra equation as the planet does; of Mercury and Venus
  *               the third (manda) equation, reversed ("vāmam"); latitude = jyā(planet − node′) — for Mercury and Venus
@@ -78,7 +78,7 @@
     mars:    Object.freeze({ rev: 2296832n, inner: false, mandocca: 204n, node: 214n, manda: [75, 72], sighra: [235, 232], lat: 90, station: 164, house: 7, viskambha: 30 }),
     mercury: Object.freeze({ rev: 17937060n, inner: true, mandocca: 368n, node: 488n, manda: [30, 28], sighra: [133, 132], lat: 120, station: 144, house: 8, viskambha: 45 }),
     jupiter: Object.freeze({ rev: 364220n, inner: false, mandocca: 900n, node: 174n, manda: [33, 32], sighra: [70, 72], lat: 60, station: 130, house: 8, viskambha: 52.5 }),
-    venus:   Object.freeze({ rev: 7022376n, inner: true, mandocca: 535n, node: 903n, manda: [12, 11], sighra: [262, 260], lat: 120, station: 83, house: 7, viskambha: 60 }),
+    venus:   Object.freeze({ rev: 7022376n, inner: true, mandocca: 535n, node: 903n, manda: [12, 11], sighra: [262, 260], lat: 120, station: 163, house: 7, viskambha: 60 }),
     saturn:  Object.freeze({ rev: 146568n, inner: false, mandocca: 39n, node: 662n, manda: [49, 48], sighra: [39, 40], lat: 120, station: 115, house: 9, viskambha: 37.5 }),
   });
   const MOON_ORBIT_YOJANA_PER_ARCMIN = 15;                                                 // 7.14 "tithi"; 324,000 ÷ 21,600 (12.83)

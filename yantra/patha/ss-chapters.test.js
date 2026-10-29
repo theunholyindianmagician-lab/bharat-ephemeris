@@ -67,7 +67,7 @@ test('1.52: (2N + 1) and (3N + 1) counted from Sunday = 1 are the weekdays on wh
   }
 });
 
-test('2.53-2.55: the text\'s own śīghra model puts the stations near 2.53 for four planets — and Venus near 167°, not 83°', () => {
+test('2.53-2.55: the text\'s own śīghra model puts the stations near 2.53 — Venus near 167°, the reading guṇāṣṭibhiḥ 163° (D15), not the e-text\'s 83°', () => {
   const sun = item('1.29', 0);
   const P = {   // [revolutions, superior?, śīghra epicycle even end, odd end (2.36-2.37), 2.53, 2.55's sign]
     mars: [item('1.30', 1), true, item('2.36', 0), item('2.37', 0), item('2.53', 0), 7],
@@ -93,12 +93,12 @@ test('2.53-2.55: the text\'s own śīghra model puts the stations near 2.53 for 
       prev = v;
     }
     assert.equal(sign(station[name]), house, `${name}: the model's station is in 2.55's sign`);
-    if (name !== 'venus') assert.equal(sign(text), house, `${name}: 2.53's ${text}° is in 2.55's sign`);
+    assert.equal(sign(text), house, `${name}: 2.53's ${text}° is in 2.55's sign`);
   }
   assert.ok(Math.abs(station.mars - 164) < 1 && Math.abs(station.mercury - 144) < 3 && Math.abs(station.saturn - 115) < 3 && Math.abs(station.jupiter - 130) < 7);
   assert.ok(Math.abs(station.venus - 167) < 1.5, `Venus ${station.venus}`);
-  assert.equal(item('2.53', 3), 83, 'the transmitted word guṇa-aṣṭa');
-  assert.equal(sign(83), 10, '83° would put Venus in the tenth sign, against 2.55\'s seventh');
+  assert.equal(item('2.53', 3), 163, 'the reading guṇāṣṭibhiḥ: guṇa 3, aṣṭi 16 (D15)'); assert.ok(Math.abs(station.venus - item('2.53', 3)) < 5, `Venus: model ${station.venus} vs reading 163`);
+  assert.equal(sign(83), 10, 'the e-text variant guṇāṣṭabhiḥ (83°) would put Venus in the tenth sign, against 2.55\'s seventh');
 });
 
 test('2.15-2.16: the literal recursion (second difference = sine ÷ 225) does not reproduce the 2.17-2.22 table', () => {

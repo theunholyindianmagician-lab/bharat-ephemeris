@@ -236,14 +236,14 @@ test('2.51-2.55: stations of the text\'s model against 2.53 and 2.55 — by the 
   }
   console.log('[measured] stations, κ = the fourth operation\'s śīghra kendra (2.53 "caturtheṣu"), ±60 years from 2026 (Mercury ±20):\n  ' + lines.join('\n  '));
   const P = res.place, T = res.text;
-  // the place's own stations: 2.53's numbers for Mars, Mercury, Saturn; Jupiter 6° short; Venus at 167°, never near 83°
+  // the place's own stations: 2.53's numbers for Mars, Mercury, Saturn; Jupiter 6° short; Venus at 167° against the reading 163° (D15), never near the e-text's 83°
   for (const n of ['mars', 'mercury', 'saturn']) assert.ok(Math.abs(P[n].kv.mean - G.PLANETS[n].station) < 2.5, n);
   assert.ok(G.PLANETS.jupiter.station - P.jupiter.kv.mean > 5 && G.PLANETS.jupiter.station - P.jupiter.kv.mean < 7);
-  assert.ok(Math.abs(P.venus.kv.mean - 167) < 1 && P.venus.kv.min - 83 > 80, `Venus ${P.venus.kv.mean}`);
+  assert.ok(Math.abs(P.venus.kv.mean - 167) < 1 && P.venus.kv.min - 83 > 80, `Venus ${P.venus.kv.mean}`); assert.ok(Math.abs(P.venus.kv.mean - G.PLANETS.venus.station) < 5, `Venus: place ${P.venus.kv.mean} vs reading ${G.PLANETS.venus.station}`);
   // 2.55: every station of the place falls in the text's sign, Venus in the seventh with Mars; 83° would be the tenth
   for (const n of G.NAMES) assert.deepEqual(Object.keys(P[n].houses), [String(G.PLANETS[n].house)], `${n}: 2.55`);
   assert.equal(G.houseFromSighrocca(83), 10);
-  for (const n of ['mars', 'mercury', 'jupiter', 'saturn']) assert.equal(G.houseFromSighrocca(G.PLANETS[n].station), G.PLANETS[n].house, `2.53's ${n} is in 2.55's sign`);
+  for (const n of G.NAMES) assert.equal(G.houseFromSighrocca(G.PLANETS[n].station), G.PLANETS[n].house, `2.53's ${n} is in 2.55's sign`);
   // 2.54: retrogression ends near 360° − κ of its start
   for (const n of G.NAMES) assert.ok(Math.abs(P[n].sym.min) < 4 && Math.abs(P[n].sym.max) < 4 && Math.abs(T[n].sym.mean) < 0.5, `${n}: 2.54`);
   // the zero of 2.51's motion comes earlier in κ than the place's station, for every planet, and splits Mars and Jupiter across two signs
