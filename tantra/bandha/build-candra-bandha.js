@@ -5,7 +5,7 @@
  * The engine derives the bandha itself from whatever record it loads (bija-samskara.js deriveBandha, exact); this file writes the
  * same integers out, with the record's sha256, the identities and the month, so they can be read and checked (test-bija.js
  * gate 13: when the sha256 is the record's the two must agree to the last digit). Every seal script calls build() right after
- * it writes bija-patra.json. Run by hand: node scripts/bandha/build-candra-bandha.js
+ * it writes bija-patra.json; build() then rebuilds rahu-ketu-sandhi.json (the Rāhu–Ketu laws, measured on the engine's crossings). Run by hand: node scripts/bandha/build-candra-bandha.js
  */
 const fs = require('fs');
 const path = require('path');
@@ -50,6 +50,9 @@ function build({ quiet = false } = {}) {
   };
   fs.writeFileSync(path.join(ROOT, 'candra-bandha.json'), JSON.stringify(out, null, 1) + '\n');
   if (!quiet) console.log('candra-bandha.json for record', rec.sha256.slice(0, 16), '— month', out.month.synodic, '=', bound.slice(0, 32), `(sky at the epoch to ${agree} decimals)`);
+  // the Rāhu–Ketu laws are measured on the engine's own crossings, so they follow every seal too — in a fresh process, which reads
+  // the record just written (a seal script may hold the old one in its cache)
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-rahu-ketu-sandhi.js')], { stdio: quiet ? 'ignore' : 'inherit' });
   return out;
 }
 
