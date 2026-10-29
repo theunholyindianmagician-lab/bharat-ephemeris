@@ -300,6 +300,9 @@ function moonAt(cm0, P) {
   if (dm) lam = mod360(lam + sidePoly(dm.eq, cm.du) * MG.jya(k) + sidePoly(dm.evec, cm.du) * MG.jya(2 * (cm.c.moon - cm.c.sun) - k) + sidePoly(dm.vari, cm.du) * MG.jya(2 * (cm.c.moon - cm.c.sun)));
   const F = lam - cm.c.rahu;
   let beta = (Mo.incl || 4.5) * MG.jya(F) + termSum(Mo.latTerms, [cm.B[0], cm.B[1], cm.B[2], F, ...cm.B.slice(4)], cm.Ts);
+  // the pāta's vṛddhi inside the latitude (2026-10-29): the Moon crosses the Sun's path where its own pāta is, which runs off the
+  // mean one as Σ cₖ·Tˢᵏ (record: latVrddhi[k] for the power k) — seen as koṭijyā(F) × that; found from the crossings against NASA's
+  if (Mo.latVrddhi) { let p = 0, x = 1; for (const ck of Mo.latVrddhi) { p += ck * x; x *= cm.Ts; } beta += p * MG.kojya(F); }
   if (dm) beta += sidePoly(dm.incl, cm.du) * MG.jya(F);
   if (cm.du) [lam, beta] = dirghaPhala('moon', cm, lam, beta);
   return { lam, beta, kendra: k };

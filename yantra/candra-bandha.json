@@ -3,7 +3,7 @@
  "technique": "the record's own mean rates (SS integers + bīja slots) at the epoch × the para's civil days (the text's, SS 1.37), rounded to whole revolutions; the place at the epoch (dhruva) and the slots' T² part (vṛddhi) in whole arc-spandas; exact, every number of the record taken as its written decimal. The engine derives the same itself (bija-samskara.js deriveBandha); this file witnesses it.",
  "boundTo": {
   "file": "bija-patra.json",
-  "paramsSha256": "2f12b3b126d98914c1f45041572149d70fd1633a583701b9dc657d7e2179b563"
+  "paramsSha256": "4e4cd31bad7c3d9c0b5e545eb152591d1e53df67638c805cfe64f5784a572b17"
  },
  "epoch": {
   "civilAhargana": 1871845,
