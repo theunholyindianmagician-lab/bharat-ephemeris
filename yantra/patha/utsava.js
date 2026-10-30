@@ -179,7 +179,7 @@
   const RULES = Object.freeze([
     { id: "vasanta-pancami", name: "Vasanta Pañcamī", month: "Māgha", paksha: S_, tithi: 5, kala: "purvahna", prefer: "more" },
     { id: "mahashivaratri", name: "Mahāśivarātri", month: "Māgha", paksha: K_, tithi: 14, kala: "nishitha", prefer: "more", purnimanta: "Phālguna" },
-    { id: "holika-dahana", name: "Holikā Dahana", month: "Phālguna", paksha: S_, tithi: 15, kala: "pradosha", prefer: "second", avoid: ["Viṣṭi"] },
+    { id: "holika-dahana", name: "Holikā Dahana", month: "Phālguna", paksha: S_, tithi: 15, kala: "pradosha", prefer: "second", avoid: ["Viṣṭi"], bhadra: "next-pradosha" },
     { id: "holi", name: "Holī (Vasantotsava)", after: "holika-dahana", days: 1 },
     { id: "ugadi", name: "Caitra Navarātri begins · Ugādi · Guḍī Pāḍavā", month: "Caitra", paksha: S_, tithi: 1, kala: "sunrise", prefer: "first" },
     { id: "rama-navami", name: "Rāma Navamī", month: "Caitra", paksha: S_, tithi: 9, kala: "madhyahna", prefer: "more" },
@@ -285,7 +285,7 @@
       const W = kalaWindows(N, site, opts, { moon: rule.kala === "candrodaya" }); if (!W) continue;
       const w = W[rule.kala]; if (!w) continue;
       const share = rule.kala === "sunrise" || rule.kala === "candrodaya" ? (span.start <= w[0] && w[0] < span.end ? 1 : 0) : overlap(w, [span.start, span.end]) / (w[1] - w[0]);
-      cands.push({ N, window: w, share, rise: W.rise, next: W.next, atSunrise: span.start <= W.rise && W.rise < span.end });
+      cands.push({ N, W, window: w, share, rise: W.rise, next: W.next, atSunrise: span.start <= W.rise && W.rise < span.end });
     }
     if (!cands.length) return null;      // no civil day near the tithi has the rule's kāla window (a polar day, or no moonrise)
     if (rule.viddha === "arunodaya" || rule.viddha === "sunrise") {   // Vaiṣṇava (D16) [unverified: common practice]: udaya-vyāpinī;
@@ -314,6 +314,20 @@
       for (const [b0, b1] of bad) free = free.flatMap(([f0, f1]) => (b1 <= f0 || b0 >= f1 ? [[f0, f1]] : [[f0, b0], [b1, f1]].filter(([x, y]) => y - x > 1e-6)));
       res.free = free;
       if (!free.length) { const after = bad.find(([b0, b1]) => b1 > inWin[0] && b1 < span.end); res.afterAvoided = after ? [after[1], span.end] : null; }
+      // The whole window under the avoided karaṇa (Phālguna pūrṇimā: its first half is always Viṣṭi, by the karaṇa count), on a
+      // rule that says where to go then — rule.bhadra === "next-pradosha" [पाठ: Dharmasindhu, Phālguna-pūrṇimā-nirṇaya;
+      // Nirṇayasindhu 2 — the editions are not in the repository, so unverified]: bhadrā ending before midnight → the rite
+      // after it the same night; bhadrā running past midnight, and no second day holding the tithi at this kāla → the next
+      // day's window, in pratipad. Bhadrā-puccha (the rite in the tail of the bhadrā) is not modelled.
+      if (!free.length && rule.bhadra === "next-pradosha") {
+        const b = bad.find(([b0, b1]) => b0 < inWin[1] && b1 > inWin[0]), midnight = (pick.W.nishitha[0] + pick.W.nishitha[1]) / 2;
+        if (b && b[1] <= midnight) { res.free = [[b[1], midnight]]; res.bhadra = { ends: b[1], reason: "bhadrā ends before midnight: the rite after it, the same night" }; }
+        else if (b && hits.length <= 1) {
+          const W2 = kalaWindows(pick.N + 1, site, opts), w2 = W2 && W2[rule.kala];
+          if (w2) Object.assign(res, { N: pick.N + 1, window: w2, share: overlap(w2, [span.start, span.end]) / (w2[1] - w2[0]), free: [w2], afterAvoided: undefined,
+            bhadraShift: { from: pick.N, ends: b[1], reason: "bhadrā covers the window and runs past midnight, and no second day holds the tithi at this kāla: the next day's window (pratipad)" } });
+        }
+      }
     }
     return res;
   }
