@@ -52,7 +52,7 @@ const Katapayadi = require('./katapayadi.js');
 const ParahitaMadhyama = require('./parahita-madhyama.js');
 const Candravakya = require('./candravakya.js');
 const Gurutva = require('./gurutva-sarani.js');
-const Udaya = require('./udaya-bija.js');
+const Udaya = require('../udaya-bija.js');
 const num = (x) => (typeof x === 'bigint' ? Number(x) : (x && x.toNumber ? x.toNumber() : Number(x)));
 /** The Sun for the frame's sunrise: the gurutva-sāraṇī inside its window, the text outside it. */
 const sunForUdaya = (t) => { const g = Gurutva.grahasAt(t); return g ? { lam: g.surya.lam, beta: g.surya.beta } : { lam: Sphuta.sphutaAtDays(t).sun, beta: 0 }; };

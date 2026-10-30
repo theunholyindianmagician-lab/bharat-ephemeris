@@ -1,16 +1,16 @@
 'use strict';
 const fs = require('fs');
-const engine = require('./index');
+const engine = require('../yantra/index');
 const { Rational, Q, N_SPANDAS } = engine;
 // the engine's default tier (bīja) Sun and Moon, as arcminutes
 const tierArcmin = (aharganaQ, k) => { const lam = engine.bijaSamskara.bijaGrahas(Rational.from(aharganaQ).toNumber()).grahas[k].lam; return Q(BigInt(Math.round((((lam % 360) + 360) % 360) * 60 * 1e9)), 1000000000n); };
 
-const R = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const R = require('../tantra/_roots.js').BEO, P_ = require('../tantra/_roots.js').PATHA;   // R: the archived bharat-ephemeris-offline checkout (its served tier, for comparison); P_: this repository's text tier
 for (const f of ['siddhanta-bija.js','siddhanta-drik.js','siddhanta-tier.js']) require(R+f);
-const ST = require(R + 'ss-tier.js');
+const ST = require(P_ + 'ss-tier.js');
 const STier = require(R + 'siddhanta-tier.js');
-const K = require(R + 'kala-dvara.js');
-const U = require(R + 'utsava.js');
+const K = require(P_ + 'kala-dvara.js');
+const U = require(P_ + 'utsava.js');
 
 const UJJAIN_LAT = 23.18;
 const UJJAIN_LON = 75.76833;

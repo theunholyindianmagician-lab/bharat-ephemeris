@@ -11,10 +11,10 @@
  *            aberration — then the owner's own precession–nutation matrix (EO), the very reduction his sky uses.
  * A comparison that subtracts any other ayanāṃśa (the text's SS 3.9, Swiss's, a linear one) from NASA is in another frame: biased.
  */
-const SSP = require('path').join(__dirname, '..', '..') + '/', BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP = require('path').join(__dirname, '..', 'yantra') + '/', BEO = (process.env.BEO_ARCHIVE || require('os').homedir() + '/Projects/bharat-ephemeris-offline') + '/';
 require(BEO + 'math-core.js');
 const ST = require(BEO + 'siddhanta-tier.js'), EO = require(BEO + 'siddhanta-drik.js').EO;
-const SPK = require('./spk.js').open('/Users/theunholyindianmagician/de432s.bsp');
+const SPK = require('./spk.js').open(process.env.DE432S || require('os').homedir() + '/de432s.bsp');
 const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, J2000 = 2451545, D = 180 / Math.PI, LANKA = 75.7885 / 360;
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));

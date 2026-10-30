@@ -10,7 +10,7 @@
  */
 
 const assert = require('assert');
-const engine = require('./index');
+const engine = require('../yantra/index');
 
 console.log('================================================================');
 console.log('  PARĀŚARA · BHṚGU · INTEGER N-BODY ENGINE VERIFICATION SUITE   ');

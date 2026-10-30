@@ -27,8 +27,8 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const Drik = require('./purnanka-drik-tier.js');
-const { N_SPANDAS, Q, Rational } = require('./spanda-lattice.js');
+const Drik = require('../tulana/purnanka-drik-tier.js');
+const { N_SPANDAS, Q, Rational } = require('../yantra/spanda-lattice.js');
 
 // Load high-precision reference dataset
 const REF_DATA_PATH = path.join(__dirname, 'test-drik-reference-data.json');

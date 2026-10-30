@@ -7,7 +7,7 @@
  */
 const path = require('path');
 const F = require('./nasa-frame.js'), { wrap } = F;
-const ROOT = path.join(__dirname, '..', '..') + '/', RK = require(ROOT + 'rahu-ketu-sandhi.js'), BM = require(ROOT + 'bija-samskara.js');
+const ROOT = path.join(__dirname, '..', 'yantra') + '/', RK = require(ROOT + 'rahu-ketu-sandhi.js'), BM = require(ROOT + 'bija-samskara.js');
 const P = BM.patra().params, LANKA = F.LANKA;
 // NASA's crossings: latitude of its Moon in our frame through zero
 const latN = (jd) => F.nasa('moon', jd).lat;

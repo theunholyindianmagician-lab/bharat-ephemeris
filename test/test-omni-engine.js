@@ -4,20 +4,20 @@
  */
 
 const assert = require('assert');
-const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
-const { evaluateAll24Vargas, evaluateShodashavargas, RASHIS } = require('./parashara-hora-vargas');
+const { Rational, Q, N_SPANDAS } = require('../yantra/spanda-lattice');
+const { evaluateAll24Vargas, evaluateShodashavargas, RASHIS } = require('../yantra/parashara-hora-vargas');
 const {
   computeAshtottariDasha,
   computeYoginiDasha,
   computeMicroDashaAtInstant,
-} = require('./parashara-dasha-engine');
+} = require('../yantra/parashara-dasha-engine');
 const {
   evaluateFullGochara,
   analyzeSadeSati,
   computeTarabala,
   getKakshyaInfo,
-} = require('./purnanka-gochar-transits');
-const { evaluateOmniCosmicSystem } = require('./omni-cosmic-orchestrator');
+} = require('../yantra/purnanka-gochar-transits');
+const { evaluateOmniCosmicSystem } = require('../yantra/omni-cosmic-orchestrator');
 
 console.log('================================================================');
 console.log('   OMNI-COSMIC ENGINE VERIFICATION: 24 VARGAS, GOCĀRA, DAŚĀS    ');

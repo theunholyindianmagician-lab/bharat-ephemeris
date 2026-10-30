@@ -8,8 +8,8 @@
 // longitude of the Sun, Moon, Budha, Śukra, Maṅgala, Guru, Śani and the Moon's true (osculating) node, in the text's frame.
 // Usage: node nbody-ours.js tune | run
 const fs = require('fs');
-const T = require('../../purnanka-bandha-tantra.js');
-const IAS = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/src/physics/ias15-gauss-radau.js');
+const T = require(require('../_roots.js').YANTRA + 'purnanka-bandha-tantra.js');
+const IAS = require(require('../_roots.js').BSE + 'src/physics/ias15-gauss-radau.js');
 const { unwrap, lsq, lineFit } = require('./pulse.js');
 const { state } = require('./masses-fb.js');
 const { fromJacobi } = require('./jacobi.js');

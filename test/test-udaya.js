@@ -6,9 +6,9 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const UB = require('./udaya-bija');
-const BM = require('./bija-samskara');
-const MG = require('./madhava-ganita');
+const UB = require('../yantra/udaya-bija');
+const BM = require('../yantra/bija-samskara');
+const MG = require('../yantra/madhava-ganita');
 const fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-udaya-holdout.json'), 'utf8'));
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const rms = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length), max = (a) => Math.max(...a.map(Math.abs));

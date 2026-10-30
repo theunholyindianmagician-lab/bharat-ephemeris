@@ -13,7 +13,7 @@
  */
 
 const assert = require('assert');
-const engine = require('./index');
+const engine = require('../yantra/index');
 
 console.log('================================================================');
 console.log('  SŪRYA-SIDDHĀNTA PŪRṆĀṄKA COSMIC ENGINE — VERIFICATION SUITE   ');
@@ -176,7 +176,7 @@ runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
     if (i === 30) continue;                                                  // (the 360°→0° wrap is not a crossing the bisection sees)
     const a = engine.findTithiAntaSpanda(A, i);
     if (a <= 0n || a >= engine.SAVANA_DAY_SPANDAS.ceil()) continue;
-    const g = require('./bija-samskara').bijaGrahas(Number(A) + engine.daysOfTurnSpandas(a).toNumber()).grahas;   // the tick in civil days (D1c)
+    const g = require('../yantra/bija-samskara').bijaGrahas(Number(A) + engine.daysOfTurnSpandas(a).toNumber()).grahas;   // the tick in civil days (D1c)
     const el = ((g.moon.lam - g.sun.lam) % 360 + 360) % 360;
     assert(Math.abs(el - 12 * i) * 3600 < 1, `elongation at the end of tithi ${i}: ${el}`); found++;
   }

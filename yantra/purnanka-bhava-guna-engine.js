@@ -22,7 +22,7 @@ const RASHI_NAMES = Object.freeze([
   'Siṃha (सिंह)', 'Kanyā (कन्या)', 'Tulā (तुला)', 'Vṛścika (वृश्चिक)',
   'Dhanu (धनु)', 'Makara (मकर)', 'Kumbha (कुम्भ)', 'Mīna (मीन)'
 ]);
-const SSUdaya = require('./shastra-patha/ss-udaya.js');
+const SSUdaya = require('./patha/ss-udaya.js');
 const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
 
 // ── 1. The 27 Nakṣatras Detailed Traiguṇya Catalog ───────────────────────────

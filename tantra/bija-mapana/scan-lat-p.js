@@ -1,5 +1,5 @@
 // the Moon's latitude residual on the independent grid, projected on many arguments (F replaced by λ☾ − Rāhu as the model does)
-const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + process.argv[2], 'utf8')).params;
 const parts = [0, 1, 2, 3, 4, 5].map((i) => require(__dirname + '/gurutva/pariksha-' + i + '.json'));
 const T = [], LAT = []; for (const p of parts) p.jdTT.forEach((jd, j) => { T.push(jd - 588465.5 + 75.7885 / 360); LAT.push(p.lat[j][1]); });

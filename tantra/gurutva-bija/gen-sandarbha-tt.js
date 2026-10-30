@@ -2,7 +2,7 @@
 // gen-sandarbha-tt.js <shard> <shards> — the owner's sky in UNIFORM time (TT), every 4 days 1850–2150, for the orbit
 // determination of the shastra-patha gurutva technique (the integrator's samples land on the same instants; no ΔT inside).
 const fs = require('fs');
-const M = require('/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/math-core.js');
+const M = require(require('../_roots.js').BEO + 'math-core.js');
 const [shard, shards] = process.argv.slice(2).map(Number);
 const JD0 = 2396758.5, JD1 = 2506332.5, STEP = 4;
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani'];

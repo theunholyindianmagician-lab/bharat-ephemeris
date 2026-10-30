@@ -20,14 +20,14 @@ const {
   SS_YOGOTARA_CATALOG,
   checkRohiniShakataBheda,
   evaluateLunarMonthStatus,
-} = require('./purnanka-siddhanta-advanced');
+} = require('../yantra/purnanka-siddhanta-advanced');
 
 const {
   computeAshtakavarga,
   computeArudhaPadas,
   computeJaiminiCharaKarakas,
   computeShadbala,
-} = require('./purnanka-parashara-advanced');
+} = require('../yantra/purnanka-parashara-advanced');
 
 console.log('================================================================');
 console.log('  RE-AUDIT VERIFICATION: ADVANCED SIDDHĀNTA & PARĀŚARA ENGINES  ');

@@ -19,11 +19,11 @@
  *      a para (patha-bandha.json); { patha: 'shuddha' } gives the text's own numbers. The low-level functions stay the text's.
  */
 const assert = require('node:assert');
-const E = require('./purnanka-graha-engine.js');
-const A = require('./purnanka-siddhanta-advanced.js');
-const C = require('./purnanka-cosmic-constants.js');
-const P = require('./shastra-patha');
-const omni = require('./omni-cosmic-orchestrator.js');
+const E = require('../yantra/purnanka-graha-engine.js');
+const A = require('../yantra/purnanka-siddhanta-advanced.js');
+const C = require('../yantra/purnanka-cosmic-constants.js');
+const P = require('../yantra/patha');
+const omni = require('../yantra/omni-cosmic-orchestrator.js');
 
 const D = 1872865n;                       // Kali ahargaṇa of the audit day
 let passed = 0;
@@ -136,11 +136,11 @@ run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — t
   const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha' });                 // the text's own numbers
   assert(Math.abs(txt.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(txt.meta.yearCE)) < 1e-6);
   const tb = omni.evaluateOmniCosmicSystem({ tier: 'patha' });                                       // its re-measured, bound numbers: the frame's ayanāṃśa
-  assert(Math.abs(tb.meta.ayanamshaDeg - require('./udaya-bija').ayanamsha(1872865 + require('./spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber())) < 1e-9);
+  assert(Math.abs(tb.meta.ayanamshaDeg - require('../yantra/udaya-bija').ayanamsha(1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber())) < 1e-9);
   assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  const UB = require('./udaya-bija'), t = 1872865 + require('./spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, 75.7885);
+  const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, 75.7885);
   assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
   assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);
@@ -164,7 +164,7 @@ run('15. no foreign name on the served report outside the owner-research keys', 
 });
 
 run('16. saṃvatsara by SS 1.55 (mean Guru, Vijayādi): Kali 5127 → सिद्धार्थी', () => {
-  const V = require('./vedic-siddhanta-engine.js');
+  const V = require('../yantra/vedic-siddhanta-engine.js');
   assert.strictEqual(V.getSamvatsara(5127, 1872865n).samvatsaraName, 'सिद्धार्थी');
 });
 
@@ -173,7 +173,7 @@ run('17. the text tier: the text\'s formulas on its re-measured numbers bound to
   assert.strictEqual(BigInt(rec.days), 1577917828n * 72000000n, 'the para\'s civil days are the text\'s');
   assert.strictEqual(rec.asakrt, true); assert(/table/.test(rec.sine));
   for (const g of Object.values(rec.grahas)) for (const l of [g.mean, g.ucca, g.node].filter(Boolean)) { assert.strictEqual(String(BigInt(l.count)), l.count); assert(Number.isInteger(l.dhruva) && l.dhruva >= 0 && l.dhruva < Number(rec.N)); } assert.strictEqual(rec.N, '656100000000');   // whole arc-spandas of 30⁸ (D1, re-derived D1b)
-  const { Q } = require('./spanda-lattice.js'), q = Q(1872865n, 1n);
+  const { Q } = require('../yantra/spanda-lattice.js'), q = Q(1872865n, 1n);
   const tier = E.computeAllSpashtaGrahasPatha(q), own = E.computeAllSpashtaGrahasPatha(q, { patha: 'shuddha' }), low = E.computeAllSpashtaGrahasSS(q);
   assert.strictEqual(tier.patha, 'bandha'); assert.strictEqual(own.patha, 'shuddha');
   for (const g of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu']) assert.strictEqual(own[g].spashtaDeg, low[g].spashtaDeg, `${g}: 'shuddha' is the text alone`);

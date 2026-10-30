@@ -4,7 +4,7 @@
  * crossings: the bīja tier's Moon on the Sun's path, 1850–2150 (civil time). Run: node scripts/bandha/build-rahu-ketu-sandhi.js
  */
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..', '..') + '/';
+const ROOT = require('../_roots.js').YANTRA;
 const RK = require(ROOT + 'rahu-ketu-sandhi.js'), BM = require(ROOT + 'bija-samskara.js');
 const cb = JSON.parse(fs.readFileSync(ROOT + 'candra-bandha.json', 'utf8'));
 const t1 = BM.BIJA_MADHYA - 1.5 * 36525 + 2, t2 = BM.BIJA_MADHYA + 1.5 * 36525 - 2;

@@ -660,7 +660,7 @@
     },
     {
      "claim": "Design-document record of the printed station means (place's own, ±60 years): Mars 163.5, Mercury 145.6, Jupiter 123.9, Venus 167.1, Saturn 112.9 vs 2.53",
-     "where": "VEDHA-YANTRA-DESIGN-2026-10-07.md:840",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:VEDHA-YANTRA-DESIGN-2026-10-07.md:840",
      "verbatim": "| the place's own (mean) | 163.5 | 145.6 | 123.9 | 167.1 | 112.9 |"
     },
     {
@@ -1160,42 +1160,42 @@
    "figures": [
     {
      "claim": "Text-only tier, 18.6 years: Newton turns the Moon's apogee at the text's SS 1.33 rate within 0.3%",
-     "where": "gurutva.test.js:47",
+     "where": "../../gurutva/gurutva.test.js:47",
      "verbatim": "assert.ok(Math.abs(d.rates.apogeeRatio - 1) < 0.003, `apogee ${d.rates.apogeePerYuga}`);"
     },
     {
      "claim": "Text-only tier, 18.6 years: Newton turns the Moon's node at the text's SS 1.33 rate within 0.15%",
-     "where": "gurutva.test.js:48",
+     "where": "../../gurutva/gurutva.test.js:48",
      "verbatim": "assert.ok(Math.abs(d.rates.nodeRatio - 1) < 0.0015, `node ${d.rates.nodePerYuga}`);"
     },
     {
      "claim": "In the tidal limit the parallactic term (argument D) is absent: its amplitude is below 0.002°",
-     "where": "gurutva.test.js:50",
+     "where": "../../gurutva/gurutva.test.js:50",
      "verbatim": "assert.ok(Math.hypot(D.sin, D.cos) < 0.002, 'no parallactic term in the tidal limit');"
     },
     {
      "claim": "The text's own apogee rate implies a mean inclination of the Moon's orbit between 5.1° and 5.2°",
-     "where": "gurutva.test.js:59",
+     "where": "../../gurutva/gurutva.test.js:59",
      "verbatim": "assert.ok(imp.meanInclinationDeg > 5.1 && imp.meanInclinationDeg < 5.2);"
     },
     {
      "claim": "In the pañcāṅga the gravitational Moon differs from the text's Moon at the quarters by more than 1.5°",
-     "where": "gurutva.test.js:83",
+     "where": "../../gurutva/gurutva.test.js:83",
      "verbatim": "assert.ok(maxQuarter > 1.5, `at the quarters the Moons differ by up to ${maxQuarter.toFixed(2)}°`);"
     },
     {
      "claim": "Block 8 of the full law (T = −ṅa/3) gives a lunar recession of 3.82 cm a year, within 0.01 cm",
-     "where": "gurutva-purna.test.js:20",
+     "where": "../../gurutva/gurutva-purna.test.js:20",
      "verbatim": "assert.ok(Math.abs(adot * NB.AU_KM * 1e5 * 365.25 - 3.82) < 0.01, 'cm per year');"
     },
     {
      "claim": "Complete law, 20 years from the stored start: the apogee rate is within 0.4% of the text's",
-     "where": "gurutva-purna.test.js:50",
+     "where": "../../gurutva/gurutva-purna.test.js:50",
      "verbatim": "assert.ok(Math.abs(full.apogeeRatio - 1) < 0.004, `apogee ${full.apogeePerYuga}`);"
     },
     {
      "claim": "The complete law's stored series carries the parallactic term (sin D) the tidal limit lacks, above 0.02°",
-     "where": "gurutva-purna.test.js:70",
+     "where": "../../gurutva/gurutva-purna.test.js:70",
      "verbatim": "assert.ok(Math.abs(D.sin) > 0.02, `parallactic ${D.sin}°`);"
     }
    ],
@@ -1233,42 +1233,42 @@
    "figures": [
     {
      "claim": "One ahorātra (the turn) is exactly 656,100,000,000 spandas, factoring as 2^8·3^8·5^8 = 30^8 (BigInt equality; owner D1).",
-     "where": "lattice-invariants.test.js:23",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:23",
      "verbatim": "test(\"ahorātra = 656,100,000,000 spandas = 2⁸·3⁸·5⁸ = 30⁸ exactly (D1; the turn of the star-wheel, D1a)\", () => {"
     },
     {
      "claim": "One arcsecond is exactly 506,250 spandas (2·3^4·5^5), with zero remainder on dividing the turn by 1,296,000.",
-     "where": "lattice-invariants.test.js:29",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:29",
      "verbatim": "test(\"one arcsecond = 506,250 spandas = 2·3⁴·5⁵ with zero remainder\", () => {"
     },
     {
      "claim": "One spanda is exactly 1/7,593,750 of a nākṣatra second, and the civil second 3,003,779,626,593,750/394,479,457 spandas (owner D1d), held as rationals num/den, not floats.",
-     "where": "lattice-invariants.test.js:35",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:35",
      "verbatim": "test(\"spandaSeconds: one spanda = 1/7,593,750 nākṣatra second exactly; the civil second is 3,003,779,626,593,750/394,479,457 spandas (D1d; rational, not float)\", () => {"
     },
     {
      "claim": "The float pin of one spanda is 131.687242 nanoseconds of the turn, 131.327695 civil (the picosecond mislabel was fixed, AUDIT30 D5-08).",
-     "where": "lattice-invariants.test.js:43",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:43",
      "verbatim": "assert.equal(s.approxNs, 131.687242); assert.equal(s.civil.approxNs, 131.327695);"
     },
     {
      "claim": "Every graha's mean residue returns to its epoch value after one mahāyuga (SPD × 1,582,237,828 turns), and after 7 and −1.",
-     "where": "lattice-invariants.test.js:53",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:53",
      "verbatim": "assert.equal(M.meanRawExact(k, MAHAYUGA_SPANDAS), at0, `${k}: mahāyuga closure`);"
     },
     {
      "claim": "Greenwich midnight of Kali day 0 is 138,502,696,568 spandas of the turn (to the nearest; exactly 75.7885/360 × N·R/S ≈ 138,502,696,568.11) after Laṅkā's midnight (75.7885/360 civil day).",
-     "where": "lattice-invariants.test.js:117",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:117",
      "verbatim": "assert.equal(M.jdToAharganaSpandas(588465.5), 138502696568n, \"Greenwich midnight of Kali day 0 is 75.7885/360 day after Laṅkā's (≈ 138,502,696,568.11 spandas, to the nearest)\");"
     },
     {
      "claim": "The Moon's apogee (chandra mandocca) bhagaṇa is 488,203 revolutions per mahāyuga, anchored +90° at the Kali epoch.",
-     "where": "lattice-invariants.test.js:213",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:213",
      "verbatim": "assert.equal(M.SS.bhagana.chandraMandocca, 488203);"
     },
     {
      "claim": "The served Moon apogee is a pure bhagaṇa residue, within one spanda, at 8 sampled instants across ±5 mahāyuga.",
-     "where": "lattice-invariants.test.js:239",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lattice-invariants.test.js:239",
      "verbatim": "assert.ok(d < SPANDA_DEG, `chandra mandocca is a pure residue at t=${t} (|Δ| = ${d}° = ${(d * 506250 * 3600).toFixed(3)} spandas)`);"
     }
    ],
@@ -1300,27 +1300,27 @@
    "figures": [
     {
      "claim": "The DOP853 n-body instantiates with 11 standard bodies (its name and GM lists both have length 11).",
-     "where": "dop853-nbody.test.js:7",
+     "where": "../../gurutva/dop853-nbody.test.js:7",
      "verbatim": "assert.equal(Dop853.BODY_NAMES.length, 11);"
     },
     {
      "claim": "After half a period the Earth–Sun relative x is within 1e-4 AU of −1 (circular 2-body orbit, rtol 1e-6, maxStep 10 days).",
-     "where": "dop853-nbody.test.js:43",
+     "where": "../../gurutva/dop853-nbody.test.js:43",
      "verbatim": "assert.ok(Math.abs(relXMid - (-1.0)) < 1e-4, `Expected relX near -1.0, got ${relXMid}`);"
     },
     {
      "claim": "After one full period (~365.256898 days, the test's comment) the Earth–Sun relative x returns within 1e-4 AU of +1.",
-     "where": "dop853-nbody.test.js:49",
+     "where": "../../gurutva/dop853-nbody.test.js:49",
      "verbatim": "assert.ok(Math.abs(relXEnd - 1.0) < 1e-4, `Expected relX near 1.0, got ${relXEnd}`);"
     },
     {
      "claim": "After one full period the Earth's y coordinate is within 1e-4 AU of zero.",
-     "where": "dop853-nbody.test.js:51",
+     "where": "../../gurutva/dop853-nbody.test.js:51",
      "verbatim": "assert.ok(Math.abs(pEnd[1]) < 1e-4, `Expected y near 0, got ${pEnd[1]}`);"
     },
     {
      "claim": "IAS15: over 100 orbits of an e = 0.2, a = 1 Kepler orbit the relative total-energy drift is below 1e-6 (the pass condition).",
-     "where": "ias15.test.js:34",
+     "where": "../../gurutva/ias15.test.js:34",
      "verbatim": "console.log(\"\\n[PASS] IAS15 JS Energy Conservation Verified: Relative Drift < 10^-6\");"
     }
    ],
@@ -1347,42 +1347,42 @@
    "figures": [
     {
      "claim": "The 1PN error against the exact geodesic falls by a factor between 3.5 and 4.5 when m/r halves, i.e. ∝ (m/r)², for m/r = 0.02, 0.01, 0.005",
-     "where": "pn2-schwarzschild.test.js:85",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:85",
      "verbatim": "assert.ok(r1 > 3.5 && r1 < 4.5, `1PN error falls ×4 when m/r halves (got ${r1})`);"
     },
     {
      "claim": "The 2PN error against the exact geodesic falls by a factor between 7 and 9 when m/r halves, i.e. ∝ (m/r)³, for m/r = 0.02, 0.01, 0.005",
-     "where": "pn2-schwarzschild.test.js:86",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:86",
      "verbatim": "assert.ok(r2 > 7 && r2 < 9, `2PN error falls ×8 when m/r halves (got ${r2})`);"
     },
     {
      "claim": "At each m/r tested the 2PN error is less than one twentieth of the 1PN error",
-     "where": "pn2-schwarzschild.test.js:87",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:87",
      "verbatim": "assert.ok(errs[i][1] < errs[i][0] / 20, '2PN is much closer than 1PN');"
     },
     {
      "claim": "At m/r = 0.005 the 2PN series differs from the exact geodesic by less than 3e-6 of the Newtonian acceleration",
-     "where": "pn2-schwarzschild.test.js:89",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:89",
      "verbatim": "assert.ok(errs[2][1] < 3e-6, `2PN error at m/r = 0.005 is ${errs[2][1]}`);"
     },
     {
      "claim": "For a body at rest, what Newton + 1PN leave is inward and within 8·(m/r) relatively of −9m³/r⁴, at m/r = 0.004, 0.002, 0.001",
-     "where": "pn2-schwarzschild.test.js:99",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:99",
      "verbatim": "assert.ok(Math.abs(radial / expect - 1) < 8 * eps, `m/r ${eps}: residual ${radial} vs −9m³/r⁴ ${expect}`);"
     },
     {
      "claim": "Changing the unit of length by λ = AU in km, the old 3(GM)²/(c⁴r⁴) scales as length⁻² and the derived 9(GM)³/(c⁴r⁴) as length¹, each exponent to 1e-9",
-     "where": "pn2-schwarzschild.test.js:110",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:110",
      "verbatim": "assert.ok(Math.abs(power(old) + 2) < 1e-9, 'old term scales as length⁻²: not an acceleration');"
     },
     {
      "claim": "Block 3 of dop853-nbody.js, evaluated through evalRhs, equals the derived 2PN term to 1e-9 relative at m/r = 0.01 and 0.005",
-     "where": "pn2-schwarzschild.test.js:129",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:129",
      "verbatim": "assert.ok(norm(diff(lawTerm, term)) < 1e-9 * norm(term), `block 3 = the derived 2PN term (m/r ${eps})`);"
     },
     {
      "claim": "The full force law differs from the exact geodesic by less than 1.5 × 2e-4 × (m/r ÷ 0.02)³ of the Newtonian acceleration at m/r = 0.01 and 0.005",
-     "where": "pn2-schwarzschild.test.js:130",
+     "where": "../../gurutva/pn2-schwarzschild.test.js:130",
      "verbatim": "assert.ok(norm(diff(law, exact)) / aN < 2e-4 * (eps / 0.02) ** 3 * 1.5, `law vs exact geodesic at m/r ${eps}`);"
     }
    ],
@@ -1407,27 +1407,27 @@
    "figures": [
     {
      "claim": "β = (C−A)/B is exported as a positive number; the module sets it to 6.315e-4",
-     "where": "lunar-euler-libration.test.js:9",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lunar-euler-libration.test.js:9",
      "verbatim": "assert.ok(BETA_LUNAR > 0);"
     },
     {
      "claim": "Seven evaluation epochs (days 0, 5, 10, 15, 20, 25, 30) each return a libration state",
-     "where": "lunar-euler-libration.test.js:16",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lunar-euler-libration.test.js:16",
      "verbatim": "assert.equal(results.length, 7);"
     },
     {
      "claim": "At day 0 the longitude libration τ is below 1 arcsecond in magnitude",
-     "where": "lunar-euler-libration.test.js:17",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lunar-euler-libration.test.js:17",
      "verbatim": "assert.ok(Math.abs(results[0].tauArcsec) < 1.0);"
     },
     {
      "claim": "After 30 days of RK4 integration τ is still a number (not NaN): the integration did not blow up",
-     "where": "lunar-euler-libration.test.js:18",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lunar-euler-libration.test.js:18",
      "verbatim": "assert.ok(!Number.isNaN(results[6].tauArcsec));"
     },
     {
      "claim": "For τ, ρ, σ = 0.05, −0.02, 0.01 rad, every element of R_PA2ME·R_ME2PA differs from the identity by less than 1e-12",
-     "where": "lunar-euler-libration.test.js:31",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:lunar-euler-libration.test.js:31",
      "verbatim": "assert.ok(Math.abs(dot - expected) < 1e-12, `Matrix orthogonality failed at (${i},${j}): dot=${dot}`);"
     }
    ],
@@ -1450,7 +1450,7 @@
    "figures": [
     {
      "claim": "Earth Rotation Angle at J2000.0 is within 0.1 rad of 4.89496 rad",
-     "where": "eop-first-principles.test.js:18",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:eop-first-principles.test.js:18",
      "verbatim": "assert.ok(Math.abs(era - 4.89496) < 0.1);"
     },
     {
@@ -1460,12 +1460,12 @@
     },
     {
      "claim": "ΔUT1 one Julian century (36525 days) after J2000 is negative: the secular tidal deceleration",
-     "where": "eop-first-principles.test.js:25",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:eop-first-principles.test.js:25",
      "verbatim": "assert.ok(dut1 < 0.0); // Secular deceleration"
     },
     {
      "claim": "Length-of-day anomaly 1000 days after J2000 is positive",
-     "where": "eop-first-principles.test.js:28",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:eop-first-principles.test.js:28",
      "verbatim": "assert.ok(lod > 0.0); // positive LOD anomaly"
     },
     {
@@ -1475,7 +1475,7 @@
     },
     {
      "claim": "ITRF→GCRS matrix times its transpose equals the identity to 1e-12 at J2000 + 500 days",
-     "where": "eop-first-principles.test.js:45",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:eop-first-principles.test.js:45",
      "verbatim": "assert.ok(Math.abs(dot - expected) < 1e-12, `EOP matrix orthogonality failed at (${i},${j}): dot=${dot}`);"
     }
    ],
@@ -1502,17 +1502,17 @@
    "figures": [
     {
      "claim": "The gravity Jacobian for two bodies comes back with 36 entries, i.e. the 6 × 6 matrix ∂a/∂r for 3N = 6 coordinates.",
-     "where": "variational-stm-solver.test.js:12",
+     "where": "../../gurutva/variational-stm-solver.test.js:12",
      "verbatim": "assert.equal(da_dp.length, 36);"
     },
     {
      "claim": "Propagating two bodies (second at distance 1.0, speed 0.0172) to the sample days 0, 5 and 10 returns three samples, one per day.",
-     "where": "variational-stm-solver.test.js:18",
+     "where": "../../gurutva/variational-stm-solver.test.js:18",
      "verbatim": "assert.equal(res.length, 3);"
     },
     {
      "claim": "At the last sample (day 10) the Frobenius norm of the state-transition matrix Φ exceeds 1.0: Φ has grown from the identity.",
-     "where": "variational-stm-solver.test.js:19",
+     "where": "../../gurutva/variational-stm-solver.test.js:19",
      "verbatim": "assert.ok(res[2].phiNorm > 1.0);"
     }
    ],
@@ -1545,22 +1545,22 @@
    "figures": [
     {
      "claim": "The IAU rate constant L_B exported by the module is a positive number",
-     "where": "metric-time-integrator.test.js:9",
+     "where": "../../gurutva/metric-time-integrator.test.js:9",
      "verbatim": "assert.ok(L_B > 0);"
     },
     {
      "claim": "For Earth at 1 AU moving 0.0172 AU/day about the Sun, the metric clock-rate offset is negative (the clock runs slow)",
-     "where": "metric-time-integrator.test.js:17",
+     "where": "../../gurutva/metric-time-integrator.test.js:17",
      "verbatim": "assert.ok(rate < 0); // Gravitational time dilation reduces clock rate relative to infinity"
     },
     {
      "claim": "Integrating over four epochs (days 0, 10, 20, 30) returns four TCB−TT values",
-     "where": "metric-time-integrator.test.js:25",
+     "where": "../../gurutva/metric-time-integrator.test.js:25",
      "verbatim": "assert.equal(res.tcbMinusTtSec.length, 4);"
     },
     {
      "claim": "The same call returns four TDB−TT values",
-     "where": "metric-time-integrator.test.js:26",
+     "where": "../../gurutva/metric-time-integrator.test.js:26",
      "verbatim": "assert.equal(res.tdbMinusTtSec.length, 4);"
     }
    ],
@@ -1586,27 +1586,27 @@
    "figures": [
     {
      "claim": "The Kuiper-belt gravitational parameter is positive (0.02 Earth masses in the module); only its sign is tested.",
-     "where": "sovereign-master-physics.test.js:14",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:sovereign-master-physics.test.js:14",
      "verbatim": "assert.ok(GM_KUIPER_BELT > 0);"
     },
     {
      "claim": "A body at 35 AU on the x-axis (inside the 30–50 AU belt) is pulled toward the Sun: x-component negative; no magnitude checked.",
-     "where": "sovereign-master-physics.test.js:17",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:sovereign-master-physics.test.js:17",
      "verbatim": "assert.ok(accKbo[0] < 0); // Attractive force toward Sun"
     },
     {
      "claim": "An asteroid at 2.5 AU, radius 10 km, gets a Yarkovsky recoil with positive y-component (transverse); no magnitude checked.",
-     "where": "sovereign-master-physics.test.js:20",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:sovereign-master-physics.test.js:20",
      "verbatim": "assert.ok(accYark[1] > 0); // Transverse recoil acceleration"
     },
     {
      "claim": "Solar-cycle J2 at day 0 differs from J2 at day 2008.875 (the file's 'half cycle'); the size of the difference is not checked.",
-     "where": "sovereign-master-physics.test.js:24",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:sovereign-master-physics.test.js:24",
      "verbatim": "assert.notEqual(j2_0, j2_half);"
     },
     {
      "claim": "Ray along x, target 0.005 (AU, the module's unit) off the Sun's line: the deflection's y-component is positive; the angle's size is not checked.",
-     "where": "sovereign-master-physics.test.js:27",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:sovereign-master-physics.test.js:27",
      "verbatim": "assert.ok(defl[1] > 0);"
     }
    ],
@@ -2007,42 +2007,42 @@
    "figures": [
     {
      "claim": "Max |Δλ| vs DE440s apparent, 180 TT epochs × 7 bodies: within 0.001″ (every graha), as PROVENANCE labels",
-     "where": "drik-bharatiya.test.js:79",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:79",
      "verbatim": "assert.ok(all <= 0.0015, `PROVENANCE says 0.001″ at the 180 fixture epochs; measured ${all}`);"
     },
     {
      "claim": "Max |Δλ| vs DE440s geometric every 100 d (1096 epochs, series frame, TDB taken to TT): λ ≤ 0.002″, as LABEL.range claims",
-     "where": "drik-bharatiya.test.js:115",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:115",
      "verbatim": "assert.ok(all <= 0.002, `LABEL.range claims λ ≤ 0.002″; measured ${all}″`);"
     },
     {
      "claim": "400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″; Rāhu within 10″ of the Meeus mean node",
-     "where": "drik-bharatiya.test.js:122",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:122",
      "verbatim": "test('[B] 400 seeded epochs 1850–2150 vs VSOP87B + ELP/MPP02: λ ≤ 1.5″, β ≤ 1.0″ (planets < 1° from the Sun ≤ 15″); Rāhu is the mean node', () => {"
     },
     {
      "claim": "2026 end times vs referee B: tithi, nakṣatra, yoga within 2.5 s, saṅkrānti within 5 s; none missing or extra",
-     "where": "drik-bharatiya.test.js:152",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:152",
      "verbatim": "test('[B] end times over 2026 (0.25-d tables, the same crossing code, the same Citrā-pakṣa): tithi, nakṣatra, yoga ≤ 2.5 s, saṅkrānti ≤ 5 s; none missing or extra', () => {"
     },
     {
      "claim": "Sunrise/sunset at Ujjain and Delhi, 52 days of 2026: within 3 s of Astronomy Engine; referee B's Sun at −50′ within 0.05 s",
-     "where": "drik-bharatiya.test.js:411",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:411",
      "verbatim": "test('[sunrise] Ujjain and Delhi, 52 weekly days of 2026: referee B\\'s Sun sits at −50′ at our instants (≤ 0.05 s); within 3 s of Astronomy Engine SearchRiseSet', () => {"
     },
     {
      "claim": "Lagna at 500 instants, five sites: within 2″ of the same formula on Astronomy Engine's GAST; the lagna point within 2″ of the horizon",
-     "where": "drik-bharatiya.test.js:454",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:454",
      "verbatim": "assert.ok(mx <= 2, `${mx}″`); assert.ok(alt <= 2, `${alt}″`);"
     },
     {
      "claim": "Eclipses 1900–2100 on the own series: 457 lunar and 452 solar, each paired one-to-one with Astronomy Engine's",
-     "where": "drik-bharatiya.test.js:569",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:569",
      "verbatim": "assert.equal(oL.length, 457); assert.equal(oS.length, 452);"
     },
     {
      "claim": "Lunar and solar eclipse peaks 1900–2100 within 10 s of Astronomy Engine, as labelled",
-     "where": "drik-bharatiya.test.js:576",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:drik-bharatiya.test.js:576",
      "verbatim": "assert.ok(Math.abs(m['lunar peak s']) <= 10 && Math.abs(m['solar peak s']) <= 10, 'peaks within 10 s, as labelled');"
     }
    ],
@@ -2112,12 +2112,12 @@
     },
     {
      "claim": "math-core's plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years",
-     "where": "tier-unity.test.js:98",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:tier-unity.test.js:98",
      "verbatim": "test(\"(1) the plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years\", () => {"
     },
     {
      "claim": "Every text tier serves finite values every 1,000 years from −50,000 to +50,000, the heavier panels every 5,000",
-     "where": "tier-unity.test.js:525",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:tier-unity.test.js:525",
      "verbatim": "test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and the heavier panels every 5,000)', () => {"
     }
    ],
@@ -2193,12 +2193,12 @@
     },
     {
      "claim": "The kaṭapayādi π-verse (गोपीभाग्य…) decodes to the 32 digits 31415926535897932384626433832792",
-     "where": "library-pi-verse.test.js:56",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:library-pi-verse.test.js:56",
      "verbatim": "assert.equal(decoded, '31415926535897932384626433832792');"
     },
     {
      "claim": "Exactly the first 31 of those 32 digits agree with π computed by Machin's formula; the 32nd differs",
-     "where": "library-pi-verse.test.js:61",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:library-pi-verse.test.js:61",
      "verbatim": "assert.equal(agree, 31);"
     }
    ],
@@ -2302,47 +2302,47 @@
    "figures": [
     {
      "claim": "The anchor instant 2026-08-17 04:00 IST (+5.5) resolves to JD 2461269.4375.",
-     "where": "kernel-regression.test.js:93",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:kernel-regression.test.js:93",
      "verbatim": "assert.equal(ANCHOR_JD, 2461269.4375);"
     },
     {
      "claim": "Sūrya at the anchor, with the empirical-2026-08-29 bīja, is 120.0642449727925° sidereal, held to 1e-9° (120.06344647404876° on Mādhava's sine).",
-     "where": "triveni.test.js:186",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:triveni.test.js:186",
      "verbatim": "assert.ok(Math.abs(gg[0].longitude - 120.0642449727925) < 1e-9);"
     },
     {
      "claim": "Candra at the anchor is frozen at 175.78236476101478° and asserted exactly equal (line 129); 175.78236476098726° before D1 (SANKALP BE-S08d, |Δ| 2.75e-11°), 175.78451220752964° on Mādhava's sine.",
-     "where": "kernel-regression.test.js:82",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:kernel-regression.test.js:82",
      "verbatim": "candra: 175.78236476101478,"
     },
     {
      "claim": "The 2026-10-08 anchors (Mādhava's sine) agreed with the independent arithmetic to max |Δ| 1.07e-6° (stated in the file's comment, not asserted).",
-     "where": "kernel-regression.test.js:75",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:kernel-regression.test.js:75",
      "verbatim": "// 1.07e-6° over the fixture epochs and this anchor. Owner seal: SANKALP BE-S08 lets anchors change only byte-identically;"
     },
     {
      "claim": "The 2026-10-27 anchors (the text's 24 jyās) agree with the formulary's own engine to max |Δ| 4.93e-9° (stated in the file's comment, not asserted).",
-     "where": "kernel-regression.test.js:80",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:kernel-regression.test.js:80",
      "verbatim": "const CANONICAL_ANCHORS = Object.freeze({   // 2026-10-27 (owner, the formulary:"
     },
     {
      "claim": "compareKernels float-vs-rational delta for Rāhu (and Ketu, line 119) is exactly 0 arcseconds.",
-     "where": "kernel-regression.test.js:118",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:kernel-regression.test.js:118",
      "verbatim": "assert.equal(parseFloat(rahuRow.deltaArcsec), 0);"
     },
     {
      "claim": "At J2000.0, Ujjain, the text-tier Moon sits −1.200° from the dṛk referee (−1.197° on Mādhava's sine), pinned to 0.01° and inside the 3.5° envelope.",
-     "where": "triveni.test.js:116",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:triveni.test.js:116",
      "verbatim": "assert.ok(Math.abs(moonOff - -1.200) < 0.01, `Moon offset ${moonOff.toFixed(3)}° changed from the measured −1.200° (2026-10-27, the text's 24 jyās; −1.197° on Mādhava's sine)`);"
     },
     {
      "claim": "At the same instant the text-tier Sun sits −0.238° from the dṛk referee, pinned to 0.01° and inside the 1° envelope.",
-     "where": "triveni.test.js:117",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:triveni.test.js:117",
      "verbatim": "assert.ok(Math.abs(signed(sun - REF.sun) - -0.238) < 0.01, \"Sun offset changed from the measured −0.238°\");"
     },
     {
      "claim": "At the same instant the text-tier lagna sits +0.095° from the referee (+0.105° on Mādhava's sine), pinned to 0.01°, with the nakṣatra (Ārdrā) exact.",
-     "where": "triveni.test.js:118",
+     "where": "archive:bharat-ephemeris-offline@8175e8b:triveni.test.js:118",
      "verbatim": "assert.ok(Math.abs(signed(asc - REF.lagna) - 0.095) < 0.01, \"lagna offset changed from the measured +0.095° (2026-10-27, the text's 24 jyās; +0.105° on Mādhava's sine)\");"
     }
    ],

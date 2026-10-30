@@ -1,5 +1,5 @@
 // periodogram of the SSP Moon's longitude residual on the dense 2-day grid (no aliasing above 4 d), then match peaks to arguments
-const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + process.argv[2], 'utf8')).params;
 const T = [], Y = []; for (let i = 0; i < 6; i++) { const g = require(__dirname + `/gurutva/ghana-${i}.json`); g.jdTT.forEach((jd, j) => { T.push(jd - 588465.5 + 75.7885 / 360); Y.push(g.lon[j][1]); }); }
 const o = T.map((_, i) => i).sort((a, b) => T[a] - T[b]); const t = o.map((i) => T[i]), y0 = o.map((i) => Y[i]);

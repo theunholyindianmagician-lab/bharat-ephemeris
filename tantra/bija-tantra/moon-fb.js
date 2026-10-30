@@ -7,8 +7,8 @@
 // the D-pulse, 6.460″). The text's own scale (the Moon at 64.46 Earth radii, 1 AU = 861.7 Earth radii) cannot hold the Moon under
 // this mass — it would lie outside the Earth's sphere of attraction — so the distance is measured, like the mass.
 const fs = require('fs');
-const T = require('../../purnanka-bandha-tantra.js');
-const IAS = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/src/physics/ias15-gauss-radau.js');
+const T = require(require('../_roots.js').YANTRA + 'purnanka-bandha-tantra.js');
+const IAS = require(require('../_roots.js').BSE + 'src/physics/ias15-gauss-radau.js');
 const { unwrap, lsq, lineFit } = require('./pulse.js');
 const { state } = require('./masses-fb.js');
 const S = T.bijaSeed(), GM = S.GMsun, C = 1577917828, AS = 180 / Math.PI * 3600;

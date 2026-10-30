@@ -6,7 +6,7 @@
  * Time: t = civil days since Laṅkā midnight at the Kali start = JD − 588465.5 + 75.7885/360 (the engines' ahargaṇa).
  */
 const fs = require('fs');
-const BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const BEO = require('../_roots.js').BEO;
 const M = require(BEO + 'math-core.js');
 const OUT = process.argv[2] || __dirname + '/sandarbha-1850-2150.json';
 const JD0 = 2396758.5, JD1 = 2506332.5;           // 1850-01-01 … 2150-01-01 (UT)

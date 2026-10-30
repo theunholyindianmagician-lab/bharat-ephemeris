@@ -5,8 +5,8 @@
 //           (m☉ + m⊕)/(m⊕ + m☾) = (a☉/a☾)³(T☾/T☉)²; m☾/m⊕ = (480/1600)³ (4.1, the Earth's diameter verse); the Moon a body;
 //           the five planets massless (the text gives them no mass)
 // The bīja-saṃskāra first (every seed rate tuned until the N-body's own mean motion is the text's bhagaṇa), then the run.
-const fs = require('fs'), J = require('../../purnanka-gurutva-jala.js');
-const { Q } = require('../../spanda-lattice.js'), GE = require('../../purnanka-graha-engine.js');
+const fs = require('fs'), J = require('../../gurutva/purnanka-gurutva-jala.js');
+const { Q } = require(require('../_roots.js').YANTRA + 'spanda-lattice.js'), GE = require(require('../_roots.js').YANTRA + 'purnanka-graha-engine.js');
 const mode = process.argv[2] || 'locks';
 let mu, moon = false;
 if (mode === 'locks') mu = { ...require('./masses-from-locks.json').masses, mercury: 0, mars: 0 };
@@ -23,7 +23,7 @@ const tNow = 2461340.5 + 6.5 / 24 - 588465.5 + 75.7885 / 360, steps = Math.round
 for (let k = 0; k < steps; k++) S.step();
 const p = S.places(), m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180, E = p.earth.vec;
 const geo = (b) => { const v = p[b].vec.map((x, i) => x - E[i]); return m360(Math.atan2(v[1], v[0]) * 180 / Math.PI); };
-const q = Q(BigInt(Math.round(S.days() * 1e9)), 10n ** 9n), NASA = require('/Users/theunholyindianmagician/Mahakaal/sarva-pariksha/jagat/tulana-out.json')[0].nasa, out = {};
+const q = Q(BigInt(Math.round(S.days() * 1e9)), 10n ** 9n), NASA = require(require('../_roots.js').MAHAKAAL + 'sarva-pariksha/jagat/tulana-out.json')[0].nasa, out = {};
 out.sun = m360(p.earth.lon + 180); for (const b of ['mercury', 'venus', 'mars', 'jupiter', 'saturn']) out[b] = geo(b); if (moon) out.moon = p.moonGeo.lon;
 const rows = Object.fromEntries(Object.entries(out).map(([b, v]) => { const text = GE.computeSpashtaGrahaSS(b, q).spashtaDeg; return [b, { nbody: v, text, nasa: NASA[b], minusText: w(v - text) * 60, minusNasa: w(v - NASA[b]) * 60 }]; }));
 fs.writeFileSync(`${__dirname}/run-to-now-${mode}.json`, JSON.stringify({ mode, masses: mu, civilDays: S.days(), steps, seconds: (Date.now() - t0) / 1000, places: rows }, null, 1));

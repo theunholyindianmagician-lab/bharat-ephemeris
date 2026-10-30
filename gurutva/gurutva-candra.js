@@ -6,7 +6,7 @@
  * Browser: window.GurutvaCandra (needs Sphuta); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js").withSine("table"));
+  if (typeof module === "object" && module.exports) module.exports = factory(require("../yantra/patha/sphuta.js").withSine("table"));
   else root.GurutvaCandra = factory(root.Sphuta.withSine("table"));
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S) {
   "use strict";

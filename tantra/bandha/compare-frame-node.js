@@ -1,4 +1,4 @@
-const SSP='/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/',BEO='/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP=require('../_roots.js').YANTRA,BEO=require('../_roots.js').BEO;
 const T=require(SSP+'purnanka-bandha-tantra.js'),{Q}=require(SSP+'spanda-lattice.js');require(BEO+'math-core.js');const ST=require(BEO+'siddhanta-tier.js');
 const SW=require('/tmp/res/swiss-grid.json'),N=Number(require(SSP+'spanda-lattice.js').N_SPANDAS),LANKA=75.7885/360,w=(x)=>((x+540)%360+360)%360-180;
 let a=[],rows=[];

@@ -1,27 +1,20 @@
 {
-  "name": "surya-siddhanta-purnanka-engine",
-  "version": "1.0.0",
-  "description": "Pure Integer and Rational Astronomical Engine for Surya-Siddhanta: from Spanda to Brahmanda to Human",
-  "main": "index.js",
+  "name": "bharat-ephemeris",
+  "version": "3.0.0",
+  "description": "एक-यन्त्र · the one engine: the Sūrya-Siddhānta pūrṇāṅka engine on the spanda lattice N = 30⁸, its text tier, the bīja tier, the closed system of the text's integers — pure integers and exact rationals, no foreign ephemeris",
+  "main": "yantra/index.js",
   "type": "commonjs",
+  "private": true,
   "scripts": {
-    "test": "node test-purnanka-engine.js",
-    "test:drik": "node test-purnanka-drik-suite.js",
-    "test:brahmanda": "node test-brahmanda-expansion.js",
-    "test:egg": "node test-brahmanda-egg-geometry.js",
-    "test:shuddhi": "node test-shuddhi.js",
-    "test:shastra": "node --test shastra-patha/*.test.js",
-    "test:all": "for f in test-*.js; do node $f || exit 1; done && node --test shastra-patha/*.test.js"
+    "test": "node tools/test-all.js",
+    "test:yantra": "for f in test/test-*.js; do node $f || exit 1; done",
+    "test:patha": "node --test yantra/patha/*.test.js",
+    "test:gurutva": "node --test gurutva/*.test.js",
+    "gates": "node tools/gates.js",
+    "seal": "node tantra/seal.js",
+    "build": "node tools/build.js",
+    "manifests": "for t in ss ss+parameshvara kerala; do node tantra/patha/calendar-100k.cjs --tier $t --workers 8 --write-manifest || exit 1; done"
   },
-  "keywords": [
-    "surya-siddhanta",
-    "purnanka",
-    "integer-astronomy",
-    "spanda",
-    "navagraha",
-    "vedic-astronomy",
-    "sovereign-indian-science"
-  ],
-  "author": "Pardeep Sehrawat <hello@lunarluxury.in>",
-  "license": "MIT"
+  "engines": { "node": ">=22" },
+  "license": "UNLICENSED"
 }

@@ -16,7 +16,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
-const C = require('./scripts/calendar-100k.cjs');
+const C = require('../../tantra/patha/calendar-100k.cjs');
 const A = require('./ss-ahargana.js');
 const P = require('./panchanga.js');
 const K = require('./kala-dvara.js');
@@ -51,7 +51,7 @@ test('the tiers are named: "ss+parameshvara" is the default ("ss-parameshvara", 
   assert.deepEqual([T.samskara.moonArcmin, T.samskara.nodeArcmin, T.samskara.epochKali], [corr.moonArcmin, corr.nodeArcmin, corr.epochKali]);
   assert.deepEqual([...T.samskara.corrects], [...corr.corrects]);
   assert.equal(T.label, corr.label);
-  const src = fs.readFileSync(path.join(__dirname, 'scripts', 'calendar-100k.cjs'), 'utf8');
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'tantra', 'patha', 'calendar-100k.cjs'), 'utf8');
   for (const v of [corr.moonArcmin, corr.nodeArcmin, corr.epochKali]) assert.equal(src.includes(String(v)), false, `the generator types ${v}`);
   assert.equal(year(5127).tier, 'ss+parameshvara', 'buildYear without a tier builds the default');
 });

@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 const SP = require('./index.js');
 const G = SP.Gurutva;
-const fx = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'test-bija-holdout.json'), 'utf8'));
+const fx = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'test', 'test-bija-holdout.json'), 'utf8'));
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const rms = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length);
 
@@ -32,7 +32,7 @@ test('[GURUTVA] the window rule: null outside 1850–2150; grahas() then answers
 test('[GURUTVA] Ketu is Rāhu + 180°', () => { const g = G.atJDTT(2451545); assert.ok(Math.abs(wrap(g.ketu.lam - g.rahu.lam - 180)) < 1e-9); });
 
 test('[UDAYA] lagna, madhya-lagna and sunrise on the udaya-bīja frame with the gurutva Sun (A-to-Z fixture, never fitted)', () => {
-  const ux = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'test-udaya-holdout.json'), 'utf8'));
+  const ux = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'test', 'test-udaya-holdout.json'), 'utf8'));
   const eL = [], eR = [];
   for (const ins of ux.instants) for (const p of ux.places) { const L = SP.lagna(ins.t, p.lat, p.lon); eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60, wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
   for (const d of ux.days) for (const p of ux.places) { const s = d.sites[p.key]; if (!s) continue; const r = SP.sunRiseSet(d.dayStart, p.lat, p.lon, 'refracted'); eR.push((s.riseRef - r.rise) * 86400, (s.setRef - r.set) * 86400); }

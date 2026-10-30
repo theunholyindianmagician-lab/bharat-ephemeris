@@ -22,9 +22,9 @@
  * THE MASSES are not in the text. They are measured from the locks: each planet's mass from the pulse it raises on the others
  * (scripts/gurutva/masses-from-locks.js), given here as μ = m/m☉.
  */
-const T = require('./purnanka-bandha-tantra.js');
+const T = require('../yantra/purnanka-bandha-tantra.js');
 
-const { SAVANA_DAY_SPANDAS, Q } = require('./spanda-lattice.js');
+const { SAVANA_DAY_SPANDAS, Q } = require('../yantra/spanda-lattice.js');
 const N_DAY = T.N_DAY;                                   // spandas a turn (30⁸: D1/D1a)
 const STEP_SPANDAS = SAVANA_DAY_SPANDAS.div(Q(60n));   // one civil ghaṭī in spandas of the turn: N·R/(60·S), exact (D1c)
 const LEN = 30n ** 14n, LENf = Number(LEN);          // lattice units to a⊕

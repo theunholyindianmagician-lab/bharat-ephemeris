@@ -12,7 +12,7 @@
  * Usage: node scripts/bandha/build-bandha-patra.js  (writes bandha-patra.json at the repository root)
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const SRC = '/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/drik-siddhanta-series.json';
+const SRC = require('../_roots.js').BSE + 'data/drik-siddhanta-series.json';
 const raw = fs.readFileSync(SRC), S = JSON.parse(raw);
 const N = require(path.join(__dirname, '..', '..', 'spanda-lattice.js')).N_SPANDAS, KD = 1577917828000n;   // spandas per turn (the engine's N); civil days per kalpa
 // τ₀ = J2000 TT in τ (days from Laṅkā midnight at the Kali start): 2451545 − 588465.5 + 75.7885/360

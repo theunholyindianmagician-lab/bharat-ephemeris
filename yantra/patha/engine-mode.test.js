@@ -10,7 +10,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const M = require(process.env.ENGINE_CORE_PATH || './math-core.js');
+const M = (() => { try { return process.env.ENGINE_CORE_PATH || process.env.BEO_ARCHIVE ? require(process.env.ENGINE_CORE_PATH || require('../../tantra/_roots.js').BEO + 'math-core.js') : null; } catch (e) { return null; } })();   // math-core is archived (BEO_ARCHIVE): its engine modes delegate to the archive's own copies of these modules, so this file runs only when asked
 // the text tier is the sovereign modules on the text's 24 jyās (owner, 2026-10-27, the formulary)
 const S = require('./sphuta.js').withSine('table');
 const G = require('./ss-graha.js').withSine('table');
@@ -20,7 +20,7 @@ const SOVEREIGN = ['kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'sp
   'ss-ahargana.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'parampara.js', 'ss-tier.js'];
 const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 
-test("the text tier ('ss'; 'classical' is its alias) equals the re-derived fixture, which equals the sovereign modules", () => {
+test("the text tier ('ss'; 'classical' is its alias) equals the re-derived fixture, which equals the sovereign modules", { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   assert.match(fixture.provenance.classicalRepinnedD2, /refreeze-text-tier\.cjs/);
   assert.equal(fixture.classicalPreD2.length, fixture.classical.length, 'the pre-D2 values are kept beside the new ones');
   for (const row of fixture.classical) {
@@ -31,7 +31,7 @@ test("the text tier ('ss'; 'classical' is its alias) equals the re-derived fixtu
   }
 });
 
-test('Node and a standalone browser build give the same text tiers; a build without the sovereign modules loads and its first text call names what is missing', () => {
+test('Node and a standalone browser build give the same text tiers; a build without the sovereign modules loads and its first text call names what is missing', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const scope = { console }; scope.globalThis = scope;
   for (const f of SOVEREIGN) vm.runInNewContext(read(f), scope, { filename: f });
   scope.SSTier.useParampara(scope.Parampara.load({ registry: JSON.parse(read('corpus/parampara/registry.json')), samskara: JSON.parse(read('corpus/parampara/samskara.json')) }));
@@ -51,13 +51,13 @@ test('Node and a standalone browser build give the same text tiers; a build with
   assert.throws(() => bare.ShunyaMath.gregorianToJulianDay('2026-10-08'), /must be loaded before math-core\.js is used/);
 });
 
-test('original compact kernel regression values remain pinned at eight epochs', () => {
+test('original compact kernel regression values remain pinned at eight epochs', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   for (const epoch of fixture.modern) for (const row of epoch.rows) {
     assert.equal(M.drigCoordinates(row.key, epoch.jd, { planetaryTheory: "compact" }).longitude.toFixed(9), row.longitude);
   }
 });
 
-test('TT diagnostic accepts TT directly and does not apply Delta-T twice', () => {
+test('TT diagnostic accepts TT directly and does not apply Delta-T twice', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const tt = M.drigCoordinates('candra', 2451545, { timeScale: 'TT' });
   assert.equal(tt.jdTT, 2451545);
   assert.ok(tt.jdUT < tt.jdTT);
@@ -67,7 +67,7 @@ test('TT diagnostic accepts TT directly and does not apply Delta-T twice', () =>
   assert.notEqual(tt.longitude, ut.longitude);
 });
 
-test("'calibrated' is retired 2026-10-08 everywhere a tier is taken; the hybrid drigGrahaLongitude is gone", () => {
+test("'calibrated' is retired 2026-10-08 everywhere a tier is taken; the hybrid drigGrahaLongitude is gone", { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const retired = /retired 2026-10-08/;
   assert.equal(M.drigGrahaLongitude, undefined);
   assert.throws(() => M.resolveTier('calibrated'), retired);
@@ -84,7 +84,7 @@ test("'calibrated' is retired 2026-10-08 everywhere a tier is taken; the hybrid 
   assert.throws(() => M.solarRiseSet(jd, 42.62, 25.39, 2, 'calibrated'), retired);
 });
 
-test('the text tiers: pañcāṅga, extended pañcāṅga, bhāva rows and velocities follow the selected tier', () => {
+test('the text tiers: pañcāṅga, extended pañcāṅga, bhāva rows and velocities follow the selected tier', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   for (const mode of ['ss', 'ss+parameshvara']) {
     const planets = M.canonicalGrahaModel(jd, { mode });
     const pan = M.panchangAtJd(jd, 2, mode, { latitude: 42.62, longitude: 25.39 });
@@ -112,7 +112,7 @@ test('the text tiers: pañcāṅga, extended pañcāṅga, bhāva rows and veloc
   for (const i of [1, 7, 8]) assert.notEqual(b[i].longitude, a[i].longitude, a[i].key);
 });
 
-test('the dṛk tier follows the same contract through siddhanta-tier.js (needs its contract functions: sunMoon, riseSet, lagna, gast, ayanamsha)', () => {
+test('the dṛk tier follows the same contract through siddhanta-tier.js (needs its contract functions: sunMoon, riseSet, lagna, gast, ayanamsha)', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const planets = M.canonicalGrahaModel(jd, { mode: 'drik' });
   const pan = M.panchangAtJd(jd, 2, 'drik', { latitude: 42.62, longitude: 25.39 });
   const ext = M.panchangExtended(jd, 42.62, 25.39, 2, 'drik');
@@ -128,7 +128,7 @@ test('the dṛk tier follows the same contract through siddhanta-tier.js (needs 
   assert.throws(() => M.canonicalGrahaModel(jd, { mode: 'drik', timeScale: 'TDB' }), /Unknown time scale/);
 });
 
-test('yantraState: tier and calendar replace engineMode and ayanamsha; a stored or linked engineMode is migrated (calibrated → drik; classical, the old default every visitor stored, → the page default)', () => {
+test('yantraState: tier and calendar replace engineMode and ayanamsha; a stored or linked engineMode is migrated (calibrated → drik; classical, the old default every visitor stored, → the page default)', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const store = new Map();
   const g = globalThis, saved = { localStorage: g.localStorage, location: g.location };
   g.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) };
@@ -162,7 +162,7 @@ test('yantraState: tier and calendar replace engineMode and ayanamsha; a stored 
   }
 });
 
-test('invalid tiers and unavailable bodies fail explicitly rather than yielding zeros', () => {
+test('invalid tiers and unavailable bodies fail explicitly rather than yielding zeros', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   for (const mode of ['typo', '', null]) {
     assert.throws(() => M.sphutaGrahaModel(jd, { mode }), /Unknown engine mode/);
     assert.throws(() => M.panchangAtJd(jd, 5.5, mode), /Unknown engine mode/);
@@ -174,7 +174,7 @@ test('invalid tiers and unavailable bodies fail explicitly rather than yielding 
   assert.throws(() => M.sphutaGrahaModel(jd, { mode: 'drik', applyBija: true }), /cannot be combined/);
 });
 
-test('harmonics remain explicit experiments and cannot silently alter default output', () => {
+test('harmonics remain explicit experiments and cannot silently alter default output', { skip: !M && 'the archived math-core.js is not loaded (set BEO_ARCHIVE or ENGINE_CORE_PATH)' }, () => {
   const normal = M.drigCoordinates('budha', jd);
   const experimental = M.drigCoordinates('budha', jd, { quantumBija: true });
   assert.equal(normal.quantumBijaApplied, false);

@@ -10,13 +10,13 @@
  *   NASA    DE432s read directly (scripts/bandha/spk.js): apparent geocentric places (light-time, the Sun's bending, aberration)
  * Usage: node scripts/bandha/sampurna-ss.js [YYYY-MM-DDTHH:MM IST]
  */
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/', SP = SSP + 'shastra-patha/', BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP = require('../_roots.js').YANTRA, SP = SSP + 'shastra-patha/', BEO = require('../_roots.js').BEO;
 const r = (m) => require(SP + m);
 const S = r('sphuta.js'), Gr = r('ss-graha.js'), E = r('ss-grahana.js'), C = r('ss-chaya.js'), Dr = r('ss-drishya.js'), A = r('ss-ahargana.js'), Ka = r('ss-kalpa.js'), P = r('panchanga.js'), Mu = r('muhurta.js');
 const corpus = require(SP + 'corpus/surya-siddhanta/yogatara.json');
 const T = require(SSP + 'purnanka-bandha-tantra.js'), GE = require(SSP + 'purnanka-graha-engine.js');
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
-const SPK = require(SSP + 'scripts/bandha/spk.js').open('/Users/theunholyindianmagician/de432s.bsp');
+const SPK = require(SSP + 'scripts/bandha/spk.js').open(require('../_roots.js').DE432S);
 const SL = require(SSP + 'spanda-lattice.js');
 const N_DAY = T.N_DAY, LANKA = 75.7885 / 360, J2000 = 2451545, AU = 149597870.7, C_AUD = 173.1446326847695, GMS = 2.9591220828411951e-4, RE_KM = 6378.137;
 const D = 180 / Math.PI, m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180;

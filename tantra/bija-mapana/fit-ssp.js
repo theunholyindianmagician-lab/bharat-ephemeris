@@ -6,7 +6,7 @@
  * grid it is not fitted on keeps improving), then one joint least squares.
  */
 const fs = require('fs');
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/';
+const SSP = require('../_roots.js').YANTRA;
 const BM = require(SSP + 'bija-samskara.js');
 const MG = require(SSP + 'madhava-ganita.js');
 const ref = require(__dirname + '/sandarbha-1850-2150.json');

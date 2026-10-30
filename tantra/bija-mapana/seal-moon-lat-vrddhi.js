@@ -9,7 +9,7 @@
  * Run: node scripts/bija-mapana/seal-moon-lat-vrddhi.js
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const SSP = path.join(__dirname, '..', '..') + '/', BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP = require('../_roots.js').YANTRA, BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require(SSP + 'bija-samskara.js'), MG = require(SSP + 'madhava-ganita.js');
 const REC = JSON.parse(fs.readFileSync(SSP + 'bija-patra.json', 'utf8')), P = REC.params;
@@ -19,7 +19,7 @@ const tOf = (jd) => jd - 588465.5 + LANKA;
 const skyRow = (jd) => { const g = ST.grahas(jd, { timeScale: 'TT', speed: false }).find((x) => x.key === 'candra'); return { jd, lon: g.longitude, lat: g.latitude }; };
 const grid = (off, n) => Array.from({ length: n }, (_, k) => skyRow(W.fromJD + off + k * step));
 const FIT = grid(0, W.fitSamples), HOLD = grid(W.holdoutOffsetDays, W.holdoutSamples);
-const IND = []; for (let i = 0; i < 6; i++) { const p = JSON.parse(fs.readFileSync(`/Users/theunholyindianmagician/Mahakaal/bija-siddhi/gurutva/pariksha-${i}.json`, 'utf8')), j = p.keys.indexOf('candra'); p.jdTT.forEach((jd, k) => IND.push({ jd, lon: p.lon[j === -1 ? 0 : k][j], lat: p.lat[k][j] })); }
+const IND = []; for (let i = 0; i < 6; i++) { const p = JSON.parse(fs.readFileSync(`${require('../_roots.js').MAHAKAAL}bija-siddhi/gurutva/pariksha-${i}.json`, 'utf8')), j = p.keys.indexOf('candra'); p.jdTT.forEach((jd, k) => IND.push({ jd, lon: p.lon[j === -1 ? 0 : k][j], lat: p.lat[k][j] })); }
 const moon = (Px, jd) => { const cm = BM.correctedMeans(tOf(jd), Px); return { ...BM.moonAt(cm, Px), cm }; };
 // fit: (sky − engine) latitude on cos F × (1, Ts², Ts⁴)
 const POW = [0, 2, 4], rows = [], ys = [];

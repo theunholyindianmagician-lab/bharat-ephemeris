@@ -54,8 +54,8 @@ test('Āryabhaṭa: the engine computes with the decoded numbers; civil days = r
   assert.equal(K.decodeAryabhata('ṅiśibuṇḷṣkhṛ') - K.decodeAryabhata('khyughṛ'), 1577917500n);
 });
 
-test('the dataset copy agrees with the decode (Saturn 146,564, rotations 1,582,237,500)', () => {
-  const ds = fs.readFileSync(path.join(__dirname, 'downloads', 'Aryabhata_Full_Dataset.json'), 'utf8');
+test('the dataset copy agrees with the decode (Saturn 146,564, rotations 1,582,237,500)', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
+  const ds = fs.readFileSync(path.join(require('../../tantra/_roots.js').BEO, 'downloads', 'Aryabhata_Full_Dataset.json'), 'utf8');
   assert.match(ds, /'Earth_Rotations': 1582237500, 'Saturn': 146564/);
 });
 
@@ -72,8 +72,8 @@ test('verses whose Sanskrit does not state the formula shown carry an "unverifie
   for (const [f, v] of flags) assert.match(verse(read(f), v), /अप्रमाणित: [^<]*Unverified/, `${f} ${v}`);
 });
 
-test('[text] Mādhava\'s paridhi verse (bhūtasaṃkhyā, math-core.js): its word values against the Sūrya-Siddhānta\'s own verse words — six attested with these values, two by synonym, three not in the corpus; the circumference integer and π from them', () => {
-  const src = fs.readFileSync(path.join(__dirname, 'math-core.js'), 'utf8');
+test('[text] Mādhava\'s paridhi verse (bhūtasaṃkhyā, math-core.js): its word values against the Sūrya-Siddhānta\'s own verse words — six attested with these values, two by synonym, three not in the corpus; the circumference integer and π from them', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
+  const src = fs.readFileSync(path.join(require('../../tantra/_roots.js').BEO, 'math-core.js'), 'utf8');
   const block = src.slice(src.indexOf('const MADHAVA_PARIDHI_VERSE'), src.indexOf('diameterWords:', src.indexOf('const MADHAVA_PARIDHI_VERSE')));
   const words = [...block.matchAll(/iast: "([^"]+)", value: (\d+)/g)].map((m) => ({ w: m[1], v: Number(m[2]) }));
   assert.equal(words.length, 11);
@@ -98,7 +98,7 @@ test('[text] Mādhava\'s paridhi verse (bhūtasaṃkhyā, math-core.js): its wor
  * ślokas must BE the edition's verses (council satya P0-1: 13 of 15 were not). The corrected edition readings must not come
  * back outside the dated correction notes (ṛṣi-pāṭha RP-01, RP-02, RP-06), and Devanāgarī and IAST must agree (RP-07).
  */
-const root = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const root = (f) => fs.readFileSync(fs.existsSync(path.join(__dirname, f)) ? path.join(__dirname, f) : path.join(require('../../tantra/_roots.js').BEO, f), 'utf8');   // the library, its downloads and math-core are in the archived checkout (BEO_ARCHIVE)
 const unesc = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const deva = (s) => unesc(s).normalize('NFC').replace(/[^\u0900-\u097F]|[\u0964\u0965\u093D\u0966-\u096F]/g, '');
 const iastN = (s) => unesc(s).normalize('NFC').toLowerCase().replace(/[^a-zāīūṛṝḷḹṃṁḥṅñṭḍṇśṣ]/g, '');
@@ -109,7 +109,7 @@ const ssVerses = () => [...read('surya-siddhanta-full-edition.html').matchAll(/<
   iast: m[2].match(/<div class="iast">([\s\S]*?)<\/div>/)[1].replace(/<br>/g, ' '), eng: plain((m[2].match(/<span class="lbl eng">[^<]*<\/span>([\s\S]*?)<\/p>/) || [, ''])[1]) }));
 const BUNDLES = ['Tri', 'Quad', 'Deca', 'Dodeca'].map((n) => [`downloads/Complete_${n}_Grantha_Collector_Bundle.json`, JSON.parse(root(`downloads/Complete_${n}_Grantha_Collector_Bundle.json`)).corpora]);
 
-test('[satya P0-1] every Sūrya-Siddhānta śloka of the reader, the dataset and the bundles is a verse of the repository\'s own edition', () => {
+test('[satya P0-1] every Sūrya-Siddhānta śloka of the reader, the dataset and the bundles is a verse of the repository\'s own edition', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const byId = new Map(ssVerses().map((v) => [v.id, v]));
   assert.equal(byId.size, 500);
   const check = (D, where) => {
@@ -138,7 +138,7 @@ test('[satya P0-1] every Sūrya-Siddhānta śloka of the reader, the dataset and
   }
 });
 
-test('[satya P1-3] the reader and the downloads carry the corrected Gītikā words, and they decode to the stated numbers', () => {
+test('[satya P1-3] the reader and the downloads carry the corrected Gītikā words, and they decode to the stated numbers', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const words = { khyughṛ: 4320000n, cayagiyiṅśuchlṛ: 57753336n, 'ṅiśibuṇḷṣkhṛ': 1582237500n, 'ḍhuṅvighva': 146564n, khricyubha: 364224n, bhadlijhnukhṛ: 2296824n };
   const sources = [['library.html', libraryCorpus().aryabhata], ['downloads/Aryabhata_Full_Dataset.json', JSON.parse(root('downloads/Aryabhata_Full_Dataset.json'))],
     ...BUNDLES.filter(([, c]) => c.aryabhata).map(([f, c]) => [f, c.aryabhata])];
@@ -157,7 +157,7 @@ test('[satya P1-3] the reader and the downloads carry the corrected Gītikā wor
   }
 });
 
-test('every reader śloka (library, datasets, annexes) names its source; a named edition carries every pāda; the rest say "source unverified"', () => {
+test('every reader śloka (library, datasets, annexes) names its source; a named edition carries every pāda; the rest say "source unverified"', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const corpora = { ...libraryCorpus() };
   for (const [k, f] of [['shunya_quantum', 'ShunyaQuantum'], ['rasayana_dhatu', 'RasayanaDhatu']]) corpora[k] = JSON.parse(root(`downloads/${f}_Full_Dataset.json`));
   const cache = {};
@@ -181,7 +181,7 @@ test('every reader śloka (library, datasets, annexes) names its source; a named
   }
 });
 
-test('[ṛṣi-pāṭha RP-05] the Kaṭapayādi rule verse\'s second line and its attribution are marked unverified wherever they appear', () => {
+test('[ṛṣi-pāṭha RP-05] the Kaṭapayādi rule verse\'s second line and its attribution are marked unverified wherever they appear', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const records = [['library.html', libraryCorpus().panini], ['downloads/Panini_Rahasya_Full_Dataset.json', JSON.parse(root('downloads/Panini_Rahasya_Full_Dataset.json'))],
     ...BUNDLES.filter(([, c]) => c.panini).map(([f, c]) => [f, c.panini])];
   let seen = 0;
@@ -228,7 +228,7 @@ test('[ṛṣi-pāṭha RP-01, RP-02, RP-06] corrected readings do not come back
   assert.ok(iastOf(verse(read('surya-siddhanta-full-edition.html'), '13.23')).startsWith('tāmrapātraṃ'));
 });
 
-test('[ṛṣi-pāṭha RP-04, rakṣaka R-04, satya P0-6] the Mahā-grantha edition: no false Kaṭapayādi claim, no private paths or codes, no unqualified hardware claim', () => {
+test('[ṛṣi-pāṭha RP-04, rakṣaka R-04, satya P0-6] the Mahā-grantha edition: no false Kaṭapayādi claim, no private paths or codes, no unqualified hardware claim', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const mg = read('maha-grantha-full-edition.html');
   for (const bad of ['कटपयादि-संख्या-system', '0+5=5', 'पर सत्यापित Sacred-Trinity', 'machine-verified across']) {
     assert.ok(!mg.includes(bad), `maha-grantha still contains: ${bad}`);
@@ -240,7 +240,7 @@ test('[ṛṣi-pāṭha RP-04, rakṣaka R-04, satya P0-6] the Mahā-grantha edi
     if (/ibm_(kingston|marrakesh|fez)|Heron r2/.test(line) && line.trim().endsWith('</p>')) assert.match(line, /unverified/, line.slice(0, 140));
   }
   assert.match(mg, /id="edition-notice"[\s\S]{0,400}not medical advice[\s\S]{0,600}no job ID, result file or count data/);
-  for (const f of fs.readdirSync(path.join(__dirname, 'downloads'))) {
+  for (const f of fs.readdirSync(path.join(require('../../tantra/_roots.js').BEO, 'downloads'))) {
     assert.doesNotMatch(root('downloads/' + f), /hardware benchmarks executed|पर सत्यापित Sacred-Trinity/, f);
   }
 });
@@ -257,9 +257,9 @@ test('[post-launch audit INT-1, INT-2, INT-3, INT-8] no edition carries drafting
   }
 });
 
-test('[vaidya VAI-01, VAI-05, VAI-08, VAI-10, VAI-12] health and fear text is gone from the library and the downloads; the prāṇa is a unit of time', () => {
+test('[vaidya VAI-01, VAI-05, VAI-08, VAI-10, VAI-12] health and fear text is gone from the library and the downloads; the prāṇa is a unit of time', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const texts = { 'library.html': root('library.html') };
-  for (const f of fs.readdirSync(path.join(__dirname, 'downloads'))) texts['downloads/' + f] = root('downloads/' + f);
+  for (const f of fs.readdirSync(path.join(require('../../tantra/_roots.js').BEO, 'downloads'))) texts['downloads/' + f] = root('downloads/' + f);
   for (const [f, t] of Object.entries(texts)) {
     assert.doesNotMatch(t, /जरा-मृत्यु|halts cellular decay|ROS\) oxidation|Spermidine|metabolic_suppression|Hinge|hinge|दारुणा|terminal release|21,600 Breaths|human respiration cycle|respiration chronometry/, f);
   }
@@ -269,7 +269,7 @@ test('[vaidya VAI-01, VAI-05, VAI-08, VAI-10, VAI-12] health and fear text is go
   const q = JSON.parse(texts['downloads/ShunyaQuantum_Full_Dataset.json']);
   assert.deepEqual(q.chapters.map((c) => c.num), [1, 2, 3, 4], 'ShunyaQuantum: the 31.5 °C chapter is removed');
   assert.match(q.chapters[2].overview, /No quantum-hardware result is recorded in this repository; the 71\.4% figure is a constant written in the snippet/);
-  for (const f of fs.readdirSync(path.join(__dirname, 'downloads')).filter((x) => x.endsWith('_Sovereign_Dossier.md'))) assert.match(texts['downloads/' + f], /not medical advice/, f);
+  for (const f of fs.readdirSync(path.join(require('../../tantra/_roots.js').BEO, 'downloads')).filter((x) => x.endsWith('_Sovereign_Dossier.md'))) assert.match(texts['downloads/' + f], /not medical advice/, f);
   const s13 = libraryCorpus().surya.chapters[12].formula.latex;
   assert.match(s13, /360 \\text\{ Prāṇas\}/, '1 ghaṭī = 60 pala × 6 prāṇa = 360 prāṇa');
   assert.ok(!s13.includes('21,600'));

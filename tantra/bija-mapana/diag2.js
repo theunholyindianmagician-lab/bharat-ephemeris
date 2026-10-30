@@ -1,7 +1,7 @@
 'use strict';
 // diag2.js <body> <params-file> [lat] — residual by 20-year bins and periodogram (env KALA=1: uniform time)
 const fs = require('fs');
-const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
 if (process.env.KALA) { const K = require(__dirname + '/sandarbha-kala.json'); ref.fit.t = ref.fit.t.map((t, i) => t + K.fit[i] / 86400); }
 const [body, file, lat] = process.argv.slice(2);

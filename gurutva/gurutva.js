@@ -25,7 +25,7 @@
  * Browser: window.Gurutva (needs Sphuta, Radau); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./sphuta.js").withSine("table"), require("./radau.js"));   // seeded from the text as written (its sine table)
+  if (typeof module === "object" && module.exports) module.exports = factory(require("../yantra/patha/sphuta.js").withSine("table"), require("./radau.js"));   // seeded from the text as written (its sine table)
   else root.Gurutva = factory(root.Sphuta.withSine("table"), root.Radau);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S, Rd) {
   "use strict";

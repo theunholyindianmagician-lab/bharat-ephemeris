@@ -47,8 +47,8 @@ const {
   computeAllSpashtaGrahasSS,
 } = require('./purnanka-graha-engine');
 const { UJJAIN_PALABHA_ANGULA } = require('./paramparik-ganita');
-const ShastraSphuta = require('./shastra-patha/sphuta.js');
-const SSUdaya = require('./shastra-patha/ss-udaya.js');
+const ShastraSphuta = require('./patha/sphuta.js');
+const SSUdaya = require('./patha/ss-udaya.js');
 
 // ── १. ६० बार्हस्पत्य संवत्सरों की नामावली (SS 1.55: प्रभवादि) ─────────────
 const SAMVATSARA_NAMES = [

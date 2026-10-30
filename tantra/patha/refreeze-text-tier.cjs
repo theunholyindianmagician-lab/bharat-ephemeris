@@ -31,12 +31,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..', 'yantra', 'patha');
 const SINE = process.argv.includes('--sine') ? process.argv[process.argv.indexOf('--sine') + 1] : 'table';
 if (SINE !== 'table' && SINE !== 'madhava') throw new RangeError('--sine is table or madhava');
-const S = require('../sphuta.js').withSine(SINE);
-const G = require('../ss-graha.js').withSine(SINE);
-const M = require('../math-core.js');
+const S = require('../../yantra/patha/sphuta.js').withSine(SINE);
+const G = require('../../yantra/patha/ss-graha.js').withSine(SINE);
+const M = require(require('../_roots.js').BEO + 'math-core.js');   // the archived checkout (BEO_ARCHIVE): the delegation this script re-pins lives there
 
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu', 'ketu'];
 const PLANET_EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };

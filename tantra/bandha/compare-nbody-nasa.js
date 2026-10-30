@@ -1,8 +1,8 @@
 // compare-nbody-nasa.js — the owner's N-body sky (BEO dṛk tier: his series + its N-body residual table) against NASA DE440,
 // in the one frame of compare-nasa-swiss.js (geocentric apparent, true ecliptic & equinox of date, TT, one Citrā-pakṣa ayanāṃśa).
-const BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const BEO = require('../_roots.js').BEO;
 const M = require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
-const DE = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/de440-reference.json');
+const DE = require(require('../_roots.js').BSE + 'data/de440-reference.json');
 const C = 173.1446326847695, GMS = 2.9591220828411951e-4;
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));

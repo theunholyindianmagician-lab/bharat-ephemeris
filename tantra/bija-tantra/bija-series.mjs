@@ -10,16 +10,16 @@
 // Fit: Kali start → 1500 CE (least squares); judged: 1500 → 2300 CE. N spandas to the turn: 1″ = 506,250 spandas (30⁸).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-const { shastraGrahas, shastraMeans } = await import('/Users/theunholyindianmagician/Mahakaal/sarva-pariksha/shastra/shastra.ts');
+const { shastraGrahas, shastraMeans } = await import(require('../_roots.js').MAHAKAAL + 'sarva-pariksha/shastra/shastra.ts');
 const DIR = new URL('.', import.meta.url).pathname, META = JSON.parse(fs.readFileSync(DIR + 'nbody-ours.meta.json', 'utf8'));
 const W = META.width, raw = fs.readFileSync(DIR + 'nbody-ours.bin'), F = new Float64Array(raw.buffer, raw.byteOffset, raw.length / 8), NS = F.length / W;
 const col = Object.fromEntries(META.columns.map((c, i) => [c.split(' ')[0], i]));
-const TWO_PI = 2 * Math.PI, N_DAY = Number(createRequire(import.meta.url)('../../spanda-lattice.js').N_SPANDAS), SP = N_DAY / TWO_PI, C = 1577917828, KALPA = 1000 * C, AS = 206264.80624709636;
+const TWO_PI = 2 * Math.PI, N_DAY = Number(createRequire(import.meta.url)(require('../_roots.js').YANTRA + 'spanda-lattice.js').N_SPANDAS), SP = N_DAY / TWO_PI, C = 1577917828, KALPA = 1000 * C, AS = 206264.80624709636;
 const wrap = (x) => x - TWO_PI * Math.round(x / TWO_PI), arcmin = Math.PI / 10800;
 const T_SPLIT = 1500 * 365.2425 + 3101 * 365.25;                       // ≈ civil day of 1500 CE (the fit/judge boundary)
 // the N-body's samples, then the 102 instants NASA was read at (today, and 1 January of 1950…2050: jagat/tulana-out.json,
 // NASA on our ayanāṃśa) appended after them — the fit and the judgement use only the N-body's rows
-const NASA = JSON.parse(fs.readFileSync('/Users/theunholyindianmagician/Mahakaal/sarva-pariksha/jagat/tulana-out.json', 'utf8'));
+const NASA = JSON.parse(fs.readFileSync(require('../_roots.js').MAHAKAAL + 'sarva-pariksha/jagat/tulana-out.json', 'utf8'));
 const NA = NASA.length, NT = NS + NA, t = new Float64Array(NT), MILL = 365250, KALPA_MILL = 1000 * 1577917828 / MILL;
 for (let i = 0; i < NS; i++) t[i] = F[i * W];
 for (let j = 0; j < NA; j++) t[NS + j] = NASA[j].ut - 588465.5 + 75.7885 / 360;

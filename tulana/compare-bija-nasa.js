@@ -8,7 +8,7 @@
  */
 const path = require('path');
 const F = require('./nasa-frame.js'), { ST, wrap, m360 } = F;
-const SSP = path.join(__dirname, '..', '..') + '/', BM = require(SSP + 'bija-samskara.js'), P = BM.patra().params;
+const SSP = path.join(__dirname, '..', 'yantra') + '/', BM = require(SSP + 'bija-samskara.js'), P = BM.patra().params;
 const ENGINE = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
 const NAME = { surya: 'Sun', candra: 'Moon', mangala: 'Mars', budha: 'Mercury', guru: 'Jupiter', shukra: 'Venus', shani: 'Saturn' };
 const K = Object.keys(ENGINE), mode = process.argv[2] || 'both';

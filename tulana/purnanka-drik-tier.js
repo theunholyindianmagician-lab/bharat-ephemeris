@@ -85,7 +85,7 @@ const {
   YUGA_STAR_TURNS,
   turnSpandasOfDays,
   integerSqrt
-} = require('./spanda-lattice.js');
+} = require('../yantra/spanda-lattice.js');
 
 // Load sovereign Drik parameters
 const DRIK_DATA_PATH = path.join(__dirname, 'purnanka-drik-data.json');

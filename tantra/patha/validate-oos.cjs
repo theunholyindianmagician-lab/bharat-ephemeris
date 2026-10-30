@@ -5,7 +5,7 @@
 // those years), (3) actual tithi-end instants by root-finding on each tier (every tithi of 2026, 1810 and 2185), compared instant for
 // instant; also the planets on the holdout grids; (4) the eclipses 1900-2100.
 const path = require('path'), ROOT = path.join(__dirname, '..');
-const M = require(path.join(ROOT, 'math-core.js')), ST = require(path.join(ROOT, 'ss-tier.js')), SDT = require(path.join(ROOT, 'siddhanta-tier.js'));
+const M = require(require('../_roots.js').BEO + 'math-core.js'), ST = require(path.join(ROOT, 'ss-tier.js')), SDT = require(require('../_roots.js').BEO + 'siddhanta-tier.js');   // math-core and the dṛk tier: the archived checkout (BEO_ARCHIVE)
 const REC = require(path.join(ROOT, 'corpus', 'research', 'parampara-apply.json')).measured.candidates[ST.DEFAULT_CANDIDATES.kerala];
 // the reference at a civil instant: the dṛk tier inside its span, the own series' measurement rows beyond it (identical inside, verified)
 const refAt = (jd) => { const r = SDT.measurementRows(jd); if (r) return { R: Object.fromEntries(Object.keys(r.sid).map((k) => [k, { longitude: r.sid[k], latitudeDeg: r.lat[k] }])), ayD: r.ayD };

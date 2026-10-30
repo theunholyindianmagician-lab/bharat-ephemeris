@@ -17,7 +17,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const M = require('./math-core.js');
+const BEO = require('../../tantra/_roots.js').BEO, M = (() => { try { return process.env.BEO_ARCHIVE ? require(BEO + 'math-core.js') : null; } catch (e) { return null; } })();   // runs only with BEO_ARCHIVE set: the archive's math-core delegates to the archive's own copies of these modules, so bit equality is that tree's, not this one's   // the archived checkout (BEO_ARCHIVE): math-core, the dṛk tier and the legacy files this unity test reads
 const K = require('./kala-dvara.js');
 const S = require('./sphuta.js').withSine('madhava');          // the paramparā tiers' sine (the modules' default is the text's table)
 const D = require('./dhruva.js');
@@ -27,7 +27,7 @@ const DA = require('./dasha.js').withSine('madhava');
 const SST = require('./ss-tier.js');
 const PA = require('./parampara.js'), ST = S.withSine('table'), GT = G.withSine('table'), PT = P.withSine('table'), DAT = DA.withSine('table');   // the plain text tier: the sovereign modules on the text's 24 jyās (owner, 2026-10-27); the paramparā tiers stay on Mādhava's sine (S, G, P, DA), the base their saṃskāra was fitted on
 
-const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
+const read = (f) => fs.readFileSync(fs.existsSync(path.join(__dirname, f)) ? path.join(__dirname, f) : path.join(BEO, f), 'utf8');   // this tier's files here, the archived ones from BEO_ARCHIVE
 const BARE_PAR = { samskara: 'parameshvara', measured: false };                 // the record's saṃskāra alone (the default adds its joint measurement, 2026-10-15)
 const REC_PAR = JSON.parse(read('corpus/research/parampara-apply.json')).measured.candidates['parameshvara+all+bija'];
 /** the record's measured slow model (ayanāṃśa, obliquity) at day count t: its polynomial within ±hold (continued along its rate beyond
@@ -55,7 +55,7 @@ function instants(n = 200) {
 const JDS = instants();
 
 // ── the tiers and their labels ─────────────────────────────────────────────────────────────────────────────────────
-test('four tiers, one default: ss+parameshvara is the page default, API parameters default to the plain text', () => {
+test('four tiers, one default: ss+parameshvara is the page default, API parameters default to the plain text', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   assert.deepEqual(Object.keys(M.TIERS), ['ss+parameshvara', 'ss', 'kerala', 'drik']);
   assert.deepEqual([...M.TIER_IDS], ['ss+parameshvara', 'ss', 'kerala', 'drik']);
   assert.equal(M.DEFAULT_TIER, 'ss+parameshvara');
@@ -95,7 +95,7 @@ test('four tiers, one default: ss+parameshvara is the page default, API paramete
 });
 
 // ── (1) bit equality: math-core 'ss' ↔ the sovereign modules ──────────────────────────────────────────────────────
-test("(1) the plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years", () => {
+test("(1) the plain text tier equals the sovereign modules bit for bit at 200 instants over ±50,000 years", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const PL = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
   const OLD = { mangala: 'mangal', budha: 'budh', guru: 'guru', shukra: 'shukra', shani: 'shani' };
   for (const jd of JDS) {
@@ -132,7 +132,7 @@ test("(1) the plain text tier equals the sovereign modules bit for bit at 200 in
   }
 });
 
-test('(1) pañcāṅga limbs, lagna, madhya-lagna, the civil day, the month and the saṃvatsara are the sovereign ones (200 instants)', () => {
+test('(1) pañcāṅga limbs, lagna, madhya-lagna, the civil day, the month and the saṃvatsara are the sovereign ones (200 instants)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   for (const [i, jd] of JDS.entries()) {
     const site = i % 3 === 0 ? UJJAIN : i % 3 === 1 ? { latitude: 28.6139, longitude: 77.209 } : { latitude: 13.0827, longitude: 80.2707 };
     const t = textDays(jd), st = siteOf(site);
@@ -163,7 +163,7 @@ test('(1) pañcāṅga limbs, lagna, madhya-lagna, the civil day, the month and 
   }
 });
 
-test('(1) the Devanagari saṃvatsara list is the IAST list of ss-graha.js, name for name (Prabhava first)', () => {
+test('(1) the Devanagari saṃvatsara list is the IAST list of ss-graha.js, name for name (Prabhava first)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   assert.equal(M.SAMVATSARA_NAMES.length, 60);
   assert.equal(G.SAMVATSARA.length, 60);
   const spot = { 0: ['प्रभव', 'Prabhava'], 1: ['विभव', 'Vibhava'], 26: ['विजय', 'Vijaya'], 50: ['पिङ्गल', 'Piṅgala'], 53: ['रौद्र', 'Raudra'], 59: ['क्षय', 'Kṣaya'] };
@@ -173,7 +173,7 @@ test('(1) the Devanagari saṃvatsara list is the IAST list of ss-graha.js, name
   }
 });
 
-test('(1) Vimśottarī of the text tier is dasha.js (birth nakṣatra by time, BPHS 46.16; the text\'s solar year)', () => {
+test('(1) Vimśottarī of the text tier is dasha.js (birth nakṣatra by time, BPHS 46.16; the text\'s solar year)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const toJd = (r) => { const n = r.num * 394479457n, d = r.den * 259526559737700000000n, qq = n / d; return jdOfDays(Number(qq) + Number(n - qq * d) / Number(d)); };   // spandas of the turn × S/(N·R) (D1c)
   for (const jd of JDS.filter((_, i) => i % 10 === 0)) {
     const at = jd + 12345.6, v = M.vimshottariTier(jd, at, 'ss');
@@ -189,7 +189,7 @@ test('(1) Vimśottarī of the text tier is dasha.js (birth nakṣatra by time, B
 });
 
 // ── (1b) the default tier: the saṃskāra from the paramparā record, never typed ──────────────────────────────────────
-test("the default tier applies Parameśvara's saṃskāra as the paramparā record gives it (parampara.js), to what it names only", () => {
+test("the default tier applies Parameśvara's saṃskāra as the paramparā record gives it (parampara.js), to what it names only", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const rec = PA.load({ registry: JSON.parse(read('corpus/parampara/registry.json')), samskara: JSON.parse(read('corpus/parampara/samskara.json')) }).samskaraParameshvara();
   assert.equal(rec.offered, true);
   const corr = SST.correction('parameshvara');
@@ -249,11 +249,11 @@ test("the default tier applies Parameśvara's saṃskāra as the paramparā reco
   assert.ok(M.tierAyanamsha(2461322.5, 'ss+parameshvara').measured && /^measured from the own series/.test(M.tierAyanamsha(2461322.5, 'ss+parameshvara').name), 'the default names the measured ayanāṃśa it serves');
   assert.ok(Math.abs(SST.ayanamshaRateArcsecPerYear(2461322.5, BARE_PAR) - rec.ayanamsha.rateArcsecPerYear) < 0.01, 'the rate grows with the greatest value (the record\'s saṃskāra)');
   const rp = M.tierAyanamsha(2461322.5, 'ss+parameshvara').rateArcsecPerYear;
-  assert.ok(Math.abs(rp - require('./siddhanta-tier.js').ayanamsha(2461322.5).rateArcsecPerYear) < 0.02, `the default serves the measured precession's rate (${rp}″ a year), not the libration's`);
+  assert.ok(Math.abs(rp - require(BEO + 'siddhanta-tier.js').ayanamsha(2461322.5).rateArcsecPerYear) < 0.02, `the default serves the measured precession's rate (${rp}″ a year), not the libration's`);
 });
 
 // ── (2) one frame per tier ────────────────────────────────────────────────────────────────────────────────────────
-test("(2) one frame per text tier: the ayanāṃśa shown is the one applied, and the text's ε (SS 2.28) is used everywhere", () => {
+test("(2) one frame per text tier: the ayanāṃśa shown is the one applied, and the text's ε (SS 2.28) is used everywhere", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   for (const tier of TEXT_TIERS) for (const jd of JDS.filter((_, i) => i % 8 === 0)) {
     const A = M.tierAyanamsha(jd, tier).deg;
     assert.equal(M.coordinateFrameOffsetDeg(jd, tier), A);
@@ -279,7 +279,7 @@ test("(2) one frame per text tier: the ayanāṃśa shown is the one applied, an
 });
 
 // ── (3) the retired mode and the named ayanāṃśas ──────────────────────────────────────────────────────────────────
-test("(3) 'calibrated' is refused by every tier-taking API, and a named ayanāṃśa by every bridge", () => {
+test("(3) 'calibrated' is refused by every tier-taking API, and a named ayanāṃśa by every bridge", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const jd = 2461321.520833, lat = 23.1765, lon = 75.7885, rows = M.sphutaGrahaModel(jd, 'ss');
   const calls = {
     tierAyanamsha: (x) => M.tierAyanamsha(jd, x), tierGrahaRows: (x) => M.tierGrahaRows(jd, x), panchangAtJd: (x) => M.panchangAtJd(jd, 5.5, x),
@@ -313,7 +313,7 @@ test("(3) 'calibrated' is refused by every tier-taking API, and a named ayanā�
 
 // ── (4) the dṛk tier's span ───────────────────────────────────────────────────────────────────────────────────────
 const OUTSIDE = [2396000.5 /* 1847 */, 2506700.5 /* 2151 */, 2378496.5 /* 1800 */, 2524593.5 /* 2200 */, -16541065.5, 19983549.5, 0];
-test('(4) the dṛk tier refuses outside 1850.0–2150.0 with TIER_OUT_OF_SPAN on every entry, and the raw referee API stays ungated', () => {
+test('(4) the dṛk tier refuses outside 1850.0–2150.0 with TIER_OUT_OF_SPAN on every entry, and the raw referee API stays ungated', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const lat = 23.1765, lon = 75.7885;
   for (const jd of OUTSIDE) {
     assert.equal(M.tierInSpan(jd, 'drik'), false, `JD ${jd}`);
@@ -337,7 +337,7 @@ test('(4) the dṛk tier refuses outside 1850.0–2150.0 with TIER_OUT_OF_SPAN o
   assert.equal(k.surya.drik, null); assert.equal(k.surya.deltaVsDrikArcmin, null);
 });
 
-test("(4) the dṛk path calls only siddhanta-tier.js: no VSOP87, ELP, Astronomy Engine, IAU-1980 or linear-Lahiri code in its functions", () => {
+test("(4) the dṛk path calls only siddhanta-tier.js: no VSOP87, ELP, Astronomy Engine, IAU-1980 or linear-Lahiri code in its functions", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const src = read('math-core.js');
   const bodyOf = (name) => {
     const at = src.indexOf(`  function ${name}(`);
@@ -354,10 +354,10 @@ test("(4) the dṛk path calls only siddhanta-tier.js: no VSOP87, ELP, Astronomy
   }
 });
 
-test('(4) inside the span the dṛk tier serves its own values (needs siddhanta-tier.js\'s contract: grahas, sun, sunMoon, ayanamsha, gast, lagna, riseSet, eclipses)', () => {
+test('(4) inside the span the dṛk tier serves its own values (needs siddhanta-tier.js\'s contract: grahas, sun, sunMoon, ayanamsha, gast, lagna, riseSet, eclipses)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const jd = 2461321.520833, lat = 23.1765, lon = 75.7885;
   assert.equal(M.tierInSpan(jd, 'drik'), true);
-  const SD = require('./siddhanta-tier.js');
+  const SD = require(BEO + 'siddhanta-tier.js');
   for (const f of ['inSpan', 'grahas', 'sun', 'sunMoon', 'ayanamsha', 'gast', 'lagna', 'riseSet', 'eclipses']) assert.equal(typeof SD[f], 'function', `SiddhantaTier.${f}`);
   const rows = M.tierGrahaRows(jd, 'drik'), g = SD.grahas(jd);
   const own = Array.isArray(g) ? Object.fromEntries(g.map((r) => [r.key, r.longitude])) : g;
@@ -388,7 +388,7 @@ test('(4) inside the span the dṛk tier serves its own values (needs siddhanta-
   assert.equal(aug.isSolarEclipsePossible, true); assert.ok(aug.eclipses.list.every((e) => e.local && e.local.eclipsed === true));
 });
 
-test('(4) the EDGE RULE: a month or year that needs an instant outside 1850.0–2150.0 is refused as a block, never filled from elsewhere (needs siddhanta-tier.js\'s contract)', () => {
+test('(4) the EDGE RULE: a month or year that needs an instant outside 1850.0–2150.0 is refused as a block, never filled from elsewhere (needs siddhanta-tier.js\'s contract)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   // the span's edges in UT, by bisection on the tier's own inSpan
   const edge = (lo, hi, inside) => { for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (M.tierInSpan(m, 'drik') === inside ? (hi = m) : (lo = m)); } return hi; };
   const first = edge(2396700, 2396800, true), last = edge(2506300, 2506400, false);
@@ -416,7 +416,7 @@ test('(4) the EDGE RULE: a month or year that needs an instant outside 1850.0–
 });
 
 // ── Stage C, C4 (2026-10-09) ──────────────────────────────────────────────────────────────────────────────────────
-test("(e) the saṃskāra tier's eclipses use samskara.js's model built from what the record corrects, as its places do (C4)", () => {
+test("(e) the saṃskāra tier's eclipses use samskara.js's model built from what the record corrects, as its places do (C4)", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const SK = require('./samskara.js').withSine('madhava');   // the paramparā tiers' sine
   const corr = SST.correction('parameshvara'), deltas = SST.samskaraDeltas({ samskara: 'parameshvara' });
   assert.deepEqual(Object.keys(deltas), corr.corrects.flatMap((b) => (b === 'ayanamsha' ? ['ayanamsha.phase', 'ayanamsha.amplitude'] : [`${b}.epoch`])));
@@ -452,9 +452,9 @@ test("(e) the saṃskāra tier's eclipses use samskara.js's model built from wha
   assert.deepEqual(middleAndFullMoon(), own, 'the record is restored');
 });
 
-test('(4) the EDGE RULE for the eclipse block: within about 17 days of a dṛk span edge the 14 adhikāras refuse the eclipses alone, named, and serve the rest (C4)', () => {
+test('(4) the EDGE RULE for the eclipse block: within about 17 days of a dṛk span edge the 14 adhikāras refuse the eclipses alone, named, and serve the rest (C4)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const lat = 23.1765, lon = 75.7885;
-  const [first, last] = require('./siddhanta-tier.js').spanJdUT();
+  const [first, last] = require(BEO + 'siddhanta-tier.js').spanJdUT();
   const a14 = (jd) => M.computeSuryaSiddhanta14Adhikaras(jd, lat, lon, M.canonicalGrahaModel(jd, { mode: 'drik' }), M.siderealAscendantDeg(jd, lat, lon, 'drik'), 5.5, 'drik');
   for (const jd of [first + 5.6, first + 16.4, last - 5.6, last - 16.5]) {
     const a = a14(jd), e4 = a.adhikara4_chandra_grahana, e5 = a.adhikara5_surya_grahana;
@@ -484,9 +484,9 @@ test('(4) the EDGE RULE for the eclipse block: within about 17 days of a dṛk s
   assert.ok(Array.isArray(M.tierEclipses(first - 16, first + 16, lat, lon, 'ss').list));
 });
 
-test('(4) a non-finite instant is an argument error on every dṛk entry, never the out-of-span refusal (siddhanta-tier.js throws TypeError; C4)', () => {
+test('(4) a non-finite instant is an argument error on every dṛk entry, never the out-of-span refusal (siddhanta-tier.js throws TypeError; C4)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const lat = 23.1765, lon = 75.7885, rows = M.sphutaGrahaModel(2461321.5, 'drik');
-  const SD = require('./siddhanta-tier.js');
+  const SD = require(BEO + 'siddhanta-tier.js');
   for (const jd of [NaN, Infinity, -Infinity]) {
     const entries = [() => M.tierGrahaRows(jd, 'drik'), () => M.canonicalGrahaModel(jd, { mode: 'drik' }), () => M.tierAyanamsha(jd, 'drik'),
       () => M.panchangAtJd(jd, 5.5, 'drik', UJJAIN), () => M.panchangExtended(jd, lat, lon, 5.5, 'drik'), () => M.bhavaModel(jd, lat, lon, 'drik'),
@@ -502,7 +502,7 @@ test('(4) a non-finite instant is an argument error on every dṛk entry, never 
 });
 
 // ── (5) ss-tier.js passes the sovereign gate's rules ──────────────────────────────────────────────────────────────
-test('(5) ss-tier.js is gate-clean: requires only sovereign files (and the paramparā record), no library trigonometry, no forbidden name', () => {
+test('(5) ss-tier.js is gate-clean: requires only sovereign files (and the paramparā record), no library trigonometry, no forbidden name', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine/;
   assert.equal(read('kala-dvara.test.js').match(/const FORBIDDEN = \/(.+)\/;/)[1], FORBIDDEN.source, "the gate's own list, no more and no fewer");
   const src = read('ss-tier.js');
@@ -522,7 +522,7 @@ test('(5) ss-tier.js is gate-clean: requires only sovereign files (and the param
 });
 
 // ── (6) deep time: every text-tier entry is finite and terminates ─────────────────────────────────────────────────
-test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and the heavier panels every 5,000)', () => {
+test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and the heavier panels every 5,000)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const lat = 23.1765, lon = 75.7885;
   const finite = (x, what) => assert.ok(Number.isFinite(x), what);
   for (let y = -50000; y <= 50000; y += 1000) {
@@ -556,7 +556,7 @@ test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and 
 });
 
 // ── (7) the same numbers in a browser-like build ──────────────────────────────────────────────────────────────────
-test('(7) two fresh browser-like contexts give the same text tiers, as Node does', () => {
+test('(7) two fresh browser-like contexts give the same text tiers, as Node does', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   // the saṃskāra tier's eclipses need samskara.js and the modules it reads (parahita-madhyama, katapayadi, ss-drishya, vedha-lekha)
   const FILES = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js',
     'ss-grahana.js', 'ss-drishya.js', 'vedha-lekha.js', 'ss-ahargana.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'parampara.js', 'samskara.js', 'ss-tier.js',
@@ -578,7 +578,7 @@ test('(7) two fresh browser-like contexts give the same text tiers, as Node does
 });
 
 // ── (8)-(12) the day, the scan, the lagnas, the site, the month ───────────────────────────────────────────────────
-test('(8) the muhūrta scan: any start within one civil date gives the same rows; each day has its own Abhijit (both text tiers, near and far)', () => {
+test('(8) the muhūrta scan: any start within one civil date gives the same rows; each day has its own Abhijit (both text tiers, near and far)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   for (const tier of TEXT_TIERS) for (const date of ['2026-08-14', '-30000-04-01']) {
     const a = M.scanAuspiciousMuhurtas(M.gregorianToJulianDay(date, '00:00:01', 5.5), 12, 'business', 23.1765, 75.7885, 5.5, tier);
     const b = M.scanAuspiciousMuhurtas(M.gregorianToJulianDay(date, '23:59:00', 5.5), 12, 'business', 23.1765, 75.7885, 5.5, tier);
@@ -592,7 +592,7 @@ test('(8) the muhūrta scan: any start within one civil date gives the same rows
   }
 });
 
-test('(9) the special lagnas move when the sunrise moves (two latitudes)', () => {
+test('(9) the special lagnas move when the sunrise moves (two latitudes)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const jd = M.gregorianToJulianDay('2026-06-21', '10:00:00', 5.5);
   for (const tier of TEXT_TIERS) {
     const a = M.computeSpecialLagnas(jd, 10, 75.7885, 66, 200, 120, 5.5, tier), b = M.computeSpecialLagnas(jd, 30, 75.7885, 66, 200, 120, 5.5, tier);
@@ -603,7 +603,7 @@ test('(9) the special lagnas move when the sunrise moves (two latitudes)', () =>
   }
 });
 
-test('(10) BIJA_ANCHOR_JD is a literal that equals 1800-01-01 00:00 UT', () => {
+test('(10) BIJA_ANCHOR_JD is a literal that equals 1800-01-01 00:00 UT', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   assert.equal(M.BIJA_ANCHOR_JD, 2378496.5);
   assert.equal(M.civilToJd({ calendar: 'gregorian', year: 1800, month: 1, day: 1 }), 2378496.5);
   assert.equal(M.gregorianToJulianDay('1800-01-01'), 2378496.5);
@@ -611,7 +611,7 @@ test('(10) BIJA_ANCHOR_JD is a literal that equals 1800-01-01 00:00 UT', () => {
   assert.match(read('math-core.js'), /const BIJA_ANCHOR_JD = 2378496\.5;/);
 });
 
-test("(11) the vāra is each site's own: between Kolkata's and Ujjain's sunrises the two disagree; siteDefaulted only without a site", () => {
+test("(11) the vāra is each site's own: between Kolkata's and Ujjain's sunrises the two disagree; siteDefaulted only without a site", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const kolkata = { latitude: 22.5726, longitude: 88.3639 };
   for (const tier of TEXT_TIERS) {
     const dU = M.tierDay(M.gregorianToJulianDay('2026-10-08', '12:00:00', 5.5), UJJAIN.latitude, UJJAIN.longitude, 5.5, tier);
@@ -627,7 +627,7 @@ test("(11) the vāra is each site's own: between Kolkata's and Ujjain's sunrises
   }
 });
 
-test('(12) a new moon inside one civil day: the instants either side get their own months (interval cache, never keyed by day)', () => {
+test('(12) a new moon inside one civil day: the instants either side get their own months (interval cache, never keyed by day)', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   for (const tier of TEXT_TIERS) {
     const m = SST.lunarMonth(2461321.520833, { samskara: M.TIERS[tier].samskara });
     const before = m.endJd - 60 / 86400, after = m.endJd + 60 / 86400;
@@ -642,7 +642,7 @@ test('(12) a new moon inside one civil day: the instants either side get their o
 });
 
 // ── (13) the fourth choice: the Kerala paramparā (owner, 2026-10-09) ─────────────────────────────────────────────────
-test("(13) the Kerala tier: Parahita + Dṛggaṇita means reproduce Parameśvara's epoch to the minute; its eclipse model equals its exact places; its ayanāṃśa is the record's; the planets stay the text's", () => {
+test("(13) the Kerala tier: Parahita + Dṛggaṇita means reproduce Parameśvara's epoch to the minute; its eclipse model equals its exact places; its ayanāṃśa is the record's; the planets stay the text's", { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const K = SST.correction('kerala');
   assert.deepEqual([...K.corrects], ['sun', 'moon', 'moonApogee', 'node', 'ayanamsha']);
   assert.equal(K.epochKali, 1651700); assert.equal(K.sunriseDay, 0.25); assert.equal(K.sunApogeeDeg, 78);
@@ -673,7 +673,7 @@ test("(13) the Kerala tier: Parahita + Dṛggaṇita means reproduce Parameśvar
   assert.ok(K.ayanamshaLine.ratePerYear * 60 > nil.value.rateArcminPerYear && K.ayanamshaLine.ratePerYear * 60 < 1, "the line's rate lies between Nīlakaṇṭha's stated 0.9′ and 1′ a year");
   // the served rate is the measured ayanāṃśa's own over a year (2026-10-16: the precession and nutation measured from the own series; the
   // paramparā line itself is kept above, on the bare tier)
-  const rk = M.tierAyanamsha(2461322.5, 'kerala').rateArcsecPerYear, own = require('./siddhanta-tier.js').ayanamsha(2461322.5).rateArcsecPerYear;
+  const rk = M.tierAyanamsha(2461322.5, 'kerala').rateArcsecPerYear, own = require(BEO + 'siddhanta-tier.js').ayanamsha(2461322.5).rateArcsecPerYear;
   assert.ok(Math.abs(rk - own) < 0.02, `the Kerala ayanāṃśa's rate ${rk}″ a year, the own series' precession ${own}″ (the nutation's swing aside)`);
   assert.equal(M.tierAyanamsha(2461322.5, 'kerala').paramparaName, 'Kerala linear, through the three determinations');
   // the bare paramparā (measured: false): the five star-planets are the text's; the Sun, the Moon and the node are the Kerala tier's.

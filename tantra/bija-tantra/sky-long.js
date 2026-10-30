@@ -3,7 +3,7 @@
 // Earth's and Moon's figures off: they need an orientation the run does not carry), from BSE's own stored anchor nearest J2000
 // (data/bija-anchors.json — its metadata: NASA-JPL DE440s states), forward and backward 1500 years, every 20 days. The Earth and
 // the Moon go in as their barycentre (the planets' pulses do not need the Moon). Writes heliocentric ecliptic-J2000 longitudes.
-const fs = require('fs'), BSE = '/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/';
+const fs = require('fs'), BSE = require('../_roots.js').BSE + '';
 const IAS = require(BSE + 'src/physics/ias15-gauss-radau.js'), NB = require(BSE + 'src/physics/dop853-nbody.js');
 const A = JSON.parse(fs.readFileSync(BSE + 'data/bija-anchors.json', 'utf8')), names = A.meta.bodies;
 const i0 = A.jd.reduce((b, j, i) => (Math.abs(j - 2451545) < Math.abs(A.jd[b] - 2451545) ? i : b), 0), jd0 = A.jd[i0];

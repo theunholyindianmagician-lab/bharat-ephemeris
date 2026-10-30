@@ -116,7 +116,7 @@ const header = { name: 'गुरुत्व-सारणी — the shastra-pa
   window: { fromJDTT: K.JD0, toJDTT: K.JD1 }, epochJDTT: K.EPOCH_JD, timeScale: 'uniform (TT); civil times move onto it by the kāla-bīja',
   bodies: {}, layout: 'per body: lon then lat segments; per segment c0, c1 as float64, then the rest as float32', orbit: { stage: rec.stage, rmsArcsec: rec.rmsArcsec },
   grid: { JD0: K.JD0, DT, N },
-  kala: JSON.parse(fs.readFileSync('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-patra.json', 'utf8')).params.kala,
+  kala: JSON.parse(fs.readFileSync(require('../_roots.js').YANTRA + 'bija-patra.json', 'utf8')).params.kala,
   kalaAbout: 'the civil-day lag (seconds) on half-year knots, the same observation record the SSP bīja tier carries; civil ahargaṇa t → uniform t + lag/86400' };
 header.phala = PHALA_REC;
 const chunks = []; let off = 0;

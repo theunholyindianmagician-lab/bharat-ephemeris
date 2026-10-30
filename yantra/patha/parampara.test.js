@@ -16,7 +16,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const SK = require('./samskara.js');
-const P = require('./scripts/parampara-samskara.cjs');
+const P = require('../../tantra/patha/parampara-samskara.cjs');
 const PP = require('./parampara.js');
 const K = require('./kala-dvara.js');
 const KP = require('./katapayadi.js');
@@ -263,17 +263,17 @@ test('[text] every textual time ratio is re-derived from the words of its own qu
   assert.doesNotMatch(ss.replace(/<span class="lbl decode fix">सुधार · correction \(2026-10-08\)<\/span>[^<]*/g, ''), /43,20,000 divine years/);
 });
 
-test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 656,100,000,000 spandas (30⁸, D1) to the ahorātra of the turn, whole at the prāṇa of SS 1.11-1.12, and kala-dvara.js\'s lattice', () => {
+test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 656,100,000,000 spandas (30⁸, D1) to the ahorātra of the turn, whole at the prāṇa of SS 1.11-1.12, and kala-dvara.js\'s lattice', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'math-core.js') && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   const c = TU.canonical;
   // cited by its symbol, never by a line (a line moves whenever math-core.js grows above it): the file declares the
   // name, its declaration holds each pair, and the exported value is the registry's chain pair for pair
   assert.equal(c.symbol, 'math-core.js SUBDAY_CHAIN');
   assert.equal(c.from, undefined, 'no line citation');
-  const coreSrc = fs.readFileSync(path.join(ROOT, 'math-core.js'), 'utf8');
+  const coreSrc = fs.readFileSync(path.join(require('../../tantra/_roots.js').BEO, 'math-core.js'), 'utf8');
   const decl = /\bconst SUBDAY_CHAIN = Object\.freeze\(\[([\s\S]*?)\]\);/.exec(coreSrc);
   assert.ok(decl, 'math-core.js declares SUBDAY_CHAIN');
   for (const [u, k] of c.chain) assert.ok(decl[1].includes(`['${u}', ${k}]`), `math-core.js SUBDAY_CHAIN has [${u}, ${k}]`);
-  assert.deepEqual(require('./math-core.js').SUBDAY_CHAIN.map(([u, k]) => [u, k]), c.chain);
+  assert.deepEqual(require(require('../../tantra/_roots.js').BEO + 'math-core.js').SUBDAY_CHAIN.map(([u, k]) => [u, k]), c.chain);
   // every code citation by symbol names a declaration that exists; math-core.js is cited by line nowhere
   const symbols = [];
   const walkSymbols = (o) => { if (Array.isArray(o)) return o.forEach(walkSymbols); if (!o || typeof o !== 'object') return;
@@ -283,7 +283,7 @@ test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 656,100,000,000 sp
   for (const s of symbols) {
     const m = /^([\w./-]+\.(?:js|cjs)) ([A-Za-z_$][\w$]*)$/.exec(s);
     assert.ok(m, `a symbol citation is '<file> <NAME>': ${s}`);
-    assert.match(fs.readFileSync(path.join(ROOT, m[1]), 'utf8'), new RegExp(`\\b(?:const|let|var|function)\\s+${m[2]}\\b`), `${m[1]} declares ${m[2]}`);
+    assert.match(fs.readFileSync(path.join(fs.existsSync(path.join(ROOT, m[1])) ? ROOT : require('../../tantra/_roots.js').BEO, m[1]), 'utf8'), new RegExp(`\\b(?:const|let|var|function)\\s+${m[2]}\\b`), `${m[1]} declares ${m[2]}`);
   }
   assert.doesNotMatch(JSON.stringify(TU), /math-core\.js:\d/, 'no line citation of math-core.js');
   assert.ok(/\bconst SPANDAS_PER_DAY\b/.test(fs.readFileSync(path.join(ROOT, 'kala-dvara.js'), 'utf8')), 'kala-dvara.js SPANDAS_PER_DAY (cited in the notes) exists');
@@ -419,7 +419,7 @@ test('[FRAME] parampara.js is sovereign: no trigonometry, no import, no network;
   assert.equal(/\brequire\s*\(|\bimport\s|\bimport\s*\(|\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b/.test(src), false);
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine|Horizons\b|\bJPL\b/;
   for (const f of ['parampara.js', 'corpus/parampara/registry.json', 'corpus/parampara/samskara.json', 'corpus/parampara/graha.json',
-    'corpus/parampara/etext-lines.json', 'corpus/parampara/README.md', 'corpus/sources/time-units.json', 'scripts/parampara-samskara.cjs']) {
+    'corpus/parampara/etext-lines.json', 'corpus/parampara/README.md', 'corpus/sources/time-units.json', '../../tantra/patha/parampara-samskara.cjs']) {
     assert.equal(FORBIDDEN.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), false, `${f} mentions a forbidden source`);
   }
 });

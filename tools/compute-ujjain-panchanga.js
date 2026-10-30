@@ -7,7 +7,7 @@
  * for the exact moment: October 17, 2026, 17:37:02 IST (17:10:06.4 Ujjain LMT).
  */
 
-const engine = require('./index');
+const engine = require('../yantra/index');
 
 // ── 1. Geographical Coordinates of Ujjayinī (उज्जयिनी / अवन्ती) ──────────────
 const UJJAIN_LAT_DEG = 23 + 10 / 60 + 58 / 3600; // 23.18278° N (कर्क रेखा / Tropic of Cancer proximate)

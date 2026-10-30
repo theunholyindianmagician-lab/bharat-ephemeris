@@ -1,6 +1,6 @@
 'use strict';
 // baseline.js — every candidate against the owner's N-body sky on the holdout grid (every `step`-th instant)
-const P = '/Users/theunholyindianmagician/Projects/';
+const P = require('os').homedir() + '/Projects/';
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
 const step = Number(process.argv[2] || 25);
 const KEYS = ref.keys;                       // surya candra mangala budha guru shukra shani rahu

@@ -1,8 +1,8 @@
 'use strict';
 // बन्ध-तन्त्र: every identity of the closed system, exactly, and the bandha tier built on it (purnanka-bandha-tantra.js)
-const T = require('./purnanka-bandha-tantra.js');
-const { Q, N_SPANDAS } = require('./spanda-lattice.js');
-const P = require('./purnanka-panchanga.js'), G = require('./purnanka-graha-engine.js');
+const T = require('../yantra/purnanka-bandha-tantra.js');
+const { Q, N_SPANDAS } = require('../yantra/spanda-lattice.js');
+const P = require('../yantra/purnanka-panchanga.js'), G = require('../yantra/purnanka-graha-engine.js');
 const v = T.verify();
 for (const c of v.checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.id.padEnd(18)} ${c.detail}`);
 const tier = [];
@@ -26,7 +26,7 @@ const tau0 = BP._tau0, epochOK = Object.values(BP.angles).every((a) => {
   const d = ((at - want) % NB + NB) % NB; return d <= 2n || NB - d <= 2n; });
 chk('9.epoch', epochOK, 'at J2000 every lattice angle is the series\' a0, to the spanda');
 chk('9.locks', BP._maxLockOrder * Number(NB) < Number.MAX_SAFE_INTEGER, `every term's argument Σ mⱼAⱼ (Σ|mⱼ| ≤ ${BP._maxLockOrder}) is an exact integer of spandas`);
-const B = require('./bija-samskara.js').bijaGrahas(t.toNumber()).grahas;
+const B = require('../yantra/bija-samskara.js').bijaGrahas(t.toNumber()).grahas;
 const dd = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu'].map((k) => Math.abs((((g[k].deg - B[k].lam) % 360) + 540) % 360 - 180) * 3600);
 chk('9.sky', Math.max(...dd) < 3, `beside the bīja tier at 2026-10-27 11:01 IST: ${dd.map((x) => x.toFixed(2)).join(', ')}″ (both on the owner's N-body sky)`);
 chk('9.via-engine', G.computeAllSpashtaGrahasBija(t, { tier: 'bandha' }).saturn.spandas === g.saturn.spandas, "computeAllSpashtaGrahasBija(t, { tier: 'bandha' }) serves the tier");
@@ -36,12 +36,12 @@ const pan = T.bandhaPanchanga(t);
 const s = g.sun.spandas, m = g.moon.spandas, mod = (x) => ((x % N_SPANDAS) + N_SPANDAS) % N_SPANDAS;
 chk('10.limbs', pan.tithi.index === Number(mod(m - s) * 30n / N_SPANDAS) + 1 && pan.nakshatra.index === Number(m * 27n / N_SPANDAS) + 1 && pan.yoga.index === Number(mod(s + m) * 27n / N_SPANDAS) + 1,
   `tithi ${pan.tithi.index}, nakṣatra ${pan.nakshatra.index}, yoga ${pan.yoga.index} = ⌊ring·lock/N⌋ + 1`);
-const tEnd = pan.tithi.ends, before = tEnd.sub(require('./spanda-lattice.js').daysOfTurnSpandas(1n));   // one spanda of the turn before (D1c)
+const tEnd = pan.tithi.ends, before = tEnd.sub(require('../yantra/spanda-lattice.js').daysOfTurnSpandas(1n));   // one spanda of the turn before (D1c)
 const ti = (x) => { const a = T.bandhaGraha('sun', x).spandas, b = T.bandhaGraha('moon', x).spandas; return mod(b - a) * 30n / N_SPANDAS; };
 chk('10.end', ti(tEnd) !== ti(before) && ti(before) === BigInt(pan.tithi.index - 1), 'the tithi changes at its end instant and not one spanda before');
 const sr = pan.vara.sunrise;
 chk('10.sunrise', sr.lte(t) && t.lt(pan.vara.nextSunrise) && pan.vara.nextSunrise.sub(sr).toNumber() > 0.99 && pan.vara.nextSunrise.sub(sr).toNumber() < 1.01, 'the civil day runs from sunrise to sunrise and contains t');
-chk('10.via-engine', P.computePurnankaPanchanga(t.floor(), require('./spanda-lattice.js').turnSpandasOfDays(t.sub(Q(t.floor()))).floor(), { tier: 'bandha' }).tier === 'bandha', "computePurnankaPanchanga(…, { tier: 'bandha' }) serves the tier");
+chk('10.via-engine', P.computePurnankaPanchanga(t.floor(), require('../yantra/spanda-lattice.js').turnSpandasOfDays(t.sub(Q(t.floor()))).floor(), { tier: 'bandha' }).tier === 'bandha', "computePurnankaPanchanga(…, { tier: 'bandha' }) serves the tier");
 
 // 11. the lokas, top-down
 const LK = T.lokas({ maxPair: 6, maxTriple: 3 });
@@ -71,7 +71,7 @@ chk('11.ladder-locks', T.LADDER.slice(0, -1).every((r) => T.returnsPer(r.perDay 
   'below the day the rungs are the frame lock\'s harmonics: k·(Bhū − Sūrya) with k = units a day (8 prahāra … 60 ghaṭikā … N spanda) turns once a rung');
 
 // 13. the places through the lokas, on the day lattice N
-const N_DAY = T.N_DAY, Gx = require('./purnanka-graha-engine.js');
+const N_DAY = T.N_DAY, Gx = require('../yantra/purnanka-graha-engine.js');
 const at0 = (w) => T.lokaTurn(w, Q(0n));
 chk('13.kali-start', ['surya', 'candra', 'mangala', 'budhaSighra', 'guru', 'shukraSighra', 'shani', 'bhu'].every((w) => at0(w).spandas === 0n) && at0('candrocca').spandas === N_DAY / 4n && at0('rahu').spandas === N_DAY / 2n,
   'top-down at the Kali start: every graha (bhagaṇa ≡ 0 mod 4) at 0; the candrocca (≡ 3 mod 4) at 90°, Rāhu (≡ 2 mod 4) at 180°');
@@ -83,7 +83,7 @@ chk('13.lattice', Object.values(LG).every((x) => typeof x.spandas === 'bigint' &
 chk('13.via-engine', Gx.computeAllSpashtaGrahasBija(tq, { tier: 'loka' }).jupiter.spandas === LG.jupiter.spandas, "computeAllSpashtaGrahasBija(t, { tier: 'loka' }) serves the places through the lokas");
 
 // 13. the text's steps, exactly: the loka places equal the chapter modules' (the 24 jyās, the same reading) to the spanda
-{ const GrT = require('./shastra-patha/ss-graha.js').withSine('table'), ST_ = require('./shastra-patha/sphuta.js').withSine('table');
+{ const GrT = require('../yantra/patha/ss-graha.js').withSine('table'), ST_ = require('../yantra/patha/sphuta.js').withSine('table');
   let worst = 0n;
   for (let i = 0; i < 40; i++) { const tt = 1850000 + i * 731.3, tq2 = Q(BigInt(Math.round(tt * 1e6)), 1000000n), lg = T.lokaGrahas(tq2, { motion: false }), tp = GrT.truePlaces(tt), sp_ = ST_.sphutaAtDays(tt);
     const txt = { sun: sp_.sun, moon: sp_.moon, mars: tp.mars.longitude, mercury: tp.mercury.longitude, jupiter: tp.jupiter.longitude, venus: tp.venus.longitude, saturn: tp.saturn.longitude };
@@ -93,20 +93,20 @@ const ar = G.mandaphalaArcmin('mars', Q(0n), Q(5400n));
 chk('13.arc', ar.equation.gt(ar.bhujaphala) && ar.bhujaphala.gt(Q(225n)), `2.39: the manda-phala is the arc of the bhuja-phala (Maṅgala at κ = 90°: jyā ${ar.bhujaphala.toNumber().toFixed(3)}′ → arc ${ar.equation.toNumber().toFixed(3)}′)`);
 
 // D1 (owner 2026-10-29): the lattice is 30⁸ to the turn; every time is spandas of the turn (D1c); the units of §1.1 and D1d
-{ const L = require('./spanda-lattice.js'), eqQ = (x, n, d) => x.eq(Q(n, d));
+{ const L = require('../yantra/spanda-lattice.js'), eqQ = (x, n, d) => x.eq(Q(n, d));
   chk('D1.units', L.N_SPANDAS === 30n ** 8n && L.PARAMANU_SPANDAS === 200n && T.LADDER.find((r) => r.name === 'Muhūrta').spandas === 30n ** 7n && L.SPANDAS_PER_PRANA === 30375000n
       && L.SPANDAS_PER_ARCSEC === 506250n && L.NAKSHATRA_SECOND_SPANDAS === 7593750n && eqQ(L.CIVIL_SECOND_SPANDAS, 3003779626593750n, 394479457n)
       && eqQ(L.SAVANA_DAY_SPANDAS, 259526559737700000000n, 394479457n) && eqQ(L.TATPARA_SPANDAS, 16875n, 2n) && eqQ(L.NAKSHATRA_MS_SPANDAS, 30375n, 4n) && eqQ(L.NAKSHATRA_US_SPANDAS, 243n, 32n)
       && L.daysOfTurnSpandas(L.turnSpandasOfDays(1871845)).eq(Q(1871845n)) && L.turnSpandasOfDays(1).eq(L.SAVANA_DAY_SPANDAS)
-      && [require('./bija-samskara.js').BANDHA_N, require('./shastra-patha/sphuta.js').SPT, require('./shastra-patha/parahita-madhyama.js').SPT, require('./shastra-patha/kala-dvara.js').SPANDAS_PER_DAY,
-        require('./shastra-patha/ss-kalpa.js').K.SPANDAS_PER_DAY, require('./shastra-patha/spanda-ganita.js').SPT, T.N_DAY].every((n) => n === 30n ** 8n),
+      && [require('../yantra/bija-samskara.js').BANDHA_N, require('../yantra/patha/sphuta.js').SPT, require('../yantra/patha/parahita-madhyama.js').SPT, require('../yantra/patha/kala-dvara.js').SPANDAS_PER_DAY,
+        require('../yantra/patha/ss-kalpa.js').K.SPANDAS_PER_DAY, require('../yantra/patha/spanda-ganita.js').SPT, T.N_DAY].every((n) => n === 30n ** 8n),
     'N = 30⁸ a turn in every module that defines it (old-literal guard, V7); paramāṇu 200, muhūrta 30⁷, prāṇa 30,375,000, 1″ 506,250; nākṣatra second 7,593,750, civil second 3,003,779,626,593,750/394,479,457; civil day N·R/S; tatpara 16,875/2, ms 30,375/4, µs 243/32 (exact)');
   // the bandha-patra loader refuses a record made on another lattice (D1b: it must be re-derived, never served across lattices)
   const fs = require('fs'), path = require('path'), file = path.join(__dirname, 'bandha-patra.json'), read = fs.readFileSync, key = require.resolve('./purnanka-bandha-tantra.js'), keep = require.cache[key];
   let refused = null;
   try {
     fs.readFileSync = function (f, ...a) { if (path.resolve(String(f)) === file) { const r = JSON.parse(read.call(fs, f, 'utf8')); r.lattice.spandasPerTurn = '1640250000000'; return JSON.stringify(r); } return read.call(fs, f, ...a); };
-    delete require.cache[key]; try { require('./purnanka-bandha-tantra.js').patra(); refused = false; } catch (e) { refused = /lattice of 1640250000000/.test(e.message); }
+    delete require.cache[key]; try { require('../yantra/purnanka-bandha-tantra.js').patra(); refused = false; } catch (e) { refused = /lattice of 1640250000000/.test(e.message); }
   } finally { fs.readFileSync = read; require.cache[key] = keep; }
   chk('D1.patra-guard', refused === true && T.patra().lattice.spandasPerTurn === String(N_SPANDAS), 'bandha-patra.json on the old lattice (2⁷·3⁸·5⁹) is refused; the record served is on 30⁸'); }
 

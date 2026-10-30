@@ -7,7 +7,7 @@
  * longitude is the partial of Nīlakaṇṭha's construction), geocentric terms directly. Two refinement passes re-linearise.
  */
 const fs = require('fs');
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/';
+const SSP = require('../_roots.js').YANTRA;
 const BM = require(SSP + 'bija-samskara.js');
 const MG = require(SSP + 'madhava-ganita.js');
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
@@ -26,7 +26,7 @@ const KEYS = ref.keys, KI = Object.fromEntries(KEYS.map((k, i) => [k, i]));
 // aruṇa and varuṇa: their means from the owner's own series (measured elements, a0 + n·(jd − J2000), its frame), moved into this
 // record's frame through the Earth: X_here = L_X − L_E + E_here, then fitted as a line in days from the window's middle.
 if (!P.bahya) {
-  const EL = require('/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/corpus/research/parampara-apply.json').measured.candidates['kerala+all+bija'].elements;
+  const EL = require(require('../_roots.js').BEO + 'corpus/research/parampara-apply.json').measured.candidates['kerala+all+bija'].elements;
   const LANKA = 75.7885 / 360, at = (e, jd) => e.a0 + e.n * (jd - 2451545);
   const fitLine = (X) => { let sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0, ref0 = null;
     for (let i = 0; i < ref.fit.t.length; i += 7) { const t = ref.fit.t[i], jd = t + 588465.5 - LANKA, cm = BM.correctedMeans(t, P);

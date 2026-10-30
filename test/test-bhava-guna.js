@@ -8,7 +8,7 @@
  */
 
 const assert = require('assert');
-const engine = require('./index');
+const engine = require('../yantra/index');
 
 console.log('================================================================');
 console.log('  FOUR PILLARS OF COSMOGONY: 27 NAKṢATRAS · 12 BHĀVAS · 3 GUṆAS ');

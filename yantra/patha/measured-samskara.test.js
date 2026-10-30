@@ -7,6 +7,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const ST = require('./ss-tier.js');
 const REC = require('./corpus/research/parampara-apply.json');
+const BEO = require('../../tantra/_roots.js').BEO, HAS_ARCHIVE = fs.existsSync(BEO + 'math-core.js');   // the archived bharat-ephemeris-offline checkout (BEO_ARCHIVE): the dṛk series the records were measured against lives there
 
 test('the record: five candidates fitted on 1862-2138 with provenance per form; the amplitudes agree with the values the forms are known to have (the measurement is physical, not a tuning)', () => {
   const m = REC.measured; assert.ok(m && m.terms && m.candidates); assert.match(m.fittedOn, /1862-2138/);
@@ -23,7 +24,7 @@ test('the record: five candidates fitted on 1862-2138 with provenance per form; 
 });
 
 test('the wiring: the Kerala tier with the measured forms reproduces the measurement script\'s candidate to the micro-arcsecond, and the plain tiers are untouched', () => {
-  const A = require('./scripts/parampara-apply.cjs');
+  const A = require('../../tantra/patha/parampara-apply.cjs');
   const all = ST.measuredFromRecord(REC, 'kerala+all');
   const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   for (const jd of [2451545.0, 2461041.5, 2415020.5, 2470000.25]) {
@@ -47,7 +48,7 @@ test('the wiring: the Kerala tier with the measured forms reproduces the measure
 });
 
 test('the planets\' bīja on the means (the paramparā\'s form through the text\'s four steps): the tier reproduces the measurement script\'s formula to 1e-6°, Venus and Jupiter gain more than tenfold, the plain tier is untouched', () => {
-  const A = require('./scripts/parampara-apply.cjs'), G = require('./ss-graha.js').withSine('madhava');
+  const A = require('../../tantra/patha/parampara-apply.cjs'), G = require('./ss-graha.js').withSine('madhava');
   const all = ST.measuredFromRecord(REC, 'kerala+all'); assert.ok(all.planets && Object.keys(all.planets).length === 5);
   for (const g of Object.keys(all.planets)) for (const k of ['mandaScale', 'sighraScale', 'manda2']) assert.equal(typeof all.planets[g][k], 'number');
   const EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' }, d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
@@ -68,8 +69,8 @@ test('the planets\' bīja on the means (the paramparā\'s form through the text\
   assert.throws(() => ST.grahas(2451545, { samskara: 'kerala', measured: { planets: { guru: { mean: { epochDeg: NaN } } } } }), /finite/);
 });
 
-test('the joint candidates (both paramparā tiers, 2026-10-15): the record\'s scores are what the tier itself gives on the same instants; the forms\' amplitudes are the sky\'s own series term by term; the bīja are small', () => {
-  const M = require('./math-core.js'), wrap = (x) => ((x + 540) % 360) - 180;
+test('the joint candidates (both paramparā tiers, 2026-10-15): the record\'s scores are what the tier itself gives on the same instants; the forms\' amplitudes are the sky\'s own series term by term; the bīja are small', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
+  const M = require(BEO + 'math-core.js'), wrap = (x) => ((x + 540) % 360) - 180;
   const drik = Array.from({ length: 1039 }, (_, i) => { const jd = 2401141.5 + i * 97; return { jd, rows: Object.fromEntries(M.tierGrahaRows(jd, 'drik').map((x) => [x.key, x.longitude])) }; });
   for (const tier of ['parameshvara', 'kerala']) {
     const key = ST.DEFAULT_CANDIDATES[tier], c = REC.measured.candidates[key]; assert.ok(c && c.bija && c.planets === true && c.isDefault === true, key);
@@ -119,8 +120,8 @@ test('the latitudes and the true node: the planets\' latitudes on the heliocentr
   }
 });
 
-test('the dṛk tier\'s own true node by the crossing method: the latitude is zero at the crossings it finds, the node is the Moon\'s longitude there, it agrees with the Kerala tier\'s measured true node to the record\'s rms, and the API serves all tiers', () => {
-  const D = require('./siddhanta-tier.js'), M = require('./math-core.js'), d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+test('the dṛk tier\'s own true node by the crossing method: the latitude is zero at the crossings it finds, the node is the Moon\'s longitude there, it agrees with the Kerala tier\'s measured true node to the record\'s rms, and the API serves all tiers', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
+  const D = require(BEO + 'siddhanta-tier.js'), M = require(BEO + 'math-core.js'), d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   const diffs = [];
   for (const jd of [2451545.0, 2461041.5, 2415020.5, 2470000.25, 2440000.5, 2455000.0]) {
     const n = D.trueNode(jd); assert.ok(n && n.crossings.length === 2 && n.crossings[0].jd < jd && n.crossings[1].jd > jd && n.crossings[1].jd - n.crossings[0].jd < 15, `crossings bracket ${jd}`);
@@ -186,7 +187,7 @@ test('out of sample (the owner\'s audit point): every term was kept only if it a
   }
 });
 
-test('the nirayaṇa frame rate (2026-10-15): measured, a rotation of the nirayaṇa places alone (elongation, kendras and latitudes unchanged; the sāyana places follow the measured ayanāṃśa), and it stops the Kerala frame drifting against the stars', () => {
+test('the nirayaṇa frame rate (2026-10-15): measured, a rotation of the nirayaṇa places alone (elongation, kendras and latitudes unchanged; the sāyana places follow the measured ayanāṃśa), and it stops the Kerala frame drifting against the stars', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
   const c = REC.measured.candidates['kerala+all+bija'], fr = c.frameRate;
   assert.ok(fr && Math.abs(fr.arcsecPerYear - 7.44) < 0.2, `frame rate ${fr && fr.arcsecPerYear}″/yr`);
   assert.ok(Math.abs(fr.lineResidualArcsec.holdout - fr.lineResidualArcsec.fit) < 0.5, 'the held-out grid gives the same line');
@@ -202,14 +203,14 @@ test('the nirayaṇa frame rate (2026-10-15): measured, a rotation of the niraya
     assert.ok(Math.abs(ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: m }) - ST.ayanamshaDeg(jd, { samskara: 'kerala', measured: noFrame })) < 1e-12, 'the measured ayanāṃśa does not depend on the frame');
   }
   // the served Kerala Sun no longer drifts against the own series' nirayaṇa Sun (year-averaged, 1900 → 2100)
-  const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
+  const D = require(BEO + 'siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
   const avg = (y) => { let s2 = 0, n = 0; for (let i = 0; i < 365; i += 7) { const jd = 2451545 + (y - 2000) * 365.25 + i; s2 += w(ST.grahas(jd, { samskara: 'kerala' }).surya - D.grahas(jd).surya); n++; } return s2 / n; };
   const drift = (avg(2100) - avg(1900)) / 200 * 3600;
   assert.ok(Math.abs(drift) < 0.5, `Kerala nirayaṇa Sun drift ${drift.toFixed(3)}″/yr (was −7.45″/yr before the frame rate)`);
 });
 
-test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon and every graha as exact as the Sun, and the terms the paramparā never had): each default sits on the own series to arcseconds, out of sample too; the bare tier and the plain text are untouched", () => {
-  const D = require('./siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
+test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon and every graha as exact as the Sun, and the terms the paramparā never had): each default sits on the own series to arcseconds, out of sample too; the bare tier and the plain text are untouched", { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
+  const D = require(BEO + 'siddhanta-tier.js'), w = (x) => ((x + 540) % 360) - 180;
   const LIM = { surya: 0.7, candra: 0.6, mangala: 2, budha: 1, guru: 1, shukra: 0.8, shani: 0.8 };   // rms, arcseconds, on the record's holdout grid (2026-10-16)
   for (const tier of ['parameshvara', 'kerala']) {
     const c = REC.measured.candidates[ST.DEFAULT_CANDIDATES[tier]];
@@ -221,7 +222,7 @@ test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon 
     assert.ok(c.obliquity && c.obliquity.fit.holdout.rmsArcsec < 0.2 && c.obliquity.continue === 'hold', `${tier}: the measured true obliquity ${c.obliquity && c.obliquity.fit.holdout.rmsArcsec}″ held out`);
     assert.ok(c.rotation && c.rotation.fit.holdout.rmsArcsec < 0.2 && c.rotation.continue === 'hold', `${tier}: the measured meridian correction (the own series' sidereal time against the text's meridian) ${c.rotation && c.rotation.fit.holdout.rmsArcsec}″ held out, held beyond its window`);
     assert.ok(c.timeScale && c.timeScale.leaps.length >= 28 && c.timeScale.ut1tai.values.length > 1500 && c.deltaT.stepYears === 1, `${tier}: the civil time scale (leap seconds, UT1) and the annual ΔT`);
-    const MC = require('./math-core.js');
+    const MC = require(BEO + 'math-core.js');
     for (const jd of [2410000.6, 2440000.2, 2465000.8]) {                                   // the sāyana frame: the tier's places + its ayanāṃśa against the own series' true equinox
       const g = ST.grahas(jd, { samskara: tier }), A = ST.ayanamshaDeg(jd, { samskara: tier }), ayD = MC.tierAyanamsha(jd, 'drik').deg, rows = Object.fromEntries(MC.tierGrahaRows(jd, 'drik').map((x) => [x.key, x.longitude]));
       for (const k of ['surya', 'candra']) assert.ok(Math.abs(w((g[k] + A) - (rows[k] + ayD))) * 3600 < 12, `${tier} ${k} sāyana at ${jd}: ${(w((g[k] + A) - (rows[k] + ayD)) * 3600).toFixed(2)}″`);
@@ -238,15 +239,15 @@ test("each paramparā tier's own joint measurement (2026-10-15, owner: the Moon 
   assert.ok(Math.abs(w(ST.grahas(jd, { samskara: null }).surya - D.grahas(jd).surya)) > 0.2, 'the plain text stays the text');
 });
 
-test('the own series is read outside 1850-2150 only by the offline measurement (SiddhantaTier.measurementRows): no page or served module calls it', () => {
+test('the own series is read outside 1850-2150 only by the offline measurement (SiddhantaTier.measurementRows): no page or served module calls it', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
   const files = fs.readdirSync(__dirname).filter((f) => /\.(js|html)$/.test(f) && !/\.test\.js$/.test(f) && f !== 'siddhanta-tier.js' && f !== 'parampara-record.js');
   for (const f of files) assert.ok(!fs.readFileSync(path.join(__dirname, f), 'utf8').includes('measurementRows'), `${f} must not read the own series outside its served span`);
-  const SDT = require('./siddhanta-tier.js'), M = require('./math-core.js'), jd = 2451545.3, a = SDT.measurementRows(jd), b = M.tierGrahaRows(jd, 'drik');
+  const SDT = require(BEO + 'siddhanta-tier.js'), M = require(BEO + 'math-core.js'), jd = 2451545.3, a = SDT.measurementRows(jd), b = M.tierGrahaRows(jd, 'drik');
   for (const r of b) assert.equal(a.sid[r.key], r.longitude, `${r.key}: the same rows as the served tier inside the span`);
   assert.equal(SDT.measurementRows(2451545 + (1800 - 2000) * 365.25), null); assert.equal(SDT.measurementRows(2451545 + (2200 - 2000) * 365.25), null);
 });
 
-test('the two paramparā defaults, each measured against the same own series, serve the same places (2026-10-16: said so in their labels); their bare tiers keep the paramparās apart', () => {
+test('the two paramparā defaults, each measured against the same own series, serve the same places (2026-10-16: said so in their labels); their bare tiers keep the paramparās apart', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
   const w = (x) => Math.abs(((x + 540) % 360) - 180) * 3600; let worst = 0, bare = 0;
   for (let jd = 2396760.5; jd < 2501950; jd += 1009.7) {
     const a = ST.grahas(jd, { samskara: 'parameshvara' }), b = ST.grahas(jd, { samskara: 'kerala' }), a0 = ST.grahas(jd, { samskara: 'parameshvara', measured: false }), b0 = ST.grahas(jd, { samskara: 'kerala', measured: false });
@@ -255,7 +256,7 @@ test('the two paramparā defaults, each measured against the same own series, se
   }
   assert.ok(worst < 0.01, `the measured defaults differ by ${worst}″`);
   assert.ok(bare > 60, `the bare paramparās differ (the Moon by ${bare.toFixed(0)}″ at most)`);
-  const M = require('./math-core.js');
+  const M = require(BEO + 'math-core.js');
   for (const id of ['ss+parameshvara', 'kerala']) assert.match(M.TIERS[id].engine, /serve the same places to 10⁻⁶″/);
 });
 
@@ -271,8 +272,8 @@ test('what the paramparā missed, found by measurement (2026-10-16): the Earth c
   }
 });
 
-test('the measured defaults\' eclipses as the sky gives them (2026-10-16), computed live: the lunar middle at the least distance from the shadow, the solar eclipse seen from the site — middles and contacts within seconds of the dṛk tier; deep in time the search still finds the model\'s eclipse', () => {
-  const M = require('./math-core.js'), at = [23.18, 75.78], min = (a, b) => Math.abs(a - b) * 1440;
+test('the measured defaults\' eclipses as the sky gives them (2026-10-16), computed live: the lunar middle at the least distance from the shadow, the solar eclipse seen from the site — middles and contacts within seconds of the dṛk tier; deep in time the search still finds the model\'s eclipse', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
+  const M = require(BEO + 'math-core.js'), at = [23.18, 75.78], min = (a, b) => Math.abs(a - b) * 1440;
   for (const tier of ['ss+parameshvara', 'kerala']) {
     // the lunar eclipses of 2026-03-03 and 2026-08-28
     const D = M.tierEclipses(2461090, 2461290, at[0], at[1], 'drik').list.filter((e) => e.kind === 'lunar' && !e.penumbral), K = M.tierEclipses(2461090, 2461290, at[0], at[1], tier).list.filter((e) => e.kind === 'lunar');

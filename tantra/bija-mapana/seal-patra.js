@@ -9,8 +9,8 @@
  */
 const fs = require('fs');
 const crypto = require('crypto');
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/';
-const BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP = require('../_roots.js').YANTRA;
+const BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js');
 const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require(SSP + 'bija-samskara.js');

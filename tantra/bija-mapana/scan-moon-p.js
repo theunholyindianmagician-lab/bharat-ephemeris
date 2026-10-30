@@ -1,5 +1,5 @@
 // scan-moon.js <params> — project the Moon's residual (uniform time) onto many lunar-solar-planetary arguments; list the largest
-const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
 const parts = [0,1,2,3,4,5].map((i) => require(__dirname + '/gurutva/pariksha-' + i + '.json')); const ref = { keys: parts[0].keys, fit: { t: [], lon: [] } }; for (const p of parts) p.jdTT.forEach((jd, j) => { ref.fit.t.push(jd - 588465.5 + 75.7885 / 360); ref.fit.lon.push(p.lon[j]); }); const K = { fit: ref.fit.t.map(() => 0) };
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + process.argv[2], 'utf8')).params;
 const ki = ref.keys.indexOf('candra'), n = ref.fit.t.length, res = new Float64Array(n), B = [];

@@ -9,11 +9,11 @@
 //          and Śukra = their heliocentric mean), geocentric for the Moon, the node from the Moon's orbit pole; the ucca from the
 //          eccentricity vector (aphelion; the Sun's = the Earth's perihelion; the Moon's apogee)
 // Grid: DE440s (data/de440-reference.json, every 140 days 1850–2150). Now: NASA DE432s read directly (scripts/bandha/spk.js).
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/', BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const SSP = require('../_roots.js').YANTRA, BEO = require('../_roots.js').BEO;
 const T = require(SSP + 'purnanka-bandha-tantra.js'), { Q } = require(SSP + 'spanda-lattice.js');
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
-const DE = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/de440-reference.json');
-const SPK = require(SSP + 'scripts/bandha/spk.js').open('/Users/theunholyindianmagician/de432s.bsp');
+const DE = require(require('../_roots.js').BSE + 'data/de440-reference.json');
+const SPK = require(SSP + 'scripts/bandha/spk.js').open(require('../_roots.js').DE432S);
 const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, LANKA = 75.7885 / 360, J2000 = 2451545;
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));

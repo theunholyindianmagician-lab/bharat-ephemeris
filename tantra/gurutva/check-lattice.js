@@ -1,5 +1,5 @@
 // the lattice with no planetary masses: exact reversibility, and each orbit against the text's own Kepler motion
-const J = require('../../purnanka-gurutva-jala.js');
+const J = require('../../gurutva/purnanka-gurutva-jala.js');
 const w = (x) => ((x + 540) % 360 + 360) % 360 - 180;
 const S = J.system({}), s0 = S.state();
 for (let i = 0; i < 6000; i++) S.step(); for (let i = 0; i < 6000; i++) S.back();

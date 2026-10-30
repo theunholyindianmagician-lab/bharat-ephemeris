@@ -490,13 +490,13 @@ function bandhaPanchanga(tQ, place = UJJAYINI) {
 }
 /** civil time at a meridian ↔ Kali days from Laṅkā midnight, exact (Gregorian, the zone's offset in minutes east). */
 function kaliDayFromCivilTime(y, mo, d, h, mi, sec, zoneMinutes = 330) {
-  const KD = require('./shastra-patha/kala-dvara.js');
+  const KD = require('./patha/kala-dvara.js');
   const k = BigInt(KD.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: mo, day: d }));
   const ut = Q(BigInt(h * 3600 + mi * 60) * 1000n + BigInt(Math.round(sec * 1000)), 86400000n).sub(Q(BigInt(zoneMinutes), 1440n));
   return Q(k).add(ut).add(UJJAYINI.lon.div(Q(360n)));
 }
 function civilTimeFromKaliDay(tQ, zoneMinutes = 330) {
-  const KD = require('./shastra-patha/kala-dvara.js');
+  const KD = require('./patha/kala-dvara.js');
   const t = Rational.from(tQ).sub(UJJAYINI.lon.div(Q(360n))).add(Q(BigInt(zoneMinutes), 1440n));
   const day = t.floor(), c = KD.civilFromKaliDay(Number(day), 'gregorian');
   const secs = t.sub(Q(day)).mul(Q(86400n)).toNumber();
@@ -707,7 +707,7 @@ let PT_ = null;
 /** the sunrise of the civil day that contains t: the text's own rule (2.60-2.63, 3.42 — shastra-patha/panchanga.js on the 24
  *  jyās, whose Sun is this tier's to the spanda), on the time lattice (whole spandas of the turn, D1c). */
 function sunrise30(tQ, place = UJJAYINI) {
-  if (!PT_) PT_ = require('./shastra-patha/panchanga.js');
+  if (!PT_) PT_ = require('./patha/panchanga.js');
   const t = Rational.from(tQ), site = { latitude: place.lat.toNumber(), deshantara: place.lon.sub(UJJAYINI.lon).toNumber() }, dd = place.lon.sub(UJJAYINI.lon).div(Q(360n));
   const rise = (day) => { const r = PT_.sunrise(Number(day), site); return r === null ? null : onTimeLattice(r); };
   let day = t.add(dd).floor(), r = rise(day); if (r && t.lt(r)) { day -= 1n; r = rise(day); }

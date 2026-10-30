@@ -24,8 +24,8 @@
  */
 'use strict';
 const path = require('node:path');
-const ROOT = path.join(__dirname, '..');
-const M = require(path.join(ROOT, 'math-core.js'));
+const ROOT = path.join(__dirname, '..', '..', 'yantra', 'patha');
+const M = require(require('../_roots.js').BEO + 'math-core.js');   // the archived checkout (BEO_ARCHIVE): the dṛk series the measurement runs against
 const S = require(path.join(ROOT, 'sphuta.js')).withSine('madhava');   // the records were measured on Mādhava's sine (the modules' default is the text's table)
 const SK = require(path.join(ROOT, 'samskara.js')).withSine('madhava');
 const PA = require(path.join(ROOT, 'parahita-madhyama.js'));

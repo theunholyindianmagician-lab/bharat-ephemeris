@@ -7,8 +7,8 @@
 // (four equations, four unknowns). The zero-sum m_G√a_G·A_G = m_Ś√a_Ś·A_Ś (opposite phases) is then read off our N-body, not imposed.
 // Start: the masses measured from the locks this morning (masses-from-locks.json, run 8); nothing typed in.
 const fs = require('fs');
-const T = require('../../purnanka-bandha-tantra.js');
-const IAS = require('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/src/physics/ias15-gauss-radau.js');
+const T = require(require('../_roots.js').YANTRA + 'purnanka-bandha-tantra.js');
+const IAS = require(require('../_roots.js').BSE + 'src/physics/ias15-gauss-radau.js');
 const { pulse25 } = require('./pulse.js');
 const { fromJacobi } = require('./jacobi.js');
 const S = T.bijaSeed(), GM = S.GMsun, D = 180 / Math.PI, C = 1577917828;

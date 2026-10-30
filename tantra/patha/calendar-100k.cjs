@@ -37,13 +37,13 @@ const os = require('node:os');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { Worker, isMainThread, parentPort, workerData } = require('node:worker_threads');
-const K = require('../kala-dvara.js');
-const P = require('../panchanga.js');
-const G = require('../ss-graha.js');
-const A = require('../ss-ahargana.js');
-const SST = require('../ss-tier.js');
+const K = require('../../yantra/patha/kala-dvara.js');
+const P = require('../../yantra/patha/panchanga.js');
+const G = require('../../yantra/patha/ss-graha.js');
+const A = require('../../yantra/patha/ss-ahargana.js');
+const SST = require('../../yantra/patha/ss-tier.js');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..', 'yantra', 'patha');
 const YUGA = 1577917828, SUN = 4320000;
 const SAMVATSARA_INTERVAL = YUGA / (364220 * 12);                  // days between mean-Jupiter sign changes [theorem]
 const ADHIKA_PER_YEAR = 1593336 / 4320000;                          // the text's adhimāsas a year, SS 1.37-1.39
@@ -429,7 +429,7 @@ async function main(argv) {
   if (failures.length) { console.error(failures.slice(0, 40).join('\n')); }
   if (o.writeManifest && !failures.length) {
     const moduleSha256 = {};
-    for (const f of [...MODULES, ...T.modules]) moduleSha256[f] = sha256(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    for (const f of [...MODULES, ...T.modules]) moduleSha256[f] = sha256(fs.readFileSync(f === 'scripts/calendar-100k.cjs' ? __filename : path.join(ROOT, f), 'utf8'));   // this script lives in tantra/patha; its manifest key stays
     const manifest = {
       generator: 'scripts/calendar-100k.cjs: the Sūrya-Siddhānta on the sovereign modules (kala-dvara, sphuta, panchanga, ss-graha, ss-ahargana' +
         (T.samskara ? '; the saṃskāra places of ss-tier.js, read through parampara.js' : '') + '); see corpus/calendar/README.md',

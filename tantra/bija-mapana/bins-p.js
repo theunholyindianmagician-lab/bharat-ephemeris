@@ -1,5 +1,5 @@
 // residual of one SSP body (lon or lat) on the independent grid, by 20-year bins: mean/rms ″
-const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
 const [file, body, which] = process.argv.slice(2);
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + file, 'utf8')).params;
 const parts = [0, 1, 2, 3, 4, 5].map((i) => require(__dirname + '/gurutva/pariksha-' + i + '.json')); const j = parts[0].keys.indexOf(body);

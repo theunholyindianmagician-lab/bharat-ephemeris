@@ -1,7 +1,7 @@
 // measure-bandha.js — the bandha tier against the owner's N-body sky (BEO dṛk tier), 400 instants 1850–2150; never fitted.
-const T=require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/purnanka-bandha-tantra.js');
-const {Q}=require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/spanda-lattice.js');
-const BEO='/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';const M=require(BEO+'math-core.js');
+const T=require(require('../_roots.js').YANTRA + 'purnanka-bandha-tantra.js');
+const {Q}=require(require('../_roots.js').YANTRA + 'spanda-lattice.js');
+const BEO=require('../_roots.js').BEO;const M=require(BEO+'math-core.js');
 const w=(x)=>((x+540)%360+360)%360-180, LANKA=75.7885/360;
 const KEYS=['surya','candra','mangala','budha','guru','shukra','shani','rahu'], map={surya:'sun',candra:'moon',mangala:'mars',budha:'mercury',guru:'jupiter',shukra:'venus',shani:'saturn',rahu:'rahu'};
 const JD0=2396758.5+7.3125/2, JD1=2506332.5, n=400, acc={};

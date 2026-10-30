@@ -19,7 +19,7 @@
  *      same and only the binding (bindLine) is re-derived on the new N.
  */
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..', '..') + '/', BEO = (process.env.BEO_ROOT || '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline').replace(/\/?$/, '/');
+const ROOT = require('../_roots.js').YANTRA, BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require((process.env.SEED_ROOT ? process.env.SEED_ROOT.replace(/\/?$/, '/') : ROOT) + 'bija-samskara.js'), P = BM.patra().params;
 const G = require(ROOT + 'shastra-patha/ss-graha.js'), S = require(ROOT + 'shastra-patha/sphuta.js');
@@ -31,7 +31,7 @@ const civilOfUT = (jd) => jd - 588465.5 + LANKA;
 function skyRow(jdUT) { const r = ST.grahas(jdUT, { speed: false }), o = { t: civilOfUT(jdUT), lon: {}, lat: {} }; for (const x of r) { o.lon[x.key] = x.longitude; o.lat[x.key] = x.latitude; } return o; }
 const FIT = []; for (let jd = 2396758.5 + 2.71; jd < 2506332.5 - 2; jd += 8.7) FIT.push(skyRow(jd));
 const JUDGE = [];
-for (let i = 0; i < 6; i++) { const p = JSON.parse(fs.readFileSync(`/Users/theunholyindianmagician/Mahakaal/bija-siddhi/gurutva/pariksha-${i}.json`, 'utf8'));
+for (let i = 0; i < 6; i++) { const p = JSON.parse(fs.readFileSync(`${require('../_roots.js').MAHAKAAL}bija-siddhi/gurutva/pariksha-${i}.json`, 'utf8'));
   p.jdTT.forEach((jd, j) => JUDGE.push({ t: civilOfUT(ST.utOfTT(jd)), lon: Object.fromEntries(p.keys.map((k, q) => [k, p.lon[j][q]])), lat: Object.fromEntries(p.keys.map((k, q) => [k, p.lat[j][q]])) })); }
 for (const g of [FIT, JUDGE]) for (const r of g) r.T = (r.t - E) / 36525;
 // ── the text's formulas on given numbers: q = { mean:[D,n], ucca:[D,n], node:[D,n], pair | manda, sighra, lat }, degrees and °/century

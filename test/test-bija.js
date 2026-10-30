@@ -6,11 +6,11 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const BM = require('./bija-samskara');
-const MG = require('./madhava-ganita');
-const E = require('./purnanka-graha-engine');
-const O = require('./omni-cosmic-orchestrator');
-const { Q } = require('./spanda-lattice.js');
+const BM = require('../yantra/bija-samskara');
+const MG = require('../yantra/madhava-ganita');
+const E = require('../yantra/purnanka-graha-engine');
+const O = require('../yantra/omni-cosmic-orchestrator');
+const { Q } = require('../yantra/spanda-lattice.js');
 
 let passed = 0;
 const run = (name, fn) => { fn(); passed++; console.log(`  ✓ ${name}`); };
@@ -68,7 +68,7 @@ run('7. the kāla-bīja moves civil days onto uniform ones: measured seconds, he
 
 run('8. the orchestrator serves the bīja tier by default; tier \'patha\' gives the text alone, side by side', () => {
   const b = O.evaluateOmniCosmicSystem({ ahargana: 1872865 }), p = O.evaluateOmniCosmicSystem({ ahargana: 1872865, tier: 'patha' });
-  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(require('./spanda-lattice').daysOfTurnSpandas(O.OMNI_DEFAULT.subDaySpanda)));   // the orchestrator's default instant (D1c)
+  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(require('../yantra/spanda-lattice').daysOfTurnSpandas(O.OMNI_DEFAULT.subDaySpanda)));   // the orchestrator's default instant (D1c)
   assert.strictEqual(all.tier, 'bija');
   assert(Math.abs(b.planets.Sun.trueLongitudeDeg - all.sun.spashtaDeg) < 1e-3);
   assert(Math.abs(p.planets.Sun.trueLongitudeDeg - all.sun.pathaSpashtaDeg) < 1e-3);
@@ -174,7 +174,7 @@ run('13. बन्ध: inside 1850–2150 the Sun–Moon means are whole counts 
 });
 
 run('14. राहु-केतु सन्धि: the Moon\'s real crossings of the Sun\'s path are not opposite — the place law (Sūrya against the pāta) and the time law (Candra\'s apogee against the pāta) measured on this engine\'s own crossings hold on them; the mean shortfall is the pāta\'s half-draconic regression from the bound counts', () => {
-  const RK = require('./rahu-ketu-sandhi'), rec = RK.record(), cb = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
+  const RK = require('../yantra/rahu-ketu-sandhi'), rec = RK.record(), cb = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
   const node = -Number(cb.counts.rahu), moon = Number(cb.counts.moon);
   assert(Math.abs(rec.meanRegressionHalfDraconicDeg - 180 * node / (moon + node)) < 1e-12);
   assert(Math.abs(rec.observed.nextMinusThisMinus180.mean + rec.meanRegressionHalfDraconicDeg) < 0.01, 'the mean shortfall is the pāta\'s regression in half a draconic month');

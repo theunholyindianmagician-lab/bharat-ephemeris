@@ -10,7 +10,7 @@
 // pD alone (p = 1…5; their amplitude does not depend on the eccentricities, which the text's seed fixes and the sky's differ
 // from): μⱼ = μ_trial × (A_sky · A_ours)/(A_ours · A_ours), summed over every receiver and p, iterated until it holds.
 const fs = require('fs');
-const J = require('../../purnanka-gurutva-jala.js');
+const J = require('../../gurutva/purnanka-gurutva-jala.js');
 const P = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn'];
 const TWO_PI = 2 * Math.PI, AS = 180 / Math.PI * 3600;
 
@@ -56,7 +56,7 @@ function locks(t, lam, extra = {}) {
   return out;
 }
 function sky() {
-  const b = fs.readFileSync('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/siddhanta-reference.bin'), C = 50, f = new Float64Array(b.buffer, b.byteOffset, b.length / 8), n = f.length / C;
+  const b = fs.readFileSync(require('../_roots.js').BSE + 'data/siddhanta-reference.bin'), C = 50, f = new Float64Array(b.buffer, b.byteOffset, b.length / 8), n = f.length / C;
   const col = { earth: 2, mercury: 8, venus: 11, mars: 14, jupiter: 17, saturn: 20, uranus: 23, neptune: 26 }, t = new Float64Array(n), lam = {}, extra = {};
   const K = [...P, 'uranus', 'neptune'], L = {}; for (const k of K) L[k] = new Float64Array(n);
   for (let i = 0; i < n; i++) { t[i] = f[i * C]; for (const k of K) L[k][i] = Math.atan2(f[i * C + col[k] + 1], f[i * C + col[k]]); }

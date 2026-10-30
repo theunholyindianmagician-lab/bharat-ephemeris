@@ -16,7 +16,7 @@
  * 4. Mutual Graha Yuddha (Planetary Encounter) Gravitational Deflections
  */
 
-const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS } = require('../yantra/spanda-lattice');
 
 // ── 1. Integer Relative Mass Weights (Scaled to Solar Mass M_Sun = 10^8) ─────
 // Derived strictly from planetary volume and density ratios

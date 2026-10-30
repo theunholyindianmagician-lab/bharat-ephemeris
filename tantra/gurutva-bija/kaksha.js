@@ -14,7 +14,7 @@
  * Sky: geocentric, light-time (the body where it was when the light left) and aberration (the Earth's motion, τ·v⊕), in the text's
  *      sidereal frame. Constants borrowed by the force file (GMs, J2, the lunar figure, c, the AU) are read from it, never restated.
  */
-const BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const BEO = require('../_roots.js').BEO;
 const GP = require(BEO + 'gurutva-purna.js');
 const NB = require(BEO + 'dop853-nbody.js');
 const Rd = require(BEO + 'radau.js');

@@ -5,7 +5,7 @@
 // lunar wobble in its heliocentric longitude, and the Moon's parallactic inequality in its geocentric longitude.
 const fs = require('fs');
 const TWO_PI = 2 * Math.PI, AS = 180 / Math.PI * 3600;
-const b = fs.readFileSync('/Users/theunholyindianmagician/Desktop/BHARAT-SOVEREIGN-ENGINE/data/siddhanta-reference.bin'), C = 50, f = new Float64Array(b.buffer, b.byteOffset, b.length / 8), n = f.length / C;
+const b = fs.readFileSync(require('../_roots.js').BSE + 'data/siddhanta-reference.bin'), C = 50, f = new Float64Array(b.buffer, b.byteOffset, b.length / 8), n = f.length / C;
 const col = { earth: 2, mercury: 8, venus: 11, mars: 14, jupiter: 17, saturn: 20, uranus: 23, neptune: 26, moonGeo: 29 };
 const unwrap = (a) => { const o = Float64Array.from(a); for (let i = 1; i < o.length; i++) { let d = o[i] - o[i - 1]; d -= TWO_PI * Math.round(d / TWO_PI); o[i] = o[i - 1] + d; } return o; };
 const t = new Float64Array(n), lam = {};

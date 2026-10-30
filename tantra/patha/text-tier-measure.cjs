@@ -28,8 +28,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
 const crypto = require('node:crypto');
-const ROOT = path.resolve(__dirname, '..');
-const M = require(path.join(ROOT, 'math-core.js'));
+const ROOT = path.join(__dirname, '..', '..', 'yantra', 'patha');
+const M = require(require('../_roots.js').BEO + 'math-core.js');   // archived (BEO_ARCHIVE)
 const ST = require(path.join(ROOT, 'ss-tier.js'));
 const G = require(path.join(ROOT, 'ss-graha.js')).withSine('madhava');   // the measured tiers' sine
 const PA = require(path.join(__dirname, 'parampara-apply.cjs'));
@@ -66,7 +66,7 @@ function cached(name, jds, fn) {
   fs.writeFileSync(f, JSON.stringify(out));
   return out;
 }
-const SDT = require(path.join(ROOT, 'siddhanta-tier.js'));
+const SDT = require(require('../_roots.js').BEO + 'siddhanta-tier.js');   // archived (BEO_ARCHIVE)
 const drikAt = (jd) => { const r = SDT.measurementRows(jd); if (r) return r; const rows = M.tierGrahaRows(jd, 'drik'); return { sid: Object.fromEntries(rows.map((r) => [r.key, r.longitude])), lat: Object.fromEntries(rows.map((r) => [r.key, r.latitudeDeg])), ayD: M.tierAyanamsha(jd, 'drik').deg }; };
 const corr = ST.correction(TIER);
 const DT_ON = process.env.TTM_DT !== '0';

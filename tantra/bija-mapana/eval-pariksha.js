@@ -5,7 +5,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js');
 const ST = require(BEO + 'siddhanta-tier.js');
 const LANKA = 75.7885 / 360, wrap = (d) => ((d % 360) + 540) % 360 - 180;
@@ -30,14 +30,14 @@ function score(name, fn) {
 const results = {};
 for (const arg of process.argv.slice(2)) {
   if (arg.startsWith('ssp')) {
-    const BM = require('/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/bija-samskara.js');
+    const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
     const file = arg.split(':')[1];
     const P = file ? JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')).params : BM.patra().params;
     results.ssp = score(`SSP bīja (${file || 'sealed'})`, (jd) => { const t = jd - 588465.5 + LANKA, cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P), moon = BM.moonAt(cm, P);
       const o = { surya: [sun.lam], candra: [moon.lam, moon.beta], rahu: [BM.mod360(cm.c.rahu + BM.termSum(P.rahu.terms, cm.B, cm.Ts))] };
       for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { const x = BM.planetAt(MAP[k], cm, P, sun); o[k] = [x.lam, x.beta]; } return o; });
   } else if (arg === 'anda') {
-    const DE = require('/Users/theunholyindianmagician/Projects/anda-purnanka-engine/src/graha/purnanka-drik-engine.js');
+    const DE = require(require('../_roots.js').ANDA + 'src/graha/purnanka-drik-engine.js');
     results.anda = score('anda dṛk-śreṇī', (jd) => { const r = DE.calculateDrikPlaces(ST.utOfTT(jd), { deepTimeBounded: true });
       const o = {}; for (const k of KEYS) o[k] = [r[k].degrees, r.latitudeDeg[k]]; return o; });
   } else if (arg.startsWith('sarani')) {
