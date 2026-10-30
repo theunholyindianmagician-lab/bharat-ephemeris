@@ -283,7 +283,9 @@ function amAt(ms) { const g = W.grahasAtDays(W.daysOfJd(jdOfMs(ms))), sp = {}, l
 function sunPair(ms) { const g = W.grahasAtDays(W.daysOfJd(jdOfMs(ms))).sun; return [Number(fromDeg(g.lon)), Number(fromDeg(g.meanLon === undefined ? g.lon : g.meanLon))]; }
 function drikShape(ms) { const g = W.grahasAtDays(W.daysOfJd(jdOfMs(ms))), dg = (k) => ({ degrees: g[k].lon }); const lat = {};
   for (const z of ['chandra', 'mangala', 'budha', 'guru', 'shukra', 'shani']) lat[z] = g[BODY[z]].lat || 0; lat.candra = lat.chandra;
-  return { surya: dg('sun'), candra: dg('moon'), chandra: dg('moon'), mangala: dg('mars'), budha: dg('mercury'), guru: dg('jupiter'), shukra: dg('venus'), shani: dg('saturn'), rahu: dg('rahu'), ketu: dg('ketu'), latitudeDeg: lat, deltaTSec: 0, engine: ENGINE }; }
+  return { surya: dg('sun'), candra: dg('moon'), chandra: dg('moon'), mangala: dg('mars'), budha: dg('mercury'), guru: dg('jupiter'), shukra: dg('venus'), shani: dg('saturn'),
+    rahu: dg('rahu'), ketu: dg('ketu'), rahuTrue: dg('rahu'), ketuTrue: dg('ketu'), rahuMean: { degrees: g.rahu.meanLon }, ketuMean: { degrees: g.ketu.meanLon },   // the served node is the crossing track (rahu-ketu-sandhi); the machine's 'true' and 'mean' names both answer
+    latitudeDeg: lat, deltaTSec: 0, engine: ENGINE }; }
 /** SS 4: the eclipse geometry on the given rates (kalā/day) and the Moon's latitude (kalā) — ZI/AM's lines */
 function lunarEclipse(vs, vm, betaK) {
   const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5, Dsh = (80 * (vm / 790.58) - (Ds - 32.5)), M0 = (Dsh + Dm) / 2, M1 = (Dsh - Dm) / 2, b = Math.abs(betaK), g = M0 - b, ang = 12 * g / Dm, dv = vm - vs;

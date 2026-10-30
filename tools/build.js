@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..'); process.chdir(ROOT);
 const candidates = [path.join(ROOT, 'node_modules', '.bin', 'esbuild'), process.env.ESBUILD, path.join(os.homedir(), 'Projects', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild')].filter(Boolean);
 const esbuild = candidates.find((p) => fs.existsSync(p));
 if (!esbuild) { console.error('build: esbuild not found (npm i -D esbuild, or set ESBUILD)'); process.exit(2); }
-const sha = cp.execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(), dirty = cp.execSync('git status --porcelain -- yantra', { encoding: 'utf8' }).trim() ? '-dirty' : '';
+const sha = cp.execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(), dirty = cp.execSync('git status --porcelain -- yantra spanda', { encoding: 'utf8' }).trim() ? '-dirty' : '';
 fs.mkdirSync('dist', { recursive: true });
 const banner = `/* bharat-ephemeris ${sha}${dirty} · एक-यन्त्र · N = 30⁸ per nākṣatra turn (D1) · built ${new Date().toISOString()} · computation, not prediction (D11) */`;
 const common = ['yantra/index.js', '--bundle', '--platform=node', '--target=node22', '--loader:.bin=binary', '--external:node:fs', '--external:node:path', `--banner:js=${banner}`, '--log-level=warning'];   // node:fs/path: only the gravity table's Node fallback names them; the bundles inline the table
