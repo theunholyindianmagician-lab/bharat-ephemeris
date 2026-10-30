@@ -1,4 +1,4 @@
-// bija-series.mjs — the three-layer bīja series on the day lattice N = 2⁷·3⁸·5⁹ (owner, 2026-10-27; the final N 2026-10-28), fitted to our N-body and judged on a span
+// bija-series.mjs — the three-layer bīja series on the lattice N = 30⁸ arc-spandas a turn (D1; written on 2⁷·3⁸·5⁹ — bija-series.json is that run), fitted to our N-body and judged on a span
 // it never sees. For each graha k:  λ_N-body,k(t) = λ_text,k(t) + Δλ_k(t),  Δλ_k = δλ_sec + δλ_res + δλ_metric, where
 //   λ_text  the Sūrya-Siddhānta's true place as the formulary states it (shastra.ts)
 //   sec     phase (whole spandas) + ΔB_k·t (ΔB_k whole revolutions per kalpa) + acceleration·τ² (whole spandas per millennium²);
@@ -7,7 +7,7 @@
 //           its geometry), the synodic pulses of every massive planet, the 2:5 (Guru–Śani), the 8:13 (Śukra–Earth); the Moon's
 //           D, l, l′, F; the node's
 //   metric  τ·(C cos + S sin) of the manda kendra (whole spandas per millennium: what is left of the perihelion drift)
-// Fit: Kali start → 1500 CE (least squares); judged: 1500 → 2300 CE. N spandas to the turn: 1″ = 1,265,625 spandas.
+// Fit: Kali start → 1500 CE (least squares); judged: 1500 → 2300 CE. N spandas to the turn: 1″ = 506,250 spandas (30⁸).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { shastraGrahas, shastraMeans } = await import('/Users/theunholyindianmagician/Mahakaal/sarva-pariksha/shastra/shastra.ts');

@@ -33,7 +33,7 @@
  * ६. वैदिक सङ्कल्प पाठ (Automatic Ritual Saṅkalpa Generator)
  */
 
-const { Rational, Q, N_SPANDAS, integerBisection, SPANDAS_PER_GHATI, SPANDAS_PER_PALA } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS, integerBisection, SAVANA_DAY_SPANDAS, daysOfTurnSpandas } = require('./spanda-lattice');
 const {
   BHAGANAS,
   EPICYCLES,
@@ -232,22 +232,23 @@ function computeSiddhanticAhargana(kaliYearsElapsed, elapsedSolarMonths, elapsed
 /**
  * @param {number} ishtakalaGhati - सूर्योदय से बीती घटी [0, 60)
  * @param {number} ishtakalaPala  - सूर्योदय से बीते पल [0, 60)
+ * The iṣṭakāla is counted in CIVIL (sāvana) ghaṭī and pala — sixtieths of the civil day, as printed pañcāṅgas count it; on the
+ * turn clock (D1c) it is that part of a civil day in spandas of the turn: an exact rational, never whole.
  */
 function ishtakalaToSpandas(ishtakalaGhati = 27, ishtakalaPala = 17) {
-  // १ अहोरात्र = ६० घटी = १,६४०,२५०,०००,००० स्पन्द (2⁷·3⁸·5⁹)
-  // १ घटी = २७,३३७,५००,००० स्पन्द
-  // १ पल = ४५५,६२५,००० स्पन्द
-  // SPANDAS_PER_GHATI = N/60, SPANDAS_PER_PALA = N/3600 (spanda-lattice.js)
+  // १ नाक्षत्र अहोरात्र = ६० घटी = ६५६,१००,०००,००० स्पन्द (30⁸, D1/D1a); १ सावन दिन = N·R/S स्पन्द (≈ ६५७,८९६,२६०,८३७.९८८)
+  // १ सावन घटी = N·R/(60·S), १ सावन पल = N·R/(3600·S) स्पन्द (परिमेय)
 
   const g = BigInt(Math.floor(ishtakalaGhati));
   const p = BigInt(Math.floor(ishtakalaPala));
-  const tick = g * SPANDAS_PER_GHATI + p * SPANDAS_PER_PALA;
+  const dayFracQ = Q(g * 60n + p, 3600n);                          // civil ghaṭī and pala: sixtieths of the civil day
+  const tick = dayFracQ.mul(SAVANA_DAY_SPANDAS);                    // the same instant in spandas of the turn (exact)
 
   return {
     ghati: Number(g),
     pala: Number(p),
     spandaTick: tick,
-    dayFraction: Number(tick) / Number(N_SPANDAS),
+    dayFraction: dayFracQ.toNumber(),
   };
 }
 
@@ -324,7 +325,7 @@ function computeParipurnaVedicEngine({
   const masaName = MASA[((solarMonthsElapsed % 12) + 12) % 12];
 
   // ५. सूक्ष्म पञ्चाङ्ग (अहर्गण एवं स्पन्द जालक पर)
-  const dayFracQ = new Rational(spandaTick, N_SPANDAS);
+  const dayFracQ = daysOfTurnSpandas(spandaTick);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFracQ);
 
   // सूर्य एवं चन्द्रमा के शुद्ध स्फुट (Arcminutes)

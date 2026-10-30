@@ -42,8 +42,8 @@ const fKer = uKer.festivals(t1, t2, UJJAYINI);
 function purnankaElongationDeg(t) {
   const whole = BigInt(Math.floor(t));
   const frac = t - Math.floor(t);
-  const spanda = BigInt(Math.round(frac * Number(N_SPANDAS)));
-  const dayFracQ = new Rational(spanda, N_SPANDAS);
+  const spanda = engine.turnSpandasOfDays(frac).round();         // spandas of the turn since the civil day's start (D1c)
+  const dayFracQ = engine.daysOfTurnSpandas(spanda);
   const aharganaQ = new Rational(whole, 1n).add(dayFracQ);
   const s = tierArcmin(aharganaQ, 'sun');
   const m = tierArcmin(aharganaQ, 'moon');
@@ -56,8 +56,8 @@ function purnankaElongationDeg(t) {
 function purnankaSunDeg(t) {
   const whole = BigInt(Math.floor(t));
   const frac = t - Math.floor(t);
-  const spanda = BigInt(Math.round(frac * Number(N_SPANDAS)));
-  const dayFracQ = new Rational(spanda, N_SPANDAS);
+  const spanda = engine.turnSpandasOfDays(frac).round();         // spandas of the turn since the civil day's start (D1c)
+  const dayFracQ = engine.daysOfTurnSpandas(spanda);
   const aharganaQ = new Rational(whole, 1n).add(dayFracQ);
   return tierArcmin(aharganaQ, 'sun').toNumber() / 60;
 }

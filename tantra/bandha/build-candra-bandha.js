@@ -20,7 +20,7 @@ const decimal = (q, digits) => {                       // an exact ratio [n, d] 
 const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
 
 function build({ quiet = false } = {}) {
-  const BM = require(path.join(ROOT, 'bija-samskara.js'));
+  const BM = require(path.join(ROOT, 'bija-samskara.js')), SL = require(path.join(ROOT, 'spanda-lattice.js'));
   const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'bija-patra.json'), 'utf8'));          // fresh from disk, not the cache
   const sha = crypto.createHash('sha256').update(JSON.stringify(rec.params)).digest('hex');
   if (sha !== rec.sha256) throw new Error('bija-patra.json: its params do not match its own sha256');
@@ -35,7 +35,8 @@ function build({ quiet = false } = {}) {
       + 'whole revolutions; the place at the epoch (dhruva) and the slots\' T² part (vṛddhi) in whole arc-spandas; exact, every number of the '
       + 'record taken as its written decimal. The engine derives the same itself (bija-samskara.js deriveBandha); this file witnesses it.',
     boundTo: { file: 'bija-patra.json', paramsSha256: rec.sha256 },
-    epoch: { civilAhargana: z.epoch, kalaSeconds: Number(z.kala[0]) / Number(z.kala[1]), kalaSpandas: S(z.kala[0] * z.N / (86400n * z.kala[1])) + (z.kala[0] * z.N % (86400n * z.kala[1]) ? ' (not whole)' : ''),
+    // the kāla in spandas of the turn (D1c: a civil second is N·R/(86,400·S) spandas, never whole) — the exact rational
+    epoch: { civilAhargana: z.epoch, kalaSeconds: Number(z.kala[0]) / Number(z.kala[1]), kalaSpandas: SL.Q(z.kala[0], z.kala[1]).mul(SL.CIVIL_SECOND_SPANDAS).toString(),
       kalaSlopeSecondsPerDay: Number(z.kalaSlope[0]) / Number(z.kalaSlope[1]),
       note: 'Laṅkā (Ujjain) midnight beginning 1 January 2024' + (z.kalaSlope[0] === 0n ? '; the kāla is flat here, so the civil day is the uniform day' : '') },
     N: S(z.N), paraMahayugas: Number(z.para), days: S(z.days),

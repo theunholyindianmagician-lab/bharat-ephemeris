@@ -6,12 +6,16 @@
  * they are discrete, harmonic integer partitions of the star-wheel's revolution (bhacakra).
  *
  * 1 Star-Wheel Turn (नाक्षत्र अहोरात्र) = 360° = 21,600' = 1,296,000"
- * On the Spanda Lattice: N = 1,640,250,000,000 Spandas (2^7 * 3^8 * 5^9) — the owner's final N (2026-10-28; until then
- * 2^7 * 3^8 * 5^8, a fifth of it). The Bhāgavata 3.11 ladder is whole on it: paramāṇu 500, aṇu 1,000, trasareṇu 3,000,
- * truṭi 9,000 … ghaṭikā 27,337,500,000; 1" = 1,265,625.
+ * On the Spanda Lattice: N = 30⁸ = 656,100,000,000 Spandas (2^8 * 3^8 * 5^8) to the TURN — owner decisions D1/D1a
+ * (2026-10-29; the nākṣatra ahorātra of SS 1.11–12; until then 2^7 * 3^8 * 5^9). The Bhāgavata 3.11 ladder is whole on it:
+ * paramāṇu 200, aṇu 400, trasareṇu 1,200, truṭi 3,600 … ghaṭikā 10,935,000,000, muhūrta 30⁷; 1" = 506,250.
+ * Pure turn clock (D1c, Design A): EVERY time count is in spandas of the turn. A civil (sāvana) day is not a whole number of
+ * them: it is N·R/S = 259,526,559,737,700,000,000 / 394,479,457 spandas (R/S = 1,582,237,828 / 1,577,917,828, SS 1.34/1.37;
+ * 394,479,457 is prime), so civil days enter only through turnSpandasOfDays, exactly. The nākṣatra second (1/86,400 of the
+ * turn) is 7,593,750 spandas; the civil second is 3,003,779,626,593,750 / 394,479,457 ≈ 7,614,540.056 (D1d).
  *
- * 1 Spanda ≈ 0.0525 microseconds of time
- * 1 Arc-Spanda ≈ 0.790 micro-arcseconds of space
+ * 1 Spanda = 1/30⁸ of the turn ≈ 0.1313 microseconds of (sidereal) time
+ * 1 Arc-Spanda ≈ 1.975 micro-arcseconds of space
  *
  * Every celestial calculation is represented as an exact rational [numerator, denominator]
  * evaluated with BigInt arithmetic with zero floating-point rounding error.
@@ -158,24 +162,25 @@ class Rational {
 const Q = (n, d = 1n) => new Rational(n, d);
 
 // ── Spanda Lattice Fundamental Constants ────────────────────────────────────
-// Total Spandas in one star-wheel revolution (2^7 * 3^8 * 5^9 = 1,640,250,000,000)
-const SPANDAS_PER_TURN = 1640250000000n;
+// Total Spandas in one star-wheel revolution: 30⁸ = 2^8 * 3^8 * 5^8 = 656,100,000,000 (D1; D1a: of the nākṣatra turn)
+const SPANDAS_PER_TURN = 656100000000n;
 const N_SPANDAS = SPANDAS_PER_TURN;
+const DESIGN = 'A';                                        // D1c: the pure turn clock — every time count is in spandas of the turn
 
-// Micro-time on the Spanda Lattice
-const SPANDAS_PER_ARCMIN = N_SPANDAS / 21600n;            // 75,937,500 spandas = 1'
-const SPANDAS_PER_ARCSEC = SPANDAS_PER_ARCMIN / 60n;        // 1,265,625 spandas = 1"
-const SPANDAS_PER_PRANA  = SPANDAS_PER_ARCMIN;             // 75,937,500 spandas = 1 breath (4.0s)
-const SPANDAS_PER_PALA   = SPANDAS_PER_PRANA * 6n;         // 455,625,000 spandas = 1 vināḍī (24s)
-const SPANDAS_PER_GHATI  = SPANDAS_PER_PALA * 60n;         // 27,337,500,000 spandas = 1 nāḍī (24min)
-const SPANDAS_PER_DAY    = SPANDAS_PER_GHATI * 60n;        // 1,640,250,000,000 spandas = 1 day (24h)
+// Micro-time on the Spanda Lattice (every unit of the TURN: SS 1.11–12, a prāṇa is one kalā of it)
+const SPANDAS_PER_ARCMIN = N_SPANDAS / 21600n;            // 30,375,000 spandas = 1'
+const SPANDAS_PER_ARCSEC = SPANDAS_PER_ARCMIN / 60n;        // 506,250 spandas = 1" (2·3⁴·5⁵)
+const SPANDAS_PER_PRANA  = SPANDAS_PER_ARCMIN;             // 30,375,000 spandas = 1 prāṇa of the turn (3.98908 civil s)
+const SPANDAS_PER_PALA   = SPANDAS_PER_PRANA * 6n;         // 182,250,000 spandas = 1 vināḍī (pala) of the turn
+const SPANDAS_PER_GHATI  = SPANDAS_PER_PALA * 60n;         // 10,935,000,000 spandas = 1 nāḍī (ghaṭī) of the turn = 6°
+const SPANDAS_PER_DAY    = SPANDAS_PER_GHATI * 60n;        // 656,100,000,000 spandas = the nākṣatra ahorātra (one turn, SS 1.12)
 
 // Panchanga Partition Constants (Exact Divisors of N)
-const SPANDAS_PER_TITHI    = N_SPANDAS / 30n;              // 54,675,000,000 spandas (2 ghaṭīs of turn)
-const SPANDAS_PER_KARANA   = N_SPANDAS / 60n;              // 27,337,500,000 spandas (1 ghaṭī of turn)
-const SPANDAS_PER_NAKSHATRA= N_SPANDAS / 27n;              // 60,750,000,000 spandas (13°20')
-const SPANDAS_PER_PADA     = N_SPANDAS / 108n;             // 15,187,500,000 spandas (200 prāṇas, 3°20')
-const SPANDAS_PER_RASHI    = N_SPANDAS / 12n;              // 136,687,500,000 spandas (30°)
+const SPANDAS_PER_TITHI    = N_SPANDAS / 30n;              // 21,870,000,000 spandas (2 ghaṭīs of turn = a muhūrta = 30⁷)
+const SPANDAS_PER_KARANA   = N_SPANDAS / 60n;              // 10,935,000,000 spandas (1 ghaṭī of turn)
+const SPANDAS_PER_NAKSHATRA= N_SPANDAS / 27n;              // 24,300,000,000 spandas (13°20')
+const SPANDAS_PER_PADA     = N_SPANDAS / 108n;             // 6,075,000,000 spandas (200 prāṇas, 3°20')
+const SPANDAS_PER_RASHI    = N_SPANDAS / 12n;              // 54,675,000,000 spandas (30°)
 
 // Mahāyuga Fundamental Integers (SS 1.29–37)
 const YUGA_CIVIL_DAYS      = 1577917828n;                  // सावन दिन in 1 Mahāyuga
@@ -190,6 +195,36 @@ const KALPA_MAHAYUGAS      = 1000n;
 const KALPA_SOLAR_YEARS    = YUGA_SOLAR_YEARS * KALPA_MAHAYUGAS; // 4,320,000,000 years
 const KALPA_CIVIL_DAYS     = YUGA_CIVIL_DAYS * KALPA_MAHAYUGAS;  // 1,577,917,828,000 days
 const YEARS_BEFORE_KALI    = 1955880000n;                  // Years elapsed in Kalpa before Kaliyuga
+
+// ── The pure turn clock (D1c, Design A): civil time enters as an exact rational of the turn ──────────────────────
+// A civil day is R/S turns (SS 1.34, 1.37: R = 1,582,237,828 star-risings while S = 1,577,917,828 civil days pass). gcd(R, S) = 4,
+// and R/4 = 395,559,457 and S/4 = 394,479,457 are both prime, so the civil day is never a whole number of spandas:
+// N·R/S = 259,526,559,737,700,000,000 / 394,479,457 ≈ 657,896,260,837.988. Mean motions on this clock are counted on N·R
+// (frac(rev·τ/(N·R))), which is the text's own count by the civil day (SS 14.19) exactly: τ/(N·R) = days/S.
+const SAVANA_DAY_SPANDAS   = Q(N_SPANDAS * YUGA_STAR_TURNS, YUGA_CIVIL_DAYS);   // spandas of the turn in one civil day (exact)
+const NAKSHATRA_SECOND_SPANDAS = N_SPANDAS / 86400n;       // 7,593,750: 1/86,400 of the turn (D1d)
+const CIVIL_SECOND_SPANDAS = SAVANA_DAY_SPANDAS.div(Q(86400n));  // 3,003,779,626,593,750 / 394,479,457 ≈ 7,614,540.056 (D1d)
+const PARAMANU_SPANDAS     = N_SPANDAS / 3280500000n;      // 200: the Bhāgavata 3.11 paramāṇu, read on the turn (स्वामी-परम्परा, O4)
+// the units that are not whole on 30⁸ are carried as exact rationals (O7): the tatpara (1/60″ of arc), and the turn's millisecond
+// and microsecond (of the nākṣatra second)
+const TATPARA_SPANDAS      = Q(N_SPANDAS, 77760000n);      // 16,875/2
+const NAKSHATRA_MS_SPANDAS = Q(N_SPANDAS, 86400000n);      // 30,375/4
+const NAKSHATRA_US_SPANDAS = Q(N_SPANDAS, 86400000000n);   // 243/32
+const floorDivB = (a, b) => { const q = a / b; return (a % b !== 0n && (a < 0n) !== (b < 0n)) ? q - 1n : q; };
+/**
+ * Civil days (since any civil origin) → spandas of the turn, the one door of civil time (D1c). A BigInt, a Rational or a
+ * whole number is carried EXACTLY (days·N·R/S, a rational with denominator dividing 394,479,457); a fractional float number of
+ * days (a measured or bracketing instant) is put on the turn lattice: the nearest whole spanda (≤ ½ spanda = 66 ns).
+ */
+function turnSpandasOfDays(days) {
+  if (typeof days === 'bigint' || Number.isSafeInteger(days)) return Q(BigInt(days)).mul(SAVANA_DAY_SPANDAS);
+  if (days instanceof Rational) return days.mul(SAVANA_DAY_SPANDAS);
+  if (typeof days !== 'number' || !Number.isFinite(days)) throw new TypeError('turnSpandasOfDays: days must be a BigInt, a Rational or a finite number');
+  const whole = Math.floor(days), w = BigInt(whole) * SAVANA_DAY_SPANDAS.n, q = floorDivB(w, SAVANA_DAY_SPANDAS.d), r = w - q * SAVANA_DAY_SPANDAS.d;
+  return Q(q + BigInt(Math.round(Number(r) / Number(SAVANA_DAY_SPANDAS.d) + (days - whole) * SAVANA_DAY_SPANDAS.toNumber())));
+}
+/** Spandas of the turn (BigInt or Rational) → civil days, exact: τ·S/(N·R). */
+function daysOfTurnSpandas(tau) { return Rational.from(tau).div(SAVANA_DAY_SPANDAS); }
 
 // ── Spanda-Level Integer Bisection (Root-Finding) ───────────────────────────
 /**
@@ -251,6 +286,16 @@ module.exports = {
   SPANDA_HARMONIC_PRODUCT,
   SPANDAS_PER_TURN,
   N_SPANDAS,
+  DESIGN,
+  SAVANA_DAY_SPANDAS,
+  NAKSHATRA_SECOND_SPANDAS,
+  CIVIL_SECOND_SPANDAS,
+  PARAMANU_SPANDAS,
+  TATPARA_SPANDAS,
+  NAKSHATRA_MS_SPANDAS,
+  NAKSHATRA_US_SPANDAS,
+  turnSpandasOfDays,
+  daysOfTurnSpandas,
   SPANDAS_PER_ARCMIN,
   SPANDAS_PER_ARCSEC,
   SPANDAS_PER_PRANA,

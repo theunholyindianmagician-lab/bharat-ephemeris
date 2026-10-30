@@ -13,7 +13,7 @@
  *
  * Original description follows.
  * Implements a dṛk (observational) level with parity against the sibling joint measurement tier
- * on the discrete Spanda Lattice (N = 1,640,250,000,000 spandas per turn):
+ * on the discrete Spanda Lattice (N = 656,100,000,000 = 30⁸ spandas per turn):
  *
  * 1. Chronometric Anchor:
  *    - Canonical Lanka Midnight Kali Epoch: JD 588,465.2894763889 (Ahargaṇa = 0)
@@ -56,7 +56,7 @@
  *    - Lunar latitude with 7 secondary harmonics + moonLatTerms (66 terms)
  *
  * 6. Discrete Spanda Lattice Output:
- *    - Exact discrete BigInt spandas (0 <= spandas < 1,640,250,000,000n)
+ *    - Exact discrete BigInt spandas (0 <= spandas < 656,100,000,000n)
  *    - Exact BigInt Rational representation Q(spandas, N_SPANDAS).mul(360n)
  *    - Standard degrees, signs (rāśi), nakṣatras, and pādas
  *    - Non-divergent deep-time stability across ±50,000 years via circular Kāla-Chakra frequencies
@@ -82,6 +82,8 @@ const {
   SPANDAS_PER_NAKSHATRA,
   SPANDAS_PER_PADA,
   SPANDAS_PER_RASHI,
+  YUGA_STAR_TURNS,
+  turnSpandasOfDays,
   integerSqrt
 } = require('./spanda-lattice.js');
 
@@ -105,11 +107,10 @@ const LANKA_MERIDIAN_DEG = 75.7885;
 const LANKA_OFFSET = LANKA_MERIDIAN_DEG / 360; // 0.21052361111111112
 const KALI_LANKA_JD0 = KALI_JD0 - LANKA_OFFSET; // 588465.2894763889 (Lanka midnight opening Kali day 0)
 const R = 3438;
-const YUGA_CIVIL_DAYS = 1577917828n;
 const Q_NUM = 1811n;
 const Q_DEN = 4n;
 const BIJA_SPAN_CENTURIES = 20;
-const SPANDAS_PER_DEG = SPANDAS_PER_ARCMIN * 60n; // Exactly 4,556,250,000n spandas per degree
+const SPANDAS_PER_DEG = SPANDAS_PER_ARCMIN * 60n; // Exactly 1,822,500,000n spandas per degree
 
 const BHAGANAS = Object.freeze({
   sun: 4320000n,
@@ -457,15 +458,13 @@ function termSum(terms, L, Tb = 0) {
 }
 
 // ── Mean Places on Spanda Lattice ───────────────────────────────────────────
-function spandasOfDays(days) {
-  if (typeof days === 'bigint') return days * SPANDAS_PER_DAY;
-  const whole = Math.floor(days);
-  return BigInt(whole) * SPANDAS_PER_DAY + BigInt(Math.round((days - whole) * Number(SPANDAS_PER_DAY)));
-}
+// Time is the turn (D1c): τ spandas of the star-wheel's turn since the Kali epoch; a civil day is N·R/S of them (exact rational).
+const spandasOfDays = (days) => turnSpandasOfDays(days);
 
+/** frac(R·(1811/4 + τ/(N·R⊕))) — the text's count by the civil day (days/S = τ/(N·R⊕), SS 1.34/1.37), exact. */
 function revFraction(revNum, revDen, S, retrograde) {
-  const den = Q_DEN * YUGA_CIVIL_DAYS * SPANDAS_PER_DAY * revDen;
-  const t = Q_NUM * YUGA_CIVIL_DAYS * SPANDAS_PER_DAY + Q_DEN * BigInt(S);
+  const T = Rational.from(S), den = Q_DEN * YUGA_STAR_TURNS * SPANDAS_PER_DAY * revDen * T.d;
+  const t = Q_NUM * YUGA_STAR_TURNS * SPANDAS_PER_DAY * T.d + Q_DEN * T.n;
   const num = mod((retrograde ? -1n : 1n) * revNum * t, den);
   return { num, den };
 }

@@ -179,7 +179,7 @@ runTest('Triple Daśā Systems: Viṃśottarī, Aṣṭottarī (108y) & Yoginī 
 runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () => {
   const result = evaluateOmniCosmicSystem({
     ahargana: 1872865,
-    subDaySpanda: 745858125000n,
+    subDaySpanda: 299160049720n,   // 1637/3600 of the civil day, the nearest spanda of the turn (D1c)
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -238,7 +238,7 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
 runTest('Planetary Kinematics, Retrograde, Vikṣepa Latitude, Combustion & Graha Yuddha', () => {
   const result = evaluateOmniCosmicSystem({
     ahargana: 1872865,
-    subDaySpanda: 745858125000n,
+    subDaySpanda: 299160049720n,   // 1637/3600 of the civil day, the nearest spanda of the turn (D1c)
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -291,7 +291,7 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
   const result = evaluateOmniCosmicSystem({
     tier: 'patha',
     ahargana: 1872865,
-    subDaySpanda: 745858125000n,
+    subDaySpanda: 299160049720n,   // 1637/3600 of the civil day, the nearest spanda of the turn (D1c)
     age: 33,
     month: 7,
     elapsedYears: 32.5,
@@ -302,7 +302,7 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
   // 1. Exact Spandas and Rational Arcmin attached to every planet
   for (const [name, p] of Object.entries(planets)) {
     assert(typeof p.spandas === 'bigint', `${name} spandas must be BigInt`);
-    assert(p.spandas >= 0n && p.spandas < 1640250000000n, `${name} spandas in [0, N)`);
+    assert(p.spandas >= 0n && p.spandas < 656100000000n, `${name} spandas in [0, N)`);
     assert(p.arcminQ instanceof Rational, `${name} arcminQ must be Rational`);
     assert(p.spashta instanceof Rational, `${name} spashta must be Rational`);
 
@@ -321,8 +321,8 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
     assert(p.pisanoSector >= 0 && p.pisanoSector < 24, `${name} pisanoSector in [0, 23]`);
   }
 
-  // 2. Substrate Ring Rāhu-Ketu antipodal: Ketu = Rāhu + N/2, and N/2 = 820,125,000,000 ≡ 0 (mod 9), so the two share one residue
-  // and their sum is 2 × Rāhu's (≡ 0 only when Rāhu's is — at this instant 0 on the old lattice by its rounding, 1 on the final N)
+  // 2. Substrate Ring Rāhu-Ketu antipodal: Ketu = Rāhu + N/2, and N/2 = 328,050,000,000 ≡ 0 (mod 9), so the two share one residue
+  // and their sum is 2 × Rāhu's (≡ 0 only when Rāhu's is — the residue at an instant depends on the lattice's rounding)
   assert.strictEqual(((planets.Ketu.spandas - planets.Rahu.spandas) % N_SPANDAS + N_SPANDAS) % N_SPANDAS, N_SPANDAS / 2n, 'Ketu − Rāhu = N/2 exactly');
   assert.strictEqual((N_SPANDAS / 2n) % 9n, 0n, 'N/2 ≡ 0 mod 9');
   assert.strictEqual(planets.Ketu.digitalRoot, planets.Rahu.digitalRoot, 'Rāhu and Ketu share their ℤ/9 residue');

@@ -56,10 +56,10 @@ runTest('Spanda Lattice Rational BigInt Arithmetic & Normalization', () => {
   assert.strictEqual(div.n, 1n);
   assert.strictEqual(div.d, 2n);
 
-  // Exact lattice constant check: 2^7 * 3^8 * 5^9
-  const expectedLattice = (2n ** 7n) * (3n ** 8n) * (5n ** 9n);
+  // Exact lattice constant check: 30^8 = 2^8 * 3^8 * 5^8 (owner D1/D1a: spandas of the nākṣatra turn)
+  const expectedLattice = 30n ** 8n;
   assert.strictEqual(engine.N_SPANDAS, expectedLattice);
-  assert.strictEqual(engine.N_SPANDAS, 1640250000000n);
+  assert.strictEqual(engine.N_SPANDAS, 656100000000n); assert.strictEqual(expectedLattice, (2n ** 8n) * (3n ** 8n) * (5n ** 8n));
 });
 
 // ── Test 2: Chronometry & Mahāyuga Ratios ────────────────────────────────────
@@ -162,7 +162,7 @@ runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
 
   // Spanda-exact bisection on Day 1 (Tithi 2 to 3 transition)
   const anta = engine.findTithiAntaSpanda(1n, 2, { tier: 'patha', patha: 'shuddha' });
-  assert(anta > 0n && anta < engine.N_SPANDAS);
+  assert(anta > 0n && anta < engine.SAVANA_DAY_SPANDAS.ceil());   // a tick of the turn within the civil day (D1c)
   // Verify that evaluated at (anta - 1000n), tithi is 2, and at (anta + 1000n), tithi has transitioned to 3
   const panBefore = engine.computePurnankaPanchanga(1n, anta - 1000n, { tier: 'patha', patha: 'shuddha' });
   const panAfter = engine.computePurnankaPanchanga(1n, anta + 1000n, { tier: 'patha', patha: 'shuddha' });
@@ -175,8 +175,8 @@ runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
     const i = engine.computePurnankaPanchanga(A, 0n).tithi.index;
     if (i === 30) continue;                                                  // (the 360°→0° wrap is not a crossing the bisection sees)
     const a = engine.findTithiAntaSpanda(A, i);
-    if (a <= 0n || a >= engine.N_SPANDAS) continue;
-    const g = require('./bija-samskara').bijaGrahas(Number(A) + Number(a) / Number(engine.N_SPANDAS)).grahas;
+    if (a <= 0n || a >= engine.SAVANA_DAY_SPANDAS.ceil()) continue;
+    const g = require('./bija-samskara').bijaGrahas(Number(A) + engine.daysOfTurnSpandas(a).toNumber()).grahas;   // the tick in civil days (D1c)
     const el = ((g.moon.lam - g.sun.lam) % 360 + 360) % 360;
     assert(Math.abs(el - 12 * i) * 3600 < 1, `elongation at the end of tithi ${i}: ${el}`); found++;
   }

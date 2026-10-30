@@ -14,7 +14,7 @@
  * 24-sine table, 1397, the rising-times — no spherical trigonometry); the bhāva arithmetic below is in degrees.
  */
 
-const { Q, Rational, N_SPANDAS, integerSqrt } = require('./spanda-lattice');
+const { Q, Rational, N_SPANDAS, integerSqrt, daysOfTurnSpandas } = require('./spanda-lattice');
 const { computeAllSpashtaGrahasSS } = require('./purnanka-graha-engine');
 
 const RASHI_NAMES = Object.freeze([
@@ -546,12 +546,14 @@ function computeTriGunaEquilibriumMatrix(grahaPositions, bhavaChalita) {
  */
 function evaluateFourPillarsCosmicSystem(params = {}) {
   const ahargana = params.ahargana !== undefined ? BigInt(params.ahargana) : 1872865n;
-  const spandaTick = params.spandaTick !== undefined ? BigInt(params.spandaTick) : 152658675089n;
+  // the tick: spandas of the turn since the civil day's start (D1c). The default is the instant this engine has always used,
+  // 152,658,675,089/1,640,250,000,000 of the civil day (02:14:01.6), as the nearest spanda of the turn (22 ns earlier)
+  const spandaTick = params.spandaTick !== undefined ? BigInt(params.spandaTick) : 61230648697n;
   const ishtakalaGhati = params.ishtakalaGhati !== undefined ? params.ishtakalaGhati : 27.2692; // ~10h 55m
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // Ujjayinī 5;8 aṅgula
 
   // 1. 9 Grahas (Sūrya-Siddhānta 4-Step Spashta)
-  const dayFracQ = new Rational(spandaTick, N_SPANDAS);
+  const dayFracQ = daysOfTurnSpandas(spandaTick);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFracQ);
   const tier = params.tier === 'patha' ? 'patha' : 'bija';                 // bīja: the bīja grahas and the udaya-bīja lagna; patha: the text
   const GE = require('./purnanka-graha-engine');

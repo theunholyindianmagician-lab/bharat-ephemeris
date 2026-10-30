@@ -64,8 +64,8 @@ const aharganaFromSunrise = jdUjjain - KALI_EPOCH_SUNRISE_JD;
 const aharganaCivilDays = Math.floor(aharganaFromSunrise); // 1,872,865 civil days
 const intraDayFraction = aharganaFromSunrise - aharganaCivilDays;
 
-// Intra-day time on Spanda Lattice: N = 1,640,250,000,000
-const spandaTick = BigInt(Math.round(intraDayFraction * Number(engine.N_SPANDAS)));
+// Intra-day time on the turn clock (D1c): spandas of the turn since the civil day's start (N = 30⁸ a turn; a civil day is N·R/S)
+const spandaTick = engine.turnSpandasOfDays(intraDayFraction).round();
 
 // ── 4. Sūrya-Siddhānta Sunrise & Iṣṭakāla at Ujjain ─────────────────────────
 // Sun's tropical longitude approx for declination:
@@ -108,7 +108,7 @@ const ishtaP = Math.floor((ishtakalaGhati - ishtaG) * 60);
 const ishtaV = Math.floor((((ishtakalaGhati - ishtaG) * 60) - ishtaP) * 60);
 
 // ── 5. All 9 Graha Spaṣṭa (Sphuta / True Sidereal Places) ────────────────────
-const dayFracQ = new engine.Rational(spandaTick, engine.N_SPANDAS);
+const dayFracQ = engine.daysOfTurnSpandas(spandaTick);
 const aharganaQ = new engine.Rational(BigInt(aharganaCivilDays), 1n).add(dayFracQ);
 
 function degToDMS(deg) {
@@ -182,7 +182,7 @@ console.log(JSON.stringify({
     kaliyugaYear: 5127,
     aharganaCivilDays: aharganaCivilDays,
     spandaTickWithinDay: spandaTick.toString(),
-    spandasPerDayTotal: engine.N_SPANDAS.toString(),
+    spandasPerTurn: engine.N_SPANDAS.toString(), spandasPerCivilDay: engine.SAVANA_DAY_SPANDAS.toString(),
     dayFractionElapsed: Number(intraDayFraction.toFixed(6)),
   },
   panchanga: {

@@ -10,13 +10,18 @@
  *             latitudes — fitted (Gauss–Newton) on the owner's sky every 8.7 civil days 1850–2150 (civil time, as the text counts),
  *             judged on the independent grid (21,485 instants, never fitted)
  *   bound     every rate → whole revolutions in a para (72,000,000 mahāyugas on the text's civil days); every place at the epoch
- *             (Laṅkā midnight beginning 1 January 2024) → whole arc-spandas (N = 2⁷·3⁸·5⁹ to a turn)
- * Run: node scripts/bandha/build-patha-bandha.js   (needs the owner's sky: BEO siddhanta-tier; ~10 min)
+ *             (Laṅkā midnight beginning 1 January 2024) → whole arc-spandas (N = 30⁸ to a turn: owner D1/D1a; re-derived, D1b)
+ * Run: node scripts/bandha/build-patha-bandha.js   (needs the owner's sky: BEO siddhanta-tier; ~10 min). BEO_ROOT=<dir> reads
+ *      the sky from another BEO tree (e.g. a pinned commit), so that a re-derivation sees bit-identical fit inputs. SEED_ROOT=<dir>
+ *      takes the fit's starting numbers (bija-samskara.js correctedMeans, whose bandha means are bound on that tree's lattice) from
+ *      another SSP tree: the Gauss–Newton fit is not converged in its weak directions (ucca rates, epicycle ends), so a seed moved
+ *      by 3e-10° moves them by up to ~1e-5; D1 (30⁸) re-derives with SEED_ROOT = the pre-D1 tree, so that the measurement is the
+ *      same and only the binding (bindLine) is re-derived on the new N.
  */
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..', '..') + '/', BEO = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline/';
+const ROOT = path.join(__dirname, '..', '..') + '/', BEO = (process.env.BEO_ROOT || '/Users/theunholyindianmagician/Projects/bharat-ephemeris-offline').replace(/\/?$/, '/');
 require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
-const BM = require(ROOT + 'bija-samskara.js'), P = BM.patra().params;
+const BM = require((process.env.SEED_ROOT ? process.env.SEED_ROOT.replace(/\/?$/, '/') : ROOT) + 'bija-samskara.js'), P = BM.patra().params;
 const G = require(ROOT + 'shastra-patha/ss-graha.js'), S = require(ROOT + 'shastra-patha/sphuta.js');
 const LANKA = 75.7885 / 360, E = 1871845, C = 1577917828n, PARA = 72000000n, N = require(ROOT + 'spanda-lattice.js').N_SPANDAS, DAYS = C * PARA;
 const mod = (a, m) => ((a % m) + m) % m, w = (x) => mod(x + 180, 360) - 180;

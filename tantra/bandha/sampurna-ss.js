@@ -1,7 +1,7 @@
 'use strict';
 /**
  * sampurna-ss.js — every adhyāya of the Sūrya-Siddhānta at one instant and site, by the text's own modules (shastra-patha/),
- * every angle and time also in whole spandas of the day lattice N = 2⁷·3⁸·5⁹ (purnanka-bandha-tantra.js), and beside NASA-JPL in the same frame wherever
+ * every angle and time also in whole spandas of the lattice N = 30⁸ to the turn (purnanka-bandha-tantra.js; D1/D1a/D1c), and beside NASA-JPL in the same frame wherever
  * NASA measures the same quantity:
  *   frame   Citrā-pakṣa sidereal of date (Citrā at 180°, SS 8; Lahiri's realisation) for longitudes; the true ecliptic and equator
  *           of date for latitude, declination, the horizon; the same instant (TT for NASA, civil time for the text); the text's
@@ -17,6 +17,7 @@ const corpus = require(SP + 'corpus/surya-siddhanta/yogatara.json');
 const T = require(SSP + 'purnanka-bandha-tantra.js'), GE = require(SSP + 'purnanka-graha-engine.js');
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
 const SPK = require(SSP + 'scripts/bandha/spk.js').open('/Users/theunholyindianmagician/de432s.bsp');
+const SL = require(SSP + 'spanda-lattice.js');
 const N_DAY = T.N_DAY, LANKA = 75.7885 / 360, J2000 = 2451545, AU = 149597870.7, C_AUD = 173.1446326847695, GMS = 2.9591220828411951e-4, RE_KM = 6378.137;
 const D = 180 / Math.PI, m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180;
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
@@ -56,7 +57,7 @@ const nasaAtT = (b, tt) => nasa(b, ttOf(jdUTof(tt)));
 function bisect(f, a, b, it = 50) { let fa = f(a); for (let k = 0; k < it; k++) { const m = (a + b) / 2, fm = f(m); if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
 const out = (s) => console.log(s);
 out(`SŪRYA-SIDDHĀNTA, every adhyāya — ${ist(t)} IST, Ujjayinī (φ 23.18° N, the text's prime meridian) — civil day t = ${t.toFixed(6)} (Kali, Laṅkā midnight)`);
-out(`Lattice: N = 2⁷·3⁸·5⁹ = ${N_DAY} spandas a day and a turn. NASA: DE432s, apparent, Citrā-pakṣa sidereal of date; ΔT ${ST.deltaTSeconds(nowUT).toFixed(2)} s.\n`);
+out(`Lattice: N = 30⁸ = ${N_DAY} spandas a turn (a civil day is N·R/S of them, D1c). NASA: DE432s, apparent, Citrā-pakṣa sidereal of date; ΔT ${ST.deltaTSeconds(nowUT).toFixed(2)} s.\n`);
 
 // ── ADHYĀYA 1 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 const kc = Ka.kalpaChronology(), sv = Gr.samvatsara(t), lords = A.lordsOfKaliDay(N), lm = P.lunarMonth(t);
@@ -117,7 +118,7 @@ const tNoon = (pan.sunrise + pan.sunset) / 2, ns = C.noonShadow(m360(S.sphutaAtD
   const alt = (jd) => { const s = nasa('sun', ttOf(jd)), H = (EO.gastDeg(jd, (jd - J2000) / 36525) + LON - s.ra) / D; return Math.sin(LAT / D) * Math.sin(s.dec / D) + Math.cos(LAT / D) * Math.cos(s.dec / D) * Math.cos(H); };
   const riseN = bisect(alt, jdUTof(pan.sunrise) - 0.03, jdUTof(pan.sunrise) + 0.03), setN = bisect((jd) => -alt(jd), jdUTof(pan.sunset) - 0.03, jdUTof(pan.sunset) + 0.03);
   out(`  sunrise: text ${ist(pan.sunrise)} | NASA ${ist(tOf(riseN))} (Δ ${((pan.sunrise - tOf(riseN)) * 86400).toFixed(1)} s) ;  sunset: text ${ist(pan.sunset)} | NASA ${ist(tOf(setN))} (Δ ${((pan.sunset - tOf(setN)) * 86400).toFixed(1)} s)`);
-  out(`  day length (3.6-3.11, cara): text ${(pan.sunset - pan.sunrise) * 60 > 0 ? ((pan.sunset - pan.sunrise) * 60).toFixed(4) : ''} ghaṭikā = ${BigInt(Math.round((pan.sunset - pan.sunrise) * Number(N_DAY)))} sp | NASA ${((setN - riseN) * 60).toFixed(4)} ghaṭikā`);
+  out(`  day length (3.6-3.11, cara): text ${(pan.sunset - pan.sunrise) * 60 > 0 ? ((pan.sunset - pan.sunrise) * 60).toFixed(4) : ''} ghaṭikā = ${SL.turnSpandasOfDays(pan.sunset - pan.sunrise).round()} sp | NASA ${((setN - riseN) * 60).toFixed(4)} ghaṭikā`);
 }
 { // lagna (3.46-3.48) and NASA's ascendant (true sidereal time, true obliquity), sidereal
   const lg = P.lagnaAt(t, UJ), Tc = (jdNowTT - J2000) / 36525, ramc = (EO.gastDeg(nowUT, Tc) + LON) / D, eps = (EO.meanObliquityRad(Tc) + EO.nutation(Tc).deps / 3600 / D);
@@ -201,13 +202,13 @@ out('\n══ 12  BHŪGOLA: the kakṣyās (12.80-12.90) and the distances ═�
 
 // ── ADHYĀYA 13 ──────────────────────────────────────────────────────────────────────────────────────────────────────
 out('\n══ 13  YANTRA: the ghaṭī-yantra (13.23) ══');
-out(`  the copper bowl sinks 60 times a day: 1 ghaṭikā = N/60 = ${N_DAY / 60n} sp = 24 min; 1 pala = ${N_DAY / 3600n} sp; 1 vipala = ${N_DAY / 216000n} sp`);
+out(`  the copper bowl sinks 60 times a turn (a nākṣatra day): 1 ghaṭikā = N/60 = ${N_DAY / 60n} sp ≈ 23.93 civil min; 1 pala = ${N_DAY / 3600n} sp; 1 vipala = ${N_DAY / 216000n} sp`);
 
 // ── ADHYĀYA 14 ──────────────────────────────────────────────────────────────────────────────────────────────────────
-out('\n══ 14  MĀNA: the nine measures (14.1-14.2) in spandas of N (exact) ══');
+out('\n══ 14  MĀNA: the nine measures (14.1-14.2) in spandas of the turn (exact; a civil day = N·R/S) ══');
 { const C_ = 1577917828n, Y = 4320000n, Mn = 53433336n, Sd = 1582237828n, J = 364220n;
   const q = (num, den) => { const g = ((a, b) => { while (b) [a, b] = [b, a % b]; return a; })(num, den); const n = num / g, d = den / g; return d === 1n ? `${n} (whole)` : `${n}/${d} = ${(Number(n) / Number(d)).toFixed(3)}`; };
   const rows = [['Brāhma (kalpa)', C_ * 1000n * N_DAY, 1n], ['Prājāpatya (manvantara, 71 yugas)', C_ * 71n * N_DAY, 1n], ['Daiva (divine day = 1 solar year)', C_ * N_DAY, Y], ['Divya year (360 solar years)', C_ * 360n * N_DAY, Y],
     ['Saura (solar year)', C_ * N_DAY, Y], ['Bārhaspatya (Guru through a sign)', C_ * N_DAY, 12n * J], ['Paitrya (lunar month)', C_ * N_DAY, Mn], ['Cāndra (tithi)', C_ * N_DAY, 30n * Mn], ['Sāvana (civil day)', N_DAY, 1n], ['Nākṣatra (star day)', C_ * N_DAY, Sd]];
-  for (const [n, a, b] of rows) out(`  ${n.padEnd(36)} ${q(a, b)} sp`); }
-out('\n  (the solar year is a whole number of spandas: C·N/Y = 394,479,457 × 1,518,750 = ' + (394479457n * 1518750n).toString() + ')');
+  for (const [n, a, b] of rows) out(`  ${n.padEnd(36)} ${q(a * Sd, b * C_)} sp`); }   // civil days × R/S: spandas of the turn (D1c)
+out('\n  (the solar year is a whole number of spandas of the turn: N·R/Y = 151,875 × 1,582,237,828 = ' + (151875n * 1582237828n).toString() + ')');

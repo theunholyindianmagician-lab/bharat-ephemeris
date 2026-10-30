@@ -68,7 +68,7 @@ run('7. the kāla-bīja moves civil days onto uniform ones: measured seconds, he
 
 run('8. the orchestrator serves the bīja tier by default; tier \'patha\' gives the text alone, side by side', () => {
   const b = O.evaluateOmniCosmicSystem({ ahargana: 1872865 }), p = O.evaluateOmniCosmicSystem({ ahargana: 1872865, tier: 'patha' });
-  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(Q(745858125000n, 1640250000000n)));
+  const all = E.computeAllSpashtaGrahasBija(Q(1872865n, 1n).add(require('./spanda-lattice').daysOfTurnSpandas(O.OMNI_DEFAULT.subDaySpanda)));   // the orchestrator's default instant (D1c)
   assert.strictEqual(all.tier, 'bija');
   assert(Math.abs(b.planets.Sun.trueLongitudeDeg - all.sun.spashtaDeg) < 1e-3);
   assert(Math.abs(p.planets.Sun.trueLongitudeDeg - all.sun.pathaSpashtaDeg) < 1e-3);

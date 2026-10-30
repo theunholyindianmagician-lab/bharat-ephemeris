@@ -8,11 +8,11 @@
  "epoch": {
   "civilAhargana": 1871845,
   "kalaSeconds": 69.184,
-  "kalaSpandas": "1313415000",
+  "kalaSpandas": "207813489686262000/394479457",
   "kalaSlopeSecondsPerDay": 0,
   "note": "Laṅkā (Ujjain) midnight beginning 1 January 2024; the kāla is flat here, so the civil day is the uniform day"
  },
- "N": "1640250000000",
+ "N": "656100000000",
  "paraMahayugas": 72000000,
  "days": "113610083616000000",
  "counts": {
@@ -34,15 +34,15 @@
   "anomalisticYears": "311039258082628"
  },
  "dhruva": {
-  "sun": 1165267514054,
-  "moon": 588055837408,
-  "moonApogee": 617984837797,
-  "rahu": 1625210579346,
-  "sunApogee": 360645928511
+  "sun": 466107005621,
+  "moon": 235222334963,
+  "moonApogee": 247193935119,
+  "rahu": 650084231739,
+  "sunApogee": 144258371404
  },
  "vrddhi": {
-  "sun": 1390985,
-  "moon": -22951943,
+  "sun": 556394,
+  "moon": -9180777,
   "moonApogee": 0,
   "rahu": 0,
   "sunApogee": 0

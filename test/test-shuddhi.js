@@ -136,11 +136,11 @@ run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — t
   const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha' });                 // the text's own numbers
   assert(Math.abs(txt.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(txt.meta.yearCE)) < 1e-6);
   const tb = omni.evaluateOmniCosmicSystem({ tier: 'patha' });                                       // its re-measured, bound numbers: the frame's ayanāṃśa
-  assert(Math.abs(tb.meta.ayanamshaDeg - require('./udaya-bija').ayanamsha(1872865 + 745858125000 / 1640250000000)) < 1e-9);
+  assert(Math.abs(tb.meta.ayanamshaDeg - require('./udaya-bija').ayanamsha(1872865 + require('./spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber())) < 1e-9);
   assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  const UB = require('./udaya-bija'), t = 1872865 + 745858125000 / 1640250000000, L = UB.lagna(t, 23.1765, 75.7885);
+  const UB = require('./udaya-bija'), t = 1872865 + require('./spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, 75.7885);
   assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
   assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);
@@ -172,7 +172,7 @@ run('17. the text tier: the text\'s formulas on its re-measured numbers bound to
   const fs = require('fs'), path = require('path'), rec = JSON.parse(fs.readFileSync(path.join(__dirname, 'patha-bandha.json'), 'utf8'));
   assert.strictEqual(BigInt(rec.days), 1577917828n * 72000000n, 'the para\'s civil days are the text\'s');
   assert.strictEqual(rec.asakrt, true); assert(/table/.test(rec.sine));
-  for (const g of Object.values(rec.grahas)) for (const l of [g.mean, g.ucca, g.node].filter(Boolean)) { assert.strictEqual(String(BigInt(l.count)), l.count); assert(Number.isInteger(l.dhruva) && l.dhruva >= 0 && l.dhruva < 1640250000000); }
+  for (const g of Object.values(rec.grahas)) for (const l of [g.mean, g.ucca, g.node].filter(Boolean)) { assert.strictEqual(String(BigInt(l.count)), l.count); assert(Number.isInteger(l.dhruva) && l.dhruva >= 0 && l.dhruva < Number(rec.N)); } assert.strictEqual(rec.N, '656100000000');   // whole arc-spandas of 30⁸ (D1, re-derived D1b)
   const { Q } = require('./spanda-lattice.js'), q = Q(1872865n, 1n);
   const tier = E.computeAllSpashtaGrahasPatha(q), own = E.computeAllSpashtaGrahasPatha(q, { patha: 'shuddha' }), low = E.computeAllSpashtaGrahasSS(q);
   assert.strictEqual(tier.patha, 'bandha'); assert.strictEqual(own.patha, 'shuddha');

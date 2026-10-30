@@ -4,8 +4,8 @@
  * =====================================
  * Pure Integer & Exact Rational Micro-to-Macro Astronomical & Chronometrical Architecture.
  *
- * Spanda Lattice: N = 1,640,250,000,000 (2^7 * 3^8 * 5^9)
- * Micro Time: 0.0525 microseconds (Spanda) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
+ * Spanda Lattice: N = 656,100,000,000 = 30^8 (2^8 * 3^8 * 5^8) spandas to the turn (D1/D1a); time is the turn (D1c)
+ * Micro Time: 0.1313 microseconds (Spanda, of the turn) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
  *
  * Fully deterministic, zero floating-point drift, closed-form bounded physical harmonics.
  */

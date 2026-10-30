@@ -47,7 +47,7 @@
  *   8. बन्ध (candra-bandha.json): inside 1850–2150 the means of the Sun, the Moon, their uccas and Rāhu are the record's slot
  *      means re-written on whole numbers — each body's revolutions in a para (72,000,000 mahāyugas, SS 1.21) on the text's civil
  *      days, its place at the epoch (Laṅkā midnight, 1 January 2024) and the window's running (vṛddhi) in whole arc-spandas
- *      (N = 2⁷·3⁸·5⁹ to a turn). They equal the slot means to < 1 µas; the synodic month is then the exact rational
+ *      (N = 30⁸ to a turn, owner D1/D1a; re-derived on it, never rounded, D1b). They equal the slot means to < 1 µas; the synodic month is then the exact rational
  *      days / (R☾ − R☉) = 18935013936000000/641200008057937. The binding is a rule: the engine derives it, exactly, from
  *      whatever record it loads (deriveBandha), so every seal is bound; candra-bandha.json is its witness, rewritten by every
  *      seal script (scripts/bandha/build-candra-bandha.js) and checked digit for digit when it is the record's.
@@ -178,7 +178,7 @@ const BANDHA = Symbol.for('ssp.candra-bandha');
 const BANDHA_BODIES = Object.freeze(['sun', 'moon', 'moonApogee', 'rahu', 'sunApogee']);
 const BANDHA_EPOCH = 1871845;                      // civil ahargaṇa: Laṅkā (Ujjain) midnight beginning 1 January 2024
 const BANDHA_PARA = 72000000n;                     // mahāyugas in a para: 100 Brahmā years × 360 × 2 kalpas × 1000 (SS 1.21)
-const BANDHA_N = 1640250000000n;                   // spandas a day, arc-spandas a turn: 2⁷·3⁸·5⁹
+const BANDHA_N = 656100000000n;                    // arc-spandas a turn (and spandas of time a turn): 30⁸ = 2⁸·3⁸·5⁸ (D1)
 const bandhaSlots = (P) => [P.sun.mean, P.sun.apogee, P.moon.mean, P.moon.apogee, P.rahu.mean];
 // exact ratios [n, d] of BigInts, d > 0, in lowest terms
 const qgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
@@ -407,4 +407,4 @@ function bijaGrahas(ahargana) {
 
 module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, coreOf, grahasAt,
   dirghaOf, dirghaPhala, dirghaHR, dirghaB,
-  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360, BANDHA, BANDHA_BODIES, BANDHA_EPOCH, attachBandha, bandhaFor, boundMeans, deriveBandha };
+  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360, BANDHA, BANDHA_BODIES, BANDHA_N, BANDHA_EPOCH, attachBandha, bandhaFor, boundMeans, deriveBandha };

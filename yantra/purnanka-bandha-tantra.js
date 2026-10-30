@@ -5,7 +5,7 @@
  * Nothing here is fitted and nothing is compared. Every quantity is the text's own integer or an exact rational built from
  * it (BigInt), so every identity below either holds exactly or is reported with its exact residual.
  *
- *   1  Frame    the circle 21,600′ = 2⁵·3³·5², the day 2⁷·3⁸·5⁹ spandas (the owner's final N), the mahāyuga 4,320,000 = 2⁸·3³·5⁴ years
+ *   1  Frame    the circle 21,600′ = 2⁵·3³·5², the turn 30⁸ = 2⁸·3⁸·5⁸ spandas (owner D1/D1a: the nākṣatra ahorātra), the mahāyuga 4,320,000 = 2⁸·3³·5⁴ years
  *   2  Motion   θ_k = R_k·t (turns, t in mahāyugas), R_k the integer bhagaṇa (SS 1.29–1.44); exact rational at every instant
  *   3  Locks    φ = p·θ_j ∓ q·θ_k; rate p·R_j ∓ q·R_k (an integer per yuga), corners p−q and p+q; it closes |rate| times a yuga.
  *               The basis: 8 rate locks (the frame lock Earth−Sun = the civil day, and the 7 relative locks k−Sun) + 1 phase lock
@@ -24,7 +24,7 @@
  */
 
 const { Q, Rational, gcdBigInt, integerSqrt, N_SPANDAS, YUGA_CIVIL_DAYS, YUGA_STAR_TURNS, YUGA_SOLAR_YEARS, YUGA_LUNAR_MONTHS,
-  YUGA_ADHIKA_MASA, YUGA_KSHAYA_TITHI, KALPA_MAHAYUGAS } = require('./spanda-lattice.js');
+  YUGA_ADHIKA_MASA, YUGA_KSHAYA_TITHI, KALPA_MAHAYUGAS, SAVANA_DAY_SPANDAS, turnSpandasOfDays, daysOfTurnSpandas } = require('./spanda-lattice.js');
 const G = require('./purnanka-graha-engine.js');
 
 const B = G.BHAGANAS;
@@ -46,23 +46,25 @@ const smooth235 = (n) => Object.keys(factor(n)).every((p) => ['2', '3', '5'].inc
 
 // ── 1. Frame ────────────────────────────────────────────────────────────────
 const CIRCLE_ARCMIN = 21600n;
-// The closed system's lattice is the engine's: N = 2⁷·3⁸·5⁹ = 75·30⁷ = 1,640,250,000,000 spandas in a sāvana day and in a turn of
-// the circle (the owner's final N, 2026-10-28), so one arcminute of arc is one prāṇa of time (75,937,500 spandas) and 1″ is
-// 1,265,625. (Until 2026-10-28 this tier counted 30⁷ = 21,870,000,000 and the engine 2⁷·3⁸·5⁸, a fifth of the final N.)
+// The closed system's lattice is the engine's: N = 30⁸ = 2⁸·3⁸·5⁸ = 656,100,000,000 spandas in a turn of the star-wheel — the
+// nākṣatra ahorātra of SS 1.11–12 — and in the circle (owner D1/D1a, 2026-10-29), so one arcminute of arc is one prāṇa of time
+// (30,375,000 spandas) and 1″ is 506,250. Time is the turn (D1c): a civil (sāvana) day is N·R/S spandas, an exact rational that
+// is never whole (R/S = 1,582,237,828/1,577,917,828). (2026-10-28 → 29 the engine counted 2⁷·3⁸·5⁹ per civil day; until
+// 2026-10-28 this tier counted 30⁷ and the engine 2⁷·3⁸·5⁸.)
 const N_DAY = N_SPANDAS;
 // the 16-rung ladder (owner, 2026-10-27, Bhāgavata 3.11.5–8): 2 paramāṇu = 1 aṇu, 3 aṇu = 1 trasareṇu, 3 trasareṇu = 1 truṭi, then
 // 100 truṭi = vedha, 3 vedha = lava, 3 lava = nimeṣa, 3 nimeṣa = kṣaṇa, 5 kṣaṇa = kāṣṭhā, 15 kāṣṭhā = laghu, 15 laghu = ghaṭikā.
-// On the final N the truṭi is 9,000 spandas, the trasareṇu 3,000, the aṇu 1,000 and the paramāṇu 500: every rung is a whole number
-// of spandas and a whole number of units a day (only the tatpara of arc, 1/60″, is not: 84,375/4). spandasQ is exact on every rung;
-// spandas is the whole number. (On 30⁷ the paramāṇu was 20/3 and the aṇu 40/3; until 2026-10-27 the paramāṇu was 5 spandas, 8 to
-// the trasareṇu — not the Bhāgavata's 6.)
+// The rungs are of the TURN (D1a; the paramāṇu read on the turn is स्वामी-परम्परा, O4). On 30⁸ the truṭi is 3,600 spandas, the
+// trasareṇu 1,200, the aṇu 400 and the paramāṇu 200: every rung is a whole number of spandas and a whole number of units a turn
+// (only the tatpara of arc, 1/60″, is not: 16,875/2). spandasQ is exact on every rung; spandas is the whole number. (On 2⁷·3⁸·5⁹
+// the paramāṇu was 500; on 30⁷ it was 20/3 and the aṇu 40/3; until 2026-10-27 the paramāṇu was 5 spandas, 8 to the trasareṇu.)
 const LADDER = (() => {
-  const truti = N_DAY / 182250000n;                                // 9,000 spandas (the truṭi: 3 trasareṇu)
+  const truti = N_DAY / 182250000n;                                // 3,600 spandas (the truṭi: 3 trasareṇu; 182,250,000 truṭi a turn)
   const rows = [['Spanda', Q(1n), '—'], ['Paramāṇu', Q(truti, 18n), '⅙ trasareṇu'], ['Aṇu', Q(truti, 9n), '2 paramāṇu'], ['Trasareṇu', Q(truti, 3n), '3 aṇu'],
     ['Truṭi', Q(truti), '3 trasareṇu'], ['Vedha', Q(truti * 100n), '100 truṭi'], ['Lava', Q(truti * 300n), '3 vedha'], ['Nimeṣa', Q(truti * 900n), '3 lava'],
     ['Kṣaṇa', Q(truti * 2700n), '3 nimeṣa'], ['Kāṣṭhā', Q(truti * 13500n), '5 kṣaṇa'], ['Laghu', Q(truti * 202500n), '15 kāṣṭhā'], ['Ghaṭikā', Q(truti * 3037500n), '15 laghu']];
   const gh = rows[11][1];
-  rows.push(['Muhūrta', gh.mul(Q(2n)), '2 ghaṭikā'], ['Horā', gh.mul(Q(5n, 2n)), '2½ ghaṭikā'], ['Prahāra', gh.mul(Q(15n, 2n)), '7½ ghaṭikā'], ['Sāvana day', gh.mul(Q(60n)), '60 ghaṭikā']);
+  rows.push(['Muhūrta', gh.mul(Q(2n)), '2 ghaṭikā'], ['Horā', gh.mul(Q(5n, 2n)), '2½ ghaṭikā'], ['Prahāra', gh.mul(Q(15n, 2n)), '7½ ghaṭikā'], ['Nākṣatra ahorātra', gh.mul(Q(60n)), '60 ghaṭikā (one turn, SS 1.12)']);
   return Object.freeze(rows.map(([name, q, from], i) => {
     const perDay = Q(N_DAY).div(q), whole = q.eq(Q(q.floor()));
     if (!perDay.eq(Q(perDay.floor()))) throw new Error(`ladder: ${name} is not a whole number a day`);
@@ -73,8 +75,9 @@ const rungOf = (name) => LADDER.find((r) => r.name === name);
 const PALA = rungOf('Ghaṭikā').spandas / 60n, VIPALA = PALA / 60n;
 const FRAME = Object.freeze({
   circle: CIRCLE_ARCMIN,          // 2⁵·3³·5²
-  daySpandas: N_DAY,              // 2⁷·3⁸·5⁹ = 75·30⁷
+  daySpandas: N_DAY,              // 30⁸ = 2⁸·3⁸·5⁸: the turn (nākṣatra ahorātra)
   engineDaySpandas: N_SPANDAS,    // the same N
+  savanaDaySpandas: SAVANA_DAY_SPANDAS,   // the civil day on the turn clock: N·R/S (exact rational, D1c)
   yugaYears: YUGA_SOLAR_YEARS,    // 2⁸·3³·5⁴
   yugaCivilDays: YUGA_CIVIL_DAYS,
   yugaStarTurns: YUGA_STAR_TURNS,
@@ -258,7 +261,8 @@ function sthiti(daysQ) {
 // ── 9. The bandha tier: the closed system completed from the owner's own gravity ─────────────────────────────────────
 // bandha-patra.json (scripts/bandha/build-bandha-patra.js, from his series fitted to his EIH-1PN N-body) gives
 //   2  Motion   every fundamental angle as a whole number of revolutions per kalpa R and a whole-spanda epoch E at the Kali start:
-//               A(τ) = E + R·τ·N/KD spandas, exact (rounding R to the kalpa costs ≤ 0.015″ a century)
+//               A(τ) = E + R·τₛ/(K·R⊕) spandas, τₛ = τ in spandas of the turn (D1c: τ·N·R⊕/S) — time is angle; the same
+//               rational as E + R·τ·N/KD, exact (rounding R to the kalpa costs ≤ 0.015″ a century)
 //   3  Locks    every term's argument is a lock Σ mⱼ·Aⱼ (whole numbers mⱼ) — an exact whole number of spandas
 //   4  Pulse    each term an amplitude × jyā/koṭijyā of its lock (Mādhava's series, the argument reduced exactly on the lattice);
 //               the bodies' places composed as vectors: geocentric = the graha's heliocentric vector − the Earth's (the śīghra
@@ -267,7 +271,7 @@ function sthiti(daysQ) {
 // τ is uniform time (TT days from Laṅkā midnight at the Kali start): the civil ahargaṇa + the kāla-bīja (bija-patra.json).
 // Every place is a whole number of spandas, read from its vector by bisection on the lattice (argS). No library trigonometry.
 const fs = require('fs'), path = require('path');
-const SP_ARCMIN = N_SPANDAS / CIRCLE_ARCMIN;                      // 75,937,500 spandas = 1′ = 1 prāṇa
+const SP_ARCMIN = N_SPANDAS / CIRCLE_ARCMIN;                      // 30,375,000 spandas = 1′ = 1 prāṇa (of the turn)
 const RM = Q(12375888n, 3600n);                                   // Mādhava's R, arcmin
 const snap = (aQ) => { const a = Rational.from(aQ).mod(Q(CIRCLE_ARCMIN)); return a.mul(Q(SP_ARCMIN)).round(); }; // → spandas (BigInt)
 const arcOf = (k) => Q(k, SP_ARCMIN);                             // spandas → arcmin
@@ -309,6 +313,8 @@ let BP = null;
 function patra() {
   if (BP) return BP;
   BP = JSON.parse(fs.readFileSync(path.join(__dirname, 'bandha-patra.json'), 'utf8'));
+  // the record is made on one lattice (its epochs E and frame offset are whole spandas of it): refuse any other (D1b)
+  if (!BP.lattice || BigInt(BP.lattice.spandasPerTurn) !== N_SPANDAS) { const got = BP.lattice && BP.lattice.spandasPerTurn; BP = null; throw new Error(`bandha: bandha-patra.json is on a lattice of ${got} spandas a turn, the engine's is ${N_SPANDAS} — re-derive it (scripts/bandha/build-bandha-patra.js)`); }
   BP._keys = Object.keys(BP.angles);
   for (const a of Object.values(BP.angles)) { a._R = BigInt(a.R); a._E = BigInt(a.E); }
   BP._tau0 = Q(BigInt(BP.lattice.tauJ2000.n), BigInt(BP.lattice.tauJ2000.d)); BP._tau0f = BP._tau0.toNumber();
@@ -325,14 +331,15 @@ function patra() {
   BP._maxLockOrder = maxM;
   return BP;
 }
-const KD_B = KALPA_MAHAYUGAS * YUGA_CIVIL_DAYS;
+const KR_B = KALPA_MAHAYUGAS * YUGA_STAR_TURNS;                     // turns of the wheel in a kalpa
 const roundDivB = (a, b) => { const q = a / b, r = a % b; return 2n * (r < 0n ? -r : r) >= b ? q + (a < 0n ? -1n : 1n) : q; };
-/** the lattice angles at τ: lin (E + R·τ·N/KD, exact) and A (lin + the angle's slow parts, to the spanda). */
+/** the lattice angles at τ (uniform days): lin (E + R·τₛ/(K·R⊕), τₛ the spandas of the turn — exact) and A (lin + the angle's
+ *  slow parts, to the spanda). */
 const ANG_CACHE = new Map();
 function anglesAt(tau) {
   const key = tau.n + '/' + tau.d; if (ANG_CACHE.has(key)) return ANG_CACHE.get(key);
-  const P = patra(), tf = tau.toNumber() - P._tau0f, lin = {}, A = {};
-  for (const k of P._keys) { const a = P.angles[k]; lin[k] = Number(modB(a._E + roundDivB(a._R * tau.n * N_SPANDAS, KD_B * tau.d), N_SPANDAS)); }
+  const P = patra(), tf = tau.toNumber() - P._tau0f, lin = {}, A = {}, ts = turnSpandasOfDays(tau);
+  for (const k of P._keys) { const a = P.angles[k]; lin[k] = Number(modB(a._E + roundDivB(a._R * ts.n, KR_B * ts.d), N_SPANDAS)); }
   for (const k of P._keys) {
     const a = P.angles[k]; let d = 0;
     if (a.secular) { const S = a.secular, x = (tf - S.tc) / S.ts; let T0 = 1, T1 = x; d = S.coef[0] + (S.coef[1] || 0) * x; for (let q = 2; q < S.coef.length; q++) { const T2 = 2 * x * T1 - T0; d += S.coef[q] * T2; T0 = T1; T1 = T2; } }
@@ -442,13 +449,15 @@ const LOCKS_P = {
 };
 const sunMoon = (t) => [bandhaGraha('sun', t).spandas, bandhaGraha('moon', t).spandas];
 const limbIndex = (lk, t) => { const [s, m] = sunMoon(t); return (modB(lk.f(s, m), N_SPANDAS) * lk.ring) / N_SPANDAS; };
-/** the instant (civil Kali days, on the spanda lattice of time) at which a limb leaves its present index. */
+/** the instant (civil Kali days, on the time lattice: whole spandas of the turn after t, D1c) at which a limb leaves its present index. */
 function limbEnd(name, tQ, spanDays = 2n) {
   const lk = LOCKS_P[name], t0 = Rational.from(tQ), i0 = limbIndex(lk, t0);
-  let lo = 0n, hi = spanDays * N_SPANDAS;
-  while (hi - lo > 1n) { const mid = (lo + hi) / 2n; if (limbIndex(lk, t0.add(Q(mid, N_SPANDAS))) === i0) lo = mid; else hi = mid; }
-  return t0.add(Q(hi, N_SPANDAS));
+  let lo = 0n, hi = turnSpandasOfDays(spanDays).ceil();
+  while (hi - lo > 1n) { const mid = (lo + hi) / 2n; if (limbIndex(lk, t0.add(daysOfTurnSpandas(mid))) === i0) lo = mid; else hi = mid; }
+  return t0.add(daysOfTurnSpandas(hi));
 }
+/** a float civil day count → the nearest whole spanda of the turn, as civil days (the time lattice, D1c) */
+const onTimeLattice = (x) => daysOfTurnSpandas(turnSpandasOfDays(x).round());
 const UJJAYINI = Object.freeze({ lat: Q(231765n, 10000n), lon: Q(757885n, 10000n) });
 let UB_ = null;
 /** the sunrise of the civil day that contains t at a place, on the time lattice. */
@@ -456,7 +465,7 @@ function sunrise(tQ, place = UJJAYINI) {
   if (!UB_) UB_ = require('./udaya-bija.js');
   const t = Rational.from(tQ), lat = place.lat.toNumber(), lon = place.lon.toNumber(), desh = (lon - 75.7885) / 360;
   const sunAt = (x) => ({ lam: toDeg(bandhaGraha('sun', Q(BigInt(Math.round(x * 1e9)), 10n ** 9n)).spandas), beta: 0 });
-  const rise = (d) => { const r = UB_.sunRiseSet(d - desh, lat, lon, sunAt, 'text').rise; return Q(BigInt(Math.round(r * NN)), N_SPANDAS); };
+  const rise = (d) => { const r = UB_.sunRiseSet(d - desh, lat, lon, sunAt, 'text').rise; return onTimeLattice(r); };
   let day = Math.floor(t.toNumber() + desh), r = rise(day);
   if (t.lt(r)) { day -= 1; r = rise(day); }
   return { civilDay: BigInt(day), rise: r, nextRise: rise(day + 1) };
@@ -511,8 +520,8 @@ const KALPA_YEARS = KALPA_MAHAYUGAS * YUGA_SOLAR_YEARS;
 const LOKA_UNITS = Object.freeze([
   ['kalpa', Q(KALPA_YEARS)], ['mahāyuga', Q(YUGA_SOLAR_YEARS)], ['kaliyuga', Q(YUGA_SOLAR_YEARS, 10n)], ['century', Q(100n)], ['year', Q(1n)],
   ['month', Q(YUGA_SOLAR_YEARS, YUGA_LUNAR_MONTHS)], ['day', Q(YUGA_SOLAR_YEARS, YUGA_CIVIL_DAYS)],
-  // below the day, the ladder's rungs (N spandas a day), from the prahāra down to the spanda
-  ...LADDER.slice(0, -1).reverse().map((r) => [r.name.toLowerCase(), Q(YUGA_SOLAR_YEARS, YUGA_CIVIL_DAYS).mul(r.spandasQ.div(Q(N_DAY)))]),
+  // below the day, the ladder's rungs (N spandas a TURN — the nākṣatra ahorātra, SS 1.11–12, D1a), from the prahāra down to the spanda
+  ...LADDER.slice(0, -1).reverse().map((r) => [r.name.toLowerCase(), Q(YUGA_SOLAR_YEARS, YUGA_STAR_TURNS).mul(r.spandasQ.div(Q(N_DAY)))]),
 ]);
 /** the level of a lock of rate R (revolutions per kalpa): the largest unit its period P = kalpa/|R| reaches; R = 0 → 'axis'. */
 function lokaOf(R) {
@@ -685,9 +694,9 @@ const LIMB30 = { tithi: [30n, (s, m) => m - s], karana: [60n, (s, m) => m - s], 
 const sunMoon30 = (t) => [lokaGraha('sun', t).spandas, lokaGraha('moon', t).spandas];
 const limb30 = (name, t) => { const [ring, f] = LIMB30[name], [s, m] = sunMoon30(t); return modB(f(s, m), N_DAY) * ring / N_DAY; };
 function limbEnd30(name, tQ, spanDays = 2n) {
-  const t0 = Rational.from(tQ), i0 = limb30(name, t0); let lo = 0n, hi = spanDays * N_DAY;
-  while (hi - lo > 1n) { const m = (lo + hi) / 2n; if (limb30(name, t0.add(Q(m, N_DAY))) === i0) lo = m; else hi = m; }
-  return t0.add(Q(hi, N_DAY));
+  const t0 = Rational.from(tQ), i0 = limb30(name, t0); let lo = 0n, hi = turnSpandasOfDays(spanDays).ceil();
+  while (hi - lo > 1n) { const m = (lo + hi) / 2n; if (limb30(name, t0.add(daysOfTurnSpandas(m))) === i0) lo = m; else hi = m; }
+  return t0.add(daysOfTurnSpandas(hi));
 }
 function ayanamsha30(tQ) {                                           // signed: the arm of the ayana wheel × 3/10
   const k = lokaTurn('ayana', tQ).spandas;
@@ -696,11 +705,11 @@ function ayanamsha30(tQ) {                                           // signed: 
 }
 let PT_ = null;
 /** the sunrise of the civil day that contains t: the text's own rule (2.60-2.63, 3.42 — shastra-patha/panchanga.js on the 24
- *  jyās, whose Sun is this tier's to the spanda), on the time lattice N. */
+ *  jyās, whose Sun is this tier's to the spanda), on the time lattice (whole spandas of the turn, D1c). */
 function sunrise30(tQ, place = UJJAYINI) {
   if (!PT_) PT_ = require('./shastra-patha/panchanga.js');
   const t = Rational.from(tQ), site = { latitude: place.lat.toNumber(), deshantara: place.lon.sub(UJJAYINI.lon).toNumber() }, dd = place.lon.sub(UJJAYINI.lon).div(Q(360n));
-  const rise = (day) => { const r = PT_.sunrise(Number(day), site); return r === null ? null : Q(BigInt(Math.round(r * Number(N_DAY))), N_DAY); };
+  const rise = (day) => { const r = PT_.sunrise(Number(day), site); return r === null ? null : onTimeLattice(r); };
   let day = t.add(dd).floor(), r = rise(day); if (r && t.lt(r)) { day -= 1n; r = rise(day); }
   return { civilDay: day, rise: r, nextRise: rise(day + 1n) };
 }
@@ -726,22 +735,24 @@ function verify() {
 
   // 1 Frame
   chk('1.circle', fstr(CIRCLE_ARCMIN) === '2^5·3^3·5^2', `21600 = ${fstr(CIRCLE_ARCMIN)}`);
-  chk('1.day', fstr(N_DAY) === '2^7·3^8·5^9' && N_DAY === 1640250000000n && N_DAY === 75n * 30n ** 7n && N_SPANDAS === N_DAY, `N = ${N_DAY} = ${fstr(N_DAY)} = 75·30⁷, the owner's final N; the engine's lattice is the same N`);
+  chk('1.day', fstr(N_DAY) === '2^8·3^8·5^8' && N_DAY === 656100000000n && N_DAY === 30n ** 8n && N_SPANDAS === N_DAY, `N = ${N_DAY} = ${fstr(N_DAY)} = 30⁸ a turn (owner D1/D1a); the engine's lattice is the same N`);
+  chk('1.civil-day', SAVANA_DAY_SPANDAS.eq(Q(N_DAY * YUGA_STAR_TURNS, YUGA_CIVIL_DAYS)) && SAVANA_DAY_SPANDAS.d === 394479457n && fstr(SAVANA_DAY_SPANDAS.d) === '394479457' && !SAVANA_DAY_SPANDAS.eq(Q(SAVANA_DAY_SPANDAS.floor())),
+    `the civil day on the turn clock (D1c) = N·R/S = ${SAVANA_DAY_SPANDAS} spandas: not whole, its denominator 394,479,457 prime`);
   chk('1.yuga', fstr(YUGA_SOLAR_YEARS) === '2^8·3^3·5^4', `4320000 = ${fstr(YUGA_SOLAR_YEARS)}`);
   chk('1.lattice', N_DAY % CIRCLE_ARCMIN === 0n && N_DAY % 108n === 0n && N_DAY % 27n === 0n && N_DAY % 28n !== 0n,
     `day/21600 = ${N_DAY / CIRCLE_ARCMIN}; 108, 27 divide the day, 28 does not (28 = 2²·7)`);
   const R_ = rungOf, bh = R_('Trasareṇu').spandasQ;
   chk('1.ladder', LADDER.length === 16 && LADDER.every((r) => r.spandasQ.mul(Q(r.perDay)).eq(Q(N_DAY))) && bh.eq(R_('Aṇu').spandasQ.mul(Q(3n))) && R_('Aṇu').spandasQ.eq(R_('Paramāṇu').spandasQ.mul(Q(2n)))
-      && LADDER.every((r) => r.spandas !== null) && R_('Paramāṇu').spandas === 500n && R_('Truṭi').spandas === 9000n && R_('Ghaṭikā').spandas === 27337500000n
+      && LADDER.every((r) => r.spandas !== null) && R_('Paramāṇu').spandas === 200n && R_('Truṭi').spandas === 3600n && R_('Ghaṭikā').spandas === 10935000000n
       && R_('Paramāṇu').perDay === 3280500000n && R_('Aṇu').perDay === 1640250000n,
     '16 rungs (Bhāgavata 3.11.5: 2 paramāṇu = aṇu, 3 aṇu = trasareṇu), every one whole, spandas × units a day = N on every one: ' + LADDER.map((r) => `${r.name} ${r.spandasQ} × ${r.perDay}`).join('; '));
-  chk('1.ladder-factors', fstr(R_('Horā').spandas) === '2^4·3^7·5^9' && fstr(R_('Prahāra').spandas) === '2^4·3^8·5^9' && fstr(N_DAY / 1296000n) === '3^4·5^6',
+  chk('1.ladder-factors', fstr(R_('Horā').spandas) === '2^5·3^7·5^8' && fstr(R_('Prahāra').spandas) === '2^5·3^8·5^8' && fstr(N_DAY / 1296000n) === '2·3^4·5^5',
     `horā ${R_('Horā').spandas} = ${fstr(R_('Horā').spandas)}; prahāra ${R_('Prahāra').spandas} = ${fstr(R_('Prahāra').spandas)}; arcsecond ${N_DAY / 1296000n} = ${fstr(N_DAY / 1296000n)}`);
-  chk('1.powers', R_('Laghu').spandas === 75n * 30n ** 5n && R_('Muhūrta').spandas === 75n * 30n ** 6n && R_('Sāvana day').spandas === 75n * 30n ** 7n, 'laghu = 75·30⁵, muhūrta = 75·30⁶, day = 75·30⁷');
+  chk('1.powers', R_('Laghu').spandas === 30n ** 6n && R_('Muhūrta').spandas === 30n ** 7n && R_('Nākṣatra ahorātra').spandas === 30n ** 8n, 'laghu = 30⁶, muhūrta = 30⁷, the turn = 30⁸');
   chk('1.space-time', N_DAY / CIRCLE_ARCMIN === PALA / 6n && N_DAY / 30n === R_('Muhūrta').spandas && N_DAY / 60n === R_('Ghaṭikā').spandas && N_DAY / 12n === 5n * R_('Ghaṭikā').spandas
     && N_DAY / 360n === 10n * PALA && Q(N_DAY / 27n, PALA).eq(Q(400n, 3n)) && Q(N_DAY / 108n, PALA).eq(Q(100n, 3n)),
-    `circle = day: 1′ = 1 prāṇa = ${N_DAY / CIRCLE_ARCMIN}; a tithi (1/30 turn) = a muhūrta = 75·30⁶; a karaṇa (1/60) = a ghaṭikā; a rāśi = 5 ghaṭikā; 1° = 10 pala; a nakṣatra = 133⅓ pala; a navāṁśa = 33⅓ pala`);
-  chk('1.tatpara', N_DAY % 77760000n !== 0n && Q(N_DAY, 77760000n).eq(Q(84375n, 4n)), `1/60″ = N/77,760,000 = ${Q(N_DAY, 77760000n).toNumber()} spandas: not whole (77,760,000 = ${fstr(77760000n)}; N carries 2⁷)`);
+    `circle = turn: 1′ = 1 prāṇa = ${N_DAY / CIRCLE_ARCMIN}; a tithi (1/30 turn) = a muhūrta = 30⁷; a karaṇa (1/60) = a ghaṭikā; a rāśi = 5 ghaṭikā; 1° = 10 pala; a nakṣatra = 133⅓ pala; a navāṁśa = 33⅓ pala`);
+  chk('1.tatpara', N_DAY % 77760000n !== 0n && Q(N_DAY, 77760000n).eq(Q(16875n, 2n)), `1/60″ = N/77,760,000 = ${Q(N_DAY, 77760000n).toNumber()} spandas: not whole (77,760,000 = ${fstr(77760000n)}; N carries 2⁸) — an exact rational (O7)`);
   const rates = NAVA.slice(0, 9).map((b) => [b.name, absB(b.rate)]);
   chk('1.smooth', true, 'the wheel counts in 2·3·5 only: ' + rates.map(([n, r]) => `${n} ${smooth235(r) ? 'yes' : 'no (' + fstr(r) + ')'}`).join('; '));
 

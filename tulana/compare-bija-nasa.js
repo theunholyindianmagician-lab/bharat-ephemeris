@@ -39,9 +39,9 @@ if (mode !== 'served') {
   console.log(`Citrā's star in the frame: 180° ${out.direct.citraMinus180Arcsec.mean.toFixed(2)}″ (${out.direct.citraMinus180Arcsec.min.toFixed(2)} … ${out.direct.citraMinus180Arcsec.max.toFixed(2)}″)\n`);
 }
 if (mode !== 'direct') {
-  const O = require(SSP + 'omni-cosmic-orchestrator.js'), NS = Number(require(SSP + 'spanda-lattice.js').N_SPANDAS), rows = [];
+  const O = require(SSP + 'omni-cosmic-orchestrator.js'), SL = require(SSP + 'spanda-lattice.js'), rows = [];
   for (let jd = F.SPAN_TT[0] + 0.79; jd < F.SPAN_TT[1] - 2; jd += 61.3) {
-    const ut = ST.utOfTT(jd), t = ut - 588465.5 + F.LANKA, day = Math.floor(t), sp = Math.round((t - day) * NS);
+    const ut = ST.utOfTT(jd), t = ut - 588465.5 + F.LANKA, day = Math.floor(t), sp = SL.turnSpandasOfDays(t - day).round();   // spandas of the turn since the civil day's start (D1c)
     const r = O.evaluateOmniCosmicSystem({ ahargana: day, subDaySpanda: sp }), d = {};
     for (const k of K) { const p = r.planets[NAME[k]], na = F.nasa(ENGINE[k], jd); d[k] = { lon: wrap(Number(p.spashta.n) / Number(p.spashta.d) / 60 - na.lon) * 3600, lat: k === 'surya' ? null : (p.vikshepaArcmin / 60 - na.lat) * 3600 }; }
     rows.push({ jd, clock: BM.kalaBija(t, P.kala) - (jd - ut) * 86400, d });

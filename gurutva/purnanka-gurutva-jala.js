@@ -3,7 +3,8 @@
  * purnanka-gurutva-jala.js — our own N-body on the Sūrya-Siddhānta's integer lattice (owner, 2026-10-27).
  *
  * THE LATTICE
- *   time    the spanda, N = 2⁷·3⁸·5⁹ to the civil day (purnanka-bandha-tantra.js N_DAY); the step is one ghaṭī, N/60 spandas
+ *   time    the spanda of the turn, N = 30⁸ (purnanka-bandha-tantra.js N_DAY; D1/D1a/D1c); the step is one civil ghaṭī, 1/60 of a
+ *           civil day = N·R/(60·S) spandas (an exact rational: the civil day is not whole on the turn clock)
  *   length  30¹⁴ units to Earth's orbit (a⊕ = 1, as the text's śīghra epicycles measure every orbit against it)
  *   state   every position an exact integer; the step x(k+1) = x(k) + d(k+1), d(k+1) = d(k) + F(x(k)) with d and F integers —
  *           the Störmer–Verlet step on the lattice: exactly reversible (run it backward and every integer returns), and the same
@@ -23,10 +24,11 @@
  */
 const T = require('./purnanka-bandha-tantra.js');
 
-const N_DAY = T.N_DAY;                                   // spandas a civil day
-const STEP_SPANDAS = N_DAY / 60n;                      // one ghaṭī
+const { SAVANA_DAY_SPANDAS, Q } = require('./spanda-lattice.js');
+const N_DAY = T.N_DAY;                                   // spandas a turn (30⁸: D1/D1a)
+const STEP_SPANDAS = SAVANA_DAY_SPANDAS.div(Q(60n));   // one civil ghaṭī in spandas of the turn: N·R/(60·S), exact (D1c)
 const LEN = 30n ** 14n, LENf = Number(LEN);          // lattice units to a⊕
-const H_DAY = Number(STEP_SPANDAS) / Number(N_DAY);    // the step in civil days (1/60)
+const H_DAY = 1 / 60;                                  // the step in civil days (1/60)
 const BODIES = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn'];
 
 /** the bīja elements from the locks, and the lattice's GM☉ and radii. */
@@ -66,7 +68,7 @@ function keplerPos(el, GM, t) {
  * The seed is heliocentric Kepler at t = 0 and t = −h, moved to the barycentre (Σ μx = 0 with the Sun's μ = 1).
  */
 function system(masses = {}, { perDay = 60n, nScale = {}, moon = false } = {}) {
-  if (N_DAY % BigInt(perDay) !== 0n) throw new RangeError('the step must be a whole number of spandas');
+  if (!(BigInt(perDay) > 0n)) throw new RangeError('the step is a whole number of steps a civil day');
   const NAMES = moon ? [...BODIES, 'moon'] : BODIES;
   const h = 1 / Number(perDay), el = elements(h, masses, nScale, moon), GM = el.GMsun, n = NAMES.length;
   const mu = NAMES.map((k) => (k === 'sun' ? 1 : masses[k] || 0)), gm = mu.map((m) => m * GM);

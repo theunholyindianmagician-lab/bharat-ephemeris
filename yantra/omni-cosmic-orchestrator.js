@@ -13,7 +13,10 @@
  *     are served under their own keys and never feed a śāstra number.
  */
 
-const { Rational, Q, N_SPANDAS, SPANDAS_PER_ARCMIN } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS, SPANDAS_PER_ARCMIN, turnSpandasOfDays, daysOfTurnSpandas } = require('./spanda-lattice');
+// the default instant: 1637/3600 of civil day 1,872,865 (10:54:48 after Laṅkā midnight), as the nearest spanda of the turn (D1c):
+// 1637/3600 × N·R/S = 299,160,049,719.94 → 299,160,049,720 (7.8 ns later than the exact civil instant)
+const OMNI_DEFAULT = Object.freeze({ ahargana: 1872865, subDaySpanda: turnSpandasOfDays(Q(1637n, 3600n)).round() });
 const { computeParamparikAhargana } = require('./paramparik-ganita');
 const { computeAllSpashtaGrahasSS, computeAllSpashtaGrahasBija, computeAllSpashtaGrahasPatha } = require('./purnanka-graha-engine');
 const { YUGA_CIVIL_DAYS, YUGA_SOLAR_YEARS } = require('./spanda-lattice');
@@ -172,15 +175,15 @@ function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
  *
  * @param {Object} params
  * @param {number} params.ahargana - Days from Kali epoch (e.g. 1872865)
- * @param {number|BigInt} params.subDaySpanda - Intra-day tick [0, 1640250000000)
+ * @param {number|BigInt} params.subDaySpanda - Intra-day tick: spandas of the turn since the civil day's start, [0, ⌈N·R/S⌉) (D1c)
  * @param {Object} [params.natalChart] - Optional natal reference for transits and daśās
  */
 function evaluateOmniCosmicSystem(params = {}) {
-  const ahargana = params.ahargana !== undefined ? params.ahargana : 1872865;
-  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : N_SPANDAS * 1637n / 3600n;   // default: 1637/3600 of the day (10:54:48 after Laṅkā midnight)
+  const ahargana = params.ahargana !== undefined ? params.ahargana : OMNI_DEFAULT.ahargana;
+  const subDaySpanda = params.subDaySpanda !== undefined ? BigInt(params.subDaySpanda) : OMNI_DEFAULT.subDaySpanda;
 
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
-  const aharganaQ = Q(BigInt(ahargana), 1n).add(Q(subDaySpanda, N_SPANDAS));
+  const aharganaQ = Q(BigInt(ahargana), 1n).add(daysOfTurnSpandas(subDaySpanda));
   const tier = params.tier === 'patha' ? 'patha' : 'bija';
   const { planets, grahaYuddha, ownerEggOrbits } = computeTrueGrahas(aharganaQ, tier, { patha: params.patha });
 
@@ -449,4 +452,5 @@ function evaluateOmniCosmicSystem(params = {}) {
 
 module.exports = {
   evaluateOmniCosmicSystem,
+  OMNI_DEFAULT,
 };

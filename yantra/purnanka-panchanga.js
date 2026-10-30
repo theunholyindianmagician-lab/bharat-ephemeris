@@ -9,17 +9,22 @@
  * 4. Yoga (योग) — Solar-Lunar longitude sum (λ_Sun + λ_Moon) / 13°20'
  * 5. Karaṇa (करण) — Half-tithi phase (λ_Moon - λ_Sun) / 6°
  *
- * All transition boundaries are solved down to the individual Spanda (0.26 μs)
- * using pure integer bisection over the N = 1,640,250,000,000 lattice.
+ * All transition boundaries are solved down to the individual Spanda (0.13 μs)
+ * using pure integer bisection on the turn clock: spandas of the turn (N = 656,100,000,000 = 30⁸ a turn, D1/D1a/D1c)
+ * counted from the civil day's start (a civil day is N·R/S ≈ 657,896,260,837.988 of them).
  */
 
 const {
   Rational,
   Q,
-  N_SPANDAS,
   SPANDAS_PER_ARCMIN,
+  SAVANA_DAY_SPANDAS,
+  daysOfTurnSpandas,
   integerBisection,
 } = require('./spanda-lattice');
+// the intra-day tick is counted in spandas of the turn from the civil day's start (D1c): a civil day holds N·R/S of them
+// (≈ 657,896,260,837.988, not whole), so the day's last tick is ⌈N·R/S⌉ − 1
+const DAY_TICKS = SAVANA_DAY_SPANDAS.ceil();
 
 const {
   meanLongitudeArcmin,
@@ -143,7 +148,7 @@ const tierOf = (opts) => (opts && opts.tier === 'patha' ? 'patha' : 'bija');
 /**
  * Computes the complete 5 limbs of the Pañcāṅga for a given Ahargaṇa and Spanda offset.
  * @param {bigint|number} ahargana - Days from epoch (Kaliyuga start = 0)
- * @param {bigint|number} spandaOffset - Intra-day tick [0, N_SPANDAS)
+ * @param {bigint|number} spandaOffset - Intra-day tick in spandas of the turn since the civil day's start [0, ⌈N·R/S⌉)
  * @param {Object} [opts] - { tier: 'bandha' (the closed system: purnanka-bandha-tantra.js) | 'bija' (default: the bīja Sun and Moon; vāra from the place's sunrise, udayād udayaṃ vāraḥ)
  *                            | 'patha' (the text's Sun and Moon; vāra from the Laṅkā-midnight ahargaṇa), latitudeDeg, longitudeDeg
  *                            (default Ujjayinī), sunriseConvention ('text' | 'refracted') }
@@ -155,18 +160,18 @@ function computePurnankaPanchanga(ahargana, spandaOffset = 0n, opts = {}) {
     const BT = require('./purnanka-bandha-tantra');
     const place = { lat: opts.latitudeDeg !== undefined ? Q(BigInt(Math.round(opts.latitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lat,
       lon: opts.longitudeDeg !== undefined ? Q(BigInt(Math.round(opts.longitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lon };
-    return BT.lokaPanchanga(new Rational(ahargana, 1n).add(new Rational(spandaOffset, N_SPANDAS)), place);
+    return BT.lokaPanchanga(new Rational(ahargana, 1n).add(daysOfTurnSpandas(spandaOffset)), place);
   }
   if (opts.tier === 'bandha') {                     // the closed system (purnanka-bandha-tantra.js): locks on rings, ends by bisection
     const BT = require('./purnanka-bandha-tantra');
     const place = { lat: opts.latitudeDeg !== undefined ? Q(BigInt(Math.round(opts.latitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lat,
       lon: opts.longitudeDeg !== undefined ? Q(BigInt(Math.round(opts.longitudeDeg * 1e6)), 1000000n) : BT.UJJAYINI.lon };
-    return BT.bandhaPanchanga(new Rational(ahargana, 1n).add(new Rational(spandaOffset, N_SPANDAS)), place);
+    return BT.bandhaPanchanga(new Rational(ahargana, 1n).add(daysOfTurnSpandas(spandaOffset)), place);
   }
   const tier = tierOf(opts);
 
-  // Exact rational day: Ahargaṇa + spandaOffset / N_SPANDAS
-  const dayFrac = new Rational(spandaOffset, N_SPANDAS);
+  // Exact rational day: Ahargaṇa + spandaOffset·S/(N·R) (the tick is spandas of the turn)
+  const dayFrac = daysOfTurnSpandas(spandaOffset);
   const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
 
   // 1. Vāra (Civil day lord). Kaliyuga start (Ahargaṇa = 0) was Friday (Śukravāra = index 5)
@@ -268,7 +273,7 @@ function findTithiAntaSpanda(ahargana, targetTithiIndex1Based, opts = {}) {
 
   return integerBisection(
     (spanda) => {
-      const dayFrac = new Rational(spanda, N_SPANDAS);
+      const dayFrac = daysOfTurnSpandas(spanda);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
       const { lSun, lMoon } = sunMoonArcmin(aharganaQ, tier, opts);
       let diff = lMoon.sub(lSun);
@@ -277,7 +282,7 @@ function findTithiAntaSpanda(ahargana, targetTithiIndex1Based, opts = {}) {
     },
     targetArcmin,
     0n,
-    N_SPANDAS
+    DAY_TICKS
   );
 }
 
@@ -292,13 +297,13 @@ function findNakshatraAntaSpanda(ahargana, targetNakshatraIndex1Based, opts = {}
 
   return integerBisection(
     (spanda) => {
-      const dayFrac = new Rational(spanda, N_SPANDAS);
+      const dayFrac = daysOfTurnSpandas(spanda);
       const aharganaQ = new Rational(ahargana, 1n).add(dayFrac);
       return sunMoonArcmin(aharganaQ, tier, opts).lMoon;
     },
     targetArcmin,
     0n,
-    N_SPANDAS
+    DAY_TICKS
   );
 }
 

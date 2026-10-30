@@ -3,7 +3,7 @@
  * parashara-dasha-engine.js — Parāśara Viṃśottarī Micro-Daśās, Special Lagnas & Aṣṭakavarga
  *
  * Implements:
- * 1. Multi-Tier Viṃśottarī Daśā down to Spanda Resolution (0.26 μs):
+ * 1. Multi-Tier Viṃśottarī Daśā down to Spanda Resolution (0.13 μs of the turn):
  *    Mahādaśā -> Antardaśā -> Pratyantardaśā -> Sūkṣmadaśā -> Prāṇadaśā -> Dehadaśā
  * 2. Parāśara Special Lagnas (BPHS Chapter 5):
  *    - Bhāva Lagna (1 sign per 2 hours)
@@ -15,7 +15,7 @@
  * 4. Classical Sarvāṣṭakavarga 337-Bindu Matrix
  */
 
-const { Rational, Q, N_SPANDAS } = require('./spanda-lattice');
+const { Rational, Q, N_SPANDAS, turnSpandasOfDays } = require('./spanda-lattice');
 
 // ── 1. The Viṃśottarī Daśā Lords and Planetary Years (Total = 120 Years) ────
 const VIMSHOTTARI_LORDS = [
@@ -156,7 +156,7 @@ function computeMicroDashaAtInstant(moonArcminQ, elapsedCivilDaysQ) {
   const deha = getSubPeriod(prana.elapsedInSub, prana.spanDays, prana.lordIndex);
 
   const dehaDurationSec = deha.spanDays.toNumber() * 86400;
-  const dehaSpandas = BigInt(Math.round(deha.spanDays.toNumber() * Number(N_SPANDAS)));
+  const dehaSpandas = turnSpandasOfDays(Rational.from(deha.spanDays)).round();   // the dehadaśā in whole spandas of the turn (D1c)
 
   return {
     moonLongitudeArcmin: Rational.from(moonArcminQ).toNumber(),

@@ -45,10 +45,11 @@ const MICRO_TIME = Object.freeze({
   NAKSATRA_PRANA_SECONDS: Q(4n * YUGA_CIVIL_DAYS, YUGA_STAR_TURNS),
 
   // Spandas per unit
-  SPANDAS_PER_GURVAKSHARA: SPANDAS_PER_PRANA / 10n, // 7,593,750 spandas
-  SPANDAS_PER_PRANA,                               // 75,937,500 spandas
-  SPANDAS_PER_GHATI,                               // 27,337,500,000 spandas
-  SPANDAS_PER_DAY,                                 // 1,640,250,000,000 spandas
+  // (spandas of the TURN, 30⁸ to it: D1/D1a; the civil day is SAVANA_DAY_SPANDAS = N·R/S, not whole — spanda-lattice.js)
+  SPANDAS_PER_GURVAKSHARA: SPANDAS_PER_PRANA / 10n, // 3,037,500 spandas
+  SPANDAS_PER_PRANA,                               // 30,375,000 spandas
+  SPANDAS_PER_GHATI,                               // 10,935,000,000 spandas
+  SPANDAS_PER_DAY,                                 // 656,100,000,000 spandas (the nākṣatra ahorātra)
 });
 
 // ── 2. Divya & Pitṛ Kāla (Celestial Scales, SS 1.13–14, 14.14) ───────────────

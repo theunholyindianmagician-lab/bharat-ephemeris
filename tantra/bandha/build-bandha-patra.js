@@ -4,7 +4,8 @@
  * (BHARAT-SOVEREIGN-ENGINE data/drik-siddhanta-series.json, fitted to his EIH-1PN N-body).
  *   • every fundamental angle's rate → a whole number of revolutions per kalpa (1,577,917,828,000 days): R = round(n·KD/360)
  *   • its epoch → a whole number of spandas at the Kali start (Laṅkā midnight, τ = 0), chosen so that at J2000 the
- *     lattice angle is the series' a0 (to the spanda): E = round(a0·N/360 − R·τ₀·N/KD) mod N
+ *     lattice angle is the series' a0 (to the spanda): E = round(a0·N/360 − R·τ₀·N/KD) mod N (R·τ·N/KD = R·τₛ/(K·R⊕) with τₛ the
+ *     spandas of the turn, D1c: the same exact rational the engine's anglesAt uses)
  *   • the slow parts of the angles (secular, corr) and every lock-pulse term of the bodies, as the series has them
  *   • the frame: Citrā-pakṣa = series − 23.857092287629797° (the IAE realisation moved by the owner's p_A, which cancels:
  *     the series is sidereal of date, so the offset is one constant), on the lattice
