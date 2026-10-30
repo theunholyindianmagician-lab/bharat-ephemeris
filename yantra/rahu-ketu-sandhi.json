@@ -1,0 +1,89 @@
+{
+ "name": "राहु-केतु सन्धि — the two laws of the Moon's crossings of the Sun's path, measured on this engine's own Moon",
+ "measuredOn": {
+  "tier": "bīja (bija-samskara.js, candra-bandha)",
+  "span": "1850–2150, civil time",
+  "crossings": 8053,
+  "rahu": 4026,
+  "ketu": 4027
+ },
+ "meanRegressionHalfDraconicDeg": 0.7210150391263728,
+ "meanRegressionHalfDraconicText": 0.7209179303804081,
+ "observed": {
+  "nextMinusThisMinus180": {
+   "mean": -0.7208624427424513,
+   "min": -1.985947031454998,
+   "max": 0.066879389329074
+  },
+  "halfMonthDays": {
+   "min": 12.377549588680267,
+   "max": 14.663814813829958
+  }
+ },
+ "place": {
+  "note": "crossing − its mean pāta = Σ s·sin(arg) + c·cos(arg): E2 = 2(Sūrya − pāta), Ms the Sun's anomaly, Mm the Moon's, D = Candra − Sūrya",
+  "constant": -0.00030545087033168305,
+  "terms": [
+   {
+    "arg": "E2",
+    "s": 1.6274974105280702,
+    "c": 0.0004150824071420648,
+    "amplitude": 1.6274974634600752
+   },
+   {
+    "arg": "Ms",
+    "s": 0.15073022798038904,
+    "c": -0.00016199369660200585,
+    "amplitude": 0.15073031502978357
+   },
+   {
+    "arg": "Mm",
+    "s": -0.05848405278820972,
+    "c": 0.00001220711812971075,
+    "amplitude": 0.05848405406217864
+   },
+   {
+    "arg": "2Mm",
+    "s": -0.07635863231591371,
+    "c": 0.000005439827525731814,
+    "amplitude": 0.07635863250968174
+   },
+   {
+    "arg": "2D-Mm",
+    "s": -0.05095615464269842,
+    "c": 0.000010536154625924105,
+    "amplitude": 0.05095615573197364
+   },
+   {
+    "arg": "2D",
+    "s": 0.002554601842994689,
+    "c": -0.00007265969524724469,
+    "amplitude": 0.002555634951933723
+   }
+  ],
+  "rms": 0.06152741539035013,
+  "max": 0.15807771644351432
+ },
+ "time": {
+  "note": "a half draconic month (days) = T0 + sin·sin ω + cos·cos ω + sin2·sin 2ω + cos2·cos 2ω + e2s·sin E2 + e2c·cos E2, ω the Moon's apogee from the pāta the half starts at",
+  "T0": 13.60632325119718,
+  "sin": 0.9439133380775708,
+  "cos": 0.01833156844959537,
+  "sin2": 0.0006712117653952265,
+  "cos2": -0.0002521702009893259,
+  "e2s": -0.018000831530380356,
+  "e2c": 0.07840797747406912,
+  "amplitude": 0.94409132831658,
+  "rms": 0.12044879586237442,
+  "max": 0.2063190028424966
+ },
+ "pair": {
+  "note": "next crossing − this − 180° = sin2·sin²(Sūrya − pāta, midway) + constant + ws·sin ω + wc·cos ω",
+  "sin2": -1.5828774527496667,
+  "constant": 0.07274305392541545,
+  "ws": -0.1538667406500642,
+  "wc": -0.0030250145350120797,
+  "rms": 0.10461424786661863,
+  "max": 0.32336673861847376
+ }
+}

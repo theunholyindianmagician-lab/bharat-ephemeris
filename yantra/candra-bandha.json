@@ -1,0 +1,58 @@
+{
+ "name": "चन्द्र-बन्ध — the Sun–Moon means of the bīja record bound to whole counts of a para, at 1 January 2024 (witness)",
+ "technique": "the record's own mean rates (SS integers + bīja slots) at the epoch × the para's civil days (the text's, SS 1.37), rounded to whole revolutions; the place at the epoch (dhruva) and the slots' T² part (vṛddhi) in whole arc-spandas; exact, every number of the record taken as its written decimal. The engine derives the same itself (bija-samskara.js deriveBandha); this file witnesses it.",
+ "boundTo": {
+  "file": "bija-patra.json",
+  "paramsSha256": "4e4cd31bad7c3d9c0b5e545eb152591d1e53df67638c805cfe64f5784a572b17"
+ },
+ "epoch": {
+  "civilAhargana": 1871845,
+  "kalaSeconds": 69.184,
+  "kalaSpandas": "207813489686262000/394479457",
+  "kalaSlopeSecondsPerDay": 0,
+  "note": "Laṅkā (Ujjain) midnight beginning 1 January 2024; the kāla is flat here, so the civil day is the uniform day"
+ },
+ "N": "656100000000",
+ "paraMahayugas": 72000000,
+ "days": "113610083616000000",
+ "counts": {
+  "sun": "311042036509193",
+  "moon": "4158242084856815",
+  "moonApogee": "35145024034764",
+  "rahu": "-16723405033581",
+  "sunApogee": "2778426565"
+ },
+ "identities": {
+  "civilDays": "113610083616000000",
+  "starDays (1.34)": "113921125652509193",
+  "lunations": "3847200048347622",
+  "adhika (1.38)": "114695610237306",
+  "kshaya (1.39)": "1805917834428660",
+  "draconic": "4174965489890396",
+  "anomalistic": "4123097060822051",
+  "eclipseYears": "327765441542774",
+  "anomalisticYears": "311039258082628"
+ },
+ "dhruva": {
+  "sun": 466107005621,
+  "moon": 235222334963,
+  "moonApogee": 247193935119,
+  "rahu": 650084231739,
+  "sunApogee": 144258371404
+ },
+ "vrddhi": {
+  "sun": 556394,
+  "moon": -9180777,
+  "moonApogee": 0,
+  "rahu": 0,
+  "sunApogee": 0
+ },
+ "window": "inside 1850–2150 (|T| ≤ 1.5 centuries from the record's middle) these give the Sun–Moon means; outside, the record (slots + dīrgha) as before",
+ "law": "mean λ (turns) = dhruva/N + count·Δ/days + vṛddhi/N·(Δ/36525)², Δ = uniform days since the epoch (civil ahargaṇa + kāla/86400)",
+ "month": {
+  "synodic": "18935013936000000/641200008057937",
+  "decimal": "29.5305890487279692334062597930038415195602",
+  "skyAtEpoch": "29.5305890487279682186450450220805999505988",
+  "agreeDecimals": 14
+ }
+}

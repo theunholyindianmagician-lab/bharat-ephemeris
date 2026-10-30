@@ -1,0 +1,248 @@
+{
+ "name": "पाठ-बन्ध — the Sūrya-Siddhānta's own formulas with its numbers re-measured against the owner's sky and bound to a para",
+ "technique": "dṛk-siddhi (Parameśvara's way): the text's formulas unchanged (1.53, 2.38, 2.39, 2.43–2.45 asakṛt, 2.56–2.57, the 24-jyā table); its numbers — mean, ucca, pāta (place at the epoch and rate), both ends of every epicycle, the greatest latitudes — fitted on the owner's sky (civil time, every 8.7 d, 1850–2150); rates bound to whole revolutions in a para on the text's civil days, places at the epoch to whole arc-spandas. Built by scripts/bandha/build-patha-bandha.js.",
+ "epoch": {
+  "civilAhargana": 1871845,
+  "note": "Laṅkā (Ujjain) midnight beginning 1 January 2024; civil days, as the text counts"
+ },
+ "N": "656100000000",
+ "paraMahayugas": 72000000,
+ "days": "113610083616000000",
+ "sine": "table (SS 2.17–2.22)",
+ "asakrt": true,
+ "law": "place (turns) = dhruva/N + count·(t − epoch)/days, t the civil ahargaṇa",
+ "grahas": {
+  "surya": {
+   "mean": {
+    "count": "311042044491438",
+    "dhruva": 466108278128
+   },
+   "ucca": {
+    "count": "2792232541",
+    "dhruva": 144259054182
+   },
+   "manda": [
+    "12.043791434355",
+    "12.029867007476"
+   ],
+   "judged": {
+    "lonRms": 52.93,
+    "lonMax": 116.7,
+    "latRms": null,
+    "latMax": null
+   },
+   "fitted": {
+    "lonRms": 52.93,
+    "lonMax": 116.5,
+    "latRms": null,
+    "latMax": null
+   }
+  },
+  "candra": {
+   "mean": {
+    "count": "4158242232652051",
+    "dhruva": 235228182354
+   },
+   "ucca": {
+    "count": "35144999911799",
+    "dhruva": 247192814911
+   },
+   "node": {
+    "count": "-16723413246881",
+    "dhruva": 650081666652
+   },
+   "manda": [
+    "39.902383963367",
+    "39.396451718537"
+   ],
+   "latArcmin": "308.683578074566",
+   "judged": {
+    "lonRms": 3746.52,
+    "lonMax": 9219,
+    "latRms": 489.15,
+    "latMax": 1241.6
+   },
+   "fitted": {
+    "lonRms": 3746.51,
+    "lonMax": 9271.1,
+    "latRms": 489.25,
+    "latMax": 1234.8
+   }
+  },
+  "mangala": {
+   "mean": {
+    "count": "165376205637989",
+    "dhruva": 446247485223
+   },
+   "ucca": {
+    "count": "3838068255",
+    "dhruva": 233404056389
+   },
+   "node": {
+    "count": "-4883838844",
+    "dhruva": 46357882815
+   },
+   "manda": [
+    "75.974152852365",
+    "73.338861325957"
+   ],
+   "sighra": [
+    "236.719470770631",
+    "236.838479767136"
+   ],
+   "latArcmin": "110.483682303663",
+   "judged": {
+    "lonRms": 1678.16,
+    "lonMax": 5988.2,
+    "latRms": 861.02,
+    "latMax": 5401.3
+   },
+   "fitted": {
+    "lonRms": 1678.61,
+    "lonMax": 5937.8,
+    "latRms": 860.98,
+    "latMax": 5378.3
+   }
+  },
+  "budha": {
+   "mean": {
+    "count": "1291474891878268",
+    "dhruva": 180221641514
+   },
+   "ucca": {
+    "count": "1262474534",
+    "dhruva": 409308217956
+   },
+   "node": {
+    "count": "-1627840310",
+    "dhruva": 44209511437
+   },
+   "manda": [
+    "34.949447335417",
+    "34.161101642253"
+   ],
+   "sighra": [
+    "135.199884792473",
+    "136.662985473064"
+   ],
+   "latArcmin": "158.374867757289",
+   "judged": {
+    "lonRms": 5941.09,
+    "lonMax": 12144.3,
+    "latRms": 2047.93,
+    "latMax": 5179.9
+   },
+   "fitted": {
+    "lonRms": 5941.16,
+    "lonMax": 12151,
+    "latRms": 2047.95,
+    "latMax": 5205.9
+   }
+  },
+  "guru": {
+   "mean": {
+    "count": "26220491781032",
+    "dhruva": 34247415249
+   },
+   "ucca": {
+    "count": "1055075417",
+    "dhruva": 306188626110
+   },
+   "node": {
+    "count": "-3037785072",
+    "dhruva": 139485749483
+   },
+   "manda": [
+    "35.157676475225",
+    "34.918832108378"
+   ],
+   "sighra": [
+    "69.231381746093",
+    "69.222338867157"
+   ],
+   "latArcmin": "78.233578304965",
+   "judged": {
+    "lonRms": 325.86,
+    "lonMax": 966,
+    "latRms": 28.3,
+    "latMax": 110.3
+   },
+   "fitted": {
+    "lonRms": 325.85,
+    "lonMax": 967.7,
+    "latRms": 28.3,
+    "latMax": 110.4
+   }
+  },
+  "shukra": {
+   "mean": {
+    "count": "505606074145618",
+    "dhruva": 293883189613
+   },
+   "ucca": {
+    "count": "3700751944",
+    "dhruva": 128423766380
+   },
+   "node": {
+    "count": "-4283006677",
+    "dhruva": 96054887792
+   },
+   "manda": [
+    "9.836588572874",
+    "9.897901438162"
+   ],
+   "sighra": [
+    "260.235199000938",
+    "260.124684331791"
+   ],
+   "latArcmin": "146.826564696947",
+   "judged": {
+    "lonRms": 554.88,
+    "lonMax": 2284.5,
+    "latRms": 198.75,
+    "latMax": 663.9
+   },
+   "fitted": {
+    "lonRms": 554.92,
+    "lonMax": 2282,
+    "latRms": 198.77,
+    "latMax": 655.5
+   }
+  },
+  "shani": {
+   "mean": {
+    "count": "10563538710280",
+    "dhruva": 582350625223
+   },
+   "ucca": {
+    "count": "-3834074706",
+    "dhruva": 452578022432
+   },
+   "node": {
+    "count": "-4778381419",
+    "dhruva": 163396708443
+   },
+   "manda": [
+    "38.584606334192",
+    "38.186859515605"
+   ],
+   "sighra": [
+    "37.786753555850",
+    "37.755053145099"
+   ],
+   "latArcmin": "149.278787066445",
+   "judged": {
+    "lonRms": 366.57,
+    "lonMax": 991.6,
+    "latRms": 29.51,
+    "latMax": 85.7
+   },
+   "fitted": {
+    "lonRms": 366.59,
+    "lonMax": 991.2,
+    "latRms": 29.51,
+    "latMax": 85.6
+   }
+  }
+ }
+}

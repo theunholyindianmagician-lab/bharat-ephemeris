@@ -1,0 +1,6020 @@
+[
+ {
+  "ut": 2461340.7708333335,
+  "sun": {
+   "text": 189.0515037317166,
+   "textPlusBija": 188.81479814667887,
+   "nasa": 190.94144498896367,
+   "textMinusNasaArcmin": -113.39647543482441,
+   "textPlusBijaMinusNasaArcmin": -127.59881053708968
+  },
+  "moon": {
+   "text": 23.029825434776345,
+   "textPlusBija": 31.771270735274186,
+   "nasa": 25.756989099279224,
+   "textMinusNasaArcmin": -163.62981987017272,
+   "textPlusBijaMinusNasaArcmin": 360.85689815969664
+  },
+  "mercury": {
+   "text": 199.32704554558006,
+   "textPlusBija": 194.8530136066713,
+   "nasa": 207.44658906309496,
+   "textMinusNasaArcmin": -487.17261105089386,
+   "textPlusBijaMinusNasaArcmin": -755.6145273854173
+  },
+  "venus": {
+   "text": 162.78453711088963,
+   "textPlusBija": 158.3438338767205,
+   "nasa": 185.9457585003306,
+   "textMinusNasaArcmin": -1389.673283366459,
+   "textPlusBijaMinusNasaArcmin": -1656.1154774166025
+  },
+  "mars": {
+   "text": 110.51274839219393,
+   "textPlusBija": 113.06834869253703,
+   "nasa": 113.29176443308285,
+   "textMinusNasaArcmin": -166.74096245333516,
+   "textPlusBijaMinusNasaArcmin": -13.404944432749913
+  },
+  "jupiter": {
+   "text": 123.8908841661468,
+   "textPlusBija": 124.02702354691394,
+   "nasa": 120.80999384052956,
+   "textMinusNasaArcmin": 184.85341953703485,
+   "textPlusBijaMinusNasaArcmin": 193.0217823830645
+  },
+  "saturn": {
+   "text": 336.75587500837435,
+   "textPlusBija": 338.320725938308,
+   "nasa": 346.6826001703966,
+   "textMinusNasaArcmin": -595.6035097213351,
+   "textPlusBijaMinusNasaArcmin": -501.71245392532
+  },
+  "rahu": {
+   "text": 306.044089480506,
+   "textPlusBija": 173.45342224948388,
+   "nasa": 304.5423559963398,
+   "textMinusNasaArcmin": 90.10400904997255,
+   "textPlusBijaMinusNasaArcmin": -7865.336024811351
+  }
+ },
+ {
+  "ut": 2433282.5,
+  "sun": {
+   "text": 256.7184242774802,
+   "textPlusBija": 255.8274048281512,
+   "nasa": 258.24415826840004,
+   "textMinusNasaArcmin": -91.54403945518993,
+   "textPlusBijaMinusNasaArcmin": -145.0052064149287
+  },
+  "moon": {
+   "text": 38.67081424234105,
+   "textPlusBija": 38.108337261864506,
+   "nasa": 39.65473605153704,
+   "textMinusNasaArcmin": -59.035308551759435,
+   "textPlusBijaMinusNasaArcmin": -92.78392738035265
+  },
+  "mercury": {
+   "text": 274.3542251063672,
+   "textPlusBija": 277.9306041851369,
+   "nasa": 277.68658047277813,
+   "textMinusNasaArcmin": -199.9413219846554,
+   "textPlusBijaMinusNasaArcmin": 14.641422741527776
+  },
+  "venus": {
+   "text": 280.5210263062836,
+   "textPlusBija": 276.2189707734851,
+   "nasa": 295.21880555039866,
+   "textMinusNasaArcmin": -881.8667546469031,
+   "textPlusBijaMinusNasaArcmin": -1139.990086614812
+  },
+  "mars": {
+   "text": 157.91580368630056,
+   "textPlusBija": 160.43174235926256,
+   "nasa": 160.45052500239683,
+   "textMinusNasaArcmin": -152.083278965776,
+   "textPlusBijaMinusNasaArcmin": -1.1269585880580735
+  },
+  "jupiter": {
+   "text": 287.3852218373978,
+   "textPlusBija": 286.83717923777317,
+   "nasa": 284.74466089938073,
+   "textMinusNasaArcmin": 158.43365628102444,
+   "textPlusBijaMinusNasaArcmin": 125.55110030354969
+  },
+  "saturn": {
+   "text": 142.7398783577627,
+   "textPlusBija": 140.45248913093462,
+   "nasa": 147.67674344506003,
+   "textMinusNasaArcmin": -296.21190523783923,
+   "textPlusBijaMinusNasaArcmin": -433.45525884752243
+  },
+  "rahu": {
+   "text": 352.7063040891904,
+   "textPlusBija": 220.19170061212526,
+   "nasa": 350.8001326928297,
+   "textMinusNasaArcmin": 114.37028378163973,
+   "textPlusBijaMinusNasaArcmin": -7836.505924842265
+  }
+ },
+ {
+  "ut": 2433647.5,
+  "sun": {
+   "text": 256.4534796837528,
+   "textPlusBija": 255.5583569774019,
+   "nasa": 257.9777646021615,
+   "textMinusNasaArcmin": -91.45709510452434,
+   "textPlusBijaMinusNasaArcmin": -145.164457485576
+  },
+  "moon": {
+   "text": 166.15661604697488,
+   "textPlusBija": 173.3753730144067,
+   "nasa": 165.2807362249755,
+   "textMinusNasaArcmin": 52.552789319962585,
+   "textPlusBijaMinusNasaArcmin": 485.67820736587413
+  },
+  "mercury": {
+   "text": 254.59026164595755,
+   "textPlusBija": 256.3567857042831,
+   "nasa": 260.00865173510556,
+   "textMinusNasaArcmin": -325.1034053488803,
+   "textPlusBijaMinusNasaArcmin": -219.11196184934514
+  },
+  "venus": {
+   "text": 271.3982078758519,
+   "textPlusBija": 270.90520220406995,
+   "nasa": 269.58529538771427,
+   "textMinusNasaArcmin": 108.77474928825677,
+   "textPlusBijaMinusNasaArcmin": 79.19440898134098
+  },
+  "mars": {
+   "text": 288.8515438729844,
+   "textPlusBija": 286.07724619384,
+   "nasa": 291.2563574202326,
+   "textMinusNasaArcmin": -144.2888128348909,
+   "textPlusBijaMinusNasaArcmin": -310.74667358355896
+  },
+  "jupiter": {
+   "text": 315.4753324519899,
+   "textPlusBija": 315.2367773741664,
+   "nasa": 312.91599331298096,
+   "textMinusNasaArcmin": 153.56034834053727,
+   "textPlusBijaMinusNasaArcmin": 139.24704367112443
+  },
+  "saturn": {
+   "text": 155.5190971207254,
+   "textPlusBija": 153.59400743726314,
+   "nasa": 160.47685644844103,
+   "textMinusNasaArcmin": -297.46555966293727,
+   "textPlusBijaMinusNasaArcmin": -412.9709406706763
+  },
+  "rahu": {
+   "text": 333.3668475861533,
+   "textPlusBija": 201.30210569197504,
+   "nasa": 330.11498059545625,
+   "textMinusNasaArcmin": 195.11201944182403,
+   "textPlusBijaMinusNasaArcmin": -7728.772494208871
+  }
+ },
+ {
+  "ut": 2434012.5,
+  "sun": {
+   "text": 256.18853719224154,
+   "textPlusBija": 255.29951772682352,
+   "nasa": 257.7233604898138,
+   "textMinusNasaArcmin": -92.08939785433472,
+   "textPlusBijaMinusNasaArcmin": -145.4305657794174
+  },
+  "moon": {
+   "text": 302.2900008665822,
+   "textPlusBija": 310.4066652105621,
+   "nasa": 306.90288260553166,
+   "textMinusNasaArcmin": -276.77290433696726,
+   "textPlusBijaMinusNasaArcmin": 210.2269563018297
+  },
+  "mercury": {
+   "text": 233.79790534350784,
+   "textPlusBija": 232.85498928868287,
+   "nasa": 235.77689603192175,
+   "textMinusNasaArcmin": -118.73944130483495,
+   "textPlusBijaMinusNasaArcmin": -175.31440459432926
+  },
+  "venus": {
+   "text": 216.77670015961726,
+   "textPlusBija": 215.29746999139786,
+   "nasa": 216.09183037543755,
+   "textMinusNasaArcmin": 41.09218705078263,
+   "textPlusBijaMinusNasaArcmin": -47.661623042379794
+  },
+  "mars": {
+   "text": 176.3521464915866,
+   "textPlusBija": 177.96793651944756,
+   "nasa": 178.86801037371015,
+   "textMinusNasaArcmin": -150.9518329274124,
+   "textPlusBijaMinusNasaArcmin": -54.00443125575521
+  },
+  "jupiter": {
+   "text": 346.804154105525,
+   "textPlusBija": 347.0021975999483,
+   "nasa": 344.1562696243093,
+   "textMinusNasaArcmin": 158.8730688729436,
+   "textPlusBijaMinusNasaArcmin": 170.75567853834173
+  },
+  "saturn": {
+   "text": 167.62220476039292,
+   "textPlusBija": 166.11626947173636,
+   "nasa": 172.68631239585227,
+   "textMinusNasaArcmin": -303.84645812756105,
+   "textPlusBijaMinusNasaArcmin": -394.202575446958
+  },
+  "rahu": {
+   "text": 314.0273910830956,
+   "textPlusBija": 182.39914305940408,
+   "nasa": 310.04860791262945,
+   "textMinusNasaArcmin": 238.7269902279695,
+   "textPlusBijaMinusNasaArcmin": -7658.96789119352
+  }
+ },
+ {
+  "ut": 2434378.5,
+  "sun": {
+   "text": 256.94750215662464,
+   "textPlusBija": 256.0521885789435,
+   "nasa": 258.4798540114099,
+   "textMinusNasaArcmin": -91.94111128711484,
+   "textPlusBijaMinusNasaArcmin": -145.65992594798215
+  },
+  "moon": {
+   "text": 86.40207336652504,
+   "textPlusBija": 84.87061217720066,
+   "nasa": 87.39695257127084,
+   "textMinusNasaArcmin": -59.69275228474799,
+   "textPlusBijaMinusNasaArcmin": -151.5804236442122
+  },
+  "mercury": {
+   "text": 237.67196960164907,
+   "textPlusBija": 237.73651216954113,
+   "nasa": 240.15447263481997,
+   "textMinusNasaArcmin": -148.95018199025398,
+   "textPlusBijaMinusNasaArcmin": -145.077627916732
+  },
+  "venus": {
+   "text": 303.03774653227254,
+   "textPlusBija": 303.06106384901375,
+   "nasa": 303.08794554124165,
+   "textMinusNasaArcmin": -3.0119405381469733,
+   "textPlusBijaMinusNasaArcmin": -1.6129015336741759
+  },
+  "mars": {
+   "text": 306.94032447147936,
+   "textPlusBija": 304.0427300976073,
+   "nasa": 309.0428900126394,
+   "textMinusNasaArcmin": -126.15393246960365,
+   "textPlusBijaMinusNasaArcmin": -300.0095949019226
+  },
+  "jupiter": {
+   "text": 22.182038118898163,
+   "textPlusBija": 22.821379049157258,
+   "nasa": 19.20271774822885,
+   "textMinusNasaArcmin": 178.75922224015883,
+   "textPlusBijaMinusNasaArcmin": 217.11967805570282
+  },
+  "saturn": {
+   "text": 179.17768150997637,
+   "textPlusBija": 178.121778890089,
+   "nasa": 184.42420760233188,
+   "textMinusNasaArcmin": -314.79156554133056,
+   "textPlusBijaMinusNasaArcmin": -378.1457227345732
+  },
+  "rahu": {
+   "text": 294.63494976769886,
+   "textPlusBija": 163.4251222232806,
+   "nasa": 290.75782913545356,
+   "textMinusNasaArcmin": 232.62723793471767,
+   "textPlusBijaMinusNasaArcmin": -7639.962414730374
+  }
+ },
+ {
+  "ut": 2434743.5,
+  "sun": {
+   "text": 256.6825557456358,
+   "textPlusBija": 255.7904013184533,
+   "nasa": 258.2188638608137,
+   "textMinusNasaArcmin": -92.17848691067502,
+   "textPlusBijaMinusNasaArcmin": -145.70775254162697
+  },
+  "moon": {
+   "text": 208.74581216924256,
+   "textPlusBija": 208.12263723490105,
+   "nasa": 209.56650822870392,
+   "textMinusNasaArcmin": -49.24176356768214,
+   "textPlusBijaMinusNasaArcmin": -86.6322596281725
+  },
+  "mercury": {
+   "text": 249.79078663830867,
+   "textPlusBija": 250.3106263547818,
+   "nasa": 250.17515073748223,
+   "textMinusNasaArcmin": -23.06184595041316,
+   "textPlusBijaMinusNasaArcmin": 8.128537037975434
+  },
+  "venus": {
+   "text": 252.93756252606255,
+   "textPlusBija": 252.02672470287428,
+   "nasa": 251.27841054496594,
+   "textMinusNasaArcmin": 99.5491188657968,
+   "textPlusBijaMinusNasaArcmin": 44.898849474500366
+  },
+  "mars": {
+   "text": 192.48391956986654,
+   "textPlusBija": 193.33605246026923,
+   "nasa": 195.10189135028008,
+   "textMinusNasaArcmin": -157.07830682481247,
+   "textPlusBijaMinusNasaArcmin": -105.95033340065471
+  },
+  "jupiter": {
+   "text": 60.58511789817792,
+   "textPlusBija": 61.51689032971706,
+   "nasa": 57.196244343848264,
+   "textMinusNasaArcmin": 203.33241325977937,
+   "textPlusBijaMinusNasaArcmin": 259.23875915212847
+  },
+  "saturn": {
+   "text": 190.17641707059337,
+   "textPlusBija": 189.58111148342596,
+   "nasa": 195.65892378790113,
+   "textMinusNasaArcmin": -328.9504030384654,
+   "textPlusBijaMinusNasaArcmin": -364.6687382685122
+  },
+  "rahu": {
+   "text": 275.29549326464127,
+   "textPlusBija": 144.92365014370228,
+   "nasa": 272.2517043509529,
+   "textMinusNasaArcmin": 182.62733482130326,
+   "textPlusBijaMinusNasaArcmin": -7639.683252435035
+  }
+ },
+ {
+  "ut": 2435108.5,
+  "sun": {
+   "text": 256.4176114372031,
+   "textPlusBija": 255.53032564490059,
+   "nasa": 257.9580978431211,
+   "textMinusNasaArcmin": -92.42918435507931,
+   "textPlusBijaMinusNasaArcmin": -145.66633189323395
+  },
+  "moon": {
+   "text": 337.18253623311296,
+   "textPlusBija": 345.54407459645245,
+   "nasa": 337.06220543087625,
+   "textMinusNasaArcmin": 7.219848134202493,
+   "textPlusBijaMinusNasaArcmin": 508.91214993457197
+  },
+  "mercury": {
+   "text": 263.46476724800596,
+   "textPlusBija": 264.47432766260613,
+   "nasa": 261.77137954407385,
+   "textMinusNasaArcmin": 101.6032622359262,
+   "textPlusBijaMinusNasaArcmin": 162.17688711193998
+  },
+  "venus": {
+   "text": 209.6131271976586,
+   "textPlusBija": 207.43063300816607,
+   "nasa": 214.00096916434427,
+   "textMinusNasaArcmin": -263.2705180011402,
+   "textPlusBijaMinusNasaArcmin": -394.2201693706921
+  },
+  "mars": {
+   "text": 325.8699330569621,
+   "textPlusBija": 322.7908420302118,
+   "nasa": 327.9755581485681,
+   "textMinusNasaArcmin": -126.3375054963592,
+   "textPlusBijaMinusNasaArcmin": -311.0829671013767
+  },
+  "jupiter": {
+   "text": 98.50776421644623,
+   "textPlusBija": 99.42994713433262,
+   "nasa": 95.01482360355902,
+   "textMinusNasaArcmin": 209.57643677323264,
+   "textPlusBijaMinusNasaArcmin": 264.9074118464151
+  },
+  "saturn": {
+   "text": 200.74710133514017,
+   "textPlusBija": 200.60757278436415,
+   "nasa": 206.50515124901585,
+   "textMinusNasaArcmin": -345.48299483254084,
+   "textPlusBijaMinusNasaArcmin": -353.85470787910214
+  },
+  "rahu": {
+   "text": 255.95603676158362,
+   "textPlusBija": 126.58583554477377,
+   "nasa": 253.67882289899558,
+   "textMinusNasaArcmin": 136.6328317552825,
+   "textPlusBijaMinusNasaArcmin": -7625.579241253309
+  }
+ },
+ {
+  "ut": 2435473.5,
+  "sun": {
+   "text": 256.1526692316665,
+   "textPlusBija": 255.26102470607805,
+   "nasa": 257.6922255453019,
+   "textMinusNasaArcmin": -92.37337881812323,
+   "textPlusBijaMinusNasaArcmin": -145.87205035343177
+  },
+  "moon": {
+   "text": 113.53403594434023,
+   "textPlusBija": 120.34939163187306,
+   "nasa": 117.59560286838428,
+   "textMinusNasaArcmin": -243.69401544264264,
+   "textPlusBijaMinusNasaArcmin": 165.22732580932626
+  },
+  "mercury": {
+   "text": 273.4013280957469,
+   "textPlusBija": 275.803954335297,
+   "nasa": 273.035214309005,
+   "textMinusNasaArcmin": 21.966827204513493,
+   "textPlusBijaMinusNasaArcmin": 166.1244015775196
+  },
+  "venus": {
+   "text": 289.2540618433008,
+   "textPlusBija": 289.1753437470576,
+   "nasa": 287.7007081985207,
+   "textMinusNasaArcmin": 93.2012186868053,
+   "textPlusBijaMinusNasaArcmin": 88.478132912212
+  },
+  "mars": {
+   "text": 206.86241822208066,
+   "textPlusBija": 207.1093185507409,
+   "nasa": 209.57855908885404,
+   "textMinusNasaArcmin": -162.96845200640234,
+   "textPlusBijaMinusNasaArcmin": -148.1544322867842
+  },
+  "jupiter": {
+   "text": 132.81972574983075,
+   "textPlusBija": 133.2947031054997,
+   "nasa": 129.34651448548266,
+   "textMinusNasaArcmin": 208.3926758608857,
+   "textPlusBijaMinusNasaArcmin": 236.89131720102296
+  },
+  "saturn": {
+   "text": 210.97687539969496,
+   "textPlusBija": 211.27590115221233,
+   "nasa": 217.03730205969816,
+   "textMinusNasaArcmin": -363.6255996001921,
+   "textPlusBijaMinusNasaArcmin": -345.68405444915186
+  },
+  "rahu": {
+   "text": 236.61658025852606,
+   "textPlusBija": 108.494973149504,
+   "nasa": 235.34262305286597,
+   "textMinusNasaArcmin": 76.43743233960494,
+   "textPlusBijaMinusNasaArcmin": -7610.85899420172
+  }
+ },
+ {
+  "ut": 2435839.5,
+  "sun": {
+   "text": 256.91163337794944,
+   "textPlusBija": 256.0208916951358,
+   "nasa": 258.4536490046455,
+   "textMinusNasaArcmin": -92.52093760176422,
+   "textPlusBijaMinusNasaArcmin": -145.9654385705835
+  },
+  "moon": {
+   "text": 256.57693440289705,
+   "textPlusBija": 255.1301896487189,
+   "nasa": 257.42766644678363,
+   "textMinusNasaArcmin": -51.043922633194825,
+   "textPlusBijaMinusNasaArcmin": -137.84860788388244
+  },
+  "mercury": {
+   "text": 269.2814112886327,
+   "textPlusBija": 273.07709932746775,
+   "nasa": 275.5347073598774,
+   "textMinusNasaArcmin": -375.197764274684,
+   "textPlusBijaMinusNasaArcmin": -147.45648194457655
+  },
+  "venus": {
+   "text": 234.70981487406883,
+   "textPlusBija": 233.4948165453436,
+   "nasa": 233.33881198633242,
+   "textMinusNasaArcmin": 82.26017326418459,
+   "textPlusBijaMinusNasaArcmin": 9.360273540671642
+  },
+  "mars": {
+   "text": 349.05836703011715,
+   "textPlusBija": 347.2159023148397,
+   "nasa": 351.81827349792104,
+   "textMinusNasaArcmin": -165.59438806823326,
+   "textPlusBijaMinusNasaArcmin": -276.14227098487737
+  },
+  "jupiter": {
+   "text": 162.8711919716275,
+   "textPlusBija": 162.94267024292355,
+   "nasa": 159.5604697505213,
+   "textMinusNasaArcmin": 198.64333326637222,
+   "textPlusBijaMinusNasaArcmin": 202.93202954413402
+  },
+  "saturn": {
+   "text": 221.0614645375659,
+   "textPlusBija": 221.76673064795614,
+   "nasa": 227.43584655357404,
+   "textMinusNasaArcmin": -382.4629209604876,
+   "textPlusBijaMinusNasaArcmin": -340.14695433707743
+  },
+  "rahu": {
+   "text": 217.22413894314968,
+   "textPlusBija": 90.76524995142631,
+   "nasa": 216.58123838577183,
+   "textMinusNasaArcmin": 38.57403344267141,
+   "textPlusBijaMinusNasaArcmin": -7548.959306060731
+  }
+ },
+ {
+  "ut": 2436204.5,
+  "sun": {
+   "text": 256.6466872525953,
+   "textPlusBija": 255.75844313296375,
+   "nasa": 258.19121098162486,
+   "textMinusNasaArcmin": -92.67142374177297,
+   "textPlusBijaMinusNasaArcmin": -145.9660709196635
+  },
+  "moon": {
+   "text": 18.881382049263934,
+   "textPlusBija": 18.425807498149027,
+   "nasa": 19.017342444327994,
+   "textMinusNasaArcmin": -8.157623703843626,
+   "textPlusBijaMinusNasaArcmin": -35.49209677073889
+  },
+  "mercury": {
+   "text": 242.50515547285588,
+   "textPlusBija": 242.20045302470282,
+   "nasa": 244.8988021714913,
+   "textMinusNasaArcmin": -143.61880191812534,
+   "textPlusBijaMinusNasaArcmin": -161.9009488073101
+  },
+  "venus": {
+   "text": 277.1514898688778,
+   "textPlusBija": 272.55490376662556,
+   "nasa": 293.4215289075488,
+   "textMinusNasaArcmin": -976.2023423202617,
+   "textPlusBijaMinusNasaArcmin": -1251.9975084553946
+  },
+  "mars": {
+   "text": 221.52828131183182,
+   "textPlusBija": 221.21645224120493,
+   "nasa": 224.3145027558934,
+   "textMinusNasaArcmin": -167.17328664369404,
+   "textPlusBijaMinusNasaArcmin": -185.8830308813106
+  },
+  "jupiter": {
+   "text": 189.73408915326348,
+   "textPlusBija": 189.5633811930852,
+   "nasa": 186.705784704885,
+   "textMinusNasaArcmin": 181.69826690270955,
+   "textPlusBijaMinusNasaArcmin": 171.45578929200954
+  },
+  "saturn": {
+   "text": 230.87467144053213,
+   "textPlusBija": 231.94134281501897,
+   "nasa": 237.5589737184065,
+   "textMinusNasaArcmin": -401.05813667246196,
+   "textPlusBijaMinusNasaArcmin": -337.0578542032496
+  },
+  "rahu": {
+   "text": 197.88468244009212,
+   "textPlusBija": 73.1189632876011,
+   "nasa": 196.79356553473087,
+   "textMinusNasaArcmin": 65.46701432167482,
+   "textPlusBijaMinusNasaArcmin": -7420.476134827787
+  }
+ },
+ {
+  "ut": 2436569.5,
+  "sun": {
+   "text": 256.3817432297972,
+   "textPlusBija": 255.48993802092298,
+   "nasa": 257.923620217255,
+   "textMinusNasaArcmin": -92.512619247467,
+   "textPlusBijaMinusNasaArcmin": -146.02093177992344
+  },
+  "moon": {
+   "text": 148.28573340419493,
+   "textPlusBija": 158.05805433213436,
+   "nasa": 149.28238141193935,
+   "textMinusNasaArcmin": -59.79888046466556,
+   "textPlusBijaMinusNasaArcmin": 526.5403752117021
+  },
+  "mercury": {
+   "text": 233.15283927214574,
+   "textPlusBija": 232.61325096600922,
+   "nasa": 235.71429832673073,
+   "textMinusNasaArcmin": -153.68754327509916,
+   "textPlusBijaMinusNasaArcmin": -186.06284164328716
+  },
+  "venus": {
+   "text": 271.9721993035034,
+   "textPlusBija": 271.49142468425794,
+   "nasa": 270.14184479246944,
+   "textMinusNasaArcmin": 109.82127066203589,
+   "textPlusBijaMinusNasaArcmin": 80.97479350730964
+  },
+  "mars": {
+   "text": 21.726613330379646,
+   "textPlusBija": 22.7115479738697,
+   "nasa": 25.539306755176426,
+   "textMinusNasaArcmin": -228.7616054878068,
+   "textPlusBijaMinusNasaArcmin": -169.66552687840365
+  },
+  "jupiter": {
+   "text": 214.87822219891058,
+   "textPlusBija": 214.55402292491306,
+   "nasa": 212.07668930132104,
+   "textMinusNasaArcmin": 168.0919738553723,
+   "textPlusBijaMinusNasaArcmin": 148.6400174155193
+  },
+  "saturn": {
+   "text": 240.5839933120226,
+   "textPlusBija": 241.95775233724646,
+   "nasa": 247.57350096924824,
+   "textMinusNasaArcmin": -419.37045943353775,
+   "textPlusBijaMinusNasaArcmin": -336.944917920107
+  },
+  "rahu": {
+   "text": 178.54522593703453,
+   "textPlusBija": 54.510598619426105,
+   "nasa": 176.43109932906498,
+   "textMinusNasaArcmin": 126.84759647817314,
+   "textPlusBijaMinusNasaArcmin": -7315.230042578331
+  }
+ },
+ {
+  "ut": 2436934.5,
+  "sun": {
+   "text": 256.11680130989527,
+   "textPlusBija": 255.2294476212992,
+   "nasa": 257.6641421670886,
+   "textMinusNasaArcmin": -92.84045143159915,
+   "textPlusBijaMinusNasaArcmin": -146.0816727473656
+  },
+  "moon": {
+   "text": 284.72070454701395,
+   "textPlusBija": 290.18867593465905,
+   "nasa": 288.3542680263364,
+   "textMinusNasaArcmin": -218.01380875934683,
+   "textPlusBijaMinusNasaArcmin": 110.06447449935875
+  },
+  "mercury": {
+   "text": 241.1535497536509,
+   "textPlusBija": 241.4120609635578,
+   "nasa": 243.0484288187787,
+   "textMinusNasaArcmin": -113.69274390766691,
+   "textPlusBijaMinusNasaArcmin": -98.1820713132538
+  },
+  "venus": {
+   "text": 217.20009054310916,
+   "textPlusBija": 215.73421046453814,
+   "nasa": 216.46325688272054,
+   "textMinusNasaArcmin": 44.210019623316725,
+   "textPlusBijaMinusNasaArcmin": -43.74278509094438
+  },
+  "mars": {
+   "text": 235.59366286722212,
+   "textPlusBija": 234.712685412233,
+   "nasa": 238.39601963163693,
+   "textMinusNasaArcmin": -168.14140586488858,
+   "textPlusBijaMinusNasaArcmin": -221.00005316423844
+  },
+  "jupiter": {
+   "text": 239.50100642360383,
+   "textPlusBija": 239.03889502887307,
+   "nasa": 236.8278237854763,
+   "textMinusNasaArcmin": 160.39095828765085,
+   "textPlusBijaMinusNasaArcmin": 132.66427460380726
+  },
+  "saturn": {
+   "text": 250.27663334941752,
+   "textPlusBija": 251.8951854447805,
+   "nasa": 257.54566176543574,
+   "textMinusNasaArcmin": -436.1417049610929,
+   "textPlusBijaMinusNasaArcmin": -339.02857923931214
+  },
+  "rahu": {
+   "text": 159.20576943397694,
+   "textPlusBija": 34.85914520531537,
+   "nasa": 156.1112496476626,
+   "textMinusNasaArcmin": 185.67118717886103,
+   "textPlusBijaMinusNasaArcmin": -7275.126266540831
+  }
+ },
+ {
+  "ut": 2437300.5,
+  "sun": {
+   "text": 256.8757646377379,
+   "textPlusBija": 255.98101053824792,
+   "nasa": 258.41590048686544,
+   "textMinusNasaArcmin": -92.40815094765138,
+   "textPlusBijaMinusNasaArcmin": -146.09339691705318
+  },
+  "moon": {
+   "text": 66.68671941561078,
+   "textPlusBija": 65.22935809686669,
+   "nasa": 67.89483196913477,
+   "textMinusNasaArcmin": -72.48675321143936,
+   "textPlusBijaMinusNasaArcmin": -159.92843233608397
+  },
+  "mercury": {
+   "text": 256.23040639197035,
+   "textPlusBija": 256.9051497882756,
+   "nasa": 255.49553168608566,
+   "textMinusNasaArcmin": 44.09248235308155,
+   "textPlusBijaMinusNasaArcmin": 84.57708613139631
+  },
+  "venus": {
+   "text": 303.2176641770629,
+   "textPlusBija": 303.225999389619,
+   "nasa": 303.35818242990194,
+   "textMinusNasaArcmin": -8.431095170343497,
+   "textPlusBijaMinusNasaArcmin": -7.930982416976349
+  },
+  "mars": {
+   "text": 75.05050013891857,
+   "textPlusBija": 78.1310135771597,
+   "nasa": 76.19756179594447,
+   "textMinusNasaArcmin": -68.82369942155407,
+   "textPlusBijaMinusNasaArcmin": 116.00710687291439
+  },
+  "jupiter": {
+   "text": 264.8302948119557,
+   "textPlusBija": 264.24464589940783,
+   "nasa": 262.164857919974,
+   "textMinusNasaArcmin": 159.92621351890193,
+   "textPlusBijaMinusNasaArcmin": 124.78727876602989
+  },
+  "saturn": {
+   "text": 260.14403911202896,
+   "textPlusBija": 261.942553285219,
+   "nasa": 267.6569569978185,
+   "textMinusNasaArcmin": -450.7750731473721,
+   "textPlusBijaMinusNasaArcmin": -342.86422275597374
+  },
+  "rahu": {
+   "text": 139.81332811858013,
+   "textPlusBija": 14.539304090399128,
+   "nasa": 135.95666598889125,
+   "textMinusNasaArcmin": 231.39972778133316,
+   "textPlusBijaMinusNasaArcmin": -7285.041713909528
+  }
+ },
+ {
+  "ut": 2437665.5,
+  "sun": {
+   "text": 256.61081879835865,
+   "textPlusBija": 255.71653203096696,
+   "nasa": 258.1488975700129,
+   "textMinusNasaArcmin": -92.28472629925362,
+   "textPlusBijaMinusNasaArcmin": -145.94193234275508
+  },
+  "moon": {
+   "text": 189.08442834976762,
+   "textPlusBija": 188.82283606203146,
+   "nasa": 188.7381629473208,
+   "textMinusNasaArcmin": 20.77592414680908,
+   "textPlusBijaMinusNasaArcmin": 5.080386882637526
+  },
+  "mercury": {
+   "text": 268.9941003481657,
+   "textPlusBija": 270.5050158088011,
+   "nasa": 267.27274203715683,
+   "textMinusNasaArcmin": 103.28149866053309,
+   "textPlusBijaMinusNasaArcmin": 193.93642629865215
+  },
+  "venus": {
+   "text": 253.51955675509683,
+   "textPlusBija": 252.6092005464169,
+   "nasa": 251.8284786476895,
+   "textMinusNasaArcmin": 101.4646864444393,
+   "textPlusBijaMinusNasaArcmin": 46.84331392364186
+  },
+  "mars": {
+   "text": 250.75076995995576,
+   "textPlusBija": 249.27972976558863,
+   "nasa": 253.5340339255248,
+   "textMinusNasaArcmin": -166.99583793414206,
+   "textPlusBijaMinusNasaArcmin": -255.25824959617015
+  },
+  "jupiter": {
+   "text": 291.1296543916513,
+   "textPlusBija": 290.63336537454234,
+   "nasa": 288.5192591528205,
+   "textMinusNasaArcmin": 156.62371432984745,
+   "textPlusBijaMinusNasaArcmin": 126.84637330330703
+  },
+  "saturn": {
+   "text": 269.99864574010024,
+   "textPlusBija": 271.9181278701486,
+   "nasa": 277.73818193917725,
+   "textMinusNasaArcmin": -464.37217194462045,
+   "textPlusBijaMinusNasaArcmin": -349.20324414171773
+  },
+  "rahu": {
+   "text": 120.47387161554299,
+   "textPlusBija": 352.81550573368224,
+   "nasa": 116.8296545563237,
+   "textMinusNasaArcmin": 218.65302355315723,
+   "textPlusBijaMinusNasaArcmin": -7440.848929358487
+  }
+ },
+ {
+  "ut": 2438030.5,
+  "sun": {
+   "text": 256.34587506119504,
+   "textPlusBija": 255.45650768254836,
+   "nasa": 257.8869122630149,
+   "textMinusNasaArcmin": -92.46223210919084,
+   "textPlusBijaMinusNasaArcmin": -145.82427482799002
+  },
+  "moon": {
+   "text": 319.45614140064487,
+   "textPlusBija": 330.0528545455186,
+   "nasa": 321.18988635966184,
+   "textMinusNasaArcmin": -104.02469754101844,
+   "textPlusBijaMinusNasaArcmin": 531.778091151408
+  },
+  "mercury": {
+   "text": 274.6384478767907,
+   "textPlusBija": 277.89963727867394,
+   "nasa": 276.73808911859066,
+   "textMinusNasaArcmin": -125.97847450799918,
+   "textPlusBijaMinusNasaArcmin": 69.69288960499284
+  },
+  "venus": {
+   "text": 209.3766318822904,
+   "textPlusBija": 207.25897021127798,
+   "nasa": 213.30319308958246,
+   "textMinusNasaArcmin": -235.5936724375232,
+   "textPlusBijaMinusNasaArcmin": -362.65337269826887
+  },
+  "mars": {
+   "text": 120.71088825052097,
+   "textPlusBija": 125.0659057777562,
+   "nasa": 122.62422173131989,
+   "textMinusNasaArcmin": -114.80000884793553,
+   "textPlusBijaMinusNasaArcmin": 146.50104278617846
+  },
+  "jupiter": {
+   "text": 319.59956951218993,
+   "textPlusBija": 319.42147890670515,
+   "nasa": 317.05091526545357,
+   "textMinusNasaArcmin": 152.91925480418175,
+   "textPlusBijaMinusNasaArcmin": 142.23381847509472
+  },
+  "saturn": {
+   "text": 280.0305659733429,
+   "textPlusBija": 282.01446690259627,
+   "nasa": 287.97841670863124,
+   "textMinusNasaArcmin": -476.8710441173005,
+   "textPlusBijaMinusNasaArcmin": -357.83698836209845
+  },
+  "rahu": {
+   "text": 101.13441511248541,
+   "textPlusBija": 330.819556956669,
+   "nasa": 97.78977540282733,
+   "textMinusNasaArcmin": 200.67838257948495,
+   "textPlusBijaMinusNasaArcmin": -7618.213106769501
+  }
+ },
+ {
+  "ut": 2438395.5,
+  "sun": {
+   "text": 256.0809334265877,
+   "textPlusBija": 255.18828570500034,
+   "nasa": 257.6210656731921,
+   "textMinusNasaArcmin": -92.40793479626403,
+   "textPlusBijaMinusNasaArcmin": -145.966798091506
+  },
+  "moon": {
+   "text": 95.8420100919909,
+   "textPlusBija": 100.31230267924798,
+   "nasa": 98.53948990707835,
+   "textMinusNasaArcmin": -161.84878890524686,
+   "textPlusBijaMinusNasaArcmin": 106.36876633017778
+  },
+  "mercury": {
+   "text": 259.34646952117936,
+   "textPlusBija": 261.94935522440187,
+   "nasa": 265.7579775339027,
+   "textMinusNasaArcmin": -384.6904807634007,
+   "textPlusBijaMinusNasaArcmin": -228.51733857005004
+  },
+  "venus": {
+   "text": 289.75248895626794,
+   "textPlusBija": 289.6769954068716,
+   "nasa": 288.19132855312046,
+   "textMinusNasaArcmin": 93.66962418884896,
+   "textPlusBijaMinusNasaArcmin": 89.140011225071
+  },
+  "mars": {
+   "text": 265.75157456151135,
+   "textPlusBija": 263.7816631710433,
+   "nasa": 268.4670092473782,
+   "textMinusNasaArcmin": -162.92608115201116,
+   "textPlusBijaMinusNasaArcmin": -281.12076458009363
+  },
+  "jupiter": {
+   "text": 351.47777945089416,
+   "textPlusBija": 351.7109522383888,
+   "nasa": 348.7661711876617,
+   "textMinusNasaArcmin": 162.69649579394698,
+   "textPlusBijaMinusNasaArcmin": 176.6868630436261
+  },
+  "saturn": {
+   "text": 290.3104059858214,
+   "textPlusBija": 292.29907673881576,
+   "nasa": 298.44648088721806,
+   "textMinusNasaArcmin": -488.164494083801,
+   "textPlusBijaMinusNasaArcmin": -368.8442489041347
+  },
+  "rahu": {
+   "text": 81.79495860942781,
+   "textPlusBija": 309.2223862231548,
+   "nasa": 79.21917640892985,
+   "textMinusNasaArcmin": 154.54693202987727,
+   "textPlusBijaMinusNasaArcmin": -7799.807411146504
+  }
+ },
+ {
+  "ut": 2438761.5,
+  "sun": {
+   "text": 256.8398959366704,
+   "textPlusBija": 255.94709500312752,
+   "nasa": 258.3819546571368,
+   "textMinusNasaArcmin": -92.52352322798401,
+   "textPlusBijaMinusNasaArcmin": -146.0915792405547
+  },
+  "moon": {
+   "text": 236.73980848357786,
+   "textPlusBija": 235.47659741534574,
+   "nasa": 238.12941685292162,
+   "textMinusNasaArcmin": -83.3765021606257,
+   "textPlusBijaMinusNasaArcmin": -159.16916625455485
+  },
+  "mercury": {
+   "text": 235.34881508934734,
+   "textPlusBija": 234.43428436744307,
+   "nasa": 237.1977692061697,
+   "textMinusNasaArcmin": -110.93724700934217,
+   "textPlusBijaMinusNasaArcmin": -165.80909032359497
+  },
+  "venus": {
+   "text": 235.26785079872087,
+   "textPlusBija": 234.0664940715444,
+   "nasa": 233.85474217129922,
+   "textMinusNasaArcmin": 84.786517645299,
+   "textPlusBijaMinusNasaArcmin": 12.705114014707988
+  },
+  "mars": {
+   "text": 149.19082903485094,
+   "textPlusBija": 152.33270550628322,
+   "nasa": 151.83081426767387,
+   "textMinusNasaArcmin": -158.39911396937623,
+   "textPlusBijaMinusNasaArcmin": 30.113474316557358
+  },
+  "jupiter": {
+   "text": 27.39466444309249,
+   "textPlusBija": 28.012779868072528,
+   "nasa": 24.271655454839618,
+   "textMinusNasaArcmin": 187.38053929517247,
+   "textPlusBijaMinusNasaArcmin": 224.4674647939738
+  },
+  "saturn": {
+   "text": 301.0188322410538,
+   "textPlusBija": 302.9405915611874,
+   "nasa": 309.3037439135503,
+   "textMinusNasaArcmin": -497.09470034978943,
+   "textPlusBijaMinusNasaArcmin": -381.7891411417793
+  },
+  "rahu": {
+   "text": 62.402517294030986,
+   "textPlusBija": 288.4616832318729,
+   "nasa": 61.06290468583393,
+   "textMinusNasaArcmin": 80.37675649182347,
+   "textPlusBijaMinusNasaArcmin": -7956.073287237663
+  }
+ },
+ {
+  "ut": 2439126.5,
+  "sun": {
+   "text": 256.5749503829257,
+   "textPlusBija": 255.68471219859407,
+   "nasa": 258.12038206163015,
+   "textMinusNasaArcmin": -92.72590072226762,
+   "textPlusBijaMinusNasaArcmin": -146.14019178216324
+  },
+  "moon": {
+   "text": 359.36534859806926,
+   "textPlusBija": 359.7180184079323,
+   "nasa": 358.6406711789276,
+   "textMinusNasaArcmin": 43.480645148498525,
+   "textPlusBijaMinusNasaArcmin": 64.64083374027608
+  },
+  "mercury": {
+   "text": 235.80347150591743,
+   "textPlusBija": 235.70498078359913,
+   "nasa": 238.43812966059363,
+   "textMinusNasaArcmin": -158.07948928057212,
+   "textPlusBijaMinusNasaArcmin": -163.98893261966862
+  },
+  "venus": {
+   "text": 273.46839308788185,
+   "textPlusBija": 268.6077491952524,
+   "nasa": 291.3913520200399,
+   "textMinusNasaArcmin": -1075.3775359294832,
+   "textPlusBijaMinusNasaArcmin": -1367.0161694872477
+  },
+  "mars": {
+   "text": 282.32760460737217,
+   "textPlusBija": 279.8014798359118,
+   "nasa": 284.881744037501,
+   "textMinusNasaArcmin": -153.24836580772964,
+   "textPlusBijaMinusNasaArcmin": -304.81585209534956
+  },
+  "jupiter": {
+   "text": 65.9865301901542,
+   "textPlusBija": 66.83958546959786,
+   "nasa": 62.43360845831256,
+   "textMinusNasaArcmin": 213.17530391049814,
+   "textPlusBijaMinusNasaArcmin": 264.35862067711895
+  },
+  "saturn": {
+   "text": 312.0242434655615,
+   "textPlusBija": 313.8117655262247,
+   "nasa": 320.42844564709685,
+   "textMinusNasaArcmin": -504.2521308921221,
+   "textPlusBijaMinusNasaArcmin": -397.00080725232624
+  },
+  "rahu": {
+   "text": 43.063060790973395,
+   "textPlusBija": 268.5887242753231,
+   "nasa": 42.0684720283719,
+   "textMinusNasaArcmin": 59.675325756089705,
+   "textPlusBijaMinusNasaArcmin": -8008.784865182928
+  }
+ },
+ {
+  "ut": 2439491.5,
+  "sun": {
+   "text": 256.31000693139686,
+   "textPlusBija": 255.4154773147891,
+   "nasa": 257.85387293215865,
+   "textMinusNasaArcmin": -92.63196004570773,
+   "textPlusBijaMinusNasaArcmin": -146.3037370421773
+  },
+  "moon": {
+   "text": 130.68747089074324,
+   "textPlusBija": 141.71921096640938,
+   "nasa": 133.61230742359965,
+   "textMinusNasaArcmin": -175.4901919713842,
+   "textPlusBijaMinusNasaArcmin": 486.414212568584
+  },
+  "mercury": {
+   "text": 247.0662883909327,
+   "textPlusBija": 247.51023070826068,
+   "nasa": 247.92880166317502,
+   "textMinusNasaArcmin": -51.75079633453948,
+   "textPlusBijaMinusNasaArcmin": -25.11425729486234
+  },
+  "venus": {
+   "text": 272.5431787292581,
+   "textPlusBija": 272.0716046693392,
+   "nasa": 270.6869135436825,
+   "textMinusNasaArcmin": 111.37591113453482,
+   "textPlusBijaMinusNasaArcmin": 83.08146753939694
+  },
+  "mars": {
+   "text": 169.54770652417136,
+   "textPlusBija": 171.44147796252037,
+   "nasa": 172.10178655305242,
+   "textMinusNasaArcmin": -153.24480173286358,
+   "textPlusBijaMinusNasaArcmin": -39.61851543192324
+  },
+  "jupiter": {
+   "text": 103.54824645388726,
+   "textPlusBija": 104.31879406681719,
+   "nasa": 99.90642301111518,
+   "textMinusNasaArcmin": 218.50940656632474,
+   "textPlusBijaMinusNasaArcmin": 264.742263342119
+  },
+  "saturn": {
+   "text": 323.52252973374414,
+   "textPlusBija": 325.0901090816253,
+   "nasa": 331.99552188533016,
+   "textMinusNasaArcmin": -508.37952909516173,
+   "textPlusBijaMinusNasaArcmin": -414.3247682222909
+  },
+  "rahu": {
+   "text": 23.7236042879363,
+   "textPlusBija": 249.62974934898978,
+   "nasa": 22.514401529121756,
+   "textMinusNasaArcmin": 72.55216552887269,
+   "textPlusBijaMinusNasaArcmin": -7973.07913080792
+  }
+ },
+ {
+  "ut": 2439856.5,
+  "sun": {
+   "text": 256.0450655824241,
+   "textPlusBija": 255.1550931078931,
+   "nasa": 257.5979043542595,
+   "textMinusNasaArcmin": -93.17032631012466,
+   "textPlusBijaMinusNasaArcmin": -146.56867478198762
+  },
+  "moon": {
+   "text": 266.88899733451353,
+   "textPlusBija": 270.2338743318003,
+   "nasa": 268.9160099144409,
+   "textMinusNasaArcmin": -121.62075479564237,
+   "textPlusBijaMinusNasaArcmin": 79.07186504156243
+  },
+  "mercury": {
+   "text": 260.81359422161466,
+   "textPlusBija": 261.6665503881868,
+   "nasa": 259.375096525501,
+   "textMinusNasaArcmin": 86.30986176681859,
+   "textPlusBijaMinusNasaArcmin": 137.48723176115053
+  },
+  "venus": {
+   "text": 217.65588443331654,
+   "textPlusBija": 216.20028117271693,
+   "nasa": 216.84153009003307,
+   "textMinusNasaArcmin": 48.86126059700814,
+   "textPlusBijaMinusNasaArcmin": -38.47493503896714
+  },
+  "mars": {
+   "text": 299.15110898103677,
+   "textPlusBija": 296.26694791533043,
+   "nasa": 301.40681990603434,
+   "textMinusNasaArcmin": -135.34265549985437,
+   "textPlusBijaMinusNasaArcmin": -308.3923194422345
+  },
+  "jupiter": {
+   "text": 137.2359292438484,
+   "textPlusBija": 137.57099879220573,
+   "nasa": 133.66080235772722,
+   "textMinusNasaArcmin": 214.50761316727096,
+   "textPlusBijaMinusNasaArcmin": 234.61178606871215
+  },
+  "saturn": {
+   "text": 335.6000229272812,
+   "textPlusBija": 336.8546620891468,
+   "nasa": 344.07649955444975,
+   "textMinusNasaArcmin": -508.5885976301132,
+   "textPlusBijaMinusNasaArcmin": -433.3102479181798
+  },
+  "rahu": {
+   "text": 4.384147784878707,
+   "textPlusBija": 230.9414449030528,
+   "nasa": 2.734925952301637,
+   "textMinusNasaArcmin": 98.95330995462422,
+   "textPlusBijaMinusNasaArcmin": -7907.608862954931
+  }
+ },
+ {
+  "ut": 2440222.5,
+  "sun": {
+   "text": 256.80402727440656,
+   "textPlusBija": 255.91002892863435,
+   "nasa": 258.35699410218695,
+   "textMinusNasaArcmin": -93.17800966682285,
+   "textPlusBijaMinusNasaArcmin": -146.81791041315591
+  },
+  "moon": {
+   "text": 46.74883647701742,
+   "textPlusBija": 45.30462070872255,
+   "nasa": 48.23277105848234,
+   "textMinusNasaArcmin": -89.03607488789531,
+   "textPlusBijaMinusNasaArcmin": -175.68902098558868
+  },
+  "mercury": {
+   "text": 273.2563193639609,
+   "textPlusBija": 275.4909071509087,
+   "nasa": 272.49563679179414,
+   "textMinusNasaArcmin": 45.64095433000716,
+   "textPlusBijaMinusNasaArcmin": 179.71622154686995
+  },
+  "venus": {
+   "text": 303.3357372571416,
+   "textPlusBija": 303.3228553484214,
+   "nasa": 303.6143487270383,
+   "textMinusNasaArcmin": -16.716688193802153,
+   "textPlusBijaMinusNasaArcmin": -17.48960271701776
+  },
+  "mars": {
+   "text": 186.49405003465202,
+   "textPlusBija": 187.6753871787006,
+   "nasa": 189.13760323330018,
+   "textMinusNasaArcmin": -158.6131919188898,
+   "textPlusBijaMinusNasaArcmin": -87.73296327597564
+  },
+  "jupiter": {
+   "text": 166.76069873530415,
+   "textPlusBija": 166.76193489220384,
+   "nasa": 163.41004608595358,
+   "textMinusNasaArcmin": 201.03915896103388,
+   "textPlusBijaMinusNasaArcmin": 201.1133283750172
+  },
+  "saturn": {
+   "text": 348.3591951767215,
+   "textPlusBija": 349.2001026829165,
+   "nasa": 356.75203213475396,
+   "textMinusNasaArcmin": -503.570217481946,
+   "textPlusBijaMinusNasaArcmin": -453.11576711024713
+  },
+  "rahu": {
+   "text": 344.99170646948187,
+   "textPlusBija": 212.32492624680071,
+   "nasa": 342.5659152386405,
+   "textMinusNasaArcmin": 145.5474738504813,
+   "textPlusBijaMinusNasaArcmin": -7814.4593395103875
+  }
+ },
+ {
+  "ut": 2440587.5,
+  "sun": {
+   "text": 256.5390820059564,
+   "textPlusBija": 255.6470376410473,
+   "nasa": 258.0955937256708,
+   "textMinusNasaArcmin": -93.3907031828653,
+   "textPlusBijaMinusNasaArcmin": -146.9133650774137
+  },
+  "moon": {
+   "text": 169.73112566892937,
+   "textPlusBija": 171.11976399711443,
+   "nasa": 168.63835882544117,
+   "textMinusNasaArcmin": 65.56601060929155,
+   "textPlusBijaMinusNasaArcmin": 148.88431030039894
+  },
+  "mercury": {
+   "text": 271.68114729658356,
+   "textPlusBija": 275.4985777549009,
+   "nasa": 276.96077780219616,
+   "textMinusNasaArcmin": -316.77783033675604,
+   "textPlusBijaMinusNasaArcmin": -87.73200283771189
+  },
+  "venus": {
+   "text": 254.10351441420693,
+   "textPlusBija": 253.19691551892095,
+   "nasa": 252.39257676998977,
+   "textMinusNasaArcmin": 102.65625865302923,
+   "textPlusBijaMinusNasaArcmin": 48.26032493587035
+  },
+  "mars": {
+   "text": 318.08765557577937,
+   "textPlusBija": 314.95045168057845,
+   "nasa": 320.1755597192587,
+   "textMinusNasaArcmin": -125.27424860875841,
+   "textPlusBijaMinusNasaArcmin": -313.5064823208165
+  },
+  "jupiter": {
+   "text": 193.29385577429665,
+   "textPlusBija": 193.1061502384565,
+   "nasa": 190.26432908060713,
+   "textMinusNasaArcmin": 181.77160162137116,
+   "textPlusBijaMinusNasaArcmin": 170.50926947096116
+  },
+  "saturn": {
+   "text": 1.766709769769174,
+   "textPlusBija": 2.1047473672692263,
+   "nasa": 10.001620713391844,
+   "textMinusNasaArcmin": -494.0946566173603,
+   "textPlusBijaMinusNasaArcmin": -473.8124007673577
+  },
+  "rahu": {
+   "text": 325.6522499664243,
+   "textPlusBija": 193.3853718765031,
+   "nasa": 321.9992921065884,
+   "textMinusNasaArcmin": 219.17747159015104,
+   "textPlusBijaMinusNasaArcmin": -7716.835213805117
+  }
+ },
+ {
+  "ut": 2440952.5,
+  "sun": {
+   "text": 256.2741388404023,
+   "textPlusBija": 255.38774815140368,
+   "nasa": 257.83790888533235,
+   "textMinusNasaArcmin": -93.8262026958023,
+   "textPlusBijaMinusNasaArcmin": -147.00964403571678
+  },
+  "moon": {
+   "text": 301.96778633758584,
+   "textPlusBija": 313.13349362550593,
+   "nasa": 305.4396398333407,
+   "textMinusNasaArcmin": -208.3112097452931,
+   "textPlusBijaMinusNasaArcmin": 461.6312275299163
+  },
+  "mercury": {
+   "text": 246.56217362679826,
+   "textPlusBija": 246.90354669436738,
+   "nasa": 249.92442430434312,
+   "textMinusNasaArcmin": -201.73504065269188,
+   "textPlusBijaMinusNasaArcmin": -181.25265659854279
+  },
+  "venus": {
+   "text": 209.17876470570505,
+   "textPlusBija": 207.12628261832026,
+   "nasa": 212.719684264433,
+   "textMinusNasaArcmin": -212.455173523677,
+   "textPlusBijaMinusNasaArcmin": -335.60409876676425
+  },
+  "mars": {
+   "text": 201.24610212285043,
+   "textPlusBija": 201.73736689970804,
+   "nasa": 203.98380223800837,
+   "textMinusNasaArcmin": -164.2620069094761,
+   "textPlusBijaMinusNasaArcmin": -134.7861202980181
+  },
+  "jupiter": {
+   "text": 218.2969453757459,
+   "textPlusBija": 217.9798388766302,
+   "nasa": 215.50746356654963,
+   "textMinusNasaArcmin": 167.36890855177646,
+   "textPlusBijaMinusNasaArcmin": 148.3425186048322
+  },
+  "saturn": {
+   "text": 15.899718203808455,
+   "textPlusBija": 15.655468372283167,
+   "nasa": 23.87606740198578,
+   "textMinusNasaArcmin": -478.58095189063954,
+   "textPlusBijaMinusNasaArcmin": -493.23594178215745
+  },
+  "rahu": {
+   "text": 306.3127934633667,
+   "textPlusBija": 174.3574245972202,
+   "nasa": 302.30494112716974,
+   "textMinusNasaArcmin": 240.47114017181684,
+   "textPlusBijaMinusNasaArcmin": -7676.850991796975
+  }
+ },
+ {
+  "ut": 2441317.5,
+  "sun": {
+   "text": 256.0091977770642,
+   "textPlusBija": 255.11909818081858,
+   "nasa": 257.5720424798383,
+   "textMinusNasaArcmin": -93.77068216644602,
+   "textPlusBijaMinusNasaArcmin": -147.1766579411849
+  },
+  "moon": {
+   "text": 77.85334102973927,
+   "textPlusBija": 80.56753382321705,
+   "nasa": 79.53964754032813,
+   "textMinusNasaArcmin": -101.17839063533182,
+   "textPlusBijaMinusNasaArcmin": 61.673176973335735
+  },
+  "mercury": {
+   "text": 232.65975510453583,
+   "textPlusBija": 231.9073287632791,
+   "nasa": 235.03494410113228,
+   "textMinusNasaArcmin": -142.51133979578697,
+   "textPlusBijaMinusNasaArcmin": -187.6569202711903
+  },
+  "venus": {
+   "text": 290.2181968663246,
+   "textPlusBija": 290.14933572835764,
+   "nasa": 288.7001051544837,
+   "textMinusNasaArcmin": 91.08550271045374,
+   "textPlusBijaMinusNasaArcmin": 86.953834432436
+  },
+  "mars": {
+   "text": 338.8324854744477,
+   "textPlusBija": 336.328530098049,
+   "nasa": 341.28964475406025,
+   "textMinusNasaArcmin": -147.42955677675238,
+   "textPlusBijaMinusNasaArcmin": -297.66687936067905
+  },
+  "jupiter": {
+   "text": 242.92881894987877,
+   "textPlusBija": 242.4744508393925,
+   "nasa": 240.25908702514232,
+   "textMinusNasaArcmin": 160.1839154841872,
+   "textPlusBijaMinusNasaArcmin": 132.92182885501006
+  },
+  "saturn": {
+   "text": 30.70317141622818,
+   "textPlusBija": 29.832014462477957,
+   "nasa": 38.333556904325974,
+   "textMinusNasaArcmin": -457.8231292858676,
+   "textPlusBijaMinusNasaArcmin": -510.0925465108808
+  },
+  "rahu": {
+   "text": 286.9733369603091,
+   "textPlusBija": 155.49100865604134,
+   "nasa": 283.2327824370534,
+   "textMinusNasaArcmin": 224.43327139534173,
+   "textPlusBijaMinusNasaArcmin": -7664.506426860725
+  }
+ },
+ {
+  "ut": 2441683.5,
+  "sun": {
+   "text": 256.7681586509466,
+   "textPlusBija": 255.8747466055155,
+   "nasa": 258.3300037694669,
+   "textMinusNasaArcmin": -93.71070711121776,
+   "textPlusBijaMinusNasaArcmin": -147.31542983708323
+  },
+  "moon": {
+   "text": 216.7244220720873,
+   "textPlusBija": 215.16072111822768,
+   "nasa": 218.45752647388554,
+   "textMinusNasaArcmin": -103.98626410789461,
+   "textPlusBijaMinusNasaArcmin": -197.80832133947285
+  },
+  "mercury": {
+   "text": 240.3862155723092,
+   "textPlusBija": 240.61696183612617,
+   "nasa": 242.51818858223237,
+   "textMinusNasaArcmin": -127.9183805953903,
+   "textPlusBijaMinusNasaArcmin": -114.07360476637223
+  },
+  "venus": {
+   "text": 235.82163137920858,
+   "textPlusBija": 234.63612338595067,
+   "nasa": 234.3915091983938,
+   "textMinusNasaArcmin": 85.80733084888662,
+   "textPlusBijaMinusNasaArcmin": 14.676851253410062
+  },
+  "mars": {
+   "text": 215.98554319461607,
+   "textPlusBija": 215.92818960540535,
+   "nasa": 218.79547265985127,
+   "textMinusNasaArcmin": -168.59576791411203,
+   "textPlusBijaMinusNasaArcmin": -172.03698326675695
+  },
+  "jupiter": {
+   "text": 268.38233354772393,
+   "textPlusBija": 267.8130074387491,
+   "nasa": 265.7109964912172,
+   "textMinusNasaArcmin": 160.28022339040373,
+   "textPlusBijaMinusNasaArcmin": 126.12065685191284
+  },
+  "saturn": {
+   "text": 45.98805244714355,
+   "textPlusBija": 44.512888075909416,
+   "nasa": 53.19518483726472,
+   "textMinusNasaArcmin": -432.42794340727,
+   "textPlusBijaMinusNasaArcmin": -520.9378056813181
+  },
+  "rahu": {
+   "text": 267.5808956449327,
+   "textPlusBija": 137.24846980279676,
+   "nasa": 264.6966854948612,
+   "textMinusNasaArcmin": 173.05260900429064,
+   "textPlusBijaMinusNasaArcmin": -7646.892941523867
+  }
+ },
+ {
+  "ut": 2442048.5,
+  "sun": {
+   "text": 256.5032136681311,
+   "textPlusBija": 255.6115843954426,
+   "nasa": 258.06664559110504,
+   "textMinusNasaArcmin": -93.8059153784377,
+   "textPlusBijaMinusNasaArcmin": -147.3036717397429
+  },
+  "moon": {
+   "text": 340.1872464104532,
+   "textPlusBija": 342.6153818699315,
+   "nasa": 339.16593874102847,
+   "textMinusNasaArcmin": 61.2784601654846,
+   "textPlusBijaMinusNasaArcmin": 206.96658773418676
+  },
+  "mercury": {
+   "text": 253.4328339176637,
+   "textPlusBija": 254.02638399588545,
+   "nasa": 253.17035625114704,
+   "textMinusNasaArcmin": 15.748659990998705,
+   "textPlusBijaMinusNasaArcmin": 51.36166468430475
+  },
+  "venus": {
+   "text": 269.52137917279447,
+   "textPlusBija": 264.4389150202892,
+   "nasa": 289.14933366037803,
+   "textMinusNasaArcmin": -1177.6772692550142,
+   "textPlusBijaMinusNasaArcmin": -1482.6251184053306
+  },
+  "mars": {
+   "text": 6.863658005616708,
+   "textPlusBija": 6.374561174259782,
+   "nasa": 10.423132381963,
+   "textMinusNasaArcmin": -213.56846258077758,
+   "textPlusBijaMinusNasaArcmin": -242.91427246219328
+  },
+  "jupiter": {
+   "text": 294.91952221559717,
+   "textPlusBija": 294.46366256413853,
+   "nasa": 292.29093162979325,
+   "textMinusNasaArcmin": 157.71543514823523,
+   "textPlusBijaMinusNasaArcmin": 130.3638560607169
+  },
+  "saturn": {
+   "text": 61.673078758439075,
+   "textPlusBija": 59.67638220273119,
+   "nasa": 68.42118639827981,
+   "textMinusNasaArcmin": -404.8864583904444,
+   "textPlusBijaMinusNasaArcmin": -524.6882517329179
+  },
+  "rahu": {
+   "text": 248.2414391418751,
+   "textPlusBija": 118.83066502366898,
+   "nasa": 246.3874736236446,
+   "textMinusNasaArcmin": 111.23793109382973,
+   "textPlusBijaMinusNasaArcmin": -7653.408515998537
+  }
+ },
+ {
+  "ut": 2442413.5,
+  "sun": {
+   "text": 256.23827078787156,
+   "textPlusBija": 255.34245968947994,
+   "nasa": 257.7988680630216,
+   "textMinusNasaArcmin": -93.63583650900182,
+   "textPlusBijaMinusNasaArcmin": -147.38450241249723
+  },
+  "moon": {
+   "text": 113.2832920553766,
+   "textPlusBija": 123.93728544731721,
+   "nasa": 117.05266305216514,
+   "textMinusNasaArcmin": -226.1622598073123,
+   "textPlusBijaMinusNasaArcmin": 413.0773437091255
+  },
+  "mercury": {
+   "text": 266.6829075000483,
+   "textPlusBija": 267.95226537138,
+   "nasa": 264.9077925343637,
+   "textMinusNasaArcmin": 106.50689794107734,
+   "textPlusBijaMinusNasaArcmin": 182.6683702209755
+  },
+  "venus": {
+   "text": 273.11191321396507,
+   "textPlusBija": 272.64714011124613,
+   "nasa": 271.24523779728963,
+   "textMinusNasaArcmin": 112.00052500052608,
+   "textPlusBijaMinusNasaArcmin": 84.11413883738987
+  },
+  "mars": {
+   "text": 229.9745582240311,
+   "textPlusBija": 229.29544483177597,
+   "nasa": 232.82359418949318,
+   "textMinusNasaArcmin": -170.94215792772385,
+   "textPlusBijaMinusNasaArcmin": -211.6889614630344
+  },
+  "jupiter": {
+   "text": 323.7875300900613,
+   "textPlusBija": 323.65277416925846,
+   "nasa": 321.17919021928185,
+   "textMinusNasaArcmin": 156.50039224676675,
+   "textPlusBijaMinusNasaArcmin": 148.4150369986003
+  },
+  "saturn": {
+   "text": 77.41820193440277,
+   "textPlusBija": 75.0467162385562,
+   "nasa": 83.73877934692405,
+   "textMinusNasaArcmin": -379.23464475127645,
+   "textPlusBijaMinusNasaArcmin": -521.5237865020716
+  },
+  "rahu": {
+   "text": 228.9019826388176,
+   "textPlusBija": 101.04564987191543,
+   "nasa": 227.8177580685158,
+   "textMinusNasaArcmin": 65.05347421810882,
+   "textPlusBijaMinusNasaArcmin": -7606.326491796021
+  }
+ },
+ {
+  "ut": 2442778.5,
+  "sun": {
+   "text": 255.9733300105082,
+   "textPlusBija": 255.0814806544082,
+   "nasa": 257.54066716057037,
+   "textMinusNasaArcmin": -94.04022900373037,
+   "textPlusBijaMinusNasaArcmin": -147.55119036972758
+  },
+  "moon": {
+   "text": 248.72828483606975,
+   "textPlusBija": 250.9545780749056,
+   "nasa": 249.95098704365614,
+   "textMinusNasaArcmin": -73.36213245518366,
+   "textPlusBijaMinusNasaArcmin": 60.215461874968234
+  },
+  "mercury": {
+   "text": 274.2749888672989,
+   "textPlusBija": 277.18014176243173,
+   "nasa": 275.3016965402785,
+   "textMinusNasaArcmin": -61.60246037877755,
+   "textPlusBijaMinusNasaArcmin": 112.70671332919733
+  },
+  "venus": {
+   "text": 218.08616349905932,
+   "textPlusBija": 216.63764244200104,
+   "nasa": 217.23750493228317,
+   "textMinusNasaArcmin": 50.9195140065691,
+   "textPlusBijaMinusNasaArcmin": -35.99174941692638
+  },
+  "mars": {
+   "text": 52.336512646479726,
+   "textPlusBija": 55.67835559166349,
+   "nasa": 55.22067690160276,
+   "textMinusNasaArcmin": -173.04985530738196,
+   "textPlusBijaMinusNasaArcmin": 27.460721403643902
+  },
+  "jupiter": {
+   "text": 356.2320917043301,
+   "textPlusBija": 356.4988154301111,
+   "nasa": 353.3838966222125,
+   "textMinusNasaArcmin": 170.89170492705762,
+   "textPlusBijaMinusNasaArcmin": 186.89512847392052
+  },
+  "saturn": {
+   "text": 92.96986238478179,
+   "textPlusBija": 90.38655653710077,
+   "nasa": 98.90932788000805,
+   "textMinusNasaArcmin": -356.3679297135755,
+   "textPlusBijaMinusNasaArcmin": -511.3662805744383
+  },
+  "rahu": {
+   "text": 209.56252613575998,
+   "textPlusBija": 83.54372414563943,
+   "nasa": 208.70610437670814,
+   "textMinusNasaArcmin": 51.38530554311046,
+   "textPlusBijaMinusNasaArcmin": -7509.742813864121
+  }
+ },
+ {
+  "ut": 2443144.5,
+  "sun": {
+   "text": 256.73229006629043,
+   "textPlusBija": 255.83725810034832,
+   "nasa": 258.2976847400455,
+   "textMinusNasaArcmin": -93.92368042530393,
+   "textPlusBijaMinusNasaArcmin": -147.6255983818305
+  },
+  "moon": {
+   "text": 26.678443923909374,
+   "textPlusBija": 24.932161518523344,
+   "nasa": 28.101120089235906,
+   "textMinusNasaArcmin": -85.36056991959192,
+   "textPlusBijaMinusNasaArcmin": -190.1375142427539
+  },
+  "mercury": {
+   "text": 263.0593687952626,
+   "textPlusBija": 266.2010353810846,
+   "nasa": 269.74632145221585,
+   "textMinusNasaArcmin": -401.21715941719344,
+   "textPlusBijaMinusNasaArcmin": -212.71716426787634
+  },
+  "venus": {
+   "text": 303.43990704540084,
+   "textPlusBija": 303.3943360891318,
+   "nasa": 303.853861513104,
+   "textMinusNasaArcmin": -24.83726806218897,
+   "textPlusBijaMinusNasaArcmin": -27.57152543833172
+  },
+  "mars": {
+   "text": 244.95466776961192,
+   "textPlusBija": 243.76324646442424,
+   "nasa": 247.81272738503105,
+   "textMinusNasaArcmin": -171.4835769251482,
+   "textPlusBijaMinusNasaArcmin": -242.9688552364104
+  },
+  "jupiter": {
+   "text": 32.6737891785992,
+   "textPlusBija": 33.308433589772335,
+   "nasa": 29.36684445719459,
+   "textMinusNasaArcmin": 198.41668328427673,
+   "textPlusBijaMinusNasaArcmin": 236.49534795466482
+  },
+  "saturn": {
+   "text": 108.03311391301145,
+   "textPlusBija": 105.39584694134294,
+   "nasa": 113.66372437440987,
+   "textMinusNasaArcmin": -337.83662768390514,
+   "textPlusBijaMinusNasaArcmin": -496.07264598401656
+  },
+  "rahu": {
+   "text": 190.17008482036312,
+   "textPlusBija": 65.35552748588105,
+   "nasa": 188.99946896758536,
+   "textMinusNasaArcmin": 70.23695116666545,
+   "textPlusBijaMinusNasaArcmin": -7418.636488902258
+  }
+ },
+ {
+  "ut": 2443509.5,
+  "sun": {
+   "text": 256.4673453691095,
+   "textPlusBija": 255.5727597209243,
+   "nasa": 258.03183377749883,
+   "textMinusNasaArcmin": -93.86930450335852,
+   "textPlusBijaMinusNasaArcmin": -147.54444339447048
+  },
+  "moon": {
+   "text": 150.73543506973732,
+   "textPlusBija": 154.83183076447756,
+   "nasa": 150.07552323784682,
+   "textMinusNasaArcmin": 39.594709913429824,
+   "textPlusBijaMinusNasaArcmin": 285.3784515978458
+  },
+  "mercury": {
+   "text": 237.17475671490416,
+   "textPlusBija": 236.2945199200617,
+   "nasa": 238.9617870951538,
+   "textMinusNasaArcmin": -107.22182281497794,
+   "textPlusBijaMinusNasaArcmin": -160.036030505529
+  },
+  "venus": {
+   "text": 254.687081521372,
+   "textPlusBija": 253.7837182430901,
+   "nasa": 252.94939162764888,
+   "textMinusNasaArcmin": 104.2613936233869,
+   "textPlusBijaMinusNasaArcmin": 50.05959692647707
+  },
+  "mars": {
+   "text": 105.80811502186607,
+   "textPlusBija": 109.14734004461616,
+   "nasa": 106.87151128589232,
+   "textMinusNasaArcmin": -63.80377584157515,
+   "textPlusBijaMinusNasaArcmin": 136.54972552342912
+  },
+  "jupiter": {
+   "text": 71.36707495670471,
+   "textPlusBija": 72.22764465211782,
+   "nasa": 67.68640902500317,
+   "textMinusNasaArcmin": 220.83995590209238,
+   "textPlusBijaMinusNasaArcmin": 272.47413762687785
+  },
+  "saturn": {
+   "text": 122.5919073421382,
+   "textPlusBija": 120.04234483843038,
+   "nasa": 127.98193070749699,
+   "textMinusNasaArcmin": -323.40140192152717,
+   "textPlusBijaMinusNasaArcmin": -476.3751521439972
+  },
+  "rahu": {
+   "text": 170.83062831732605,
+   "textPlusBija": 46.24214923613329,
+   "nasa": 168.16460590458166,
+   "textMinusNasaArcmin": 159.96134476466295,
+   "textPlusBijaMinusNasaArcmin": -7315.3474001069
+  }
+ },
+ {
+  "ut": 2443874.5,
+  "sun": {
+   "text": 256.20240277448465,
+   "textPlusBija": 255.31261845444726,
+   "nasa": 257.7696233342216,
+   "textMinusNasaArcmin": -94.0332335842163,
+   "textPlusBijaMinusNasaArcmin": -147.42029278646157
+  },
+  "moon": {
+   "text": 284.62449453931356,
+   "textPlusBija": 294.48831936731517,
+   "nasa": 288.55808231342144,
+   "textMinusNasaArcmin": -236.01526644647268,
+   "textPlusBijaMinusNasaArcmin": 355.81422323362744
+  },
+  "mercury": {
+   "text": 234.19595474040096,
+   "textPlusBija": 233.9163435364875,
+   "nasa": 236.92187570518865,
+   "textMinusNasaArcmin": -163.55525788726138,
+   "textPlusBijaMinusNasaArcmin": -180.33193012207164
+  },
+  "venus": {
+   "text": 209.02640415476648,
+   "textPlusBija": 207.03288147973353,
+   "nasa": 212.2049043575464,
+   "textMinusNasaArcmin": -190.71001216679576,
+   "textPlusBijaMinusNasaArcmin": -310.3213726687693
+  },
+  "mars": {
+   "text": 259.7077449621885,
+   "textPlusBija": 257.8511858820125,
+   "nasa": 262.50880600974165,
+   "textMinusNasaArcmin": -168.06366285318973,
+   "textPlusBijaMinusNasaArcmin": -279.457207663753
+  },
+  "jupiter": {
+   "text": 108.51040032085942,
+   "textPlusBija": 109.24207129438645,
+   "nasa": 104.7994827475772,
+   "textMinusNasaArcmin": 222.65505439693297,
+   "textPlusBijaMinusNasaArcmin": 266.5553128085548
+  },
+  "saturn": {
+   "text": 136.4323641471275,
+   "textPlusBija": 134.0971248883235,
+   "nasa": 141.69605796157362,
+   "textMinusNasaArcmin": -315.82162886676764,
+   "textPlusBijaMinusNasaArcmin": -455.9359843950073
+  },
+  "rahu": {
+   "text": 151.49117181426845,
+   "textPlusBija": 26.374855618754793,
+   "nasa": 147.87166023019495,
+   "textMinusNasaArcmin": 217.1706950444104,
+   "textPlusBijaMinusNasaArcmin": -7289.80827668641
+  }
+ },
+ {
+  "ut": 2444239.5,
+  "sun": {
+   "text": 255.93746228275592,
+   "textPlusBija": 255.04611167219286,
+   "nasa": 257.50430402475024,
+   "textMinusNasaArcmin": -94.01050451965942,
+   "textPlusBijaMinusNasaArcmin": -147.49154115344425
+  },
+  "moon": {
+   "text": 59.51008387780688,
+   "textPlusBija": 61.26598480168201,
+   "nasa": 60.94715229251227,
+   "textMinusNasaArcmin": -86.22410488232362,
+   "textPlusBijaMinusNasaArcmin": 19.12995055018513
+  },
+  "mercury": {
+   "text": 244.40704873863262,
+   "textPlusBija": 244.77051304633108,
+   "nasa": 245.7455978054727,
+   "textMinusNasaArcmin": -80.31294401040441,
+   "textPlusBijaMinusNasaArcmin": -58.50508554849739
+  },
+  "venus": {
+   "text": 290.7147032671746,
+   "textPlusBija": 290.6532672251715,
+   "nasa": 289.18676792613735,
+   "textMinusNasaArcmin": 91.67612046223667,
+   "textPlusBijaMinusNasaArcmin": 87.98995794205098
+  },
+  "mars": {
+   "text": 139.09885717780733,
+   "textPlusBija": 143.014602954181,
+   "nasa": 141.76065320602646,
+   "textMinusNasaArcmin": -159.70776169314772,
+   "textPlusBijaMinusNasaArcmin": 75.23698488927151
+  },
+  "jupiter": {
+   "text": 141.56321822770536,
+   "textPlusBija": 141.87510999104552,
+   "nasa": 137.9873913287493,
+   "textMinusNasaArcmin": 214.5496139373631,
+   "textPlusBijaMinusNasaArcmin": 233.26311973777248
+  },
+  "saturn": {
+   "text": 149.5497632563998,
+   "textPlusBija": 147.5294564892215,
+   "nasa": 154.7763344097109,
+   "textMinusNasaArcmin": -313.594269198665,
+   "textPlusBijaMinusNasaArcmin": -434.81267522936207
+  },
+  "rahu": {
+   "text": 132.15171531121086,
+   "textPlusBija": 5.558871948841443,
+   "nasa": 128.2564792650021,
+   "textMinusNasaArcmin": 233.7141627725259,
+   "textPlusBijaMinusNasaArcmin": -7361.856438969639
+  }
+ },
+ {
+  "ut": 2444605.5,
+  "sun": {
+   "text": 256.69642152009783,
+   "textPlusBija": 255.80323107566096,
+   "nasa": 258.26222154129164,
+   "textMinusNasaArcmin": -93.94800127162853,
+   "textPlusBijaMinusNasaArcmin": -147.53942793784063
+  },
+  "moon": {
+   "text": 196.62584587249378,
+   "textPlusBija": 194.56300314135706,
+   "nasa": 197.87881664131942,
+   "textMinusNasaArcmin": -75.17824612953801,
+   "textPlusBijaMinusNasaArcmin": -198.9488099977433
+  },
+  "mercury": {
+   "text": 259.84190654933553,
+   "textPlusBija": 260.649295677536,
+   "nasa": 258.6040104507729,
+   "textMinusNasaArcmin": 74.27376591375946,
+   "textPlusBijaMinusNasaArcmin": 122.71711360578593
+  },
+  "venus": {
+   "text": 236.3818833539356,
+   "textPlusBija": 235.2124965946889,
+   "nasa": 234.91378576844397,
+   "textMinusNasaArcmin": 88.0858551294972,
+   "textPlusBijaMinusNasaArcmin": 17.922649574697402
+  },
+  "mars": {
+   "text": 275.94774763737075,
+   "textPlusBija": 273.68703908851285,
+   "nasa": 278.6074811775396,
+   "textMinusNasaArcmin": -159.58401241013235,
+   "textPlusBijaMinusNasaArcmin": -295.2265253416033
+  },
+  "jupiter": {
+   "text": 170.59073369708483,
+   "textPlusBija": 170.59956411267513,
+   "nasa": 167.28112919127534,
+   "textMinusNasaArcmin": 198.57627034856932,
+   "textPlusBijaMinusNasaArcmin": 199.10609528398535
+  },
+  "saturn": {
+   "text": 161.973452414884,
+   "textPlusBija": 160.33751304200268,
+   "nasa": 167.27667981463924,
+   "textMinusNasaArcmin": -318.19364398531377,
+   "textPlusBijaMinusNasaArcmin": -416.35000635818983
+  },
+  "rahu": {
+   "text": 112.75927399581403,
+   "textPlusBija": 343.67131188490833,
+   "nasa": 109.13375456666222,
+   "textMinusNasaArcmin": 217.5311657491085,
+   "textPlusBijaMinusNasaArcmin": -7527.746560905232
+  }
+ },
+ {
+  "ut": 2444970.5,
+  "sun": {
+   "text": 256.4314771088918,
+   "textPlusBija": 255.5426076659678,
+   "nasa": 258.001185436588,
+   "textMinusNasaArcmin": -94.18249966177314,
+   "textPlusBijaMinusNasaArcmin": -147.51466623721342
+  },
+  "moon": {
+   "text": 321.3790876227475,
+   "textPlusBija": 326.8690186587643,
+   "nasa": 321.0629216461832,
+   "textMinusNasaArcmin": 18.96995859385584,
+   "textPlusBijaMinusNasaArcmin": 348.3658207548637
+  },
+  "mercury": {
+   "text": 271.51647872861236,
+   "textPlusBija": 273.4266225708509,
+   "nasa": 270.283367430668,
+   "textMinusNasaArcmin": 73.98667787666,
+   "textPlusBijaMinusNasaArcmin": 188.59530841097583
+  },
+  "venus": {
+   "text": 265.3659780807531,
+   "textPlusBija": 260.11239440338136,
+   "nasa": 286.6600120357425,
+   "textMinusNasaArcmin": -1277.6420372993641,
+   "textPlusBijaMinusNasaArcmin": -1592.8570579416726
+  },
+  "mars": {
+   "text": 162.15961935496028,
+   "textPlusBija": 164.43486458858138,
+   "nasa": 164.81659215673665,
+   "textMinusNasaArcmin": -159.41836810658177,
+   "textPlusBijaMinusNasaArcmin": -22.903654089319616
+  },
+  "jupiter": {
+   "text": 196.82410361047295,
+   "textPlusBija": 196.64599743648319,
+   "nasa": 193.83298552142583,
+   "textMinusNasaArcmin": 179.46708534282718,
+   "textPlusBijaMinusNasaArcmin": 168.7807149034381
+  },
+  "saturn": {
+   "text": 173.75282174970647,
+   "textPlusBija": 172.5438385168826,
+   "nasa": 179.20645020859854,
+   "textMinusNasaArcmin": -327.21770753352416,
+   "textPlusBijaMinusNasaArcmin": -399.75670150295457
+  },
+  "rahu": {
+   "text": 93.41981749275644,
+   "textPlusBija": 321.6899156085632,
+   "nasa": 90.23044945595052,
+   "textMinusNasaArcmin": 191.362082208355,
+   "textPlusBijaMinusNasaArcmin": -7712.43203084324
+  }
+ },
+ {
+  "ut": 2445335.5,
+  "sun": {
+   "text": 256.1665347999015,
+   "textPlusBija": 255.27448345318498,
+   "nasa": 257.7349071377448,
+   "textMinusNasaArcmin": -94.102340270598,
+   "textPlusBijaMinusNasaArcmin": -147.62542107358794
+  },
+  "moon": {
+   "text": 95.97758961283883,
+   "textPlusBija": 104.98357110113233,
+   "nasa": 99.29292437789303,
+   "textMinusNasaArcmin": -198.9200859032522,
+   "textPlusBijaMinusNasaArcmin": 341.43880339435697
+  },
+  "mercury": {
+   "text": 273.18729036995114,
+   "textPlusBija": 276.8410403097539,
+   "nasa": 277.24621041649243,
+   "textMinusNasaArcmin": -243.53520279247732,
+   "textPlusBijaMinusNasaArcmin": -24.31020640431143
+  },
+  "venus": {
+   "text": 273.6806959470807,
+   "textPlusBija": 273.22351740688293,
+   "nasa": 271.78978569190645,
+   "textMinusNasaArcmin": 113.45461531045657,
+   "textPlusBijaMinusNasaArcmin": 86.02390289858931
+  },
+  "mars": {
+   "text": 292.3311022395884,
+   "textPlusBija": 289.46542035606853,
+   "nasa": 294.7455754624159,
+   "textMinusNasaArcmin": -144.86839336964977,
+   "textPlusBijaMinusNasaArcmin": -316.80930638083845
+  },
+  "jupiter": {
+   "text": 221.7064507568386,
+   "textPlusBija": 221.37887259035585,
+   "nasa": 218.91973208866114,
+   "textMinusNasaArcmin": 167.2031200906474,
+   "textPlusBijaMinusNasaArcmin": 147.54843010168145
+  },
+  "saturn": {
+   "text": 184.97496112150395,
+   "textPlusBija": 184.21481079715943,
+   "nasa": 190.64623735040482,
+   "textMinusNasaArcmin": -340.27657373405185,
+   "textPlusBijaMinusNasaArcmin": -385.88559319472154
+  },
+  "rahu": {
+   "text": 74.08036098969885,
+   "textPlusBija": 300.28493566308504,
+   "nasa": 72.01118602949322,
+   "textMinusNasaArcmin": 124.15049761233773,
+   "textPlusBijaMinusNasaArcmin": -7903.57502198449
+  }
+ },
+ {
+  "ut": 2445700.5,
+  "sun": {
+   "text": 255.90159459346737,
+   "textPlusBija": 255.0108968820199,
+   "nasa": 257.474136345701,
+   "textMinusNasaArcmin": -94.35250513401967,
+   "textPlusBijaMinusNasaArcmin": -147.79436782086634
+  },
+  "moon": {
+   "text": 230.19639311167472,
+   "textPlusBija": 231.85341437901457,
+   "nasa": 231.84091389939,
+   "textMinusNasaArcmin": -98.67124726291591,
+   "textPlusBijaMinusNasaArcmin": 0.7500287774780645
+  },
+  "mercury": {
+   "text": 251.19378436225608,
+   "textPlusBija": 252.37540524296116,
+   "nasa": 255.85286227738527,
+   "textMinusNasaArcmin": -279.54467490775124,
+   "textPlusBijaMinusNasaArcmin": -208.64742206544636
+  },
+  "venus": {
+   "text": 218.53540103791528,
+   "textPlusBija": 217.09624033463933,
+   "nasa": 217.62916875497785,
+   "textMinusNasaArcmin": 54.37393697624544,
+   "textPlusBijaMinusNasaArcmin": -31.975705220314698
+  },
+  "mars": {
+   "text": 179.74985247490477,
+   "textPlusBija": 181.2587017680919,
+   "nasa": 182.39179670334033,
+   "textMinusNasaArcmin": -158.51665370613372,
+   "textPlusBijaMinusNasaArcmin": -67.9856961149028
+  },
+  "jupiter": {
+   "text": 246.3673421175262,
+   "textPlusBija": 245.87408633493772,
+   "nasa": 243.6391369605351,
+   "textMinusNasaArcmin": 163.6923094194657,
+   "textPlusBijaMinusNasaArcmin": 134.09696246415876
+  },
+  "saturn": {
+   "text": 195.7284990010795,
+   "textPlusBija": 195.4206776058628,
+   "nasa": 201.6700204440233,
+   "textMinusNasaArcmin": -356.4912865766268,
+   "textPlusBijaMinusNasaArcmin": -374.9605702896293
+  },
+  "rahu": {
+   "text": 54.74090448666175,
+   "textPlusBija": 279.9540693339544,
+   "nasa": 53.62272707086515,
+   "textMinusNasaArcmin": 67.09064494779567,
+   "textPlusBijaMinusNasaArcmin": -8020.119464214645
+  }
+ },
+ {
+  "ut": 2446066.5,
+  "sun": {
+   "text": 256.66055301304925,
+   "textPlusBija": 255.76542946325128,
+   "nasa": 258.2307396138043,
+   "textMinusNasaArcmin": -94.21119604530304,
+   "textPlusBijaMinusNasaArcmin": -147.91860903317968
+  },
+  "moon": {
+   "text": 6.5834081961291915,
+   "textPlusBija": 4.451416220649662,
+   "nasa": 7.415317901555625,
+   "textMinusNasaArcmin": -49.914582325586,
+   "textPlusBijaMinusNasaArcmin": -177.83410085435727
+  },
+  "mercury": {
+   "text": 233.44769592254826,
+   "textPlusBija": 232.64282905086134,
+   "nasa": 235.68815862375618,
+   "textMinusNasaArcmin": -134.42776207247505,
+   "textPlusBijaMinusNasaArcmin": -182.71977437368722
+  },
+  "venus": {
+   "text": 303.5190576629791,
+   "textPlusBija": 303.4341220582945,
+   "nasa": 304.06872454322286,
+   "textMinusNasaArcmin": -32.98001281462575,
+   "textPlusBijaMinusNasaArcmin": -38.0761490957002
+  },
+  "mars": {
+   "text": 310.680067765781,
+   "textPlusBija": 307.68651235358834,
+   "nasa": 312.8537790986626,
+   "textMinusNasaArcmin": -130.42267997289397,
+   "textPlusBijaMinusNasaArcmin": -310.0360047044547
+  },
+  "jupiter": {
+   "text": 271.95898539459114,
+   "textPlusBija": 271.34339365623055,
+   "nasa": 269.1715983552082,
+   "textMinusNasaArcmin": 167.24322236297783,
+   "textPlusBijaMinusNasaArcmin": 130.30771806134564
+  },
+  "saturn": {
+   "text": 206.1943254069162,
+   "textPlusBija": 206.32823720694773,
+   "nasa": 212.4446995418266,
+   "textMinusNasaArcmin": -375.0224480946241,
+   "textPlusBijaMinusNasaArcmin": -366.98774009273507
+  },
+  "rahu": {
+   "text": 35.34846317126491,
+   "textPlusBija": 260.57503094175456,
+   "nasa": 34.302129901243006,
+   "textMinusNasaArcmin": 62.77999620131425,
+   "textPlusBijaMinusNasaArcmin": -8023.625937569305
+  }
+ },
+ {
+  "ut": 2446431.5,
+  "sun": {
+   "text": 256.39560888713766,
+   "textPlusBija": 255.49945937754217,
+   "nasa": 257.965453025011,
+   "textMinusNasaArcmin": -94.19064827240163,
+   "textPlusBijaMinusNasaArcmin": -147.95961884812925
+  },
+  "moon": {
+   "text": 132.11896721047285,
+   "textPlusBija": 139.06958633934585,
+   "nasa": 132.77249344577837,
+   "textMinusNasaArcmin": -39.211574118331214,
+   "textPlusBijaMinusNasaArcmin": 377.82557361404713
+  },
+  "mercury": {
+   "text": 238.15234431884446,
+   "textPlusBija": 238.25303025596384,
+   "nasa": 240.5797701001793,
+   "textMinusNasaArcmin": -145.64554688009082,
+   "textPlusBijaMinusNasaArcmin": -139.60439065292633
+  },
+  "venus": {
+   "text": 255.2718365236847,
+   "textPlusBija": 254.37472494834822,
+   "nasa": 253.50389769817002,
+   "textMinusNasaArcmin": 106.07632953088059,
+   "textPlusBijaMinusNasaArcmin": 52.249635010689985
+  },
+  "mars": {
+   "text": 195.51975398567313,
+   "textPlusBija": 196.2572823802061,
+   "nasa": 198.27010095176774,
+   "textMinusNasaArcmin": -165.02081796567663,
+   "textPlusBijaMinusNasaArcmin": -120.76911429369488
+  },
+  "jupiter": {
+   "text": 298.7541805449046,
+   "textPlusBija": 298.26255361524727,
+   "nasa": 295.95384573298134,
+   "textMinusNasaArcmin": 168.02008871539672,
+   "textPlusBijaMinusNasaArcmin": 138.5224729359561
+  },
+  "saturn": {
+   "text": 216.2850953455944,
+   "textPlusBija": 216.83639155058984,
+   "nasa": 222.85933216457283,
+   "textMinusNasaArcmin": -394.45420913870527,
+   "textPlusBijaMinusNasaArcmin": -361.3764368389815
+  },
+  "rahu": {
+   "text": 16.009006668207316,
+   "textPlusBija": 241.54620523705535,
+   "nasa": 14.510849173298993,
+   "textMinusNasaArcmin": 89.8894496944994,
+   "textPlusBijaMinusNasaArcmin": -7977.87863617462
+  }
+ },
+ {
+  "ut": 2446796.5,
+  "sun": {
+   "text": 256.13066686412225,
+   "textPlusBija": 255.2387317088362,
+   "nasa": 257.70464879721453,
+   "textMinusNasaArcmin": -94.43891598553704,
+   "textPlusBijaMinusNasaArcmin": -147.95502530270258
+  },
+  "moon": {
+   "text": 267.32596824557805,
+   "textPlusBija": 275.0669478093291,
+   "nasa": 270.1401588054945,
+   "textMinusNasaArcmin": -168.85143359498554,
+   "textPlusBijaMinusNasaArcmin": 295.6073402300751
+  },
+  "mercury": {
+   "text": 250.64514929645728,
+   "textPlusBija": 251.16616850679156,
+   "nasa": 250.86494029656,
+   "textMinusNasaArcmin": -13.18746000616386,
+   "textPlusBijaMinusNasaArcmin": 18.07369261389681
+  },
+  "venus": {
+   "text": 208.95126272997405,
+   "textPlusBija": 207.0100370760789,
+   "nasa": 211.7702247452729,
+   "textMinusNasaArcmin": -169.1377209179319,
+   "textPlusBijaMinusNasaArcmin": -285.61126015164234
+  },
+  "mars": {
+   "text": 330.1430201915264,
+   "textPlusBija": 327.17668272088724,
+   "nasa": 332.43339741669126,
+   "textMinusNasaArcmin": -137.42263350989336,
+   "textPlusBijaMinusNasaArcmin": -315.40288174824127
+  },
+  "jupiter": {
+   "text": 328.0454136174291,
+   "textPlusBija": 327.87700645494215,
+   "nasa": 325.1939837325747,
+   "textMinusNasaArcmin": 171.08579309126642,
+   "textPlusBijaMinusNasaArcmin": 160.9813633420481
+  },
+  "saturn": {
+   "text": 226.16945782262957,
+   "textPlusBija": 227.0991989132758,
+   "nasa": 233.06669597625796,
+   "textMinusNasaArcmin": -413.8342892177036,
+   "textPlusBijaMinusNasaArcmin": -358.04982377893225
+  },
+  "rahu": {
+   "text": 356.6695501651497,
+   "textPlusBija": 222.9766053476119,
+   "nasa": 354.52243496730176,
+   "textMinusNasaArcmin": 128.82691187087627,
+   "textPlusBijaMinusNasaArcmin": -7892.749777181395
+  }
+ },
+ {
+  "ut": 2447161.5,
+  "sun": {
+   "text": 255.8657269433227,
+   "textPlusBija": 254.9736587008391,
+   "nasa": 257.44464059539314,
+   "textMinusNasaArcmin": -94.7348191242264,
+   "textPlusBijaMinusNasaArcmin": -148.25891367324004
+  },
+  "moon": {
+   "text": 40.78820448935701,
+   "textPlusBija": 42.05480315375837,
+   "nasa": 42.67732978188127,
+   "textMinusNasaArcmin": -113.34751755145574,
+   "textPlusBijaMinusNasaArcmin": -37.35159768737432
+  },
+  "mercury": {
+   "text": 264.19985160815645,
+   "textPlusBija": 265.2624371794774,
+   "nasa": 262.51907487983954,
+   "textMinusNasaArcmin": 100.84660369901485,
+   "textPlusBijaMinusNasaArcmin": 164.6017379782711
+  },
+  "venus": {
+   "text": 291.1967308846459,
+   "textPlusBija": 291.1409843234742,
+   "nasa": 289.6790668246763,
+   "textMinusNasaArcmin": 91.05984359817627,
+   "textPlusBijaMinusNasaArcmin": 87.71504992787074
+  },
+  "mars": {
+   "text": 209.76532289073813,
+   "textPlusBija": 209.91320821499278,
+   "nasa": 212.5944597715669,
+   "textMinusNasaArcmin": -169.7482128497262,
+   "textPlusBijaMinusNasaArcmin": -160.87509339444577
+  },
+  "jupiter": {
+   "text": 1.0670062522081933,
+   "textPlusBija": 1.3124009355756812,
+   "nasa": 357.90397913615135,
+   "textMinusNasaArcmin": 189.78162696341127,
+   "textPlusBijaMinusNasaArcmin": 204.50530796546164
+  },
+  "saturn": {
+   "text": 235.91441717207462,
+   "textPlusBija": 237.17436254937502,
+   "nasa": 243.1342104041778,
+   "textMinusNasaArcmin": -433.18759392619035,
+   "textPlusBijaMinusNasaArcmin": -357.5908712881699
+  },
+  "rahu": {
+   "text": 337.3300936620921,
+   "textPlusBija": 204.67448358369506,
+   "nasa": 334.37663673811744,
+   "textMinusNasaArcmin": 177.20741543848024,
+   "textPlusBijaMinusNasaArcmin": -7782.12918926534
+  }
+ },
+ {
+  "ut": 2447527.5,
+  "sun": {
+   "text": 256.62468454480455,
+   "textPlusBija": 255.72981064060184,
+   "nasa": 258.20393519883214,
+   "textMinusNasaArcmin": -94.75503924165537,
+   "textPlusBijaMinusNasaArcmin": -148.44747349381635
+  },
+  "moon": {
+   "text": 176.5651249814712,
+   "textPlusBija": 174.52497000484357,
+   "nasa": 176.83834596240592,
+   "textMinusNasaArcmin": -16.393258856083435,
+   "textPlusBijaMinusNasaArcmin": -138.80255745374313
+  },
+  "mercury": {
+   "text": 274.5661573934466,
+   "textPlusBija": 277.29111649352467,
+   "nasa": 275.0062855686815,
+   "textMinusNasaArcmin": -26.407690514095066,
+   "textPlusBijaMinusNasaArcmin": 137.08985549058636
+  },
+  "venus": {
+   "text": 236.94785787479438,
+   "textPlusBija": 235.790989401876,
+   "nasa": 235.44868891889246,
+   "textMinusNasaArcmin": 89.95013735411534,
+   "textPlusBijaMinusNasaArcmin": 20.538028979014484
+  },
+  "mars": {
+   "text": 354.71812819972695,
+   "textPlusBija": 353.23768011644233,
+   "nasa": 357.85742378827877,
+   "textMinusNasaArcmin": -188.35773531310906,
+   "textPlusBijaMinusNasaArcmin": -277.1846203101893
+  },
+  "jupiter": {
+   "text": 38.00179527867476,
+   "textPlusBija": 38.63382686152238,
+   "nasa": 34.38133978792308,
+   "textMinusNasaArcmin": 217.22732944510088,
+   "textPlusBijaMinusNasaArcmin": 255.14922441595746
+  },
+  "saturn": {
+   "text": 245.71974409413815,
+   "textPlusBija": 247.25402752857417,
+   "nasa": 253.247563750351,
+   "textMinusNasaArcmin": -451.6691793727705,
+   "textPlusBijaMinusNasaArcmin": -359.61217330661106
+  },
+  "rahu": {
+   "text": 317.93765234671577,
+   "textPlusBija": 185.33273305403213,
+   "nasa": 314.26612266235827,
+   "textMinusNasaArcmin": 220.2917810614497,
+   "textPlusBijaMinusNasaArcmin": -7736.003376499564
+  }
+ },
+ {
+  "ut": 2447892.5,
+  "sun": {
+   "text": 256.35974070452755,
+   "textPlusBija": 255.4682269695886,
+   "nasa": 257.9438325276101,
+   "textMinusNasaArcmin": -95.04550938495186,
+   "textPlusBijaMinusNasaArcmin": -148.53633348128653
+  },
+  "moon": {
+   "text": 302.95295788074884,
+   "textPlusBija": 311.20325866423514,
+   "nasa": 304.1966512596316,
+   "textMinusNasaArcmin": -74.62160273296604,
+   "textPlusBijaMinusNasaArcmin": 420.39644427621175
+  },
+  "mercury": {
+   "text": 266.85100878954546,
+   "textPlusBija": 270.44263492876644,
+   "nasa": 273.4347671236096,
+   "textMinusNasaArcmin": -395.02550004384943,
+   "textPlusBijaMinusNasaArcmin": -179.52793169059078
+  },
+  "venus": {
+   "text": 261.02217960067605,
+   "textPlusBija": 255.6463829901768,
+   "nasa": 283.92116385734425,
+   "textMinusNasaArcmin": -1373.939055400092,
+   "textPlusBijaMinusNasaArcmin": -1696.4868520300495
+  },
+  "mars": {
+   "text": 224.41041937810795,
+   "textPlusBija": 223.94699707666393,
+   "nasa": 227.28759144714854,
+   "textMinusNasaArcmin": -172.6303241424358,
+   "textPlusBijaMinusNasaArcmin": -200.43566222907657
+  },
+  "jupiter": {
+   "text": 76.714750748313,
+   "textPlusBija": 77.59021438086359,
+   "nasa": 72.8554168318073,
+   "textMinusNasaArcmin": 231.56003499034145,
+   "textPlusBijaMinusNasaArcmin": 284.0878529433752
+  },
+  "saturn": {
+   "text": 255.43439267005306,
+   "textPlusBija": 257.18091875685695,
+   "nasa": 263.2376911374196,
+   "textMinusNasaArcmin": -468.19790804199107,
+   "textPlusBijaMinusNasaArcmin": -363.4063428337538
+  },
+  "rahu": {
+   "text": 298.5981958436582,
+   "textPlusBija": 166.26163793009005,
+   "nasa": 294.4997623023693,
+   "textMinusNasaArcmin": 245.90601247733392,
+   "textPlusBijaMinusNasaArcmin": -7694.287462336752
+  }
+ },
+ {
+  "ut": 2448257.5,
+  "sun": {
+   "text": 256.09479896714686,
+   "textPlusBija": 255.2005462793877,
+   "nasa": 257.67957698212695,
+   "textMinusNasaArcmin": -95.0866808988053,
+   "textPlusBijaMinusNasaArcmin": -148.74184216435424
+  },
+  "moon": {
+   "text": 78.65484611084614,
+   "textPlusBija": 85.56922921544759,
+   "nasa": 80.85810147660357,
+   "textMinusNasaArcmin": -132.1953219454457,
+   "textPlusBijaMinusNasaArcmin": 282.66766433064254
+  },
+  "mercury": {
+   "text": 239.91344976916258,
+   "textPlusBija": 239.27223912487148,
+   "nasa": 241.93636754059082,
+   "textMinusNasaArcmin": -121.37506628569439,
+   "textPlusBijaMinusNasaArcmin": -159.84770494316254
+  },
+  "venus": {
+   "text": 274.2378279874659,
+   "textPlusBija": 273.78524527463924,
+   "nasa": 272.3460992014567,
+   "textMinusNasaArcmin": 113.50372716055175,
+   "textPlusBijaMinusNasaArcmin": 86.3487643909491
+  },
+  "mars": {
+   "text": 31.40803854985879,
+   "textPlusBija": 33.38942984009509,
+   "nasa": 35.37936248707996,
+   "textMinusNasaArcmin": -238.27943623327013,
+   "textPlusBijaMinusNasaArcmin": -119.39595881909041
+  },
+  "jupiter": {
+   "text": 113.38517146168797,
+   "textPlusBija": 114.09074381958675,
+   "nasa": 109.60672192300547,
+   "textMinusNasaArcmin": 226.70697232095048,
+   "textPlusBijaMinusNasaArcmin": 269.0413137948769
+  },
+  "saturn": {
+   "text": 265.2320266978036,
+   "textPlusBija": 267.13115805179734,
+   "nasa": 273.28715226828194,
+   "textMinusNasaArcmin": -483.3075342287021,
+   "textPlusBijaMinusNasaArcmin": -369.359652989076
+  },
+  "rahu": {
+   "text": 279.2587393406006,
+   "textPlusBija": 147.63100658518488,
+   "nasa": 275.66802708913826,
+   "textMinusNasaArcmin": 215.4427350877393,
+   "textPlusBijaMinusNasaArcmin": -7682.221230237202
+  }
+ },
+ {
+  "ut": 2448622.5,
+  "sun": {
+   "text": 255.8298593319819,
+   "textPlusBija": 254.9372258416438,
+   "nasa": 257.4201454417756,
+   "textMinusNasaArcmin": -95.41716658762256,
+   "textPlusBijaMinusNasaArcmin": -148.97517600791272
+  },
+  "moon": {
+   "text": 211.28551719677077,
+   "textPlusBija": 212.26610449843338,
+   "nasa": 213.76755328458796,
+   "textMinusNasaArcmin": -148.92216526903155,
+   "textPlusBijaMinusNasaArcmin": -90.0869271692784
+  },
+  "mercury": {
+   "text": 232.97234279331641,
+   "textPlusBija": 232.49202096059503,
+   "nasa": 235.658409630116,
+   "textMinusNasaArcmin": -161.16401020797585,
+   "textPlusBijaMinusNasaArcmin": -189.98332017126242
+  },
+  "venus": {
+   "text": 218.98553020540686,
+   "textPlusBija": 217.55464128044719,
+   "nasa": 218.045246634818,
+   "textMinusNasaArcmin": 56.41701423533164,
+   "textPlusBijaMinusNasaArcmin": -29.436321262252253
+  },
+  "mars": {
+   "text": 238.51078498454004,
+   "textPlusBija": 237.51380673304573,
+   "nasa": 241.3989335503843,
+   "textMinusNasaArcmin": -173.28891395065568,
+   "textPlusBijaMinusNasaArcmin": -233.10760904031443
+  },
+  "jupiter": {
+   "text": 145.80785639463392,
+   "textPlusBija": 146.098505346602,
+   "nasa": 142.23660767570095,
+   "textMinusNasaArcmin": 214.27492313597784,
+   "textPlusBijaMinusNasaArcmin": 231.71386025406093
+  },
+  "saturn": {
+   "text": 275.171744498552,
+   "textPlusBija": 277.1677942404199,
+   "nasa": 283.464813663677,
+   "textMinusNasaArcmin": -497.5841499074977,
+   "textPlusBijaMinusNasaArcmin": -377.82116539542585
+  },
+  "rahu": {
+   "text": 259.91928283754305,
+   "textPlusBija": 129.4922675723592,
+   "nasa": 257.47015297600865,
+   "textMinusNasaArcmin": 146.94779169206413,
+   "textPlusBijaMinusNasaArcmin": -7678.673124218969
+  }
+ },
+ {
+  "ut": 2448988.5,
+  "sun": {
+   "text": 256.58881611536344,
+   "textPlusBija": 255.69472670145012,
+   "nasa": 258.18061934456523,
+   "textMinusNasaArcmin": -95.50819375210723,
+   "textPlusBijaMinusNasaArcmin": -149.15355858690472
+  },
+  "moon": {
+   "text": 346.5812835748512,
+   "textPlusBija": 344.75049343493436,
+   "nasa": 346.51142187739146,
+   "textMinusNasaArcmin": 4.191701847586272,
+   "textPlusBijaMinusNasaArcmin": -105.655706547426
+  },
+  "mercury": {
+   "text": 243.51125057253606,
+   "textPlusBija": 243.86099430560307,
+   "nasa": 245.13973712292648,
+   "textMinusNasaArcmin": -97.70919302342519,
+   "textPlusBijaMinusNasaArcmin": -76.724569039406
+  },
+  "venus": {
+   "text": 303.5375217843831,
+   "textPlusBija": 303.4078414946546,
+   "nasa": 304.27519208284093,
+   "textMinusNasaArcmin": -44.26021790746973,
+   "textPlusBijaMinusNasaArcmin": -52.04103529117788
+  },
+  "mars": {
+   "text": 87.10793251652267,
+   "textPlusBija": 89.9468023431267,
+   "nasa": 88.01290873678715,
+   "textMinusNasaArcmin": -54.29857321586922,
+   "textPlusBijaMinusNasaArcmin": 116.03361638037228
+  },
+  "jupiter": {
+   "text": 174.36180760452544,
+   "textPlusBija": 174.3556898979782,
+   "nasa": 171.0791043193849,
+   "textMinusNasaArcmin": 196.96219710843252,
+   "textPlusBijaMinusNasaArcmin": 196.59513471559538
+  },
+  "saturn": {
+   "text": 285.4391146391924,
+   "textPlusBija": 287.4692996966313,
+   "nasa": 293.9451967543598,
+   "textMinusNasaArcmin": -510.36492691004577,
+   "textPlusBijaMinusNasaArcmin": -388.5538234637102
+  },
+  "rahu": {
+   "text": 240.52684152214619,
+   "textPlusBija": 111.32573250560097,
+   "nasa": 238.91345340944872,
+   "textMinusNasaArcmin": 96.80328676184787,
+   "textPlusBijaMinusNasaArcmin": -7655.2632542308675
+  }
+ },
+ {
+  "ut": 2449353.5,
+  "sun": {
+   "text": 256.3238725607212,
+   "textPlusBija": 255.43080438734432,
+   "nasa": 257.9170191531085,
+   "textMinusNasaArcmin": -95.5887955432388,
+   "textPlusBijaMinusNasaArcmin": -149.1728859458556
+  },
+  "moon": {
+   "text": 113.87764678425691,
+   "textPlusBija": 122.85281928804142,
+   "nasa": 115.86094908422984,
+   "textMinusNasaArcmin": -118.99813799837602,
+   "textPlusBijaMinusNasaArcmin": 419.51221222869356
+  },
+  "mercury": {
+   "text": 257.0922839464955,
+   "textPlusBija": 257.78278539159373,
+   "nasa": 256.2440794366993,
+   "textMinusNasaArcmin": 50.89227058777396,
+   "textPlusBijaMinusNasaArcmin": 92.32235729366379
+  },
+  "venus": {
+   "text": 255.85691165742705,
+   "textPlusBija": 254.9705927406252,
+   "nasa": 254.0726312770314,
+   "textMinusNasaArcmin": 107.05682282373856,
+   "textPlusBijaMinusNasaArcmin": 53.877687815628974
+  },
+  "mars": {
+   "text": 253.78254050802352,
+   "textPlusBija": 252.1296390306552,
+   "nasa": 256.6495071414927,
+   "textMinusNasaArcmin": -172.0179980081497,
+   "textPlusBijaMinusNasaArcmin": -271.192086650247
+  },
+  "jupiter": {
+   "text": 200.32625576863794,
+   "textPlusBija": 200.12300362449184,
+   "nasa": 197.33832425377204,
+   "textMinusNasaArcmin": 179.2758908919535,
+   "textPlusBijaMinusNasaArcmin": 167.08076224318802
+  },
+  "saturn": {
+   "text": 295.87963437369206,
+   "textPlusBija": 297.88782203757523,
+   "nasa": 304.58010944188334,
+   "textMinusNasaArcmin": -522.0285040914769,
+   "textPlusBijaMinusNasaArcmin": -401.5372442584828
+  },
+  "rahu": {
+   "text": 221.18738501910912,
+   "textPlusBija": 93.75312605016296,
+   "nasa": 220.01660787163541,
+   "textMinusNasaArcmin": 70.246628848422,
+   "textPlusBijaMinusNasaArcmin": -7575.808909288348
+  }
+ },
+ {
+  "ut": 2449718.5,
+  "sun": {
+   "text": 256.05893110863497,
+   "textPlusBija": 255.16933809181967,
+   "nasa": 257.654236918936,
+   "textMinusNasaArcmin": -95.71834861806336,
+   "textPlusBijaMinusNasaArcmin": -149.09392962697947
+  },
+  "moon": {
+   "text": 249.9519988884773,
+   "textPlusBija": 255.98865011563828,
+   "nasa": 251.3292589481788,
+   "textMinusNasaArcmin": -82.63560358208908,
+   "textPlusBijaMinusNasaArcmin": 279.56347004756935
+  },
+  "mercury": {
+   "text": 269.52741049969364,
+   "textPlusBija": 271.14159771392724,
+   "nasa": 267.994043985394,
+   "textMinusNasaArcmin": 92.00199085797861,
+   "textPlusBijaMinusNasaArcmin": 188.8532237119978
+  },
+  "venus": {
+   "text": 208.87665830372546,
+   "textPlusBija": 206.98541915523936,
+   "nasa": 211.42140607685326,
+   "textMinusNasaArcmin": -152.68486638766774,
+   "textPlusBijaMinusNasaArcmin": -266.1592152968325
+  },
+  "mars": {
+   "text": 127.71136960148175,
+   "textPlusBija": 132.22670459521498,
+   "nasa": 130.21036145242192,
+   "textMinusNasaArcmin": -149.93951105641034,
+   "textPlusBijaMinusNasaArcmin": 120.98058856758543
+  },
+  "jupiter": {
+   "text": 225.10940377995587,
+   "textPlusBija": 224.74363171623054,
+   "nasa": 222.29618499765513,
+   "textMinusNasaArcmin": 168.79312693804422,
+   "textPlusBijaMinusNasaArcmin": 146.846803114521
+  },
+  "saturn": {
+   "text": 306.68847739385734,
+   "textPlusBija": 308.6095893666537,
+   "nasa": 315.5550183939081,
+   "textMinusNasaArcmin": -531.9924600030447,
+   "textPlusBijaMinusNasaArcmin": -416.72574163526184
+  },
+  "rahu": {
+   "text": 201.8479285160515,
+   "textPlusBija": 75.93965692191483,
+   "nasa": 200.85165234564,
+   "textMinusNasaArcmin": 59.77657022469032,
+   "textPlusBijaMinusNasaArcmin": -7494.71972542351
+  }
+ },
+ {
+  "ut": 2450083.5,
+  "sun": {
+   "text": 255.79399175944482,
+   "textPlusBija": 254.90347850437854,
+   "nasa": 257.3893055750149,
+   "textMinusNasaArcmin": -95.71882893420307,
+   "textPlusBijaMinusNasaArcmin": -149.14962423818
+  },
+  "moon": {
+   "text": 21.691834065631703,
+   "textPlusBija": 22.26993744609001,
+   "nasa": 24.24188934692279,
+   "textMinusNasaArcmin": -153.0033168774652,
+   "textPlusBijaMinusNasaArcmin": -118.31711404996604
+  },
+  "mercury": {
+   "text": 273.872186717728,
+   "textPlusBija": 277.25137391796216,
+   "nasa": 276.69056977721266,
+   "textMinusNasaArcmin": -169.10298356907788,
+   "textPlusBijaMinusNasaArcmin": 33.6482484449698
+  },
+  "venus": {
+   "text": 291.66698525746665,
+   "textPlusBija": 291.61950458203864,
+   "nasa": 290.1703674794693,
+   "textMinusNasaArcmin": 89.79706667984145,
+   "textPlusBijaMinusNasaArcmin": 86.94822615416115
+  },
+  "mars": {
+   "text": 268.9358520920534,
+   "textPlusBija": 266.87035263453004,
+   "nasa": 271.71953436658555,
+   "textMinusNasaArcmin": -167.02093647193007,
+   "textPlusBijaMinusNasaArcmin": -290.95090392332736
+  },
+  "jupiter": {
+   "text": 249.81866888035745,
+   "textPlusBija": 249.2781374565293,
+   "nasa": 247.02729491955733,
+   "textMinusNasaArcmin": 167.4824376480069,
+   "textPlusBijaMinusNasaArcmin": 135.05055221831756
+  },
+  "saturn": {
+   "text": 317.94959847315283,
+   "textPlusBija": 319.70716790555423,
+   "nasa": 326.94468114085885,
+   "textMinusNasaArcmin": -539.7049600623609,
+   "textPlusBijaMinusNasaArcmin": -434.25079411827704
+  },
+  "rahu": {
+   "text": 182.5084720129939,
+   "textPlusBija": 57.50902499867249,
+   "nasa": 181.0229608914475,
+   "textMinusNasaArcmin": 89.13066729278454,
+   "textPlusBijaMinusNasaArcmin": -7410.836153566499
+  }
+ },
+ {
+  "ut": 2450449.5,
+  "sun": {
+   "text": 256.55294772472627,
+   "textPlusBija": 255.6572154778795,
+   "nasa": 258.14191488860956,
+   "textMinusNasaArcmin": -95.33802983299779,
+   "textPlusBijaMinusNasaArcmin": -149.08196464380353
+  },
+  "moon": {
+   "text": 156.644522986112,
+   "textPlusBija": 155.64540244177363,
+   "nasa": 156.272316506278,
+   "textMinusNasaArcmin": 22.332388790040337,
+   "textPlusBijaMinusNasaArcmin": -37.61484387026087
+  },
+  "mercury": {
+   "text": 255.21602104508088,
+   "textPlusBija": 257.08470573673765,
+   "nasa": 260.64190630187545,
+   "textMinusNasaArcmin": -325.55311540767434,
+   "textPlusBijaMinusNasaArcmin": -213.4320339082683
+  },
+  "venus": {
+   "text": 237.5085521588223,
+   "textPlusBija": 236.36475994757393,
+   "nasa": 235.98079546031795,
+   "textMinusNasaArcmin": 91.66540191026174,
+   "textPlusBijaMinusNasaArcmin": 23.037869235357107
+  },
+  "mars": {
+   "text": 154.00504068225624,
+   "textPlusBija": 156.8067409656062,
+   "nasa": 156.77139898333576,
+   "textMinusNasaArcmin": -165.98149806477124,
+   "textPlusBijaMinusNasaArcmin": 2.1205189362228793
+  },
+  "jupiter": {
+   "text": 275.56335230309725,
+   "textPlusBija": 274.9262446103537,
+   "nasa": 272.7037950251456,
+   "textMinusNasaArcmin": 171.57343667709821,
+   "textPlusBijaMinusNasaArcmin": 133.34697511248237
+  },
+  "saturn": {
+   "text": 329.81981715906585,
+   "textPlusBija": 331.32003940874915,
+   "nasa": 338.86989356594745,
+   "textMinusNasaArcmin": -543.0045844128961,
+   "textPlusBijaMinusNasaArcmin": -452.99124943189787
+  },
+  "rahu": {
+   "text": 163.11603069759713,
+   "textPlusBija": 37.98465878486496,
+   "nasa": 159.97233299058496,
+   "textMinusNasaArcmin": 188.62186242072994,
+   "textPlusBijaMinusNasaArcmin": -7319.260452343199
+  }
+ },
+ {
+  "ut": 2450814.5,
+  "sun": {
+   "text": 256.2880044557186,
+   "textPlusBija": 255.39432094802498,
+   "nasa": 257.8764102182279,
+   "textMinusNasaArcmin": -95.3043457505578,
+   "textPlusBijaMinusNasaArcmin": -148.92535621217178
+  },
+  "moon": {
+   "text": 284.88792602448837,
+   "textPlusBija": 294.3237233924697,
+   "nasa": 287.50097821579345,
+   "textMinusNasaArcmin": -156.78313147830522,
+   "textPlusBijaMinusNasaArcmin": 409.3647106005699
+  },
+  "mercury": {
+   "text": 234.0200491792046,
+   "textPlusBija": 233.0714127188237,
+   "nasa": 235.99501256074018,
+   "textMinusNasaArcmin": -118.49780289213528,
+   "textPlusBijaMinusNasaArcmin": -175.41599051498568
+  },
+  "venus": {
+   "text": 256.5994907537395,
+   "textPlusBija": 251.15576119469665,
+   "nasa": 280.91791946544254,
+   "textMinusNasaArcmin": -1459.1057227021838,
+   "textPlusBijaMinusNasaArcmin": -1785.7294962447495
+  },
+  "mars": {
+   "text": 285.70849652414154,
+   "textPlusBija": 283.00570653437046,
+   "nasa": 288.2855653636808,
+   "textMinusNasaArcmin": -154.62413037235592,
+   "textPlusBijaMinusNasaArcmin": -316.7915297586205
+  },
+  "jupiter": {
+   "text": 302.6325171883031,
+   "textPlusBija": 302.1599884882563,
+   "nasa": 299.7673477486285,
+   "textMinusNasaArcmin": 171.91016638047697,
+   "textPlusBijaMinusNasaArcmin": 143.55844437767018
+  },
+  "saturn": {
+   "text": 342.21944932150774,
+   "textPlusBija": 343.3750132005696,
+   "nasa": 351.2751098131984,
+   "textMinusNasaArcmin": -543.3396295014404,
+   "textPlusBijaMinusNasaArcmin": -474.00579675773315
+  },
+  "rahu": {
+   "text": 143.77657419453953,
+   "textPlusBija": 17.50159495908798,
+   "nasa": 139.85664970584355,
+   "textMinusNasaArcmin": 235.195469321759,
+   "textPlusBijaMinusNasaArcmin": -7341.303284805334
+  }
+ },
+ {
+  "ut": 2451179.5,
+  "sun": {
+   "text": 256.02306328926704,
+   "textPlusBija": 255.12779444961257,
+   "nasa": 257.6100553057804,
+   "textMinusNasaArcmin": -95.21952099080181,
+   "textPlusBijaMinusNasaArcmin": -148.93565137007383
+  },
+  "moon": {
+   "text": 61.207032255750576,
+   "textPlusBija": 66.55808518471059,
+   "nasa": 62.47234255931875,
+   "textMinusNasaArcmin": -75.91861821409026,
+   "textPlusBijaMinusNasaArcmin": 245.1445575235098
+  },
+  "mercury": {
+   "text": 236.1269145259025,
+   "textPlusBija": 236.0715244779417,
+   "nasa": 238.77440546966295,
+   "textMinusNasaArcmin": -158.84945662562757,
+   "textPlusBijaMinusNasaArcmin": -162.1728595032772
+  },
+  "venus": {
+   "text": 274.79909248135544,
+   "textPlusBija": 274.34895370568665,
+   "nasa": 272.88713189057967,
+   "textMinusNasaArcmin": 114.71763544654662,
+   "textPlusBijaMinusNasaArcmin": 87.7093089064158
+  },
+  "mars": {
+   "text": 173.2074794803336,
+   "textPlusBija": 174.9613222442706,
+   "nasa": 175.88671274876197,
+   "textMinusNasaArcmin": -160.75399610570176,
+   "textPlusBijaMinusNasaArcmin": -55.523430269479945
+  },
+  "jupiter": {
+   "text": 332.3847928143257,
+   "textPlusBija": 332.2663072127582,
+   "nasa": 329.4447486381024,
+   "textMinusNasaArcmin": 176.40265057339775,
+   "textPlusBijaMinusNasaArcmin": 169.29351447934434
+  },
+  "saturn": {
+   "text": 355.30678025615515,
+   "textPlusBija": 356.01746309367525,
+   "nasa": 4.277256144723367,
+   "textMinusNasaArcmin": -538.2285533140935,
+   "textPlusBijaMinusNasaArcmin": -495.5875830628904
+  },
+  "rahu": {
+   "text": 124.43711769148194,
+   "textPlusBija": 356.26146591692935,
+   "nasa": 120.36498373200203,
+   "textMinusNasaArcmin": 244.32803756879483,
+   "textPlusBijaMinusNasaArcmin": -7446.211068904358
+  }
+ },
+ {
+  "ut": 2451544.5,
+  "sun": {
+   "text": 255.75812422537138,
+   "textPlusBija": 254.86394505641874,
+   "nasa": 257.34855516813536,
+   "textMinusNasaArcmin": -95.42585656583924,
+   "textPlusBijaMinusNasaArcmin": -149.07660670299381
+  },
+  "moon": {
+   "text": 192.01033909375886,
+   "textPlusBija": 191.9710159504732,
+   "nasa": 194.78262646039536,
+   "textMinusNasaArcmin": -166.33724199819028,
+   "textPlusBijaMinusNasaArcmin": -168.69663059532624
+  },
+  "mercury": {
+   "text": 247.89413761829977,
+   "textPlusBija": 248.3403178387748,
+   "nasa": 248.60114736437095,
+   "textMinusNasaArcmin": -42.42058476427075,
+   "textPlusBijaMinusNasaArcmin": -15.649771535771608
+  },
+  "venus": {
+   "text": 219.44110916213842,
+   "textPlusBija": 218.01688712892098,
+   "nasa": 218.45075147267573,
+   "textMinusNasaArcmin": 59.421461367761026,
+   "textPlusBijaMinusNasaArcmin": -26.03186062528323
+  },
+  "mars": {
+   "text": 302.7725795207644,
+   "textPlusBija": 299.8524718896193,
+   "nasa": 305.0648104895231,
+   "textMinusNasaArcmin": -137.53385812552213,
+   "textPlusBijaMinusNasaArcmin": -312.74031599422636
+  },
+  "jupiter": {
+   "text": 5.992703313397153,
+   "textPlusBija": 6.309899500018673,
+   "nasa": 2.7224704444687973,
+   "textMinusNasaArcmin": 196.21397213570134,
+   "textPlusBijaMinusNasaArcmin": 215.24574333299114
+  },
+  "saturn": {
+   "text": 9.111975110935903,
+   "textPlusBija": 9.28446945277534,
+   "nasa": 17.89520501004432,
+   "textMinusNasaArcmin": -526.9937939465051,
+   "textPlusBijaMinusNasaArcmin": -516.6441334361396
+  },
+  "rahu": {
+   "text": 105.09766118844479,
+   "textPlusBija": 334.73324319589875,
+   "nasa": 101.46899966097453,
+   "textMinusNasaArcmin": 217.71969164821542,
+   "textPlusBijaMinusNasaArcmin": -7604.145387904548
+  }
+ },
+ {
+  "ut": 2451910.5,
+  "sun": {
+   "text": 256.5170793725527,
+   "textPlusBija": 255.62131611096163,
+   "nasa": 258.1077157764711,
+   "textMinusNasaArcmin": -95.43818423510288,
+   "textPlusBijaMinusNasaArcmin": -149.18397993056888
+  },
+  "moon": {
+   "text": 326.76622738528596,
+   "textPlusBija": 326.5567861875079,
+   "nasa": 326.1800354748293,
+   "textMinusNasaArcmin": 35.17151462739889,
+   "textPlusBijaMinusNasaArcmin": 22.60504276071174
+  },
+  "mercury": {
+   "text": 263.32060510582147,
+   "textPlusBija": 264.3116738380352,
+   "nasa": 261.7458088640602,
+   "textMinusNasaArcmin": 94.4877745056749,
+   "textPlusBijaMinusNasaArcmin": 153.9518984385006
+  },
+  "venus": {
+   "text": 303.56032453268097,
+   "textPlusBija": 303.3759655559345,
+   "nasa": 304.4410626154954,
+   "textMinusNasaArcmin": -52.84428496886676,
+   "textPlusBijaMinusNasaArcmin": -63.905823573658154
+  },
+  "mars": {
+   "text": 189.66546860589332,
+   "textPlusBija": 190.67111821674382,
+   "nasa": 192.4121277182012,
+   "textMinusNasaArcmin": -164.79954673847203,
+   "textPlusBijaMinusNasaArcmin": -104.46057008744388
+  },
+  "jupiter": {
+   "text": 43.37164973338058,
+   "textPlusBija": 44.07213285630621,
+   "nasa": 39.6644710444549,
+   "textMinusNasaArcmin": 222.4307213355408,
+   "textPlusBijaMinusNasaArcmin": 264.4597087110783
+  },
+  "saturn": {
+   "text": 23.590525114542654,
+   "textPlusBija": 23.160443404896,
+   "nasa": 32.06536525490287,
+   "textMinusNasaArcmin": -508.4904084216131,
+   "textPlusBijaMinusNasaArcmin": -534.295311000413
+  },
+  "rahu": {
+   "text": 85.705219873048,
+   "textPlusBija": 312.48035301815514,
+   "nasa": 82.99228196356796,
+   "textMinusNasaArcmin": 162.77627456880197,
+   "textPlusBijaMinusNasaArcmin": -7830.715736724768
+  }
+ },
+ {
+  "ut": 2452275.5,
+  "sun": {
+   "text": 256.2521363895199,
+   "textPlusBija": 255.3568511934974,
+   "nasa": 257.8430475879859,
+   "textMinusNasaArcmin": -95.45467190796101,
+   "textPlusBijaMinusNasaArcmin": -149.1717836693084
+  },
+  "moon": {
+   "text": 95.97707393319142,
+   "textPlusBija": 105.48801691194586,
+   "nasa": 98.57673555968006,
+   "textMinusNasaArcmin": -155.97969758931836,
+   "textPlusBijaMinusNasaArcmin": 414.67688113594727
+  },
+  "mercury": {
+   "text": 273.3881363750877,
+   "textPlusBija": 275.75672412845097,
+   "nasa": 273.0443050610056,
+   "textMinusNasaArcmin": 20.629878844924864,
+   "textPlusBijaMinusNasaArcmin": 162.74514404671774
+  },
+  "venus": {
+   "text": 256.4419037700074,
+   "textPlusBija": 255.56697834641966,
+   "nasa": 254.6206545567843,
+   "textMinusNasaArcmin": 109.27495279338586,
+   "textPlusBijaMinusNasaArcmin": 56.77942737811975
+  },
+  "mars": {
+   "text": 322.10489906085735,
+   "textPlusBija": 318.9308858669149,
+   "nasa": 324.34077225053784,
+   "textMinusNasaArcmin": -134.1523913808294,
+   "textPlusBijaMinusNasaArcmin": -324.59318301737767
+  },
+  "jupiter": {
+   "text": 82.01642466491545,
+   "textPlusBija": 82.92138565003592,
+   "nasa": 78.1260145770089,
+   "textMinusNasaArcmin": 233.42460527439272,
+   "textPlusBijaMinusNasaArcmin": 287.72226438162164
+  },
+  "saturn": {
+   "text": 38.69165947163195,
+   "textPlusBija": 37.63908861263451,
+   "nasa": 46.78327723121339,
+   "textMinusNasaArcmin": -485.49706557488634,
+   "textPlusBijaMinusNasaArcmin": -548.651317114731
+  },
+  "rahu": {
+   "text": 66.36576336999042,
+   "textPlusBija": 291.55306469699826,
+   "nasa": 64.62949418015529,
+   "textMinusNasaArcmin": 104.17615139010763,
+   "textPlusBijaMinusNasaArcmin": -7984.585768989421
+  }
+ },
+ {
+  "ut": 2452640.5,
+  "sun": {
+   "text": 255.98719550870288,
+   "textPlusBija": 255.09430407567152,
+   "nasa": 257.5811284176923,
+   "textMinusNasaArcmin": -95.63597453936497,
+   "textPlusBijaMinusNasaArcmin": -149.20946052124864
+  },
+  "moon": {
+   "text": 232.40574984892856,
+   "textPlusBija": 237.55010055819537,
+   "nasa": 233.4800816126202,
+   "textMinusNasaArcmin": -64.45990582149877,
+   "textPlusBijaMinusNasaArcmin": 244.20113673450942
+  },
+  "mercury": {
+   "text": 269.7670951404873,
+   "textPlusBija": 273.52700054743457,
+   "nasa": 275.62417497768706,
+   "textMinusNasaArcmin": -351.42479023198575,
+   "textPlusBijaMinusNasaArcmin": -125.83046581514964
+  },
+  "venus": {
+   "text": 208.89107622312184,
+   "textPlusBija": 207.04060742158595,
+   "nasa": 211.1152844744205,
+   "textMinusNasaArcmin": -133.4524950779189,
+   "textPlusBijaMinusNasaArcmin": -244.48062317007444
+  },
+  "mars": {
+   "text": 204.17727761831694,
+   "textPlusBija": 204.5416338224636,
+   "nasa": 207.01230538827792,
+   "textMinusNasaArcmin": -170.10166619765928,
+   "textPlusBijaMinusNasaArcmin": -148.24029394885883
+  },
+  "jupiter": {
+   "text": 118.16690291771272,
+   "textPlusBija": 118.80732902518224,
+   "nasa": 114.33328113168727,
+   "textMinusNasaArcmin": 230.0173071615268,
+   "textPlusBijaMinusNasaArcmin": 268.44287360969815
+  },
+  "saturn": {
+   "text": 54.25409193013978,
+   "textPlusBija": 52.63101228790134,
+   "nasa": 61.88934469895264,
+   "textMinusNasaArcmin": -458.11516612877165,
+   "textPlusBijaMinusNasaArcmin": -555.4999446630792
+  },
+  "rahu": {
+   "text": 47.02630686693283,
+   "textPlusBija": 271.7163423877753,
+   "nasa": 45.92528975276059,
+   "textMinusNasaArcmin": 66.06102685033422,
+   "textPlusBijaMinusNasaArcmin": -8052.5368418991175
+  }
+ },
+ {
+  "ut": 2453005.5,
+  "sun": {
+   "text": 255.72225673044193,
+   "textPlusBija": 254.83078120666642,
+   "nasa": 257.3209864607178,
+   "textMinusNasaArcmin": -95.9237838165518,
+   "textPlusBijaMinusNasaArcmin": -149.4123152430825
+  },
+  "moon": {
+   "text": 2.2475065269653594,
+   "textPlusBija": 1.632791433686748,
+   "nasa": 4.926228238899853,
+   "textMinusNasaArcmin": -160.7233027160696,
+   "textPlusBijaMinusNasaArcmin": -197.60620831278766
+  },
+  "mercury": {
+   "text": 243.52350198429073,
+   "textPlusBija": 243.38275017421688,
+   "nasa": 246.2402144788132,
+   "textMinusNasaArcmin": -163.0027496713473,
+   "textPlusBijaMinusNasaArcmin": -171.4478582757749
+  },
+  "venus": {
+   "text": 292.14284786948144,
+   "textPlusBija": 292.1042120454697,
+   "nasa": 290.64554687299767,
+   "textMinusNasaArcmin": 89.83805978902637,
+   "textPlusBijaMinusNasaArcmin": 87.51991034832484
+  },
+  "mars": {
+   "text": 343.8080336769497,
+   "textPlusBija": 341.5916175252605,
+   "nasa": 346.5956862826279,
+   "textMinusNasaArcmin": -167.25915634069221,
+   "textPlusBijaMinusNasaArcmin": -300.24412544204773
+  },
+  "jupiter": {
+   "text": 149.97178069969624,
+   "textPlusBija": 150.16828477302192,
+   "nasa": 146.31864123897424,
+   "textMinusNasaArcmin": 219.1883676433201,
+   "textPlusBijaMinusNasaArcmin": 230.97861204286116
+  },
+  "saturn": {
+   "text": 70.0144075275748,
+   "textPlusBija": 67.94151083568283,
+   "nasa": 77.18125751516664,
+   "textMinusNasaArcmin": -430.0109992555099,
+   "textPlusBijaMinusNasaArcmin": -554.3848007690264
+  },
+  "rahu": {
+   "text": 27.686850363875237,
+   "textPlusBija": 252.40858964799054,
+   "nasa": 26.713623923810985,
+   "textMinusNasaArcmin": 58.393586403855124,
+   "textPlusBijaMinusNasaArcmin": -8058.302056549227
+  }
+ },
+ {
+  "ut": 2453371.5,
+  "sun": {
+   "text": 256.48121105952305,
+   "textPlusBija": 255.58690245253877,
+   "nasa": 258.0805425206745,
+   "textMinusNasaArcmin": -95.95988766908704,
+   "textPlusBijaMinusNasaArcmin": -149.61840408814396
+  },
+  "moon": {
+   "text": 136.95376528977897,
+   "textPlusBija": 138.00072429732057,
+   "nasa": 136.70862369276614,
+   "textMinusNasaArcmin": 14.708495820769942,
+   "textPlusBijaMinusNasaArcmin": 77.52603627326609
+  },
+  "mercury": {
+   "text": 233.1969985820477,
+   "textPlusBija": 232.64226715537325,
+   "nasa": 235.81576496277933,
+   "textMinusNasaArcmin": -157.12598284389685,
+   "textPlusBijaMinusNasaArcmin": -190.40986844436645
+  },
+  "venus": {
+   "text": 238.0702982764633,
+   "textPlusBija": 236.9388297416599,
+   "nasa": 236.5144875035062,
+   "textMinusNasaArcmin": 93.34864637742614,
+   "textPlusBijaMinusNasaArcmin": 25.460534289222778
+  },
+  "mars": {
+   "text": 218.86244558899708,
+   "textPlusBija": 218.6823491879519,
+   "nasa": 221.7639680004138,
+   "textMinusNasaArcmin": -174.09134468500326,
+   "textPlusBijaMinusNasaArcmin": -184.89712874771385
+  },
+  "jupiter": {
+   "text": 178.07801017434636,
+   "textPlusBija": 177.97170629444622,
+   "nasa": 174.70208159923004,
+   "textMinusNasaArcmin": 202.55571450697914,
+   "textPlusBijaMinusNasaArcmin": 196.1774817129725
+  },
+  "saturn": {
+   "text": 85.59773090033062,
+   "textPlusBija": 83.23529901415094,
+   "nasa": 92.34481091292463,
+   "textMinusNasaArcmin": -404.8248007556407,
+   "textPlusBijaMinusNasaArcmin": -546.5707139264224
+  },
+  "rahu": {
+   "text": 8.294409048498892,
+   "textPlusBija": 233.5519964807134,
+   "nasa": 6.340923837891523,
+   "textMinusNasaArcmin": 117.20911263644211,
+   "textPlusBijaMinusNasaArcmin": -7967.335641430687
+  }
+ },
+ {
+  "ut": 2453736.5,
+  "sun": {
+   "text": 256.2162683617847,
+   "textPlusBija": 255.32515312394844,
+   "nasa": 257.820616622838,
+   "textMinusNasaArcmin": -96.26089566319479,
+   "textPlusBijaMinusNasaArcmin": -149.7278099333704
+  },
+  "moon": {
+   "text": 267.13458373623774,
+   "textPlusBija": 276.08912488861154,
+   "nasa": 269.7933068713128,
+   "textMinusNasaArcmin": -159.52338810450217,
+   "textPlusBijaMinusNasaArcmin": 377.74908103792535
+  },
+  "mercury": {
+   "text": 241.02783778292266,
+   "textPlusBija": 241.27786543327852,
+   "nasa": 243.05629514312284,
+   "textMinusNasaArcmin": -121.7074416120107,
+   "textPlusBijaMinusNasaArcmin": -106.70578259066077
+  },
+  "venus": {
+   "text": 252.17102424683787,
+   "textPlusBija": 246.71781948521834,
+   "nasa": 277.67695175436825,
+   "textMinusNasaArcmin": -1530.3556504518226,
+   "textPlusBijaMinusNasaArcmin": -1857.5479361489975
+  },
+  "mars": {
+   "text": 14.478128556327404,
+   "textPlusBija": 14.698768183118261,
+   "nasa": 18.474940542172817,
+   "textMinusNasaArcmin": -239.8087191507248,
+   "textPlusBijaMinusNasaArcmin": -226.57034154327485
+  },
+  "jupiter": {
+   "text": 203.80333193488437,
+   "textPlusBija": 203.50367369535707,
+   "nasa": 200.70073092187954,
+   "textMinusNasaArcmin": 186.15606078028978,
+   "textPlusBijaMinusNasaArcmin": 168.17656640865152
+  },
+  "saturn": {
+   "text": 100.96118557103406,
+   "textPlusBija": 98.46086986354192,
+   "nasa": 107.32195106574181,
+   "textMinusNasaArcmin": -381.64592968246495,
+   "textPlusBijaMinusNasaArcmin": -531.6648721319939
+  },
+  "rahu": {
+   "text": 348.95495254544124,
+   "textPlusBija": 215.22790212884024,
+   "nasa": 346.1768288885105,
+   "textMinusNasaArcmin": 166.68741941584474,
+   "textPlusBijaMinusNasaArcmin": -7856.935605580218
+  }
+ },
+ {
+  "ut": 2454101.5,
+  "sun": {
+   "text": 255.9513277669425,
+   "textPlusBija": 255.05939485478734,
+   "nasa": 257.55839389060225,
+   "textMinusNasaArcmin": -96.42396741958409,
+   "textPlusBijaMinusNasaArcmin": -149.93994214889088
+  },
+  "moon": {
+   "text": 43.53986943815605,
+   "textPlusBija": 48.277828107406265,
+   "nasa": 44.80630947959946,
+   "textMinusNasaArcmin": -75.9864024866046,
+   "textPlusBijaMinusNasaArcmin": 208.29111766840893
+  },
+  "mercury": {
+   "text": 254.30775708034605,
+   "textPlusBija": 254.9055049094926,
+   "nasa": 253.89440627423528,
+   "textMinusNasaArcmin": 24.801048366646228,
+   "textPlusBijaMinusNasaArcmin": 60.665918115437876
+  },
+  "venus": {
+   "text": 275.35999849496346,
+   "textPlusBija": 274.91402446614734,
+   "nasa": 273.4415152621516,
+   "textMinusNasaArcmin": 115.10899396871194,
+   "textPlusBijaMinusNasaArcmin": 88.3505522397411
+  },
+  "mars": {
+   "text": 232.87306359114692,
+   "textPlusBija": 232.08668834943091,
+   "nasa": 235.81325973822436,
+   "textMinusNasaArcmin": -176.4117688246466,
+   "textPlusBijaMinusNasaArcmin": -223.59428332760504
+  },
+  "jupiter": {
+   "text": 228.51079190832726,
+   "textPlusBija": 228.0598426263574,
+   "nasa": 225.57861923156383,
+   "textMinusNasaArcmin": 175.9303606058057,
+   "textPlusBijaMinusNasaArcmin": 148.87340368761443
+  },
+  "saturn": {
+   "text": 115.80261919530555,
+   "textPlusBija": 113.31270775624955,
+   "nasa": 121.84510414525516,
+   "textMinusNasaArcmin": -362.54909699697663,
+   "textPlusBijaMinusNasaArcmin": -511.9437833403384
+  },
+  "rahu": {
+   "text": 329.6154960423836,
+   "textPlusBija": 196.6448128674259,
+   "nasa": 326.2274114793627,
+   "textMinusNasaArcmin": 203.2850737812555,
+   "textPlusBijaMinusNasaArcmin": -7774.955916716204
+  }
+ },
+ {
+  "ut": 2454466.5,
+  "sun": {
+   "text": 255.6863892743163,
+   "textPlusBija": 254.79290314242974,
+   "nasa": 257.2964732339957,
+   "textMinusNasaArcmin": -96.60503758076402,
+   "textPlusBijaMinusNasaArcmin": -150.2142054939577
+  },
+  "moon": {
+   "text": 172.41285907360617,
+   "textPlusBija": 171.21623546132344,
+   "nasa": 174.70186449414018,
+   "textMinusNasaArcmin": -137.3403252320406,
+   "textPlusBijaMinusNasaArcmin": -209.13774196900647
+  },
+  "mercury": {
+   "text": 267.29905501150654,
+   "textPlusBija": 268.653180874368,
+   "nasa": 265.6441594900416,
+   "textMinusNasaArcmin": 99.29373128789621,
+   "textPlusBijaMinusNasaArcmin": 180.54128305958326
+  },
+  "venus": {
+   "text": 219.91660315393614,
+   "textPlusBija": 218.5030139317671,
+   "nasa": 218.8807736230474,
+   "textMinusNasaArcmin": 62.149771853324864,
+   "textPlusBijaMinusNasaArcmin": -22.66558147681735
+  },
+  "mars": {
+   "text": 64.97637286704499,
+   "textPlusBija": 68.37761535867185,
+   "nasa": 67.24812394783697,
+   "textMinusNasaArcmin": -136.3050648475192,
+   "textPlusBijaMinusNasaArcmin": 67.76948465009413
+  },
+  "jupiter": {
+   "text": 253.28629470050612,
+   "textPlusBija": 252.67976123960352,
+   "nasa": 250.3849937043966,
+   "textMinusNasaArcmin": 174.0780597665707,
+   "textPlusBijaMinusNasaArcmin": 137.68605211241322
+  },
+  "saturn": {
+   "text": 129.98194919499076,
+   "textPlusBija": 127.6394375492585,
+   "nasa": 135.7956069916873,
+   "textMinusNasaArcmin": -348.8194678017919,
+   "textPlusBijaMinusNasaArcmin": -489.3701665457266
+  },
+  "rahu": {
+   "text": 310.27603953932606,
+   "textPlusBija": 177.42019308856402,
+   "nasa": 306.43731231667243,
+   "textMinusNasaArcmin": 230.32363335921784,
+   "textPlusBijaMinusNasaArcmin": -7741.0271536865075
+  }
+ },
+ {
+  "ut": 2454832.5,
+  "sun": {
+   "text": 256.44534278529727,
+   "textPlusBija": 255.54818503966783,
+   "nasa": 258.05434365259293,
+   "textMinusNasaArcmin": -96.54005203773977,
+   "textPlusBijaMinusNasaArcmin": -150.36951677550636
+  },
+  "moon": {
+   "text": 307.21795577939673,
+   "textPlusBija": 309.61721984312067,
+   "nasa": 307.12393731212865,
+   "textMinusNasaArcmin": 5.641108036085143,
+   "textPlusBijaMinusNasaArcmin": 149.59695185952458
+  },
+  "mercury": {
+   "text": 274.74827629470633,
+   "textPlusBija": 277.97559282970906,
+   "nasa": 276.8294488233988,
+   "textMinusNasaArcmin": -124.87035172154945,
+   "textPlusBijaMinusNasaArcmin": 68.76864037861424
+  },
+  "venus": {
+   "text": 303.4958244994799,
+   "textPlusBija": 303.251870571887,
+   "nasa": 304.602905619446,
+   "textMinusNasaArcmin": -66.42486719796581,
+   "textPlusBijaMinusNasaArcmin": -81.06210285353882
+  },
+  "mars": {
+   "text": 247.9490433569019,
+   "textPlusBija": 246.61366607309833,
+   "nasa": 250.87465385801204,
+   "textMinusNasaArcmin": -175.5366300666077,
+   "textPlusBijaMinusNasaArcmin": -255.65926709482423
+  },
+  "jupiter": {
+   "text": 279.1943990878984,
+   "textPlusBija": 278.5462481483787,
+   "nasa": 276.27797940827463,
+   "textMinusNasaArcmin": 174.98518077742457,
+   "textPlusBijaMinusNasaArcmin": 136.0961244062412
+  },
+  "saturn": {
+   "text": 143.41175169001156,
+   "textPlusBija": 141.33385640505116,
+   "nasa": 149.12123026001166,
+   "textMinusNasaArcmin": -342.568714200006,
+   "textPlusBijaMinusNasaArcmin": -467.24243129762783
+  },
+  "rahu": {
+   "text": 290.88359822392937,
+   "textPlusBija": 158.28694949266162,
+   "nasa": 286.807897492541,
+   "textMinusNasaArcmin": 244.54204388330365,
+   "textPlusBijaMinusNasaArcmin": -7711.2568799927585
+  }
+ },
+ {
+  "ut": 2455197.5,
+  "sun": {
+   "text": 256.18040037319355,
+   "textPlusBija": 255.28353979635824,
+   "nasa": 257.7904872452814,
+   "textMinusNasaArcmin": -96.60521232527003,
+   "textPlusBijaMinusNasaArcmin": -150.41684693539025
+  },
+  "moon": {
+   "text": 78.35378060787079,
+   "textPlusBija": 86.94292707255352,
+   "nasa": 80.58370932607386,
+   "textMinusNasaArcmin": -133.79572309218418,
+   "textPlusBijaMinusNasaArcmin": 381.55306478878117
+  },
+  "mercury": {
+   "text": 259.94190617976113,
+   "textPlusBija": 262.6290748330879,
+   "nasa": 266.33521308621744,
+   "textMinusNasaArcmin": -383.59841438737817,
+   "textPlusBijaMinusNasaArcmin": -222.36829518777316
+  },
+  "venus": {
+   "text": 257.0269995424914,
+   "textPlusBija": 256.16618075166764,
+   "nasa": 255.1892909674964,
+   "textMinusNasaArcmin": 110.26251449970118,
+   "textPlusBijaMinusNasaArcmin": 58.61338705027492
+  },
+  "mars": {
+   "text": 114.349241019843,
+   "textPlusBija": 118.36327937239594,
+   "nasa": 116.15682487677009,
+   "textMinusNasaArcmin": -108.45503141562489,
+   "textPlusBijaMinusNasaArcmin": 132.38726973755092
+  },
+  "jupiter": {
+   "text": 306.56247575172284,
+   "textPlusBija": 306.13821534910846,
+   "nasa": 303.69818665892717,
+   "textMinusNasaArcmin": 171.85734556774034,
+   "textPlusBijaMinusNasaArcmin": 146.4017214108776
+  },
+  "saturn": {
+   "text": 156.15254128251036,
+   "textPlusBija": 154.42290642400542,
+   "nasa": 161.84590381108876,
+   "textMinusNasaArcmin": -341.60175171470433,
+   "textPlusBijaMinusNasaArcmin": -445.3798432250022
+  },
+  "rahu": {
+   "text": 271.5441417208718,
+   "textPlusBija": 139.70063842388333,
+   "nasa": 268.419770829507,
+   "textMinusNasaArcmin": 187.46225348188662,
+   "textPlusBijaMinusNasaArcmin": -7723.147944337423
+  }
+ },
+ {
+  "ut": 2455562.5,
+  "sun": {
+   "text": 255.915460063986,
+   "textPlusBija": 255.02031392127492,
+   "nasa": 257.52738939404105,
+   "textMinusNasaArcmin": -96.71575980330375,
+   "textPlusBijaMinusNasaArcmin": -150.4245283659645
+  },
+  "moon": {
+   "text": 214.60191191230538,
+   "textPlusBija": 219.30096848833318,
+   "nasa": 216.56474282609338,
+   "textMinusNasaArcmin": -117.76985482727979,
+   "textPlusBijaMinusNasaArcmin": 164.17353973439165
+  },
+  "mercury": {
+   "text": 235.37018791573792,
+   "textPlusBija": 234.37017991786593,
+   "nasa": 237.16252796179992,
+   "textMinusNasaArcmin": -107.54040276372052,
+   "textPlusBijaMinusNasaArcmin": -167.54088263604328
+  },
+  "venus": {
+   "text": 208.91049120331226,
+   "textPlusBija": 207.09191656447092,
+   "nasa": 210.88876427575565,
+   "textMinusNasaArcmin": -118.6963843466032,
+   "textPlusBijaMinusNasaArcmin": -227.8108626770853
+  },
+  "mars": {
+   "text": 262.82164893329707,
+   "textPlusBija": 260.89334057124086,
+   "nasa": 265.6961970195366,
+   "textMinusNasaArcmin": -172.47288517437255,
+   "textPlusBijaMinusNasaArcmin": -288.17138689774544
+  },
+  "jupiter": {
+   "text": 336.7974296786949,
+   "textPlusBija": 336.7630620181907,
+   "nasa": 333.8759018653177,
+   "textMinusNasaArcmin": 175.29166880263347,
+   "textPlusBijaMinusNasaArcmin": 173.2296091723788
+  },
+  "saturn": {
+   "text": 168.2199016023974,
+   "textPlusBija": 166.8933377375721,
+   "nasa": 173.98475051549826,
+   "textMinusNasaArcmin": -345.89093478605093,
+   "textPlusBijaMinusNasaArcmin": -425.48476667557003
+  },
+  "rahu": {
+   "text": 252.2046852178345,
+   "textPlusBija": 121.74701174835286,
+   "nasa": 250.0864413184455,
+   "textMinusNasaArcmin": 127.09463396334,
+   "textPlusBijaMinusNasaArcmin": -7700.365774205561
+  }
+ },
+ {
+  "ut": 2455927.5,
+  "sun": {
+   "text": 255.6505218569944,
+   "textPlusBija": 254.75761913571478,
+   "nasa": 257.2676442366685,
+   "textMinusNasaArcmin": -97.027342780446,
+   "textPlusBijaMinusNasaArcmin": -150.60150605722012
+  },
+  "moon": {
+   "text": 342.5134526493867,
+   "textPlusBija": 340.6766044057041,
+   "nasa": 344.42308626851883,
+   "textMinusNasaArcmin": -114.57801714792824,
+   "textPlusBijaMinusNasaArcmin": -224.788911768884
+  },
+  "mercury": {
+   "text": 234.37140891901407,
+   "textPlusBija": 234.1388313384091,
+   "nasa": 237.14345838281008,
+   "textMinusNasaArcmin": -166.32296782776055,
+   "textPlusBijaMinusNasaArcmin": -180.27762266405944
+  },
+  "venus": {
+   "text": 292.58759690423227,
+   "textPlusBija": 292.5541869964361,
+   "nasa": 291.13198065898985,
+   "textMinusNasaArcmin": 87.33697471454548,
+   "textPlusBijaMinusNasaArcmin": 85.3323802467753
+  },
+  "mars": {
+   "text": 144.5584248726792,
+   "textPlusBija": 148.0451103752264,
+   "nasa": 147.42277616590263,
+   "textMinusNasaArcmin": -171.8610775934053,
+   "textPlusBijaMinusNasaArcmin": 37.3400525594235
+  },
+  "jupiter": {
+   "text": 10.996958902148315,
+   "textPlusBija": 11.404784062837564,
+   "nasa": 7.738299452302101,
+   "textMinusNasaArcmin": 195.5195669907728,
+   "textPlusBijaMinusNasaArcmin": 219.98907663212714
+  },
+  "saturn": {
+   "text": 179.68491857770556,
+   "textPlusBija": 178.7918677950131,
+   "nasa": 185.59873759674247,
+   "textMinusNasaArcmin": -354.82914114221444,
+   "textPlusBijaMinusNasaArcmin": -408.41218810376347
+  },
+  "rahu": {
+   "text": 232.86522871477695,
+   "textPlusBija": 104.06306540505187,
+   "nasa": 231.28260515195427,
+   "textMinusNasaArcmin": 94.95741376936053,
+   "textPlusBijaMinusNasaArcmin": -7633.172384814145
+  }
+ },
+ {
+  "ut": 2456293.5,
+  "sun": {
+   "text": 256.4094745498752,
+   "textPlusBija": 255.5135728184389,
+   "nasa": 258.02427034503864,
+   "textMinusNasaArcmin": -96.88774770980672,
+   "textPlusBijaMinusNasaArcmin": -150.64185159598537
+  },
+  "moon": {
+   "text": 117.56691325827221,
+   "textPlusBija": 121.15540425707161,
+   "nasa": 118.06123636803693,
+   "textMinusNasaArcmin": -29.659386585883283,
+   "textPlusBijaMinusNasaArcmin": 185.6500733420816
+  },
+  "mercury": {
+   "text": 246.91479343935242,
+   "textPlusBija": 247.3533263159834,
+   "nasa": 247.93390819914578,
+   "textMinusNasaArcmin": -61.146885587601226,
+   "textPlusBijaMinusNasaArcmin": -34.834912989741156
+  },
+  "venus": {
+   "text": 238.62796402742282,
+   "textPlusBija": 237.50479827389574,
+   "nasa": 237.0562956876771,
+   "textMinusNasaArcmin": 94.30010038474279,
+   "textPlusBijaMinusNasaArcmin": 26.91015517311826
+  },
+  "mars": {
+   "text": 279.24249594188575,
+   "textPlusBija": 276.8285613305759,
+   "nasa": 281.97415884790723,
+   "textMinusNasaArcmin": -163.89977436128902,
+   "textPlusBijaMinusNasaArcmin": -308.73585103988376
+  },
+  "jupiter": {
+   "text": 48.76734965092855,
+   "textPlusBija": 49.527328131741854,
+   "nasa": 45.0674662475069,
+   "textMinusNasaArcmin": 221.9930042052991,
+   "textPlusBijaMinusNasaArcmin": 267.5917130540977
+  },
+  "saturn": {
+   "text": 190.7102311021298,
+   "textPlusBija": 190.2610145482637,
+   "nasa": 196.83862265495225,
+   "textMinusNasaArcmin": -367.703493169347,
+   "textPlusBijaMinusNasaArcmin": -394.6564864013117
+  },
+  "rahu": {
+   "text": 213.47278739938022,
+   "textPlusBija": 86.15171732164299,
+   "nasa": 212.30037890580957,
+   "textMinusNasaArcmin": 70.34450961423941,
+   "textPlusBijaMinusNasaArcmin": -7568.919695049995
+  }
+ },
+ {
+  "ut": 2456658.5,
+  "sun": {
+   "text": 256.14453242340625,
+   "textPlusBija": 255.25011199549363,
+   "nasa": 257.7588475554751,
+   "textMinusNasaArcmin": -96.85890792413034,
+   "textPlusBijaMinusNasaArcmin": -150.5241335988876
+  },
+  "moon": {
+   "text": 249.6247997319103,
+   "textPlusBija": 257.4063925509288,
+   "nasa": 251.07616817755388,
+   "textMinusNasaArcmin": -87.08210673861574,
+   "textPlusBijaMinusNasaArcmin": 379.81346240249763
+  },
+  "mercury": {
+   "text": 260.66214825526134,
+   "textPlusBija": 261.500671747923,
+   "nasa": 259.3621639247997,
+   "textMinusNasaArcmin": 77.99905982769928,
+   "textPlusBijaMinusNasaArcmin": 128.31046938739405
+  },
+  "venus": {
+   "text": 247.8149035540613,
+   "textPlusBija": 242.400875710759,
+   "nasa": 274.1776800975505,
+   "textMinusNasaArcmin": -1581.7665926093514,
+   "textPlusBijaMinusNasaArcmin": -1906.6082632074915
+  },
+  "mars": {
+   "text": 166.170242199105,
+   "textPlusBija": 168.24553771007209,
+   "nasa": 168.92337600807616,
+   "textMinusNasaArcmin": -165.18802853827026,
+   "textPlusBijaMinusNasaArcmin": -40.670297880242856
+  },
+  "jupiter": {
+   "text": 87.26806877904953,
+   "textPlusBija": 88.16625996251776,
+   "nasa": 83.39664423637703,
+   "textMinusNasaArcmin": 232.28547256034997,
+   "textPlusBijaMinusNasaArcmin": 286.1769435684428
+  },
+  "saturn": {
+   "text": 201.25797563205802,
+   "textPlusBija": 201.2494034894214,
+   "nasa": 207.6371155264544,
+   "textMinusNasaArcmin": -382.7483936637833,
+   "textPlusBijaMinusNasaArcmin": -383.26272222198156
+  },
+  "rahu": {
+   "text": 194.13333089632263,
+   "textPlusBija": 68.26750967465972,
+   "nasa": 192.82819366940612,
+   "textMinusNasaArcmin": 78.30823361499087,
+   "textPlusBijaMinusNasaArcmin": -7473.641039684784
+  }
+ },
+ {
+  "ut": 2457023.5,
+  "sun": {
+   "text": 255.87959239949316,
+   "textPlusBija": 254.98542949354373,
+   "nasa": 257.4947852464012,
+   "textMinusNasaArcmin": -96.91157081448182,
+   "textPlusBijaMinusNasaArcmin": -150.5613451714493
+  },
+  "moon": {
+   "text": 25.582480067198595,
+   "textPlusBija": 30.096646684365112,
+   "nasa": 27.881449059501733,
+   "textMinusNasaArcmin": -137.93813953818827,
+   "textPlusBijaMinusNasaArcmin": 132.91185749180292
+  },
+  "mercury": {
+   "text": 271.8286748572647,
+   "textPlusBija": 273.86247518044627,
+   "nasa": 270.9204393467246,
+   "textMinusNasaArcmin": 54.494130632403994,
+   "textPlusBijaMinusNasaArcmin": 176.52215002329964
+  },
+  "venus": {
+   "text": 275.9253782384431,
+   "textPlusBija": 275.4825660103735,
+   "nasa": 273.9863313098648,
+   "textMinusNasaArcmin": 116.34281571469843,
+   "textPlusBijaMinusNasaArcmin": 89.77408203052164
+  },
+  "mars": {
+   "text": 295.83998891152834,
+   "textPlusBija": 292.93168299696913,
+   "nasa": 298.3152537076677,
+   "textMinusNasaArcmin": -148.5158877683614,
+   "textPlusBijaMinusNasaArcmin": -323.01424264191377
+  },
+  "jupiter": {
+   "text": 122.86188477222956,
+   "textPlusBija": 123.4180027363368,
+   "nasa": 119.02316204507821,
+   "textMinusNasaArcmin": 230.32336362908097,
+   "textPlusBijaMinusNasaArcmin": 263.6904414755156
+  },
+  "saturn": {
+   "text": 211.46933632158496,
+   "textPlusBija": 211.88670326255874,
+   "nasa": 218.1306287824185,
+   "textMinusNasaArcmin": -399.677547650013,
+   "textPlusBijaMinusNasaArcmin": -374.635531191588
+  },
+  "rahu": {
+   "text": 174.79387439326504,
+   "textPlusBija": 49.722785595928485,
+   "nasa": 172.7033407595411,
+   "textMinusNasaArcmin": 125.43201802343616,
+   "textPlusBijaMinusNasaArcmin": -7378.833309816756
+  }
+ },
+ {
+  "ut": 2457388.5,
+  "sun": {
+   "text": 255.61465447847624,
+   "textPlusBija": 254.72033612035204,
+   "nasa": 257.23163783436826,
+   "textMinusNasaArcmin": -97.01900135352103,
+   "textPlusBijaMinusNasaArcmin": -150.67810284097104
+  },
+  "moon": {
+   "text": 152.5580026873852,
+   "textPlusBija": 150.51876038105422,
+   "nasa": 153.95004394207467,
+   "textMinusNasaArcmin": -83.52247528136841,
+   "textPlusBijaMinusNasaArcmin": -205.87701366122704
+  },
+  "mercury": {
+   "text": 271.7592817210529,
+   "textPlusBija": 275.45561740553126,
+   "nasa": 276.5322106125909,
+   "textMinusNasaArcmin": -286.375733492281,
+   "textPlusBijaMinusNasaArcmin": -64.59559242357615
+  },
+  "venus": {
+   "text": 220.38236035108955,
+   "textPlusBija": 218.97997489841873,
+   "nasa": 219.30719872425743,
+   "textMinusNasaArcmin": 64.50969760992677,
+   "textPlusBijaMinusNasaArcmin": -19.633429550322035
+  },
+  "mars": {
+   "text": 183.0368617431147,
+   "textPlusBija": 184.39727855846786,
+   "nasa": 185.8057316500549,
+   "textMinusNasaArcmin": -166.1321944164109,
+   "textPlusBijaMinusNasaArcmin": -84.50718549522207
+  },
+  "jupiter": {
+   "text": 154.0602545959556,
+   "textPlusBija": 154.1817719832901,
+   "nasa": 150.40401767713473,
+   "textMinusNasaArcmin": 219.374215129252,
+   "textPlusBijaMinusNasaArcmin": 226.66525836932405
+  },
+  "saturn": {
+   "text": 221.43678707177511,
+   "textPlusBija": 222.2509859416367,
+   "nasa": 228.39203433150976,
+   "textMinusNasaArcmin": -417.3148355840788,
+   "textPlusBijaMinusNasaArcmin": -368.462903392383
+  },
+  "rahu": {
+   "text": 155.4544178902279,
+   "textPlusBija": 29.38673279762554,
+   "nasa": 152.1286478036609,
+   "textMinusNasaArcmin": 199.54620519401942,
+   "textPlusBijaMinusNasaArcmin": -7364.51490036212
+  }
+ },
+ {
+  "ut": 2457754.5,
+  "sun": {
+   "text": 256.3736063529169,
+   "textPlusBija": 255.4776189521341,
+   "nasa": 257.9895991801102,
+   "textMinusNasaArcmin": -96.95956963159688,
+   "textPlusBijaMinusNasaArcmin": -150.71881367856747
+  },
+  "moon": {
+   "text": 288.00564880264153,
+   "textPlusBija": 292.8220716233635,
+   "nasa": 289.0777805532848,
+   "textMinusNasaArcmin": -64.32790503859677,
+   "textPlusBijaMinusNasaArcmin": 224.65746420472212
+  },
+  "mercury": {
+   "text": 247.138790838871,
+   "textPlusBija": 247.56682081913243,
+   "nasa": 250.51073453589868,
+   "textMinusNasaArcmin": -202.31662182166136,
+   "textPlusBijaMinusNasaArcmin": -176.63482300597477
+  },
+  "venus": {
+   "text": 303.4208914938606,
+   "textPlusBija": 303.11511701561574,
+   "nasa": 304.7256738642217,
+   "textMinusNasaArcmin": -78.28694222166405,
+   "textPlusBijaMinusNasaArcmin": -96.6334109163563
+  },
+  "mars": {
+   "text": 314.5260644832117,
+   "textPlusBija": 311.4101515233466,
+   "nasa": 316.75858495868306,
+   "textMinusNasaArcmin": -133.95122852828078,
+   "textPlusBijaMinusNasaArcmin": -320.90600612018756
+  },
+  "jupiter": {
+   "text": 181.75178990483013,
+   "textPlusBija": 181.60004018555696,
+   "nasa": 178.37998191937527,
+   "textMinusNasaArcmin": 202.3084791272919,
+   "textPlusBijaMinusNasaArcmin": 193.20349597090342
+  },
+  "saturn": {
+   "text": 231.34555116223666,
+   "textPlusBija": 232.51540766000858,
+   "nasa": 238.6045395347187,
+   "textMinusNasaArcmin": -435.53930234892226,
+   "textPlusBijaMinusNasaArcmin": -365.3479124826054
+  },
+  "rahu": {
+   "text": 136.06197657483108,
+   "textPlusBija": 8.449135311202042,
+   "nasa": 131.77760673866118,
+   "textMinusNasaArcmin": 257.06219017019407,
+   "textPlusBijaMinusNasaArcmin": -7399.708285647548
+  }
+ },
+ {
+  "ut": 2458119.5,
+  "sun": {
+   "text": 256.10866451242254,
+   "textPlusBija": 255.2153252864864,
+   "nasa": 257.72727897926256,
+   "textMinusNasaArcmin": -97.11686801040173,
+   "textPlusBijaMinusNasaArcmin": -150.717221566573
+  },
+  "moon": {
+   "text": 60.933387376994084,
+   "textPlusBija": 68.10590325004807,
+   "nasa": 62.01892091504766,
+   "textMinusNasaArcmin": -65.1320122832145,
+   "textPlusBijaMinusNasaArcmin": 365.2189401000257
+  },
+  "mercury": {
+   "text": 232.76648056646408,
+   "textPlusBija": 232.00219139851754,
+   "nasa": 235.1724651106813,
+   "textMinusNasaArcmin": -144.35907265303229,
+   "textPlusBijaMinusNasaArcmin": -190.21642272982487
+  },
+  "venus": {
+   "text": 257.61205073903056,
+   "textPlusBija": 256.7695097464059,
+   "nasa": 255.74358611808827,
+   "textMinusNasaArcmin": 112.10787725653744,
+   "textPlusBijaMinusNasaArcmin": 61.55541769906108
+  },
+  "mars": {
+   "text": 198.52405216174446,
+   "textPlusBija": 199.13750160803716,
+   "nasa": 201.38653402559885,
+   "textMinusNasaArcmin": -171.7489118312631,
+   "textPlusBijaMinusNasaArcmin": -134.94194505369822
+  },
+  "jupiter": {
+   "text": 207.26011199033044,
+   "textPlusBija": 206.9379953313853,
+   "nasa": 204.1545139496875,
+   "textMinusNasaArcmin": 186.33588243857673,
+   "textPlusBijaMinusNasaArcmin": 167.0088829018721
+  },
+  "saturn": {
+   "text": 241.0510408609247,
+   "textPlusBija": 242.52520281417765,
+   "nasa": 248.6095795686415,
+   "textMinusNasaArcmin": -453.51232246300754,
+   "textPlusBijaMinusNasaArcmin": -365.0626052678291
+  },
+  "rahu": {
+   "text": 116.72252007177349,
+   "textPlusBija": 347.0875240612599,
+   "nasa": 112.57175732393034,
+   "textMinusNasaArcmin": 249.04576487058876,
+   "textPlusBijaMinusNasaArcmin": -7529.053995760227
+  }
+ },
+ {
+  "ut": 2458484.5,
+  "sun": {
+   "text": 255.84372477414425,
+   "textPlusBija": 254.95070418819,
+   "nasa": 257.46090740126397,
+   "textMinusNasaArcmin": -97.03095762718307,
+   "textPlusBijaMinusNasaArcmin": -150.61219278443957
+  },
+  "moon": {
+   "text": 196.4750984697753,
+   "textPlusBija": 200.63490818330388,
+   "nasa": 199.57456457355931,
+   "textMinusNasaArcmin": -185.96796622704062,
+   "textPlusBijaMinusNasaArcmin": 63.620616584670415
+  },
+  "mercury": {
+   "text": 238.69659083674074,
+   "textPlusBija": 238.8280833229643,
+   "nasa": 241.05873205431203,
+   "textMinusNasaArcmin": -141.72847305427752,
+   "textPlusBijaMinusNasaArcmin": -133.83892388086622
+  },
+  "venus": {
+   "text": 208.971741525705,
+   "textPlusBija": 207.18068937773512,
+   "nasa": 210.69900225583092,
+   "textMinusNasaArcmin": -103.6356438075552,
+   "textPlusBijaMinusNasaArcmin": -211.09877268574962
+  },
+  "mars": {
+   "text": 334.64445729355504,
+   "textPlusBija": 331.86715373287575,
+   "nasa": 337.1390666470427,
+   "textMinusNasaArcmin": -149.67656120925884,
+   "textPlusBijaMinusNasaArcmin": -316.3147748500194
+  },
+  "jupiter": {
+   "text": 231.9122903243476,
+   "textPlusBija": 231.45058646519294,
+   "nasa": 228.97365839913573,
+   "textMinusNasaArcmin": 176.3179155127119,
+   "textPlusBijaMinusNasaArcmin": 148.61568396343273
+  },
+  "saturn": {
+   "text": 250.7440265166673,
+   "textPlusBija": 252.46256759937648,
+   "nasa": 258.58107636205455,
+   "textMinusNasaArcmin": -470.22299072323443,
+   "textPlusBijaMinusNasaArcmin": -367.11052576068363
+  },
+  "rahu": {
+   "text": 97.38306356871593,
+   "textPlusBija": 325.4493467306643,
+   "nasa": 94.07852432606842,
+   "textMinusNasaArcmin": 198.27235455885045,
+   "textPlusBijaMinusNasaArcmin": -7717.750655724246
+  }
+ },
+ {
+  "ut": 2458849.5,
+  "sun": {
+   "text": 255.57878713842186,
+   "textPlusBija": 254.68610714395345,
+   "nasa": 257.19885541846475,
+   "textMinusNasaArcmin": -97.20409680257318,
+   "textPlusBijaMinusNasaArcmin": -150.7648964706743
+  },
+  "moon": {
+   "text": 322.561050051383,
+   "textPlusBija": 320.28421827499346,
+   "nasa": 323.3277625029033,
+   "textMinusNasaArcmin": -46.00274709121663,
+   "textPlusBijaMinusNasaArcmin": -182.6126536745858
+  },
+  "mercury": {
+   "text": 251.5115330161529,
+   "textPlusBija": 252.03222754274248,
+   "nasa": 251.57267896202632,
+   "textMinusNasaArcmin": -3.6687567524052156,
+   "textPlusBijaMinusNasaArcmin": 27.57291484297127
+  },
+  "venus": {
+   "text": 293.04247000376506,
+   "textPlusBija": 293.01466028117045,
+   "nasa": 291.59885631682255,
+   "textMinusNasaArcmin": 86.61682121655076,
+   "textPlusBijaMinusNasaArcmin": 84.94823786087409
+  },
+  "mars": {
+   "text": 212.64425644175645,
+   "textPlusBija": 212.69652370455947,
+   "nasa": 215.57397067039687,
+   "textMinusNasaArcmin": -175.7828537184253,
+   "textPlusBijaMinusNasaArcmin": -172.64681795024782
+  },
+  "jupiter": {
+   "text": 256.7736646625733,
+   "textPlusBija": 256.1653303966327,
+   "nasa": 253.8597009115132,
+   "textMinusNasaArcmin": 174.8378250636074,
+   "textPlusBijaMinusNasaArcmin": 138.33776910717233
+  },
+  "saturn": {
+   "text": 260.49742083698686,
+   "textPlusBija": 262.39892201891143,
+   "nasa": 268.5843189393855,
+   "textMinusNasaArcmin": -485.2138861439198,
+   "textPlusBijaMinusNasaArcmin": -371.123815228442
+  },
+  "rahu": {
+   "text": 78.04360706565834,
+   "textPlusBija": 303.6151907423899,
+   "nasa": 75.57708511435385,
+   "textMinusNasaArcmin": 147.99131707826916,
+   "textPlusBijaMinusNasaArcmin": -7917.713662317835
+  }
+ },
+ {
+  "ut": 2459215.5,
+  "sun": {
+   "text": 256.3377381951024,
+   "textPlusBija": 255.44081087181735,
+   "nasa": 257.9540976962303,
+   "textMinusNasaArcmin": -96.98157006767245,
+   "textPlusBijaMinusNasaArcmin": -150.79720946477664
+  },
+  "moon": {
+   "text": 98.53586856966564,
+   "textPlusBija": 104.23338610134238,
+   "nasa": 99.9094564663805,
+   "textMinusNasaArcmin": -82.41527380289199,
+   "textPlusBijaMinusNasaArcmin": 259.4357780977123
+  },
+  "mercury": {
+   "text": 266.55572636286405,
+   "textPlusBija": 267.80561326144993,
+   "nasa": 264.88938136415584,
+   "textMinusNasaArcmin": 99.9806999224927,
+   "textPlusBijaMinusNasaArcmin": 174.9739138376424
+  },
+  "venus": {
+   "text": 239.1937968651707,
+   "textPlusBija": 238.07889509444112,
+   "nasa": 237.58555595976463,
+   "textMinusNasaArcmin": 96.49445432436379,
+   "textPlusBijaMinusNasaArcmin": 29.600348080587647
+  },
+  "mars": {
+   "text": 0.9477706830867343,
+   "textPlusBija": 359.92394072982376,
+   "nasa": 4.532017787117297,
+   "textMinusNasaArcmin": -215.05482624183378,
+   "textPlusBijaMinusNasaArcmin": -276.4846234376133
+  },
+  "jupiter": {
+   "text": 282.8577289114154,
+   "textPlusBija": 282.24639530255354,
+   "nasa": 279.95727994221954,
+   "textMinusNasaArcmin": 174.02693815175098,
+   "textPlusBijaMinusNasaArcmin": 137.34692162004305
+  },
+  "saturn": {
+   "text": 270.477815639467,
+   "textPlusBija": 272.5031141379311,
+   "nasa": 278.7990499045585,
+   "textMinusNasaArcmin": -499.2740559054903,
+   "textPlusBijaMinusNasaArcmin": -377.75614599764026
+  },
+  "rahu": {
+   "text": 58.65116575028199,
+   "textPlusBija": 283.06629521050615,
+   "nasa": 57.05673078335121,
+   "textMinusNasaArcmin": 95.66609801584663,
+   "textPlusBijaMinusNasaArcmin": -8039.426134370701
+  }
+ },
+ {
+  "ut": 2459580.5,
+  "sun": {
+   "text": 256.0727966402428,
+   "textPlusBija": 255.1757309155605,
+   "nasa": 257.688269668728,
+   "textMinusNasaArcmin": -96.92838170911274,
+   "textPlusBijaMinusNasaArcmin": -150.75232519005283
+  },
+  "moon": {
+   "text": 232.27065609424122,
+   "textPlusBija": 239.17523506813063,
+   "nasa": 232.6392246821773,
+   "textMinusNasaArcmin": -22.114115276165762,
+   "textPlusBijaMinusNasaArcmin": 392.16062315719904
+  },
+  "mercury": {
+   "text": 274.33710549121037,
+   "textPlusBija": 277.2056090390047,
+   "nasa": 275.34211769210606,
+   "textMinusNasaArcmin": -60.30073205374151,
+   "textPlusBijaMinusNasaArcmin": 111.8094808139176
+  },
+  "venus": {
+   "text": 243.62386072778403,
+   "textPlusBija": 238.29711808199045,
+   "nasa": 270.4541455738123,
+   "textMinusNasaArcmin": -1609.8170907616957,
+   "textPlusBijaMinusNasaArcmin": -1929.421649509311
+  },
+  "mars": {
+   "text": 227.28155396577773,
+   "textPlusBija": 226.69404474380394,
+   "nasa": 230.25845865272527,
+   "textMinusNasaArcmin": -178.6142812168521,
+   "textPlusBijaMinusNasaArcmin": -213.86483453527774
+  },
+  "jupiter": {
+   "text": 310.5476916867968,
+   "textPlusBija": 310.1835320790383,
+   "nasa": 307.7052674709071,
+   "textMinusNasaArcmin": 170.5454529533824,
+   "textPlusBijaMinusNasaArcmin": 148.6958764878693
+  },
+  "saturn": {
+   "text": 280.5217079415117,
+   "textPlusBija": 282.61730777695357,
+   "nasa": 289.06211318708233,
+   "textMinusNasaArcmin": -512.4243147342384,
+   "textPlusBijaMinusNasaArcmin": -386.68832460772245
+  },
+  "rahu": {
+   "text": 39.3117092472244,
+   "textPlusBija": 263.36773608944975,
+   "nasa": 38.370443930057434,
+   "textMinusNasaArcmin": 56.47591903001796,
+   "textPlusBijaMinusNasaArcmin": -8100.162470436459
+  }
+ },
+ {
+  "ut": 2459945.5,
+  "sun": {
+   "text": 255.80785718759904,
+   "textPlusBija": 254.91215190196203,
+   "nasa": 257.42822211179373,
+   "textMinusNasaArcmin": -97.22189545168135,
+   "textPlusBijaMinusNasaArcmin": -150.96421258990006
+  },
+  "moon": {
+   "text": 7.276726254929781,
+   "textPlusBija": 11.047271758155887,
+   "nasa": 10.79228275853768,
+   "textMinusNasaArcmin": -210.93339021647398,
+   "textPlusBijaMinusNasaArcmin": 15.299339977093636
+  },
+  "mercury": {
+   "text": 264.1352617583919,
+   "textPlusBija": 267.4286206185344,
+   "nasa": 270.8462775440403,
+   "textMinusNasaArcmin": -402.6609471389031,
+   "textPlusBijaMinusNasaArcmin": -205.059415530352
+  },
+  "venus": {
+   "text": 276.488857686417,
+   "textPlusBija": 276.0483292278651,
+   "nasa": 274.5269628412982,
+   "textMinusNasaArcmin": 117.71369070712922,
+   "textPlusBijaMinusNasaArcmin": 91.28198319401464
+  },
+  "mars": {
+   "text": 42.37110954226767,
+   "textPlusBija": 45.27466013630101,
+   "nasa": 46.210112640088994,
+   "textMinusNasaArcmin": -230.3401858692796,
+   "textPlusBijaMinusNasaArcmin": -56.12715022727826
+  },
+  "jupiter": {
+   "text": 341.2878152521281,
+   "textPlusBija": 341.3011372838371,
+   "nasa": 338.33730802849385,
+   "textMinusNasaArcmin": 177.0304334180548,
+   "textPlusBijaMinusNasaArcmin": 177.8297553205937
+  },
+  "saturn": {
+   "text": 290.81839440400256,
+   "textPlusBija": 292.9271809688969,
+   "nasa": 299.56319059246357,
+   "textMinusNasaArcmin": -524.6877713076606,
+   "textPlusBijaMinusNasaArcmin": -398.1605774140042
+  },
+  "rahu": {
+   "text": 19.972252744166813,
+   "textPlusBija": 244.43305862808225,
+   "nasa": 18.897296258861218,
+   "textMinusNasaArcmin": 64.4973891183357,
+   "textPlusBijaMinusNasaArcmin": -8067.854257846738
+  }
+ },
+ {
+  "ut": 2460310.5,
+  "sun": {
+   "text": 255.54291983751133,
+   "textPlusBija": 254.64718510390162,
+   "nasa": 257.1683428636927,
+   "textMinusNasaArcmin": -97.52538157088283,
+   "textPlusBijaMinusNasaArcmin": -151.26946558746565
+  },
+  "moon": {
+   "text": 132.53258649925945,
+   "textPlusBija": 130.46274424844262,
+   "nasa": 133.12153741244754,
+   "textMinusNasaArcmin": -35.33705479128514,
+   "textPlusBijaMinusNasaArcmin": -159.52758984029515
+  },
+  "mercury": {
+   "text": 237.59413352483085,
+   "textPlusBija": 236.70627269868214,
+   "nasa": 239.41105546602398,
+   "textMinusNasaArcmin": -109.01531647158777,
+   "textPlusBijaMinusNasaArcmin": -162.28696604050864
+  },
+  "venus": {
+   "text": 220.88009299203696,
+   "textPlusBija": 219.48754426504263,
+   "nasa": 219.74165931453513,
+   "textMinusNasaArcmin": 68.30602065011021,
+   "textPlusBijaMinusNasaArcmin": -15.246902969549865
+  },
+  "mars": {
+   "text": 241.45897506199032,
+   "textPlusBija": 240.36257289611478,
+   "nasa": 244.43770412172807,
+   "textMinusNasaArcmin": -178.72374358426558,
+   "textPlusBijaMinusNasaArcmin": -244.50787353679914
+  },
+  "jupiter": {
+   "text": 16.079494214154572,
+   "textPlusBija": 16.488379123998243,
+   "nasa": 12.711744626988207,
+   "textMinusNasaArcmin": 202.0649752299819,
+   "textPlusBijaMinusNasaArcmin": 226.59806982060132
+  },
+  "saturn": {
+   "text": 301.4466940656964,
+   "textPlusBija": 303.5073396126038,
+   "nasa": 310.3729046724384,
+   "textMinusNasaArcmin": -535.5726364045177,
+   "textPlusBijaMinusNasaArcmin": -411.9339035900782
+  },
+  "rahu": {
+   "text": 0.6327962411092206,
+   "textPlusBija": 225.82312737908103,
+   "nasa": 358.2066188977237,
+   "textMinusNasaArcmin": 145.570640603135,
+   "textPlusBijaMinusNasaArcmin": -7943.009491118557
+  }
+ },
+ {
+  "ut": 2460676.5,
+  "sun": {
+   "text": 256.3018700760918,
+   "textPlusBija": 255.4030910094957,
+   "nasa": 257.927930031022,
+   "textMinusNasaArcmin": -97.56359729581277,
+   "textPlusBijaMinusNasaArcmin": -151.49034129157997
+  },
+  "moon": {
+   "text": 269.1615674382153,
+   "textPlusBija": 275.2434698391405,
+   "nasa": 271.027898373708,
+   "textMinusNasaArcmin": -111.97985612956359,
+   "textPlusBijaMinusNasaArcmin": 252.9342879259536
+  },
+  "mercury": {
+   "text": 234.17775624172523,
+   "textPlusBija": 233.87978545347278,
+   "nasa": 236.98429726315157,
+   "textMinusNasaArcmin": -168.39246128558045,
+   "textPlusBijaMinusNasaArcmin": -186.27070858072784
+  },
+  "venus": {
+   "text": 303.29098837177924,
+   "textPlusBija": 302.915396250615,
+   "nasa": 304.8264286006381,
+   "textMinusNasaArcmin": -92.12641373153247,
+   "textPlusBijaMinusNasaArcmin": -114.66194100138638
+  },
+  "mars": {
+   "text": 97.9191083997962,
+   "textPlusBija": 100.89183747816185,
+   "nasa": 99.03224212951312,
+   "textMinusNasaArcmin": -66.78802378301526,
+   "textPlusBijaMinusNasaArcmin": 111.57572091892435
+  },
+  "jupiter": {
+   "text": 54.1845850039097,
+   "textPlusBija": 54.882361746951915,
+   "nasa": 50.32978172852182,
+   "textMinusNasaArcmin": 231.2881965232728,
+   "textPlusBijaMinusNasaArcmin": 273.15480110580467
+  },
+  "saturn": {
+   "text": 312.57760161596536,
+   "textPlusBija": 314.510457858201,
+   "nasa": 321.63838989700514,
+   "textMinusNasaArcmin": -543.6472968623866,
+   "textPlusBijaMinusNasaArcmin": -427.6759223282488
+  },
+  "rahu": {
+   "text": 341.2403549257124,
+   "textPlusBija": 207.21378470720015,
+   "nasa": 337.9915535577615,
+   "textMinusNasaArcmin": 194.9280820770525,
+   "textPlusBijaMinusNasaArcmin": -7846.666131033678
+  }
+ },
+ {
+  "ut": 2461041.5,
+  "sun": {
+   "text": 256.0369288065267,
+   "textPlusBija": 255.14083642646665,
+   "nasa": 257.6679166836137,
+   "textMinusNasaArcmin": -97.85927262522137,
+   "textPlusBijaMinusNasaArcmin": -151.624815428828
+  },
+  "moon": {
+   "text": 43.62285815207937,
+   "textPlusBija": 50.11851630616076,
+   "nasa": 43.81492817885794,
+   "textMinusNasaArcmin": -11.5242016067144,
+   "textPlusBijaMinusNasaArcmin": 378.21528763816946
+  },
+  "mercury": {
+   "text": 244.26183780384696,
+   "textPlusBija": 244.61941014441618,
+   "nasa": 245.75094903020738,
+   "textMinusNasaArcmin": -89.34667358162528,
+   "textPlusBijaMinusNasaArcmin": -67.89233314747548
+  },
+  "venus": {
+   "text": 258.19562700538205,
+   "textPlusBija": 257.37105985166227,
+   "nasa": 256.305812104515,
+   "textMinusNasaArcmin": 113.38889405202394,
+   "textPlusBijaMinusNasaArcmin": 63.914864828833515
+  },
+  "mars": {
+   "text": 256.8360555748128,
+   "textPlusBija": 255.04045475158978,
+   "nasa": 259.78748775679253,
+   "textMinusNasaArcmin": -177.08593091878356,
+   "textPlusBijaMinusNasaArcmin": -284.8219803121652
+  },
+  "jupiter": {
+   "text": 92.46242724494047,
+   "textPlusBija": 93.22464470200015,
+   "nasa": 88.45692473923293,
+   "textMinusNasaArcmin": 240.33015034245236,
+   "textPlusBijaMinusNasaArcmin": 286.063197766033
+  },
+  "saturn": {
+   "text": 324.1084983997356,
+   "textPlusBija": 325.83770254981687,
+   "nasa": 333.26657146096613,
+   "textMinusNasaArcmin": -549.4843836738324,
+   "textPlusBijaMinusNasaArcmin": -445.7321346689525
+  },
+  "rahu": {
+   "text": 321.90089842265485,
+   "textPlusBija": 188.5520033667069,
+   "nasa": 318.0580437344188,
+   "textMinusNasaArcmin": 230.57128129416353,
+   "textPlusBijaMinusNasaArcmin": -7770.362422062709
+  }
+ },
+ {
+  "ut": 2461406.5,
+  "sun": {
+   "text": 255.77198963985768,
+   "textPlusBija": 254.8759168869874,
+   "nasa": 257.40467850639925,
+   "textMinusNasaArcmin": -97.96133199249425,
+   "textPlusBijaMinusNasaArcmin": -151.72569716471116
+  },
+  "moon": {
+   "text": 177.98371338631478,
+   "textPlusBija": 181.10153800143337,
+   "nasa": 181.69822748810475,
+   "textMinusNasaArcmin": -222.8708461073984,
+   "textPlusBijaMinusNasaArcmin": -35.80136920028451
+  },
+  "mercury": {
+   "text": 257.9459210184876,
+   "textPlusBija": 258.6574037248421,
+   "nasa": 256.9863221348335,
+   "textMinusNasaArcmin": 57.57593301924658,
+   "textPlusBijaMinusNasaArcmin": 100.26489540051672
+  },
+  "venus": {
+   "text": 209.07739879473593,
+   "textPlusBija": 207.30477145571956,
+   "nasa": 210.57450087113943,
+   "textMinusNasaArcmin": -89.82612458421045,
+   "textPlusBijaMinusNasaArcmin": -196.18376492519243
+  },
+  "mars": {
+   "text": 134.09923184188338,
+   "textPlusBija": 138.38841113331387,
+   "nasa": 136.95533379086282,
+   "textMinusNasaArcmin": -171.3661169387666,
+   "textPlusBijaMinusNasaArcmin": 85.98464054706427
+  },
+  "jupiter": {
+   "text": 127.46486301908038,
+   "textPlusBija": 127.85343588308206,
+   "nasa": 123.5265464098295,
+   "textMinusNasaArcmin": 236.29899655505253,
+   "textPlusBijaMinusNasaArcmin": 259.613368395153
+  },
+  "saturn": {
+   "text": 336.2235117362621,
+   "textPlusBija": 337.65714717471496,
+   "nasa": 345.4164020640773,
+   "textMinusNasaArcmin": -551.573419668914,
+   "textPlusBijaMinusNasaArcmin": -465.5552933617411
+  },
+  "rahu": {
+   "text": 302.5614419196177,
+   "textPlusBija": 169.7051591458785,
+   "nasa": 298.54054023145613,
+   "textMinusNasaArcmin": 241.25410128969523,
+   "textPlusBijaMinusNasaArcmin": -7730.122865134661
+  }
+ },
+ {
+  "ut": 2461771.5,
+  "sun": {
+   "text": 255.50705257540466,
+   "textPlusBija": 254.61318072510733,
+   "nasa": 257.14640831542454,
+   "textMinusNasaArcmin": -98.3613444011928,
+   "textPlusBijaMinusNasaArcmin": -151.99365541903262
+  },
+  "moon": {
+   "text": 302.4849124514263,
+   "textPlusBija": 300.8814222792721,
+   "nasa": 302.7112455112863,
+   "textMinusNasaArcmin": -13.579983591599785,
+   "textPlusBijaMinusNasaArcmin": -109.78939392084726
+  },
+  "mercury": {
+   "text": 269.97701475542823,
+   "textPlusBija": 271.69937704217364,
+   "nasa": 268.68044549184947,
+   "textMinusNasaArcmin": 77.79415581472563,
+   "textPlusBijaMinusNasaArcmin": 181.13589301945356
+  },
+  "venus": {
+   "text": 293.4744935864487,
+   "textPlusBija": 293.45125610519835,
+   "nasa": 292.07583937374125,
+   "textMinusNasaArcmin": 83.9192527624482,
+   "textPlusBijaMinusNasaArcmin": 82.52500388742988
+  },
+  "mars": {
+   "text": 272.1544165683653,
+   "textPlusBija": 269.97255174311135,
+   "nasa": 274.9804985766759,
+   "textMinusNasaArcmin": -169.56492049863644,
+   "textPlusBijaMinusNasaArcmin": -300.4768100138744
+  },
+  "jupiter": {
+   "text": 158.07828751385776,
+   "textPlusBija": 158.0923263050845,
+   "nasa": 154.37646619812745,
+   "textMinusNasaArcmin": 222.10927894381885,
+   "textPlusBijaMinusNasaArcmin": 222.95160641742143
+  },
+  "saturn": {
+   "text": 348.9937092423558,
+   "textPlusBija": 350.0341094665231,
+   "nasa": 358.1478512110703,
+   "textMinusNasaArcmin": -549.2485181228698,
+   "textPlusBijaMinusNasaArcmin": -486.82450467283275
+  },
+  "rahu": {
+   "text": 283.22198541656013,
+   "textPlusBija": 150.27383412879658,
+   "nasa": 279.47827715012556,
+   "textMinusNasaArcmin": 224.62249598607397,
+   "textPlusBijaMinusNasaArcmin": -7752.26658127974
+  }
+ },
+ {
+  "ut": 2462137.5,
+  "sun": {
+   "text": 256.26600199588495,
+   "textPlusBija": 255.37123181068057,
+   "nasa": 257.9066080965672,
+   "textMinusNasaArcmin": -98.4363660409349,
+   "textPlusBijaMinusNasaArcmin": -152.12257715319592
+  },
+  "moon": {
+   "text": 79.88214745896852,
+   "textPlusBija": 86.36394608037375,
+   "nasa": 81.70189079891372,
+   "textMinusNasaArcmin": -109.18460039671231,
+   "textPlusBijaMinusNasaArcmin": 279.72331688760164
+  },
+  "mercury": {
+   "text": 273.4164600450965,
+   "textPlusBija": 277.05195501726996,
+   "nasa": 277.419939488459,
+   "textMinusNasaArcmin": -240.20876660174966,
+   "textPlusBijaMinusNasaArcmin": -22.079068271343658
+  },
+  "venus": {
+   "text": 239.76298019587082,
+   "textPlusBija": 238.6565732998855,
+   "nasa": 238.1367810481762,
+   "textMinusNasaArcmin": 97.57194886167723,
+   "textPlusBijaMinusNasaArcmin": 31.187535102556577
+  },
+  "mars": {
+   "text": 158.47680253219465,
+   "textPlusBija": 160.9880953085392,
+   "nasa": 161.35619642975644,
+   "textMinusNasaArcmin": -172.76363385370703,
+   "textPlusBijaMinusNasaArcmin": -22.086067273036747
+  },
+  "jupiter": {
+   "text": 185.38377251315057,
+   "textPlusBija": 185.18733492176545,
+   "nasa": 182.01371909470163,
+   "textMinusNasaArcmin": 202.20320510693682,
+   "textPlusBijaMinusNasaArcmin": 190.41694962383136
+  },
+  "saturn": {
+   "text": 2.4720409440303532,
+   "textPlusBija": 3.0222150117576803,
+   "nasa": 11.489835341424623,
+   "textMinusNasaArcmin": -541.0676638436562,
+   "textPlusBijaMinusNasaArcmin": -508.0572197800172
+  },
+  "rahu": {
+   "text": 263.82954410116326,
+   "textPlusBija": 131.96004866814803,
+   "nasa": 261.0296790974487,
+   "textMinusNasaArcmin": 167.99190022287348,
+   "textPlusBijaMinusNasaArcmin": -7744.177825758043
+  }
+ },
+ {
+  "ut": 2462502.5,
+  "sun": {
+   "text": 256.0010610119545,
+   "textPlusBija": 255.10652701537822,
+   "nasa": 257.6416793934027,
+   "textMinusNasaArcmin": -98.43710288689068,
+   "textPlusBijaMinusNasaArcmin": -152.10914268146607
+  },
+  "moon": {
+   "text": 214.97352434138483,
+   "textPlusBija": 221.69710079841036,
+   "nasa": 215.4609154746962,
+   "textMinusNasaArcmin": -29.243467998682604,
+   "textPlusBijaMinusNasaArcmin": 374.1711194228492
+  },
+  "mercury": {
+   "text": 251.81741760551898,
+   "textPlusBija": 253.09779358469655,
+   "nasa": 256.49628378285786,
+   "textMinusNasaArcmin": -280.73197064033246,
+   "textPlusBijaMinusNasaArcmin": -203.9094118896821
+  },
+  "venus": {
+   "text": 239.64685276684673,
+   "textPlusBija": 234.45367018126728,
+   "nasa": 266.5864112997747,
+   "textMinusNasaArcmin": -1616.3735119756768,
+   "textPlusBijaMinusNasaArcmin": -1927.964467110444
+  },
+  "mars": {
+   "text": 289.11954817461816,
+   "textPlusBija": 286.27965656444655,
+   "nasa": 291.7406666300328,
+   "textMinusNasaArcmin": -157.26710732487956,
+   "textPlusBijaMinusNasaArcmin": -327.66060393517597
+  },
+  "jupiter": {
+   "text": 210.69976486549132,
+   "textPlusBija": 210.3693171568665,
+   "nasa": 207.61385390469468,
+   "textMinusNasaArcmin": 185.1546576477983,
+   "textPlusBijaMinusNasaArcmin": 165.32779513030675
+  },
+  "saturn": {
+   "text": 16.648768988364463,
+   "textPlusBija": 16.631602371607414,
+   "nasa": 25.43711733700286,
+   "textMinusNasaArcmin": -527.3009009183039,
+   "textPlusBijaMinusNasaArcmin": -528.330897923727
+  },
+  "rahu": {
+   "text": 244.49008759810567,
+   "textPlusBija": 114.23481417541274,
+   "nasa": 242.54984799509168,
+   "textMinusNasaArcmin": 116.41437618083955,
+   "textPlusBijaMinusNasaArcmin": -7698.902029180737
+  }
+ },
+ {
+  "ut": 2462867.5,
+  "sun": {
+   "text": 255.73612213058007,
+   "textPlusBija": 254.84271018512948,
+   "nasa": 257.3794567080208,
+   "textMinusNasaArcmin": -98.60007464644526,
+   "textPlusBijaMinusNasaArcmin": -152.20479137348093
+  },
+  "moon": {
+   "text": 348.5962754946077,
+   "textPlusBija": 350.8455007460716,
+   "nasa": 352.4142233529094,
+   "textMinusNasaArcmin": -229.07687149810153,
+   "textPlusBijaMinusNasaArcmin": -94.12335641026516
+  },
+  "mercury": {
+   "text": 232.92624293154222,
+   "textPlusBija": 231.9794124439859,
+   "nasa": 235.08481593509646,
+   "textMinusNasaArcmin": -129.51438021325427,
+   "textPlusBijaMinusNasaArcmin": -186.32420946663217
+  },
+  "venus": {
+   "text": 277.04195431102073,
+   "textPlusBija": 276.60779335784594,
+   "nasa": 275.0815165702036,
+   "textMinusNasaArcmin": 117.62626444902935,
+   "textPlusBijaMinusNasaArcmin": 91.57660725854157
+  },
+  "mars": {
+   "text": 176.7138966065395,
+   "textPlusBija": 178.36081343166632,
+   "nasa": 179.51835623606837,
+   "textMinusNasaArcmin": -168.2675777717327,
+   "textPlusBijaMinusNasaArcmin": -69.45256826412333
+  },
+  "jupiter": {
+   "text": 235.31676417305798,
+   "textPlusBija": 234.8548790769006,
+   "nasa": 232.3988768129036,
+   "textMinusNasaArcmin": 175.07324160926203,
+   "textPlusBijaMinusNasaArcmin": 147.36013583981787
+  },
+  "saturn": {
+   "text": 31.49299950624772,
+   "textPlusBija": 30.862710532148924,
+   "nasa": 39.95652757523379,
+   "textMinusNasaArcmin": -507.81168413916436,
+   "textPlusBijaMinusNasaArcmin": -545.6290225850925
+  },
+  "rahu": {
+   "text": 225.1506310950481,
+   "textPlusBija": 96.51026340183171,
+   "nasa": 223.87714343281186,
+   "textMinusNasaArcmin": 76.40925973417494,
+   "textPlusBijaMinusNasaArcmin": -7642.012801858811
+  }
+ },
+ {
+  "ut": 2463232.5,
+  "sun": {
+   "text": 255.47118535210174,
+   "textPlusBija": 254.57588795335687,
+   "nasa": 257.1144127728851,
+   "textMinusNasaArcmin": -98.59364524700082,
+   "textPlusBijaMinusNasaArcmin": -152.31148917168977
+  },
+  "moon": {
+   "text": 112.43288555953664,
+   "textPlusBija": 111.35712820664264,
+   "nasa": 112.73894176126976,
+   "textMinusNasaArcmin": -18.36337210398682,
+   "textPlusBijaMinusNasaArcmin": -82.90881327762605
+  },
+  "mercury": {
+   "text": 236.5455292776458,
+   "textPlusBija": 236.53331316258289,
+   "nasa": 239.18161155493794,
+   "textMinusNasaArcmin": -158.16493663752792,
+   "textPlusBijaMinusNasaArcmin": -158.89790354130352
+  },
+  "venus": {
+   "text": 221.36212880843155,
+   "textPlusBija": 219.98295624016805,
+   "nasa": 220.18969199978505,
+   "textMinusNasaArcmin": 70.34620851878968,
+   "textPlusBijaMinusNasaArcmin": -12.40414557701854
+  },
+  "mars": {
+   "text": 306.5042020962782,
+   "textPlusBija": 303.5116385138341,
+   "nasa": 308.8294564616094,
+   "textMinusNasaArcmin": -139.51526191987224,
+   "textPlusBijaMinusNasaArcmin": -319.06907686651954
+  },
+  "jupiter": {
+   "text": 260.27921876395465,
+   "textPlusBija": 259.6732155792449,
+   "nasa": 257.366795144688,
+   "textMinusNasaArcmin": 174.74541715599798,
+   "textPlusBijaMinusNasaArcmin": 138.38522607341818
+  },
+  "saturn": {
+   "text": 46.87415602463249,
+   "textPlusBija": 45.64661886269471,
+   "nasa": 54.9332084609274,
+   "textMinusNasaArcmin": -483.5431461776947,
+   "textPlusBijaMinusNasaArcmin": -557.1953758939609
+  },
+  "rahu": {
+   "text": 205.8111745919905,
+   "textPlusBija": 78.6531755880626,
+   "nasa": 204.497620554557,
+   "textMinusNasaArcmin": 78.8132422460103,
+   "textPlusBijaMinusNasaArcmin": -7550.666697989661
+  }
+ },
+ {
+  "ut": 2463598.5,
+  "sun": {
+   "text": 256.2301339544819,
+   "textPlusBija": 255.32910342441755,
+   "nasa": 257.86729011512534,
+   "textMinusNasaArcmin": -98.22936963860569,
+   "textPlusBijaMinusNasaArcmin": -152.29120144246565
+  },
+  "moon": {
+   "text": 250.69648081667208,
+   "textPlusBija": 256.86996096699465,
+   "nasa": 252.21196141037433,
+   "textMinusNasaArcmin": -90.92883562213501,
+   "textPlusBijaMinusNasaArcmin": 279.4799733972195
+  },
+  "mercury": {
+   "text": 250.4853857217975,
+   "textPlusBija": 250.99960491296997,
+   "nasa": 250.85891930119237,
+   "textMinusNasaArcmin": -22.41201476369156,
+   "textPlusBijaMinusNasaArcmin": 8.441136706659336
+  },
+  "venus": {
+   "text": 303.09437745548337,
+   "textPlusBija": 302.6458726945518,
+   "nasa": 304.90063474661474,
+   "textMinusNasaArcmin": -108.3754374678824,
+   "textPlusBijaMinusNasaArcmin": -135.28572312377491
+  },
+  "mars": {
+   "text": 192.76014676589915,
+   "textPlusBija": 193.63089864605092,
+   "nasa": 195.63359430714434,
+   "textMinusNasaArcmin": -172.40685247471103,
+   "textPlusBijaMinusNasaArcmin": -120.16173966560645
+  },
+  "jupiter": {
+   "text": 286.55755653175146,
+   "textPlusBija": 285.97547019179626,
+   "nasa": 283.65342176530635,
+   "textMinusNasaArcmin": 174.24808598670668,
+   "textPlusBijaMinusNasaArcmin": 139.32290558939482
+  },
+  "saturn": {
+   "text": 62.502243631977166,
+   "textPlusBija": 60.77031553917004,
+   "nasa": 70.10531531099241,
+   "textMinusNasaArcmin": -456.18430074091464,
+   "textPlusBijaMinusNasaArcmin": -560.0999863093404
+  },
+  "rahu": {
+   "text": 186.41873327661418,
+   "textPlusBija": 60.62818750639008,
+   "nasa": 184.6095549673264,
+   "textMinusNasaArcmin": 108.55069855726639,
+   "textPlusBijaMinusNasaArcmin": -7438.88204765618
+  }
+ },
+ {
+  "ut": 2463963.5,
+  "sun": {
+   "text": 255.96519325618613,
+   "textPlusBija": 255.0672216352657,
+   "nasa": 257.6034293530913,
+   "textMinusNasaArcmin": -98.29416581431133,
+   "textPlusBijaMinusNasaArcmin": -152.17246306953885
+  },
+  "moon": {
+   "text": 26.307171817137228,
+   "textPlusBija": 33.15780630573329,
+   "nasa": 26.981468525225182,
+   "textMinusNasaArcmin": -40.45780248527727,
+   "textPlusBijaMinusNasaArcmin": 370.5802668304872
+  },
+  "mercury": {
+   "text": 264.0660767481069,
+   "textPlusBija": 265.1119901149483,
+   "nasa": 262.5041812439847,
+   "textMinusNasaArcmin": 93.71373024733316,
+   "textPlusBijaMinusNasaArcmin": 156.46853225781567
+  },
+  "venus": {
+   "text": 258.77958748735034,
+   "textPlusBija": 257.9737399438486,
+   "nasa": 256.86380241332927,
+   "textMinusNasaArcmin": 114.94710444126439,
+   "textPlusBijaMinusNasaArcmin": 66.59625183115735
+  },
+  "mars": {
+   "text": 326.29250313871415,
+   "textPlusBija": 323.1525994136143,
+   "nasa": 328.6619329351737,
+   "textMinusNasaArcmin": -142.16578778757255,
+   "textPlusBijaMinusNasaArcmin": -330.5600112935656
+  },
+  "jupiter": {
+   "text": 314.59956203595436,
+   "textPlusBija": 314.2754576857078,
+   "nasa": 311.71490829715367,
+   "textMinusNasaArcmin": 173.0792243280416,
+   "textPlusBijaMinusNasaArcmin": 153.63296331325157
+  },
+  "saturn": {
+   "text": 78.24259292781123,
+   "textPlusBija": 76.14399911562964,
+   "nasa": 85.41194618556199,
+   "textMinusNasaArcmin": -430.1611954650454,
+   "textPlusBijaMinusNasaArcmin": -556.0768241959416
+  },
+  "rahu": {
+   "text": 167.07927677355656,
+   "textPlusBija": 41.39562792389705,
+   "nasa": 164.49168328920211,
+   "textMinusNasaArcmin": 155.25560906126657,
+   "textPlusBijaMinusNasaArcmin": -7385.7633219183035
+  }
+ },
+ {
+  "ut": 2464328.5,
+  "sun": {
+   "text": 255.70025466044632,
+   "textPlusBija": 254.80226493642124,
+   "nasa": 257.33789261634,
+   "textMinusNasaArcmin": -98.25827735362168,
+   "textPlusBijaMinusNasaArcmin": -152.13766079512652
+  },
+  "moon": {
+   "text": 159.11260133114567,
+   "textPlusBija": 160.62841309996986,
+   "nasa": 162.59324773305536,
+   "textMinusNasaArcmin": -208.83878411458173,
+   "textPlusBijaMinusNasaArcmin": -117.89007798512843
+  },
+  "mercury": {
+   "text": 273.4058683779746,
+   "textPlusBija": 275.9137384084297,
+   "nasa": 273.53709537794157,
+   "textMinusNasaArcmin": -7.873619998016465,
+   "textPlusBijaMinusNasaArcmin": 142.59858182928494
+  },
+  "venus": {
+   "text": 209.17912063165107,
+   "textPlusBija": 207.4165770387816,
+   "nasa": 210.48273981268198,
+   "textMinusNasaArcmin": -78.21715086185462,
+   "textPlusBijaMinusNasaArcmin": -183.9697664340207
+  },
+  "mars": {
+   "text": 207.0867285434114,
+   "textPlusBija": 207.3405301253049,
+   "nasa": 210.04803580925704,
+   "textMinusNasaArcmin": -177.67843595073884,
+   "textPlusBijaMinusNasaArcmin": -162.45034103712558
+  },
+  "jupiter": {
+   "text": 345.8673635048954,
+   "textPlusBija": 345.91143003175216,
+   "nasa": 342.7963829093732,
+   "textMinusNasaArcmin": 184.25883573133206,
+   "textPlusBijaMinusNasaArcmin": 186.90282734273978
+  },
+  "saturn": {
+   "text": 93.7785905908279,
+   "textPlusBija": 91.47157808131499,
+   "nasa": 100.5461569226095,
+   "textMinusNasaArcmin": -406.0539799068957,
+   "textPlusBijaMinusNasaArcmin": -544.4747304776706
+  },
+  "rahu": {
+   "text": 147.73982027049897,
+   "textPlusBija": 20.734619395205414,
+   "nasa": 144.15535096952397,
+   "textMinusNasaArcmin": 215.06815805850007,
+   "textPlusBijaMinusNasaArcmin": -7405.243894459113
+  }
+ },
+ {
+  "ut": 2464693.5,
+  "sun": {
+   "text": 255.4353181676026,
+   "textPlusBija": 254.5391130867588,
+   "nasa": 257.0762411055946,
+   "textMinusNasaArcmin": -98.45537627952012,
+   "textPlusBijaMinusNasaArcmin": -152.22768113014638
+  },
+  "moon": {
+   "text": 282.3930683602038,
+   "textPlusBija": 282.13649682361483,
+   "nasa": 282.93787654320477,
+   "textMinusNasaArcmin": -32.688490980057175,
+   "textPlusBijaMinusNasaArcmin": -48.08278317539588
+  },
+  "mercury": {
+   "text": 267.562863658295,
+   "textPlusBija": 271.18309813536825,
+   "nasa": 273.877722631034,
+   "textMinusNasaArcmin": -378.8915383643393,
+   "textPlusBijaMinusNasaArcmin": -161.67746973994664
+  },
+  "venus": {
+   "text": 293.92064920553383,
+   "textPlusBija": 293.89631101668476,
+   "nasa": 292.53306087976296,
+   "textMinusNasaArcmin": 83.25529954625267,
+   "textPlusBijaMinusNasaArcmin": 81.79500821530839
+  },
+  "mars": {
+   "text": 349.16798376296697,
+   "textPlusBija": 347.25671223125596,
+   "nasa": 352.29924143836786,
+   "textMinusNasaArcmin": -187.8754605240533,
+   "textPlusBijaMinusNasaArcmin": -302.55175242671726
+  },
+  "jupiter": {
+   "text": 21.23576186720869,
+   "textPlusBija": 21.657401043243624,
+   "nasa": 17.6853314268036,
+   "textMinusNasaArcmin": 213.02582642430542,
+   "textPlusBijaMinusNasaArcmin": 238.3241769864029
+  },
+  "saturn": {
+   "text": 108.88074872999623,
+   "textPlusBija": 106.51637330078643,
+   "nasa": 115.30091463052617,
+   "textMinusNasaArcmin": -385.20995403179626,
+   "textPlusBijaMinusNasaArcmin": -527.0724797843835
+  },
+  "rahu": {
+   "text": 128.4003637674414,
+   "textPlusBija": 359.53295609455694,
+   "nasa": 123.89479674536409,
+   "textMinusNasaArcmin": 270.3340213246389,
+   "textPlusBijaMinusNasaArcmin": -7461.710439048428
+  }
+ },
+ {
+  "ut": 2465059.5,
+  "sun": {
+   "text": 256.19426595154243,
+   "textPlusBija": 255.29745892681342,
+   "nasa": 257.83473542423076,
+   "textMinusNasaArcmin": -98.42816836129941,
+   "textPlusBijaMinusNasaArcmin": -152.23658984503857
+  },
+  "moon": {
+   "text": 61.60183798719682,
+   "textPlusBija": 67.57062459051656,
+   "nasa": 62.85693125002962,
+   "textMinusNasaArcmin": -75.30559576996808,
+   "textPlusBijaMinusNasaArcmin": 282.8216004292173
+  },
+  "mercury": {
+   "text": 240.36241508937238,
+   "textPlusBija": 239.77008174783884,
+   "nasa": 242.38361837299726,
+   "textMinusNasaArcmin": -121.27219701749313,
+   "textPlusBijaMinusNasaArcmin": -156.812197509505
+  },
+  "venus": {
+   "text": 240.3314933895268,
+   "textPlusBija": 239.23037854710253,
+   "nasa": 238.66779629778546,
+   "textMinusNasaArcmin": 99.82182550448046,
+   "textPlusBijaMinusNasaArcmin": 33.75493495902446
+  },
+  "mars": {
+   "text": 221.74026566048633,
+   "textPlusBija": 221.40956233794236,
+   "nasa": 224.73810526252976,
+   "textMinusNasaArcmin": -179.87037612260565,
+   "textPlusBijaMinusNasaArcmin": -199.7125754752403
+  },
+  "jupiter": {
+   "text": 59.606395019129735,
+   "textPlusBija": 60.303495532753686,
+   "nasa": 55.57984394979877,
+   "textMinusNasaArcmin": 241.59306415985785,
+   "textPlusBijaMinusNasaArcmin": 283.4190949772931
+  },
+  "saturn": {
+   "text": 123.3273929204543,
+   "textPlusBija": 121.05105084239392,
+   "nasa": 129.4937733075946,
+   "textMinusNasaArcmin": -369.98282322841845,
+   "textPlusBijaMinusNasaArcmin": -506.5633479120422
+  },
+  "rahu": {
+   "text": 109.00792245204454,
+   "textPlusBija": 337.7387455955444,
+   "nasa": 105.1229634558319,
+   "textMinusNasaArcmin": 233.09753977275875,
+   "textPlusBijaMinusNasaArcmin": -7643.05307161725
+  }
+ },
+ {
+  "ut": 2465424.5,
+  "sun": {
+   "text": 255.92932553922142,
+   "textPlusBija": 255.03109174624774,
+   "nasa": 257.5672491007424,
+   "textMinusNasaArcmin": -98.27541369125869,
+   "textPlusBijaMinusNasaArcmin": -152.16944126968312
+  },
+  "moon": {
+   "text": 197.61092545103457,
+   "textPlusBija": 204.69170048242347,
+   "nasa": 199.3113303632863,
+   "textMinusNasaArcmin": -102.02429473510279,
+   "textPlusBijaMinusNasaArcmin": 322.82220714822927
+  },
+  "mercury": {
+   "text": 232.99260244741734,
+   "textPlusBija": 232.4939939231382,
+   "nasa": 235.73406220042193,
+   "textMinusNasaArcmin": -164.48758518027546,
+   "textPlusBijaMinusNasaArcmin": -194.4040966370261
+  },
+  "venus": {
+   "text": 235.90849553488758,
+   "textPlusBija": 230.8815918160277,
+   "nasa": 262.5390189569414,
+   "textMinusNasaArcmin": -1597.8314053232286,
+   "textPlusBijaMinusNasaArcmin": -1899.4456284548191
+  },
+  "mars": {
+   "text": 23.19148195067992,
+   "textPlusBija": 24.30850284794883,
+   "nasa": 27.5239951348982,
+   "textMinusNasaArcmin": -259.9507910530969,
+   "textPlusBijaMinusNasaArcmin": -192.92953721696327
+  },
+  "jupiter": {
+   "text": 97.59031610974313,
+   "textPlusBija": 98.31294333108292,
+   "nasa": 93.48687644961024,
+   "textMinusNasaArcmin": 246.2063796079735,
+   "textPlusBijaMinusNasaArcmin": 289.5640128883602
+  },
+  "saturn": {
+   "text": 137.12933011434282,
+   "textPlusBija": 135.06099149620616,
+   "nasa": 143.13514512632605,
+   "textMinusNasaArcmin": -360.34890071899383,
+   "textPlusBijaMinusNasaArcmin": -484.44921780719363
+  },
+  "rahu": {
+   "text": 89.66846594900744,
+   "textPlusBija": 316.2438467918777,
+   "nasa": 86.59451997833708,
+   "textMinusNasaArcmin": 184.43675824022193,
+   "textPlusBijaMinusNasaArcmin": -7821.040391187563
+  }
+ },
+ {
+  "ut": 2465789.5,
+  "sun": {
+   "text": 255.6643872291162,
+   "textPlusBija": 254.7680783593289,
+   "nasa": 257.3064344100478,
+   "textMinusNasaArcmin": -98.5228308558976,
+   "textPlusBijaMinusNasaArcmin": -152.30136304313757
+  },
+  "moon": {
+   "text": 329.5363231607069,
+   "textPlusBija": 330.0416967515134,
+   "nasa": 332.4486794750669,
+   "textMinusNasaArcmin": -174.74137886160062,
+   "textPlusBijaMinusNasaArcmin": -144.41896341320899
+  },
+  "mercury": {
+   "text": 241.71527326629973,
+   "textPlusBija": 241.9794402653838,
+   "nasa": 243.62271760002272,
+   "textMinusNasaArcmin": -114.44666002337952,
+   "textPlusBijaMinusNasaArcmin": -98.59664007833544
+  },
+  "venus": {
+   "text": 277.6000017163061,
+   "textPlusBija": 277.1735710937421,
+   "nasa": 275.61304904242047,
+   "textMinusNasaArcmin": 119.21716043313837,
+   "textPlusBijaMinusNasaArcmin": 93.63132307930186
+  },
+  "mars": {
+   "text": 235.7914952460847,
+   "textPlusBija": 234.8865481771802,
+   "nasa": 238.79441245756152,
+   "textMinusNasaArcmin": -180.17503268860875,
+   "textPlusBijaMinusNasaArcmin": -234.4718568228757
+  },
+  "jupiter": {
+   "text": 131.97736059064692,
+   "textPlusBija": 132.3199057942902,
+   "nasa": 128.00736191745267,
+   "textMinusNasaArcmin": 238.19992039165527,
+   "textPlusBijaMinusNasaArcmin": 258.75263261025395
+  },
+  "saturn": {
+   "text": 150.19950170329219,
+   "textPlusBija": 148.43572150066058,
+   "nasa": 156.1442635094411,
+   "textMinusNasaArcmin": -356.6857083689343,
+   "textPlusBijaMinusNasaArcmin": -462.5125205268307
+  },
+  "rahu": {
+   "text": 70.32900944594985,
+   "textPlusBija": 295.0589256909564,
+   "nasa": 68.0359348800875,
+   "textMinusNasaArcmin": 137.58447395174133,
+   "textPlusBijaMinusNasaArcmin": -7978.620551347864
+  }
+ },
+ {
+  "ut": 2466154.5,
+  "sun": {
+   "text": 255.39945102156722,
+   "textPlusBija": 254.50400360913557,
+   "nasa": 257.0466863492227,
+   "textMinusNasaArcmin": -98.83411965932792,
+   "textPlusBijaMinusNasaArcmin": -152.56096440522697
+  },
+  "moon": {
+   "text": 92.37923659954279,
+   "textPlusBija": 92.87328838437088,
+   "nasa": 93.04157420972672,
+   "textMinusNasaArcmin": -39.740256611035534,
+   "textPlusBijaMinusNasaArcmin": -10.097149521350275
+  },
+  "mercury": {
+   "text": 255.17766105259471,
+   "textPlusBija": 255.78535862196452,
+   "nasa": 254.62397809581455,
+   "textMinusNasaArcmin": 33.22097740680988,
+   "textPlusBijaMinusNasaArcmin": 69.68283156899815
+  },
+  "venus": {
+   "text": 221.84205392156133,
+   "textPlusBija": 220.47670676487155,
+   "nasa": 220.63214744552613,
+   "textMinusNasaArcmin": 72.59438856211204,
+   "textPlusBijaMinusNasaArcmin": -9.32644083927812
+  },
+  "mars": {
+   "text": 77.65408025008388,
+   "textPlusBija": 80.77990330074135,
+   "nasa": 79.37576278823087,
+   "textMinusNasaArcmin": -103.3009522888196,
+   "textPlusBijaMinusNasaArcmin": 84.24843075062712
+  },
+  "jupiter": {
+   "text": 162.0258725383512,
+   "textPlusBija": 162.03204497440208,
+   "nasa": 158.34494675473184,
+   "textMinusNasaArcmin": 220.85554701716148,
+   "textPlusBijaMinusNasaArcmin": 221.22589318021656
+  },
+  "saturn": {
+   "text": 162.555954025439,
+   "textPlusBija": 161.1620024697189,
+   "nasa": 168.54392149421756,
+   "textMinusNasaArcmin": -359.2780481267129,
+   "textPlusBijaMinusNasaArcmin": -442.9151414699203
+  },
+  "rahu": {
+   "text": 50.98955294289226,
+   "textPlusBija": 274.4901586227799,
+   "nasa": 49.71479593911505,
+   "textMinusNasaArcmin": 76.48542022663263,
+   "textPlusBijaMinusNasaArcmin": -8113.478238980108
+  }
+ },
+ {
+  "ut": 2466520.5,
+  "sun": {
+   "text": 256.158397987747,
+   "textPlusBija": 255.25851839971892,
+   "nasa": 257.8040457823064,
+   "textMinusNasaArcmin": -98.73886767356453,
+   "textPlusBijaMinusNasaArcmin": -152.73164295524793
+  },
+  "moon": {
+   "text": 232.59428290197368,
+   "textPlusBija": 238.32636332710422,
+   "nasa": 232.97156154466643,
+   "textMinusNasaArcmin": -22.63671856156463,
+   "textPlusBijaMinusNasaArcmin": 321.28810694626395
+  },
+  "mercury": {
+   "text": 269.4290879798888,
+   "textPlusBija": 271.0157632893613,
+   "nasa": 267.97798871041823,
+   "textMinusNasaArcmin": 87.06595616823279,
+   "textPlusBijaMinusNasaArcmin": 182.26647473658775
+  },
+  "venus": {
+   "text": 302.8836154930274,
+   "textPlusBija": 302.3600150241766,
+   "nasa": 304.9358468182012,
+   "textMinusNasaArcmin": -123.13387951042841,
+   "textPlusBijaMinusNasaArcmin": -154.5499076414774
+  },
+  "mars": {
+   "text": 250.956591629768,
+   "textPlusBija": 249.43918410070444,
+   "nasa": 253.94979884298778,
+   "textMinusNasaArcmin": -179.5924327931857,
+   "textPlusBijaMinusNasaArcmin": -270.63688453700195
+  },
+  "jupiter": {
+   "text": 188.9774761424771,
+   "textPlusBija": 188.7886268858814,
+   "nasa": 185.65157892025127,
+   "textMinusNasaArcmin": 199.55383333354914,
+   "textPlusBijaMinusNasaArcmin": 188.22287793780617
+  },
+  "saturn": {
+   "text": 174.32870868493848,
+   "textPlusBija": 173.34524498904545,
+   "nasa": 180.44445495901823,
+   "textMinusNasaArcmin": -366.9447764447852,
+   "textPlusBijaMinusNasaArcmin": -425.9525981983665
+  },
+  "rahu": {
+   "text": 31.597111627495416,
+   "textPlusBija": 255.2848083277152,
+   "nasa": 30.627057481925704,
+   "textMinusNasaArcmin": 58.20324873418272,
+   "textPlusBijaMinusNasaArcmin": -8120.534949252629
+  }
+ },
+ {
+  "ut": 2466885.5,
+  "sun": {
+   "text": 255.89345786106063,
+   "textPlusBija": 254.99840892428426,
+   "nasa": 257.5464256825628,
+   "textMinusNasaArcmin": -99.17806929013123,
+   "textPlusBijaMinusNasaArcmin": -152.88100549671472
+  },
+  "moon": {
+   "text": 8.87532712499336,
+   "textPlusBija": 16.246496777098344,
+   "nasa": 11.314942807874957,
+   "textMinusNasaArcmin": -146.3769409728958,
+   "textPlusBijaMinusNasaArcmin": 295.89323815340236
+  },
+  "mercury": {
+   "text": 274.0351955281905,
+   "textPlusBija": 277.38615274087783,
+   "nasa": 276.79392849865053,
+   "textMinusNasaArcmin": -165.52397822760096,
+   "textPlusBijaMinusNasaArcmin": 35.53345453364159
+  },
+  "venus": {
+   "text": 259.3621128494062,
+   "textPlusBija": 258.57747402292625,
+   "nasa": 257.42398158282595,
+   "textMinusNasaArcmin": 116.2878759948137,
+   "textPlusBijaMinusNasaArcmin": 69.20954640601508
+  },
+  "mars": {
+   "text": 121.947309944515,
+   "textPlusBija": 126.44911350342682,
+   "nasa": 124.4215160949289,
+   "textMinusNasaArcmin": -148.45236902483435,
+   "textPlusBijaMinusNasaArcmin": 121.65584450987468
+  },
+  "jupiter": {
+   "text": 214.12429960671506,
+   "textPlusBija": 213.79117008967296,
+   "nasa": 211.0660608504071,
+   "textMinusNasaArcmin": 183.4943253784775,
+   "textPlusBijaMinusNasaArcmin": 163.50655435595002
+  },
+  "saturn": {
+   "text": 185.5209471095711,
+   "textPlusBija": 184.96813570941674,
+   "nasa": 191.82499873658253,
+   "textMinusNasaArcmin": -378.24309762068594,
+   "textPlusBijaMinusNasaArcmin": -411.41178162994885
+  },
+  "rahu": {
+   "text": 12.25765512443783,
+   "textPlusBija": 236.69099427100272,
+   "nasa": 10.728053438752852,
+   "textMinusNasaArcmin": 91.77610114109872,
+   "textPlusBijaMinusNasaArcmin": -8042.223550065008
+  }
+ },
+ {
+  "ut": 2467250.5,
+  "sun": {
+   "text": 255.6285198365901,
+   "textPlusBija": 254.73234805362017,
+   "nasa": 257.28216545588555,
+   "textMinusNasaArcmin": -99.21873715772676,
+   "textPlusBijaMinusNasaArcmin": -152.98904413592084
+  },
+  "moon": {
+   "text": 139.87105369820605,
+   "textPlusBija": 139.71080886470298,
+   "nasa": 142.3453707484665,
+   "textMinusNasaArcmin": -148.45902301562717,
+   "textPlusBijaMinusNasaArcmin": -158.0737130258115
+  },
+  "mercury": {
+   "text": 256.6565709218639,
+   "textPlusBija": 258.8199778677863,
+   "nasa": 262.54139399815153,
+   "textMinusNasaArcmin": -353.0893845772596,
+   "textPlusBijaMinusNasaArcmin": -223.28496782191107
+  },
+  "venus": {
+   "text": 209.3606971688217,
+   "textPlusBija": 207.60657363555902,
+   "nasa": 210.4414426390042,
+   "textMinusNasaArcmin": -64.8447282109504,
+   "textPlusBijaMinusNasaArcmin": -170.09214020671152
+  },
+  "mars": {
+   "text": 265.97452062899026,
+   "textPlusBija": 263.9647062814478,
+   "nasa": 268.9104404340743,
+   "textMinusNasaArcmin": -176.15518830504246,
+   "textPlusBijaMinusNasaArcmin": -296.7440491575917
+  },
+  "jupiter": {
+   "text": 238.73108892467184,
+   "textPlusBija": 238.24036632171396,
+   "nasa": 235.7927057040838,
+   "textMinusNasaArcmin": 176.30299323528223,
+   "textPlusBijaMinusNasaArcmin": 146.85963705781322
+  },
+  "saturn": {
+   "text": 196.2494799906286,
+   "textPlusBija": 196.13193286568526,
+   "nasa": 202.7973803857618,
+   "textMinusNasaArcmin": -392.8740237079927,
+   "textPlusBijaMinusNasaArcmin": -399.92685120458987
+  },
+  "rahu": {
+   "text": 352.91819862138016,
+   "textPlusBija": 217.77824962422892,
+   "nasa": 350.25108208616666,
+   "textMinusNasaArcmin": 160.0269921128097,
+   "textPlusBijaMinusNasaArcmin": -7948.369947716268
+  }
+ },
+ {
+  "ut": 2467615.5,
+  "sun": {
+   "text": 255.36358391467562,
+   "textPlusBija": 254.4662762089481,
+   "nasa": 257.01974890490544,
+   "textMinusNasaArcmin": -99.36989941378955,
+   "textPlusBijaMinusNasaArcmin": -153.20836175743696
+  },
+  "moon": {
+   "text": 262.4007352106597,
+   "textPlusBija": 263.42233485119186,
+   "nasa": 263.54356030757333,
+   "textMinusNasaArcmin": -68.5695058148167,
+   "textPlusBijaMinusNasaArcmin": -7.273527382891416
+  },
+  "mercury": {
+   "text": 233.83864335894407,
+   "textPlusBija": 232.77503768428778,
+   "nasa": 235.7190888370244,
+   "textMinusNasaArcmin": -112.82672868481995,
+   "textPlusBijaMinusNasaArcmin": -176.6430691641972
+  },
+  "venus": {
+   "text": 294.36998310792126,
+   "textPlusBija": 294.34326498733594,
+   "nasa": 292.99815665518213,
+   "textMinusNasaArcmin": 82.3095871643477,
+   "textPlusBijaMinusNasaArcmin": 80.70649992922881
+  },
+  "mars": {
+   "text": 149.6141145060501,
+   "textPlusBija": 152.72265321549094,
+   "nasa": 152.6006506987327,
+   "textMinusNasaArcmin": -179.19217156095556,
+   "textPlusBijaMinusNasaArcmin": 7.320151005498019
+  },
+  "jupiter": {
+   "text": 263.8040213548199,
+   "textPlusBija": 263.1495476708318,
+   "nasa": 260.81432514248934,
+   "textMinusNasaArcmin": 179.3817727398334,
+   "textPlusBijaMinusNasaArcmin": 140.11335170054735
+  },
+  "saturn": {
+   "text": 206.6024496049449,
+   "textPlusBija": 206.91237989409592,
+   "nasa": 213.43548165127652,
+   "textMinusNasaArcmin": -409.98192277989745,
+   "textPlusBijaMinusNasaArcmin": -391.3861054308342
+  },
+  "rahu": {
+   "text": 333.57874211834314,
+   "textPlusBija": 199.37944371974027,
+   "nasa": 329.8913733336706,
+   "textMinusNasaArcmin": 221.24212708035427,
+   "textPlusBijaMinusNasaArcmin": -7830.715776835815
+  }
+ },
+ {
+  "ut": 2467981.5,
+  "sun": {
+   "text": 256.1225300627553,
+   "textPlusBija": 255.22420953204846,
+   "nasa": 257.77929895117825,
+   "textMinusNasaArcmin": -99.40613330537758,
+   "textPlusBijaMinusNasaArcmin": -153.30536514778885
+  },
+  "moon": {
+   "text": 43.66828994868525,
+   "textPlusBija": 48.985456426769815,
+   "nasa": 43.57623241596394,
+   "textMinusNasaArcmin": 5.523451963278347,
+   "textPlusBijaMinusNasaArcmin": 324.5534406483536
+  },
+  "mercury": {
+   "text": 236.063285504749,
+   "textPlusBija": 235.99627181437802,
+   "nasa": 238.81923612511787,
+   "textMinusNasaArcmin": -165.35703722213267,
+   "textPlusBijaMinusNasaArcmin": -169.37785864439263
+  },
+  "venus": {
+   "text": 240.90789109910267,
+   "textPlusBija": 239.81306201112704,
+   "nasa": 239.21638991943155,
+   "textMinusNasaArcmin": 101.49007078026729,
+   "textPlusBijaMinusNasaArcmin": 35.800325501731436
+  },
+  "mars": {
+   "text": 282.5783242652231,
+   "textPlusBija": 279.9787841989446,
+   "nasa": 285.34493591062744,
+   "textMinusNasaArcmin": -165.99669872426037,
+   "textPlusBijaMinusNasaArcmin": -321.9691027009707
+  },
+  "jupiter": {
+   "text": 290.29676429478906,
+   "textPlusBija": 289.67422812733525,
+   "nasa": 287.26857567710226,
+   "textMinusNasaArcmin": 181.69131706120763,
+   "textPlusBijaMinusNasaArcmin": 144.3391470139761
+  },
+  "saturn": {
+   "text": 216.77004694731514,
+   "textPlusBija": 217.48532342642943,
+   "nasa": 223.9152098786667,
+   "textMinusNasaArcmin": -428.70977588109383,
+   "textPlusBijaMinusNasaArcmin": -385.7931871342345
+  },
+  "rahu": {
+   "text": 314.1863008029463,
+   "textPlusBija": 180.60305256570064,
+   "nasa": 310.0060264017718,
+   "textMinusNasaArcmin": 250.8164640704683,
+   "textPlusBijaMinusNasaArcmin": -7764.178430164266
+  }
+ },
+ {
+  "ut": 2468346.5,
+  "sun": {
+   "text": 255.85759022136344,
+   "textPlusBija": 254.95689241631555,
+   "nasa": 257.5118970284025,
+   "textMinusNasaArcmin": -99.25840842234207,
+   "textPlusBijaMinusNasaArcmin": -153.30027672521337
+  },
+  "moon": {
+   "text": 180.08659339272597,
+   "textPlusBija": 187.4210578784356,
+   "nasa": 183.40689983029313,
+   "textMinusNasaArcmin": -199.21838625402924,
+   "textPlusBijaMinusNasaArcmin": 240.84948288854943
+  },
+  "mercury": {
+   "text": 247.73745945593947,
+   "textPlusBija": 248.17735413423804,
+   "nasa": 248.5998008775539,
+   "textMinusNasaArcmin": -51.74048529686502,
+   "textPlusBijaMinusNasaArcmin": -25.346804598952414
+  },
+  "venus": {
+   "text": 232.5002456389906,
+   "textPlusBija": 227.66565951891266,
+   "nasa": 258.4356068873424,
+   "textMinusNasaArcmin": -1556.1216749011062,
+   "textPlusBijaMinusNasaArcmin": -1846.1968421057827
+  },
+  "mars": {
+   "text": 169.97330096889783,
+   "textPlusBija": 171.88413755623571,
+   "nasa": 172.83661943531308,
+   "textMinusNasaArcmin": -171.79910798491503,
+   "textPlusBijaMinusNasaArcmin": -57.14891274464208
+  },
+  "jupiter": {
+   "text": 318.71612214172467,
+   "textPlusBija": 318.3503781961148,
+   "nasa": 315.6305153777412,
+   "textMinusNasaArcmin": 185.13640583900954,
+   "textPlusBijaMinusNasaArcmin": 163.19176910241595
+  },
+  "saturn": {
+   "text": 226.64356989525476,
+   "textPlusBija": 227.72798360417232,
+   "nasa": 234.0997522158857,
+   "textMinusNasaArcmin": -447.37093923785665,
+   "textPlusBijaMinusNasaArcmin": -382.3061167028027
+  },
+  "rahu": {
+   "text": 294.8468442998887,
+   "textPlusBija": 161.67990592567912,
+   "nasa": 290.9282698751,
+   "textMinusNasaArcmin": 235.1144654873212,
+   "textPlusBijaMinusNasaArcmin": -7754.901836965251
+  }
+ },
+ {
+  "ut": 2468711.5,
+  "sun": {
+   "text": 255.59265248286775,
+   "textPlusBija": 254.69417486126054,
+   "nasa": 257.25263463701253,
+   "textMinusNasaArcmin": -99.5989292486871,
+   "textPlusBijaMinusNasaArcmin": -153.5075865451182
+  },
+  "moon": {
+   "text": 310.12327756052713,
+   "textPlusBija": 309.39493269192985,
+   "nasa": 311.7491077917538,
+   "textMinusNasaArcmin": -97.54981387359862,
+   "textPlusBijaMinusNasaArcmin": -141.25050598943855
+  },
+  "mercury": {
+   "text": 261.46792706886896,
+   "textPlusBija": 262.343538684725,
+   "nasa": 260.1172084698569,
+   "textMinusNasaArcmin": 81.04311594072328,
+   "textPlusBijaMinusNasaArcmin": 133.5798128920817
+  },
+  "venus": {
+   "text": 278.14203514008597,
+   "textPlusBija": 277.7240785591464,
+   "nasa": 276.163290077891,
+   "textMinusNasaArcmin": 118.72470373169676,
+   "textPlusBijaMinusNasaArcmin": 93.64730887531891
+  },
+  "mars": {
+   "text": 299.4417543942936,
+   "textPlusBija": 296.50448731477775,
+   "nasa": 301.91976553625045,
+   "textMinusNasaArcmin": -148.68066851741222,
+   "textPlusBijaMinusNasaArcmin": -324.9166932883623
+  },
+  "jupiter": {
+   "text": 350.5349615838877,
+   "textPlusBija": 350.54041941081584,
+   "nasa": 347.1665329417276,
+   "textMinusNasaArcmin": 202.10571852960584,
+   "textPlusBijaMinusNasaArcmin": 202.433188145294
+  },
+  "saturn": {
+   "text": 236.3823131763944,
+   "textPlusBija": 237.79015171879166,
+   "nasa": 244.1539397057362,
+   "textMinusNasaArcmin": -466.2975917605081,
+   "textPlusBijaMinusNasaArcmin": -381.8272792166726
+  },
+  "rahu": {
+   "text": 275.5073877968311,
+   "textPlusBija": 142.50450908136014,
+   "nasa": 272.0440768493139,
+   "textMinusNasaArcmin": 207.7986568510312,
+   "textPlusBijaMinusNasaArcmin": -7772.3740660772255
+  }
+ },
+ {
+  "ut": 2469076.5,
+  "sun": {
+   "text": 255.3277168465879,
+   "textPlusBija": 254.43089859000224,
+   "nasa": 256.9935572333188,
+   "textMinusNasaArcmin": -99.95042320385609,
+   "textPlusBijaMinusNasaArcmin": -153.75951859899487
+  },
+  "moon": {
+   "text": 72.47196484218894,
+   "textPlusBija": 74.13228936237965,
+   "nasa": 73.75156712718774,
+   "textMinusNasaArcmin": -76.77613709992812,
+   "textPlusBijaMinusNasaArcmin": 22.843334111512945
+  },
+  "mercury": {
+   "text": 272.05277938968203,
+   "textPlusBija": 274.21621763665553,
+   "nasa": 271.5144683120659,
+   "textMinusNasaArcmin": 32.29866465696773,
+   "textPlusBijaMinusNasaArcmin": 162.10495947537765
+  },
+  "venus": {
+   "text": 222.33654902559465,
+   "textPlusBija": 220.98197986821378,
+   "nasa": 221.09438935694345,
+   "textMinusNasaArcmin": 74.52958011907187,
+   "textPlusBijaMinusNasaArcmin": -6.744569323781775
+  },
+  "mars": {
+   "text": 186.24351251808088,
+   "textPlusBija": 187.42662655349693,
+   "nasa": 189.13214999441584,
+   "textMinusNasaArcmin": -173.31824858009784,
+   "textPlusBijaMinusNasaArcmin": -102.33140645513458
+  },
+  "jupiter": {
+   "text": 26.46885464612448,
+   "textPlusBija": 26.865756550414517,
+   "nasa": 22.583629275045837,
+   "textMinusNasaArcmin": 233.1135222647186,
+   "textPlusBijaMinusNasaArcmin": 256.92763652212017
+  },
+  "saturn": {
+   "text": 246.06982968221516,
+   "textPlusBija": 247.7471715474628,
+   "nasa": 254.14364116820434,
+   "textMinusNasaArcmin": -484.428689159351,
+   "textPlusBijaMinusNasaArcmin": -383.78817724449505
+  },
+  "rahu": {
+   "text": 256.1679312937735,
+   "textPlusBija": 124.46046706177674,
+   "nasa": 253.56295249148116,
+   "textMinusNasaArcmin": 156.29872813754102,
+   "textPlusBijaMinusNasaArcmin": -7746.1491257822645
+  }
+ },
+ {
+  "ut": 2469442.5,
+  "sun": {
+   "text": 256.0866621765675,
+   "textPlusBija": 255.18348569717966,
+   "nasa": 257.74722750348496,
+   "textMinusNasaArcmin": -99.63391961504954,
+   "textPlusBijaMinusNasaArcmin": -153.82450837831982
+  },
+  "moon": {
+   "text": 214.81334106372842,
+   "textPlusBija": 220.36733635345922,
+   "nasa": 214.32576919924236,
+   "textMinusNasaArcmin": 29.254311869163416,
+   "textPlusBijaMinusNasaArcmin": 362.4940292530101
+  },
+  "mercury": {
+   "text": 270.1407822713816,
+   "textPlusBija": 273.9047801476743,
+   "nasa": 275.9168222558128,
+   "textMinusNasaArcmin": -346.56239906587075,
+   "textPlusBijaMinusNasaArcmin": -120.72252648831183
+  },
+  "venus": {
+   "text": 302.54032811857365,
+   "textPlusBija": 301.9325737590709,
+   "nasa": 304.94791848453747,
+   "textMinusNasaArcmin": -144.4554219578288,
+   "textPlusBijaMinusNasaArcmin": -180.92068352799288
+  },
+  "mars": {
+   "text": 318.4438515778987,
+   "textPlusBija": 315.23662440219755,
+   "nasa": 320.8175123356068,
+   "textMinusNasaArcmin": -142.41964546248482,
+   "textPlusBijaMinusNasaArcmin": -334.853276004552
+  },
+  "jupiter": {
+   "text": 65.0160322317662,
+   "textPlusBija": 65.71321958814906,
+   "nasa": 60.753109804919575,
+   "textMinusNasaArcmin": 255.77534561079773,
+   "textPlusBijaMinusNasaArcmin": 297.6065869937708
+  },
+  "saturn": {
+   "text": 255.90463583502276,
+   "textPlusBija": 257.79229991320483,
+   "nasa": 264.25347796836934,
+   "textMinusNasaArcmin": -500.93052800079477,
+   "textPlusBijaMinusNasaArcmin": -387.6706833098706
+  },
+  "rahu": {
+   "text": 236.7754899783972,
+   "textPlusBija": 106.57539663614392,
+   "nasa": 235.2226018135392,
+   "textMinusNasaArcmin": 93.17328989147937,
+   "textPlusBijaMinusNasaArcmin": -7718.832310643716
+  }
+ },
+ {
+  "ut": 2469807.5,
+  "sun": {
+   "text": 255.8217226208103,
+   "textPlusBija": 254.9231515566836,
+   "nasa": 257.4877780208386,
+   "textMinusNasaArcmin": -99.96332400169877,
+   "textPlusBijaMinusNasaArcmin": -153.87758784929983
+  },
+  "moon": {
+   "text": 351.2349158276155,
+   "textPlusBija": 358.3066774865998,
+   "nasa": 355.4157690138564,
+   "textMinusNasaArcmin": -250.85119117445285,
+   "textPlusBijaMinusNasaArcmin": 173.45450836460597
+  },
+  "mercury": {
+   "text": 244.0670864778311,
+   "textPlusBija": 244.00151129684002,
+   "nasa": 246.7987609622137,
+   "textMinusNasaArcmin": -163.9004690629548,
+   "textPlusBijaMinusNasaArcmin": -167.8349799224219
+  },
+  "venus": {
+   "text": 259.94555368543644,
+   "textPlusBija": 259.1797336443991,
+   "nasa": 257.9874486056269,
+   "textMinusNasaArcmin": 117.4863047885708,
+   "textPlusBijaMinusNasaArcmin": 71.53710232633102
+  },
+  "mars": {
+   "text": 201.49320681158062,
+   "textPlusBija": 201.98058815185914,
+   "nasa": 204.45406541035834,
+   "textMinusNasaArcmin": -177.65151592666314,
+   "textPlusBijaMinusNasaArcmin": -148.4086355099487
+  },
+  "jupiter": {
+   "text": 102.64103768544767,
+   "textPlusBija": 103.33659210118503,
+   "nasa": 98.4308772790148,
+   "textMinusNasaArcmin": 252.60962438597258,
+   "textPlusBijaMinusNasaArcmin": 294.3428893302135
+  },
+  "saturn": {
+   "text": 265.70765311137365,
+   "textPlusBija": 267.7488299101019,
+   "nasa": 274.3136119827743,
+   "textMinusNasaArcmin": -516.3575322840404,
+   "textPlusBijaMinusNasaArcmin": -393.88692436034836
+  },
+  "rahu": {
+   "text": 217.43603347533957,
+   "textPlusBija": 89.06610434508616,
+   "nasa": 216.23944663190252,
+   "textMinusNasaArcmin": 71.79521060622278,
+   "textPlusBijaMinusNasaArcmin": -7630.400537208983
+  }
+ }
+]
