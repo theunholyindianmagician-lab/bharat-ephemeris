@@ -17,7 +17,11 @@
  *      kakṣyā, set on the true Sun — the śīghra triangle drawn exactly, its karṇa the distance.
  *   4. फल-संस्कार (phala terms): the remaining corrections, each an amplitude × jyā/koṭijyā of a whole-number combination of
  *      the text's own (bīja-corrected) means — D, the anomalies, F, and the planets' heliocentric means — the owner's own
- *      gravity (his EIH-1PN N-body, Gauss–Radau / DOP853, his three-body Moon) supplying the amplitudes.
+ *      gravity (his EIH-1PN N-body, Gauss–Radau / DOP853, his three-body Moon) supplying the amplitudes. Each family of
+ *      terms is READ in bija-vyakhya.js (owner, 2026-10-31): the text's rule that one motion in yojanas is many motions in
+ *      degrees by the size of the circle (SS 12.73, 12.75–12.77, 12.80) applied to the centre of each circle — the Earth about
+ *      its common point with the Moon (D on the Sun), the Sun about its common point with Jupiter (E − J), Venus and Mars on the
+ *      Earth's circle, the Sun on the Moon's (Muñjāla, Candraśekhara). patra().vyakhya carries it beside the numbers.
  *   5. माधव-गणित: every jyā by Mādhava's series (R = 3437′44″48‴), every arc by his arc series with the tri-karaṇī (√3) step,
  *      π by his √12 series (madhava-ganita.js). No library trigonometry on this path.
  *
@@ -392,6 +396,8 @@ let PATRA = null;
 function patra() {
   if (!PATRA) {
     PATRA = attachBandha(require('./_records.js').load('bija-patra.json'));
+    const V = require('./bija-vyakhya.js');   // the reading of every term family (SS 12.73–80), beside the measured numbers — not a number itself
+    Object.defineProperty(PATRA, 'vyakhya', { value: Object.freeze({ patha: V.PATHA, families: V.FAMILIES, support: V.SUPPORT, moon: V.MOON_NAMED, explain: (body) => V.explain((PATRA.params[body] || {}).terms, body) }), enumerable: false });
   }
   return PATRA;
 }
@@ -400,7 +406,7 @@ function bijaGrahas(ahargana) {
   const t = typeof ahargana === 'bigint' ? Number(ahargana) : (ahargana && ahargana.toNumber ? ahargana.toNumber() : Number(ahargana));
   const rec = patra();
   const g = grahasAt(t, rec.params);
-  return { t, frame: rec.frame, technique: rec.technique, grahas: g };
+  return { t, frame: rec.frame, technique: rec.technique, vyakhya: rec.vyakhya && rec.vyakhya.patha.principle, grahas: g };
 }
 
 module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, coreOf, grahasAt,
