@@ -4,6 +4,7 @@
  * tools/build.js — the one engine built for its three doors (plan EKA-YANTRA-2026-10-30 §2):
  *   dist/yantra.node.cjs      the engine as one CommonJS file (the records inlined) for Node consumers (the web's server routes)
  *   dist/yantra.browser.js    the same as an IIFE for a page: window.BharatEphemeris (BigInt: every current browser)
+ *   dist/zi-compat.js         Spanda Observatory's door: ZI's and AM's surface on the one engine (spanda/zi-compat.js), IIFE, no corpus
  *   dist/zi-compat.js         the names Spanda Observatory's pages call (ZI.*), served from this engine (written in step 5)
  * esbuild is found in ./node_modules, then $ESBUILD, then the web repository's copy; nothing is downloaded here.
  * dist/ is never tracked (gate 8): a build is an artifact of a commit, named by it.
@@ -21,7 +22,8 @@ const run = (args) => { const r = cp.spawnSync(esbuild, args, { stdio: 'inherit'
 run([...common, '--format=cjs', '--outfile=dist/yantra.node.cjs']);
 run([...common.map((a) => a === 'yantra/index.js' ? 'yantra/web.js' : a), '--format=cjs', '--outfile=dist/yantra.web.cjs']);   // the site's door: the bīja tier, the calendar on it, utsava, the frame — no corpus
 run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=BharatEphemeris', '--outfile=dist/yantra.browser.js']);
-for (const f of ['dist/yantra.node.cjs', 'dist/yantra.web.cjs', 'dist/yantra.browser.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
+run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')).map((a) => a === 'yantra/index.js' ? 'spanda/zi-compat.js' : a), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=ZICompat', '--outfile=dist/zi-compat.js']);   // Spanda's door: ZI and AM on the one engine (window.ZI, window.AM), no corpus
+for (const f of ['dist/yantra.node.cjs', 'dist/yantra.web.cjs', 'dist/yantra.browser.js', 'dist/zi-compat.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
 // the build must serve the same numbers as the source
 const built = require(path.join(ROOT, 'dist', 'yantra.node.cjs')), src = require(path.join(ROOT, 'yantra'));
 const a = built.evaluateOmniCosmicSystem({ ahargana: 1872865 }), b = src.evaluateOmniCosmicSystem({ ahargana: 1872865 });

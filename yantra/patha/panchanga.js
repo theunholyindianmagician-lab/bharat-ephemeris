@@ -148,7 +148,7 @@
     const pada = Math.floor(mod(p.moon, 800 / 60) / (200 / 60)) + 1;            // 1..4
     const yoga = Math.floor(mod(p.sun + p.moon, 360) / (800 / 60)) + 1;        // 1..27
     const karana = Math.floor(elong / 6) + 1;                                   // 1..60
-    return { tithi, nakshatra: nak, pada, yoga, karana, sun: p.sun, moon: p.moon, rahu: p.rahu, moonLatitude: p.moonLatitude, elongation: elong };
+    return { tithi, nakshatra: nak, pada, yoga, karana, sun: p.sun, moon: p.moon, get rahu() { return p.rahu; }, moonLatitude: p.moonLatitude, elongation: elong };   // rahu lazy: the bīja tier's node is a crossing search (4 ms) no limb needs
   }
   function tithiName(i) { const paksha = i <= 15 ? "śukla" : "kṛṣṇa"; const n = i <= 15 ? i : i - 15; return { paksha, number: n, name: n === 15 ? (paksha === "śukla" ? "Pūrṇimā" : "Amāvāsyā") : TITHI[n - 1] }; }
   function karanaName(k) {

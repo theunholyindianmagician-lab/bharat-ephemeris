@@ -396,4 +396,5 @@ function evaluateOmniCosmicSystem(params = {}) {
 module.exports = {
   evaluateOmniCosmicSystem,
   OMNI_DEFAULT,
+  DISCLAIMER,   // D11: the one text every door carries (web.js, spanda/zi-compat.js)
 };

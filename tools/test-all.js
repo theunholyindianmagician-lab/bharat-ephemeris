@@ -8,7 +8,8 @@ const ROOT = path.resolve(__dirname, '..');
 const own = fs.readdirSync(path.join(ROOT, 'test')).filter((f) => /^test-.*\.js$/.test(f)).sort().map((f) => ['node', [path.join('test', f)]]);
 const patha = [['node', ['--test', ...fs.readdirSync(path.join(ROOT, 'yantra', 'patha')).filter((f) => f.endsWith('.test.js')).sort().map((f) => path.join('yantra', 'patha', f))]]];
 const gurutva = [['node', ['--test', ...fs.readdirSync(path.join(ROOT, 'gurutva')).filter((f) => f.endsWith('.test.js')).sort().map((f) => path.join('gurutva', f))]]];
-const plan = [...own, ...patha, ...gurutva];
+const doors = fs.readdirSync(path.join(ROOT, 'test')).filter((f) => f.endsWith('.test.js')).sort(); // node:test files of the doors (spanda/zi-compat …)
+const plan = [...own, ...(doors.length ? [['node', ['--test', ...doors.map((f) => path.join('test', f))]]] : []), ...patha, ...gurutva];
 if (process.argv.includes('--list')) { for (const [cmd, args] of plan) console.log(cmd, args.join(' ')); process.exit(0); }
 const t0 = Date.now();
 for (const [cmd, args] of plan) {
