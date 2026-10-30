@@ -22,6 +22,9 @@ test('pāṭha: SS 12.73, 12.75–77, 12.80 sit at the cited lines of the editio
     assert.ok(lines[n].includes(v), `${v}: the next line carries the number`);
     assert.ok(V.PATHA.iast[v].length > 40);
   }
+  // the owner's own sūtra stands in his name, marked as his and not as a verse of the text
+  assert.ok(V.PATHA.svami.sa.startsWith('समानगतयो') && V.PATHA.svami.by.includes('Pardeep Sehrawat') && /स्वामी-परम्परा/.test(V.PATHA.svami.pramana));
+  assert.ok(!lines.some((l) => l.includes('समानगतयो')), 'and it is indeed not in the edition');
 });
 
 test('the Sun: every term above 0.1″ is read; the five families of 2026-10-31 carry their measured amplitudes', () => {

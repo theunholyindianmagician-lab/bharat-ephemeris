@@ -1,6 +1,7 @@
 'use strict';
 /**
- * प्रमाण: पाठ (SS 12.73, 12.75–12.77, 12.80 — the edition's own lines, cited below) · भारतीय-सदृश (Muñjāla's dvitīya, Laghumānasa
+ * प्रमाण: पाठ (SS 12.73, 12.75–12.77, 12.80 — the edition's own lines, cited below) · स्वामी-परम्परा (the owner's own sūtra, below,
+ * in his name) · भारतीय-सदृश (Muñjāla's dvitīya, Laghumānasa
  * c. 932 CE; Candraśekhara Sāmanta's three lunar corrections, Siddhānta-darpaṇa 1899) · भारतीय-रूप·पुनर्मापित (the amplitudes
  * are measured, bija-patra.json) · the owner's own physics (his N-body sky) — never दर्शन as a proof.
  *
@@ -30,6 +31,13 @@ const PATHA = Object.freeze({
     '12.76': 'kālenālpena bhagaṇaṃ bhuṅkte alpabhramaṇāśritaḥ । grahaḥ kālena mahatā maṇḍale mahati bhraman ।।',
     '12.77': 'svalpayāto bahūnbhuṅkte bhagaṇānśītadīdhitiḥ । mahatyā kakṣayā gacchantataḥ svalpaṃ śanaiścaraḥ ।।',
     '12.80': 'bhavedbhakakṣā tīkṣṇāṃśorbhramaṇaṃ ṣaṣṭitāḍitam । sarvopariṣṭādbhramati yojanaistairbhamaṇḍalam ।।',
+  }),
+  /** the owner's own statement of the principle — NOT in the Sūrya-Siddhānta edition (searched 2026-10-31); his, in his name */
+  svami: Object.freeze({
+    sa: 'समानगतयो नित्यं स्वमार्गेण भ्रमन्ति हि । तथापि दृश्यन्ते विचित्रा गतयः पृथक् ।।',
+    iast: 'samānagatayo nityaṃ svamārgeṇa bhramanti hi । tathāpi dṛśyante vicitrā gatayaḥ pṛthak ।।',
+    hi: 'सब पिण्ड अपने-अपने मार्ग पर नित्य समान गति से चलते हैं; फिर भी (द्रष्टा के केन्द्र-भेद से) उनकी गतियाँ पृथक् और विचित्र दिखती हैं।',
+    by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा — his own sūtra on SS 12.73–80, not a verse of the text',
   }),
   principle: {
     sa: 'एकैव योजनगतिः, कक्षाभेदेन भागभेदः; न कस्यापि ग्रहस्य कक्षा द्रष्टृकेन्द्रा — केन्द्रचलनं फलम्।',
