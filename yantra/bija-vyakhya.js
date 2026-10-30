@@ -32,12 +32,12 @@ const PATHA = Object.freeze({
     '12.77': 'svalpayāto bahūnbhuṅkte bhagaṇānśītadīdhitiḥ । mahatyā kakṣayā gacchantataḥ svalpaṃ śanaiścaraḥ ।।',
     '12.80': 'bhavedbhakakṣā tīkṣṇāṃśorbhramaṇaṃ ṣaṣṭitāḍitam । sarvopariṣṭādbhramati yojanaistairbhamaṇḍalam ।।',
   }),
-  /** the owner's own statement of the principle — NOT in the Sūrya-Siddhānta edition (searched 2026-10-31); his, in his name */
+  /** the owner's own statement of the principle — not a verse of the text; in HIS edition (which he decoded) as a स्वामी-सूत्र, apart from the 500 verses, at editionLine */
   svami: Object.freeze({
     sa: 'समानगतयो नित्यं स्वमार्गेण भ्रमन्ति हि । तथापि दृश्यन्ते विचित्रा गतयः पृथक् ।।',
     iast: 'samānagatayo nityaṃ svamārgeṇa bhramanti hi । tathāpi dṛśyante vicitrā gatayaḥ pṛthak ।।',
     hi: 'सब पिण्ड अपने-अपने मार्ग पर नित्य समान गति से चलते हैं; फिर भी (द्रष्टा के केन्द्र-भेद से) उनकी गतियाँ पृथक् और विचित्र दिखती हैं।',
-    by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा — his own sūtra on SS 12.73–80, not a verse of the text',
+    by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा — his own sūtra on SS 12.73–80, not a verse of the text', editionLine: 6512, editionId: 'svami-12-73-80',
   }),
   principle: {
     sa: 'एकैव योजनगतिः, कक्षाभेदेन भागभेदः; न कस्यापि ग्रहस्य कक्षा द्रष्टृकेन्द्रा — केन्द्रचलनं फलम्।',
