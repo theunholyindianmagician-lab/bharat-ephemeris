@@ -19,7 +19,7 @@ const daysOfJd = (jd) => jd - KALI_JD0 + LANKA_OFFSET, jdOfDays = (t) => t + KAL
 const dayQ = (t) => { const s = String(t); if (/^-?\d+$/.test(s)) return Q(BigInt(s)); const [i, f = ''] = s.replace('-', '').split('.'), neg = t < 0; const q = Q(BigInt(i + f), 10n ** BigInt(f.length)); return neg ? Q(0n).sub(q) : q; };
 
 const BODIES = Object.freeze(['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']);
-const BM = require('./bija-samskara'), RKS = require('./rahu-ketu-sandhi'), DL = require('./drk-lambana.js');
+const BM = require('./bija-samskara'), RKS = require('./rahu-ketu-sandhi'), DL = require('./drk-lambana.js'), DU = require('./drk-udaya.js');
 const wrap = (x) => { let d = x % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
 /** every graha at a civil day count — the bīja tier as the engine serves it (computeAllSpashtaGrahasBija's places: bija-samskara's
  *  evaluator, Rāhu and Ketu on the crossing tracks of rahu-ketu-sandhi.js), without the lattice bookkeeping, so a calendar can call
@@ -74,6 +74,10 @@ module.exports = Object.freeze({
   utsavaRules: utsava.RULES,
   /** the Moon (or a graha) as seen from the place: SS 5 lambana/nati on the exact sphere (drk-lambana.js) — the jātaka stands on the surface */
   topocentric: (jd, lat, lonEast, body = 'moon', opts) => DL.topocentric(daysOfJd(jd), lat, lonEast, body, opts),
+  /** pratyakṣa doors (drk-udaya.js): the gnomon's shadow (SS 3.1–3.8), apparent solar time (a Samrāṭ-yantra's dial), rising/setting seen from the place */
+  shadow: (jd, lat, lonEast, shanku) => DU.shadow(daysOfJd(jd), lat, lonEast, shanku),
+  solarTime: (jd, lonEast) => DU.solarTime(daysOfJd(jd), lonEast),
+  riseSet: (jd, lat, lonEast, body, kind, opts) => { const r = DU.riseSet(Math.floor(daysOfJd(jd) + (lonEast - MERIDIAN_DEG) / 360), lat, lonEast, body, kind, opts); return r && { ...r, jd: jdOfDays(r.t) }; },
   /** lagna and madhya-lagna on the udaya-bīja frame */
   lagna: (jd, lat, lonEast) => UB.lagna(daysOfJd(jd), lat, lonEast),
   calendar, utsava, muhurta, dasha, K,

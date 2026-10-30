@@ -38,6 +38,7 @@ const K = require('../yantra/patha/kala-dvara.js');
 const SSG = require('../yantra/patha/ss-graha.js');
 const SSU = require('../yantra/patha/ss-udaya.js');
 const DL = require('../yantra/drk-lambana.js');
+const DU = require('../yantra/drk-udaya.js');
 const NM = require('./zi-names.js');
 const horaOn = require('./zi-hora.js');
 
@@ -285,7 +286,10 @@ const ZI = {
   // the text's formulas (display) and the served places
   jya, koti, capa, paridhi, mandaPhala, sighraPhala, madh, kalpaB, ayanamsa, grahaAt, grahaGati, MEAN_GATI,
   get sunMean() { return sunMeanHook || sunMean; }, set sunMean(f) { sunMeanHook = typeof f === 'function' ? f : null; },
-  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, lambana, panchanga, kshana, nextCross, prevCross, elong,
+  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, lambana,
+  /** pratyakṣa: the gnomon's shadow, the sundial's hour, rising/setting from the place (drk-udaya.js); T in, the engine's civil days inside */
+  chaya: (T, D, shanku) => DU.shadow(daysOfT(T), D.lat, D.lon, shanku), solarTime: (T, D) => DU.solarTime(daysOfT(T), D.lon),
+  riseSet: (T, D, body, kind, opts) => { const r = DU.riseSet(Number(civilOf(T, D.lon).ahargana), D.lat, D.lon, body, kind, opts); return r && { ...r, T: tOfDays(r.t) }; }, panchanga, kshana, nextCross, prevCross, elong,
   varga, VARGA_N, vimshottari, DASHA, K4, ashtakavarga, gochara, grahana, bhoga, kalaRupa, arcText, ganana, SEVEN,
   ENGINE, DISCLAIMER: W.DISCLAIMER,
   FRAMES, get frame() { return FRAME; }, set frame(name) { setFrame(name); }, setFrame,
