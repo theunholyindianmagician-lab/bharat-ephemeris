@@ -16,9 +16,11 @@
  *   · places are the engine's served bīja tier (bija-samskara, Rāhu–Ketu on the crossing tracks of rahu-ketu-sandhi), not
  *     ZI's bare text nor AM's machine; the text's four steps (ss-graha, SS 2.43-2.45) are shown beside them, and `bija`
  *     is the difference. Rates are per civil day (SS 2.47 dina-bhukti, what a pañcāṅga prints).
- *   · the ayanāṃśa ZI returned is the text's libration (SS 3.9-3.12) — kept (udaya-bija.textAyanamsha, the same numbers);
- *     the served frame's ayanāṃśa is `ayanamsaServed`. Lagna, madhya-lagna and RAMC come from udaya-bija on one path (the
- *     D19 civil→turn patch in ZI.lagnaSpec is gone with ZI).
+ *   · ZI.ayanamsa is the served frame's ayanāṃśa (udaya-bija: the Citrā-pakṣa zero of 1956 carried by the measured
+ *     precession), the one that turns the served nirayaṇa places sāyana — one frame on every page (D12). ZI v9 returned the
+ *     text's libration (SS 3.9-3.12) and AM served places in that frame, 1.36° (1993) from this one; the libration is
+ *     `ayanamsaText` (udaya-bija.textAyanamsha, ZI's numbers). Lagna, madhya-lagna and RAMC come from udaya-bija on one
+ *     path (the D19 civil→turn patch in ZI.lagnaSpec is gone with ZI).
  *   · the names (zi-names.js) and the BPHS / SS-4 arithmetic on the lattice (zi-hora.js: varga, aṣṭakavarga, gocāra,
  *     Viṃśottarī, grahaṇa bimba, the display forms) are ZI's own lines, verbatim.
  *   · D13: the meridian is the engine's (75.7885° E, web.js MERIDIAN_DEG); the one-value decision is still the owner's.
@@ -139,9 +141,10 @@ const MEAN_GATI = Object.freeze({ surya: 4320000n * N / SAVANA, chandra: 5775333
 let sunMeanHook = null;                                       // ZI's hook (JYE set it to AM's mean Sun): kept as a name; the engine's mean Sun is served
 const sunMean = (T) => { const g = W.grahasAtDays(daysOfT(T)).sun; return fromDeg(g.meanLon === undefined ? g.lon : g.meanLon); };
 
-// ── अयनांश · the text's libration (SS 3.9-3.12), the served frame beside it ─────────────────────────────────────────
-const ayanamsa = (T) => fromDeg(UB.textAyanamsha(daysOfT(T)));
-const ayanamsaServed = (T) => fromDeg(UB.ayanamsha(daysOfT(T)));
+// ── अयनांश · the served frame (udaya-bija), the text's libration (SS 3.9-3.12) beside it ──────────────────────────────
+const ayanamsa = (T) => fromDeg(UB.ayanamsha(daysOfT(T)));
+const ayanamsaText = (T) => fromDeg(UB.textAyanamsha(daysOfT(T)));
+const ayanamsaServed = ayanamsa;
 
 // ── देश · palabhā, cara, udaya, deśāntara (SS 3.13-3.17, 3.42-3.45, 1.60-1.61) ────────────────────────────────────────
 const LU = [1670n, 1795n, 1935n, 1935n, 1795n, 1670n, 1670n, 1795n, 1935n, 1935n, 1795n, 1670n];   // laṅkodaya prāṇa (SS 3.42-45)
@@ -248,7 +251,7 @@ function ganana(p = {}) {
   const res = { T, ahargana: cU.ahargana, dina: cU.dina, ujjainKala: kalaRupa(cU.dina), desa: D, get ramc() { return ld().ramc; },
     ishta: { spanda: ishta, kala: kalaRupa(ishta), hora: horaK, horaSvami: pan.hora.svami, sukshmaHora: sukshma, muhurta: pan.muhurta.kr, nadi: Number(ishta / GHATI) + 1, ratri: !inDay },
     local: { ahargana: aharLoc, dina: Tloc, kala: kalaRupa(Tloc), polar: dm.polar, sunrise: dm.rise, noon: dm.noon, sunset: dm.set, dinamana: dm.dina, ratrimana: dm.ratri, cara: dm.cara, kranti: dm.delta, palabha: D.pS, carakhanda: D.cara, udaya: D.ud },
-    ayanamsa: ay, ayanamsaServed: ayanamsaServed(T), graha: G, panchanga: pan, rasiOf,
+    ayanamsa: ay, ayanamsaText: ayanamsaText(T), graha: G, panchanga: pan, rasiOf,
     get lagna() { return ld().lagna; }, get lagnaBhoga() { return bhoga(ld().lagna); }, get mc() { return ld().mc; }, get bhava() { return this._bh || (this._bh = bhava(ld().lagna, ld().mc)); },
     get vargas() { if (!this._vg) { const v = {}; for (const k in G) v[k] = Object.fromEntries(VARGA_N.map((n) => [n, varga(G[k].sp, n)])); v.lagna = Object.fromEntries(VARGA_N.map((n) => [n, varga(ld().lagna, n)])); this._vg = v; } return this._vg; },
     get ashtakavarga() { return this._av || (this._av = ashtakavarga(rasiOf, Number(ld().lagna / RASI))); },
@@ -267,7 +270,7 @@ const ZI = {
   N, Y, YV, SAVANA, RASI, HORA, NAK, PADA, AMSA, KALA, VIKALA, GHATI, PALA, VIPALA, PRANA, TITHI, KARANA, Q1, Q2, R, S, JT, GR, NM, UJJ, D0, UNIX_KALI_MS, UCCA_B, PATA_B, BIJA, BHU_PARIDHI,
   mod, sdiff, idiv, isqrt, fromMs, toMs, fromDeg, toDeg, daysOfT, tOfDays, civilOf, ahargana, dina: dinaOf, kaliYears,
   // the text's formulas (display) and the served places
-  jya, koti, capa, paridhi, mandaPhala, sighraPhala, madh, kalpaB, ayanamsa, ayanamsaServed, grahaAt, grahaGati, MEAN_GATI,
+  jya, koti, capa, paridhi, mandaPhala, sighraPhala, madh, kalpaB, ayanamsa, ayanamsaText, ayanamsaServed, grahaAt, grahaGati, MEAN_GATI,
   get sunMean() { return sunMeanHook || sunMean; }, set sunMean(f) { sunMeanHook = typeof f === 'function' ? f : null; },
   desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, panchanga, kshana, nextCross, prevCross, elong,
   varga, VARGA_N, vimshottari, DASHA, K4, ashtakavarga, gochara, grahana, bhoga, kalaRupa, arcText, ganana, SEVEN,

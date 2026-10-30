@@ -62,10 +62,11 @@ test('places: ZI.grahaAt and AM.at are the engine\'s served bīja tier (web door
   }
 });
 
-test('ayanāṃśa: ZI.ayanamsa is the text\'s libration (udaya-bija.textAyanamsha), ayanamsaServed the frame\'s; both as spanda', () => {
+test('ayanāṃśa: ZI.ayanamsa is the served frame\'s (udaya-bija), ayanamsaText the text\'s libration; both as spanda', () => {
   const T = ZI.fromMs(UJJAIN.ms), jd = jdOf(UJJAIN.ms);
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamshaText(jd)) < 1e-7); assert.ok(Math.abs(deg(ZI.ayanamsaServed(T)) - W.ayanamsha(jd)) < 1e-7);
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
+  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamsha(jd)) < 1e-7); assert.ok(Math.abs(deg(ZI.ayanamsaText(T)) - W.ayanamshaText(jd)) < 1e-7);
+  assert.ok(Math.abs(deg(ZI.ayanamsaText(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
+  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 24.234) < 1e-3, 'the served frame in 2026');
 });
 
 test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the bhāvas, the vargas, D11', () => {
