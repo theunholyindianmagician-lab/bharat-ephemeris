@@ -32,7 +32,7 @@ run('2. Mādhava\'s jyā matches the circle to < 0.01″ and his arc inverts it;
 
 run('3. no library trigonometry on the bīja path (every sine and arc is Mādhava\'s)', () => {
   for (const f of ['bija-samskara.js', 'madhava-ganita.js']) {
-    const src = fs.readFileSync(path.join(__dirname, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    const src = fs.readFileSync(path.join(__dirname, '..', 'yantra', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     assert(!/Math\.(sin|cos|tan|atan2?|asin|acos)\b/.test(src), `${f} calls library trigonometry`);
   }
 });
@@ -132,7 +132,7 @@ run('12. the star-planets\' phala terms are of physical size — none above 1° 
 });
 
 run('13. बन्ध: inside 1850–2150 the Sun–Moon means are whole counts of a para (epoch 1 January 2024), derived exactly by the engine from the record itself: the witness (candra-bandha.json) agrees to the last digit, the text\'s identities hold, the means equal the slot means, outside nothing changes, and a new seal is bound too', () => {
-  const crypto = require('crypto'), REC = BM.patra(), P = REC.params, bd = BM.bandhaFor(P), w = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
+  const crypto = require('crypto'), REC = BM.patra(), P = REC.params, bd = BM.bandhaFor(P), w = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'yantra', 'candra-bandha.json'), 'utf8'));
   assert(bd, 'the sealed record is bound');
   assert.strictEqual(w.boundTo.paramsSha256, REC.sha256, 'the witness is the sealed record\'s (a seal script rewrites it: scripts/bandha/build-candra-bandha.js)');
   const z = bd.derived, S = String;
@@ -174,7 +174,7 @@ run('13. बन्ध: inside 1850–2150 the Sun–Moon means are whole counts 
 });
 
 run('14. राहु-केतु सन्धि: the Moon\'s real crossings of the Sun\'s path are not opposite — the place law (Sūrya against the pāta) and the time law (Candra\'s apogee against the pāta) measured on this engine\'s own crossings hold on them; the mean shortfall is the pāta\'s half-draconic regression from the bound counts', () => {
-  const RK = require('../yantra/rahu-ketu-sandhi'), rec = RK.record(), cb = JSON.parse(fs.readFileSync(path.join(__dirname, 'candra-bandha.json'), 'utf8'));
+  const RK = require('../yantra/rahu-ketu-sandhi'), rec = RK.record(), cb = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'yantra', 'candra-bandha.json'), 'utf8'));
   const node = -Number(cb.counts.rahu), moon = Number(cb.counts.moon);
   assert(Math.abs(rec.meanRegressionHalfDraconicDeg - 180 * node / (moon + node)) < 1e-12);
   assert(Math.abs(rec.observed.nextMinusThisMinus180.mean + rec.meanRegressionHalfDraconicDeg) < 0.01, 'the mean shortfall is the pāta\'s regression in half a draconic month');

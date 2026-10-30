@@ -270,7 +270,6 @@ function sthiti(daysQ) {
 //   1  Frame    Citrā-pakṣa (Citrā at 180°, SS 8): one constant of spandas from the series' sidereal frame
 // τ is uniform time (TT days from Laṅkā midnight at the Kali start): the civil ahargaṇa + the kāla-bīja (bija-patra.json).
 // Every place is a whole number of spandas, read from its vector by bisection on the lattice (argS). No library trigonometry.
-const fs = require('fs'), path = require('path');
 const SP_ARCMIN = N_SPANDAS / CIRCLE_ARCMIN;                      // 30,375,000 spandas = 1′ = 1 prāṇa (of the turn)
 const RM = Q(12375888n, 3600n);                                   // Mādhava's R, arcmin
 const snap = (aQ) => { const a = Rational.from(aQ).mod(Q(CIRCLE_ARCMIN)); return a.mul(Q(SP_ARCMIN)).round(); }; // → spandas (BigInt)
@@ -312,7 +311,7 @@ function jyaR(x) { const k = x / TWO_PI_OVER_N; return jyaK(k); }   // for the s
 let BP = null;
 function patra() {
   if (BP) return BP;
-  BP = JSON.parse(fs.readFileSync(path.join(__dirname, 'bandha-patra.json'), 'utf8'));
+  BP = require('./_records.js').load('bandha-patra.json');
   // the record is made on one lattice (its epochs E and frame offset are whole spandas of it): refuse any other (D1b)
   if (!BP.lattice || BigInt(BP.lattice.spandasPerTurn) !== N_SPANDAS) { const got = BP.lattice && BP.lattice.spandasPerTurn; BP = null; throw new Error(`bandha: bandha-patra.json is on a lattice of ${got} spandas a turn, the engine's is ${N_SPANDAS} — re-derive it (scripts/bandha/build-bandha-patra.js)`); }
   BP._keys = Object.keys(BP.angles);
@@ -735,7 +734,7 @@ function verify() {
 
   // 1 Frame
   chk('1.circle', fstr(CIRCLE_ARCMIN) === '2^5·3^3·5^2', `21600 = ${fstr(CIRCLE_ARCMIN)}`);
-  chk('1.day', fstr(N_DAY) === '2^8·3^8·5^8' && N_DAY === 656100000000n && N_DAY === 30n ** 8n && N_SPANDAS === N_DAY, `N = ${N_DAY} = ${fstr(N_DAY)} = 30⁸ a turn (owner D1/D1a); the engine's lattice is the same N`);
+  chk('1.day', fstr(N_DAY) === '2^8·3^8·5^8' && N_DAY === 656100000000n && N_DAY === 30n ** 8n && N_SPANDAS === N_DAY, `[D1 guard] N = ${N_DAY} = ${fstr(N_DAY)} = 30⁸ a turn (owner D1/D1a); the engine's lattice is the same N`);
   chk('1.civil-day', SAVANA_DAY_SPANDAS.eq(Q(N_DAY * YUGA_STAR_TURNS, YUGA_CIVIL_DAYS)) && SAVANA_DAY_SPANDAS.d === 394479457n && fstr(SAVANA_DAY_SPANDAS.d) === '394479457' && !SAVANA_DAY_SPANDAS.eq(Q(SAVANA_DAY_SPANDAS.floor())),
     `the civil day on the turn clock (D1c) = N·R/S = ${SAVANA_DAY_SPANDAS} spandas: not whole, its denominator 394,479,457 prime`);
   chk('1.yuga', fstr(YUGA_SOLAR_YEARS) === '2^8·3^3·5^4', `4320000 = ${fstr(YUGA_SOLAR_YEARS)}`);
@@ -748,7 +747,7 @@ function verify() {
     '16 rungs (Bhāgavata 3.11.5: 2 paramāṇu = aṇu, 3 aṇu = trasareṇu), every one whole, spandas × units a day = N on every one: ' + LADDER.map((r) => `${r.name} ${r.spandasQ} × ${r.perDay}`).join('; '));
   chk('1.ladder-factors', fstr(R_('Horā').spandas) === '2^5·3^7·5^8' && fstr(R_('Prahāra').spandas) === '2^5·3^8·5^8' && fstr(N_DAY / 1296000n) === '2·3^4·5^5',
     `horā ${R_('Horā').spandas} = ${fstr(R_('Horā').spandas)}; prahāra ${R_('Prahāra').spandas} = ${fstr(R_('Prahāra').spandas)}; arcsecond ${N_DAY / 1296000n} = ${fstr(N_DAY / 1296000n)}`);
-  chk('1.powers', R_('Laghu').spandas === 30n ** 6n && R_('Muhūrta').spandas === 30n ** 7n && R_('Nākṣatra ahorātra').spandas === 30n ** 8n, 'laghu = 30⁶, muhūrta = 30⁷, the turn = 30⁸');
+  chk('1.powers', R_('Laghu').spandas === 30n ** 6n && R_('Muhūrta').spandas === 30n ** 7n && R_('Nākṣatra ahorātra').spandas === 30n ** 8n, '[D1 guard] laghu = 30⁶, muhūrta = 30⁷, the turn = 30⁸');
   chk('1.space-time', N_DAY / CIRCLE_ARCMIN === PALA / 6n && N_DAY / 30n === R_('Muhūrta').spandas && N_DAY / 60n === R_('Ghaṭikā').spandas && N_DAY / 12n === 5n * R_('Ghaṭikā').spandas
     && N_DAY / 360n === 10n * PALA && Q(N_DAY / 27n, PALA).eq(Q(400n, 3n)) && Q(N_DAY / 108n, PALA).eq(Q(100n, 3n)),
     `circle = turn: 1′ = 1 prāṇa = ${N_DAY / CIRCLE_ARCMIN}; a tithi (1/30 turn) = a muhūrta = 30⁷; a karaṇa (1/60) = a ghaṭikā; a rāśi = 5 ghaṭikā; 1° = 10 pala; a nakṣatra = 133⅓ pala; a navāṁśa = 33⅓ pala`);

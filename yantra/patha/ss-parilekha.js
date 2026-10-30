@@ -1,4 +1,5 @@
 /* ss-parilekha.js — छेद्यक / परिलेख: the eclipse drawn, Sūrya-Siddhānta chapter 6, from the eclipse that ss-grahana.js
+ * प्रमाण: पाठ SS ch. 4–6 (the figures of the eclipses) · गणित
  * computes (chapters 4-5). Ruler and cord only: the points are found by the text's own steps, with square roots and
  * the four operations; no trigonometry. The SVG is a picture of those points.
  *

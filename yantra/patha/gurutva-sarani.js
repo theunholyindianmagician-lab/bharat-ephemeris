@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: स्वामी-परम्परा (the owner's gravity: his force law's series as a sealed table, sarani.json/sarani.bin) · आधुनिक (the law is EIH-1PN; stated, not hidden)
  * gurutva-sarani.js — गुरुत्व-सारणी: the shastra-patha engine's sky by the owner's own gravity.
  * =================================================================================================
  * Technique (one of three; SSP carries the Vedic bīja-saṃskāra, anda the pūrṇāṅka dṛk-śreṇī):
@@ -12,22 +13,24 @@
  *   the polynomials whose value at cos θ is cos nθ. Rāhu: the mean of the integrated Moon's own node.
  * Window: the integrated span only (1850–2150); outside it every entry returns null — use the bīja tier or the text there.
  */
-const fs = require('fs');
-const path = require('path');
-const DIR = process.env.GURUTVA_SARANI_DIR || path.join(__dirname, 'corpus', 'gurutva');
-let H = null, BUF = null;
+// the sealed table: sarani.json (its header) and sarani.bin (the coefficients). A bundler inlines both (esbuild: --loader:.bin=binary gives
+// the bytes); in Node the binary cannot be required, so the file is read — from GURUTVA_SARANI_DIR when that is set (the tantra's rebuilds).
+const DIR_ENV = typeof process !== 'undefined' && process.env ? process.env.GURUTVA_SARANI_DIR : undefined;
+let H = null, DV = null;
 function load() {
   if (H) return;
-  H = JSON.parse(fs.readFileSync(path.join(DIR, 'sarani.json'), 'utf8'));
-  BUF = fs.readFileSync(path.join(DIR, 'sarani.bin'));
+  let json, bytes;
+  try { if (DIR_ENV) throw new Error('GURUTVA_SARANI_DIR'); json = require('./corpus/gurutva/sarani.json'); bytes = require('./corpus/gurutva/sarani.bin'); }
+  catch (e) { const fs = require('node:fs'), path = require('node:path'), dir = DIR_ENV || path.join(__dirname, 'corpus', 'gurutva'); json = JSON.parse(fs.readFileSync(path.join(dir, 'sarani.json'), 'utf8')); bytes = fs.readFileSync(path.join(dir, 'sarani.bin')); }
+  H = json; DV = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
 const LANKA = 75.7885 / 360;
 const KEYS = Object.freeze(['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani']);
 /** Σ c_n·T_n(x) by the recurrence T_{n+1} = 2x·T_n − T_{n−1} (Clenshaw's backward form). */
 function series(off, m, x) {
   let b1 = 0, b2 = 0;
-  for (let k = m - 1; k >= 1; k--) { const c = k >= 2 ? BUF.readFloatLE(off + 16 + 4 * (k - 2)) : BUF.readDoubleLE(off + 8); const b0 = 2 * x * b1 - b2 + c; b2 = b1; b1 = b0; }
-  return x * b1 - b2 + BUF.readDoubleLE(off);
+  for (let k = m - 1; k >= 1; k--) { const c = k >= 2 ? DV.getFloat32(off + 16 + 4 * (k - 2), true) : DV.getFloat64(off + 8, true); const b0 = 2 * x * b1 - b2 + c; b2 = b1; b1 = b0; }
+  return x * b1 - b2 + DV.getFloat64(off, true);
 }
 function bodyAt(key, jdTT) {
   const b = H.bodies[key], { JD0, DT, N } = H.grid, per = Math.round(b.segmentDays / DT), rec = 16 + 4 * (b.coefficients - 2);

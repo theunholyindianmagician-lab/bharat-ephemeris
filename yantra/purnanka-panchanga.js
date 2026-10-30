@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ SS ch. 1–2 and the pañcāṅga rules (tithi, nakṣatra, yoga, karaṇa, vāra) · गणित (exact instants on the lattice)
  * purnanka-panchanga.js — The Five Sacred Limbs (पञ्चाङ्ग) on the Pure Spanda Lattice.
  *
  * Direct derivation from Sūrya-Siddhānta:

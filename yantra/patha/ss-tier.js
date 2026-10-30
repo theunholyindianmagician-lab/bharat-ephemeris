@@ -1,4 +1,5 @@
 /* ss-tier.js — the text tier, as one adapter: a Julian day (UT) in, the Sūrya-Siddhānta's own quantities out, computed
+ * प्रमाण: पाठ (the text tier's door) · स्वामी-परम्परा (the paramparā records: Parameśvara's saṃskāra, the Kerala means) · भारतीय-रूप·पुनर्मापित (the measured forms, on Mādhava's sine) · the plain text answers on the 24 jyās
  * only by the sovereign modules. math-core.js's text tiers ('ss+parameshvara', 'ss') call nothing else.
  *
  * TIME. The text counts civil days from midnight at Laṅkā at the start of the Kali-yuga (SS 1.45-1.47). Laṅkā is on the

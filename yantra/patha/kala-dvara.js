@@ -1,4 +1,5 @@
 /* kala-dvara.js — काल-द्वार, the time door of the sovereign (vedha-yantra) engine.
+ * प्रमाण: पाठ SS 1.11–12 (the turn's units), 1.34, 1.37 (turns and civil days), 13.23 (the bowl) · गणित · स्वामी-परम्परा D1/D1a/D1c
  *
  * THE CHAIN OF TIME, as the Sūrya-Siddhānta states it:
  *   1.11  6 prāṇa = 1 vināḍī;  60 vināḍī = 1 nāḍikā (ghaṭī).

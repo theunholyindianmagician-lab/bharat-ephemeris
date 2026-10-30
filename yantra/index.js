@@ -1,37 +1,30 @@
 'use strict';
 /**
- * Surya-Siddhanta Purnanka Cosmic Engine
- * =====================================
- * Pure Integer & Exact Rational Micro-to-Macro Astronomical & Chronometrical Architecture.
+ * प्रमाण: गणित (the engine's one API; every class is on the module it names)
+ * yantra/index.js — the one engine (एक-यन्त्र): the Sūrya-Siddhānta pūrṇāṅka engine on the spanda lattice N = 30⁸ (owner D1/D1a/D1c),
+ * its text tier (./patha: the Sūrya-Siddhānta and the ancestors by their own arithmetic), the bīja tier (bija-samskara: the text carried to
+ * the sky by the measured bīja), the closed system of the text's integers (bandha-tantra), the Rāhu–Ketu crossing tracks, the udaya-bīja
+ * frame, the five limbs of time, the bhāvas, the vargas and the daśās.
  *
- * Spanda Lattice: N = 656,100,000,000 = 30^8 (2^8 * 3^8 * 5^8) spandas to the turn (D1/D1a); time is the turn (D1c)
- * Micro Time: 0.1313 microseconds (Spanda, of the turn) to Mahāyuga (4.32M yr) to Kalpa (4.32B yr) to Mahākalpa (311.04T yr).
- *
- * Fully deterministic, zero floating-point drift, closed-form bounded physical harmonics.
+ * Every module here is pure: no foreign ephemeris, no modern table, no file system beyond its own records (./*.json). Comparison with
+ * NASA lives in ../tulana and never enters here; the owner's force law lives in ../gurutva; the scripts that write the records in ../tantra.
+ * Pramāṇa classes are on every module header: पाठ · गणित · भारतीय-रूप·पुनर्मापित · भारतीय-सदृश · दृक् · आधुनिक · स्वामी-परम्परा · दर्शन.
  */
-
 const spandaLattice = require('./spanda-lattice');
 const kalaChakra = require('./kala-chakra-cosmic');
 const purnankaGraha = require('./purnanka-graha-engine');
-const balaPhysics = require('./bala-physics');
-const navagrahaMandala = require('./navagraha-mandala');
 const purnankaPanchanga = require('./purnanka-panchanga');
 const paramparikGanita = require('./paramparik-ganita');
 const vedicSiddhanta = require('./vedic-siddhanta-engine');
 const parasharaHoraVargas = require('./parashara-hora-vargas');
 const parasharaDashaEngine = require('./parashara-dasha-engine');
 const bhriguChakraSamhita = require('./bhrigu-chakra-samhita');
-const purnankaNBodyEngine = require('./purnanka-nbody-engine');
 const purnankaGocharTransits = require('./purnanka-gochar-transits');
 const purnankaBhavaGuna = require('./purnanka-bhava-guna-engine');
-const purnankaSriyantraResonances = require('./purnanka-sriyantra-resonances');
 const purnankaCosmicConstants = require('./purnanka-cosmic-constants');
 const purnankaSiddhantaAdvanced = require('./purnanka-siddhanta-advanced');
 const purnankaParasharaAdvanced = require('./purnanka-parashara-advanced');
 const omniCosmicOrchestrator = require('./omni-cosmic-orchestrator');
-const purnankaDrikTier = require('./purnanka-drik-tier');
-const purnankaBrahmandaExpansion = require('./purnanka-brahmanda-expansion');
-const purnankaBrahmandaEggGeometry = require('./purnanka-brahmanda-egg-geometry');
 const shastraPatha = require('./patha');
 const udayaBija = require('./udaya-bija');
 const bijaSamskara = require('./bija-samskara');
@@ -39,81 +32,41 @@ const bandhaTantra = require('./purnanka-bandha-tantra');
 const rahuKetuSandhi = require('./rahu-ketu-sandhi');
 
 module.exports = {
-  // 1. Spanda Integer Lattice
+  // 1. the spanda lattice: N = 30⁸ a turn; the pure turn clock (D1c); exact rationals
   ...spandaLattice,
-
-  // 2. Chronometry: Micro-time to Brahmā's Life
+  // 2. kāla-cakra: the Sūrya-Siddhānta's time ladder, spanda to kalpa (SS 1.11-1.23)
   ...kalaChakra,
-
-  // 3. Pūrṇāṅka Planetary Kinematics & Resonances
+  // 3. pūrṇāṅka graha: the text's planets by its own four operations, on the lattice; the patha tier (asakṛt, bandha)
   ...purnankaGraha,
-
-  // 4. Astro-Physics: Gravitational Pull on Humans, Tides, Fusion Mass-Loss
-  ...balaPhysics,
-
-  // 5. Temple maṇḍala vāstu (śāstra) + the owner's period benchmark (PROVENANCE §3, physics)
-  ...navagrahaMandala,
-
-  // 6. Five Limbs of Time (Pañcāṅga) on Discrete Spanda Lattice
+  // 4. pañcāṅga: tithi, nakṣatra, yoga, karaṇa, vāra on the lattice
   ...purnankaPanchanga,
-
-  // 7. Traditional Indian Siddhāntic Astronomy (No Foreign Lat/Lon or Julian Days)
+  // 5. paramparik gaṇita: the traditional arithmetic (no foreign coordinates, no Julian days)
   ...paramparikGanita,
-
-  // 8. Paripūrṇa Vedic Siddhānta Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)
+  // 6. vedic-siddhanta: tripraśna — śaṅku, palabhā, cara, dinamāna, deśāntara
   ...vedicSiddhanta,
-
-  // 9. Bṛhat Parāśara Horā Ṣoḍaśavargas (D1–D60), Complete 24 Vargas & Candra Kalā Nādī D150
+  // 7. the vargas (BPHS ṣoḍaśavarga, D1–D60, D150) — hora
   ...parasharaHoraVargas,
-
-  // 10. Multi-Daśā Engine (Viṃśottarī to Spanda, Aṣṭottarī 108y, Yoginī 36y), Special Lagnas & Upagrahas
+  // 8. the daśās (Viṃśottarī to the spanda, Aṣṭottarī, Yoginī), special lagnas, upagrahas — hora
   ...parasharaDashaEngine,
-
-  // 11. Bhṛgu Chakra Paddhati (BCP), Bhṛgu Bindu & Prāṇa-Zodiac Equivalence
+  // 9. Bhṛgu cakra paddhati — hora
   ...bhriguChakraSamhita,
-
-  // 12. Integer Symplectic N-Body Gravitational Perturbation Engine
-  ...purnankaNBodyEngine,
-
-  // 13. Classical Gocāra (Transit) Engine (Veddha, Sāḍe Sātī, Kakṣyā, Navatārā, Candrabala)
+  // 10. gocāra: transits, vedha, sāḍe-sātī, kakṣyā, navatārā — hora
   ...purnankaGocharTransits,
-
-  // 14. 27 Nakṣatras, 12 Bhāvas (Cusps, Sandhis, Chalita) & 3 Guṇas (Sattva/Rajas/Tamas)
+  // 11. the 12 bhāvas (Śrīpati cusps, sandhis, chalita) and the three guṇas
   ...purnankaBhavaGuna,
-
-  // 15. Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
-  ...purnankaSriyantraResonances,
-
-  // 16. The Sacred Trinity of Cosmic Constants (π, φ, √3, e, √2, 137) & 108x Audit Matrix
+  // 12. the exact constants the lattice arithmetic needs (π, √3 as rationals)
   ...purnankaCosmicConstants,
-
-  // 17. Advanced Sūrya-Siddhānta (Ayanāṃśa, Eclipses, Pāta, Udayāsta, Yogotārās, Saṅkrānti)
+  // 13. advanced Sūrya-Siddhānta: ayanāṃśa, eclipses, pāta, udayāsta, yogatārās, saṅkrānti
   ...purnankaSiddhantaAdvanced,
-
-  // 18. Advanced Parāśara & Jaimini (Ashtakavarga 337, Arudha Padas, Chara Karakas, Shadbala)
+  // 14. advanced Parāśara and Jaimini: aṣṭakavarga, ārūḍha, cara-kārakas, ṣaḍbala — hora (D11: never a prediction of life or death)
   ...purnankaParasharaAdvanced,
-
-  // 19. Master Omni-Cosmic Orchestrator
+  // 15. the orchestrator: one instant → every served quantity (evaluateOmniCosmicSystem)
   ...omniCosmicOrchestrator,
-
-  // 20. Saṃskāra (fitted) tier — NOT śāstra: least-squares corrections fitted outside this repository. Referee only; never the default.
-  ...purnankaDrikTier,
-  purnankaDrikTier,
-
-  // 23. Śāstra-pāṭha tier — Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya, Jyotirmīmāṃsā, candravākyas, by the texts' own arithmetic
+  // the text tier — Sūrya-Siddhānta chapters 1–14, Āryabhaṭīya, Jyotirmīmāṃsā, candravākyas, the paramparā records, utsava (D16), muhūrta
   shastraPatha,
-  // the bīja tier (Vedic bīja-saṃskāra) and its frame (udaya-bīja: ε, ayanāṃśa, star-rotation; lagna; sunrise)
+  // the bīja tier and its frame; the Rāhu–Ketu crossing tracks (served since 2026-10-29); the closed system of the text's integers
   rahuKetuSandhi,
   bijaSamskara,
   udayaBija,
-  // the closed system of the text's integers: frame, motion, locks, pulse, Abhijit chain, ℤ/9, rings, axis (exact)
   bandhaTantra,
-
-  // 21. Sovereign Brahmāṇḍa Space Expansion & Superluminal Metric Engine (v > c)
-  ...purnankaBrahmandaExpansion,
-  purnankaBrahmandaExpansion,
-
-  // 22. Sovereign Cosmic Egg Architecture & Planetary Orbital Ovoids (अण्ड-ज्यामिति)
-  ...purnankaBrahmandaEggGeometry,
-  purnankaBrahmandaEggGeometry,
 };

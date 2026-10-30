@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ BPHS ch. 6–7 (the ṣoḍaśavarga and the vargas to D60; D150 as given) · गणित
  * parashara-hora-vargas.js — Bṛhat Parāśara Horā Śāstra Ṣoḍaśavargas & Nādī Micro-Charts
  *
  * Implements the complete divisional chart hierarchy from BPHS Chapters 6–7:
@@ -588,7 +589,7 @@ function computeD8(arcminQ) {
   return {
     division: 'D8',
     name: 'Aṣṭāṃśa (अष्टांश)',
-    purpose: 'Longevity, Sudden Obstacles & Transformations (आयु एवं संकट)',
+    purpose: 'Aṣṭamāṃśa: sudden obstacles and transformations (BPHS 6; the text\'s āyuḥ assignment is not served — D11)',
     part: clampedPart + 1,
     rashiIndex: signIdx,
     rashi: RASHIS[signIdx],
@@ -614,7 +615,7 @@ function computeD11(arcminQ) {
   return {
     division: 'D11',
     name: 'Ekādaśāṃśa / Rudrāṃśa (रुद्रांश)',
-    purpose: 'Unearned Wealth, Financial Windfalls & Death of Relations (रुद्र फल)',
+    purpose: 'Rudrāṃśa: unearned gains and windfalls (BPHS 6; D11)',
     part: clampedPart + 1,
     rashiIndex: signIdx,
     rashi: RASHIS[signIdx],

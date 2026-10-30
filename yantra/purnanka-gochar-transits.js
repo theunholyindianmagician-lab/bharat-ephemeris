@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ (gocāra: vedha, sāḍe-sātī, kakṣyā, navatārā, candrabala as the paramparā states them) · भारतीय-सदृश where a rule is the paramparā's and not a verse
  * purnanka-gochar-transits.js — Complete Classical Gocāra (Transit) Engine
  *
  * Implements:

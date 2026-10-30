@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ SS ch. 3–14 (ayanāṃśa 3.9–12, eclipses ch. 4–6, pāta ch. 11, udayāsta ch. 9, the yogatārās ch. 8, saṅkrānti) · गणित
  * purnanka-siddhanta-advanced.js — Advanced Sūrya-Siddhānta Cosmological & Astronomical Engine
  *
  * Implements the remaining foundational chapters of Sūrya-Siddhānta on the Spanda Lattice:

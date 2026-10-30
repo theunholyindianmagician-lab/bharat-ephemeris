@@ -76,7 +76,7 @@ run('4. ayanāṃśa default and unknown model = SS 3.9–3.12 libration', () =>
 });
 
 run('5. pāta uses ε = 24° (SS 2.28) by default', () => {
-  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, 'purnanka-siddhanta-advanced.js'), 'utf8');
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'yantra', 'purnanka-siddhanta-advanced.js'), 'utf8');
   assert(/epsDeg = 24\)/.test(src), 'evaluatePata default obliquity is 24°');
   const r = A.evaluatePata(45, 135, 0);
   assert(Math.abs(r.deltaSunDeg - Math.asin(Math.sin(24 * Math.PI / 180) * Math.sin(45 * Math.PI / 180)) * 180 / Math.PI) < 1e-6);
@@ -115,7 +115,7 @@ run('9. the formulary\'s reading of 2.44 (half-manda on the place, λ2 = λ1 ∓
 });
 
 run('10. the vedic engine\'s Sun uses the moving mandocca, not a fixed 78°', () => {
-  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, 'vedic-siddhanta-engine.js'), 'utf8');
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'yantra', 'vedic-siddhanta-engine.js'), 'utf8');
   assert(!/Q\(4680n\)/.test(src));
   assert(/sun_apogee/.test(src));
 });
@@ -169,7 +169,7 @@ run('16. saṃvatsara by SS 1.55 (mean Guru, Vijayādi): Kali 5127 → सिद
 });
 
 run('17. the text tier: the text\'s formulas on its re-measured numbers bound to a para (patha-bandha.json) — the record keeps the formulas, the counts are whole, the default is it, \'shuddha\' is the text alone, and on the owner\'s sky it holds what the record says', () => {
-  const fs = require('fs'), path = require('path'), rec = JSON.parse(fs.readFileSync(path.join(__dirname, 'patha-bandha.json'), 'utf8'));
+  const fs = require('fs'), path = require('path'), rec = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'yantra', 'patha-bandha.json'), 'utf8'));
   assert.strictEqual(BigInt(rec.days), 1577917828n * 72000000n, 'the para\'s civil days are the text\'s');
   assert.strictEqual(rec.asakrt, true); assert(/table/.test(rec.sine));
   for (const g of Object.values(rec.grahas)) for (const l of [g.mean, g.ucca, g.node].filter(Boolean)) { assert.strictEqual(String(BigInt(l.count)), l.count); assert(Number.isInteger(l.dhruva) && l.dhruva >= 0 && l.dhruva < Number(rec.N)); } assert.strictEqual(rec.N, '656100000000');   // whole arc-spandas of 30⁸ (D1, re-derived D1b)

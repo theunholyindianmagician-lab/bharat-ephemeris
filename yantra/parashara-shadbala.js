@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ BPHS ch. 27 (ṣaḍbala) · गणित
  * parashara-shadbala.js — षड्बल, Bṛhat-Parāśara-Horā-Śāstra adhyāya 27, by the text's own rules
  *
  *   27.1–27.6    sthāna-bala: ucca (graded from the exaltation point, ÷3), saptavargaja (mūlatrikoṇa 45, sva 30, adhimitra 22½,

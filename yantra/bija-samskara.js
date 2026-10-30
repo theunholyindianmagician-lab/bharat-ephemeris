@@ -53,8 +53,6 @@
  *      seal script (scripts/bandha/build-candra-bandha.js) and checked digit for digit when it is the record's.
  */
 const MG = require('./madhava-ganita');
-const fs = require('fs');
-const path = require('path');
 
 const D = 1577917828;                              // civil days in a mahāyuga (SS 1.37)
 const REV = Object.freeze({ sun: 4320000, moon: 57753336, moonApogee: 488203, node: 232238,
@@ -178,7 +176,7 @@ const BANDHA = Symbol.for('ssp.candra-bandha');
 const BANDHA_BODIES = Object.freeze(['sun', 'moon', 'moonApogee', 'rahu', 'sunApogee']);
 const BANDHA_EPOCH = 1871845;                      // civil ahargaṇa: Laṅkā (Ujjain) midnight beginning 1 January 2024
 const BANDHA_PARA = 72000000n;                     // mahāyugas in a para: 100 Brahmā years × 360 × 2 kalpas × 1000 (SS 1.21)
-const BANDHA_N = 656100000000n;                    // arc-spandas a turn (and spandas of time a turn): 30⁸ = 2⁸·3⁸·5⁸ (D1)
+const BANDHA_N = require('./spanda-lattice').N_SPANDAS;   // arc-spandas a turn (and spandas of time a turn): 30⁸ = 2⁸·3⁸·5⁸ (D1), the one definition
 const bandhaSlots = (P) => [P.sun.mean, P.sun.apogee, P.moon.mean, P.moon.apogee, P.rahu.mean];
 // exact ratios [n, d] of BigInts, d > 0, in lowest terms
 const qgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
@@ -224,9 +222,9 @@ function deriveBandha(P) {
 }
 /** The working bandha of a record: derived from its own slots, checked against the witness file when that is the record's. */
 function loadBandha(rec) {
-  const z = deriveBandha(rec.params), f = path.join(__dirname, 'candra-bandha.json');
-  if (fs.existsSync(f)) {
-    const w = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const z = deriveBandha(rec.params);
+  let w = null; try { w = require('./_records.js').load('candra-bandha.json'); } catch (e) { w = null; }   // the witness, when the record has one
+  if (w) {
     if (w.boundTo && w.boundTo.paramsSha256 === rec.sha256) {
       const same = String(z.days) === w.days && BANDHA_BODIES.every((k) => String(z.counts[k]) === w.counts[k] && String(z.dhruva[k]) === String(w.dhruva[k]) && String(z.vrddhi[k]) === String(w.vrddhi[k]));
       if (!same) throw new Error('bandha: candra-bandha.json is this record\'s witness but does not match the derivation');
@@ -393,7 +391,7 @@ let PATRA = null;
 /** The measured record (bija-patra.json). */
 function patra() {
   if (!PATRA) {
-    PATRA = attachBandha(JSON.parse(fs.readFileSync(path.join(__dirname, 'bija-patra.json'), 'utf8')));
+    PATRA = attachBandha(require('./_records.js').load('bija-patra.json'));
   }
   return PATRA;
 }

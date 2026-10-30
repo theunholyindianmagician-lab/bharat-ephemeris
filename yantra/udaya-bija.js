@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: भारतीय-रूप·पुनर्मापित (the frame: ε, ayanāṃśa, the star-rotation, lagna and sunrise — the text's forms re-measured, udaya-bija.json) · दृक् for the measurement
  * udaya-bija.js — उदय-बीज: the frame every lagna, sunrise and sāyana place stands on, as the text's own numbers with measured
  * bīja (the paramparā's way, as for the grahas in bija-samskara.js):
  *   parama-krānti ε  — the text's 24° (SS 2.28; its jyā 1397) + bīja, measured from the Sun's declination;
@@ -15,8 +16,6 @@
  * Every sine and arc by Mādhava (carried inside this file, identical to madhava-ganita.js). Time: civil ahargaṇa (days since
  * Laṅkā midnight at the Kali start). Self-contained: this file and udaya-bija.json travel together to every engine.
  */
-const fs = require('fs');
-const path = require('path');
 
 // ── Mādhava's sine and arc, carried inside this file so that every engine can hold the same frame unchanged ────────────────
 // (identical to madhava-ganita.js: the Kaṭapayādi sine on R = 3437′44″48‴; the arc series with the tri-karaṇī step)
@@ -41,7 +40,7 @@ const frac = (x) => x - Math.floor(x);
 const turns = (rev, t) => ((rev * 1811) % 4) / 4 + (rev / D) * t;            // 452¾ yugas gone at the Kali start (SS 1.45–1.47)
 
 let REC = null;
-function rec() { if (!REC) REC = JSON.parse(fs.readFileSync(path.join(__dirname, 'udaya-bija.json'), 'utf8')); return REC; }
+function rec() { if (!REC) REC = require('./_records.js').load('udaya-bija.json'); return REC; }
 
 /** The text's star-rotation: the Greenwich meridian among the stars (degrees) at civil ahargaṇa t. */
 const textRotation = (t) => mod(180 - 75.7885 + 360 * frac((STAR_DAYS / D) * t), 360);

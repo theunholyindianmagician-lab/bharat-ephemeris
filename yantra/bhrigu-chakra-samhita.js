@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: भारतीय-सदृश (the Bhṛgu cakra paddhati: a paramparā technique, not a Sūrya-Siddhānta or BPHS verse) · गणित
  * bhrigu-chakra-samhita.js — Bhṛgu Chakra Paddhati (BCP), Bhṛgu Bindu & Prāṇa-Zodiac Mathematics
  *
  * A paddhati (modern Indian technique, Bhṛgu-nāḍī usage; no śloka of a printed Bhṛgu Saṃhitā states these rules):

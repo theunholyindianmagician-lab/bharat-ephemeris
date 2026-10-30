@@ -1,4 +1,5 @@
 /* ss-chakra.js — चक्र: the cycles of the Sūrya-Siddhānta's own events — every yuti and every pāta-gate of its true places —
+ * प्रमाण: पाठ SS (the wheel's divisions as the text states them) · गणित
  * read from its integers (1.29-1.44) and its own equations (2.38-2.42). [discovery: owner and Claude, 2026-10-28; not in the text]
  *
  * A pair's yutis come back after n of them, shifted by the mean drift: the polygon (n from the convergents of the mean step).

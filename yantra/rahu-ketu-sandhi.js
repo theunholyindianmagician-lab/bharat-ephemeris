@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: गणित (the crossings of the Moon's latitude as events; the place and time laws) · दृक् (the tracks fitted on the sky, rahu-ketu-sandhi.json) · स्वामी-परम्परा (owner, 2026-10-28: Rāhu–Ketu served as crossing tracks)
  * rahu-ketu-sandhi.js — राहु-केतु सन्धि: where the Moon really crosses the Sun's path, and the two laws that keep the crossings
  * from being opposite (owner, 2026-10-28: "Rāhu between 1 and 2, Ketu between 0 and 1 — what relation is the world missing?").
  *
@@ -19,15 +20,13 @@
  * pāta by up to ±1.9° (the place law), so at one instant the two tracks stand 180° ± 0.34° apart (1950–2050); the two halves of a
  * draconic month run 12.38 … 14.66 days.
  */
-const fs = require('fs');
-const path = require('path');
 const BM = require('./bija-samskara');
 
 const w180 = (x) => ((((x + 180) % 360) + 360) % 360) - 180;
 const mod360 = (x) => ((x % 360) + 360) % 360;
 const sinD = (x) => Math.sin(x * Math.PI / 180);
 let REC = null;
-const record = () => REC || (REC = JSON.parse(fs.readFileSync(path.join(__dirname, 'rahu-ketu-sandhi.json'), 'utf8')));
+const record = () => REC || (REC = require('./_records.js').load('rahu-ketu-sandhi.json'));
 
 /** The engine's Moon (bīja tier) at civil ahargaṇa t, with the means it stands on. */
 function moonCivil(t) {

@@ -14,7 +14,7 @@ const GC = require('./gurutva-candra.js');
 const P = require('../yantra/patha/panchanga.js');
 const S = require('../yantra/patha/sphuta.js');
 const K = require('../yantra/patha/kala-dvara.js');
-const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'gurutva', 'candra.json'), 'utf8'));
+const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'yantra', 'patha', 'corpus', 'gurutva', 'candra.json'), 'utf8'));
 const mod = (a, m) => ((a % m) + m) % m, w180 = (a) => mod(a + 180, 360) - 180;
 
 test('the Radau nodes are the roots of P7 + P8, and the integrator closes a Kepler ellipse after 100 turns', () => {

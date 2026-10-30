@@ -1,4 +1,5 @@
 /* parahita-madhyama.js — मध्यम of the Parahita karaṇa: Āryabhaṭa's integer mean motions, the
+ * प्रमाण: पाठ Āryabhaṭīya Gītikā 3 (the revolutions), Jyotirmīmāṃsā (the Śakābda rule, Parameśvara's fractions) · गणित
  * Śakābda-saṃskāra, and Parameśvara's two fractions. Exact rational arithmetic (BigInt); no float on the
  * path; no imports; nothing from any modern source.
  *

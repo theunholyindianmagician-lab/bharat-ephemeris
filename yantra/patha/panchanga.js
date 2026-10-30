@@ -1,4 +1,5 @@
 /* panchanga.js — पञ्चाङ्ग of the sovereign engine: sunrise and sunset on the turn about the dhruva, the five limbs with
+ * प्रमाण: पाठ SS (the five limbs on the text's own Sun and Moon; the ghaṭī of the turn, SS 1.11–12) · गणित
  * their end times, the lunar month named by the text's rule, saṅkrānti, and the rising sign.
  *
  * Text (editions/surya-siddhanta-full-edition.html):

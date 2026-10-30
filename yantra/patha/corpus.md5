@@ -11,9 +11,9 @@ a5fd1e3c73ff7d5fdc19bd898a10979a bphs/pending-verses.md
 e121479b1dbc450574eca0d2706e7281 bphs/witness-b.json
 db6ccf1b36f21fac57ed442c2e9f06a8 bphs/witness-report.json
 0f65cb81d7bd30f1f490d221d6512b0a calendar/README.md
-206423599f0fed3d085466e319402f27 calendar/manifest-100k-kerala.json
-f4b8a209cd1fcf0581b749ef702782f3 calendar/manifest-100k-ss-parameshvara.json
-671f4c5a530b62c36ef1587bf9fcab10 calendar/manifest-100k.json
+515c1ce57094e2c7e7b568fff90f9700 calendar/manifest-100k-kerala.json
+6b09a28f7eb0a1eac2c1a09c48134515 calendar/manifest-100k-ss-parameshvara.json
+0fc05fedabcfdd83eac0c1505073d7ef calendar/manifest-100k.json
 cd721d5e2e7a74fb12d94b2aaf6849eb gurutva/candra.json
 7438de84da41ae667bb0404165a8f584 gurutva/purna.json
 da6b7f5f296362d8755821ecceda397c gurutva/sarani.bin
@@ -39,7 +39,7 @@ e30981e8d510341097ef86ad6fc97538 parampara/registry.json
 9ecbfc530519c63f037d919a86be23e4 parampara/samskara.json
 fa43bb77c8d5be51792cda309c6949c6 patanjali_yoga/canon.json
 fdca590c50ce4e94cc031119308690ab research/README.md
-eb5b5a4c5a2f06c278615db049bf3e59 research/derivations.json
+8a56f723606aef8eaef92733e598a0e6 research/derivations.json
 07aad45623e2b0c6b8fe699247d70dad research/generator-2-search.json
 a3052dbbfa5c10c1de862ec13826ad4d research/library-sweep.json
 4e9f5c218de87eb6168c2d321946ff69 research/parampara-apply.json

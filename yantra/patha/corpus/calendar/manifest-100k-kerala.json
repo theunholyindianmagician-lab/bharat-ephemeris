@@ -19,17 +19,17 @@
   "record": "parahita-madhyama.js and corpus/parampara/registry.json (NIL-ayanamsha-rate, PAR-ayanamsha-4536, ABH-apsides-G9, PAR-epoch-1651700, PAR-fractions, ABH-no-ayanacalana-3600), through ss-tier.js"
  },
  "moduleSha256": {
-  "kala-dvara.js": "c56be1cff76750b7271824364ac9b9f57411bcfabc470e8f5cf95956dbb9e935",
-  "sphuta.js": "60c461a34b4aef6a623b0903a47e3f57d61e5a0958911d80a7f228e46cd09c43",
-  "dhruva.js": "d647b9459a2a6f58e52d2151a8d75026793daad95b0a5677c0853813142fe5f1",
-  "ss-udaya.js": "eeadb01b0b5da8597e992e0304b89b5cf72b247749bdccf1c4fa9cd0fcbb20fc",
-  "panchanga.js": "20ceae5667190eed631c55d54ec802ca3c50426fe3d6add8d39a7ccb4bc8d73f",
-  "ss-graha.js": "04e8aada697e9ab17eff64e8ea0a2e158e884a883e7fc279d280c4df6c0859c0",
+  "kala-dvara.js": "231f921fd5874c893ea62f343297ded9cda0a204b0ba8819a4c95ac893effd00",
+  "sphuta.js": "a591fd6d77809c5e1c20d73018d5b2febc6a3665efcb4be5cdf0d6cad676e3f6",
+  "dhruva.js": "0c8ed441fb60136a13c50d78419078f6a3152f85d48c0af63829371cd2081a8d",
+  "ss-udaya.js": "9315f663f31c0e8c61b11ace0fb3454f776684b52362dd53fae1f4c9e4979b03",
+  "panchanga.js": "66c8c8d5a2323f3e215606cd92e358895d9ee8fa231d36da623936359a3076d4",
+  "ss-graha.js": "9b60428844cab87d4077d572f5c04d300d363e80891385f376b2c2e799c53bfd",
   "ss-ahargana.js": "c9905976e4653f2ea3b65d4474d47edf918b3e8068cb15a7d235dd2c96224cbf",
-  "scripts/calendar-100k.cjs": "20cc9d9de51bf7e6f2c4e16bb02f2c9059f6ede928d2695618d85ea760a5ea3f",
-  "ss-tier.js": "0bcb2bf42101f750ea6b6abd4b823dd5efaf4c21f5537a2e73896c74208a1a97",
-  "parahita-madhyama.js": "78f53d3c2b00a015dc565b767b1630632953e77dadadf97487c96fecec3ecb21",
-  "parampara.js": "a4f14a8601197904cbadb43abe2a668b33b1c149196cf94f36eed1e822d39300",
+  "scripts/calendar-100k.cjs": "012fd873e2ab49f02527f5e73bfb2cab605891e73579e997b130385cc018bde6",
+  "ss-tier.js": "a7bf82517bc1641442754c3249b04480a3478e59125fa97584d6be0017b6f5d9",
+  "parahita-madhyama.js": "176131a1bfe95d068419be84c343fd9dd33cd68c964b9ac3ec812eece8ecd607",
+  "parampara.js": "4f044794eb427cfeea95ea7201ad7331fa98389d7fa969bf388b39a7458a4ab7",
   "corpus/parampara/registry.json": "b7f5242b23b8f45f1ce1f8de17b52889b3c9b6ed6d4765b6ef2cfe8d01eb3f85",
   "corpus/research/parampara-apply.json": "14c88eb51b84a1a38ab2f6e25807b7be6e81db29a13d77384b4e02c1e3d842b3"
  },
@@ -45,22 +45,22 @@
  },
  "years": 99997,
  "months": 1236845,
- "adhika": 37973,
- "kshaya": 1092,
+ "adhika": 37970,
+ "kshaya": 1089,
  "adhikaMinusKshaya": 36881,
  "expectedByTextRate": 36881.671,
  "years13": 36881,
- "finalAdhikaCaitra": 2776,
+ "finalAdhikaCaitra": 2779,
  "monthLengthDays": {
-  "min": 29.271609,
-  "max": 29.833633
+  "min": 29.271582,
+  "max": 29.833684
  },
  "sankrantiIntervalDays": {
-  "min": 29.437369,
-  "max": 31.463602
+  "min": 29.437001,
+  "max": 31.463989
  },
- "minMarginMinutes": 0.001,
- "samvatsaraSkips": 2329,
+ "minMarginMinutes": 0.004,
+ "samvatsaraSkips": 2328,
  "samvatsaraSkipsMeaning": "Kali years holding two mean-Jupiter sign changes, so one saṃvatsara name is current at no year start",
  "yearStartRule": "nija Caitra new moon (the amānta month holding the Meṣa saṅkrānti); an adhika Caitra closes the previous year [unverified convention: no local text says which Caitra opens the year]",
  "failures": 0,
@@ -69,707 +69,707 @@
    "kaliFrom": -46897,
    "kaliTo": -46001,
    "file": "kali_-46897_-46001.ndjson.gz",
-   "sha256": "018520a9b24e94015c6a2867203359ead5e90efa229d9190053d71297d3e07e8",
+   "sha256": "74b186df7e0236a8f957bd2ee0c6ab37fc06115e1d6eef2c9878c1f351378ea4",
    "lines": 897
   },
   {
    "kaliFrom": -46000,
    "kaliTo": -45001,
    "file": "kali_-46000_-45001.ndjson.gz",
-   "sha256": "893eff3ba41b9e56a44a71cd28ba05d9a14c7e281a75685c3eb52ea9bebe0047",
+   "sha256": "7248e8fffdd0b3e80cd314869c5bdd7dfd2f09921f6ebda945e858ea68dbe67e",
    "lines": 1000
   },
   {
    "kaliFrom": -45000,
    "kaliTo": -44001,
    "file": "kali_-45000_-44001.ndjson.gz",
-   "sha256": "99ec91de39e342516bd0928bc25ed9dddbd049a88fa264380215b3627d1097cc",
+   "sha256": "b589df7d57eb34a2a915131f2b0793c49da5b3e65c6c4fb61255061cd6f3b4df",
    "lines": 1000
   },
   {
    "kaliFrom": -44000,
    "kaliTo": -43001,
    "file": "kali_-44000_-43001.ndjson.gz",
-   "sha256": "ded00d04c4febb99e7a4cfb1ff79a59e11766eb2790fe7fd22cc18e66355cfcb",
+   "sha256": "82ae9a2ecb42b81f21100b4441bca2f6c52cd9da2ad8f0e6b79a8d94fe71616b",
    "lines": 1000
   },
   {
    "kaliFrom": -43000,
    "kaliTo": -42001,
    "file": "kali_-43000_-42001.ndjson.gz",
-   "sha256": "aa27f3cdfab1436861ed43656990c0ce21176e796e974e08c9d785f77754fcaf",
+   "sha256": "b90f1bff4682835bcb3beca8b315e3eb15fc08c57ad829f013af115852314501",
    "lines": 1000
   },
   {
    "kaliFrom": -42000,
    "kaliTo": -41001,
    "file": "kali_-42000_-41001.ndjson.gz",
-   "sha256": "6f59c3c9c4b35a54200dd2308b5b7b8f4f5576e0fe52809c1d4e4f04d6fe53ad",
+   "sha256": "94b2db0562808d6f947834053e1fe9aeec37d2dd90d1d55a7b34f0a9cfbc70a3",
    "lines": 1000
   },
   {
    "kaliFrom": -41000,
    "kaliTo": -40001,
    "file": "kali_-41000_-40001.ndjson.gz",
-   "sha256": "9f4721f8f953572cefda83e66205acf9a7e8f8f85f1e37959d4cc9cb35bed321",
+   "sha256": "91fb8b49e75046ee09cead1acfb8d0137cc91e1f002f10ff2803285c1fd0450e",
    "lines": 1000
   },
   {
    "kaliFrom": -40000,
    "kaliTo": -39001,
    "file": "kali_-40000_-39001.ndjson.gz",
-   "sha256": "65f7d3d624cfc6992a903600b417978f730f7914d811144a2fb5594a88fb8afa",
+   "sha256": "d635cad6722da1463f67040f22b8fd48da4e317394c4bf3d6fb74fb73b22e818",
    "lines": 1000
   },
   {
    "kaliFrom": -39000,
    "kaliTo": -38001,
    "file": "kali_-39000_-38001.ndjson.gz",
-   "sha256": "e300c53818e84ee7d739c9123e4aee90ae32501b1118b6188c90e29f580da31f",
+   "sha256": "3ebbcfecb3d21914ffb57640cc2aa4276eb244ca76e86fcd8edd6bc849c8656a",
    "lines": 1000
   },
   {
    "kaliFrom": -38000,
    "kaliTo": -37001,
    "file": "kali_-38000_-37001.ndjson.gz",
-   "sha256": "36536a0bf51b7ec72c9b8db7ad3d749891541c099b08d812791078ab4eb50949",
+   "sha256": "7381abbe60b9230513602f26d878179ce973bd9d7b58391c51c90fd4ff81a239",
    "lines": 1000
   },
   {
    "kaliFrom": -37000,
    "kaliTo": -36001,
    "file": "kali_-37000_-36001.ndjson.gz",
-   "sha256": "62e63de3fdef65db7ea99d9dcbc30b92719cc3cc8ea3500a5dba271212d9ded2",
+   "sha256": "c85b11d3046b59413ef850fc394ce3e2ac3c7e84e72c041420950be4127ad22a",
    "lines": 1000
   },
   {
    "kaliFrom": -36000,
    "kaliTo": -35001,
    "file": "kali_-36000_-35001.ndjson.gz",
-   "sha256": "0f9c11f9f6760a2e132f3025fad5d32d85b88e218e5cec70b5c7f3bfef30c7f9",
+   "sha256": "482b06d1014b6c4f88f8563d45f921cd6806d303ce7c31a7f85b3cee9c30e1c4",
    "lines": 1000
   },
   {
    "kaliFrom": -35000,
    "kaliTo": -34001,
    "file": "kali_-35000_-34001.ndjson.gz",
-   "sha256": "0eb3e92d204980d5f4445052d3013985b44b00f83cf1ac754e302ebd194f836b",
+   "sha256": "fb4c582ef32992fb8c660f9400a5e158333085a1b638bb69f6b4083cdc110b92",
    "lines": 1000
   },
   {
    "kaliFrom": -34000,
    "kaliTo": -33001,
    "file": "kali_-34000_-33001.ndjson.gz",
-   "sha256": "f8fc37301e2a650ded34e1823e8076f0df874b14274297dfa79fecec8e56678f",
+   "sha256": "dba887781d6545d2b213d91c7afa066ee6a20145e0b8373f02bea8320bcae4f7",
    "lines": 1000
   },
   {
    "kaliFrom": -33000,
    "kaliTo": -32001,
    "file": "kali_-33000_-32001.ndjson.gz",
-   "sha256": "acd0c231d212fe86b1c219fa099aa566df1e5d49cc824ebb1c8d32e64515f9ec",
+   "sha256": "08014aca9418f09e863e67f741d054570a31b804db67a9776e7e0c4604ed3933",
    "lines": 1000
   },
   {
    "kaliFrom": -32000,
    "kaliTo": -31001,
    "file": "kali_-32000_-31001.ndjson.gz",
-   "sha256": "8b8018e5085e26fb66e00675d4a2c5d28c19838703c5722fe434ae4ea7c98b93",
+   "sha256": "26d7ae041f000256874acc84e0c865dceaf78d38715fbcd1d0b72024663cd69a",
    "lines": 1000
   },
   {
    "kaliFrom": -31000,
    "kaliTo": -30001,
    "file": "kali_-31000_-30001.ndjson.gz",
-   "sha256": "dca766874c317da6379c454922477a4a40e249acea4ab56a67be39e771da8946",
+   "sha256": "ed24151e38c6605a6e1e1d70c2795fa1af9d672ca0e9bf0b076e112299bee19c",
    "lines": 1000
   },
   {
    "kaliFrom": -30000,
    "kaliTo": -29001,
    "file": "kali_-30000_-29001.ndjson.gz",
-   "sha256": "3c83edee27222fb79d33e2a52f33d7304b12af07e63b836c6fada163a02f9a34",
+   "sha256": "de6177998ee25e4b179203c76e931c2efbcc86e339ffe3b5ec0a5f004ab4996b",
    "lines": 1000
   },
   {
    "kaliFrom": -29000,
    "kaliTo": -28001,
    "file": "kali_-29000_-28001.ndjson.gz",
-   "sha256": "774b3a099b0484c877756962a73bd718f490a825a8f2507b44202d31de7a4b05",
+   "sha256": "199b86cfc85c5b218b6a2a5dc2e6751d5f7f505873e6bdcfb19fd808b460fb28",
    "lines": 1000
   },
   {
    "kaliFrom": -28000,
    "kaliTo": -27001,
    "file": "kali_-28000_-27001.ndjson.gz",
-   "sha256": "4d5385d5bd5b1cfceaf659106a8d13bb2a1c969daed8b771c311560adcaf4db7",
+   "sha256": "6dda216631df3714b41c437c5df5eb8beb86767ced67b81221c3a7d73ea2049f",
    "lines": 1000
   },
   {
    "kaliFrom": -27000,
    "kaliTo": -26001,
    "file": "kali_-27000_-26001.ndjson.gz",
-   "sha256": "849a7ec808a1a2f01415c6c2a9b3adb3baeaaa12a73fd6b116a3c70385366562",
+   "sha256": "ac3c9089f085a49049d657ed0f04a5c5216ae76d717d6d0b67356c67a8c03ff8",
    "lines": 1000
   },
   {
    "kaliFrom": -26000,
    "kaliTo": -25001,
    "file": "kali_-26000_-25001.ndjson.gz",
-   "sha256": "a0806aad10351436ca8869f926d8920db4aef1cddd16a014b24591b5f987b339",
+   "sha256": "0cf7055e3d9c76fb32e80fd41b41c5ccc3f9d40dafbf2dbb7bb97e8a7fcea0fa",
    "lines": 1000
   },
   {
    "kaliFrom": -25000,
    "kaliTo": -24001,
    "file": "kali_-25000_-24001.ndjson.gz",
-   "sha256": "8cdbf8ab3d9fcb3c78beca08f6c52c7d41976474ce434d49d1c0a4e9d7dda1bb",
+   "sha256": "73f05663b125be6abc0d7b0fe45c9ee0323e4c916c521a5c8593289f50743bce",
    "lines": 1000
   },
   {
    "kaliFrom": -24000,
    "kaliTo": -23001,
    "file": "kali_-24000_-23001.ndjson.gz",
-   "sha256": "75ba8d04dda72aaa038d532a38f510495c2e366bfcbc58b0519b33a681316974",
+   "sha256": "592492ae8dcfc173613b6cec55cc180e6f853b9e0511ee1c9595ab1590fa52f7",
    "lines": 1000
   },
   {
    "kaliFrom": -23000,
    "kaliTo": -22001,
    "file": "kali_-23000_-22001.ndjson.gz",
-   "sha256": "06c3889f5cd9d56717424cd8d175238fac702e67422de50f6222cdd122d91bc7",
+   "sha256": "4feeb8169f4725b7283bbe21b7c5d8e65c7b12f28ca5fd7e99d5ecef01a5052d",
    "lines": 1000
   },
   {
    "kaliFrom": -22000,
    "kaliTo": -21001,
    "file": "kali_-22000_-21001.ndjson.gz",
-   "sha256": "462b3145fc21fa14499731a0950ed4fd9b4586ff08843d7e081244c7ad0170a2",
+   "sha256": "8c147d8b1f7b106b53e86d4e099e941182ad451d3ce36c1fb624ab496ded471a",
    "lines": 1000
   },
   {
    "kaliFrom": -21000,
    "kaliTo": -20001,
    "file": "kali_-21000_-20001.ndjson.gz",
-   "sha256": "25c9d3d0a12597e97c09d849bc26280ae7edff14228451679e6d9d857e37308f",
+   "sha256": "98d27e6da79685e4b85c28d1a6a12a4358bc4a836e0ddb3503a8beb06fb48c9a",
    "lines": 1000
   },
   {
    "kaliFrom": -20000,
    "kaliTo": -19001,
    "file": "kali_-20000_-19001.ndjson.gz",
-   "sha256": "0b4ba877f53bbc5d5a7809af14e9c2cf0a5adc5cbfe6af5453227dced4f721f5",
+   "sha256": "01724194e4b2676e33e3c0e81d612133fa0c0222fc11a44057c4367693f8ef92",
    "lines": 1000
   },
   {
    "kaliFrom": -19000,
    "kaliTo": -18001,
    "file": "kali_-19000_-18001.ndjson.gz",
-   "sha256": "a30253496997abb8a0b3727cff91bb7b4a5670a37537fce4032f23bba87d0d1b",
+   "sha256": "36197c90f6ca54577e282642a6effc45e9ff440fa3cd80b030f04a70ec3b5633",
    "lines": 1000
   },
   {
    "kaliFrom": -18000,
    "kaliTo": -17001,
    "file": "kali_-18000_-17001.ndjson.gz",
-   "sha256": "a562632d0551289cda7d50ddd2d3421e4177a45a1809461188f7b94a14c1656d",
+   "sha256": "28fbf4c50db42580cf6688c6344621a78c04da40ab2e315ca0bad2c1f797c007",
    "lines": 1000
   },
   {
    "kaliFrom": -17000,
    "kaliTo": -16001,
    "file": "kali_-17000_-16001.ndjson.gz",
-   "sha256": "d2d666c1e6bf6a6b5dc443ab907d29eb6a81307d62da68f1e73b583f4183eeec",
+   "sha256": "190cb035c4ecc642295ce513f0dbceb3cbdb2de2032acd98b890bc8abd929497",
    "lines": 1000
   },
   {
    "kaliFrom": -16000,
    "kaliTo": -15001,
    "file": "kali_-16000_-15001.ndjson.gz",
-   "sha256": "ebc138d09964dec7cbdd3ee8c7e0c062eb5cf2e14d9907a6bb7aab6931e690b8",
+   "sha256": "b58dec2a90b4215120afae6c0ea8f004d4f6c29018639631c67c2d76ad23bf09",
    "lines": 1000
   },
   {
    "kaliFrom": -15000,
    "kaliTo": -14001,
    "file": "kali_-15000_-14001.ndjson.gz",
-   "sha256": "f17cd2642142c5217d84e845ffccc9e4570c9cb87c519532828a730e54a06a1a",
+   "sha256": "efd7ab7441b4f2b1d7c649ef43af31245fd4f3474aafa5a88779ba148d07d3fd",
    "lines": 1000
   },
   {
    "kaliFrom": -14000,
    "kaliTo": -13001,
    "file": "kali_-14000_-13001.ndjson.gz",
-   "sha256": "3a5cd6e19f49de149f817c5e7c6bac50ba17d6c4ae0134f28d5bb74768f5df65",
+   "sha256": "9f7c4972e22190751020539ffb27f3eb4b68f629accfb7dc69c90314fddc1f58",
    "lines": 1000
   },
   {
    "kaliFrom": -13000,
    "kaliTo": -12001,
    "file": "kali_-13000_-12001.ndjson.gz",
-   "sha256": "be73f3caf77f82b06d024bab60ccfdad33fa23a01e12b898b13206692d292ae1",
+   "sha256": "00a5de364701f978f729c26e628419048cd21ddeddef7165b50c88a834716399",
    "lines": 1000
   },
   {
    "kaliFrom": -12000,
    "kaliTo": -11001,
    "file": "kali_-12000_-11001.ndjson.gz",
-   "sha256": "d09656ed3996829bbb48c94cf00ec53e7681aadafe00ff6eb84c8ae9386bec70",
+   "sha256": "8e89a536bf33c6596072241f6e00c74947577390a7bbfca71040ea3dd83b786d",
    "lines": 1000
   },
   {
    "kaliFrom": -11000,
    "kaliTo": -10001,
    "file": "kali_-11000_-10001.ndjson.gz",
-   "sha256": "a5976936327236c61370ab4480c5169c16c6b66408b919500446ca627fc94298",
+   "sha256": "2accd834b139cd72c2a51bc35cec8d3b592fa7860bc6e5a4c9b92fe19562b03c",
    "lines": 1000
   },
   {
    "kaliFrom": -10000,
    "kaliTo": -9001,
    "file": "kali_-10000_-9001.ndjson.gz",
-   "sha256": "8eaba46bf49c72fb707d959d0a5ef113e543f95b0713e3b64711dc62a0a0b273",
+   "sha256": "adb6b9d98fea0b14e1cdd592015183035186bb0848143c8b24c4205a2e04e4a5",
    "lines": 1000
   },
   {
    "kaliFrom": -9000,
    "kaliTo": -8001,
    "file": "kali_-9000_-8001.ndjson.gz",
-   "sha256": "605e72e937206e4a8229d96d8ef1bfc740ac62815a840f1681342bf6f247ffa3",
+   "sha256": "7bfeaa9cc86267da8ea9b675bf7e329464a05e040ca3e29e9ce89f721e1586e4",
    "lines": 1000
   },
   {
    "kaliFrom": -8000,
    "kaliTo": -7001,
    "file": "kali_-8000_-7001.ndjson.gz",
-   "sha256": "25f2467fca71bef72c4a582f4e725a72a200ec91315acc7c118295347c9bbbdd",
+   "sha256": "1aba99e65728804b711ed53026b70464d1750dae033edb89b7b6634c4fbbe81e",
    "lines": 1000
   },
   {
    "kaliFrom": -7000,
    "kaliTo": -6001,
    "file": "kali_-7000_-6001.ndjson.gz",
-   "sha256": "70ee58de9335a97d4e238ff80873617110874722b06a8ce5ba74cae16eae4476",
+   "sha256": "8bc662a98e76450d8fdfa4fee7190c9f563b5d08711de04c74b5727949319850",
    "lines": 1000
   },
   {
    "kaliFrom": -6000,
    "kaliTo": -5001,
    "file": "kali_-6000_-5001.ndjson.gz",
-   "sha256": "6d49fc5b49679a2658bd4d51b57efa12b9e0aeb7fd3a68711c217e701bb71fa1",
+   "sha256": "c7f8158c3a529304fb7052ed783268dfdb2b6182996e37ce28d368be71f1f6dd",
    "lines": 1000
   },
   {
    "kaliFrom": -5000,
    "kaliTo": -4001,
    "file": "kali_-5000_-4001.ndjson.gz",
-   "sha256": "0ebaa50d62fe2c5e327ee63d04f8e10f8f4f63fa28a428b2173fa60415c1b8d0",
+   "sha256": "122e60fe3c5e75ef0379b235894e7337c3a19ca18c57298ee58c19fcec390c24",
    "lines": 1000
   },
   {
    "kaliFrom": -4000,
    "kaliTo": -3001,
    "file": "kali_-4000_-3001.ndjson.gz",
-   "sha256": "4f631d2abcdbe04054d571d6cc4aec43fd7b422213f2d90a02affc67eb4c2841",
+   "sha256": "54b06705b16b396a72eeb4b70bd712dbf3df286a2537df00a984e243da8da4cd",
    "lines": 1000
   },
   {
    "kaliFrom": -3000,
    "kaliTo": -2001,
    "file": "kali_-3000_-2001.ndjson.gz",
-   "sha256": "0f4a4844a47575f0c26d150881cbc4e59e4b357cd71aece1c765c5b46e1cea46",
+   "sha256": "48728083567bc22acfe5995017dca78725793a4b9284d4ff7da3ec8cc9375a5e",
    "lines": 1000
   },
   {
    "kaliFrom": -2000,
    "kaliTo": -1001,
    "file": "kali_-2000_-1001.ndjson.gz",
-   "sha256": "3e20d4ffe310bbe2e161db64b16f2471c57146a103d9295073c7d11d039d0390",
+   "sha256": "397c9390477fd3fe2da682a310f00881090336ab0f677563a5c3ab106190eceb",
    "lines": 1000
   },
   {
    "kaliFrom": -1000,
    "kaliTo": -1,
    "file": "kali_-1000_-1.ndjson.gz",
-   "sha256": "61fd5d731c25184dfd9598d4afa20c9dc2b4f8ad01ce731e3b868546c6a042af",
+   "sha256": "ea78cf1a571b2b9c6b3c18c8670df5fe950f173877cf063b65bbb72f2c51c4b7",
    "lines": 1000
   },
   {
    "kaliFrom": 0,
    "kaliTo": 999,
    "file": "kali_0_999.ndjson.gz",
-   "sha256": "4417d0ec18cb1b2b157b2b7e9e196a47fd2b078361cb1fd09e92b7c124e68191",
+   "sha256": "a71cc8b49b496f3fa5bbc81d0147309fad77ec8ee78e21c03286b850a3d02933",
    "lines": 1000
   },
   {
    "kaliFrom": 1000,
    "kaliTo": 1999,
    "file": "kali_1000_1999.ndjson.gz",
-   "sha256": "b5d4b4036e3033918b8b53d8bc45266247d8dd80f2a29b823f2efd21157f0319",
+   "sha256": "a7a8ba067b8322f5e2688ace91d5aebc934a45138d1506f3a48b13e8b37fbe89",
    "lines": 1000
   },
   {
    "kaliFrom": 2000,
    "kaliTo": 2999,
    "file": "kali_2000_2999.ndjson.gz",
-   "sha256": "679ddbdcda2951acc82d2c7748b8977bb0dd4d60983382a78cfc6aab47ee1a3d",
+   "sha256": "fa1963e3aebda537a9cf0f1d42e8585d4c02d8cd9b83b388f454f104caa97ce9",
    "lines": 1000
   },
   {
    "kaliFrom": 3000,
    "kaliTo": 3999,
    "file": "kali_3000_3999.ndjson.gz",
-   "sha256": "d2f60395340172215e3ddfa51554d0d1a52341aee848617e8532b60f905ec5d0",
+   "sha256": "76e3368d3fea1765218cbd7eea1b930d8f8947b890f90d045f479a94b309c55e",
    "lines": 1000
   },
   {
    "kaliFrom": 4000,
    "kaliTo": 4999,
    "file": "kali_4000_4999.ndjson.gz",
-   "sha256": "3cea816de7623c18a604b2c4571963ac95454569eb48ba50956581878cd3a4c4",
+   "sha256": "7dc02339cfc161bece4bacc2b44e49ce7b46e4ce50dcb560687082537d78d5f2",
    "lines": 1000
   },
   {
    "kaliFrom": 5000,
    "kaliTo": 5999,
    "file": "kali_5000_5999.ndjson.gz",
-   "sha256": "d3178d6320bbf9815f79e3320adc0791fd69f93535d1e90895ca89641444b53f",
+   "sha256": "2a43e0614ccae739e49b62394e47c83c49e706edf4a5d262dd2527635cd4a2f2",
    "lines": 1000
   },
   {
    "kaliFrom": 6000,
    "kaliTo": 6999,
    "file": "kali_6000_6999.ndjson.gz",
-   "sha256": "b25d79cbe20c7f440933ef94f6d85d6c37f2d527da0774d669d9b64901012442",
+   "sha256": "bd3458cd654456928353a935b33e99fed83ea03601fd9794a66fc528223ab63b",
    "lines": 1000
   },
   {
    "kaliFrom": 7000,
    "kaliTo": 7999,
    "file": "kali_7000_7999.ndjson.gz",
-   "sha256": "db11341066ac56eaf794ce2026664fd164652d0cb47f46e20d9f828d1c423290",
+   "sha256": "aecedbe64afc8efb59b4167fcaa5e000d54497a9b7084e82dc193313a4fd229d",
    "lines": 1000
   },
   {
    "kaliFrom": 8000,
    "kaliTo": 8999,
    "file": "kali_8000_8999.ndjson.gz",
-   "sha256": "955ba4047ebcc9bc1be6073653b7f441e8a334af4daab4fa6deb4d3da4ff6596",
+   "sha256": "196c7217ce4b722606ed932188cb8f42e5240b9fc9a14e4e5f791672f1d30178",
    "lines": 1000
   },
   {
    "kaliFrom": 9000,
    "kaliTo": 9999,
    "file": "kali_9000_9999.ndjson.gz",
-   "sha256": "c2b2015d2f0302f6703f45cea39d4a313ca00cc0c6eed5541293d98724fca8a5",
+   "sha256": "a2bd2301205dbe02afce175b6b05755d8e23e5bf89d59301e7be8f374efd1be9",
    "lines": 1000
   },
   {
    "kaliFrom": 10000,
    "kaliTo": 10999,
    "file": "kali_10000_10999.ndjson.gz",
-   "sha256": "a6b84f35630b295251036b1e342fea4c9e1352734752616c17b48de2b9ebb037",
+   "sha256": "9e71e4eb500475d07d7c27c1273878a41e34944419ca17d00bc222cf23072907",
    "lines": 1000
   },
   {
    "kaliFrom": 11000,
    "kaliTo": 11999,
    "file": "kali_11000_11999.ndjson.gz",
-   "sha256": "f20bbe9eead9b7d5ece983b51bc4bac61871372681ec4ef266e10519d9bba3d5",
+   "sha256": "ff9f4182f0135ca397757ee5eb488d213adace9bf3d1d502ac6e6898e663b4f5",
    "lines": 1000
   },
   {
    "kaliFrom": 12000,
    "kaliTo": 12999,
    "file": "kali_12000_12999.ndjson.gz",
-   "sha256": "66de96823b836b631da25da704005fe266ba4828770078bb9fb708dc4cad6f10",
+   "sha256": "093dd04d1490ee85f01bd25e43313d9c21fc0beed89363fcd1a6a70d966c4c77",
    "lines": 1000
   },
   {
    "kaliFrom": 13000,
    "kaliTo": 13999,
    "file": "kali_13000_13999.ndjson.gz",
-   "sha256": "914acaf84b256d37c5942d99ef53eb026696fad1ea6071de847f5361962d683a",
+   "sha256": "a31cd2d087cb432bda3a894af5b7e130459c289f9732f1183c9985286b627ac7",
    "lines": 1000
   },
   {
    "kaliFrom": 14000,
    "kaliTo": 14999,
    "file": "kali_14000_14999.ndjson.gz",
-   "sha256": "e6ae44048c973e32c23bcf354652d379169690067dfec45b2d2316b05f3ac64f",
+   "sha256": "fd766400a36f4aec03021e9bfc9244d2c57305450d73cdffc3f3932a3cad7b20",
    "lines": 1000
   },
   {
    "kaliFrom": 15000,
    "kaliTo": 15999,
    "file": "kali_15000_15999.ndjson.gz",
-   "sha256": "6f32f4552190d223ee744853bcda6e63af33fdbae5da3a0f8cec2c3997c2eb1b",
+   "sha256": "e21adefaaacefc076117816d62d1245f3a25cf3a700b79aa9407d9cc6c1a575a",
    "lines": 1000
   },
   {
    "kaliFrom": 16000,
    "kaliTo": 16999,
    "file": "kali_16000_16999.ndjson.gz",
-   "sha256": "0c8cfebf1cc91eb8334f424eccd3603aac6d712681e1728eaff6ee1ae91e7e9e",
+   "sha256": "cd3e0c039099094fa81acb532246330b5c6ca87c1eb417e32c495ba351a5cb08",
    "lines": 1000
   },
   {
    "kaliFrom": 17000,
    "kaliTo": 17999,
    "file": "kali_17000_17999.ndjson.gz",
-   "sha256": "699656d2c8c4e5013784d868be8656c454c906b74502c68c0d2d7e49a24df5b2",
+   "sha256": "d528efa7a15032c8ee7a9e8723cc2d07afc3461fff50474c3a0f606761e4f3e8",
    "lines": 1000
   },
   {
    "kaliFrom": 18000,
    "kaliTo": 18999,
    "file": "kali_18000_18999.ndjson.gz",
-   "sha256": "68f4d75dfd956a9e9e507fa8f90a233fa593cd6b11c211cf829b23b0a50c50d1",
+   "sha256": "134fae199ff446184fec18e8cdf0ebbf50ae2864e94409a811826d28f6ab6f4f",
    "lines": 1000
   },
   {
    "kaliFrom": 19000,
    "kaliTo": 19999,
    "file": "kali_19000_19999.ndjson.gz",
-   "sha256": "08da212fe6b6a1c50252b64cc0104a355cf4b98f95d2ef9400e4c7836632fe34",
+   "sha256": "9f230d81ca18e16fd189b9b445f96140a6e9221d5e74f06ba2709f1159c853fa",
    "lines": 1000
   },
   {
    "kaliFrom": 20000,
    "kaliTo": 20999,
    "file": "kali_20000_20999.ndjson.gz",
-   "sha256": "b3424c967965121acd9e94f3420db78b1715d19a484fd6c9b742c78f8276bb0b",
+   "sha256": "2f8606ae962d879a45dc8d6d9110289b04f0a78a016e26e29b797d543435e36c",
    "lines": 1000
   },
   {
    "kaliFrom": 21000,
    "kaliTo": 21999,
    "file": "kali_21000_21999.ndjson.gz",
-   "sha256": "a439a23d7ee775d833db7a03578d4e94fb037bc2bbe6e3bd7cadc70a68a3c737",
+   "sha256": "b86c9a3bbb2f6ac1478fc1fecd682eab7c1615b030bedd29f8fc14d67c04b39f",
    "lines": 1000
   },
   {
    "kaliFrom": 22000,
    "kaliTo": 22999,
    "file": "kali_22000_22999.ndjson.gz",
-   "sha256": "1db0ba7f6a8f82dd02b258eeccb6c4ef344aa07e1d58cba0e98b8f2b8a38592f",
+   "sha256": "3689867f3d458ecedfe92b7322b30d99c1e644129cdfe2cd71a14259a9c68941",
    "lines": 1000
   },
   {
    "kaliFrom": 23000,
    "kaliTo": 23999,
    "file": "kali_23000_23999.ndjson.gz",
-   "sha256": "ed7f8c121bc8bb35921eb9eb95d326bd3f38896449788e51a847ccd255e6f807",
+   "sha256": "15bc994f33b629e231cd052fc8056f3a863e6bbed2f075d16238e6e092228417",
    "lines": 1000
   },
   {
    "kaliFrom": 24000,
    "kaliTo": 24999,
    "file": "kali_24000_24999.ndjson.gz",
-   "sha256": "970cfbc34454d86287374e6cfce7012a01f298e3011e43cb8a0b43ed098ac07e",
+   "sha256": "f10de0804b9b659af3f4d1cc3b987512a91cdcfbe0e2352df49dfa6232202237",
    "lines": 1000
   },
   {
    "kaliFrom": 25000,
    "kaliTo": 25999,
    "file": "kali_25000_25999.ndjson.gz",
-   "sha256": "052b343fb5ec11625c1f4ae0f0b53ae3bb841ca10c4ebb2796a483457bd8e3cf",
+   "sha256": "d9049c5ce31a3e84e1b8a1cd9d282179eb6c09b726fbdefc4ed8181a9fa748c3",
    "lines": 1000
   },
   {
    "kaliFrom": 26000,
    "kaliTo": 26999,
    "file": "kali_26000_26999.ndjson.gz",
-   "sha256": "381e194933d333e2e9dd78652d094b86b338f62018e53f4cff958d8cf6b95002",
+   "sha256": "b889ee5eafec496c8672cb9f59f7d55c136cd68c2be022398aa2e294fd66aa5f",
    "lines": 1000
   },
   {
    "kaliFrom": 27000,
    "kaliTo": 27999,
    "file": "kali_27000_27999.ndjson.gz",
-   "sha256": "b0e549d2af0766f16e368ba4b2eaa0534ccf34ac76a48d28ccba484986bd24ca",
+   "sha256": "2b22a556df8ef801a9325774cabcf4fba644b84352c9c6ff9032ea7f41f20d1b",
    "lines": 1000
   },
   {
    "kaliFrom": 28000,
    "kaliTo": 28999,
    "file": "kali_28000_28999.ndjson.gz",
-   "sha256": "90e4ffcde74f74534cbacc940f00973803d763a314a09749a73653497942fc37",
+   "sha256": "e3a33edc53827df34a76e7addb54e7f8a99a3977728faa656ec5e06a1e6ac717",
    "lines": 1000
   },
   {
    "kaliFrom": 29000,
    "kaliTo": 29999,
    "file": "kali_29000_29999.ndjson.gz",
-   "sha256": "8abaa5b9d66e1e2ee57414d191ad0adcfe7bed5e7445978abe899027e0fafa73",
+   "sha256": "b2e91d9b176ca415031d69fc9975ca69187516881badf2fbbaba9934d9df2f90",
    "lines": 1000
   },
   {
    "kaliFrom": 30000,
    "kaliTo": 30999,
    "file": "kali_30000_30999.ndjson.gz",
-   "sha256": "a2c7ea11a3350bfe8c0dbdda6e924892bf08a3743d343da6f1abcf8590ec0548",
+   "sha256": "3478e412ca3c849064f717fba5745b2b279853866835503fa643b98d3c0e0d8d",
    "lines": 1000
   },
   {
    "kaliFrom": 31000,
    "kaliTo": 31999,
    "file": "kali_31000_31999.ndjson.gz",
-   "sha256": "9deeeb4cad63615efbf382d40da32242798a391b693882f5a2651d964646872a",
+   "sha256": "8d5b2c5ae1bb4f5f8ebaee86665e13ea300fcb98c0ca3edd02cf072e5f84cb40",
    "lines": 1000
   },
   {
    "kaliFrom": 32000,
    "kaliTo": 32999,
    "file": "kali_32000_32999.ndjson.gz",
-   "sha256": "b83e9b188c6a7e15e9dd67c614ac5743262c570d943a90ea28104a3ea2c7cc40",
+   "sha256": "6fd4417ad166e5c395837018caa075e50df6a23a6074392c7cc3dec1a6ecacf4",
    "lines": 1000
   },
   {
    "kaliFrom": 33000,
    "kaliTo": 33999,
    "file": "kali_33000_33999.ndjson.gz",
-   "sha256": "3e6bba586f1dd2c3e00b8b567d215421106e16fc8a83944cb9774d0fe40a40c1",
+   "sha256": "53aa411ca26a5b6a93d87647666047caa862cf52e5c15cec9da4cbafe80e0606",
    "lines": 1000
   },
   {
    "kaliFrom": 34000,
    "kaliTo": 34999,
    "file": "kali_34000_34999.ndjson.gz",
-   "sha256": "8fc374ddf9c1f13df7bcaa078c59aea8bf06715e7a0f9587af56e3d45ed4c6c3",
+   "sha256": "caa2625a5c1668bf9ded987cd9a5939b16098c08455e61b338cb006ee6db1ed7",
    "lines": 1000
   },
   {
    "kaliFrom": 35000,
    "kaliTo": 35999,
    "file": "kali_35000_35999.ndjson.gz",
-   "sha256": "a494dc12b25125d3c6341c17845c3335d70ea2abb756af214d4e51e9ffdfdef3",
+   "sha256": "b28ada1c69c71340c5569a9cde41d24ba98fc7a981dad8a9e99276af02974e68",
    "lines": 1000
   },
   {
    "kaliFrom": 36000,
    "kaliTo": 36999,
    "file": "kali_36000_36999.ndjson.gz",
-   "sha256": "3f5daf8d846dfadd4075f12854e8eaa59efd0a50c3212ccc1c79f17509ac54ec",
+   "sha256": "f2bd5bfef3d1016a141be3967fcdab20e349f0aab3037e2070109c51581cab19",
    "lines": 1000
   },
   {
    "kaliFrom": 37000,
    "kaliTo": 37999,
    "file": "kali_37000_37999.ndjson.gz",
-   "sha256": "74378aacf26dbb76f6855b236ad9d4cda271f9fdd83a047c98ba16873020aced",
+   "sha256": "f13428a53b89149d50c2cc6e14981096a0ac42c60350fb9b59abc768570db784",
    "lines": 1000
   },
   {
    "kaliFrom": 38000,
    "kaliTo": 38999,
    "file": "kali_38000_38999.ndjson.gz",
-   "sha256": "82443723576728e8b3db799722b4b6f2af35b27e50bd64cac306dc7609dd8275",
+   "sha256": "761383873922ffcbc9d79a03d969122947bb59d535a76cbcb35dd83cc3645723",
    "lines": 1000
   },
   {
    "kaliFrom": 39000,
    "kaliTo": 39999,
    "file": "kali_39000_39999.ndjson.gz",
-   "sha256": "53ba7a8e42b88f9aa82454d9d33bd995e06c51c757c87fb221c8edd86537745d",
+   "sha256": "bf2a5c8cccc658bb544f84c7659549572fb11ba621278d7ea7b514353324c29c",
    "lines": 1000
   },
   {
    "kaliFrom": 40000,
    "kaliTo": 40999,
    "file": "kali_40000_40999.ndjson.gz",
-   "sha256": "c45c5312bbf364cf700d73bc78cea0db065c2e17df1bb56a1345595428892ed7",
+   "sha256": "41b3a5718d852bbab3c08d1c66d5288fbc1f6b8d22d4bc7e9d4c003894023bb0",
    "lines": 1000
   },
   {
    "kaliFrom": 41000,
    "kaliTo": 41999,
    "file": "kali_41000_41999.ndjson.gz",
-   "sha256": "46564cc2d8243b24811017ea0fa0f5181fb762e02a8ddc52a93ee3c9194b8101",
+   "sha256": "cd15f61aa5a2d12769df95f76128db46e6ad4675125bd22dbb2565923bcdeaf0",
    "lines": 1000
   },
   {
    "kaliFrom": 42000,
    "kaliTo": 42999,
    "file": "kali_42000_42999.ndjson.gz",
-   "sha256": "2f50be78fe63dbe78f2d00caf1b0fca8598a42c743355304a06a04ec09e2655a",
+   "sha256": "87829fcab4712b066cf45d2d35dbab8c33642f5c0e5f3a9a817310f43872b76a",
    "lines": 1000
   },
   {
    "kaliFrom": 43000,
    "kaliTo": 43999,
    "file": "kali_43000_43999.ndjson.gz",
-   "sha256": "98820ae82bc3a79d1af2afd11c4385b4ab4fee13465a92e29dd31623d13dfb62",
+   "sha256": "bf390950914e043e7821be8438438a854fd08896c031d526fd1c8ffa93249301",
    "lines": 1000
   },
   {
    "kaliFrom": 44000,
    "kaliTo": 44999,
    "file": "kali_44000_44999.ndjson.gz",
-   "sha256": "6b3921bd156a2ba33e57205bd5e337a4ce0442a0e066946edc44ceeb40f89309",
+   "sha256": "d78836b96fd0cd9112dc719deba79920aaba8a8b3705bc6bcda1f4841a1ee05c",
    "lines": 1000
   },
   {
    "kaliFrom": 45000,
    "kaliTo": 45999,
    "file": "kali_45000_45999.ndjson.gz",
-   "sha256": "a2417458e922d7e5b3ae6daeffc54a42d627829b361329a527ecceaab79389f8",
+   "sha256": "a2f39ed3b580c9ea346ac328f2c5bb070d9d795a5a38e0eb68dc5fc5028c10a0",
    "lines": 1000
   },
   {
    "kaliFrom": 46000,
    "kaliTo": 46999,
    "file": "kali_46000_46999.ndjson.gz",
-   "sha256": "8d5aa02ff576b2f5f34bd0386cd035cc4ba5900e3a514a49f29bb0275abd9c74",
+   "sha256": "74a6a4cb5e782c63b3190d8e7084c359e93c246368b2ec1579664919973ece73",
    "lines": 1000
   },
   {
    "kaliFrom": 47000,
    "kaliTo": 47999,
    "file": "kali_47000_47999.ndjson.gz",
-   "sha256": "707668bcf34765e8a2638f4a79864acbb718c30393538fe848c583bec794c74b",
+   "sha256": "dbbb3614e6f48e2057739aceceba113fa083c97b4d3d8aab349c493bcbb000f1",
    "lines": 1000
   },
   {
    "kaliFrom": 48000,
    "kaliTo": 48999,
    "file": "kali_48000_48999.ndjson.gz",
-   "sha256": "9fb2c685bcfe55f4fd8b34168da94ed337e637b4fcff88c90561c51b57e50961",
+   "sha256": "73330ec323aabb5dc8e9115459029dead0e1768a4e4809ba6e05c4e49fc5cd00",
    "lines": 1000
   },
   {
    "kaliFrom": 49000,
    "kaliTo": 49999,
    "file": "kali_49000_49999.ndjson.gz",
-   "sha256": "ea20e4c5cee7ddfba08f43561413b45ae614be86e5eb0f0af26a426ae63c6078",
+   "sha256": "251dda17b3d52d69854f0f4a2fb3bf4909860d98111715ce42a3884d818d5017",
    "lines": 1000
   },
   {
    "kaliFrom": 50000,
    "kaliTo": 50999,
    "file": "kali_50000_50999.ndjson.gz",
-   "sha256": "340d91488f194211719de2ecb9fca198e6b27b08c78f3362d3f81791cb29e602",
+   "sha256": "0e1f2d0989fa7bd547f59daed40dffbe67061dfb755840bee37cabc53bdb41a8",
    "lines": 1000
   },
   {
    "kaliFrom": 51000,
    "kaliTo": 51999,
    "file": "kali_51000_51999.ndjson.gz",
-   "sha256": "0fa3b1d201306960f9bd7f7a9cc736431221bb7a1bbea2f10d217ebaa58a4995",
+   "sha256": "303af1247c3b999b184a119cc50b347df50991f2b2c4bf2d93acffbaaf4e8c4d",
    "lines": 1000
   },
   {
    "kaliFrom": 52000,
    "kaliTo": 52999,
    "file": "kali_52000_52999.ndjson.gz",
-   "sha256": "c6d94fff8450f714911e012fa4cf4db1d42aa7ae955c7178e7a451caecf11166",
+   "sha256": "cfdd48ad9beed8f3eb6bf4f189ab7e41878f682c29968d5490290bc847ba397e",
    "lines": 1000
   },
   {
    "kaliFrom": 53000,
    "kaliTo": 53099,
    "file": "kali_53000_53099.ndjson.gz",
-   "sha256": "de97b8ba843fd1ff1abb00c6a05e90b41893f333a3ad59648376d2d6e755d2b1",
+   "sha256": "34934acc6c797bdc1fbf9631f04a9e89c6d4a999b79544e66a67178f55eca6c3",
    "lines": 100
   }
  ],
@@ -885,7 +885,7 @@
   "-899": "43c27f5b799278c498144e7192ab84799978387f2e05d6883c739403677a4640"
  },
  "hashOf": "sha256 of the uncompressed UTF-8 text: a shard is its year lines joined by \\n with a final \\n; a sample is one year line without the \\n",
- "runtimeSeconds": 1333,
- "workers": 8,
- "msPerYearPerWorker": 106.64
+ "runtimeSeconds": 1217.6,
+ "workers": 6,
+ "msPerYearPerWorker": 73.06
 }

@@ -140,7 +140,7 @@ test('the registry carries the Tantrasaṅgraha: source TS held privately (the s
   assert.ok(R.sources.TS && /PRIVATELY/.test(R.sources.TS.fileKind) && R.sources.TS.file === 'corpus/sources/tantrasangraha-transcriptions.md');
   assert.ok(!R.records.find((r) => r.id === 'NIL-tantrasangraha-planets'), 'the owner-statement is replaced by the text');
   const ts = R.records.filter((r) => r.source === 'TS'); assert.deepEqual(ts.map((r) => r.id), ['TS-1-40-mandocca', 'TS-2-60-four-operations', 'TS-2-68b-74-budha-shukra', 'TS-2-75-76-shukra-visesha', 'TS-YD-1003-vikshepa']);
-  const file = fs.readFileSync('corpus/sources/tantrasangraha-transcriptions.md', 'utf8').split('\n');
+  const file = fs.readFileSync(path.join(__dirname, 'corpus/sources/tantrasangraha-transcriptions.md'), 'utf8').split('\n');
   for (const r of ts) { assert.match(r.sha256, /^[0-9a-f]{64}$/); assert.ok(r.quote.length >= 1); assert.ok(r.tags.includes('[reading]') && r.tags.includes('[text]'));
     for (const q of r.quote) { const m = /^(.*):(\d+)$/.exec(q.from); assert.equal(m[1], 'corpus/sources/tantrasangraha-transcriptions.md'); assert.equal(file[+m[2] - 1], q.sa, `${r.id}: the quoted line stands at ${q.from}`); } }
   assert.equal(R.records.find((r) => r.id === 'TS-1-40-mandocca').value.mandoccaDegrees.sun, 78, "the Sun's apogee of the Kerala tier is the one Nīlakaṇṭha states");

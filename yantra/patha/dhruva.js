@@ -1,5 +1,5 @@
 /* dhruva.js — ध्रुव, the fixed point of the sovereign (vedha-yantra) engine.
- *
+ *   [प्रमाण: पाठ SS 2.28 (ε), 1.27 (R) and the text's fixed numbers · गणित]
  * The Sūrya-Siddhānta's sky: "bhacakraṃ dhruvayor baddham … paryety ajasram" — the star-wheel is bound to the two
  * dhruvas and turns without pause, the planets' orbits bound to it (SS 12.73). The elevation of the dhruva is the measure
  * of where one stands (12.72; 12.43-44). The gola has a rod through its centre for the axis (13.4). The junction stars

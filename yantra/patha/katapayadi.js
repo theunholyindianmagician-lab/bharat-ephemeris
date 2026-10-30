@@ -1,4 +1,5 @@
 /* katapayadi.js — the Kaṭapayādi (कटपयादि) number cipher, dependency-free, exact (BigInt).
+ * प्रमाण: पाठ (the Kaṭapayādi rule as the editions state it; Āryabhaṭa's Gītikā words) · गणित
  *
  * Rules (the rule verse commonly attributed to the Sadratnamālā [unverified: no printed witness in this repository; the
  *   Pāṇini edition gives only the opening words]: नञावचश्च शून्यानि संख्याः कटपयादयः । मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः ॥):

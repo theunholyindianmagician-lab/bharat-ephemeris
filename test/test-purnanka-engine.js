@@ -112,46 +112,8 @@ runTest('883-Year Great Inequality Harmonic Boundedness Across 5000 Years', () =
 });
 
 // ── Test 5: Gravitational Forces: Mars vs 70kg Companion at 0.5m ─────────────
-runTest('Newtonian Astro-Physical Gravity on Human Body', () => {
-  const profile = engine.humanGravitationalProfile(70);
-  assert.strictEqual(profile.marsLessThanHumanCompanion, true);
-
-  // Mars acceleration at closest approach ~ 1.38e-8 m/s²
-  assert(profile.marsAccelerationMs2 > 1.3e-8 && profile.marsAccelerationMs2 < 1.45e-8);
-  // Human companion at 0.5m ~ 1.87e-8 m/s²
-  assert(profile.companionAccelerationMs2 > 1.8e-8 && profile.companionAccelerationMs2 < 1.95e-8);
-
-  // Rāhu & Ketu mass must be strictly 0
-  assert.strictEqual(profile.profile.rahu.massKg, 0);
-  assert.strictEqual(profile.profile.rahu.accelerationMs2, 0);
-  assert.strictEqual(profile.profile.ketu.massKg, 0);
-  assert.strictEqual(profile.profile.ketu.accelerationMs2, 0);
-
-  // Ocean tides: Moon tidal differential must be ~2.18x Sun
-  const tides = engine.oceanTidesComparison();
-  assert(tides.moonToSunTidalRatio > 2.1 && tides.moonToSunTidalRatio < 2.3);
-
-  // Solar fusion mass-loss = 4.26 Mt/s
-  const fusion = engine.solarMassLossRate();
-  assert(fusion.massLossRateMegatonsPerSec > 4.2 && fusion.massLossRateMegatonsPerSec < 4.3);
-});
-
-// ── Test 6: Navagraha Temple Maṇḍala & Kepler 3rd Law Log-Log Linearity ──────
-runTest('Temple Vāstu Geometry & Kepler 3rd Law Slope = 1.5', () => {
-  const kepler = engine.verifyKeplersThirdLaw();
-  assert.strictEqual(kepler.logLogSlope, 1.5);
-  for (const row of kepler.table) {
-    // T² / a³ must equal 1.0 within 1.5%
-    assert(Math.abs(row.ratioT2toA3 - 1.0) < 0.015, `Kepler ratio failed for ${row.planet}`);
-  }
-
-  // Sūrya-Siddhānta Moon period error must be <= 0.0001%
-  const accuracy = engine.compareSuryaSiddhantaWithModern();
-  const moonComp = accuracy.comparisons.find(c => c.graha.includes('Chandra'));
-  assert(Math.abs(moonComp.errorPercent) < 0.0001, 'Moon accuracy exceeds 0.0001%');
-});
-
-// ── Test 7: Discrete Spanda Pañcāṅga & Bisection Root-Finder ────────────────
+// Tests 5 and 6 (the gravity on a human body; the temple maṇḍala and Kepler's slope) left the engine on 2026-10-30 with bala-physics.js and
+// navagraha-mandala.js (archived with surya-siddhanta-purnanka-engine).
 runTest('Spanda Pañcāṅga (5 Limbs) & Integer Bisection Root-Finder', () => {
   // Epoch test (Ahargaṇa 0) — the text's own pañcāṅga
   const pan0 = engine.computePurnankaPanchanga(0n, 0n, { tier: 'patha', patha: 'shuddha' });

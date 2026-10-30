@@ -1,4 +1,5 @@
 /* ss-kalpa.js — कल्प एवं ब्रह्माण्डीय काल-मान: The Sūrya-Siddhānta's complete cosmic hierarchy from the micro-second
+ * प्रमाण: पाठ SS ch. 1 (the kalpa, the yugas, the creation, the bhagaṇas) · गणित
  * (Spanda, Guṟvakṣara, Prāṇa) to Caturyuga, Manvantara, Kalpa, and the 100-year lifespan of Brahmā, computed in
  * pure pūrṇāṅka (BigInt integer and exact rational) arithmetic.
  *

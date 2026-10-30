@@ -1,4 +1,5 @@
 /* kala-mana.js — काल-मान: the Sūrya-Siddhānta's time-measures as exact rationals, set beside the owner's own derived
+ * प्रमाण: पाठ SS 14 (the nine measures of time) · गणित (exact rationals)
    series, plus the calendar pieces the panchang was missing (2026-10-14):
      1. pūrṇimānta month naming beside the amānta month (pure rule, no extra tier call);
      2. the adhika month's traditional names (पुरुषोत्तम / मल मास) and the kṣaya month label;

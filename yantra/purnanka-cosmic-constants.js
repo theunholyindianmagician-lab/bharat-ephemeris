@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: गणित (π and √3 as exact rationals for the lattice arithmetic — Mādhava's series) · दर्शन for every other constant here (never a proof; not served)
  * purnanka-cosmic-constants.js — The Sacred Trinity of Cosmic Constants & 108x Deep Audit Matrix
  *
  * Sūrya-Siddhānta Pūrṇāṅka Cosmic Engine

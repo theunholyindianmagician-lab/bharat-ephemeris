@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ SS ch. 1–2 (mean motions, the four operations, the epicycles, the latitudes) · गणित (the text's integers on the lattice; asakṛt) · भारतीय-रूप·पुनर्मापित (the patha tier's bound means and re-measured text numbers, patha-bandha.json)
  * purnanka-graha-engine.js — पूर्णाङ्क ग्रह-यन्त्र: the nine grahas by the Sūrya-Siddhānta's own arithmetic
  *
  *   1.29–1.34   mean motions from the mahāyuga bhagaṇas on 1,577,917,828 civil days (1.37)
@@ -32,8 +33,6 @@ const {
   YUGA_CIVIL_DAYS,
   YUGA_SOLAR_YEARS,
 } = require('./spanda-lattice.js');
-const fs = require('fs');
-const path = require('path');
 
 // ── 1. Fundamental Revolutions per Mahāyuga (SS 1.29–34) ────────────────────
 const BHAGANAS = Object.freeze({
@@ -1007,7 +1006,7 @@ let PATHA_BANDHA = null;
 const decimalQ = (s) => { const [i, f = ''] = String(s).split('.'); const neg = i.startsWith('-'); const n = BigInt((neg ? i.slice(1) : i) + f) * (neg ? -1n : 1n); return Q(n, 10n ** BigInt(f.length)); };
 function pathaBandha() {
   if (PATHA_BANDHA) return PATHA_BANDHA;
-  const b = JSON.parse(fs.readFileSync(path.join(__dirname, 'patha-bandha.json'), 'utf8')), g = b.grahas;
+  const b = require('./_records.js').load('patha-bandha.json'), g = b.grahas;
   const line = (l) => ({ count: BigInt(l.count), dhruva: BigInt(l.dhruva) });
   const nb = { epoch: BigInt(b.epoch.civilAhargana), N: BigInt(b.N), days: BigInt(b.days), mean: {}, epicycles: {}, latArcmin: {}, record: b };
   nb.mean.sun = line(g.surya.mean); nb.mean.sun_apogee = line(g.surya.ucca);

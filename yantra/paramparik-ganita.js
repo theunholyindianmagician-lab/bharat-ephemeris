@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ (the traditional arithmetic: ahargaṇa, deśāntara, the text's own coordinates) · गणित
  * paramparik-ganita.js — विशुद्ध पारम्परिक सिद्धान्त गणित (Traditional Siddhāntic Astronomy)
  *
  * बिना किसी विदेशी लैटीट्यूड, लॉन्गीट्यूड (ग्रीनविच) या जूलियन डे के —

@@ -1,4 +1,5 @@
 /* dasha.js — विंशोत्तरी दशा to five levels (mahā, antar, pratyantar, sūkṣma, prāṇa), exact, as Parāśara computes it.
+ * प्रमाण: पाठ BPHS ch. 46 (Viṃśottarī as the local edition carries it) · गणित (exact rational periods of the turn)
  *
  * Text (corpus/bphs/canon.json, Bṛhat Parāśara Horā Śāstra):
  *   46.12  from Kṛttikā, three rounds, the lords in order: Sūrya, Candra, Kuja, Rāhu, Guru, Śani, Budha, Ketu, Śukra ("ā caṃ ku rā gu śa bu ke śu");

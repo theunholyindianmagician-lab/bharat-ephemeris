@@ -1,4 +1,5 @@
 /* muhurta.js — मुहूर्त: the day's divisions and the windows the texts tell us to avoid, each with its source.
+ * प्रमाण: पाठ (the muhūrtas, the varjya, the pātas, the tārā as the texts give them) · गणित
  *
  * Sourced in the local texts:
  *   SS 11.1-11.2, 11.6-11.12  the two pātas: when the Sun's and Moon's declinations are equal with their (sāyana) longitudes

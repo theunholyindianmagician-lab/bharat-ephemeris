@@ -1,4 +1,5 @@
 /* sphuta.js — स्फुट, the true Sun and Moon of the Sūrya-Siddhānta, on its own wheel and with its own sine table.
+ * प्रमाण: पाठ SS ch. 1–2 (mean places, the sine table 2.17–22, 2.31–32, the manda and the Moon's latitude), 3.9–10 (the libration) · गणित · the default sine is the text's 24 jyās (owner, 2026-10-27); Mādhava's is withSine("madhava")
  *
  * Mean places (madhyama) are exact residues on the SS wheel: revolutions R in a yuga of 1,577,917,828 civil days
  * (SS 1.29-1.37), counted from midnight at Laṅkā at the start of the Kali-yuga, when 452¾ yugas of planetary motion had

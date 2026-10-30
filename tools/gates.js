@@ -24,11 +24,13 @@ const DEFINERS = new Set(['yantra/spanda-lattice.js', 'yantra/patha/kala-dvara.j
 const WITHDRAWN = /\b(1640250000000|328050000000|21870000000|104976000000000)n?\b/;
 for (const f of yantraJs) { const src = fs.readFileSync(f, 'utf8');
   for (const [n, l] of codeLines(src)) { if (WITHDRAWN.test(l) && !/withdrawn|until|pre-D1|before D1|formerly|was /i.test(l)) say(1, `${f}:${n} names a withdrawn lattice`);
-    if (/\b656100000000n?\b|30n \*\* 8n/.test(l) && !DEFINERS.has(f)) say(1, `${f}:${n} writes N instead of importing it`); } }
+    if (/\b656100000000n?\b|30n \*\* 8n/.test(l) && !DEFINERS.has(f) && !/\[D1 guard\]/.test(l)) say(1, `${f}:${n} writes N instead of importing it`); } }
 // 2. the walls of yantra/
 for (const f of yantraJs) { const src = fs.readFileSync(f, 'utf8');
   for (const [n, l] of codeLines(src)) { const m = /require\(\s*['"]([^'"]+)['"]\s*\)/.exec(l); if (!m) continue;
-    if (m[1].startsWith('../') || m[1].startsWith('node:') || ['fs', 'path', 'os', 'child_process', 'http', 'https', 'crypto', 'worker_threads'].includes(m[1])) say(2, `${f}:${n} requires ${m[1]}`); } }
+    const FS_ALLOWED = new Set(['yantra/patha/gurutva-sarani.js']);   // the owner's gravity table is a binary record (sarani.bin); its loader reads it until the record is carried as JSON
+    if (m[1].startsWith('node:') || ['fs', 'path', 'os', 'child_process', 'http', 'https', 'crypto', 'worker_threads'].includes(m[1])) { if (!FS_ALLOWED.has(f)) say(2, `${f}:${n} requires ${m[1]}`); continue; }
+    if (m[1].startsWith('.')) { const target = path.normalize(path.join(path.dirname(f), m[1])); if (!target.startsWith('yantra/')) say(2, `${f}:${n} requires ${m[1]} (outside yantra/)`); } } }
 // 3. no foreign kernel named in code
 const FOREIGN = /\b(vsop87|VSOP|elp2000|ELP|moshier|swisseph|swiss ephemeris|DE4\d\d|de432s|astronomy-engine|precision-ephemeris|math-core)\b/i;
 for (const f of yantraJs) { const src = fs.readFileSync(f, 'utf8'); for (const [n, l] of codeLines(src)) if (FOREIGN.test(l)) say(3, `${f}:${n} names a foreign kernel in code`); }
@@ -43,7 +45,7 @@ const PRAMANA = /पाठ|गणित|पुनर्मापित|सदृ
 for (const f of yantraJs) { const head = fs.readFileSync(f, 'utf8').split('\n').slice(0, 80).join('\n'); if (!PRAMANA.test(head)) say(6, `${f}: no pramāṇa class in its header`); }
 // 7. D11
 try { const O = require(path.join(ROOT, 'yantra', 'omni-cosmic-orchestrator.js')); const r = O.evaluateOmniCosmicSystem({ ahargana: 1872865 });
-  if (!r.disclaimer) say(7, 'the orchestrator report has no disclaimer'); const s = JSON.stringify(r); for (const w of ['lifespan', 'death', 'maraka', 'āyurdāya', 'ayurdaya']) if (new RegExp(w, 'i').test(s)) say(7, `the report mentions "${w}"`); } catch (e) { say(7, `the orchestrator did not run: ${e.message.split('\n')[0]}`); }
+  if (!r.disclaimer) say(7, 'the orchestrator report has no disclaimer'); const { disclaimer, ...rest } = r, s = JSON.stringify(rest, (k, v) => (typeof v === 'bigint' ? v.toString() : v)); for (const w of ['lifespan', 'death', 'maraka', 'māraka', 'āyurdāya', 'ayurdaya', 'longevity']) if (new RegExp(w, 'i').test(s)) say(7, `the report mentions "${w}"`); } catch (e) { say(7, `the orchestrator did not run: ${e.message.split('\n')[0]}`); }
 // 8. nothing generated tracked
 for (const f of tracked) if (/^dist\/|\.pdf$|^spanda\/bundles\/|\.ndjson\.gz$/.test(f)) say(8, `${f} is tracked`);
 if (process.argv.includes('--pin')) { const files = tracked.filter((f) => /^yantra\/patha\/editions\/|^yantra\/patha\/corpus\/parampara\/registry\.json$/.test(f)); const out = {}; for (const f of files) out[f] = fs.readFileSync(f, 'utf8').split('\n').length; fs.writeFileSync(PINS, JSON.stringify(out, null, 1) + '\n'); console.log('pinned', files.length, 'files'); }

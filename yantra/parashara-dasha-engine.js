@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ BPHS (Viṃśottarī, Aṣṭottarī, Yoginī daśās; the special lagnas and upagrahas) · गणित (exact periods on the lattice) · D11: no āyurdāya is served
  * parashara-dasha-engine.js — Parāśara Viṃśottarī Micro-Daśās, Special Lagnas & Aṣṭakavarga
  *
  * Implements:

@@ -1,0 +1,11 @@
+# nothing generated is tracked (gate 8): builds, bundles, PDFs, calendar shards, node_modules
+node_modules/
+dist/
+spanda/bundles/
+*.pdf
+*.ndjson.gz
+.DS_Store
+# generated inputs of the tantra (re-made by their scripts from the external roots in tantra/_roots.js)
+tantra/gurutva-bija/sandarbha-*.json
+tantra/bija-mapana/sandarbha-*.json
+tantra/bija-tantra/*.bin

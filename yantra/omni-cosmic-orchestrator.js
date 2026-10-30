@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: गणित (composition only: one instant → every served quantity from the modules named below) · D11: the report carries the disclaimer
  * omni-cosmic-orchestrator.js — the one report
  *
  * From an ahargaṇa (civil days since the Kali start, SS 1.45–1.53) and an iṣṭakāla (ghaṭīs since sunrise) at a place
@@ -9,7 +10,8 @@
  *   • the 16 BPHS vargas (and the later extensions, labelled as such), vaiśeṣikāṃśa; Viṃśottarī / Aṣṭottarī / Yoginī on the
  *     SS saura year; Parāśara special lagnas (iṣṭakāla in ghaṭīs) and upagrahas; ṣaḍbala by BPHS 27; aṣṭakavarga, ārūḍha,
  *     chara-kārakas; gocāra; eclipses, pāta, heliacal limits, yogatārās by the SS;
- *   • the owner's own research blocks (bhṛgu paddhati, n-body resonances, Śrī-yantra, cosmic constants, brahmāṇḍa geometry)
+ *   • the Bhṛgu paddhati; nothing speculative — the owner's research blocks (n-body resonances, Śrī-yantra, 108× constants, brahmāṇḍa
+ *     geometry, superluminal expansion) left this engine on 2026-10-30 (archived with surya-siddhanta-purnanka-engine)
  *     are served under their own keys and never feed a śāstra number.
  */
 
@@ -37,11 +39,6 @@ const {
   computeBhriguBindu,
   verifyBhriguPranaZodiacIdentity,
 } = require('./bhrigu-chakra-samhita');
-const {
-  simulateJupiterSaturnIntegerResonance,
-  simulateSunEarthMoonThreeBodyTides,
-  simulateVenusEarthPentagramResonance,
-} = require('./purnanka-nbody-engine');
 const { evaluateFullGochara } = require('./purnanka-gochar-transits');
 const {
   computeSiddhanticLagnaAndMC,
@@ -49,11 +46,6 @@ const {
   evaluateBhavaChalita,
   computeTriGunaEquilibriumMatrix,
 } = require('./purnanka-bhava-guna-engine');
-const { evaluateSriYantraCosmicState } = require('./purnanka-sriyantra-resonances');
-const {
-  evaluateCosmicConstantsTrinity,
-  audit108CosmicDimensions,
-} = require('./purnanka-cosmic-constants');
 const {
   computeAyanamsha,
   sayanaToNirayana,
@@ -72,25 +64,15 @@ const {
   computeJaiminiCharaKarakas,
   computeShadbala,
 } = require('./purnanka-parashara-advanced');
-const {
-  PLANETARY_EGG_PARAMETERS,
-  NESTED_COSMIC_EGG_HIERARCHY,
-  SUBSTRATE_RING_CONSTANTS,
-  calculatePlanetaryEggOrbit,
-  locateNestedCosmicEggShell,
-  evaluateCosmicEggAudit,
-} = require('./purnanka-brahmanda-egg-geometry');
-const {
-  evaluateBrahmandaExpansionAudit,
-  calculateKalpaScaleFactor,
-} = require('./purnanka-brahmanda-expansion');
 
+
+/** D11 (owner, 2026-10-29): every served report says what it is. No āyurdāya, māraka or death statement is made or implied by this engine. */
+const DISCLAIMER = Object.freeze({ hi: 'यह गणना है, भविष्यवाणी नहीं। ग्रहों के स्थान सूर्यसिद्धान्त के गणित से हैं; आयु, मारक या मृत्यु का कोई कथन इस यन्त्र का नहीं है।', en: 'This is computation, not prediction. The places are the Sūrya-Siddhānta\'s arithmetic; no statement of lifespan, māraka or death is made here.', decision: 'D11, 2026-10-29' });
 
 /** tier 'bija' (default): the text carried to the sky by the measured bīja (bija-patra.json); 'patha': the text alone. */
 function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
   // the text tier: its formulas on its re-measured, bound numbers (patha-bandha.json); opts.patha 'shuddha': the text's own numbers
   const all = tier === 'patha' ? computeAllSpashtaGrahasPatha(aharganaQ, { patha: opts.patha }) : computeAllSpashtaGrahasBija(aharganaQ);
-  const ownerEggOrbits = {};
 
   function norm(d) {
     let x = d % 360;
@@ -109,11 +91,6 @@ function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
     const aditiIndex = Number(spandas / (N_SPANDAS / 324n));   // N / 324
     const ditiIndex = Number(spandas / (N_SPANDAS / 648n));     // N / 648
 
-    // The owner's egg-orbit geometry (PROVENANCE §3) is computed apart from the served graha — see report.brahmandaEggGeometry.
-    const mandoccaArcmin = g.mandocca ? g.mandocca.toNumber() : 0;
-    let trueAnomalyDeg = (g.spashtaDeg - (mandoccaArcmin / 60)) % 360;
-    if (trueAnomalyDeg < 0) trueAnomalyDeg += 360;
-    if (sanskritKey && PLANETARY_EGG_PARAMETERS[sanskritKey]) ownerEggOrbits[sanskritKey] = calculatePlanetaryEggOrbit(sanskritKey, trueAnomalyDeg);
 
     return {
       spashta: arcminQ,
@@ -166,7 +143,6 @@ function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {
       Ketu: formatGraha(all.ketu, null),
     },
     grahaYuddha: all.grahaYuddha || [],
-    ownerEggOrbits,
   };
 }
 
@@ -185,7 +161,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 1. Compute True Celestial Longitudes via Sūrya-Siddhānta Integer Epicycles
   const aharganaQ = Q(BigInt(ahargana), 1n).add(daysOfTurnSpandas(subDaySpanda));
   const tier = params.tier === 'patha' ? 'patha' : 'bija';
-  const { planets, grahaYuddha, ownerEggOrbits } = computeTrueGrahas(aharganaQ, tier, { patha: params.patha });
+  const { planets, grahaYuddha } = computeTrueGrahas(aharganaQ, tier, { patha: params.patha });
 
   // SS 3.9–3.12 ayanāṃśa of this very ahargaṇa (Kali years = days × 4,320,000 ÷ 1,577,917,828; year CE = Kali − 3101)
   const kaliYears = aharganaQ.mul(Q(YUGA_SOLAR_YEARS, 1n)).div(Q(YUGA_CIVIL_DAYS, 1n)).toNumber();
@@ -285,13 +261,6 @@ function evaluateOmniCosmicSystem(params = {}) {
 
   const gochara = evaluateFullGochara(natal, currentTransits);
 
-  // 7. Pure Integer N-Body Resonances & Celestial Harmonics
-  const nbody = {
-    jupiterSaturnResonance: simulateJupiterSaturnIntegerResonance(),
-    lunarPerturbations: simulateSunEarthMoonThreeBodyTides(),
-    venusEarthPentagram: simulateVenusEarthPentagramResonance(),
-  };
-
   // 8. The 12 bhāvas (lagna and madhya-lagna computed above; Śrīpati cusps, sandhis, bhāva chalita)
   const bhavaSphuta = computeSripatiBhavaSphuta(lagnaAndMC.lagnaDeg, lagnaAndMC.madhyaLagnaDeg);
   const bhavaChalita = evaluateBhavaChalita(planets, bhavaSphuta);
@@ -299,22 +268,6 @@ function evaluateOmniCosmicSystem(params = {}) {
   // 9. The 3 Guṇas (Sattva, Rajas, Tamas) Composite Equilibrium Matrix
   const triGunaEquilibrium = computeTriGunaEquilibriumMatrix(planets, bhavaChalita);
 
-  // 10. Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
-  const sriYantraResonanceGeometry = evaluateSriYantraCosmicState({
-    Sun: planets.Sun.trueLongitudeDeg,
-    Moon: planets.Moon.trueLongitudeDeg,
-    Mars: planets.Mars.trueLongitudeDeg,
-    Mercury: planets.Mercury.trueLongitudeDeg,
-    Jupiter: planets.Jupiter.trueLongitudeDeg,
-    Venus: planets.Venus.trueLongitudeDeg,
-    Saturn: planets.Saturn.trueLongitudeDeg,
-    Rahu: planets.Rahu.trueLongitudeDeg,
-    Ketu: planets.Ketu.trueLongitudeDeg,
-  });
-
-  // 11. The Sacred Trinity of Cosmic Constants (π, φ, √3, e, √2, 137) & 108x Audit Matrix
-  const cosmicConstantsTrinity = evaluateCosmicConstantsTrinity();
-  const audit108Report = audit108CosmicDimensions();
 
   // 12. Advanced Sūrya-Siddhānta Cosmological & Eclipse Mechanics
   const sunNirayana = planets.Sun.trueLongitudeDeg;
@@ -434,19 +387,9 @@ function evaluateOmniCosmicSystem(params = {}) {
     },
     triGunaEquilibrium,
     gochara,
-    nbodyResonances: nbody,
-    sriYantraResonanceGeometry,
-    cosmicConstantsTrinity,
-    audit108Report,
     advancedSiddhanta,
     advancedParashara,
-    brahmandaSpaceExpansion: evaluateBrahmandaExpansionAudit(),
-    brahmandaEggGeometry: { ...evaluateCosmicEggAudit(), planetaryEggOrbits: ownerEggOrbits },
-    substrateRing: {
-      constants: SUBSTRATE_RING_CONSTANTS,
-      rahuKetuAntipodalResidueSum: (planets.Rahu.digitalRoot + planets.Ketu.digitalRoot) % 9,
-      isNilpotentInvariant: (planets.Rahu.digitalRoot + planets.Ketu.digitalRoot) % 9 === 0,
-    },
+    disclaimer: DISCLAIMER,
   };
 }
 

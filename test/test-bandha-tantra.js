@@ -102,12 +102,12 @@ chk('13.arc', ar.equation.gt(ar.bhujaphala) && ar.bhujaphala.gt(Q(225n)), `2.39:
         require('../yantra/patha/ss-kalpa.js').K.SPANDAS_PER_DAY, require('../yantra/patha/spanda-ganita.js').SPT, T.N_DAY].every((n) => n === 30n ** 8n),
     'N = 30⁸ a turn in every module that defines it (old-literal guard, V7); paramāṇu 200, muhūrta 30⁷, prāṇa 30,375,000, 1″ 506,250; nākṣatra second 7,593,750, civil second 3,003,779,626,593,750/394,479,457; civil day N·R/S; tatpara 16,875/2, ms 30,375/4, µs 243/32 (exact)');
   // the bandha-patra loader refuses a record made on another lattice (D1b: it must be re-derived, never served across lattices)
-  const fs = require('fs'), path = require('path'), file = path.join(__dirname, 'bandha-patra.json'), read = fs.readFileSync, key = require.resolve('./purnanka-bandha-tantra.js'), keep = require.cache[key];
+  const records = require('../yantra/_records.js'), key = require.resolve('../yantra/purnanka-bandha-tantra.js'), keep = require.cache[key];
   let refused = null;
   try {
-    fs.readFileSync = function (f, ...a) { if (path.resolve(String(f)) === file) { const r = JSON.parse(read.call(fs, f, 'utf8')); r.lattice.spandasPerTurn = '1640250000000'; return JSON.stringify(r); } return read.call(fs, f, ...a); };
+    records.override('bandha-patra.json', () => { const r = JSON.parse(JSON.stringify(require('../yantra/bandha-patra.json'))); r.lattice.spandasPerTurn = '1640250000000'; return r; });
     delete require.cache[key]; try { require('../yantra/purnanka-bandha-tantra.js').patra(); refused = false; } catch (e) { refused = /lattice of 1640250000000/.test(e.message); }
-  } finally { fs.readFileSync = read; require.cache[key] = keep; }
+  } finally { records.override('bandha-patra.json', null); require.cache[key] = keep; }
   chk('D1.patra-guard', refused === true && T.patra().lattice.spandasPerTurn === String(N_SPANDAS), 'bandha-patra.json on the old lattice (2⁷·3⁸·5⁹) is refused; the record served is on 30⁸'); }
 
 const pass = v.pass + tier.filter(Boolean).length, total = v.total + tier.length;

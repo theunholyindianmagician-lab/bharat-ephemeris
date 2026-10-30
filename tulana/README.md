@@ -1,0 +1,3 @@
+# tulana · comparison only
+
+Nothing here is imported by `yantra/` (gate 2). `nasa-frame.js` moves NASA-JPL DE432s into the owner's frame (Citrā-pakṣa: IAE 1956 + IAU 2006 p_A, at TT on both sides) and the three `compare-*-nasa.js` set the bīja, patha and Rāhu–Ketu tiers beside it; results are reported in arcseconds against DE432s. The frame's precession and nutation still come from the archived `bharat-ephemeris-offline` checkout (`BEO_ARCHIVE`, its math-core and siddhanta-drik) until that small frame module is carried here. `purnanka-drik-tier.js` is the fitted referee tier (saṃskāra, NOT śāstra) kept for comparison; `swiss-grid.py` reads a Swiss Ephemeris grid for the same purpose. Swiss/Moshier is not DE440.

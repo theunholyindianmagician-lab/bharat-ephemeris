@@ -1,4 +1,5 @@
 /* ss-udaya.js — उदय: the Sūrya-Siddhānta's rising-times, lagna, the time between two points, kālāṃśa, and the Moon's first
+ * प्रमाण: पाठ SS ch. 3 (the risings: cara, lagna, the ascensional differences) · गणित
  * evening (candra-darśana), by the text's own arithmetic — the sine table and the greatest declination 1397 — not by
  * spherical trigonometry.
  *

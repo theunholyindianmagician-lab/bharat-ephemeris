@@ -10,7 +10,7 @@ const { test } = require('node:test');
 const NB = require('./dop853-nbody.js');
 const GP = require('./gurutva-purna.js');
 const GPC = require('./gurutva-purna-candra.js');
-const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'gurutva', 'purna.json'), 'utf8'));
+const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'yantra', 'patha', 'corpus', 'gurutva', 'purna.json'), 'utf8'));
 const AS = 180 / Math.PI * 3600, CY = 36525;
 
 test('block 8: T = −ṅa/3 from Gauss (da/dt = 2T/n, n ∝ a^−3/2) gives back ṅ and a recession of 3.82 cm a year', () => {

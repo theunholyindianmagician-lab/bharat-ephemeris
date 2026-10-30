@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ (Śrīpati's bhāva cusps and sandhis; the bhāva chalita; the three guṇas as the texts assign them) · गणित · D11: the māraka classification is not served
  * purnanka-bhava-guna-engine.js — चतुःस्तम्भ (Catuḥ-stambha): the four pillars
  * ========================================================
  * Unifies the Four Fundamental Pillars of Vedic Cosmogony:
@@ -182,7 +183,7 @@ const BHAVA_CLASSIFICATION = Object.freeze([
   {
     bhava: 2, name: 'Dhana (धन / कोष)', sanskrit: 'धन भाव',
     signification: 'Wealth, Speech, Family, Food, Fixed Assets, Right Eye',
-    karaka: ['Guru', 'Budha'], purusartha: 'Artha', guna: 'Rajas', nature: 'Panaphara / Maraka'
+    karaka: ['Guru', 'Budha'], purusartha: 'Artha', guna: 'Rajas', nature: 'Panaphara'   /* D11: the māraka classification of the text is not served */
   },
   {
     bhava: 3, name: 'Bhrātṛ (भ्रातृ / सहज)', sanskrit: 'सहज भाव',
@@ -207,11 +208,11 @@ const BHAVA_CLASSIFICATION = Object.freeze([
   {
     bhava: 7, name: 'Jāyā (जाया / कलत्र)', sanskrit: 'कलत्र भाव',
     signification: 'Spouse, Partnerships, Business, Public Relations, Foreign Travels',
-    karaka: ['Śukra'], purusartha: 'Kama', guna: 'Rajas', nature: 'Kendra / Maraka'
+    karaka: ['Śukra'], purusartha: 'Kama', guna: 'Rajas', nature: 'Kendra'   /* D11 */
   },
   {
     bhava: 8, name: 'Āyu (आयु / रन्ध्र)', sanskrit: 'आयु भाव',
-    signification: 'Longevity, Sudden Events, Occult, Legacies, Transformation',
+    signification: 'Sudden events, the occult, legacies, transformation (BPHS; the text\'s āyuḥ-sthāna is not served as such — D11)',
     karaka: ['Śani'], purusartha: 'Moksha', guna: 'Tamas', nature: 'Panaphara / Dusthana'
   },
   {

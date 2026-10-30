@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: गणित (exact integers and rationals on the lattice) · स्वामी-परम्परा D1/D1a/D1c: N = 30⁸ per nākṣatra turn, the pure turn clock · पाठ SS 1.11–12, 1.34, 1.37 (the units of the turn; R and S)
  * spanda-lattice.js — The Fundamental Integer & Rational Arithmetic Lattice
  *
  * In Surya-Siddhanta, space and time are not continuous floating-point approximations;

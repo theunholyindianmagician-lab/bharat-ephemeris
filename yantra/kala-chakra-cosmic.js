@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ SS 1.11–23 (the time ladder: prāṇa to kalpa, the yugas and manvantaras) · गणित (whole counts on the lattice)
  * kala-chakra-cosmic.js — Micro-Time to Macro-Time Cosmic Chronometry
  *
  * Implements the complete chronological architecture of Surya-Siddhanta Chapter 1:

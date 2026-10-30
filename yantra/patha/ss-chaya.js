@@ -1,4 +1,5 @@
 /* ss-chaya.js — छाया: the Sūrya-Siddhānta's shadow chain (chapter 3, tripraśna — direction, place and time) by the text's
+ * प्रमाण: पाठ SS ch. 3 (the shadow, the gnomon, the cara) · गणित
  * own arithmetic — the 24 sines on R = 3438 with linear interpolation (2.17-2.22), the versed sines that are those sines
  * read backwards (2.23-2.27), the greatest declination's sine 1397 (2.28) — and the vedha record that reduces the owner's
  * own shadows. No spherical trigonometry: every arc comes from the table, every root is the text's mūla or pada.

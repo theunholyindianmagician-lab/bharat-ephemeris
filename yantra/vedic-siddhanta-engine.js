@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ SS ch. 3 (tripraśna: śaṅku, palabhā, cara, dinamāna) with Āryabhaṭīya and Siddhānta-śiromaṇi where named · गणित
  * vedic-siddhanta-engine.js — परिपूर्ण वैदिक सिद्धान्त ज्योतिष यन्त्रम्
  *
  * Full-scale, indigenous Indian Astronomical Engine operating strictly according to

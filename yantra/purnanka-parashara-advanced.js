@@ -1,5 +1,6 @@
 'use strict';
 /**
+ * प्रमाण: पाठ BPHS (aṣṭakavarga, ārūḍha) and Jaimini (cara-kārakas) · गणित · D11: served as computation, never as prediction
  * purnanka-parashara-advanced.js — Advanced Parāśara & Jaimini Astrological Engine
  *
  * Implements the remaining foundational pillars of classical Vedic Astrology (BPHS):

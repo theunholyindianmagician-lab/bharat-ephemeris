@@ -221,17 +221,7 @@ runTest('Master Omni-Engine Orchestrator (End-to-End System Integration)', () =>
   const sumGunaPct = result.triGunaEquilibrium.percentages.sattva + result.triGunaEquilibrium.percentages.rajas + result.triGunaEquilibrium.percentages.tamas;
   assert(Math.abs(sumGunaPct - 100) < 0.1, 'Guṇa percentages sum to 100%');
 
-  // Verify N-body
-  assert(result.nbodyResonances.jupiterSaturnResonance.emergentResonanceCycleYears > 800, 'Jupiter-Saturn resonance validated');
-  assert(result.nbodyResonances.lunarPerturbations.emergentEvectionArcmin > 70, 'Evection validated');
-  assert(result.nbodyResonances.venusEarthPentagram.angleBetweenPetalsDeg === 72, 'Venus 72° symmetry validated');
-
-  // Verify Śrī Yantra Navagraha Resonance Geometry (4 Shiva, 5 Shakti, 108 Marmas, 36 Resonances)
-  assert(result.sriYantraResonanceGeometry, 'Śrī Yantra resonance geometry evaluated');
-  assert(result.sriYantraResonanceGeometry.summary.totalPolarizedNodes === 108, '108 Marma nodes in Śrī Yantra');
-  assert(result.sriYantraResonanceGeometry.summary.pairwiseChordsCount === 36, '36 Pairwise resonance chords');
-  assert(result.sriYantraResonanceGeometry.equilibrium.dominantPolarity, 'Shiva/Shakti dominant polarity evaluated');
-  assert(result.sriYantraResonanceGeometry.all36Resonances.length === 36, 'All 36 resonances present');
+  // the n-body resonances and the Śrī-yantra geometry left the engine on 2026-10-30 (archived with surya-siddhanta-purnanka-engine)
 });
 
 // ── Test 6: Planetary Kinematics, Retrograde, Latitudes, Combustion & Graha Yuddha ──
@@ -321,28 +311,11 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
     assert(p.pisanoSector >= 0 && p.pisanoSector < 24, `${name} pisanoSector in [0, 23]`);
   }
 
-  // 2. Substrate Ring Rāhu-Ketu antipodal: Ketu = Rāhu + N/2, and N/2 = 328,050,000,000 ≡ 0 (mod 9), so the two share one residue
-  // and their sum is 2 × Rāhu's (≡ 0 only when Rāhu's is — the residue at an instant depends on the lattice's rounding)
+  // 2. Rāhu–Ketu on the lattice: Ketu = Rāhu + N/2 exactly (the substrate ring, the egg geometry and the expansion audit left the engine on 2026-10-30)
   assert.strictEqual(((planets.Ketu.spandas - planets.Rahu.spandas) % N_SPANDAS + N_SPANDAS) % N_SPANDAS, N_SPANDAS / 2n, 'Ketu − Rāhu = N/2 exactly');
   assert.strictEqual((N_SPANDAS / 2n) % 9n, 0n, 'N/2 ≡ 0 mod 9');
   assert.strictEqual(planets.Ketu.digitalRoot, planets.Rahu.digitalRoot, 'Rāhu and Ketu share their ℤ/9 residue');
-  assert.strictEqual(result.substrateRing.rahuKetuAntipodalResidueSum, (2 * planets.Rahu.digitalRoot) % 9, 'their sum is twice Rāhu\'s, mod 9');
-
-  // 3. The owner's egg-orbit geometry lives under its own key (PROVENANCE §3), never inside the served graha
-  const eggs = result.brahmandaEggGeometry.planetaryEggOrbits;
-  assert(planets.Sun.eggOrbit === undefined, 'no egg orbit inside the served graha');
-  assert(eggs.surya && eggs.surya.radiusTrueEggYojanas > 0, 'Sun egg orbit computed under brahmandaEggGeometry');
-  for (const k of ['candra', 'mangala', 'guru', 'shani']) assert(eggs[k], `${k} egg orbit computed`);
-
-  // 4. Brahmāṇḍa Space Expansion Audit integrated
-  assert(result.brahmandaSpaceExpansion, 'Brahmāṇḍa space expansion must be present');
-  assert.strictEqual(result.brahmandaSpaceExpansion.module, 'purnanka-brahmanda-expansion');
-  assert(result.brahmandaSpaceExpansion.superluminalVerification, 'Superluminal verification present');
-
-  // 5. Cosmic Egg Geometry Audit integrated
-  assert(result.brahmandaEggGeometry, 'Cosmic egg geometry audit must be present');
-  assert.strictEqual(result.brahmandaEggGeometry.module, 'purnanka-brahmanda-egg-geometry');
-  assert.strictEqual(result.brahmandaEggGeometry.nestedHierarchyLevelsCount, 19, '18-level hierarchy + level 0 (19 levels)');
+  assert(planets.Sun.eggOrbit === undefined && result.brahmandaEggGeometry === undefined && result.nbodyResonances === undefined, 'nothing speculative is served');
 });
 
 console.log('\n================================================================');

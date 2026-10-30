@@ -137,7 +137,7 @@ runTest('Bhṛgu Chakra Paddhati (BCP) & Bhṛgu Bindu Midpoint', () => {
 
 // ── Test 5: Pure Integer Symplectic N-Body Gravitational Resonances ─────────
 runTest('Integer N-Body 5:2 Jupiter-Saturn Resonance & Tidal Perturbation', () => {
-  const nbody = engine.evaluateIntegerNBodySystem();
+  const nbody = require('../gurutva/purnanka-nbody-engine').evaluateIntegerNBodySystem();   // the owner's integer n-body engine lives in gurutva/ since 2026-10-30 (not served by yantra/)
 
   // Jupiter-Saturn 5:2 resonance cycle must equal ~882.8 years
   const js = nbody.jupiterSaturnResonance;
