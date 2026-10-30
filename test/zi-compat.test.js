@@ -46,11 +46,11 @@ test('clock (D1c): ms → T → ms within 0.1 ms; the civil Kali day and the Kal
   assert.ok(Math.abs(ZI.daysOfT(ZI.tOfDays(123456.789)) - 123456.789) < 1e-9);
 });
 
-test('places: ZI.grahaAt and AM.at are the engine\'s served bīja tier (web door) to 1e-7°; Ketu = Rāhu + 180°; rates and the text steps are present', () => {
+test('places: ZI.grahaAt and AM.at are the engine\'s sky in the text\'s frame (web door + (A_engine − A_SS)) to 1e-7°; the nodes on the crossing tracks; rates and the text steps are present', () => {
   for (const { ms } of [ROHTAK, UJJAIN]) {
-    const T = ZI.fromMs(ms), g = ZI.grahaGati(T), e = W.grahas(jdOf(ms)), a = AM.at(ms);
+    const T = ZI.fromMs(ms), g = ZI.grahaGati(T), e = W.grahas(jdOf(ms)), a = AM.at(ms), shift = W.ayanamsha(jdOf(ms)) - W.ayanamshaText(jdOf(ms));
     for (const [z, k] of Object.entries(BODY)) {
-      assert.ok(Math.abs(deg(g[z].sp) - e[k].lon) < 1e-7, `${z} ${deg(g[z].sp)} vs ${e[k].lon}`);
+      assert.ok(Math.abs(((deg(g[z].sp) - e[k].lon - shift) % 360 + 540) % 360 - 180) < 1e-7, `${z} ${deg(g[z].sp)} vs ${e[k].lon} + ${shift}`);
       assert.equal(g[z].sp, a.sp[z], `AM.at ${z}`);
       assert.ok(Math.abs(deg(g[z].gati) - e[k].speed) < 1e-7, `${z} gati`);
       assert.equal(g[z].vakri, e[k].retrograde);
@@ -62,11 +62,11 @@ test('places: ZI.grahaAt and AM.at are the engine\'s served bīja tier (web door
   }
 });
 
-test('ayanāṃśa: ZI.ayanamsa is the served frame\'s (udaya-bija), ayanamsaText the text\'s libration; both as spanda', () => {
+test('ayanāṃśa: ZI.ayanamsa is the Sūrya-Siddhānta\'s (SS 3.9-3.12, the owner\'s frame); no other frame is on the surface', () => {
   const T = ZI.fromMs(UJJAIN.ms), jd = jdOf(UJJAIN.ms);
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamsha(jd)) < 1e-7); assert.ok(Math.abs(deg(ZI.ayanamsaText(T)) - W.ayanamshaText(jd)) < 1e-7);
-  assert.ok(Math.abs(deg(ZI.ayanamsaText(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 24.234) < 1e-3, 'the served frame in 2026');
+  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamshaText(jd)) < 1e-7);
+  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
+  assert.equal(ZI.ayanamsaServed, undefined); assert.equal(ZI.ayanamsaText, undefined);
 });
 
 test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the bhāvas, the vargas, D11', () => {
@@ -84,13 +84,13 @@ test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the
   assert.equal(p.varsha.kali, 5093n); assert.equal(p.varsha.vikrama, 2049n); assert.equal(p.varsha.shaka, 1914n);
   assert.ok(p.tithi.kr >= 1 && p.tithi.kr <= 30 && typeof p.tithi.nama === 'string' && p.tithi.anta > g.T, 'tithi ends after now');
   assert.ok(p.nakshatra.anta > g.T && p.yoga.anta > g.T && p.karana.anta > g.T);
-  assert.equal(p.masa.amanta, 'पौषः'); assert.equal(p.masa.engine.name, 'Pauṣa'); assert.equal(p.masa.adhika, false);
+  assert.equal(p.masa.amanta, 'पौषः'); assert.equal(p.masa.adhika, false);
   assert.ok(p.masa.amaPrev < g.T && g.T < p.masa.amaNext);
   assert.ok(['उत्तरायणम्', 'दक्षिणायनम्'].includes(p.ayana) && typeof p.rtu === 'string' && p.muhurta.kr >= 1 && p.muhurta.kr <= 30);
   assert.ok(p.kala.rahu[0] < p.kala.rahu[1] && p.kala.abhijit[0] < g.local.noon && g.local.noon < p.kala.abhijit[1]);
   // lagna: the udaya-bīja lagna, one path with the web door
-  const L = W.lagna(jdOf(ROHTAK.ms), ROHTAK.lat, ROHTAK.lon);
-  assert.ok(Math.abs(deg(g.lagna) - L.lagna) < 1e-7 && Math.abs(deg(g.mc) - L.madhyaLagna) < 1e-7 && Math.abs(deg(g.ramc) - L.ramc) < 1e-7);
+  const L = W.lagna(jdOf(ROHTAK.ms), ROHTAK.lat, ROHTAK.lon), A = W.ayanamshaText(jdOf(ROHTAK.ms)), m360 = (x) => ((x % 360) + 360) % 360;
+  assert.ok(Math.abs(deg(g.lagna) - m360(L.sayanaLagna - A)) < 1e-7 && Math.abs(deg(g.mc) - m360(L.madhyaLagna + L.ayanamsha - A)) < 1e-7 && Math.abs(deg(g.ramc) - L.ramc) < 1e-7);
   assert.equal(g.bhava.madhya[0], g.lagna); assert.equal(g.bhava.madhya[9], g.mc); assert.equal(g.bhava.madhya.length, 12);
   assert.equal(Object.keys(g.vargas.surya).length, 16); assert.equal(g.ashtakavarga.sav.reduce((a, b) => a + b, 0), 337, 'BPHS 66: 337 bindus');
   assert.equal(typeof g.grahana.candra.sambhava, 'boolean');
