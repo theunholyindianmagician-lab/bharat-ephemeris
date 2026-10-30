@@ -67,6 +67,10 @@ test('ayanāṃśa: ZI.ayanamsa is the Sūrya-Siddhānta\'s (SS 3.9-3.12, the ow
   assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamshaText(jd)) < 1e-7);
   assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
   assert.equal(ZI.ayanamsaServed, undefined); assert.equal(ZI.ayanamsaText, undefined);
+  assert.equal(ZI.frame, 'patha'); assert.deepEqual(Object.keys(ZI.FRAMES), ['patha', 'udaya-bija']);
+  ZI.frame = 'udaya-bija';   // the other frame, the owner's too (2026-10-31: keep both): places shift by A_bija − A_patha, the sky does not
+  const g1 = ZI.ganana(UJJAIN); assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamsha(jd)) < 1e-7); assert.ok(Math.abs(deg(g1.graha.surya.sp) - W.grahas(jd).sun.lon) < 1e-7); assert.equal(g1.frame.id, 'udaya-bija');
+  ZI.frame = 'patha'; assert.throws(() => { ZI.frame = 'lahiri'; }, RangeError);
 });
 
 test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the bhāvas, the vargas, D11', () => {

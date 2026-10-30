@@ -141,10 +141,15 @@ const MEAN_GATI = Object.freeze({ surya: 4320000n * N / SAVANA, chandra: 5775333
 let sunMeanHook = null;                                       // ZI's hook (JYE set it to AM's mean Sun): kept as a name; the engine's mean Sun is served
 const sunMean = (T) => { const t = daysOfT(T), g = W.grahasAtDays(t).sun; return inText(t, g.meanLon === undefined ? g.lon : g.meanLon); };
 
-// ── अयनांश · the text's (SS 3.9-3.12): the frame of every place on these pages ────────────────────────────────────────
-const ayanamsa = (T) => fromDeg(UB.textAyanamsha(daysOfT(T)));
-/** the engine's nirayaṇa (its own frame) → nirayaṇa in the text's frame: the same sky, λ_SS = λ_sāyana − A_SS = λ_engine + (A_engine − A_SS) */
-const toText = (t) => UB.ayanamsha(t) - UB.textAyanamsha(t);
+// ── अयनांश · two Sūrya-Siddhānta frames, both the owner's (decision 2026-10-31: keep both) ──────────────────────────────
+//   patha      — SS 3.9-3.12 as written (the libration); Spanda's frame since v0: the default here
+//   udaya-bija — the same libration + the owner's measured bīja (udaya-bija.json; the engine's and the web's default)
+const FRAMES = Object.freeze({ patha: { name: 'सूर्यसिद्धान्त-पाठ', note: 'SS 3.9-3.12 as written', A: (t) => UB.textAyanamsha(t) }, 'udaya-bija': { name: 'उदय-बीज', note: 'SS 3.9-3.12 + the measured bīja', A: (t) => UB.ayanamsha(t) } });
+let FRAME = 'patha';
+const frameA = (t) => FRAMES[FRAME].A(t);
+const ayanamsa = (T) => fromDeg(frameA(daysOfT(T)));
+/** the engine's nirayaṇa (udaya-bīja) → nirayaṇa in the chosen frame: the same sky, λ = λ_sāyana − A = λ_engine + (A_engine − A) */
+const toText = (t) => UB.ayanamsha(t) - frameA(t);
 const inText = (t, lonDeg) => mod(fromDeg(lonDeg + toText(t)));
 
 // ── देश · palabhā, cara, udaya, deśāntara (SS 3.13-3.17, 3.42-3.45, 1.60-1.61) ────────────────────────────────────────
@@ -235,12 +240,13 @@ const prevCross = (T, get, target, rate) => kshana(T - mod(get(T) - target) * N 
 
 // ── गणना · one instant → everything a page shows (ZI's shape) ──────────────────────────────────────────────────────
 const ENGINE = Object.freeze({ name: 'bharat-ephemeris', door: 'spanda/zi-compat.js', lattice: 'N = 30⁸ per nākṣatra turn (D1)', meridian: MERIDIAN, disclaimer: W.DISCLAIMER });
-const MEMO = new Map(), SPANDAS_PER_SECOND = N / 86164n;   // one second of the turn
+const MEMO = new Map(), SPANDAS_PER_SECOND = N / 86164n;
+function setFrame(name) { if (!FRAMES[name]) throw new RangeError(`ZI.frame: ${Object.keys(FRAMES).join(' | ')}`); FRAME = name; MEMO.clear(); return FRAME; }   // one second of the turn
 function ganana(p = {}) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const T = p.T !== undefined ? BigInt(p.T) : fromMs(p.ms !== undefined ? p.ms : Date.now());
   const lat = p.lat ?? 28.8955, lon = p.lon ?? 76.6066;
-  const key = p.natal ? null : `${T / SPANDAS_PER_SECOND}|${lat}|${lon}`;   // the same second at the same place: one gaṇanā (live panels ask many times a frame)
+  const key = p.natal ? null : `${FRAME}|${T / SPANDAS_PER_SECOND}|${lat}|${lon}`;   // the same second at the same place: one gaṇanā (live panels ask many times a frame)
   if (key && MEMO.has(key)) return MEMO.get(key);
   const D = desa(fromDeg(lat), fromDeg(lon));
   const cU = civilOf(T), cL = civilOf(T, lon), aharLoc = cL.ahargana, Tloc = cL.dina;
@@ -254,7 +260,7 @@ function ganana(p = {}) {
   const res = { T, ahargana: cU.ahargana, dina: cU.dina, ujjainKala: kalaRupa(cU.dina), desa: D, get ramc() { return ld().ramc; },
     ishta: { spanda: ishta, kala: kalaRupa(ishta), hora: horaK, horaSvami: pan.hora.svami, sukshmaHora: sukshma, muhurta: pan.muhurta.kr, nadi: Number(ishta / GHATI) + 1, ratri: !inDay },
     local: { ahargana: aharLoc, dina: Tloc, kala: kalaRupa(Tloc), polar: dm.polar, sunrise: dm.rise, noon: dm.noon, sunset: dm.set, dinamana: dm.dina, ratrimana: dm.ratri, cara: dm.cara, kranti: dm.delta, palabha: D.pS, carakhanda: D.cara, udaya: D.ud },
-    ayanamsa: ay, graha: G, panchanga: pan, rasiOf,
+    ayanamsa: ay, frame: { id: FRAME, ...FRAMES[FRAME], A: undefined }, graha: G, panchanga: pan, rasiOf,
     get lagna() { return ld().lagna; }, get lagnaBhoga() { return bhoga(ld().lagna); }, get mc() { return ld().mc; }, get bhava() { return this._bh || (this._bh = bhava(ld().lagna, ld().mc)); },
     get vargas() { if (!this._vg) { const v = {}; for (const k in G) v[k] = Object.fromEntries(VARGA_N.map((n) => [n, varga(G[k].sp, n)])); v.lagna = Object.fromEntries(VARGA_N.map((n) => [n, varga(ld().lagna, n)])); this._vg = v; } return this._vg; },
     get ashtakavarga() { return this._av || (this._av = ashtakavarga(rasiOf, Number(ld().lagna / RASI))); },
@@ -278,6 +284,7 @@ const ZI = {
   desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, panchanga, kshana, nextCross, prevCross, elong,
   varga, VARGA_N, vimshottari, DASHA, K4, ashtakavarga, gochara, grahana, bhoga, kalaRupa, arcText, ganana, SEVEN,
   ENGINE, DISCLAIMER: W.DISCLAIMER,
+  FRAMES, get frame() { return FRAME; }, set frame(name) { setFrame(name); }, setFrame,
 };
 
 // ── AM · the machine's surface (window.AM), served by the engine ─────────────────────────────────────────────────────
