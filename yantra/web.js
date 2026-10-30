@@ -29,10 +29,21 @@ function placesAt(t) {   // Rāhu and Ketu (the crossing search, ~4 ms) only whe
   return { ...g, meanRahu: g.rahu.lam, get rahu() { return { lam: S().rahu.lon, beta: 0 }; }, get ketu() { return { lam: S().ketu.lon, beta: 0 }; }, get separationMinus180() { return S().separationMinus180; } };
 }
 function grahasAtDays(t) {
-  const g0 = placesAt(t), gm = placesAt(t - 0.5), gp = placesAt(t + 0.5), out = {};
-  const c = BM.correctedMeans(t + BM.kalaBija(t, BM.patra().params.kala) / 86400, BM.patra().params).c;
-  for (const k of BODIES) { const daily = wrap(gp[k].lam - gm[k].lam); out[k] = { lon: mod(g0[k].lam), lat: g0[k].beta || 0, speed: daily, retrograde: daily < 0, meanLon: k === 'rahu' ? mod(g0.meanRahu) : k === 'ketu' ? mod(g0.meanRahu + 180) : c[k] === undefined ? undefined : mod(c[k]) }; }
-  out.rahuKetuSeparationMinus180Deg = g0.separationMinus180;
+  // one place (0.12 ms) is what a page usually asks for; the motion (two more places), the node (the crossing search) and the
+  // corrected means are computed only when read — a chart reads hundreds of places and a few motions
+  const P = BM.patra().params, g0 = placesAt(t); let gm = null, gp = null, c = null;
+  const motion = () => { if (!gm) { gm = placesAt(t - 0.5); gp = placesAt(t + 0.5); } };
+  const means = () => c || (c = BM.correctedMeans(t + BM.kalaBija(t, P.kala) / 86400, P).c);
+  const out = {};
+  for (const k of BODIES) {
+    out[k] = {
+      get lon() { return mod(g0[k].lam); }, get lat() { return g0[k].beta || 0; },
+      get speed() { motion(); return wrap(gp[k].lam - gm[k].lam); }, get retrograde() { return this.speed < 0; },
+      get meanLon() { return k === 'rahu' ? mod(g0.meanRahu) : k === 'ketu' ? mod(g0.meanRahu + 180) : means()[k] === undefined ? undefined : mod(means()[k]); },
+      toJSON() { return { lon: this.lon, lat: this.lat, speed: this.speed, retrograde: this.retrograde, meanLon: this.meanLon }; },
+    };
+  }
+  Object.defineProperty(out, 'rahuKetuSeparationMinus180Deg', { enumerable: true, get: () => g0.separationMinus180 });
   return out;
 }
 /** the calendar modules' places(t): the shape of sphuta.sphutaAtDays, on the bīja tier */
@@ -47,7 +58,7 @@ const siteOf = (lat, lonEast) => ({ latitude: lat, deshantara: lonEast - MERIDIA
 
 module.exports = Object.freeze({
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
-  grahas: (jd) => ({ ...grahasAtDays(daysOfJd(jd)), jd, disclaimer: DISCLAIMER }),
+  grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces,
   ayanamsha: (jd) => ayanamshaAtDays(daysOfJd(jd)),
   /** the text's own ayanāṃśa (SS 3.9–12: the libration, ±27°, 600 a yuga) at a day number — the pāṭha frame, never mixed with the served one (D12) */
