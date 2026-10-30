@@ -185,7 +185,7 @@ function dinamana(D, aharLoc) {
   return { noon: n, rise: r, set: s, cara: half - Q1, delta: fromDeg(SSU.kranti(toDeg(ls))), dina: s - r, ratri: N - (s - r), ay, ls, sunS, polar: null };
 }
 // ── लग्न · one path: udaya-bija (the frame's rotation, ε and ayanāṃśa) ────────────────────────────────────────────────
-function lagnaSpec(T, D) { const t = daysOfT(T), L = UB.lagna(t, D.lat, D.lon), A = UB.textAyanamsha(t); return { lagna: mod(fromDeg(L.sayanaLagna - A)), mc: mod(fromDeg(L.madhyaLagna + L.ayanamsha - A)), ramc: fromDeg(L.ramc) }; }
+function lagnaSpec(T, D) { const t = daysOfT(T), L = UB.lagna(t, D.lat, D.lon), A = frameA(t); /* nirayaṇa by the frame in force (ZI.frame) */ return { lagna: mod(fromDeg(L.sayanaLagna - A)), mc: mod(fromDeg(L.madhyaLagna + L.ayanamsha - A)), ramc: fromDeg(L.ramc) }; }
 const lagnaDrk = (T, lat, lon) => lagnaSpec(T, { lat, lon });
 const lagnaAt = (T, D) => lagnaSpec(T, D).lagna;
 /** Śrīpati's bhāvas from lagna and madhya-lagna (BPHS/Śrīpati; ZI's arithmetic) */
