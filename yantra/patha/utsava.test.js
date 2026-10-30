@@ -68,7 +68,8 @@ test('2026 at Ujjayinī: each rule falls once, in its month, with its tithi in i
   const t1 = day(2026, 1, 1), t2 = day(2027, 1, 1);
   const fs_ = U.festivals(t1, t2, UJJAYINI);
   const ids = fs_.map((f) => f.id);
-  for (const r of U.RULES) assert.equal(ids.filter((x) => x === r.id).length, 1, r.id);
+  // once a year — except a Mārgaśīrṣa or Pauṣa rite, which the lunisolar year can place twice or not at all in one Gregorian year (2026: an adhika Jyeṣṭha pushes Pauṣa into January 2027)
+  for (const r of U.RULES) { const n = ids.filter((x) => x === r.id).length; assert.ok(n === 1 || (n <= 2 && ['Mārgaśīrṣa', 'Pauṣa'].includes(r.month)), `${r.id}: ${n}`); }
   for (const f of fs_) {
     assert.match(f.status, /unverified/);
     if (!f.tithi || f.fallback) continue; if (f.viddhaShift) { assert.equal(f.N, f.viddhaShift.from + 1, `${f.id}: a viddha day moves to the next`); continue; }

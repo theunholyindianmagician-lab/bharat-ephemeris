@@ -19,8 +19,9 @@ const banner = `/* bharat-ephemeris ${sha}${dirty} · एक-यन्त्र 
 const common = ['yantra/index.js', '--bundle', '--platform=node', '--target=node22', '--loader:.bin=binary', '--external:node:fs', '--external:node:path', `--banner:js=${banner}`, '--log-level=warning'];   // node:fs/path: only the gravity table's Node fallback names them; the bundles inline the table
 const run = (args) => { const r = cp.spawnSync(esbuild, args, { stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1); };
 run([...common, '--format=cjs', '--outfile=dist/yantra.node.cjs']);
+run([...common.map((a) => a === 'yantra/index.js' ? 'yantra/web.js' : a), '--format=cjs', '--outfile=dist/yantra.web.cjs']);   // the site's door: the bīja tier, the calendar on it, utsava, the frame — no corpus
 run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=BharatEphemeris', '--outfile=dist/yantra.browser.js']);
-for (const f of ['dist/yantra.node.cjs', 'dist/yantra.browser.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
+for (const f of ['dist/yantra.node.cjs', 'dist/yantra.web.cjs', 'dist/yantra.browser.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
 // the build must serve the same numbers as the source
 const built = require(path.join(ROOT, 'dist', 'yantra.node.cjs')), src = require(path.join(ROOT, 'yantra'));
 const a = built.evaluateOmniCosmicSystem({ ahargana: 1872865 }), b = src.evaluateOmniCosmicSystem({ ahargana: 1872865 });
