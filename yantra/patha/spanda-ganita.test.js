@@ -14,9 +14,9 @@ const N = SG.N;
 
 test('the 108 logic: every limb is an exact integer cell of the lattice; pāda = 200 prāṇas, karaṇa = 1 ghaṭī, tithi = 2', () => {
   const cell = (c) => { assert.equal(N % c, 0n, `${c} divides N`); return N / c; };
-  assert.equal(cell(30n), 10935000000n); assert.equal(cell(60n), 5467500000n); assert.equal(cell(27n), 12150000000n);
-  assert.equal(cell(108n), 3037500000n); assert.equal(cell(12n), 27337500000n);
-  assert.equal(cell(108n), 200n * 15187500n, 'a pāda of arc is 200 prāṇas of the turn');
+  assert.equal(cell(30n), 21870000000n); assert.equal(cell(60n), 10935000000n); assert.equal(cell(27n), 24300000000n);
+  assert.equal(cell(108n), 6075000000n); assert.equal(cell(12n), 54675000000n);
+  assert.equal(cell(108n), 200n * 30375000n, 'a pāda of arc is 200 prāṇas of the turn');
   assert.equal(cell(60n), K.SPANDAS_PER_GHATI, 'a karaṇa of arc is a ghaṭī of the turn');
   assert.equal(N % (108n * 108n), 0n, '108² = 11,664 divides the lattice');
   assert.notEqual(N % (108n ** 3n), 0n, '108³ does not');
@@ -63,10 +63,10 @@ test('every amāvāsyā and pūrṇimā of 2026, to the spanda, with its certifi
 });
 
 test('the turn\'s own clock: 108 pādas of the turn, 60 ghaṭīs, and the spanda', () => {
-  const c = SG.turnClock(SG.SPT * 7n + 3037500000n * 33n + 5467500000n * 0n + 12345n);
+  const c = SG.turnClock(SG.SPT * 7n + 6075000000n * 33n + 10935000000n * 0n + 12345n);
   assert.equal(c.turn, 7n); assert.equal(c.padaOfTurn, 34);
   const d = SG.turnClock(SG.SPT - 1n);
-  assert.equal(d.padaOfTurn, 108); assert.equal(d.ghati, 59); assert.equal(d.vinadi, 59); assert.equal(d.prana, 5); assert.equal(d.spanda, 15187499);
+  assert.equal(d.padaOfTurn, 108); assert.equal(d.ghati, 59); assert.equal(d.vinadi, 59); assert.equal(d.prana, 5); assert.equal(d.spanda, 30374999);
 });
 
 test('Mādhava\'s sine: the five Kaṭapayādi coefficients give the quadrant\'s sine EXACTLY equal to his radius, to the third', () => {
@@ -83,7 +83,7 @@ test('Mādhava\'s sine: the five Kaṭapayādi coefficients give the quadrant\'s
     assert.ok(Math.abs(v - R * Math.sin(d * Math.PI / 180)) < 1e-4, `${d}°: ${v}`);
   }
   // the arc on the lattice inverts it: at a lattice arc, the first arc-spanda reaching its sine is that arc
-  for (const m of [1n, 225n * 15187500n + 7n, 1800n * 15187500n, 5399n * 15187500n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 15187500n))), M.Q(m, 15187500n));
+  for (const m of [1n, 225n * 30375000n + 7n, 1800n * 30375000n, 5399n * 30375000n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 30375000n))), M.Q(m, 30375000n));
 });
 
 test('2026 with Mādhava\'s sine: exact to the spanda, within half a minute of the table, and 2.47-2.49\'s rate converges faster', () => {
@@ -114,7 +114,7 @@ test('SS 2.48: within a step the tabular difference ÷ 225 is the exact slope of
   }
   // the Moon's true motion swings about its mean by the epicycle: fastest near perigee, slowest near apogee
   const mean = 57753336 * 21600 / 1582237828;
-  const g = []; for (let k = 0; k < 30; k++) g.push(SG.toNum(SG.gati(2000000000000000000n + BigInt(k) * 328050000000n).moon));
+  const g = []; for (let k = 0; k < 30; k++) g.push(SG.toNum(SG.gati(2000000000000000000n + BigInt(k) * 656100000000n).moon));
   assert.ok(Math.min(...g) < mean && Math.max(...g) > mean);
   assert.ok(Math.max(...g) - Math.min(...g) > 100 && Math.max(...g) - Math.min(...g) < 220, 'about 2 × 32/360 × 790′ × the kendra rate');
 });

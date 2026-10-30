@@ -918,7 +918,7 @@
     }
     const R2 = (b) => (bodies[b] ? bodies[b].corrected : canon.rev[b]);
     out.whole = { canon: canon.name, epoch, bodies, chain: chainOf(canon, R2("sun"), R2("moon"), opts.keep || "risings"), refit: { chi2: refit.chi2, dof: refit.dof, chi2PerDof: refit.chi2PerDof, residuals: refit.residuals.after.rms, inequalities: refit.residuals.after.inequalities, deltas: refit.deltas },
-      closed: true, rule: "corrected mean = frac(R′·(Q + days ÷ Y)) + D: R′ an integer, D whole vikalās — wholeMeanArcsec() gives it exactly; after Y·SPD spandas it returns to itself" };
+      closed: true, rule: "corrected mean = frac(R′·(Q + days ÷ Y)) + D: R′ an integer, D whole vikalās — wholeMeanArcsec() gives it exactly; after one yuga (YS spandas of the turn) it returns to itself" };
     // (b) the Śakābda form from the free fit: Δλ = Δε + r·(years − years at the epoch), r = ±δn·21600/Rsun minutes a year
     const yEpoch = epoch * rsun / Yn - SAKA_KALI;
     for (const n of revs) {

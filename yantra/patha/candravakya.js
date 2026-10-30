@@ -26,7 +26,7 @@
  *   2.31-2.33 [text]); "madhava" = Mādhava's sine polynomial on R = 3437′44″48‴, exact (spanda-ganita.js; every
  *   coefficient a Kaṭapayādi word decoded in katapayadi.test.js). Default: "madhava" for the two Kerala canons (the
  *   vākyas are Kerala and Mādhava wrote the seconds), "table" for "surya". Every step is exact rational arithmetic
- *   (BigInt); Mādhava's arc is the first arc-spanda (1/15,187,500′) whose sine reaches the value.
+ *   (BigInt); Mādhava's arc is the first arc-spanda (1/30,375,000′) whose sine reaches the value.
  *
  * THE WORDS. Each vākya, rounded to the second (Mādhava) or to the minute (Vararuci, opts.precision), is written as an
  *   integer — rāśi, then degrees, minutes (and seconds) as two digits each [reading: the [CV] words fix only the

@@ -190,9 +190,9 @@ test('meridianAt: the madhya-lagna\'s own right ascension (SS 3.42 at the point)
   }
 });
 
-test('in-range bit identity with commit 68905b9: panchanga(N), lagnaAt by all four methods and lunarMonth at 60 days from JDN 0 to Kali day 8,388,000 (test-fixtures/panchanga-days-68905b9.json)', () => {
+test('in-range bit identity with commit 68905b9 (the Sun, Moon and lagna longitudes within 1e-10°: D1, SANKALP BE-S08d): panchanga(N), lagnaAt by all four methods and lunarMonth at 60 days from JDN 0 to Kali day 8,388,000 (test-fixtures/panchanga-days-68905b9.json)', () => {
   const fx = require('./test-fixtures/panchanga-days-68905b9.json');
-  const J = (x) => JSON.parse(JSON.stringify(x));
+  const J = (x) => JSON.parse(JSON.stringify(x)), near = (a, b, keys, at) => { for (const k of keys) { assert.ok(Math.abs(((a[k] - b[k]) % 360 + 540) % 360 - 180) <= 1e-10, `${at} ${k}: ${a[k]} vs ${b[k]} (D1 moves a longitude by the lattice's rounding only: |Δ| ≤ 1e-10°, SANKALP BE-S08d)`); a[k] = b[k]; } return a; };
   // The fixture is 68905b9's output as it was. Decision P1 (2026-10-08) renamed the third sexagesimal place of a count
   // after sunrise from 'pala' to 'vipala' (it is 1/60 vināḍī); only the name changed, so the old name is read as the new.
   const renamed = (x) => {
@@ -205,8 +205,8 @@ test('in-range bit identity with commit 68905b9: panchanga(N), lagnaAt by all fo
   assert.equal(fx.days.length, 60); assert.match(fx.provenance, /68905b9/);
   for (const d of fx.days) {
     const pan = P.panchanga(d.N, fx.site);
-    assert.deepStrictEqual(J(pan), renamed(d.panchanga), `panchanga ${d.N}`);
-    for (const how of ['madhava', 'text', 'text-linear', 'sphere']) assert.deepStrictEqual(J(P.lagnaAt(pan.sunrise, fx.site, { lagna: how })), d.lagnaAt[how], `lagnaAt ${how} ${d.N}`);
+    assert.deepStrictEqual(near(J(pan), renamed(d.panchanga), ['sun', 'moon'], `panchanga ${d.N}`), renamed(d.panchanga), `panchanga ${d.N}`);   // every other field, bit for bit
+    for (const how of ['madhava', 'text', 'text-linear', 'sphere']) assert.deepStrictEqual(near(J(P.lagnaAt(pan.sunrise, fx.site, { lagna: how })), d.lagnaAt[how], ['longitude'], `lagnaAt ${how} ${d.N}`), d.lagnaAt[how], `lagnaAt ${how} ${d.N}`);
     assert.deepStrictEqual(J(P.lunarMonth(pan.sunrise + 0.5)), d.lunarMonth, `lunarMonth ${d.N}`);
   }
 });

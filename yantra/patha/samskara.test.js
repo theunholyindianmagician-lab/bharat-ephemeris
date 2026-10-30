@@ -84,7 +84,7 @@ test('[theorem, measured] at the text\'s values the model IS sphuta.js, ss-graha
   // Āryabhaṭa's canon: the mean places are parahita-madhyama.js's exact residues
   const MA = SK.model({}, { canon: 'aryabhata', epoch: 1651700 });
   for (const b of SK.BODIES) {
-    const ref = PM.meanArcsec(b === 'moonApogee' ? 'apogee' : b, 1651700n * PM.SPD);
+    const ref = PM.meanArcsec(b === 'moonApogee' ? 'apogee' : b, PM.spandasOfDays(1651700n));   // Kali day 16,51,700 exactly: a rational of the turn (D1c)
     assert.ok(Math.abs(w180(MA.mean(1651700)[b] - Number(ref.num) / Number(ref.den) / 3600)) < 1e-9, b);
   }
   assert.throws(() => MA.places(1651700), /mean places only/);
@@ -181,19 +181,19 @@ test('[synthetic, theorem] the whole-number bīja (§7.9, recommended): integer 
   const { fit } = loop(true);
   const W = fit.bija.whole;
   assert.equal(fit.bija.recommended, 'whole');
-  const Y = S.YUGA_DAYS * S.SPD;
+  const Y = S.YUGA_SPANDAS;                                                                  // D1c: a yuga is 1,582,237,828 turns of 30⁸ spandas
   for (const [body, x] of Object.entries(W.bodies)) {
     assert.equal(typeof x.corrected, 'bigint');
     assert.equal(x.deltaWhole, BigInt(Math.round(x.deltaFitted)));
     assert.equal(x.corrected, S.REV[body] + x.deltaWhole);
-    for (const Sp of [0n, BigInt(T0) * S.SPD + 123456789n, 999999999999999n]) {
-      const a = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, Sp), b = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, Sp + 7n * Y);
+    for (const Sp of [0n, S.spandasOfDays(T0 + 0.37), S.spandasOfDays(BigInt(T0)), 999999999999999n]) {
+      const plus = (k) => (typeof Sp === 'bigint' ? Sp + k : { num: Sp.num + k * Sp.den, den: Sp.den }), a = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, Sp), b = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, plus(7n * Y));
       assert.ok(ratEq(a, b), `${body}: after seven yugas the corrected place returns exactly`);
     }
     // the exact form is the re-fitted model (the dhruva rounded to a whole vikalā: within half a second)
     const Mr = SK.model(W.refit.deltas, { epoch: T0 });
     for (const t of [T0 - 3000, T0, T0 + 5000]) {
-      const ex = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, BigInt(t) * S.SPD);
+      const ex = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, S.spandasOfDays(BigInt(t)));
       const d = Math.abs(w180(Number(ex.num) / Number(ex.den) / 3600 - Mr.mean(t)[body])) * 3600;
       assert.ok(d < 0.51, `${body} at ${t}: ${d.toFixed(3)}″`);
     }
@@ -210,7 +210,7 @@ test('[synthetic, theorem] the whole-number bīja (§7.9, recommended): integer 
   const m = K.mana('surya'), c0 = SK.chainOf(SK.CANONS.surya, S.REV.sun, S.REV.moon);
   assert.deepEqual([c0.risings, c0.lunarMonths, c0.adhimasa, c0.tithi, c0.tithiksaya], [m.nakshatra, m.candraMasa, m.adhimasa, m.tithi, m.tithiksaya]);
   // unchanged integers and no dhruva give the text's own places exactly
-  const t = BigInt(T0) * S.SPD, md = S.madhyama(t);
+  const t = S.spandasOfDays(BigInt(T0)), md = S.madhyama(t);
   for (const b of SK.BODIES) { const x = SK.wholeMeanArcsec('surya', b, S.REV[b], 0n, t); assert.ok(Math.abs(w180(Number(x.num) / Number(x.den) / 3600 - md[b])) < 1e-9, b); }
   // holding the rates at whole numbers costs nothing the data can see
   assert.ok(Math.abs(W.refit.chi2PerDof - fit.chi2PerDof) < 0.05 * fit.chi2PerDof, `${W.refit.chi2PerDof} against ${fit.chi2PerDof}`);
@@ -229,7 +229,7 @@ test('[synthetic, theorem] the Śakābda form reproduces parahita-madhyama.js: f
   const GEN = 'parahita-madhyama.js parahitaArcsec (Āryabhaṭa\'s integers + the Śakābda rule + Parameśvara\'s fractions) — synthetic, not an observation';
   const obs = [];
   for (let A = 1600000; A <= 1700000; A += 2500) for (const b of SK.BODIES) {
-    const x = PM.parahitaArcsec(b === 'moonApogee' ? 'apogee' : b, BigInt(A) * PM.SPD);
+    const x = PM.parahitaArcsec(b === 'moonApogee' ? 'apogee' : b, PM.spandasOfDays(BigInt(A)));
     obs.push({ id: `${b}-${A}`, kind: 'madhyama', body: b, t: A, lambda: Number(x.num * 1000000000000n / x.den) / 1e12 / 3600, sigma: 0.001, synthetic: true, generator: GEN });
   }
   const AT = 1651700;                                                                       // Parameśvara's epoch [text JM p.34]
@@ -244,14 +244,14 @@ test('[synthetic, theorem] the Śakābda form reproduces parahita-madhyama.js: f
     assert.equal(f.mul * r.div * r.fraction[1], f.div * r.mul * r.fraction[0], `${b}: the verse's numbers with Parameśvara's fraction`);
     assert.equal(f.zeroYear, 444n, `${b}: zero at Śaka 444 (vāgbhāva)`);
     const form = { canon: 'aryabhata', mul: f.mul, div: f.div, zeroYear: f.zeroYear };
-    for (const Sp of [0n, BigInt(AT) * PM.SPD, BigInt(AT) * PM.SPD + 98765432101n, 2000000n * PM.SPD]) {
+    for (const Sp of [0n, PM.spandasOfDays(BigInt(AT)), PM.spandasOfDays(AT + 0.123), PM.spandasOfDays(2000000n)]) {
       assert.ok(ratEq(SK.sakabdaMinutes(form, Sp), PM.sakabdaMinutes(pmb, Sp)), `${b}: the minutes, exactly`);
       assert.ok(ratEq(SK.sakabdaArcsec(form, b, Sp), PM.parahitaArcsec(pmb, Sp)), `${b}: the place, exactly`);
     }
     const rpy = PM.sakabdaRevPerYuga(pmb);
     assert.ok(ratEq({ num: f.revPerYuga.num < 0n ? -f.revPerYuga.num : f.revPerYuga.num, den: f.revPerYuga.den }, rpy), `${b}: ${f.revPerYuga.num}/${f.revPerYuga.den} a yuga`);
     // the wheel opens: after one yuga the correction is not a whole number of revolutions
-    const Y = PM.YUGA_DAYS * PM.SPD, a = SK.sakabdaMinutes(form, 0n), z = SK.sakabdaMinutes(form, Y);
+    const Y = PM.YUGA_SPANDAS, a = SK.sakabdaMinutes(form, 0n), z = SK.sakabdaMinutes(form, Y);
     const diff = { num: z.num * a.den - a.num * z.den, den: z.den * a.den };
     assert.notEqual(diff.num % (21600n * diff.den), 0n);
     assert.ok(/open/.test(f.wheel) && f.memory.mul.checked && f.memory.div.checked);

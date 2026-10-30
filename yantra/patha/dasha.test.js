@@ -46,7 +46,7 @@ test('51.1, 61.1, 62.1, 63.1: every sub-level divides by the whole of 120 ("sarv
 test('five levels, exact: every level\'s nine children add up to the parent to the spanda', () => {
   const md = Dh.mahadashas(0n, 3, Dh.q(1n, 3n));
   const total = Dh.sub(md.periods[8].end, md.periods[0].start);
-  assert.equal(Dh.cmp(total, Dh.mul(Dh.q(120n, 1n), Dh.q(1577917828n * 328050000000n, 4320000n))), 0);
+  assert.equal(Dh.cmp(total, Dh.q(120n * 240302370127500n, 1n)), 0); assert.equal(1582237828n * 656100000000n, 240302370127500n * 4320000n);   // D1c: the text's year is N·R/4,320,000 spandas of the turn, a whole number
   const walk = (p, depth) => {
     if (p.level === 4) return;
     const kids = Dh.subPeriods(p);

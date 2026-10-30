@@ -104,7 +104,7 @@ test('the ring tower in the text\'s numbers: ν₃ of every count the texts give
   assert.throws(() => SK.nu3(0), /not finite/);
   const t = Object.fromEntries(SK.valuationTable([
     { name: 'sun', value: m.sun }, { name: 'moon', value: m.moon }, { name: 'risings', value: m.nakshatra }, { name: 'savana', value: m.savana }, { name: 'tithi', value: m.tithi },
-    { name: 'sauraMasa', value: m.sauraMasa }, { name: 'aryaRisings', value: a.nakshatra }, { name: 'aryaSavana', value: a.savana }, { name: 'spd', value: S.SPD }, { name: 'pranas', value: 21600n },
+    { name: 'sauraMasa', value: m.sauraMasa }, { name: 'aryaRisings', value: a.nakshatra }, { name: 'aryaSavana', value: a.savana }, { name: 'spd', value: S.N }, { name: 'pranas', value: 21600n },
     { name: 'arcsec', value: 1296000n }, { name: 'nakshatraBhoga', value: 800n }, { name: 'tithiBhoga', value: 720n }, { name: 'cells', value: 108n }, { name: 'nakshatras', value: 27n },
     { name: 'lords', value: 9n }, { name: 'vimshottari', value: 120n }, { name: 'ashtottari', value: 108n }, { name: 'R', value: 3438n }, { name: 'madhavaR', value: 12375888n },
     { name: 'librations', value: 600n }, { name: 'yugaYears', value: 4320000n }, { name: 'moonApogee', value: S.REV.moonApogee }, { name: 'node', value: S.REV.node }, { name: 'parahitaNode', value: PM.REV.node },

@@ -9,7 +9,7 @@
  *         1.12 (:375) 60 nāḍī = the NĀKṢATRA ahorātra, one turn of the star-wheel; 1.29-1.30 (:596-) Sun and Moon revolutions;
  *         1.34 (:670) star-risings, and a body's own risings = star-risings − its revolutions; 1.35-1.39 (:682-:741) lunar months,
  *         adhimāsa, civil days, tithis, tithikṣaya, solar months; 13.23 (:6044) the kapāla sinks 60 times in an ahorātra; 14.19 (:6312)
- *         mean motions by the civil day. The lattice 328,050,000,000 spandas per ahorātra is lattice-invariants.test.js.
+ *         mean motions by the civil day. The lattice 656,100,000,000 = 30⁸ spandas per turn (D1, D1a) is lattice-invariants.test.js.
  *   [JM]  p.36: Parameśvara's village has deśāntara 'nakha' = 20 vināḍī; the time→arc rule (prāṇas × own motion ÷ 21,600).
  *   [CAL] Kali epoch = Friday 18 Feb 3102 BCE Julian = proleptic Gregorian 23 Jan 3101 BCE (lattice-invariants.test.js:160);
  *         Julian 1582-10-05 = Gregorian 1582-10-15; 1 Jan 2025 is a Wednesday.
@@ -134,21 +134,21 @@ test('[CAL] independently of the conversion formulas: 1 January of every year �
 });
 
 test('[SS] ghaṭī / vināḍī / prāṇa on the spanda lattice, exact', () => {
-  assert.equal(K.SPANDAS_PER_DAY, 328050000000n);
-  assert.equal(K.SPANDAS_PER_GHATI, 5467500000n);
-  assert.equal(K.SPANDAS_PER_VINADI, 91125000n);
-  assert.equal(K.SPANDAS_PER_PRANA, 15187500n);
+  assert.equal(K.SPANDAS_PER_DAY, 656100000000n);
+  assert.equal(K.SPANDAS_PER_GHATI, 10935000000n);
+  assert.equal(K.SPANDAS_PER_VINADI, 182250000n);
+  assert.equal(K.SPANDAS_PER_PRANA, 30375000n);
   assert.equal(K.SPANDAS_PER_PRANA * 6n, K.SPANDAS_PER_VINADI);
   assert.equal(K.SPANDAS_PER_VINADI * 60n, K.SPANDAS_PER_GHATI);
   assert.equal(K.SPANDAS_PER_GHATI * 60n, K.SPANDAS_PER_DAY);
   assert.equal(K.kapalaToSpandas({ ghati: 60 }), K.SPANDAS_PER_DAY);
-  assert.equal(K.kapalaToSpandas({ ghati: 15, vinadi: 30, prana: 4, spanda: 7 }), 15n * 5467500000n + 30n * 91125000n + 4n * 15187500n + 7n);
+  assert.equal(K.kapalaToSpandas({ ghati: 15, vinadi: 30, prana: 4, spanda: 7 }), 15n * 10935000000n + 30n * 182250000n + 4n * 30375000n + 7n);
 });
 
 test('[SS] kapāla reading round-trips for every spanda class, and one ahorātra is the limit', () => {
-  for (const s of [0n, 1n, 15187499n, 15187500n, 91124999n, 91125000n, 5467499999n, 5467500000n, 328049999999n]) {
+  for (const s of [0n, 1n, 30374999n, 30375000n, 182249999n, 182250000n, 10934999999n, 10935000000n, 656099999999n]) {
     const k = K.spandasToKapala(s);
-    assert.ok(k.ghati < 60n && k.vinadi < 60n && k.prana < 6n && k.spanda < 15187500n);
+    assert.ok(k.ghati < 60n && k.vinadi < 60n && k.prana < 6n && k.spanda < 30375000n);
     assert.equal(K.kapalaToSpandas(k), s);
   }
   assert.throws(() => K.spandasToKapala(K.SPANDAS_PER_DAY), RangeError);
@@ -157,7 +157,7 @@ test('[SS] kapāla reading round-trips for every spanda class, and one ahorātra
 
 // ── the chain of time: one turn of the wheel, and everything derived from it ───────────────────────
 test('[SS 1.11-1.12] time is the angle of the turn: a prāṇa is one kalā, a vināḍī six, a nāḍī six degrees, the ahorātra 360°', () => {
-  assert.equal(K.SPANDAS_PER_ARCSEC, 253125n);                              // 3⁴·5⁵
+  assert.equal(K.SPANDAS_PER_ARCSEC, 506250n);                              // 2·3⁴·5⁵
   assert.equal(K.SPANDAS_PER_ARCSEC * K.ARCSEC_PER_TURN, K.SPANDAS_PER_DAY);
   assert.equal(K.SPANDAS_PER_PRANA, 60n * K.SPANDAS_PER_ARCSEC);            // 1 prāṇa = 1′
   assert.equal(K.SPANDAS_PER_VINADI, 360n * K.SPANDAS_PER_ARCSEC);          // 1 vināḍī = 6′
@@ -165,7 +165,7 @@ test('[SS 1.11-1.12] time is the angle of the turn: a prāṇa is one kalā, a v
   assert.equal(21600n * K.SPANDAS_PER_PRANA, K.SPANDAS_PER_DAY);            // 21,600 prāṇa = 21,600 kalā = one turn
   const a = K.arcsecOfTurn(K.kapalaToSpandas({ ghati: 1 }));
   assert.equal(a.num / a.den, 21600n);
-  assert.equal(K.turnSpandasFromArcsec(1), 253125n);
+  assert.equal(K.turnSpandasFromArcsec(1), 506250n);
 });
 
 test('[SS 1.29-1.39] every printed count of the yuga is decoded from the verse\'s own words — and every one follows from three integers', () => {
@@ -209,20 +209,20 @@ test('[THEOREM] the year in civil days, sexagesimal: SS 365 d 15 gh 31 vi 31 pal
 
 test('[SS 1.12 + 13.23] the kapāla counts nāḍīs of the TURN; read as civil nāḍīs it is wrong by about 4.9 vināḍī at 30 ghaṭī', () => {
   const m = K.mana('surya');
-  const full = K.savanaSpandasAt(0, { ghati: 60 });                 // one turn, in civil spandas
-  assert.equal(full.num, K.SPANDAS_PER_DAY * m.savana);
-  assert.equal(full.den, m.nakshatra);
-  assert.ok(full.num < K.SPANDAS_PER_DAY * full.den, 'one turn is shorter than one civil day');
+  const full = K.savanaSpandasAt(0, { ghati: 60 }), day = K.savanaSpandasAt(1, {});   // one turn, and one civil day, in spandas of the turn (D1c)
+  assert.equal(full.num % full.den, 0n); assert.equal(full.num / full.den, K.SPANDAS_PER_DAY);
+  assert.equal(full.den, m.savana); assert.equal(day.num * 394479457n, day.den * K.SPANDAS_PER_DAY * 395559457n); assert.deepEqual(K.savanaDay(), { num: 259526559737700000000n, den: 394479457n });   // N·R/S in lowest terms (D1d)
+  assert.ok(full.num * day.den < day.num * full.den, 'one turn is shorter than one civil day');
   const asCivil = K.savanaSpandasAt(0, { ghati: 30 }, { calibration: 'savana' });
   const asTurn = K.savanaSpandasAt(0, { ghati: 30 });
-  const deficitVinadi = Number((asCivil.num * asTurn.den - asTurn.num) * 1000n / (asTurn.den * K.SPANDAS_PER_VINADI)) / 1000;
+  const deficitVinadi = Number((asCivil.num * asTurn.den - asTurn.num * asCivil.den) * 3600n * 1000n * m.savana / (asCivil.den * asTurn.den * K.SPANDAS_PER_DAY * m.nakshatra)) / 1000;   // in civil vināḍī
   assert.equal(deficitVinadi.toFixed(2), '4.91');                   // 30 ghaṭī × 4,320,000 / 1,582,237,828, in vināḍī
   const yugaOfTurns = K.savanaFromNakshatra(m.nakshatra * K.SPANDAS_PER_DAY);   // a yuga of turns is exactly a yuga of civil days
   assert.equal(yugaOfTurns.num % yugaOfTurns.den, 0n);
   assert.equal(yugaOfTurns.num / yugaOfTurns.den, m.savana * K.SPANDAS_PER_DAY);
   const yugaOfDays = K.nakshatraFromSavana(m.savana * K.SPANDAS_PER_DAY);
   assert.equal(yugaOfDays.num / yugaOfDays.den, m.nakshatra * K.SPANDAS_PER_DAY);
-  assert.equal(K.savanaSpandasAt(1, { ghati: 30 }, { calibration: 'savana' }).num, 328050000000n + 164025000000n);
+  const halfPast = K.savanaSpandasAt(1, { ghati: 30 }, { calibration: 'savana' }); assert.equal(halfPast.num * 2n * 394479457n, 3n * halfPast.den * 259526559737700000000n);   // 1½ civil days = 3/2 × N·R/S
   assert.throws(() => K.savanaSpandasAt(0, {}, { calibration: 'utc' }), RangeError);
 });
 
@@ -243,7 +243,7 @@ test('[CROSS-CHECK] this module agrees with the repository\'s existing civil doo
   // check stays true, and is understood to, when math-core's civil door moves to the Laṅkā epoch.
   const M = require('./math-core.js');
   for (const [y, m, d] of [[2025, 1, 1], [2000, 1, 1], [1900, 3, 1], [1582, 10, 15], [1600, 2, 29], [-3101, 1, 23], [2100, 12, 31]]) {
-    const viaCore = M.aharganaSpandasFromCivil({ year: y, month: m, day: d, applyDeltaT: false }) / K.SPANDAS_PER_DAY;
+    const viaCore = M.aharganaSpandasFromCivil({ year: y, month: m, day: d, applyDeltaT: false }) * K.savanaDay().den / K.savanaDay().num;   // spandas of the turn → whole civil days
     assert.equal(BigInt(gre(y, m, d)), viaCore, `${y}-${m}-${d}`);
   }
 });

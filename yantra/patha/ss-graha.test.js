@@ -80,9 +80,9 @@ test('[theorem] mean places: Meá¹£a 0 at the Kali epoch and at the end of the Ká
     assert.notEqual(y[n].mandocca, a[n].mandocca, 'a per-kalpa body moves rev/1000 in a yuga');
     assert.deepEqual(k[n], a[n], `${n}: a kalpa closes every body`);
   }
-  // the float day count agrees with the BigInt day count, and the nodes run backwards (1.54)
+  // the float day count agrees with the BigInt day count to half a spanda of the turn (D1c: civil midnight is not a lattice point), and the nodes run backwards (1.54)
   const b = G.meanPlaces(1872576.0);
-  for (const n of G.NAMES) assert.equal(b[n].mean, a[n].mean);
+  for (const n of G.NAMES) assert.ok(Math.abs(wrap(b[n].mean - a[n].mean)) < 1e-12, n);
   const c = G.meanPlaces(1872576 + 3650.25);
   for (const n of G.NAMES) {
     const mo = G.motions(n);

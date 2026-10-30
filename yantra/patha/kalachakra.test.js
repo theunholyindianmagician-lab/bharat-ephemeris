@@ -81,7 +81,7 @@ test('the daśā from a birth: 46.93\'s bhukta from the arc gone in the pāda, t
   const running = d.periods.filter((p) => p.running); assert.equal(running.length, 1); assert.ok(d.periods.indexOf(running[0]) === d.periods.filter((p) => p.elapsed).length);
   for (let i = 1; i < 9; i++) assert.deepEqual(d.periods[i].start, d.periods[i - 1].end);
   assert.deepEqual(d.next[0].periods[0].start, d.periods[8].end); assert.match(d.next[0].periods[0].chain, /standard continuation/);
-  const birth = { num: BigInt(Math.floor(t)) * 328050000000n + BigInt(Math.round((t - Math.floor(t)) * 328050000000)), den: 1n };
+  const birth = { num: require('./sphuta.js').spandasOfDays(t), den: 1n };                       // the clock's door: civil days × N·R/S, to the spanda (D1c)
   assert.equal(K.runningAt(d, birth), running[0]);
   const sub = K.subPeriods(running[0], d.chain); assert.equal(sub.length, 9); assert.deepEqual(sub[0].start, running[0].start); assert.deepEqual(sub[8].end, running[0].end); assert.ok(sub.every((s) => s.tag === 'standard'));
   const civ = K.toCivil(running[0].start); assert.ok(civ.year >= 1900 && civ.year <= 2000);
@@ -95,7 +95,7 @@ test('the readings are recorded with their verses, and nothing of the phala vers
 });
 
 test('boundaries (the second review\'s finding): at every edge of all 108 cells, for both type readings and the three years, exactly one sign is running, the cell agrees with sukshma-kala, the arc gone is less than a pāda and the balance is positive', () => {
-  const D = require('./dasha.js'); const SPD = 328050000000n, birth = 1865000n * SPD, b = D.q(birth, 1n); let n = 0;
+  const D = require('./dasha.js'); const birth = D.spandasOfDays(1865000n), b = D.q(birth.num, birth.den); let n = 0;   // Kali day 1,865,000 exactly: a rational of the turn (D1c)
   for (let k = 0; k < 108; k++) for (const off of [0, 1e-9, 1e-7, 1e-5, 10 / 3 - 1e-12, 10 / 3 - 1e-9, 10 / 3 - 1e-6, 10 / 3 - 1e-4]) {
     const lon = k * (10 / 3) + off, s = SK.cell(lon);
     for (const types of ['text', 'standard']) for (const year of Object.keys(D.YEAR)) {
@@ -118,7 +118,7 @@ test('the inputs are validated: the year (a name, or a positive rational of civi
   for (const cycles of [0, 1.5, -1, 109, '2']) assert.throws(() => K.fromMoon(10, 1n, { cycles }), /cycles/);
   for (const birth of [1.5, '1', null, { num: 1n, den: 0n }]) assert.throws(() => K.fromMoon(10, birth, {}), /birth instant/);
   assert.throws(() => K.fromMoon(NaN, 1n, {}), /longitude/);
-  const d = K.fromMoon(123.456, 1865000n * 328050000000n, { cycles: 3, year: { num: -720n, den: -2n } });   // a negative over a negative is a positive year
+  const d = K.fromMoon(123.456, 1865000n * 656100000000n, { cycles: 3, year: { num: -720n, den: -2n } });   // a negative over a negative is a positive year
   assert.deepEqual(d.year, { num: 360n, den: 1n }); assert.equal(d.next.length, 2);
   const p = d.next[1].periods[4], sub = K.subPeriods(p, d); assert.equal(sub.length, 9); assert.deepEqual(sub[0].start, p.start); assert.deepEqual(sub[8].end, p.end);
   assert.deepEqual(K.subPeriods(p, d.next[1].chain)[3], sub[3]);

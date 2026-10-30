@@ -254,7 +254,7 @@
    "id": "kala-dvara",
    "title": "Time from one turn of the star-wheel: civil day, spandas, Kali day, vāra",
    "titleSa": "काल-द्वार",
-   "derives": "From SS 1.11–1.12 one turn of the star-wheel (nākṣatra ahorātra) is 60 nāḍī = 21,600 prāṇa = 360°: time is the angle turned, and on the 328,050,000,000-spanda lattice 1″ = 253,125, 1 prāṇa = 1′. By SS 1.34 a body's own risings are star-risings less its revolutions, so three integers (risings, Sun, Moon; SS 1.29–1.34) yield civil days, lunar/solar months, adhimāsa, tithis, tithikṣaya (1.35–1.39, 14.14); Āryabhaṭa's canon (Gītikā 3) too. Adds civil date ↔ Kali-ahargaṇa and vāra, and the kapāla's turn-nāḍī → civil-spanda identity (1.12, 13.23), feeding mean motions by the civil day (14.19).",
+   "derives": "From SS 1.11–1.12 one turn of the star-wheel (nākṣatra ahorātra) is 60 nāḍī = 21,600 prāṇa = 360°: time is the angle turned, and on the 656,100,000,000-spanda lattice (30⁸, owner D1/D1a) 1″ = 506,250, 1 prāṇa = 1′. By SS 1.34 a body's own risings are star-risings less its revolutions, so three integers (risings, Sun, Moon; SS 1.29–1.34) yield civil days, lunar/solar months, adhimāsa, tithis, tithikṣaya (1.35–1.39, 14.14); Āryabhaṭa's canon (Gītikā 3) too. Adds civil date ↔ Kali-ahargaṇa and vāra, and the kapāla's turn-nāḍī reading as spandas of the turn (1.12, 13.23; every time count is of the turn, D1c, a civil day being N·R/S), feeding mean motions by the civil day (14.19).",
    "fromText": [
     "SS 1.11: 6 prāṇa = 1 vināḍī; 60 vināḍī = 1 nāḍikā",
     "SS 1.12: 60 nāḍī = the nākṣatra ahorātra, one turn of the star-wheel",
@@ -294,9 +294,9 @@
      "verbatim": "assert.equal(deficitVinadi.toFixed(2), '4.91');                   // 30 ghaṭī × 4,320,000 / 1,582,237,828, in vināḍī"
     },
     {
-     "claim": "One arcsecond of the turn is 253,125 spandas on the 328,050,000,000-spanda lattice",
+     "claim": "One arcsecond of the turn is 506,250 spandas on the 656,100,000,000-spanda lattice",
      "where": "kala-dvara.test.js:160",
-     "verbatim": "assert.equal(K.SPANDAS_PER_ARCSEC, 253125n);                              // 3⁴·5⁵"
+     "verbatim": "assert.equal(K.SPANDAS_PER_ARCSEC, 506250n);                              // 2·3⁴·5⁵"
     },
     {
      "claim": "Kali day 0 (18 Feb 3102 BCE Julian) is a śukravāra, a Friday",
@@ -326,7 +326,7 @@
     "kala-dvara.test.js",
     "VEDHA-YANTRA-DESIGN-2026-10-07.md"
    ],
-   "caveats": "Nothing is claimed about Earth-rotation drift or ΔT. Below the prāṇa the 328,050,000,000-spanda lattice is the engine's chain, labelled 'Bhāgavata 3.11' in code only [claim-only; no edition in any repository]; the names pala/vipala are [standard; no local text]."
+   "caveats": "Nothing is claimed about Earth-rotation drift or ΔT. Below the prāṇa the 656,100,000,000-spanda lattice (30⁸, D1) is the engine's chain, labelled 'Bhāgavata 3.11' in code only [claim-only; no edition in any repository]; the names pala/vipala are [standard; no local text]."
   },
   {
    "id": "dhruva",
@@ -504,7 +504,7 @@
     {
      "claim": "At four lattice arcs the first arc-spanda whose Mādhava sine reaches the value is that very arc: the inverse is exact",
      "where": "spanda-ganita.test.js:86",
-     "verbatim": "for (const m of [1n, 225n * 15187500n + 7n, 1800n * 15187500n, 5399n * 15187500n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 15187500n))), M.Q(m, 15187500n));"
+     "verbatim": "for (const m of [1n, 225n * 30375000n + 7n, 1800n * 30375000n, 5399n * 30375000n]) assert.deepEqual(M.madhavaArc(M.madhavaJya(M.Q(m, 30375000n))), M.Q(m, 30375000n));"
     },
     {
      "claim": "Across 2026's amāvāsyās the table's sine and Mādhava's place the instant between 5 and 40 seconds apart",
@@ -561,7 +561,7 @@
     "SS 3.9-3.10: 600 librations in a yuga; the ayanāṃśa is three-tenths of the bhuja of that arc",
     "Mādhava's sine (Kaṭapayādi words nirviddhāṅganarendraruṅ, sarvārthaśīlasthira, kavīśanicaya, tunnabala, vidvān): radius 3437′44″48‴; coefficients 2220′39″40‴, 273′57″47‴, 16′5″41‴, 33″6‴, 44‴"
    ],
-   "method": "Mean place = frac(R × (1811/4 + days/1,577,917,828)), exact in BigInt on 328,050,000,000 spandas a day. True place = mean ± arc(bhujajyā × paridhi ÷ 360), the paridhi shrunk from even to odd end by bhujajyā/R; the sine is Mādhava's polynomial carried to R = 3438 by default, or the 24-entry table with linear interpolation (withSine('table')). Latitude = jyā(Moon − node) × 270′ ÷ R.",
+   "method": "Mean place = frac(R × (1811/4 + days/1,577,917,828)), exact in BigInt on 656,100,000,000 spandas a turn (D1; a civil day is N·R/S of them, D1c). True place = mean ± arc(bhujajyā × paridhi ÷ 360), the paridhi shrunk from even to odd end by bhujajyā/R; the sine is Mādhava's polynomial carried to R = 3438 by default, or the 24-entry table with linear interpolation (withSine('table')). Latitude = jyā(Moon − node) × 270′ ÷ R.",
    "figures": [
     {
      "claim": "Largest manda equation: 2.1753° (2°10′31″) for the Sun, 5.046° (5°2′46″) for the Moon, held within 0.002°.",
@@ -1216,7 +1216,7 @@
    "id": "gurutva-candra",
    "title": "Amāvāsyā to the spanda on the 108 lattice: the Moon under the law",
    "titleSa": "गुरुत्व-चन्द्र: स्पन्द पर अमावास्या",
-   "derives": "From the text's numbers — 1,577,917,828 civil days to the yuga; bhagaṇas of Moon 57,753,336, apogee 488,203, node 232,238; SS 1.57-58's epoch places — time and arc are one lattice of 328,050,000,000 spandas per ahorātra, whose integer cells include the 108 pādas. The end of amāvāsyā (SS 4.7) is the first spanda at which Sun and Moon are equal, certified to one spanda, where SS 4.8's iteration also lands. gurutva-candra.js adds to the text's mean Moon the terms Newton's law yields from its elements; gurutva-purna-candra.js the owner's complete law's. Both feed Panchanga.withPlaces and §14.4.",
+   "derives": "From the text's numbers — 1,577,917,828 civil days to the yuga; bhagaṇas of Moon 57,753,336, apogee 488,203, node 232,238; SS 1.57-58's epoch places — time and arc are one lattice of 656,100,000,000 spandas per turn (30⁸, owner D1/D1a), whose integer cells include the 108 pādas. The end of amāvāsyā (SS 4.7) is the first spanda at which Sun and Moon are equal, certified to one spanda, where SS 4.8's iteration also lands. gurutva-candra.js adds to the text's mean Moon the terms Newton's law yields from its elements; gurutva-purna-candra.js the owner's complete law's. Both feed Panchanga.withPlaces and §14.4.",
    "fromText": [
     "SS yugaDays (lattice-invariants.test.js:215): 1,577,917,828 integer civil days = one mahāyuga",
     "SS 1.11-1.12, 1.34-1.37 (design §14.1): sixty nāḍīs are one turn; days ÷ yuga-days = turns ÷ 1,582,237,828",
@@ -1232,34 +1232,34 @@
    "method": "Every step of the text's true place is rational, so Sun and Moon are exact fractions on the spanda lattice; a limb's end is the first spanda at which its argument reaches the cell edge, by BigInt bisection, certified one spanda either side. The gurutva tables are generated (scripts/derive-gurutva*.cjs) by fitting each law's Moon over 74.4 years to sine/cosine terms in the text's mean arguments.",
    "figures": [
     {
-     "claim": "One ahorātra is exactly 328,050,000,000 spandas, factoring as 2^7·3^8·5^8 (BigInt equality).",
+     "claim": "One ahorātra (the turn) is exactly 656,100,000,000 spandas, factoring as 2^8·3^8·5^8 = 30^8 (BigInt equality; owner D1).",
      "where": "lattice-invariants.test.js:23",
-     "verbatim": "test(\"ahorātra = 328,050,000,000 spandas = 2⁷·3⁸·5⁸ exactly\", () => {"
+     "verbatim": "test(\"ahorātra = 656,100,000,000 spandas = 2⁸·3⁸·5⁸ = 30⁸ exactly (D1; the turn of the star-wheel, D1a)\", () => {"
     },
     {
-     "claim": "One arcsecond is exactly 253,125 spandas (3^4·5^5), with zero remainder on dividing the day by 1,296,000.",
+     "claim": "One arcsecond is exactly 506,250 spandas (2·3^4·5^5), with zero remainder on dividing the turn by 1,296,000.",
      "where": "lattice-invariants.test.js:29",
-     "verbatim": "test(\"one arcsecond = 253,125 spandas = 3⁴·5⁵ with zero remainder\", () => {"
+     "verbatim": "test(\"one arcsecond = 506,250 spandas = 2·3⁴·5⁵ with zero remainder\", () => {"
     },
     {
-     "claim": "One spanda is exactly 1/3,796,875 of a second, held as a rational num/den, not a float.",
+     "claim": "One spanda is exactly 1/7,593,750 of a nākṣatra second, and the civil second 3,003,779,626,593,750/394,479,457 spandas (owner D1d), held as rationals num/den, not floats.",
      "where": "lattice-invariants.test.js:35",
-     "verbatim": "test(\"spandaSeconds: one spanda = 1/3,796,875 s exactly (rational, not float)\", () => {"
+     "verbatim": "test(\"spandaSeconds: one spanda = 1/7,593,750 nākṣatra second exactly; the civil second is 3,003,779,626,593,750/394,479,457 spandas (D1d; rational, not float)\", () => {"
     },
     {
-     "claim": "The float pin of one spanda is 263.374485 nanoseconds (the picosecond mislabel was fixed, AUDIT30 D5-08).",
+     "claim": "The float pin of one spanda is 131.687242 nanoseconds of the turn, 131.327695 civil (the picosecond mislabel was fixed, AUDIT30 D5-08).",
      "where": "lattice-invariants.test.js:43",
-     "verbatim": "assert.equal(s.approxNs, 263.374485);"
+     "verbatim": "assert.equal(s.approxNs, 131.687242); assert.equal(s.civil.approxNs, 131.327695);"
     },
     {
-     "claim": "Every graha's mean residue returns to its epoch value after one mahāyuga (SPD × 1,577,917,828 days), and after 7 and −1.",
+     "claim": "Every graha's mean residue returns to its epoch value after one mahāyuga (SPD × 1,582,237,828 turns), and after 7 and −1.",
      "where": "lattice-invariants.test.js:53",
      "verbatim": "assert.equal(M.meanRawExact(k, MAHAYUGA_SPANDAS), at0, `${k}: mahāyuga closure`);"
     },
     {
-     "claim": "Greenwich midnight of Kali day 0 is 69,062,270,625 spandas after Laṅkā's midnight (75.7885/360 day).",
+     "claim": "Greenwich midnight of Kali day 0 is 138,502,696,568 spandas of the turn (to the nearest; exactly 75.7885/360 × N·R/S ≈ 138,502,696,568.11) after Laṅkā's midnight (75.7885/360 civil day).",
      "where": "lattice-invariants.test.js:117",
-     "verbatim": "assert.equal(M.jdToAharganaSpandas(588465.5), 69062270625n, \"Greenwich midnight of Kali day 0 is 75.7885/360 day after Laṅkā's\");"
+     "verbatim": "assert.equal(M.jdToAharganaSpandas(588465.5), 138502696568n, \"Greenwich midnight of Kali day 0 is 75.7885/360 day after Laṅkā's (≈ 138,502,696,568.11 spandas, to the nearest)\");"
     },
     {
      "claim": "The Moon's apogee (chandra mandocca) bhagaṇa is 488,203 revolutions per mahāyuga, anchored +90° at the Kali epoch.",
@@ -1269,7 +1269,7 @@
     {
      "claim": "The served Moon apogee is a pure bhagaṇa residue, within one spanda, at 8 sampled instants across ±5 mahāyuga.",
      "where": "lattice-invariants.test.js:239",
-     "verbatim": "assert.ok(d < SPANDA_DEG, `chandra mandocca is a pure residue at t=${t} (|Δ| = ${d}° = ${(d * 253125 * 3600).toFixed(3)} spandas)`);"
+     "verbatim": "assert.ok(d < SPANDA_DEG, `chandra mandocca is a pure residue at t=${t} (|Δ| = ${d}° = ${(d * 506250 * 3600).toFixed(3)} spandas)`);"
     }
    ],
    "tags": [
@@ -1642,7 +1642,7 @@
     "Mādhava's sine polynomial on R = 3437′44″48‴ (spanda-ganita.js; coefficients decoded in katapayadi.test.js [MJ])",
     "Epicycle 31.5/360 at both ends for Āryabhaṭa [unverified: attributed by the research, design doc §8; no local edition gives it]"
    ],
-   "method": "Start at anomaly 0 (mean Moon at apogee). V(n) = m·n + manda-phala(kendra = −a·n) mod 360°, m the mean daily motion, a the anomalistic (Moon − apogee); phala = arc(R-sine(bhuja) × epicycle ÷ 360), signed by the kendra's half-circle (SS 2.45). Exact BigInt rationals; Mādhava's arc is the first arc-spanda (1/15,187,500′) whose sine reaches it. Round, split to rāśi/°/′/″, encode via katapayadi.js.",
+   "method": "Start at anomaly 0 (mean Moon at apogee). V(n) = m·n + manda-phala(kendra = −a·n) mod 360°, m the mean daily motion, a the anomalistic (Moon − apogee); phala = arc(R-sine(bhuja) × epicycle ÷ 360), signed by the kendra's half-circle (SS 2.45). Exact BigInt rationals; Mādhava's arc is the first arc-spanda (1/30,375,000′) whose sine reaches it. Round, split to rāśi/°/′/″, encode via katapayadi.js.",
    "figures": [
     {
      "claim": "Default model (Āryabhaṭa integers, Mādhava sine) gives day 1 as 12°03′ and 12°02′35″: the Vararuci and Mādhava first vākyas exactly",
@@ -1716,7 +1716,7 @@
     "Haridatta's Parahita cycle: dhījagannūpura = 210,389 days = 576 years; 7500 such cycles are one yuga",
     "SS 14.19: mean motions are counted by the civil day"
    ],
-   "method": "Exact BigInt rational arithmetic on the wheel ℤ/(1,577,917,500 days × 328,050,000,000 spandas); no float on the path, no modern source. Kali start at ¾ yuga. Śakābda minutes from n = Kali years − 3179 − 444, scaled by Parameśvara's fractions, subtracted. Tests decode every Kaṭapayādi word, compare with the corpus, and run negative controls (no saṃskāra, no fractions, one integer ±1).",
+   "method": "Exact BigInt rational arithmetic on the wheel ℤ/(1,582,237,500 turns × 656,100,000,000 spandas) (owner D1/D1c; a civil day is N·R/S = 138,414,136,500,000,000/210,389 spandas); no float on the path, no modern source. Kali start at ¾ yuga. Śakābda minutes from n = Kali years − 3179 − 444, scaled by Parameśvara's fractions, subtracted. Tests decode every Kaṭapayādi word, compare with the corpus, and run negative controls (no saṃskāra, no fractions, one integer ±1).",
    "figures": [
     {
      "claim": "Civil days in a yuga are rotations minus Sun revolutions: 1,582,237,500 − 4,320,000 = 1,577,917,500 (the module's YUGA_DAYS)",
@@ -2311,9 +2311,9 @@
      "verbatim": "assert.ok(Math.abs(gg[0].longitude - 120.0642449727925) < 1e-9);"
     },
     {
-     "claim": "Candra at the anchor is frozen at 175.78236476098726° and asserted exactly equal (line 129); 175.78451220752964° on Mādhava's sine.",
+     "claim": "Candra at the anchor is frozen at 175.78236476101478° and asserted exactly equal (line 129); 175.78236476098726° before D1 (SANKALP BE-S08d, |Δ| 2.75e-11°), 175.78451220752964° on Mādhava's sine.",
      "where": "kernel-regression.test.js:82",
-     "verbatim": "candra: 175.78236476098726,"
+     "verbatim": "candra: 175.78236476101478,"
     },
     {
      "claim": "The 2026-10-08 anchors (Mādhava's sine) agreed with the independent arithmetic to max |Δ| 1.07e-6° (stated in the file's comment, not asserted).",
@@ -2480,7 +2480,7 @@
      "/home/user/bharat-ephemeris-offline/spanda-ganita.js",
      "/home/user/bharat-ephemeris-offline/math-core.js"
     ],
-    "derives": "The ahorātra is 328,050,000,000 = 2⁷·3⁸·5⁸ spandas and one arcsecond 253,125 = 3⁴·5⁵; tithi, karaṇa, nakṣatra, yoga and pāda are integer cells (108² divides N, 108³ does not); meanRawExact residues return to zero at one mahāyuga and equal the served mean places by an independent BigInt path; a limb's end is the first spanda past its cell edge with a one-spanda certificate. Probably under spanda-ganita; listed because the suite and theorem are separate."
+    "derives": "The ahorātra (the turn) is 656,100,000,000 = 2⁸·3⁸·5⁸ = 30⁸ spandas and one arcsecond 506,250 = 2·3⁴·5⁵; tithi, karaṇa, nakṣatra, yoga and pāda are integer cells (108² divides N, 108³ does not); meanRawExact residues return to zero at one mahāyuga and equal the served mean places by an independent BigInt path; a limb's end is the first spanda past its cell edge with a one-spanda certificate. Probably under spanda-ganita; listed because the suite and theorem are separate."
    },
    {
     "name": "Mādhava's paridhi verse and the Kaṭapayādi π-verse (library)",

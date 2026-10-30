@@ -6,8 +6,8 @@
  *   SS 1.11-12   Micro-time: 10 guṟvakṣaras = 1 prāṇa (4 s); 6 prāṇas = 1 vināḍī (24 s); 60 vināḍīs = 1 nāḍī (24 min);
  *                60 nāḍīs = 1 ahorātra (24 h = 86,400 s) = 21,600 prāṇas (breaths).
  *                1 turn of the star-wheel = 360° = 21,600 kalā (arcmin) = 21,600 prāṇas: TIME IS ROTATION.
- *                On the spanda lattice: 328,050,000,000 spandas/turn (2⁷·3⁸·5⁸); 1″ = 253,125; 1 prāṇa = 15,187,500;
- *                1 guṟvakṣara = 1,518,750 spandas.
+ *                On the spanda lattice: 656,100,000,000 spandas/turn (30⁸ = 2⁸·3⁸·5⁸, D1/D1a); 1″ = 506,250; 1 prāṇa = 30,375,000;
+ *                1 guṟvakṣara = 3,037,500 spandas; the nākṣatra second 7,593,750 (D1d).
  *   SS 1.13-14   Divya & Pitṛ time: 1 lunar month = 1 Pitṛ ahorātra; 1 solar year = 1 Divya ahorātra
  *                (Uttarāyaṇa = Devas' day, Dakṣiṇāyana = night); 360 Divya ahorātras = 1 Divya year = 360 solar years.
  *   SS 1.15-17   Caturyuga 4:3:2:1 ratio:
@@ -48,7 +48,7 @@
   "use strict";
 
   // ── 1. The Pūrṇāṅka Constants (BigInt) ─────────────────────────────────────────────────────────────
-  const N = 328050000000n;                         // the spanda lattice: spandas in one turn (kala-dvara.js SPANDAS_PER_DAY)
+  const N = 656100000000n;                         // D1: the spanda lattice, 30⁸ spandas in one turn (kala-dvara.js SPANDAS_PER_DAY)
   const K = Object.freeze({
     // Micro-time (SS 1.11-12)
     GURVAKSHARA_PER_PRANA: 10n,
@@ -59,10 +59,10 @@
     PRANA_PER_DAY: 21600n,                         // 60 × 60 × 6 = 21,600 breaths = 21,600 kalā of circle
     GURVAKSHARA_PER_DAY: 216000n,                  // 21,600 × 10
     SECONDS_PER_DAY: 86400n,
-    SPANDAS_PER_DAY: N,                            // 2⁷·3⁸·5⁸ per turn
-    SPANDAS_PER_PRANA: N / 21600n,                 // 328,050,000,000 / 21,600 = 15,187,500
-    SPANDAS_PER_GURVAKSHARA: N / 216000n,          // 15,187,500 / 10 = 1,518,750
-    SPANDAS_PER_ARCSEC: N / 1296000n,              // 328,050,000,000 / 1,296,000 = 253,125
+    SPANDAS_PER_DAY: N,                            // 2⁸·3⁸·5⁸ per turn (the nākṣatra ahorātra, D1a)
+    SPANDAS_PER_PRANA: N / 21600n,                 // 656,100,000,000 / 21,600 = 30,375,000
+    SPANDAS_PER_GURVAKSHARA: N / 216000n,          // 30,375,000 / 10 = 3,037,500
+    SPANDAS_PER_ARCSEC: N / 1296000n,              // 656,100,000,000 / 1,296,000 = 506,250
 
     // Divine time & Yugas (SS 1.13-17)
     DAYS_PER_DIVYA_YEAR: 360n,

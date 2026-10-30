@@ -263,7 +263,7 @@ test('[text] every textual time ratio is re-derived from the words of its own qu
   assert.doesNotMatch(ss.replace(/<span class="lbl decode fix">सुधार · correction \(2026-10-08\)<\/span>[^<]*/g, ''), /43,20,000 divine years/);
 });
 
-test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 328,050,000,000 spandas to the ahorātra, whole at the prāṇa of SS 1.11-1.12, and kala-dvara.js\'s lattice', () => {
+test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 656,100,000,000 spandas (30⁸, D1) to the ahorātra of the turn, whole at the prāṇa of SS 1.11-1.12, and kala-dvara.js\'s lattice', () => {
   const c = TU.canonical;
   // cited by its symbol, never by a line (a line moves whenever math-core.js grows above it): the file declares the
   // name, its declaration holds each pair, and the exported value is the registry's chain pair for pair
@@ -288,10 +288,10 @@ test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 328,050,000,000 sp
   assert.doesNotMatch(JSON.stringify(TU), /math-core\.js:\d/, 'no line citation of math-core.js');
   assert.ok(/\bconst SPANDAS_PER_DAY\b/.test(fs.readFileSync(path.join(ROOT, 'kala-dvara.js'), 'utf8')), 'kala-dvara.js SPANDAS_PER_DAY (cited in the notes) exists');
   const prod = c.chain.reduce((p, [, k]) => p * BigInt(k), 1n);
-  assert.equal(prod, 328050000000n);
-  assert.equal(prod / 100n, 3280500000n);
-  assert.equal(BigInt(c.paramanuPerAhoratra), 3280500000n);
-  assert.equal(prod, 2n ** 7n * 3n ** 8n * 5n ** 8n);
+  assert.equal(prod, 656100000000n); assert.equal(BigInt(c.spandasPerAhoratra), prod);
+  assert.equal(prod / 200n, 3280500000n);
+  assert.equal(BigInt(c.paramanuPerAhoratra), 3280500000n); assert.equal(BigInt(c.spandasPerSavanaDay.num) * 1577917828n, BigInt(c.spandasPerSavanaDay.den) * prod * 1582237828n);   // a civil day = N·R/S (D1c)
+  assert.equal(prod, 2n ** 8n * 3n ** 8n * 5n ** 8n);
   assert.equal(prod, K.SPANDAS_PER_DAY);
   // SS 1.11-1.12: 6 prāṇa a vināḍī, 60 vināḍī a nāḍikā, 60 nāḍī an ahorātra — the chain's 60 nāḍikā agree, and the prāṇa is whole
   const pranaPerDay = 6n * 60n * 60n;
@@ -301,7 +301,7 @@ test('[P1] the canonical chain: 3,280,500,000 paramāṇu and 328,050,000,000 sp
   const chainNadika = c.chain.slice(0, c.chain.findIndex(([u]) => u === 'nadika')).reduce((p, [, k]) => p * BigInt(k), 1n);
   assert.equal(chainNadika * 60n, prod, 'the chain\'s nāḍikā is 1/60 of the ahorātra');
   assert.equal(BigInt(TU.units.find((u) => u.id === 'nadika').spandas), K.SPANDAS_PER_GHATI);
-  // 1″ of the turn: 10125/4 paramāṇu, so the ×100 spanda (×4 would do) makes it whole
+  // 1″ of the turn: 10125/4 paramāṇu, so the ×200 spanda (×4 would do) makes it whole
   assert.equal(3280500000n * 4n % 1296000n, 0n); assert.notEqual(3280500000n % 1296000n, 0n);
   assert.equal(prod / 1296000n, K.SPANDAS_PER_ARCSEC);
   assert.equal(c.label.status, 'awaiting edition'); assert.equal(c.label.tag, '[claim-only]');

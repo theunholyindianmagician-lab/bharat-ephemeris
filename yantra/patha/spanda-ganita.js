@@ -4,12 +4,12 @@
  * Time. SS 1.11-1.12: sixty nāḍīs are one turn of the star-wheel; 1.34-1.37: in a yuga the wheel turns 1,582,237,828
  * times while 1,577,917,828 civil days pass. So days ÷ yuga-days = turns ÷ yuga-turns, and a body's mean place is
  * frac(R·(1811/4 + τ/1,582,237,828)) with τ the turns since the Kali epoch — time IS the turn. τ is counted here in
- * spandas of the turn: 328,050,000,000 to a turn (2⁷·3⁸·5⁸), a BigInt.
+ * spandas of the turn: 656,100,000,000 to a turn (30⁸ = 2⁸·3⁸·5⁸, owner D1/D1a), a BigInt — the engine's one clock (D1c).
  *
- * Space. The circle is the same lattice: N = 328,050,000,000 arc-spandas; 1′ = 15,187,500, 1″ = 253,125. Every
- * limb is an exact integer partition of N (the owner's council, 2026-09-28): tithi N/30 = 10,935,000,000 (= 2 ghaṭīs
- * of the turn), karaṇa N/60 = 5,467,500,000 (= 1 ghaṭī), nakṣatra and yoga N/27 = 12,150,000,000, pāda N/108 =
- * 3,037,500,000 (= 200 prāṇas). 108 = 4 × 27 = 9 × 12 joins nakṣatra and rāśi; N is divisible by 108² = 11,664 but
+ * Space. The circle is the same lattice: N = 656,100,000,000 arc-spandas; 1′ = 30,375,000, 1″ = 506,250. Every
+ * limb is an exact integer partition of N (the owner's council, 2026-09-28): tithi N/30 = 21,870,000,000 (= 2 ghaṭīs
+ * of the turn), karaṇa N/60 = 10,935,000,000 (= 1 ghaṭī), nakṣatra and yoga N/27 = 24,300,000,000, pāda N/108 =
+ * 6,075,000,000 (= 200 prāṇas). 108 = 4 × 27 = 9 × 12 joins nakṣatra and rāśi; N is divisible by 108² = 11,664 but
  * not by 108³.
  *
  * The true place is rational at every step of the text: the mean place from integers (1.53-1.54, 1.57-1.58); the sine
@@ -45,8 +45,8 @@
   function build(tier) {
   const SPT = S.N;                                // spandas in one turn (time) — and arc-spandas in the circle (space): sphuta.js's lattice
   const N = SPT;
-  const RISINGS = 1582237828n, YUGA = S.YUGA_DAYS, SUN_REVS = 4320000n;
-  const ARCMIN = 21600n, SP_PER_ARCMIN = N / ARCMIN;                     // 15,187,500
+  const RISINGS = S.RISINGS, YUGA = S.YUGA_DAYS, SUN_REVS = 4320000n;
+  const ARCMIN = 21600n, SP_PER_ARCMIN = N / ARCMIN;                     // 30,375,000
   const R = BigInt(S.R), JYA = S.JYA.map(BigInt);
   const REV = Object.freeze({ sun: 4320000n, moon: 57753336n, moonApogee: 488203n, node: 232238n });
   const KALPA_YEARS = 4320000000n, YEARS_GONE = 1955880000n, SUN_APOGEE_KALPA = 387n;
@@ -108,7 +108,7 @@
   }
   const madhavaJya = (m) => Q(...madhavaRaw(m));
   /** The arc (arcminutes) of a Mādhava sine y: the first point of a lattice 10,000 times finer than the arc-spanda's whose
-   *  sine reaches y. An arc-spanda (1/15,187,500 of a minute) is what the Moon moves in about 27 spandas of time, so on it
+   *  sine reaches y. An arc-spanda (1/30,375,000 of a minute) is what the Moon moves in about 27 spandas of time, so on it
    *  the equation stepped and the elongation stood still for tens of spandas; at 1/10,000 of it every spanda of time moves
    *  the Moon by hundreds of steps and the Sun by tens, and the first spanda past an edge is one spanda, however reached. */
   const ARC_FINE = SP_PER_ARCMIN * 10000n;
@@ -167,8 +167,8 @@
   }
 
   // ── time ──────────────────────────────────────────────────────────────────────────────────────
-  /** Turn-spandas from civil days since the Kali epoch (a float, for bracketing), and back (exact rational of days). */
-  const tauOfDays = (days) => BigInt(Math.round(days * Number(RISINGS) / Number(YUGA) * Number(SPT)));
+  /** Turn-spandas from civil days since the Kali epoch (the clock's door, sphuta.js: within ½ spanda), and back (exact rational of days). */
+  const tauOfDays = (days) => S.spandasOfDays(Number(days));
   const daysOfTau = (tau) => Q(tau * YUGA, RISINGS * SPT);
   /** Split a turn-spanda count: whole turns since the epoch, then the pāda of the turn (1…108, 200 prāṇas each) and
    *  ghaṭī / vināḍī / prāṇa / spanda within the turn. */

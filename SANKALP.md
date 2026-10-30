@@ -93,6 +93,22 @@
 - **Sealed:** 2026-10-27, owner.
 - **Seal:** SIDDHA
 
+## BE-S08d · Anchors on the 30⁸ lattice (D1)
+- **Decision:** 2026-10-29 owner D1/D1a/D1c/D1d (Saṅgraha decisions/DECISIONS.md; D18: "Haan, BE-S08d"):
+  spanda-jāla N = 30⁸ = 656,100,000,000 spanda ek nākṣatra ahorātra (star-wheel ka ek turn, SS 1.11-1.12)
+  mein; har kāla-gaṇanā turn ke spandoṁ mein (Design A, pure turn clock), aur ek sāvana din exact rational
+  N × 1,582,237,828 ÷ 1,577,917,828 = 259,526,559,737,700,000,000/394,479,457 spanda. Positions mein N cancel
+  hota hai; anchors sirf lattice ki rounding se hile: max |Δ| = 2.75e-11° (candra; surya 2.05e-12, mangala
+  1.42e-12, budha 3.58e-12, guru 5.12e-13, shukra 1.59e-12, shani 2.27e-13, rahu/ketu 1.14e-13), seal ki seema
+  |Δ| ≤ 1e-10°. Naye anchors scripts/refreeze-text-tier.cjs --sine table se derive kiye gaye aur formulary ke
+  engine (surya-siddhanta-purnanka-engine e8e7c6a, purnanka-graha-engine.js, exact rationals) se independently
+  cross-check: max |Δ| = 4.91e-9°. BE-S08c ke anchors audit ke liye kernel-regression.test.js (CANONICAL_ANCHORS
+  ki tippaṇī) aur test-fixtures/engine-mode-regressions.json (classicalPreD1; wahan max |Δ| = 2.98e-11°) mein
+  rakhe gaye. panchanga.test.js ka 68905b9 bit-identity fixture: Sun, Moon aur lagna longitudes |Δ| ≤ 1e-10°
+  (measured max 3.05e-11°), baaki har field bit-for-bit. BE-S08c ka byte-identical niyam is badlav par supersede.
+- **Sealed:** 2026-10-29, owner (D18). Branch d1/lattice-30-8; merge owner ki anumati par.
+- **Seal:** SIDDHA
+
 ---
 *Append-only. Supersede karne ke liye naya entry likho, purana kabhi mitao mat.*
 *ॐ कालाय नमः*

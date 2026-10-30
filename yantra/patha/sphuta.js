@@ -30,11 +30,11 @@
   "use strict";
   return build("madhava");
   function build(SINE_NAME) {
-  const N = 328050000000n;                       // the spanda lattice: spandas in one ahorātra (2⁷·3⁸·5⁸)
-  const SPD = N;                                 // spandas per civil day: this module's clock counts the civil day
+  const N = 656100000000n;                       // D1: 30⁸ = 2⁸·3⁸·5⁸ spandas in one turn of the star-wheel (D1a: the nākṣatra ahorātra, SS 1.11-1.12)
+  const RISINGS = 1582237828n;                   // SS 1.34: turns of the star-wheel in a yuga
   const YUGA_DAYS = 1577917828n;                 // SS 1.37
-  const YUGA_SPANDAS = YUGA_DAYS * SPD;          // spandas of the clock in one yuga
-  const SAVANA_DAY = Object.freeze({ num: SPD, den: 1n });                  // spandas of the clock in one civil day, exact
+  const YUGA_SPANDAS = RISINGS * N;              // D1c (Design A): the clock is the turn — a yuga is RISINGS turns of N spandas
+  const SAVANA_DAY = Object.freeze(lowest(N * RISINGS, YUGA_DAYS));         // one civil day = N·R/S spandas of the turn, exact (259,526,559,737,700,000,000/394,479,457)
   const SAVANA_F = Number(SAVANA_DAY.num) / Number(SAVANA_DAY.den);
   const Q_NUM = 1811n, Q_DEN = 4n;               // 452¾ yugas elapsed at the Kali start (1.45-1.47)
   const REV = Object.freeze({ sun: 4320000n, moon: 57753336n, moonApogee: 488203n, node: 232238n });
@@ -55,18 +55,20 @@
   const ratOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den > 0n ? [x.num, x.den] : [big(x), 1n]);
   /** num/den in lowest terms: a BigInt when it is whole, else { num, den }. */
   const exact = (num, den) => { const g = gcd(num, den) || 1n; return den / g === 1n ? num / g : { num: num / g, den: den / g }; };
-  /** Spandas since the Kali epoch (midnight at Laṅkā) from civil days: a BigInt day count exactly (a BigInt when whole,
-   *  else { num, den }); a number (which may be fractional) to the nearest spanda. */
+  /** Spandas of the turn since the Kali epoch (midnight at Laṅkā) from civil days (× N·R/S): a BigInt day count exactly (a
+   *  BigInt when whole, else { num, den }); a number (which may be fractional) to the nearest spanda (within ½ spanda, 66 ns). */
   function spandasOfDays(days) {
     if (typeof days === "bigint") return exact(days * SAVANA_DAY.num, SAVANA_DAY.den);
     const whole = Math.floor(days), A = BigInt(whole) * SAVANA_DAY.num, q = floorDiv(A, SAVANA_DAY.den);
     return q + BigInt(Math.round(Number(A - q * SAVANA_DAY.den) / Number(SAVANA_DAY.den) + (days - whole) * SAVANA_F));
   }
-  /** Spandas since the Kali epoch (a BigInt or { num, den }) → civil days (a number), exact up to the last division. */
+  /** Spandas of the turn since the Kali epoch (a BigInt or { num, den }) → civil days (a number, × S/(N·R)), exact up to the last division. */
   function daysOfSpandas(x) {
-    const [n, d] = ratOf(x), q = n / d, rem = n % d;
-    return Number(q / SPD) + (Number(q % SPD) + Number(rem) / Number(d)) / Number(SPD);
+    const [n, d] = ratOf(x), num = n * SAVANA_DAY.den, den = d * SAVANA_DAY.num, q = num / den;
+    return Number(q) + Number(num - q * den) / Number(den);
   }
+  /** num/den (both positive) in lowest terms. */
+  function lowest(num, den) { let a = num, b = den; while (b) [a, b] = [b, a % b]; return { num: num / a, den: den / a }; }
   /** Fraction of a revolution of a body moving R revolutions per yuga (×perYugaDen), exact: {num, den}, 0 ≤ num < den. */
   function revFraction(revNum, revDen, S, retrograde) {
     const [sn, sd] = ratOf(S);
@@ -77,7 +79,7 @@
   }
   const toDeg = ({ num, den }) => Number((num * 9007199254740992n) / den) / 9007199254740992 * 360;
 
-  /** Mean places in degrees (sidereal, from the text's Meṣa 0) at civil spandas S since the Kali epoch. */
+  /** Mean places in degrees (sidereal, from the text's Meṣa 0) at spandas S of the turn since the Kali epoch (a BigInt or { num, den }). */
   function madhyama(S) {
     const s = S;
     return {
@@ -171,7 +173,7 @@
     return { kendra, paridhi, degrees: sign * phalaArcmin / 60 };
   }
 
-  /** True Sun, true Moon, the node, the Moon's latitude, and the mean places, at civil spandas S since the Kali epoch. */
+  /** True Sun, true Moon, the node, the Moon's latitude, and the mean places, at spandas S of the turn since the Kali epoch. */
   function sphuta(S) {
     const m = madhyama(S);
     const sunEq = mandaPhala(m.sun, m.sunApogee, PARIDHI.sun);
@@ -186,7 +188,7 @@
   /** 3.9-3.10: the text's ayanāṃśa in degrees. The arc runs 600 times round in a yuga and is zero at the Kali start
    *  (271,650 whole turns since creation); the ayanāṃśa is three-tenths of its bhuja. The sign is the reading that makes
    *  the present half-cycle (from Kali 3600 = 499 CE) positive, as Parameśvara's observed 15° in Kali 4536 implies. */
-  /** SS 3.9-3.10 at civil spandas S: 600 librations a yuga, three-tenths of the bhuja (±27°). phaseDeg and
+  /** SS 3.9-3.10 at spandas S of the turn: 600 librations a yuga, three-tenths of the bhuja (±27°). phaseDeg and
    *  amplitudeDeltaDeg (both 0 = the text) move the libration's phase and its greatest value (27° + δ): the paramparā's
    *  three determinations (Āryabhaṭa's zero in Kali 3600, Nīlakaṇṭha's 14°26′, Parameśvara's 15°) are applied this way by
    *  ss-tier.js through the saṃskāra record; nothing else changes. */
@@ -198,7 +200,7 @@
     return -b.sign * (amp / 90) * b.bhuja;
   }
 
-  return Object.freeze({ N, SPD, YUGA_DAYS, YUGA_SPANDAS, SAVANA_DAY, REV, JYA, PARIDHI, MOON_MAX_LATITUDE_ARCMIN, R, spandasOfDays, daysOfSpandas, madhyama, jyaOfArcmin, arcminOfJya, bhuja, jya, mandaPhala, sphuta, sphutaAtDays, ayanamshaSS,
+  return Object.freeze({ N, RISINGS, YUGA_DAYS, YUGA_SPANDAS, SAVANA_DAY, REV, JYA, PARIDHI, MOON_MAX_LATITUDE_ARCMIN, R, spandasOfDays, daysOfSpandas, madhyama, jyaOfArcmin, arcminOfJya, bhuja, jya, mandaPhala, sphuta, sphutaAtDays, ayanamshaSS,
     sine: SINE_NAME, SINES, MADHAVA_R, MADHAVA_C, sineSlope, withSine: build });
   }
 });

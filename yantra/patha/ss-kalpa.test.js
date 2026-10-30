@@ -13,14 +13,14 @@ test("[SS 1.11-12] micro-time lattice: 21,600 breaths = 21,600 kalā of the star
   assert.equal(K.SECONDS_PER_PRANA, 4n);
   assert.equal(K.PRANA_PER_DAY * K.SECONDS_PER_PRANA, K.SECONDS_PER_DAY);
 
-  // Spanda lattice (2⁷·3⁸·5⁸ = 328,050,000,000)
-  assert.equal(K.SPANDAS_PER_DAY, 328050000000n);
+  // Spanda lattice (2⁸·3⁸·5⁸ = 30⁸ = 656,100,000,000 per turn, D1/D1a)
+  assert.equal(K.SPANDAS_PER_DAY, 656100000000n);
   assert.equal(K.SPANDAS_PER_DAY / K.PRANA_PER_DAY, K.SPANDAS_PER_PRANA);
-  assert.equal(K.SPANDAS_PER_PRANA, 15187500n);
+  assert.equal(K.SPANDAS_PER_PRANA, 30375000n);
   assert.equal(K.SPANDAS_PER_PRANA / 10n, K.SPANDAS_PER_GURVAKSHARA);
-  assert.equal(K.SPANDAS_PER_GURVAKSHARA, 1518750n);
+  assert.equal(K.SPANDAS_PER_GURVAKSHARA, 3037500n);
   assert.equal(K.SPANDAS_PER_DAY / 1296000n, K.SPANDAS_PER_ARCSEC);
-  assert.equal(K.SPANDAS_PER_ARCSEC, 253125n);
+  assert.equal(K.SPANDAS_PER_ARCSEC, 506250n);
 });
 
 test("[SS 1.15-17] Caturyuga 4:3:2:1 ratio and divine year identities", () => {
