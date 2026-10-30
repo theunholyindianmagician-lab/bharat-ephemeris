@@ -1,0 +1,41 @@
+'use strict';
+/**
+ * test/drk-lambana.test.js — the graha from the surface (yantra/drk-lambana.js): the geometry's limits, the three distance laws,
+ * the owner's audit instant (2026-10-30 23:21:37 IST, Ujjain: HP 59.80′, lambana +55.26′ by his standalone), and the doors.
+ * pramāṇa: गणित (limits that must hold on any sphere) · दृक् (the audit numbers) — computation, not prediction.
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const DL = require('../yantra/drk-lambana.js');
+const W = require('../yantra/web.js');
+const { ZI } = require('../spanda/zi-compat.js');
+
+const UJJ = { lat: 23.1765, lon: 75.7885 }, ms = Date.UTC(2026, 9, 30, 17, 51, 37), jd = ms / 86400000 + 2440587.5, t = W.daysOfJd(jd);
+
+test('the audit instant: HP and the lambana agree with the standalone to 0.2′ on the area law; the two text laws are named and larger', () => {
+  const a = DL.topocentric(t, UJJ.lat, UJJ.lon, 'moon');
+  assert.equal(a.distanceLaw, 'area');
+  assert.ok(Math.abs(a.horizontalParallaxArcmin - 59.80) < 0.2, `HP ${a.horizontalParallaxArcmin}`);
+  assert.ok(Math.abs(a.lambanaArcmin - 55.26) < 0.2, `lambana ${a.lambanaArcmin}`);
+  assert.ok(a.altitudeDeg > 19 && a.altitudeDeg < 22 && a.hourAngleDeg < -70, 'the Moon low in the east');
+  for (const law of ['text-linear', 'karna']) { const x = DL.topocentric(t, UJJ.lat, UJJ.lon, 'moon', { distanceLaw: law }); assert.equal(x.distanceLaw, law); assert.ok(x.horizontalParallaxArcmin > 61 && x.horizontalParallaxArcmin < 64, `${law}: ${x.horizontalParallaxArcmin}`); }
+  assert.ok(Math.abs(DL.TEXT_MEAN_DISTANCE - 64.46) < 0.01 && Math.abs(DL.MOON_MEAN_MOTION - 13.17635) < 1e-4);
+});
+
+test('limits on the sphere: near the zenith the shift is tiny, never above HP·sec β; the Sun\'s HP ≈ 8.8″; the shift is frame-free', () => {
+  let hi = null, lo = null;
+  for (let d = 0; d < 30; d += 1 / 48) { const x = DL.topocentric(t + d, UJJ.lat, UJJ.lon); if (!hi || x.altitudeDeg > hi.altitudeDeg) hi = x; if (!lo || Math.abs(x.altitudeDeg) < Math.abs(lo.altitudeDeg)) lo = x; }
+  assert.ok(hi.altitudeDeg > 85 && Math.abs(hi.lambanaArcmin) < 2, `zenith: alt ${hi.altitudeDeg}, lambana ${hi.lambanaArcmin}`);
+  assert.ok(Math.abs(lo.lambanaArcmin) <= lo.horizontalParallaxArcmin / Math.cos(lo.geocentric.lat * Math.PI / 180) + 0.5, 'at the horizon the shift is at most HP·sec β');
+  for (let d = 0; d < 30; d += 0.7) { const x = DL.topocentric(t + d, UJJ.lat, UJJ.lon); assert.ok(Math.hypot(x.lambanaArcmin * Math.cos(x.geocentric.lat * Math.PI / 180), x.natiArcmin) <= x.horizontalParallaxArcmin * 1.01); }
+  const s = DL.topocentric(t, UJJ.lat, UJJ.lon, 'sun'); assert.ok(Math.abs(s.horizontalParallaxArcmin * 60 - 8.79) < 0.05);
+  const r1 = DL.topocentric(t, UJJ.lat, UJJ.lon), r2 = DL.inFrame(r1, 22.9131, 24.2342);
+  assert.ok(Math.abs((r2.lon - r2.geocentric.lon) - (r1.lon - r1.geocentric.lon)) < 1e-9, 'the shift does not depend on the ayanāṃśa');
+});
+
+test('the doors: web.topocentric and ZI.lambana serve the same shift; ZI in the pāṭha frame', () => {
+  const w = W.topocentric(jd, UJJ.lat, UJJ.lon), z = ZI.lambana(ZI.fromMs(ms), UJJ);
+  assert.ok(Math.abs(ZI.toDeg(z.lambana) * 60 - w.lambanaArcmin) < 1e-6 && Math.abs(ZI.toDeg(z.nati) * 60 - w.natiArcmin) < 1e-6);
+  assert.ok(Math.abs(ZI.toDeg(z.geo.sp) - (w.geocentric.lon + W.ayanamsha(jd) - W.ayanamshaText(jd))) < 1e-6, 'ZI geocentric Moon in the pāṭha frame');
+  assert.equal(z.law, 'area'); assert.ok(z.alt > 19 && z.alt < 22);
+});

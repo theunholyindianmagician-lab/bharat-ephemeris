@@ -37,6 +37,7 @@ const UB = require('../yantra/udaya-bija.js');
 const K = require('../yantra/patha/kala-dvara.js');
 const SSG = require('../yantra/patha/ss-graha.js');
 const SSU = require('../yantra/patha/ss-udaya.js');
+const DL = require('../yantra/drk-lambana.js');
 const NM = require('./zi-names.js');
 const horaOn = require('./zi-hora.js');
 
@@ -187,6 +188,9 @@ function dinamana(D, aharLoc) {
 // ── लग्न · one path: udaya-bija (the frame's rotation, ε and ayanāṃśa) ────────────────────────────────────────────────
 function lagnaSpec(T, D) { const t = daysOfT(T), L = UB.lagna(t, D.lat, D.lon), A = frameA(t); /* nirayaṇa by the frame in force (ZI.frame) */ return { lagna: mod(fromDeg(L.sayanaLagna - A)), mc: mod(fromDeg(L.madhyaLagna + L.ayanamsha - A)), ramc: fromDeg(L.ramc) }; }
 const lagnaDrk = (T, lat, lon) => lagnaSpec(T, { lat, lon });
+/** दृक्-लम्बन: the Moon (or a graha) from the place, in the frame in force — { sp, sara, lambana, nati, hp (spanda), alt (deg), r (Earth-radii) } */
+function lambana(T, D, body = 'moon', opts) { const t = daysOfT(T), r = DL.topocentric(t, D.lat, D.lon, body, opts);
+  return { sp: inText(t, r.lon), sara: fromDeg(r.lat), geo: { sp: inText(t, r.geocentric.lon), sara: fromDeg(r.geocentric.lat) }, lambana: fromDeg(r.lambanaArcmin / 60), nati: fromDeg(r.natiArcmin / 60), hp: fromDeg(r.horizontalParallaxArcmin / 60), alt: r.altitudeDeg, r: r.distanceEarthRadii, law: r.distanceLaw }; }
 const lagnaAt = (T, D) => lagnaSpec(T, D).lagna;
 /** Śrīpati's bhāvas from lagna and madhya-lagna (BPHS/Śrīpati; ZI's arithmetic) */
 function bhava(L, X) { const b = new Array(12); b[0] = L; b[9] = X; const d1 = mod(L - X), d2 = mod(mod(X + Q2) - L);
@@ -281,7 +285,7 @@ const ZI = {
   // the text's formulas (display) and the served places
   jya, koti, capa, paridhi, mandaPhala, sighraPhala, madh, kalpaB, ayanamsa, grahaAt, grahaGati, MEAN_GATI,
   get sunMean() { return sunMeanHook || sunMean; }, set sunMean(f) { sunMeanHook = typeof f === 'function' ? f : null; },
-  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, panchanga, kshana, nextCross, prevCross, elong,
+  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, lambana, panchanga, kshana, nextCross, prevCross, elong,
   varga, VARGA_N, vimshottari, DASHA, K4, ashtakavarga, gochara, grahana, bhoga, kalaRupa, arcText, ganana, SEVEN,
   ENGINE, DISCLAIMER: W.DISCLAIMER,
   FRAMES, get frame() { return FRAME; }, set frame(name) { setFrame(name); }, setFrame,
