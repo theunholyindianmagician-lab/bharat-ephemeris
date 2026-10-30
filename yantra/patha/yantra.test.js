@@ -17,13 +17,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
-const Y = require('./yantra.js');
-const L = require('./vedha-lekha.js');
-const C = require('./ss-chaya.js');
-const U = require('./ss-udaya.js');
-const S = require('./sphuta.js');
+// The sphere is matched to 0.005″ by Mādhava's sine; these measurements are of that build (withSine('madhava')). The default
+// sine is the text's 24 jyās (2026-10-27), whose own departure from the sphere (its kinks, up to ~1.7′) is the table's.
+const Y = require('./yantra.js').withSine('madhava');
+const L = require('./vedha-lekha.js').withSine('madhava');
+const C = require('./ss-chaya.js').withSine('madhava');
+const U = require('./ss-udaya.js').withSine('madhava');
+const S = require('./sphuta.js').withSine('madhava');
 const K = require('./kala-dvara.js');
-const D = require('./ss-drishya.js');
+const D = require('./ss-drishya.js').withSine('madhava');
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI, R = 3438;
 const EPS = Math.asin(1397 / 3438);                                    // the text's greatest declination, for the sphere
@@ -78,11 +80,14 @@ test('[FRAME] yantra.js is sovereign: the gate lists it, it requires only sovere
   assert.deepEqual(reqs.sort(), ['./kala-dvara.js', './sphuta.js', './ss-chaya.js', './ss-grahana.js', './ss-udaya.js']);
   for (const r of reqs) assert.ok(allowed.has(r), r);
   assert.equal(/Math\.(?:sin|cos|tan|asin|acos|atan|atan2|hypot|PI)\b/.test(text), false, 'only the text\'s sine and its arc, and the mūla');
-  const suites = fs.readFileSync(path.join(__dirname, 'scripts', 'test-all.cjs'), 'utf8');
-  assert.ok(suites.includes("'yantra.test.js'"), 'in npm test');
-  const html = fs.readFileSync(path.join(__dirname, 'vedha.html'), 'utf8');
-  assert.ok(html.indexOf('src="yantra.js"') > 0 && html.indexOf('src="yantra.js"') < html.indexOf('src="vedha-lekha.js"'), 'vedha.html loads yantra.js before vedha-lekha.js');
-  assert.ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('"./yantra.js"'), 'cached offline');
+  // the page / service-worker / suite-list checks belong to the browser app (bharat-ephemeris-offline); shastra-patha vendors the module only
+  if (fs.existsSync(path.join(__dirname, 'scripts', 'test-all.cjs'))) {
+    const suites = fs.readFileSync(path.join(__dirname, 'scripts', 'test-all.cjs'), 'utf8');
+    assert.ok(suites.includes("'yantra.test.js'"), 'in npm test');
+    const html = fs.readFileSync(path.join(__dirname, 'vedha.html'), 'utf8');
+    assert.ok(html.indexOf('src="yantra.js"') > 0 && html.indexOf('src="yantra.js"') < html.indexOf('src="vedha-lekha.js"'), 'vedha.html loads yantra.js before vedha-lekha.js');
+    assert.ok(fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8').includes('"./yantra.js"'), 'cached offline');
+  }
 });
 
 // ── the catalogue ─────────────────────────────────────────────────────────────────────────────────
@@ -563,7 +568,13 @@ test('readings: the schema of each instrument; reading → quantities → readin
     if (q.krantiDeg !== undefined) assert.ok(Math.abs(q.krantiDeg - x.q.krantiDeg) < 1e-12, key);
     if (q.unnataDeg !== undefined) assert.ok(Math.abs(q.unnataDeg - x.q.unnataDeg) < 1e-12, key);
     if (q.digamshaDeg !== undefined) assert.ok(Math.abs(q.digamshaDeg - x.q.digamshaDeg) < 1e-12, key);
-    assert.deepEqual(Y.readingOfQuantities(key, { ...x.q, ...q }, { rashi: 6 }), rd, `${key}: reading → quantities → reading`);
+    // every whole field the same; the last (fractional) place within 1e-9 of itself — the float of a round trip, not bit for bit
+    const near = (a, b, at) => {
+      if (typeof a === 'number' && typeof b === 'number') return assert.ok(Number.isInteger(b) ? a === b : Math.abs(a - b) < 1e-9, `${at}: ${a} vs ${b}`);
+      if (a && b && typeof a === 'object') { assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort(), at); for (const k of Object.keys(a)) near(a[k], b[k], `${at}.${k}`); return; }
+      assert.equal(a, b, at);
+    };
+    near(Y.readingOfQuantities(key, { ...x.q, ...q }, { rashi: 6 }), rd, `${key}: reading → quantities → reading`);
   }
   assert.throws(() => Y.checkReading('samrat', { kranti: { amsha: 4 }, gola: 'uttara' }), /needs nata and side/);
   assert.throws(() => Y.checkReading('samrat', { nata: { ghati: 3 }, side: 'purva', kranti: { amsha: 4 } }), /go together/);
@@ -671,4 +682,24 @@ test('the table tier: the same instruments on the text\'s 24 sines, measured aga
   }
   assert.ok(m['altitude (′)'] < 3 && m['azimuth (′)'] < 10, fmt(m));
   t.diagnostic(`[measured] the 24-sine table tier against the sphere: ${fmt(m)}`);
+});
+
+test('[EXACT 13.23] the bowl\'s sinking by its floating and the head\'s flow: the straight vessel keeps the text\'s even reading exactly; the hemisphere runs ahead of it early', () => {
+  const b = Y.kapalaka();
+  for (const load of [0.05, 1 / 6, 0.3]) {
+    const c = b.sinking({ shape: 'cylinder', load });
+    assert.ok(Math.abs(c.tau - (1 - load) / Math.sqrt(load)) < 1e-12, 'cylinder: τ = (1 − load)/√load');
+    assert.ok(Math.abs(c.evenReadingError.most) < 1e-12 && Math.abs(c.startHead - load) < 1e-12 && Math.abs(c.endHead - load) < 1e-12);
+    const h = b.sinking({ load });                                     // the hemisphere: an independent quadrature of dv/√h
+    const vh = (z) => (3 * z * z - z ** 3) / 2, inv = (w) => { let lo = 0, hi = 1; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; vh(m) < w ? lo = m : hi = m; } return lo; };
+    const zE = inv(1 - load); let tau = 0; const n = 20000;
+    for (let i = 0; i < n; i++) { const z = (i + 0.5) * zE / n; tau += 1.5 * z * (2 - z) / Math.sqrt(inv(load + vh(z)) - z) * zE / n; }
+    assert.ok(Math.abs(h.tau - tau) / tau < 1e-6, `${h.tau} vs ${tau}`);
+    assert.ok(h.evenReadingError.most < -0.03, 'the even reading is ahead of the time early in the hemisphere');
+    assert.ok(Math.abs(h.elapsed(h.depthAt(0.5)) - 0.5) < 1e-9 && h.elapsed(h.sinkingDepth) === 1);
+    const p = { capacity: 452, g: 9.8, L: 6 }, hole = h.holeFor({ ...p, time: 1440 });
+    assert.ok(Math.abs(h.period({ ...p, hole }) - 1440) < 1e-9, 'holeFor and period are inverse');
+  }
+  assert.ok(Math.abs(b.NADI_DAYS * 60 * (1 + 1 / 365.25875648) - 1) < 1e-3, 'one nāḍī of the turn is a sixtieth of the turn');
+  assert.throws(() => b.sinking({ load: 0 }), RangeError);
 });

@@ -49,15 +49,19 @@
  * Exact arithmetic where the modules have it; no library trigonometry here.
  */
 (function (root, factory) {
+  // The modules' default sine is the text's 24-jyā table (owner, 2026-10-27: the formulary); the paramparā tiers and the measured
+  // default keep Mādhava's sine, on which their records were measured — this instance is built on it, and the plain text
+  // ({ samskara: null }) is answered by a second instance on the table (the routing at the end).
+  const M = (m) => (m && typeof m.withSine === "function" ? m.withSine("madhava") : m);
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./kala-dvara.js"), require("./sphuta.js"), require("./dhruva.js"), require("./ss-udaya.js"), require("./ss-graha.js"),
-      require("./ss-chaya.js"), require("./ss-grahana.js"), require("./ss-ahargana.js"), require("./panchanga.js"), require("./dasha.js"), require("./muhurta.js"),
-      require("./utsava.js"), require("./parampara.js"),
+    module.exports = factory(require("./kala-dvara.js"), M(require("./sphuta.js")), require("./dhruva.js"), M(require("./ss-udaya.js")), M(require("./ss-graha.js")),
+      M(require("./ss-chaya.js")), M(require("./ss-grahana.js")), require("./ss-ahargana.js"), M(require("./panchanga.js")), M(require("./dasha.js")), M(require("./muhurta.js")),
+      M(require("./utsava.js")), require("./parampara.js"),
       () => ({ registry: require("./corpus/parampara/registry.json"), samskara: require("./corpus/parampara/samskara.json") }),
-      () => require("./samskara.js"), () => require("./parahita-madhyama.js"), () => require("./corpus/research/parampara-apply.json"));
+      () => M(require("./samskara.js")), () => require("./parahita-madhyama.js"), () => require("./corpus/research/parampara-apply.json"));
   } else {
-    root.SSTier = factory(root.KalaDvara, root.Sphuta, root.Dhruva, root.SSUdaya, root.SSGraha, root.SSChaya, root.SSGrahana, root.SSAhargana, root.Panchanga,
-      root.Dasha, root.Muhurta, root.Utsava, root.Parampara, null, () => root.Samskara || null, () => root.ParahitaMadhyama || null,
+    root.SSTier = factory(root.KalaDvara, M(root.Sphuta), root.Dhruva, M(root.SSUdaya), M(root.SSGraha), M(root.SSChaya), M(root.SSGrahana), root.SSAhargana, M(root.Panchanga),
+      M(root.Dasha), M(root.Muhurta), M(root.Utsava), root.Parampara, null, () => M(root.Samskara) || null, () => root.ParahitaMadhyama || null,
       () => (root.ParamparaRecord && root.ParamparaRecord.measured ? { measured: root.ParamparaRecord.measured } : null));
   }
 })(typeof globalThis !== "undefined" ? globalThis : this, function ssTierOf(K, S, D, U, G, C, GH, A, P, DA, MU, UT, PA, nodeCorpus, samskaraModule, parahitaModule, measuredModule, asTable) {
@@ -70,7 +74,7 @@
   const LANKA_OFFSET = MERIDIAN_DEG / 360;           // Laṅkā midnight precedes Greenwich midnight by this part of a day
   const SPAN_YEARS = Object.freeze([-50000, 50000]); // the span the text tier is tested over (deep-time.test.js, tier-unity.test.js)
   const EPSILON_DEG = D.SS_EPSILON_DEG;              // SS 2.28: arc of 1397 on R = 3438
-  const SAVANA_DAY = S.SAVANA_DAY;                   // spandas of sphuta.js's clock in one civil day, exact { num, den }
+  const SAVANA_DAY = S.SAVANA_DAY;                   // one civil day in spandas of the turn, exact { num, den } (D1c)
   const SAMSKARAS = Object.freeze(["parameshvara", "kerala", null]);
   const DEFAULT_SAMSKARA = "parameshvara";           // owner, 2026-10-08 (decision a): the text tier's primary default
   const SUNRISE_DAY = 0.25;                          // Āryabhaṭa's day begins at sunrise at Laṅkā: a quarter day after the text's midnight [reading: registry PAR-epoch-1651700]
@@ -81,7 +85,7 @@
 
   // ── time and place ─────────────────────────────────────────────────────────────────────────────────────
   /** Civil days since midnight at Laṅkā at the Kali epoch (SS 1.45-1.47) of a Julian day in UT. */
-  const daysOfJd = (jd) => (fin(jd, "the Julian day") - KALI_JD0) + LANKA_OFFSET;
+  const daysOfJd = (jd) => (fin(jd, "the day number (JD)") - KALI_JD0) + LANKA_OFFSET;
   /** The Julian day (UT) of a day count t. */
   const jdOfDays = (t) => (fin(t, "the day count") - LANKA_OFFSET) + KALI_JD0;
   const jdOrNull = (t) => (t === null || t === undefined ? null : jdOfDays(t));
@@ -94,18 +98,18 @@
     if (typeof site.palabha === "number") out.palabha = site.palabha;
     return out;
   }
-  /** The spandas (BigInt) of a day count, on sphuta.js's clock. */
+  /** The spandas of the turn ({num, den}, the engine's clock: D1c) of a day count. */
   const spandasOf = (t) => S.spandasOfDays(t);
-  /** The spandas since midnight at Laṅkā at the Kali epoch of a Julian day (UT), on sphuta.js's clock (SAVANA_DAY a civil day). */
+  /** The spandas of the turn since midnight at Laṅkā at the Kali epoch of a Julian day (UT): one civil day = 30⁸·R/S of them. */
   const spandasOfJd = (jd) => S.spandasOfDays(daysOfJd(jd));
   /** The text's mean places at a day count (no saṃskāra): Sphuta.madhyama + SSGraha.meanPlaces. */
   function meanAtDays(t) {
     const m = S.madhyama(S.spandasOfDays(fin(t, "the day count")));
     return { t, sun: m.sun, moon: m.moon, moonApogee: m.moonApogee, node: m.node, sunApogee: m.sunApogee, planets: G.meanPlaces(t) };
   }
-  /** A rational number of spandas { num, den } → days (float), exact up to the last division (sphuta.js's door). */
+  /** A rational number of spandas of the turn { num, den } → civil days (float), exact up to the last division. */
   const daysOfSpandas = (r) => S.daysOfSpandas(r);
-  /** A rational number of spandas { num, den } → the Julian day (UT). */
+  /** A rational number of spandas of the turn { num, den } → the day number (JD, UT). */
   const jdOfSpandas = (r) => jdOfDays(daysOfSpandas(r));
 
   // ── the saṃskāra ──────────────────────────────────────────────────────────────────────────────────────
@@ -119,7 +123,7 @@
   }
   function parampara() {
     if (paramparaLoaded) return paramparaLoaded;
-    if (PA && nodeCorpus) return (paramparaLoaded = PA.load(nodeCorpus()));
+    if (PA && nodeCorpus) return (paramparaLoaded = PA.load(nodeCorpus(), { spandasPerAhoratra: K.SPANDAS_PER_DAY }));   // the registry is checked against the engine's lattice
     throw new Error("ss-tier: Parameśvara's saṃskāra needs the paramparā record — load corpus/parampara/registry.json and samskara.json and call " +
       "SSTier.useParampara(Parampara.load({ registry, samskara })) first");
   }
@@ -211,7 +215,7 @@
     const sunApogee = aps.value.mandoccaDegrees.sun;
     const degOf = (r) => Number((r.num * 9007199254740992n) / r.den) / 9007199254740992 / 3600;
     const mean = (t) => {
-      const Sp = PM.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));   // Āryabhaṭa's canon on its own clock
+      const Sp = S.spandasOfDays(t - SUNRISE_DAY), g = (b) => degOf(PM.parahitaArcsec(b, Sp, { parameshvara: true }));
       return { sun: g("sun"), moon: g("moon"), moonApogee: g("apogee"), node: g("node"), sunApogee };
     };
     const ayanamshaAt = (t) => intercept + slope * t;
@@ -232,9 +236,9 @@
       label: "Kerala paramparā (Parahita + Dṛggaṇita)", labelSa: "केरल-परम्परा (परहित + दृग्गणित)",
       caption: `The mean Sun, Moon, apogee and node of the Parahita karaṇa (Āryabhaṭa's integers over ${PM.YUGA_DAYS.toLocaleString("en-US")} civil days, the Śakābda-saṃskāra from Śaka ${PM.SAKA_ZERO}) ` +
         `with Parameśvara's fractions (Jyotirmīmāṃsā: ${need["PAR-fractions"].value.moon}, node ${need["PAR-fractions"].value.node}, apogee ${need["PAR-fractions"].value.apogee}), counted from sunrise at Laṅkā; ` +
-        `his epoch places at Kali day ${epochKali} (${ep.era.julian} Julian: Sun ${epochPlaces.sun}, Moon ${epochPlaces.moon}, apogee ${epochPlaces.apogee}, node ${epochPlaces.node}) are reproduced ` +
+        `his epoch places at Kali day ${epochKali} (${ep.era.julian}, years of 365.25 days: Sun ${epochPlaces.sun}, Moon ${epochPlaces.moon}, apogee ${epochPlaces.apogee}, node ${epochPlaces.node}) are reproduced ` +
         `to the minute. Āryabhaṭa's Sun apogee ${sunApogee}°; the text's epicycles (SS 2.34-2.38) on these means [reading]; the ayanāṃśa a line through the paramparā's three determinations ` +
-        `(Āryabhaṭa's zero in Kali ${abh.era.kaliYear}, Nīlakaṇṭha's ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay}, Parameśvara's ${par.value.ayanamshaDegrees}° in Kali ${par.value.kaliYearsElapsed}): ${(ratePerYear * 60).toFixed(4)}′ a year [reading]. The five star-planets, mean Jupiter and the rest are the text's.`,
+        `(Āryabhaṭa's zero in Kali ${abh.era.kaliYear}, Nīlakaṇṭha's ${nil.value.ayanamshaAtTheEclipse} at Kali day ${nilDay}, Parameśvara's ${par.value.ayanamshaDegrees}° in Kali ${par.value.kaliYearsElapsed}): ${(ratePerYear * 60).toFixed(4)}′ a year [reading]. The five star-planets, mean Guru and the rest are the text's.`,
       corrects: Object.freeze(["sun", "moon", "moonApogee", "node", "ayanamsha"]), shiftArcmin: Object.freeze(shiftArcmin),
       epochKali, julian: ep.era.julian, epochPlaces: Object.freeze(epochPlaces), sunApogeeDeg: sunApogee, sunriseDay: SUNRISE_DAY, yearDays,
       mean, ayanamshaAt, ayanamshaRateArcsecPerYear: () => ratePerYear * 3600, ayanamshaLine: Object.freeze({ intercept, slope, ratePerYear, residualsArcmin: Object.freeze(lineResidualsArcmin), statedRateArcminPerYear: nil.value.rateArcminPerYear }),
@@ -959,16 +963,17 @@
     vimshottari, muhurtas, moonEvents, shadow, eclipsesNear,
     samskaraDeltas: (opts) => { const T = T_(opts); return T.correction ? samskaraDeltas(T.correction) : null; },
   };
-  // The plain text (samskara: null) runs on the text's own sine, the 24 jyās of 2.17-2.22 (owner, 2026-10-27: the formulary); the
-  // paramparā tiers and the measured default keep Mādhava's sine, on which their records were measured. Every call that asks for
-  // the plain text by { samskara: null } is answered by one instance of this same factory built on the table's modules
-  // ({ samskara: null, sine: "madhava" } keeps Mādhava's); what is loaded into the tier (use*) is loaded into both.
-  if (asTable) return Object.freeze({ ...API, PLAIN_SINE: "table" });
+  // The plain text (samskara: null) runs on the text's own sine, the 24 jyās of 2.17-2.22 (owner, 2026-10-27: the formulary) — the
+  // modules' default; the paramparā tiers and the measured default keep Mādhava's sine, on which their records were measured (this
+  // instance: see the wrapper). Every call that asks for the plain text by { samskara: null } is answered by one instance of this
+  // same factory built on the table's modules ({ samskara: null, sine: "madhava" } keeps Mādhava's); what is loaded into the tier
+  // (use*) is loaded into both.
+  if (asTable) return Object.freeze({ ...API, PLAIN_SINE: "table", SINE: "table" });
   let TABLE = null;
   const tableTier = () => TABLE || (TABLE = ssTierOf(K, S.withSine("table"), D, U.withSine("table"), G.withSine("table"), C.withSine("table"), GH.withSine("table"), A,
     P.withSine("table"), DA.withSine("table"), MU.withSine("table"), UT.withSine("table"), PA, nodeCorpus, samskaraModule, parahitaModule, measuredModule, true));
   const plain = (args) => args.some((x) => x !== null && typeof x === "object" && !Array.isArray(x) && Object.prototype.hasOwnProperty.call(x, "samskara") && x.samskara === null && x.sine !== "madhava");
-  const routed = { PLAIN_SINE: "table" };
+  const routed = { PLAIN_SINE: "table", SINE: S.sine };
   for (const [k, v] of Object.entries(API)) {
     if (typeof v !== "function") routed[k] = v;
     else if (/^use[A-Z]/.test(k)) routed[k] = (...args) => { const r = v(...args); tableTier()[k](...args); return r; };

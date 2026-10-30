@@ -15,7 +15,7 @@ const N = SG.N;
 test('the 108 logic: every limb is an exact integer cell of the lattice; pāda = 200 prāṇas, karaṇa = 1 ghaṭī, tithi = 2', () => {
   const cell = (c) => { assert.equal(N % c, 0n, `${c} divides N`); return N / c; };
   assert.equal(cell(30n), 21870000000n); assert.equal(cell(60n), 10935000000n); assert.equal(cell(27n), 24300000000n);
-  assert.equal(cell(108n), 6075000000n); assert.equal(cell(12n), 54675000000n);
+  assert.equal(cell(108n), 6075000000n); assert.equal(cell(12n), 54675000000n); assert.equal(cell(30n), 30n ** 7n, 'a tithi of arc is a muhūrta, 30⁷');
   assert.equal(cell(108n), 200n * 30375000n, 'a pāda of arc is 200 prāṇas of the turn');
   assert.equal(cell(60n), K.SPANDAS_PER_GHATI, 'a karaṇa of arc is a ghaṭī of the turn');
   assert.equal(N % (108n * 108n), 0n, '108² = 11,664 divides the lattice');
@@ -114,7 +114,7 @@ test('SS 2.48: within a step the tabular difference ÷ 225 is the exact slope of
   }
   // the Moon's true motion swings about its mean by the epicycle: fastest near perigee, slowest near apogee
   const mean = 57753336 * 21600 / 1582237828;
-  const g = []; for (let k = 0; k < 30; k++) g.push(SG.toNum(SG.gati(2000000000000000000n + BigInt(k) * 656100000000n).moon));
+  const g = []; for (let k = 0; k < 30; k++) g.push(SG.toNum(SG.gati(2000000000000000000n + BigInt(k) * SG.SPT).moon));
   assert.ok(Math.min(...g) < mean && Math.max(...g) > mean);
   assert.ok(Math.max(...g) - Math.min(...g) > 100 && Math.max(...g) - Math.min(...g) < 220, 'about 2 × 32/360 × 790′ × the kendra rate');
 });

@@ -68,7 +68,8 @@
   else root.SSGraha = factory(root.Sphuta, root.SSUdaya);
 })(typeof globalThis !== "undefined" ? globalThis : this, function ssGraha(S, U) {
   "use strict";
-  const R = S.R, YUGA = S.YUGA_DAYS, YS = S.YUGA_SPANDAS;                                   // YS: spandas of sphuta.js's clock in a yuga
+  const R = S.R, SPT = S.SPT, RISINGS = S.RISINGS, YUGA = S.YUGA_DAYS;                       // τ in spandas of the turn (D1c)
+  const tq = (T) => (typeof T === "bigint" ? { num: T, den: 1n } : T);
   const YUGA_N = Number(YUGA);
   const SUN_REV = 4320000n, KALPA_YEARS = 4320000000n, YEARS_GONE = 1955880000n;          // 1.29; 1.40; 1.45-1.47
   const Q_NUM = 1811n, Q_DEN = 4n;                                                          // 452¾ yugas at the Kali epoch
@@ -91,17 +92,15 @@
   const fracDeg = (num, den) => Number((num * TWO53) / den) / 9007199254740992 * 360;
 
   // ── mean places (1.53-1.54), exact residues ──────────────────────────────────────────────────────────────
-  /** A count of spandas (BigInt, or { num, den } with den > 0) → [num, den]. */
-  const ratOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" ? [x.num, x.den] : [typeof x === "bigint" ? x : BigInt(x), 1n]);
-  /** Degrees of a body with `rev` revolutions a yuga, at spandas Sp since the Kali epoch (sphuta.js's clock). */
+  /** Degrees of a body with `rev` revolutions a yuga, at τ spandas of the turn since the Kali epoch (days/YUGA = τ/(RISINGS·SPT)). */
   function yugaDeg(rev, Sp) {
-    const [n, d] = ratOf(Sp), den = Q_DEN * YS * d;
-    return fracDeg(mod(rev * (Q_NUM * YS * d + Q_DEN * n), den), den);
+    const t = tq(Sp), den = Q_DEN * RISINGS * SPT * t.den;
+    return fracDeg(mod(rev * (Q_NUM * RISINGS * SPT * t.den + Q_DEN * t.num), den), den);
   }
   /** Degrees of a body with `rev` revolutions a kalpa (1.41-1.44), counted from creation (1,955,880,000 years at Kali). */
   function kalpaDeg(rev, Sp, westward) {
-    const [n, dd] = ratOf(Sp), den = KALPA_YEARS * YS * dd;
-    const d = fracDeg(mod(rev * (YEARS_GONE * YS * dd + SUN_REV * n), den), den);
+    const t = tq(Sp), den = KALPA_YEARS * RISINGS * SPT * t.den;
+    const d = fracDeg(mod(rev * (YEARS_GONE * RISINGS * SPT * t.den + SUN_REV * t.num), den), den);
     return westward ? mod(360 - d, 360) : d;                                               // 1.54: "cakrād viśodhitāḥ"
   }
   /** Mean daily motions in minutes a civil day. */
@@ -148,15 +147,23 @@
     return { kendra: k, paridhi: p, bhujaphala, kotiphala, karna, degrees: (k < 180 ? 1 : -1) * arc / 60 };
   }
 
-  /** 2.43-2.44, 2.56-2.57: the four operations for one planet from its mean places m (one entry of meanPlaces). */
-  function fourSteps(name, m) {
+  /** 2.43-2.44, 2.56-2.57: the four operations for one planet from its mean places m (one entry of meanPlaces).
+   *  opts.asakrt (owner, 2026-10-28; the text's own "asakṛt" of 3.20, 5.9, 11.11 — "yāvat sarvaṃ sthirībhavet"): the steps again
+   *  and again, the first step's śīghra taken from the last manda-true place instead of the mean, until that place stops moving.
+   *  The first pass is the text's four steps exactly; `asakrtPasses` says how many it took. */
+  function fourSteps(name, m, opts) {
     const p = planetOf(name);
-    const s1 = sighra(m.sighrocca - m.mean, p.sighra);                     // 1: śīghra, from the mean planet
-    const p1 = mod(m.mean + s1.degrees / 2, 360);                          //    half of it, on the mean
-    const m2 = manda(m.mandocca - p1, p.manda);                            // 2: manda, from that place
-    const p2 = mod(p1 + m2.degrees / 2, 360);                              //    half of it, on that place
-    const m3 = manda(m.mandocca - p2, p.manda);                            // 3: manda, from that place
-    const p3 = mod(m.mean + m3.degrees, 360);                              //    the whole, on the MEAN planet
+    let s1, p1, m2, p2, m3, p3 = m.mean, passes = 0;
+    for (let it = 0; it < (opts && opts.asakrt ? 60 : 1); it++) {
+      s1 = sighra(m.sighrocca - (it === 0 ? m.mean : p3), p.sighra);       // 1: śīghra, from the mean planet (then the last manda-true)
+      p1 = mod(m.mean + s1.degrees / 2, 360);                              //    half of it, on the mean
+      m2 = manda(m.mandocca - p1, p.manda);                                // 2: manda, from that place
+      p2 = mod(p1 + m2.degrees / 2, 360);                                  //    half of it, on that place
+      m3 = manda(m.mandocca - p2, p.manda);                                // 3: manda, from that place
+      const next = mod(m.mean + m3.degrees, 360);                          //    the whole, on the MEAN planet
+      const moved = Math.abs(mod(next - p3 + 180, 360) - 180); p3 = next; passes = it + 1;
+      if (it > 0 && moved < 1e-11) break;
+    }
     const s4 = sighra(m.sighrocca - p3, p.sighra);                         // 4: śīghra, from the manda-true place
     const longitude = mod(p3 + s4.degrees, 360);                           //    the whole, on it
     // 2.56: the node's correction; 2.57: the argument and the latitude, ÷ the last karṇa
@@ -165,7 +172,7 @@
     const argument = mod((p.inner ? m.sighrocca : longitude) - node, 360);
     const latitude = S.jya(argument) * p.lat / s4.karna;                   // minutes, north +
     return { longitude, latitude, mandaTrue: p3, steps: [p1, p2, p3, longitude], equations: { sighra1: s1, manda2: m2, manda3: m3, sighra4: s4 },
-      sighraKendra: s4.kendra, karna: s4.karna, node, latitudeArgument: argument };
+      sighraKendra: s4.kendra, karna: s4.karna, node, latitudeArgument: argument, asakrtPasses: opts && opts.asakrt ? passes : undefined };
   }
 
   /** The Sun's equation (degrees) at `days`, for 2.46. */
@@ -176,12 +183,12 @@
   /** The true place of one planet: longitude (deg, sidereal), latitude (arcmin, north +), and every step. */
   function truePlace(days, name, opts) {
     const t = instantOf(days, opts);
-    return Object.assign({ name, days: Number(days) }, fourSteps(name, meanPlaces(t)[name]));
+    return Object.assign({ name, days: Number(days) }, fourSteps(name, meanPlaces(t)[name], opts));
   }
   /** True places of all five at `days`: { mars: {longitude, latitude, …}, … }. */
   function truePlaces(days, opts) {
     const t = instantOf(days, opts), m = meanPlaces(t), out = {};
-    for (const n of NAMES) out[n] = Object.assign({ name: n, days: Number(days) }, fourSteps(n, m[n]));
+    for (const n of NAMES) out[n] = Object.assign({ name: n, days: Number(days) }, fourSteps(n, m[n], opts));
     return out;
   }
 
@@ -369,7 +376,7 @@
     else kind = "samāgama";                                                 // 7.20: over a degree, both bright
     const north = c.separation > 0 ? c.a : c.separation < 0 ? c.b : null;   // 7.21
     return { kind, separationArcmin: sep, diameters: { [c.a]: dA, [c.b]: dB }, north, victor: kind === "samāgama" ? null : (c.a === "venus" || c.b === "venus" ? "venus" : north),
-      note: "7.21: the northern, bright, large one wins; 7.23: Venus mostly wins; brightness is not computed" };
+      note: "7.21: the northern, bright, large one wins; 7.23: Śukra mostly wins; brightness is not computed" };
   }
 
   // ── dṛkkarma at an hour angle (7.7-7.10) ─────────────────────────────────────────────────────────────────
@@ -425,9 +432,9 @@
   const VIJAYA = 26;                                                                        // Vijaya's place in that list
   const JUP_REV = PLANETS.jupiter.rev;                                                     // 364,220 a yuga (1.31)
   const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
-  /** Mean Jupiter's revolutions since creation at spandas Sp since the Kali epoch, as the exact fraction num/den:
-   *  364,220 × (1,955,880,000 years + Sp of time) ÷ (4,320,000 years of a yuga) (1.45-1.47, 1.53). */
-  const jupiterRevolutions = (Sp) => { const [n, d] = ratOf(Sp); return { num: JUP_REV * (YEARS_GONE * YS * d + SUN_REV * n), den: SUN_REV * YS * d }; };
+  /** Mean Jupiter's revolutions since creation at τ spandas of the turn since the Kali epoch, as the exact fraction num/den:
+   *  364,220 × (1,955,880,000 years + τ of time) ÷ (4,320,000 years of a yuga) (1.45-1.47, 1.53). */
+  const jupiterRevolutions = (Sp) => { const t = tq(Sp); return { num: JUP_REV * (YEARS_GONE * RISINGS * SPT * t.den + SUN_REV * t.num), den: SUN_REV * RISINGS * SPT * t.den }; };
   /** SS 1.55: "dvādaśaghnā guroryātā bhagaṇā vartamānakaiḥ rāśibhiḥ sahitāḥ śuddhāḥ ṣaṣṭyā syurvijayādayaḥ" — Jupiter's
    *  revolutions gone × 12, with the signs, cleared of sixties: the years from Vijaya. Exact (BigInt) from mean Jupiter
    *  since creation (1.45-1.47). Reading "A" (default, opts.zero 0) [reading]: the signs gone in the current revolution
@@ -444,7 +451,7 @@
     const vijayaIndex = zero === 0 ? remainder : (remainder + 59) % 60;
     const prabhavaIndex = (vijayaIndex + VIJAYA) % 60;
     return { revolutionsGone, signsGone, remainder, vijayaIndex, prabhavaIndex, name: SAMVATSARA[prabhavaIndex], reading: zero === 0 ? "A" : "B",
-      source: "SS 1.55", rule: "(12 × mean Jupiter's revolutions gone since creation + its signs gone) mod 60, counted from Vijaya; " +
+      source: "SS 1.55", rule: "(12 × mean Guru's revolutions gone since creation + its signs gone) mod 60, counted from Vijaya; " +
         (zero === 0 ? "remainder 0 = Vijaya [reading A]" : "remainder 1 = Vijaya [reading B]") + "; names after Vijaya: the standard list [standard]" };
   }
   /** The next instant after `days` at which mean Jupiter enters a sign — where the 1.55 name changes — in civil days since

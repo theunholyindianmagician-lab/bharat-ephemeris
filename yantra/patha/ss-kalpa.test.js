@@ -13,7 +13,7 @@ test("[SS 1.11-12] micro-time lattice: 21,600 breaths = 21,600 kalā of the star
   assert.equal(K.SECONDS_PER_PRANA, 4n);
   assert.equal(K.PRANA_PER_DAY * K.SECONDS_PER_PRANA, K.SECONDS_PER_DAY);
 
-  // Spanda lattice (2⁸·3⁸·5⁸ = 30⁸ = 656,100,000,000 per turn, D1/D1a)
+  // Spanda lattice (30⁸ = 656,100,000,000 a turn: D1/D1a)
   assert.equal(K.SPANDAS_PER_DAY, 656100000000n);
   assert.equal(K.SPANDAS_PER_DAY / K.PRANA_PER_DAY, K.SPANDAS_PER_PRANA);
   assert.equal(K.SPANDAS_PER_PRANA, 30375000n);

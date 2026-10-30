@@ -185,7 +185,7 @@
     if (x && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den !== 0n) return q(x.num, x.den);
     throw new TypeError(`kalachakra: ${what} must be a BigInt or { num, den } of spandas`);
   };
-  const S = (x) => D.spandasOfDays(x);                                          // the clock's door (sphuta.js through dasha.js), to the spanda
+  const S = (x) => { const r = D.spandasOfDays(x); return typeof r === "bigint" ? r : r.den === 1n ? r.num : r; };                                          // the clock's door (sphuta.js through dasha.js), to the spanda
 
   /** The nine periods of one chain from an instant (rational spandas) at which `gone` of its paramāyus (rational years) is
    *  already elapsed; the signs whose years lie inside `gone` are marked elapsed and the running one carries its balance.

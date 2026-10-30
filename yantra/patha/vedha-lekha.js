@@ -235,7 +235,7 @@
   const MODERN_FIELDS = Object.freeze([
     [/^(?:utc|gmt|ist|tai|tt|tdb|ut[012]?|zulu|tz|time_?zone|zone|utc_?offset|offset|iso(?:8601)?|time_?stamp|date_?time|date|time|unix|epoch_?ms|millis|ms|hh?mm(?:ss)?|hours?|minutes?|seconds?|clock)$/i,
       "a modern clock or time-stamp field (UTC style): time is the bowl's count of the turn { ghati, vinadi, prana } and the day is { kali } or a civil date"],
-    [/^(?:jd[enu]?|jdn|mjd|julian_?day|jd_?(?:ut|tt))$/i, "a Julian-day field (JD): the day is { kali }, civil days since the Kali epoch"],
+    [/^(?:jd[enu]?|jdn|mjd|julian_?day|jd_?(?:ut|tt))$/i, "a day-number field (JD): the day is { kali }, civil days since the Kali epoch"],
     [/^(?:ra|dec|decl|declination|right_?ascension|alpha|delta|hour_?angle|ha|az|azimuth|alt|altitude|elev|elevation)$/i,
       "an equatorial or horizontal coordinate field (RA/Dec style): the record holds what the instrument showed — a shadow in aṅgula, a bowl count, an unnata in aṃśa-kalā"],
     [/^(?:wgs_?84|wgs|geodetic|ellipsoid|datum|lat|lng|lon|long|longitude|geo|gps|coords?|coordinates|height|itrf|itrs|egm\d*)$/i,

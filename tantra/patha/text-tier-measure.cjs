@@ -31,7 +31,7 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
 const M = require(path.join(ROOT, 'math-core.js'));
 const ST = require(path.join(ROOT, 'ss-tier.js'));
-const G = require(path.join(ROOT, 'ss-graha.js'));
+const G = require(path.join(ROOT, 'ss-graha.js')).withSine('madhava');   // the measured tiers' sine
 const PA = require(path.join(__dirname, 'parampara-apply.cjs'));
 const REC_PATH = path.join(ROOT, 'corpus', 'research', 'parampara-apply.json');
 

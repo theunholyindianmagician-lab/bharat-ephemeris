@@ -107,6 +107,8 @@ test('every lagna-gaṇḍānta window is centred on a real change of sign, also
 });
 
 test('muhūrtas and the day\'s lagnas are 68905b9\'s, bit for bit, at 10 days from JDN 0 to Kali day 8,388,000 (bisection guards change nothing in range)', () => {
+  // the fixture was recorded with Mādhava's sine (the default 2026-10-07 to 2026-10-27): it is that build's, bit for bit
+  const M = require('./muhurta.js').withSine('madhava');
   const fx = require('./test-fixtures/panchanga-days-68905b9.json');
   const days = fx.days.filter((d) => d.lagnas);
   assert.equal(days.length, 10);

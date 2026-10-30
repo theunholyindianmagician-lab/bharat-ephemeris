@@ -26,8 +26,8 @@
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const M = require(path.join(ROOT, 'math-core.js'));
-const S = require(path.join(ROOT, 'sphuta.js'));
-const SK = require(path.join(ROOT, 'samskara.js'));
+const S = require(path.join(ROOT, 'sphuta.js')).withSine('madhava');   // the records were measured on Mādhava's sine (the modules' default is the text's table)
+const SK = require(path.join(ROOT, 'samskara.js')).withSine('madhava');
 const PA = require(path.join(ROOT, 'parahita-madhyama.js'));
 const Parampara = require(path.join(ROOT, 'parampara.js'));
 const ST = require(path.join(ROOT, 'ss-tier.js'));
@@ -258,7 +258,7 @@ function jointMeasured(from, step, n) {
     return { sun: st(r.map(({ s, p }) => wrap(p.sun + s.ayK - s.sky.surya))), moon: st(r.map(({ s, p }) => wrap(p.moon + s.ayK - s.sky.candra))), el: st(r.map(({ s, p }) => wrap((p.moon - p.sun) - (s.sky.candra - s.sky.surya)))), rahu: st(r.map(({ s, p }) => wrap(p.rahu + s.ayK - s.sky.rahu))) }; };
   const score = (meas) => scoreSet(meas, samples);
   // the planets: nine parameters each through the tier's measured four steps, staged 4 → 6 → 8 → 9
-  const G = require(path.join(ROOT, 'ss-graha.js')), bodies = {};
+  const G = require(path.join(ROOT, 'ss-graha.js')).withSine('madhava'), bodies = {};
   for (const [key, en] of Object.entries(PLANET_EN)) {
     const sky = samples.map((s) => s.skySid[key]);
     const sunOfSample = (s) => { const q = sunAt(s.t); return { lambda: q.sun, anomaly: q.mean.sun - q.mean.sunApogee }; };
@@ -399,7 +399,7 @@ function jointMeasured(from, step, n) {
 // (the planet's own heliocentric longitude for Mercury, Venus; the Sun's for the outer three) each get an epoch shift and a
 // rate (degrees, degrees per Julian century from J2000); the text's four steps run on the shifted means (ss-graha fourSteps).
 // Gauss–Newton with a numerical Jacobian on the dṛk residual over the long span.
-const G = require(path.join(ROOT, 'ss-graha.js'));
+const G = require(path.join(ROOT, 'ss-graha.js')).withSine('madhava');
 const PLANET_EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
 function planetOnShiftedMeans(en, t, T, p) {
   const m = G.meanPlaces(t)[en];

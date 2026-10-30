@@ -17,10 +17,11 @@
  *     multiply by 9 / 65 / 13 (dhana / śata / laya), divide by 85 / 134 / 32 (manda / vailakṣya / rāga): minutes,
  *     SUBTRACTED from the Moon, its apogee and its node. Every number is a Kaṭapayādi word of that verse; the test decodes them.
  *   • Parameśvara (JM p.35): the Moon's minutes diminished by one fifth, the node's by one twelfth, the apogee's whole.
- *   • Mean motions are counted by the CIVIL day (SS 14.19): frac(R·(3/4 + days/1,577,917,500)). The clock is the TURN (D1c): a yuga
- *     is 1,582,237,500 turns of 656,100,000,000 spandas (30⁸, D1), so the wheel here is ℤ / (1,582,237,500 × 30⁸) and a civil day is
- *     the exact rational 138,414,136,500,000,000/210,389 spandas: every mean place is an exact residue and returns to itself after one
- *     yuga. The civil day itself is derived from the turns of the star-wheel (kala-dvara.js, SS 1.34/1.39).
+ *   • Mean motions are counted by the CIVIL day (SS 14.19). Time is the engine's one clock, spandas τ of the star-wheel's turn
+ *     (30⁸ to a turn; owner D1/D1a and the pure turn clock D1c): a civil day is R/S turns of the Sūrya-Siddhānta's wheel
+ *     (R = 1,582,237,828, S = 1,577,917,828, 1.34/1.37 — the same clock as sphuta.js and kala-dvara.js), so days = τ·S/(N·R)
+ *     exactly and the wheel here is ℤ / (1,577,917,500 civil days × N·R/S): every mean place is an exact residue and returns
+ *     to itself after one yuga. The civil day itself is derived from the turns of the star-wheel (kala-dvara.js, SS 1.34/1.39).
  *   • A Śakābda rate of r minutes a year is 200·r revolutions a yuga (4,320,000 years × r ÷ 21,600). Parameśvara's rates are
  *     16.94 (Moon), 97.01 (apogee) and 74.48 (node) revolutions a yuga — not whole numbers, so the tradition's own bīja opened the
  *     wheel; a whole-number bīja keeps it closed. sakabdaRevPerYuga() gives the exact rational.
@@ -33,10 +34,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const YUGA_DAYS = 1577917500n;
-  const N = 656100000000n;                                     // D1: 30⁸ spandas in one turn of the star-wheel (D1a; lattice-invariants.test.js)
-  const RISINGS = 1582237500n;                                 // Gītikā 3: the rotations of the earth (turns of the star-wheel) in a yuga
-  const YUGA_SPANDAS = RISINGS * N;                            // D1c (Design A): the clock is this canon's turn — a yuga is RISINGS turns
-  const SAVANA_DAY = Object.freeze((() => { let a = N * RISINGS, b = YUGA_DAYS; while (b) [a, b] = [b, a % b]; return { num: N * RISINGS / a, den: YUGA_DAYS / a }; })());   // a civil day = N·R/S spandas, exact (138,414,136,500,000,000/210,389)
+  const SPT = 656100000000n;                                    // spandas a turn: 30⁸ (D1, D1a; lattice-invariants.test.js)
+  const CLOCK = Object.freeze({ risings: 1582237828n, savana: 1577917828n });   // the engine's clock: SS 1.34, 1.37 (D1c)
   const ARCSEC = 1296000n;                                     // 360 × 3600
   const REV = Object.freeze({ sun: 4320000n, moon: 57753336n, apogee: 488219n, node: 232226n });
   const RETROGRADE = Object.freeze({ sun: false, moon: false, apogee: false, node: true });
@@ -50,33 +49,34 @@
   });
 
   const mod = (x, m) => ((x % m) + m) % m;
-  const bodyOf = (b) => { if (!(b in REV)) throw new RangeError(`parahita-madhyama: unknown body "${b}"`); return b; };
-  const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
   const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
-  /** A count of spandas: a BigInt, or an exact rational { num, den } (den > 0) → [num, den]. */
-  const ratOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den > 0n ? [x.num, x.den] : [typeof x === "bigint" ? x : BigInt(x), 1n]);
-  const exact = (num, den) => { const g = gcd(num, den) || 1n; return den / g === 1n ? num / g : { num: num / g, den: den / g }; };
-  /** Spandas of this canon's turn since the Kali epoch from civil days (× N·R/S): a BigInt day count exactly (a BigInt when
-   *  whole, else { num, den }); a number to the nearest spanda. */
+  const bodyOf = (b) => { if (!(b in REV)) throw new RangeError(`parahita-madhyama: unknown body "${b}"`); return b; };
+  /** A time in spandas of the turn: a BigInt (whole spandas) or an exact rational {num, den}. */
+  const tq = (T) => (typeof T === "bigint" || typeof T === "number" ? { num: BigInt(T), den: 1n } : { num: BigInt(T.num), den: BigInt(T.den) });
+  const DAY = Object.freeze({ num: SPT * CLOCK.risings, den: CLOCK.savana }), DAY_F = Number(DAY.num) / Number(DAY.den);
+  const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+  /** Civil days since the Kali epoch → spandas of the turn (the engine's clock): exact {num, den} for a whole number of days;
+   *  a fractional (float) day count on the turn lattice, the nearest whole spanda. */
   function spandasOfDays(days) {
-    if (typeof days === "bigint") return exact(days * SAVANA_DAY.num, SAVANA_DAY.den);
-    const whole = Math.floor(days), A = BigInt(whole) * SAVANA_DAY.num, q = floorDiv(A, SAVANA_DAY.den);
-    return q + BigInt(Math.round(Number(A - q * SAVANA_DAY.den) / Number(SAVANA_DAY.den) + (days - whole) * (Number(SAVANA_DAY.num) / Number(SAVANA_DAY.den))));
+    if (typeof days === "bigint" || Number.isSafeInteger(days)) { const n = BigInt(days) * DAY.num, d = DAY.den, g = gcd(n, d) || 1n; return d / g === 1n ? n / g : { num: n / g, den: d / g }; }
+    const whole = Math.floor(days), w = BigInt(whole) * DAY.num, q = floorDiv(w, DAY.den), r = w - q * DAY.den;
+    return q + BigInt(Math.round(Number(r) / Number(DAY.den) + (days - whole) * DAY_F));
   }
 
-  /** Mean longitude at `spandas` (a BigInt or { num, den }) since the Kali epoch, as an exact rational number of arcseconds in [0, 1,296,000). */
+  /** Mean longitude at τ spandas of the turn since the Kali epoch, as an exact rational number of arcseconds in [0, 1,296,000):
+   *  frac(R·(¾·Y + days)/Y), days = τ·S/(N·R) on the engine's clock. */
   function meanArcsec(body, spandas) {
     bodyOf(body);
-    const [S, d] = ratOf(spandas);
-    const den = YUGA_SPANDAS * d;
-    const t = YUGA_SPANDAS * 3n / 4n * d + S;                  // spandas since the start of the yuga (¾ of it gone at the Kali start)
+    const T = tq(spandas), cd = SPT * CLOCK.risings * T.den;    // τ/(N·R) turns of the clock → ×S civil days
+    const den = YUGA_DAYS * cd;
+    const t = KALI_START_ELAPSED * cd + CLOCK.savana * T.num;  // (days since the start of the yuga) × cd
     const num = RETROGRADE[body] ? mod(-(t * REV[body]), den) : mod(t * REV[body], den);
     return { num: num * ARCSEC, den };
   }
   /** Kali years elapsed minus 3179 minus 444: the n of the Śakābda rule, as an exact rational. */
   function sakabdaYears(spandas) {
-    const [S, d] = ratOf(spandas);
-    return { num: S * REV.sun - (SAKA_KALI_OFFSET + SAKA_ZERO) * YUGA_SPANDAS * d, den: YUGA_SPANDAS * d };
+    const T = tq(spandas), cd = SPT * CLOCK.risings * T.den;
+    return { num: CLOCK.savana * T.num * REV.sun - (SAKA_KALI_OFFSET + SAKA_ZERO) * YUGA_DAYS * cd, den: YUGA_DAYS * cd };
   }
   /** Śakābda minutes to SUBTRACT (exact rational); `parameshvara` applies his 1/5 and 1/12. The Sun gets none. */
   function sakabdaMinutes(body, spandas, { parameshvara = true } = {}) {
@@ -119,5 +119,5 @@
     return Number((d * 1000000n * YUGA_DAYS) / (den * rate)) / 1e6;   // × synodic month (YUGA_DAYS/rate)
   }
 
-  return Object.freeze({ YUGA_DAYS, N, RISINGS, YUGA_SPANDAS, SAVANA_DAY, spandasOfDays, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, meanArcsec, sakabdaYears, sakabdaMinutes, sakabdaRevPerYuga, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
+  return Object.freeze({ YUGA_DAYS, SPT, N: SPT, CLOCK, REV, RETROGRADE, SAKABDA, SAKA_ZERO, SAKA_KALI_OFFSET, spandasOfDays, meanArcsec, sakabdaYears, sakabdaMinutes, sakabdaRevPerYuga, parahitaArcsec, toDegMin, meanSyzygyOffsetDays });
 });

@@ -90,13 +90,14 @@
   else root.Samskara = factory(root.Sphuta, root.ParahitaMadhyama, root.Katapayadi, root.KalaDvara, root.SSUdaya, root.SSChaya, root.SSGraha, root.SSGrahana, root.SSDrishya, root.VedhaLekha);
 })(typeof globalThis !== "undefined" ? globalThis : this, function samskaraOf(S, PM, KP, K, U, C, GR, GH, D, V) {
   "use strict";
-  const R = S.R, TURN = K.SPANDAS_PER_DAY, TURN_N = Number(K.SPANDAS_PER_DAY);   // TURN: the kapāla's lattice, spandas of one ahorātra
+  // time: τ spandas of the star-wheel's turn (the engine's clock, D1c: sphuta.js); civil days = τ·CIV/(SPT·RISINGS) exactly
+  const SPT = S.SPT, RISINGS = S.RISINGS, CIV = S.YUGA_DAYS, R = S.R, SPT_N = Number(S.SPT);
+  const tq = (T) => (typeof T === "bigint" || typeof T === "number" ? { num: BigInt(T), den: 1n } : { num: BigInt(T.num), den: BigInt(T.den) });
   const VINADI_PER_DAY = 3600;                                          // 60 nāḍī × 60 vināḍī (SS 1.11)
   const mod = (a, m) => ((a % m) + m) % m;
   const wrapArcmin = (a) => mod(a + 10800, 21600) - 10800;
   const bmod = (a, m) => ((a % m) + m) % m;
   const big = (x) => (typeof x === "bigint" ? x : BigInt(x));
-  const spOf = (x) => (x && typeof x === "object" && typeof x.num === "bigint" && typeof x.den === "bigint" && x.den > 0n ? [x.num, x.den] : [big(x), 1n]);   // spandas: BigInt or { num, den }
   const TWO53 = 9007199254740992n;
   const fracDeg = (num, den) => Number((num * TWO53) / den) / 9007199254740992 * 360;
 
@@ -109,10 +110,10 @@
 
   // ── the two canons ─────────────────────────────────────────────────────────────────────────────────
   const CANONS = Object.freeze({
-    surya: Object.freeze({ name: "surya", Y: S.YUGA_DAYS, YS: S.YUGA_SPANDAS, SAVANA_DAY: S.SAVANA_DAY, spandasOfDays: S.spandasOfDays, qNum: 1811n, qDen: 4n, trueplaces: true,
+    surya: Object.freeze({ name: "surya", Y: S.YUGA_DAYS, qNum: 1811n, qDen: 4n, trueplaces: true,
       rev: Object.freeze({ sun: S.REV.sun, moon: S.REV.moon, moonApogee: S.REV.moonApogee, node: S.REV.node }),
       source: "Sūrya-Siddhānta 1.29-1.37, 1.45-1.47 (sphuta.js): frac(R·(1811/4 + days/1,577,917,828))" }),
-    aryabhata: Object.freeze({ name: "aryabhata", Y: PM.YUGA_DAYS, YS: PM.YUGA_SPANDAS, SAVANA_DAY: PM.SAVANA_DAY, spandasOfDays: PM.spandasOfDays, qNum: 3n, qDen: 4n, trueplaces: false,
+    aryabhata: Object.freeze({ name: "aryabhata", Y: PM.YUGA_DAYS, qNum: 3n, qDen: 4n, trueplaces: false,
       rev: Object.freeze({ sun: PM.REV.sun, moon: PM.REV.moon, moonApogee: PM.REV.apogee, node: PM.REV.node }),
       source: "Āryabhaṭīya, Gītikāpāda 3 (parahita-madhyama.js): frac(R·(3/4 + days/1,577,917,500)); mean places only" }),
   });
@@ -171,14 +172,13 @@
   /** Exact mean places of the canon at day t (cached; the BigInt residues of sphuta.js / parahita-madhyama.js). */
   function baseOf(canon) {
     const cache = new Map();
-    const den600 = 4n * canon.YS;
     return function base(t) {
       let b = cache.get(t);
       if (b) return b;
-      const Sp = canon.spandasOfDays(t);
+      const Sp = S.spandasOfDays(t);
       if (canon.name === "surya") {
-        const m = S.madhyama(Sp);
-        const theta = fracDeg(bmod(600n * (1811n * canon.YS + 4n * Sp), den600), den600);   // 3.9: 600 librations a yuga
+        const m = S.madhyama(Sp), T = tq(Sp), cd = SPT * RISINGS * T.den, den600 = 4n * canon.Y * cd;   // days = τ·CIV/cd
+        const theta = fracDeg(bmod(600n * (1811n * canon.Y * cd + 4n * CIV * T.num), den600), den600);   // 3.9: 600 librations a yuga
         b = { sun: m.sun, moon: m.moon, moonApogee: m.moonApogee, node: m.node, sunApogee: m.sunApogee, theta };
       } else {
         b = {};
@@ -469,9 +469,9 @@
     if (v && typeof v === "object" && v.kali !== undefined) {
       only(v, ["kali", "kapala", "calibration"], where);
       if (!Number.isInteger(v.kali)) throw new TypeError(`samskara: ${where}.kali must be an integer`);
-      const r = K.savanaSpandasAt(v.kali, v.kapala || {}, { calibration: v.calibration || "nakshatra", canon: canonName === "aryabhata" ? "aryabhata" : "surya" });
-      const sd = canonOf(canonName).SAVANA_DAY, frac = r.num * sd.den - BigInt(v.kali) * sd.num * r.den;   // spandas past the Kali day's origin
-      return v.kali + ratNum(rat(frac, r.den * sd.num));
+      const r = K.turnSpandasAt(v.kali, v.kapala || {}, { calibration: v.calibration || "nakshatra", canon: canonName === "aryabhata" ? "aryabhata" : "surya" });
+      const d = K.daysOfTurnSpandas(r);                                       // exact civil days
+      return v.kali + ratNum(rat(d.num - BigInt(v.kali) * d.den, d.den));
     }
     throw new TypeError(`samskara: ${where} is days since the Kali epoch or { kali, kapala, calibration }`);
   }
@@ -830,18 +830,18 @@
     const [p, q] = simplestBetween(1 / (hi - fl), 1 / (lo - fl), depth + 1);
     return [BigInt(fl) * p + q, p];
   }
-  /** The corrected mean place in the whole-number form, EXACT: frac(±R′·(Q + spandas ÷ YS)) turned to arcseconds, plus
+  /** The corrected mean place in the whole-number form, EXACT: frac(±R′·(Q + days ÷ Y)), days = τ·S/(N·R) on the turn clock, turned to arcseconds, plus
    *  the dhruva D (whole arcseconds, or {num, den}); a rational {num, den} in [0, 1,296,000). Retrograde for the node. */
   function wholeMeanArcsec(canonName, body, revCorrected, dhruvaArcsec, spandas) {
-    const c = canonOf(canonName), [Sp, sd] = spOf(spandas), den = c.qDen * c.YS * sd, Dr = toRat(dhruvaArcsec ?? 0n);
-    const num = bmod((RETRO[body] ? -1n : 1n) * big(revCorrected) * (c.qNum * c.YS * sd + c.qDen * Sp), den);
+    const c = canonOf(canonName), T = tq(spandas), cd = SPT * RISINGS * T.den, den = c.qDen * c.Y * cd, Dr = toRat(dhruvaArcsec ?? 0n);
+    const num = bmod((RETRO[body] ? -1n : 1n) * big(revCorrected) * (c.qNum * c.Y * cd + c.qDen * CIV * T.num), den);
     return rat(bmod(num * 1296000n * Dr.den + Dr.num * den, 1296000n * den * Dr.den), den * Dr.den);
   }
   /** The Śakābda form, EXACT, in parahita-madhyama.js's convention: minutes to SUBTRACT = (mul ÷ div) × (Śaka years elapsed
-   *  − zeroYear), Śaka years = spandas × Sun revolutions ÷ YS − 3179. Returns {num, den}. */
+   *  − zeroYear), Śaka years = days × Sun revolutions ÷ Y − 3179, days = τ·S/(N·R). Returns {num, den}. */
   function sakabdaMinutes(form, spandas) {
-    const c = canonOf(form.canon), Z = toRat(form.zeroYear), [Sp, sd] = spOf(spandas);
-    const n = Sp * c.rev.sun * Z.den - (BigInt(SAKA_KALI) * Z.den + Z.num) * c.YS * sd, d = c.YS * sd * Z.den;
+    const c = canonOf(form.canon), Z = toRat(form.zeroYear), T = tq(spandas), cd = SPT * RISINGS * T.den;
+    const n = CIV * T.num * c.rev.sun * Z.den - (BigInt(SAKA_KALI) * Z.den + Z.num) * c.Y * cd, d = c.Y * cd * Z.den;
     return rat(n * big(form.mul), d * big(form.div));
   }
   /** The place under a Śakābda form: the canon's own mean place less the minutes, exact arcseconds in [0, 1,296,000). */
@@ -918,7 +918,7 @@
     }
     const R2 = (b) => (bodies[b] ? bodies[b].corrected : canon.rev[b]);
     out.whole = { canon: canon.name, epoch, bodies, chain: chainOf(canon, R2("sun"), R2("moon"), opts.keep || "risings"), refit: { chi2: refit.chi2, dof: refit.dof, chi2PerDof: refit.chi2PerDof, residuals: refit.residuals.after.rms, inequalities: refit.residuals.after.inequalities, deltas: refit.deltas },
-      closed: true, rule: "corrected mean = frac(R′·(Q + days ÷ Y)) + D: R′ an integer, D whole vikalās — wholeMeanArcsec() gives it exactly; after one yuga (YS spandas of the turn) it returns to itself" };
+      closed: true, rule: "corrected mean = frac(R′·(Q + days ÷ Y)) + D: R′ an integer, D whole vikalās — wholeMeanArcsec() gives it exactly; after Y civil days (Y·N·R/S spandas of the turn) it returns to itself" };
     // (b) the Śakābda form from the free fit: Δλ = Δε + r·(years − years at the epoch), r = ±δn·21600/Rsun minutes a year
     const yEpoch = epoch * rsun / Yn - SAKA_KALI;
     for (const n of revs) {
@@ -1185,9 +1185,9 @@
       const m = K.mana("surya"), nak = m.nakshatra, sav = m.savana;
       const reading = (t) => {
         if (ec.read === false) return t;                                            // days, unrounded (for the exact loop)
-        const kali = Math.floor(t), turn = (t - kali) * TURN_N * Number(nak) / Number(sav);
+        const kali = Math.floor(t), turn = (t - kali) * SPT_N * Number(nak) / Number(sav);
         const r = BigInt(Math.round(turn / Number(K.SPANDAS_PER_PRANA))) * K.SPANDAS_PER_PRANA;      // read to the prāṇa
-        if (r >= TURN) return { kali, kapala: K.spandasToKapala(BigInt(Math.round((t - kali) * TURN_N / Number(K.SPANDAS_PER_PRANA))) * K.SPANDAS_PER_PRANA), calibration: "savana" };
+        if (r >= SPT) return { kali, kapala: K.spandasToKapala(BigInt(Math.round((t - kali) * SPT_N / Number(K.SPANDAS_PER_PRANA))) * K.SPANDAS_PER_PRANA), calibration: "savana" };
         const k = K.spandasToKapala(r);
         return { kali, kapala: { ghati: Number(k.ghati), vinadi: Number(k.vinadi), prana: Number(k.prana) }, calibration: "nakshatra" };
       };

@@ -127,6 +127,8 @@ test('a polar site loses no year: festivals no day can hold are listed as unplac
 });
 
 test('moonrise is 68905b9\'s, bit for bit, at 60 days from JDN 0 to Kali day 8,388,000 (moonEvent refactor and bisection guard change nothing in range)', () => {
+  // the fixture was recorded with Mādhava's sine (the default 2026-10-07 to 2026-10-27): it is that build's, bit for bit
+  const U = require('./utsava.js').withSine('madhava');
   const fx = require('./test-fixtures/panchanga-days-68905b9.json');
   for (const d of fx.days) assert.deepStrictEqual(U.moonrise(d.N, fx.site), d.moonrise, `moonrise ${d.N}`);
   assert.ok(fx.days.filter((d) => d.moonrise !== null).length >= 55);

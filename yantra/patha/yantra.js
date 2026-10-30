@@ -443,6 +443,37 @@
 
   /** कपालक — the bowl of 13.23: a copper vessel with a hole beneath, set in clean water, sinks sixty times in an ahorātra.
    *  An ahorātra of the turn is 60 nāḍī (1.12), 21,600 prāṇa (1.11): one sinking of a true bowl is 360 prāṇa, 6° of the turn. */
+  /** The bowl's sinking, exactly (owner, 2026-10-27: "whatever is perfect for the model"). A thin bowl floats while the
+   *  water it puts aside equals its own load and the water inside; the water comes in by the hole at the speed of a fall
+   *  through the head h — the outer depth less the inner — √(2gh). shape "hemisphere" (depths in its radius; filled part
+   *  (3z² − z³)/2 of the whole) or "cylinder" (depths in its height; z); load: the empty bowl's own displacement as a part of
+   *  its capacity, 0 < load < 1 (13.23 gives no measures, so it is the maker's). By the mūla alone. */
+  function sinkingOf({ shape = "hemisphere", load } = {}) {
+    if (shape !== "hemisphere" && shape !== "cylinder") throw new RangeError("yantra: the bowl is a \"hemisphere\" or a \"cylinder\"");
+    if (!(fin(load) && load > 0 && load < 1)) throw new RangeError("yantra: load is the empty bowl's displacement as a part of its capacity, 0 < load < 1");
+    const hemi = shape === "hemisphere";
+    const v = hemi ? (z) => (3 * z * z - z * z * z) / 2 : (z) => z, dv = hemi ? (z) => 1.5 * z * (2 - z) : () => 1;
+    const depthOfPart = (w) => { if (!hemi) return w; let lo = 0, hi = 1; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (v(m) < w) lo = m; else hi = m; } return (lo + hi) / 2; };
+    const outer = (z) => depthOfPart(load + v(z)), head = (z) => outer(z) - z;
+    const zEnd = depthOfPart(1 - load), f = (z) => dv(z) / Math.sqrt(head(z));
+    const simpson = (a, b, n) => { const h = (b - a) / n; let sum = f(a) + f(b); for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h); return sum * h / 3; };
+    const N = 4096, tau = simpson(0, zEnd, N);
+    const elapsed = (z) => { if (!(fin(z) && z >= 0 && z <= zEnd + 1e-15)) throw new RangeError("yantra: the inner depth lies between 0 and the sinking depth"); return z === 0 ? 0 : simpson(0, Math.min(z, zEnd), Math.max(2, 2 * Math.ceil(N * Math.min(z, zEnd) / zEnd / 2))) / tau; };
+    const even = (z) => v(z) / (1 - load);                                                            // the text's reading: the part of the filling
+    const depthAt = (part) => { if (!(fin(part) && part >= 0 && part <= 1)) throw new RangeError("yantra: part 0…1"); let lo = 0, hi = zEnd; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (elapsed(m) < part) lo = m; else hi = m; } return (lo + hi) / 2; };
+    let most = 0, at = 0;
+    for (let i = 1; i < 200; i++) { const z = zEnd * i / 200, d = elapsed(z) - even(z); if (Math.abs(d) > Math.abs(most)) { most = d; at = z; } }
+    return Object.freeze({ shape, load, sinkingDepth: zEnd, startHead: head(0), endHead: head(zEnd), tau,
+      /** the inner depth → the part of one sinking gone by (exact), and the text's even reading */
+      elapsed, even, head, outer, depthAt,
+      /** the most the even reading departs from the exact one, and where (inner depth) */
+      evenReadingError: { most, atDepth: at, atPart: elapsed(at) },
+      /** one sinking's time: capacity ÷ (cd · hole · √(2 g L)) × τ, in the caller's units (L the radius or height) */
+      period: ({ capacity, hole, g, L, cd = 1 }) => capacity * tau / (cd * hole * Math.sqrt(2 * g * L)),
+      /** the hole that makes one sinking last `time` (one nāḍī of the turn is NADI_DAYS civil days) */
+      holeFor: ({ capacity, time, g, L, cd = 1 }) => capacity * tau / (cd * time * Math.sqrt(2 * g * L)),
+      source: "the exact form of SS 13.23: the bowl's floating and the head's flow" });
+  }
   function kapalaka() {
     const unitOf = (sinks, fraction) => {
       if (!Number.isInteger(sinks) || sinks < 1) throw new RangeError("yantra: sinks is the whole number of sinkings between the two transits");
@@ -457,7 +488,7 @@
     };
     const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; };
     return Object.freeze({ key: "kapalaka", deva: CAT.kapalaka.deva, iast: CAT.kapalaka.iast, ledger: CAT.kapalaka.ledger, tag: CAT.kapalaka.tag,
-      NOMINAL_SINKS: 60, TURN_PRANAS: TURN, ASUS_PER_DAY, source: "SS 13.23 (sixty sinkings), 1.11-1.12 (the turn's units), 1.34-1.37 (turn and civil day)",
+      NOMINAL_SINKS: 60, TURN_PRANAS: TURN, ASUS_PER_DAY, NADI_DAYS: ASU_PER_GHATI / ASUS_PER_DAY, sinking: sinkingOf, source: "SS 13.23 (sixty sinkings), 1.11-1.12 (the turn's units), 1.34-1.37 (turn and civil day)",
       /** Calibration (1.12 with 13.23): `sinks` whole sinkings and `fraction` of a filling between two transits of one star
        *  (one turn) → the bowl's unit in prāṇas of the turn (exact when the fraction is a { num, den }), its sinkings in a
        *  turn, and its drift: the nāḍīs it counts in a turn less 60. */

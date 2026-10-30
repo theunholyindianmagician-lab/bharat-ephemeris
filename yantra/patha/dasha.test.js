@@ -46,7 +46,7 @@ test('51.1, 61.1, 62.1, 63.1: every sub-level divides by the whole of 120 ("sarv
 test('five levels, exact: every level\'s nine children add up to the parent to the spanda', () => {
   const md = Dh.mahadashas(0n, 3, Dh.q(1n, 3n));
   const total = Dh.sub(md.periods[8].end, md.periods[0].start);
-  assert.equal(Dh.cmp(total, Dh.q(120n * 240302370127500n, 1n)), 0); assert.equal(1582237828n * 656100000000n, 240302370127500n * 4320000n);   // D1c: the text's year is N·R/4,320,000 spandas of the turn, a whole number
+  assert.equal(Dh.cmp(total, Dh.mul(Dh.q(120n, 1n), Dh.q(1577917828n * 656100000000n * 1582237828n, 4320000n * 1577917828n))), 0);   // the saura year on the turn clock: S/4,320,000 days × N·R/S (D1c)
   const walk = (p, depth) => {
     if (p.level === 4) return;
     const kids = Dh.subPeriods(p);
@@ -66,7 +66,7 @@ test('46.16: the balance is the lord\'s years × the part of the nakṣatra stil
   assert.equal(Dh.cmp(md.balanceYears, Dh.q(27n, 2n)), 0);      // 18 × 3/4
   const b = Dh.vimshottari(K.kaliDayFromCivil({ calendar: 'gregorian', year: 2000, month: 1, day: 1 }) + 0.5);
   assert.equal(b.birth.nakshatraName, 'Svātī');
-  const chain = Dh.chainAt(b, b.birth.birthSpandas + 1n);
+  const chain = Dh.chainAt(b, Dh.add(b.birth.birthSpandas, Dh.q(1n, 1n)));   // one spanda of the turn after birth (an exact {num, den}, D1c)
   assert.equal(chain.length, 5);
   assert.equal(chain[0].name, 'Rāhu');
 });

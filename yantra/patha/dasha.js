@@ -12,16 +12,17 @@
  *   61.1, 62.1 ("kha-arka" = 120), 63.1 ("kha-sūrya" = 120): the same rule for pratyantar, sūkṣma and prāṇa.
  * BPHS does not say how long a daśā year is. The default is the text's year — twelve solar months (Sūrya-Siddhānta 14.10),
  * 1,577,917,828 ÷ 4,320,000 civil days — and the owner may choose another (see YEAR).
- * Every period is an exact rational number of spandas; at every level the children add up to the parent exactly.
- * Browser: window.Dasha (needs window.Panchanga, window.KalaDvara, window.Sphuta); node: module.exports.
+ * Every period is an exact rational number of spandas of the turn (the engine's clock, kala-dvara.js: a civil day is
+ * 30⁸·R/S of them, owner D1/D1a/D1c); at every level the children add up to the parent exactly.
+ * Browser: window.Dasha (needs window.Panchanga, window.KalaDvara); node: module.exports.
  */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./kala-dvara.js"), require("./sphuta.js"));
-  else root.Dasha = factory(root.Panchanga, root.KalaDvara, root.Sphuta);
-})(typeof globalThis !== "undefined" ? globalThis : this, function dashaOf(P, K, SPH) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./panchanga.js"), require("./kala-dvara.js"));
+  else root.Dasha = factory(root.Panchanga, root.KalaDvara);
+})(typeof globalThis !== "undefined" ? globalThis : this, function dashaOf(P, K) {
   "use strict";
   function build(P) {
-  const SAVANA = SPH.SAVANA_DAY;                       // spandas of sphuta.js's clock in one civil day, exact { num, den }
+  const SD = K.SAVANA_DAY;                          // one civil day in spandas of the turn (kala-dvara.js: N·R/S, exact)
   const LORDS = Object.freeze(["Sūrya", "Candra", "Maṅgala", "Rāhu", "Guru", "Śani", "Budha", "Ketu", "Śukra"]);
   const YEARS = Object.freeze([6n, 10n, 7n, 18n, 16n, 19n, 17n, 7n, 20n]);
   const TOTAL = 120n;
@@ -38,7 +39,11 @@
   const add = (a, b) => q(a.num * b.den + b.num * a.den, a.den * b.den);
   const sub = (a, b) => q(a.num * b.den - b.num * a.den, a.den * b.den);
   const mul = (a, b) => q(a.num * b.num, a.den * b.den);
+  const div = (a, b) => q(a.num * b.den, a.den * b.num);
   const cmp = (a, b) => { const d = a.num * b.den - b.num * a.den; return d < 0n ? -1 : d > 0n ? 1 : 0; };
+  /** an instant in spandas of the turn: a BigInt or an exact {num, den} */
+  const asQ = (x) => (typeof x === "bigint" ? q(x, 1n) : q(x.num, x.den));
+  const floorQ = (a) => a.num / a.den - (a.num % a.den < 0n ? 1n : 0n);
 
   /** 46.12-46.13: the lord (0…8) of a nakṣatra (1 = Aśvinī … 27 = Revatī). */
   function lordOfNakshatra(n) {
@@ -58,15 +63,15 @@
     }
     throw new TypeError("dasha: year must be a name in YEAR or { num, den } civil days (BigInt)");
   }
-  /** Years (rational) → spandas (rational): × the year's civil days × the spandas of a civil day. */
-  const yearsToSpandas = (years, year) => mul(years, mul(q(year.num, year.den), q(SAVANA.num, SAVANA.den)));
+  /** Years (rational) → spandas of the turn (rational): years × civil days a year × N·R/S. */
+  const yearsToSpandas = (years, year) => mul(years, q(year.num * SD.num, year.den * SD.den));
 
-  /** Mahādaśās from a birth instant (spandas, BigInt), the birth nakṣatra (1…27) and the elapsed fraction of it ({num, den}). */
+  /** Mahādaśās from a birth instant (spandas of the turn, BigInt or {num, den}), the birth nakṣatra (1…27) and the elapsed fraction of it ({num, den}). */
   function mahadashas(birthSpandas, nakshatra, elapsed, opts) {
     const year = yearOf(opts);
     const L0 = lordOfNakshatra(nakshatra);
     const gone = mul(q(YEARS[L0], 1n), elapsed);                                  // 46.16: elapsed part of the birth daśā
-    let start = sub(q(birthSpandas, 1n), yearsToSpandas(gone, year));             // the daśā began before birth
+    let start = sub(asQ(birthSpandas), yearsToSpandas(gone, year));               // the daśā began before birth
     const out = [];
     for (let i = 0; i < 9 * ((opts && opts.cycles) || 1); i++) {
       const L = (L0 + i) % 9;
@@ -91,7 +96,7 @@
   }
   /** The chain of periods (down to `depth` levels, max 5) running at an instant (spandas, BigInt or {num, den}). */
   function chainAt(md, instant, depth = 5) {
-    const t = typeof instant === "bigint" ? q(instant, 1n) : instant;
+    const t = asQ(instant);
     let list = md.periods, chain = [];
     for (let lvl = 0; lvl < depth; lvl++) {
       const p = list.find((x) => cmp(x.start, t) <= 0 && cmp(t, x.end) < 0);
@@ -107,11 +112,11 @@
   function birthState(tDays, opts) {
     const L = P.limbsAt(tDays);
     const method = (opts && opts.balance) || "time";
-    const S = (x) => SPH.spandasOfDays(x);                                 // the clock's door (sphuta.js), to the spanda
+    const S = (x) => asQ(K.turnSpandasOfDays(x));                                  // the instant on the turn clock
     let elapsed, start = null, end = null;
     if (method === "time") {
       start = P.prevChange(tDays, "nakshatra"); end = P.nextChange(tDays, "nakshatra");
-      elapsed = q(S(tDays) - S(start), S(end) - S(start));
+      elapsed = div(sub(S(tDays), S(start)), sub(S(end), S(start)));
     } else if (method === "arc") {
       const into = ((L.moon % (800 / 60)) + 800 / 60) % (800 / 60);
       elapsed = q(BigInt(Math.round(into * 60 * 1e6)), 800n * 1000000n);
@@ -123,18 +128,17 @@
     const b = birthState(tDays, opts);
     return { birth: b, ...mahadashas(b.birthSpandas, b.nakshatra, b.elapsed, opts) };
   }
-  /** A rational spanda count → civil date and local mean time at a site (deśāntara in degrees). */
+  /** A rational count of spandas of the turn → civil date and local mean time at a site (deśāntara in degrees of the civil day). */
   function toCivil(r, deshantara = 0, calendar = "gregorian") {
-    const local = add(r, mul(q(BigInt(Math.round(deshantara * 1e6)), 360000000n), q(SAVANA.num, SAVANA.den)));   // the deśāntara: a part of the civil day
-    const whole = local.num / local.den - (local.num % local.den < 0n ? 1n : 0n);
-    const wd = whole * SAVANA.den, day = wd / SAVANA.num - (wd % SAVANA.num < 0n ? 1n : 0n);   // the civil day: ⌊whole ÷ SAVANA⌋
-    const within = Number(wd - day * SAVANA.num) / Number(SAVANA.num) * 24;
+    const local = add(mul(asQ(r), q(SD.den, SD.num)), q(BigInt(Math.round(deshantara * 1e6)), 360000000n));   // civil days, local mean time
+    const day = floorQ(local);
+    const within = Number((local.num - day * local.den) * 1000000000000n / local.den) / 1e12 * 24;
     const h = Math.floor(within), m = Math.floor((within - h) * 60), s = Math.floor(((within - h) * 60 - m) * 60);
     return { ...K.civilFromKaliDay(Number(day), calendar), time: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` };
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => dashaOf(P.withSine(name), K, SPH), LORDS, YEARS, TOTAL, LEVELS, YEAR, yearOf, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, cmp,
-    SAVANA_DAY: SAVANA, yearsToSpandas, spandasOfDays: (x) => SPH.spandasOfDays(x) });
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => dashaOf(P.withSine(name), K), LORDS, YEARS, TOTAL, LEVELS, YEAR, yearOf, lordOfNakshatra, mahadashas, subPeriods, chainAt, birthState, vimshottari, toCivil, q, add, sub, mul, div, cmp,
+    SAVANA_DAY: SD, yearsToSpandas, spandasOfDays: (x) => { const r = K.turnSpandasOfDays(x); return r.den === 1n ? r.num : asQ(r); } });
   }
   return build(P);
 });

@@ -64,7 +64,7 @@ test('[paramparā] the registry holds its own rules: shape, vocabulary, a source
     const c = K.civilFromKaliDay(d, 'julian'), julian = `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
     assert.deepEqual(broken((r) => { r.records.find((x) => x.id === 'SDip-72').era = { kaliDay: d, julian }; }), [], julian);
   }
-  assert.ok(broken((r) => { r.records.find((x) => x.id === 'SDip-72').era = { kaliDay: 1652000, julian: '23 Jan 1422' }; }).some((e) => /Julian date/.test(e)));
+  assert.ok(broken((r) => { r.records.find((x) => x.id === 'SDip-72').era = { kaliDay: 1652000, julian: '23 Jan 1422' }; }).some((e) => /Julian date|JD/.test(e)));
   assert.ok(broken((r) => { r.records[0].class = 'legend'; }).some((e) => /class/.test(e)));
   assert.ok(broken((r) => { r.records.find((x) => x.status === 'excluded').why = ''; }).some((e) => /needs a why/.test(e)));
   assert.throws(() => PP.load({ registry: { ...REG, records: [...REG.records, { ...REG.records[0] }] } }), /duplicate id/);

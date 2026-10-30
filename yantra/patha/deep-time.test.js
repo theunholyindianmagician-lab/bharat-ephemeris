@@ -147,9 +147,10 @@ test("the two tiers differ as the record says: the saṃskāra's Moon is behind 
   const lo = -corr.moonArcmin / 60 / 15 * 1440, hi = -corr.moonArcmin / 60 / 10 * 1440;   // minutes; the elongation runs 10-15° a day
   const samples = C.sampleKs(C.rangeOf('ss'));
   const BARE = SST.calendar({ samskara: 'parameshvara', measured: false }), bareYear = (k) => A.yearOfKali(k, BARE);   // the record's saṃskāra alone
+  const plainM = P.withSine('madhava'), plainYear = (k) => A.yearOfKali(k, plainM);   // the plain text on the record's own sine (Mādhava): a same-sine comparison; the plain tier's default is the text's table
   let same = 0;
   for (const k of samples) {
-    const a = year(k, 'ss').y, b = bareYear(k), d = (b.start - a.start) * 1440;
+    const a = plainYear(k), b = bareYear(k), d = (b.start - a.start) * 1440;
     if (Math.abs(d) > 1440) continue;                                  // a different nija Caitra (the shift moved a saṅkrānti across a new moon)
     same++;
     assert.ok(d > lo && d < hi, `Kali ${k}: the year starts ${d.toFixed(2)} min later (expected ${lo.toFixed(1)}–${hi.toFixed(1)})`);

@@ -24,9 +24,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
-const SK = require(path.join(ROOT, 'samskara.js')), V = require(path.join(ROOT, 'vedha-lekha.js')), GH = require(path.join(ROOT, 'ss-grahana.js'));
+const SK = require(path.join(ROOT, 'samskara.js')).withSine('madhava'), V = require(path.join(ROOT, 'vedha-lekha.js')).withSine('madhava'), GH = require(path.join(ROOT, 'ss-grahana.js')).withSine('madhava');   // the record's sine
 const K = require(path.join(ROOT, 'kala-dvara.js'));
-const S = require(path.join(ROOT, 'sphuta.js'));
+const S = require(path.join(ROOT, 'sphuta.js')).withSine('madhava');
 const FILES = {
   registry: path.join(ROOT, 'corpus', 'parampara', 'registry.json'),
   samskara: path.join(ROOT, 'corpus', 'parampara', 'samskara.json'),

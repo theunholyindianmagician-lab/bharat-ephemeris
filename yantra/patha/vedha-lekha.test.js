@@ -166,8 +166,8 @@ test('certify: the modern fields are refused, each named for what it is', () => 
   refusedWith((x) => { x.entries[3].record.altitude = 55; }, /field "altitude" is an equatorial or horizontal/);
   refusedWith((x) => { x.site.wgs84 = { lat: 23.18, lon: 75.78 }; }, /field "wgs84" is a geodetic field \(WGS84 style\)/);
   refusedWith((x) => { x.site.lon = 75.78; }, /field "lon" is a geodetic/);
-  refusedWith((x) => { x.entries[2].record.day = { jd: 2461326.5 }; }, /field "jd" is a Julian-day field/);
-  refusedWith((x) => { x.entries[2].record.day = { mjd: 61326 }; }, /field "mjd" is a Julian-day field/);
+  refusedWith((x) => { x.entries[2].record.day = { jd: 2461326.5 }; }, /field "jd" is a day-number field/);
+  refusedWith((x) => { x.entries[2].record.day = { mjd: 61326 }; }, /field "mjd" is a day-number field/);
   refusedWith((x) => { x.deltaT = 69.2; }, /rotation-correction/);
   refusedWith((x) => { x.entries[3].record.source = 'hand'; }, /field "source" is a modern ephemeris/);
   // a field outside the schema that names nothing modern is refused all the same
@@ -590,7 +590,7 @@ test('the kind "uttara-rekha" [theorem, synthetic]: true north on the owner\'s l
   refused((x) => { x.day = { kali: N }; }, /the readings' own|two readings' own/);
   refused((x) => { x.purva.colour = 'red'; }, /has a field "colour"/);
   refused((x) => { x.purva.azimuth = 1.2; }, /field "azimuth" is an equatorial or horizontal coordinate/);
-  refused((x) => { x.pashcima.day = { jd: 2461390.5 }; }, /Julian-day field/);
+  refused((x) => { x.pashcima.day = { jd: 2461390.5 }; }, /day-number field/);
   refused((x) => { delete x.pashcima; }, /pashcima is \{ day, digamsha, side \}/);
   refused((x) => { delete x.star; }, /star names the star/);
   refused((x) => { x.note = 'north set by GPS'; }, /"GPS"/);

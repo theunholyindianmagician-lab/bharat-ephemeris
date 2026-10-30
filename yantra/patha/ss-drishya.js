@@ -50,8 +50,9 @@
  *   10.15       in the dark half the dark part is Moon − (Sun + six signs) the same way; the bāhu is laid to the left
  *               hand ("vāmaṃ bhujaṃ") and the western part of the disc is dark — read here as the waning Moon in the east
  *               before sunrise, where north lies on the left of one facing east [reading].
- * Sunrise and sunset are the text's: the mean Sun's turn with the bhujāntara (2.46) and the cara (2.61-2.63) — or, with
- * `sunrise: "ascension"`, the true Sun's right ascension by the Laṅkā risings (3.42-3.43). Every longitude used with a
+ * Sunrise and sunset: the mean Sun's turn with the bhujāntara (2.46), the udayāntara (the obliquity's part, the true Sun's place
+ * less its right ascension, 3.42 by the text's sine) and the cara (2.61-2.63) — owner, 2026-10-28; `sunrise: "bhujantara"` is the
+ * text as written (2.46 and the cara only), `sunrise: "ascension"` the true Sun's right ascension by the Laṅkā risings (3.42-3.43). Every longitude used with a
  * rising-time is sāyana (3.10). Time = days since the Kali epoch; site = { latitude, deshantara } (+ palabha).
  * Planets come from a callback (no planet module is required here); the Sun and Moon from the pañcāṅga's places.
  * Browser: window.SSDrishya (needs Sphuta, SSUdaya, Panchanga, Utsava, KalaDvara); node: module.exports.
@@ -224,7 +225,42 @@
    *  in the east, where the bāhu is laid to the left hand (north lies on the left facing east: "vāmaṃ bhujaṃ") and the
    *  western part of the disc is the dark one [reading of 10.15]. bāhu > 0 is southward: the Moon south of the Sun, and
    *  then the northern horn stands higher. */
+  // this build's own trigonometry for the exact forms (its sine and arc; no other)
+  const sinD = (d) => S.jya(d) / R, cosD = (d) => S.jya(90 - d) / R;
+  const asinD = (x) => Math.sign(x) * arcOf(Math.min(1, Math.abs(x)) * R);
+  function atan2D(y, x) { const r = Math.sqrt(x * x + y * y); if (r === 0) return 0; let a = arcOf(R * Math.abs(y) / r); if (x < 0) a = 180 - a; return y < 0 ? -a : a; }
+  const SIN_EPS = 1397 / R, COS_EPS = Math.sqrt(1 - SIN_EPS * SIN_EPS);                           // 2.28
+  function equatorialOf(lam, betaDeg) {
+    const cb = cosD(betaDeg), sb = sinD(betaDeg), x = cb * cosD(lam), y = cb * sinD(lam) * COS_EPS - sb * SIN_EPS, z = cb * sinD(lam) * SIN_EPS + sb * COS_EPS;
+    return { alpha: mod(atan2D(y, x), 360), delta: asinD(z) };
+  }
+  /** The horns exactly (owner, 2026-10-27: "what is perfect for the model"): the position angle χ of the bright limb's middle
+   *  (from the north, through the east) — the direction of the Sun from the Moon — and the Moon's parallactic angle q (the
+   *  direction of the zenith); χ − q is the bright limb's angle from the zenith. The horns stand at χ ± 90°: the higher is the
+   *  one nearer the zenith, and the line through them is tilted |χ − q| (folded to 0…90°) from level. The Moon's hour angle is
+   *  st.moonNataAsus (west +), or the figure's moment of 10.10-10.15: the Sun on the horizon. By this build's own sine. */
+  function hornsSphere(st) {
+    const { sun, moon, moonLatArcmin = 0, palabha } = st;
+    const dark = st.half ? st.half === "krishna" : mod(moon - sun, 360) > 180, { akshajya, lambajya } = aksha(palabha);
+    const sp = akshajya / R, cp = lambajya / R, S_ = equatorialOf(sun, 0), M_ = equatorialOf(moon, moonLatArcmin / 60);
+    let H;
+    if (typeof st.moonNataAsus === "number") H = st.moonNataAsus / 60;
+    else { const cH0 = -sp * sinD(S_.delta) / (cp * cosD(S_.delta)); if (!(Math.abs(cH0) <= 1)) return null; const H0 = 90 - asinD(cH0); H = (dark ? -H0 : H0) - (M_.alpha - S_.alpha); }
+    const dA = S_.alpha - M_.alpha;
+    const chi = mod(atan2D(cosD(S_.delta) * sinD(dA), sinD(S_.delta) * cosD(M_.delta) - cosD(S_.delta) * sinD(M_.delta) * cosD(dA)), 360);
+    const q = atan2D(sinD(H) * cp, sp * cosD(M_.delta) - cp * sinD(M_.delta) * cosD(H));
+    const Z = mod(chi - q + 180, 360) - 180, tilt = Math.abs(Z) > 90 ? 180 - Math.abs(Z) : Math.abs(Z);
+    const sZ = sinD(Z), high = sZ > 0 ? chi - 90 : chi + 90;
+    return { method: "sphere", half: dark ? "krishna" : "shukla", chi, parallacticAngle: q, brightLimbFromZenith: Z, tiltDeg: tilt,
+      elevatedHorn: Math.abs(sZ) < 1e-9 ? "level" : cosD(high) > 0 ? "north" : "south", moonHourAngleDeg: H,
+      source: "the exact form of SS 10.6-10.14: the bright limb's position angle and the parallactic angle, by this build's sine" };
+  }
+  /** 10.6-10.14: the horns. opts.method: "sphere" (default when no karṇa rule is named: hornsSphere) or "text" (the figure as
+   *  written; naming opts.karna chooses it). */
   function shringonnati(st, opts = {}) {
+    const method = opts.method || (opts.karna ? "text" : "sphere");
+    if (method === "sphere") return hornsSphere(st);
+    if (method !== "text") throw new RangeError("ss-drishya: the horns' method is \"sphere\" or \"text\"");
     const { sun, moon, moonLatArcmin = 0, palabha } = st;
     const dark = st.half ? st.half === "krishna" : mod(moon - sun, 360) > 180;
     const ref = sun;
@@ -250,6 +286,11 @@
    *  elongation, by the words. */
   function illumination(sun, moon, opts = {}) {
     const E = mod(moon - sun, 360), b = opts.bimbaAngula;
+    if ((opts.method || "sphere") === "sphere") {   // exact (owner, 2026-10-27): the bright width (1 − cos ψ)/2, ψ the Sun–Moon arc with the latitude
+      const k = (1 - cosD(opts.moonLatArcmin ? opts.moonLatArcmin / 60 : 0) * cosD(E)) / 2, dark = E > 180;
+      return { method: "sphere", half: dark ? "krishna" : "shukla", elongation: E, suklaTwelfths: 12 * k, asitaTwelfths: 12 * (1 - k), fraction: k,
+        suklaAngula: typeof b === "number" && !dark ? 12 * k * b / 12 : null, asitaAngula: typeof b === "number" && dark ? 12 * (1 - k) * b / 12 : null, source: "the exact form of SS 10.9: (1 − cos ψ)/2" };
+    }
     if (E <= 180) { const sukla = E * 60 / NAVASHATA; return { half: "shukla", elongation: E, suklaTwelfths: sukla, asitaTwelfths: 12 - sukla, fraction: sukla / 12, suklaAngula: typeof b === "number" ? sukla * b / 12 : null, source: "SS 10.9" }; }
     const asita = mod(moon - (sun + 180), 360) * 60 / NAVASHATA;
     return { half: "krishna", elongation: E, suklaTwelfths: 12 - asita, asitaTwelfths: asita, fraction: (12 - asita) / 12, asitaAngula: typeof b === "number" ? asita * b / 12 : null, source: "SS 10.15 with 10.9" };
@@ -263,10 +304,11 @@
   const civil = (N) => K.civilFromKaliDay(N, "gregorian");
   const checkSite = (site) => { if (!site || typeof site.latitude !== "number" || typeof site.deshantara !== "number") throw new TypeError("ss-drishya: site needs { latitude, deshantara }"); };
 
-  /** The text's sunrise ("rise") or sunset ("set") of civil day N: the true Sun's hour angle — the mean Sun's turn from
-   *  midnight at the place, with the bhujāntara (mean − true, 2.46) — equal to minus or plus its half-day (2.61-2.63).
-   *  `sunrise: "ascension"` uses the true Sun's right ascension by the Laṅkā risings (3.42-3.43) instead. A function
-   *  `opts.sunEvent(N, site, kind)` replaces both. */
+  /** Sunrise ("rise") or sunset ("set") of civil day N: the true Sun's hour angle — the mean Sun's turn from midnight at the
+   *  place, with the bhujāntara (mean − true, 2.46) and the udayāntara (the true Sun's sāyana place − its right ascension, 3.42
+   *  by the text's sine; owner, 2026-10-28) — equal to minus or plus its half-day (2.61-2.63). `sunrise: "bhujantara"`: the text
+   *  as written, the bhujāntara alone; `sunrise: "ascension"`: the true Sun's right ascension by the Laṅkā risings (3.42-3.43).
+   *  A function `opts.sunEvent(N, site, kind)` replaces all three. */
   function sunEvent(N, site, kind, opts = {}) {
     if (typeof opts.sunEvent === "function") return opts.sunEvent(N, site, kind, opts);
     checkSite(site);
@@ -274,7 +316,8 @@
     let t = N + (kind === "rise" ? 0.25 : 0.75) - site.deshantara / 360;
     for (let i = 0; i < 12; i++) {
       const p = placesOf(t), A = ayanOf(t, opts), sun = mod(p.sun + A, 360);
-      const shift = lanka ? wrap180(p.mean.sun + A - U.ascension(sun, lanka) / 60) : wrap180(p.mean.sun - p.sun);
+      const bhujantara = wrap180(p.mean.sun - p.sun), udayantara = opts.sunrise === "bhujantara" ? 0 : wrap180(sun - U.rightAscension(sun) / 60);
+      const shift = lanka ? wrap180(p.mean.sun + A - U.ascension(sun, lanka) / 60) : bhujantara + udayantara;
       const H = 360 * mod(t + site.deshantara / 360, 1) - 180 + shift;
       const half = U.halfDay(sun, pb) / 60;
       const step = wrap180((kind === "rise" ? -half : half) - H) / 360;
@@ -460,17 +503,18 @@
       : sunNata - signedAsus(U.rightAscension(polar) - U.rightAscension(st.sun));             // 3.42 at the point
     const horns = opts.karna === "madhyahna" ? "madhyahna" : "tatkala";
     const base = { ...st, palabha: pb, moonNataAsus, half: dark ? "krishna" : "shukla" };
+    // the answer is the sphere's unless a karṇa rule is named; the text's two figures are kept beside it
     return { N, civil: civil(N), at: t, moment: dark ? "sunrise" : "sunset", elongation: mod(st.moon - st.sun, 360), moonNataAsus,
       moonShanku: shanku(dMoon, moonNataAsus, pb), madhyahna: shringonnati(base, { karna: "madhyahna" }), tatkala: shringonnati(base, { karna: "tatkala" }),
-      horns: shringonnati(base, { karna: horns }),
-      illumination: illumination(st.sun, st.moon, opts) };
+      sphere: shringonnati(base, { method: "sphere" }), horns: opts.karna ? shringonnati(base, { karna: horns }) : shringonnati(base, { method: "sphere" }),
+      illumination: illumination(st.sun, st.moon, { ...opts, moonLatArcmin: st.moonLatArcmin }), illuminationText: illumination(st.sun, st.moon, { ...opts, method: "text" }) };
   }
 
   return Object.freeze({ panchanga: P, withPanchanga: (p, ut) => build(p, ut || Ut0.withPanchanga(p)),
     sine: S.sine || "table", withSine: (name) => ssDrishyaOf(S.withSine(name), U.withSine(name), P0.withSine(name), Ut0.withSine(name), K),
     R, SIXTY, SIGN_ARC, NAVASHATA, GNOMON, MOON_KALAMSA, PLANET_KALAMSA, NAKSHATRA_28, STAR_GROUPS, STAR_KALAMSA, NEVER_LOST, PHENOMENON,
     planetLimit, dhruvakaOf, starsOf, signOf, kalamsa, bodyKalamsa, starKalamsa, kalagati, daysToLimit, kshetramsa, starDrk, pending, aksha, shanku, madhyahnaKarna,
-    shringonnati, illumination, sunEvent, solarDay, solarDays, planetPhenomena, starPhenomena, starsPhenomena, luni, moonriseAfterSunset,
+    shringonnati, hornsSphere, illumination, equatorialOf, sunEvent, solarDay, solarDays, planetPhenomena, starPhenomena, starsPhenomena, luni, moonriseAfterSunset,
     moonAtSunset, lastMorningCrescent, lunarVisibility, hornsOn });
   }
   return build(P0, Ut0);

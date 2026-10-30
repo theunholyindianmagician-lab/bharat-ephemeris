@@ -145,7 +145,7 @@
       for (const a of r.assumptions || []) if (!a || !isStr(a.text) || !tags.has(a.tag)) errors.push(`${w}: an assumption needs text and a vocabulary tag`);
       if (r.sigma !== null && r.sigma !== undefined && (typeof r.sigma !== "object" || !isStr(r.sigma.rule))) errors.push(`${w}: a sigma states its rule`);
       // the year as kala-dvara.js gives it (astronomical, unpadded): 1422, 496, 0 or −3101 (the Kali epoch) all hold
-      if (r.era && r.era.kaliDay !== undefined && !(Number.isInteger(r.era.kaliDay) && /^-?\d{1,6}-\d{2}-\d{2}$/.test(r.era.julian || ""))) errors.push(`${w}: a Kali day carries its Julian date`);
+      if (r.era && r.era.kaliDay !== undefined && !(Number.isInteger(r.era.kaliDay) && /^-?\d{1,6}-\d{2}-\d{2}$/.test(r.era.julian || ""))) errors.push(`${w}: a Kali day carries its JD`);
       if (typeof r.sha256 !== "string" || !(r.sha256 === "" || /^[0-9a-f]{64}$/.test(r.sha256))) errors.push(`${w}: sha256 must be 64 hex digits`);
     }
     for (const [k, v] of Object.entries((reg.sites && reg.sites.ashvatthagrama) || {})) if (v && typeof v === "object" && v.from !== undefined && !parseFrom(v.from)) errors.push(`sites.ashvatthagrama.${k}: bad 'from'`);
@@ -154,14 +154,17 @@
 
   /** The time-unit registry: its chain multiplies out, every attestation is tagged and placed, each stated ratio is
    *  derived from its number words, and each unit's spandas follow from the unit it is measured by. */
-  function validateTimeUnits(tu) {
+  function validateTimeUnits(tu, opts) {
     const errors = [];
     if (!tu || tu.format !== FORMATS.timeUnits) return [`time-units: format must be "${FORMATS.timeUnits}"`];
     const c = tu.canonical || {};
     const prod = (c.chain || []).reduce((p, [, k]) => p * BigInt(k), 1n);
     if (prod !== BigInt(c.spandasPerAhoratra || 0)) errors.push(`canonical: the chain multiplies to ${prod}, not ${c.spandasPerAhoratra}`);
     const perParamanu = BigInt(((c.chain || [])[0] || [])[1] || 0);              // the chain's first factor: spandas to a paramāṇu
-    if (BigInt(c.spandasPerAhoratra || 0) !== perParamanu * BigInt(c.paramanuPerAhoratra || 0)) errors.push(`canonical: spandas per ahorātra must be ${perParamanu} × paramāṇu`);
+    const lattice = opts && typeof opts.spandasPerAhoratra === "bigint" ? opts.spandasPerAhoratra : null;   // the engine's lattice, passed in by the caller that has it (kala-dvara.js SPANDAS_PER_DAY; 30⁸, owner D1/D1a) — this file imports nothing and types no number
+    const expected = lattice && c.paramanuPerAhoratra ? lattice / BigInt(c.paramanuPerAhoratra) : perParamanu;   // spandas to a paramāṇu on it (200)
+    if (lattice && BigInt(c.spandasPerAhoratra || 0) !== lattice) errors.push(`canonical: spandas per ahorātra must be the engine's lattice ${lattice} (${expected} × paramāṇu)`);
+    if (BigInt(c.spandasPerAhoratra || 0) !== expected * BigInt(c.paramanuPerAhoratra || 0) || perParamanu !== expected) errors.push(`canonical: spandas per ahorātra must be ${expected} × paramāṇu, the chain's first factor`);
     const words = (tu.numberWords && tu.numberWords.values) || {};
     const ids = new Set();
     const TAGS = new Set(["[text]", "[reading]", "[standard]", "[claim-only]", "[owner-statement]", "[theorem]"]);
@@ -271,13 +274,13 @@
   }
 
   /** Load the parsed corpus files. Throws if the registry (or any other file given) breaks its rules. */
-  function load(data) {
+  function load(data, opts) {
     if (!data || !data.registry) throw new RangeError("parampara: load({ registry, … }) needs the registry");
     const reg = deepFreeze(clone(data.registry));
     const fail = (what, errs) => { if (errs.length) throw new RangeError(`parampara: the ${what} does not hold:\n  ` + errs.slice(0, 20).join("\n  ") + (errs.length > 20 ? `\n  … ${errs.length - 20} more` : "")); };
     fail("registry", validateRegistry(reg));
     const tu = data.timeUnits ? deepFreeze(clone(data.timeUnits)) : null;
-    if (tu) fail("time-unit registry", validateTimeUnits(tu));
+    if (tu) fail("time-unit registry", validateTimeUnits(tu, opts));
     const gr = data.graha ? deepFreeze(clone(data.graha)) : null;
     if (gr) fail("graha layer", validateGraha(gr));
     const sk = data.samskara ? deepFreeze(clone(data.samskara)) : null;

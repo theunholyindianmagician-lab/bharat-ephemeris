@@ -41,20 +41,20 @@ test('[AB] at the Kali start the Sun and Moon are at 0°, the apogee at Karkaṭ
   assert.equal((3n * P.REV.moon) % 4n, 0n);
 });
 
-test('[WHEEL] mean places are exact residues on the wheel of the turn (D1c) and return to themselves after one yuga; a civil day is N·R/S spandas, a whole day count an exact rational', () => {
-  const Y = P.YUGA_SPANDAS; assert.equal(Y, 1582237500n * 656100000000n); assert.deepEqual(P.SAVANA_DAY, { num: 138414136500000000n, den: 210389n });   // a yuga of turns; a civil day (D1d)
-  for (const b of ['sun', 'moon', 'apogee', 'node']) {
-    for (const S of [0n, 1n, P.spandasOfDays(1651700n), { num: 1651700n * P.SAVANA_DAY.num + 123456789n * P.SAVANA_DAY.den, den: P.SAVANA_DAY.den }, 999999999999999n]) { const plus = (k) => (typeof S === 'bigint' ? S + k : { num: S.num + k * S.den, den: S.den });
-      const a = P.meanArcsec(b, S), z = P.meanArcsec(b, plus(Y)), w = P.meanArcsec(b, plus(-7n * Y));
-      assert.equal(a.den, z.den); assert.equal(a.num, z.num, `${b}: +1 yuga`);
-      assert.equal(a.num, w.num, `${b}: −7 yugas`);
+test('[WHEEL] mean places are exact residues on the civil-day wheel and return to themselves after one yuga', () => {
+  const Y = P.spandasOfDays(P.YUGA_DAYS), eq = (x, y) => x.num * y.den === y.num * x.den, at = (S, k) => ({ num: S.num * Y.den + k * Y.num * S.den, den: S.den * Y.den });
+  for (const b of ['sun', 'moon', 'apogee', 'node']) {   // τ in spandas of the turn (D1c): the yuga is Y·N·R/S of them, an exact rational
+    for (const S of [{ num: 0n, den: 1n }, { num: 1n, den: 1n }, at(P.spandasOfDays(1651700n), 0n), { num: 999999999999999n, den: 1n }, { num: 123456789n, den: 7n }]) {
+      const a = P.meanArcsec(b, S), z = P.meanArcsec(b, at(S, 1n)), w = P.meanArcsec(b, at(S, -7n));
+      assert.ok(eq(a, z), `${b}: +1 yuga`);
+      assert.ok(eq(a, w), `${b}: −7 yugas`);
     }
   }
   // the Sun and Moon also meet their Kali-start places every half yuga (even revolutions); the apogee (odd) only every yuga
-  const half = P.YUGA_SPANDAS / 2n; assert.equal(P.spandasOfDays(P.YUGA_DAYS / 2n), half, 'half a yuga of civil days is half a yuga of turns, exactly');
-  assert.equal(P.meanArcsec('sun', half).num, P.meanArcsec('sun', 0n).num);
-  assert.equal(P.meanArcsec('moon', half).num, P.meanArcsec('moon', 0n).num);
-  assert.notEqual(P.meanArcsec('apogee', half).num, P.meanArcsec('apogee', 0n).num);
+  const half = P.spandasOfDays(P.YUGA_DAYS / 2n);
+  assert.ok(eq(P.meanArcsec('sun', half), P.meanArcsec('sun', 0n)));
+  assert.ok(eq(P.meanArcsec('moon', half), P.meanArcsec('moon', 0n)));
+  assert.ok(!eq(P.meanArcsec('apogee', half), P.meanArcsec('apogee', 0n)));
 });
 
 test('[RELATION] a Śakābda rate of r′ a year is 200·r revolutions a yuga; Parameśvara\'s three are not whole numbers — his bīja opens the wheel', () => {
@@ -89,7 +89,7 @@ test('[JM] every number of the Śakābda-saṃskāra verse is a Kaṭapayādi wo
 
 // Parameśvara's four stated values at ahargaṇa 16,51,700, as total minutes of arc.
 const stated = Object.fromEntries(Object.entries(corpus.parameshvara_epoch.values).map(([k, x]) => [k, (x.rashi_index * 30 + x.degrees) * 60 + x.minutes]));
-const AT = P.spandasOfDays(BigInt(corpus.parameshvara_epoch.ahargana_printed));   // his epoch, exact: Kali day 16,51,700 × N·R/S (a rational, D1c)
+const AT = P.spandasOfDays(BigInt(corpus.parameshvara_epoch.ahargana_printed));   // the epoch on the turn clock (exact, D1c)
 const minutesOf = (b, opts) => { const d = P.toDegMin(P.parahitaArcsec(b, AT, opts)); return d.degrees * 60 + d.minutes; };
 
 test('[PE] Āryabhaṭa\'s integers + the Śakābda rule + Parameśvara\'s 1/5 and 1/12 reproduce his four stated epoch values at 16,51,700 to the nearest minute', () => {

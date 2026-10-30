@@ -32,6 +32,8 @@ const dayOf = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, 
 const T0 = dayOf(2026, 1, 1);
 const UJJ = { name: 'Ujjayinī (synthetic site)', latitude: 23.18, deshantara: 0 };   // the latitude ss-chaya.test.js uses
 const ratEq = (a, b) => a.num * b.den === b.num * a.den;
+// times on the turn clock (D1c): a BigInt of spandas or an exact {num, den}; addT(a, b, k) = a + k·b
+const addT = (a, b, k = 1n) => { const x = typeof a === 'bigint' ? { num: a, den: 1n } : a, y = typeof b === 'bigint' ? { num: b, den: 1n } : b; return { num: x.num * y.den + k * y.num * x.den, den: x.den * y.den }; };
 const pull = (p, truth) => (p.delta - truth) / p.sigma;
 
 // ── the main synthetic loop: Sun, Moon, apogee, node and the ayanāṃśa ─────────────────────────────────
@@ -84,7 +86,7 @@ test('[theorem, measured] at the text\'s values the model IS sphuta.js, ss-graha
   // Āryabhaṭa's canon: the mean places are parahita-madhyama.js's exact residues
   const MA = SK.model({}, { canon: 'aryabhata', epoch: 1651700 });
   for (const b of SK.BODIES) {
-    const ref = PM.meanArcsec(b === 'moonApogee' ? 'apogee' : b, PM.spandasOfDays(1651700n));   // Kali day 16,51,700 exactly: a rational of the turn (D1c)
+    const ref = PM.meanArcsec(b === 'moonApogee' ? 'apogee' : b, PM.spandasOfDays(1651700n));
     assert.ok(Math.abs(w180(MA.mean(1651700)[b] - Number(ref.num) / Number(ref.den) / 3600)) < 1e-9, b);
   }
   assert.throws(() => MA.places(1651700), /mean places only/);
@@ -181,13 +183,13 @@ test('[synthetic, theorem] the whole-number bīja (§7.9, recommended): integer 
   const { fit } = loop(true);
   const W = fit.bija.whole;
   assert.equal(fit.bija.recommended, 'whole');
-  const Y = S.YUGA_SPANDAS;                                                                  // D1c: a yuga is 1,582,237,828 turns of 30⁸ spandas
+  const Y = S.spandasOfDays(S.YUGA_DAYS);                                    // a yuga on the turn clock (exact rational, D1c)
   for (const [body, x] of Object.entries(W.bodies)) {
     assert.equal(typeof x.corrected, 'bigint');
     assert.equal(x.deltaWhole, BigInt(Math.round(x.deltaFitted)));
     assert.equal(x.corrected, S.REV[body] + x.deltaWhole);
-    for (const Sp of [0n, S.spandasOfDays(T0 + 0.37), S.spandasOfDays(BigInt(T0)), 999999999999999n]) {
-      const plus = (k) => (typeof Sp === 'bigint' ? Sp + k : { num: Sp.num + k * Sp.den, den: Sp.den }), a = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, Sp), b = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, plus(7n * Y));
+    for (const Sp of [0n, addT(S.spandasOfDays(BigInt(T0)), 123456789n), 999999999999999n, { num: 123456789n, den: 7n }]) {
+      const a = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, Sp), b = SK.wholeMeanArcsec('surya', body, x.corrected, x.dhruvaArcsec, addT(Sp, Y, 7n));
       assert.ok(ratEq(a, b), `${body}: after seven yugas the corrected place returns exactly`);
     }
     // the exact form is the re-fitted model (the dhruva rounded to a whole vikalā: within half a second)
@@ -244,14 +246,14 @@ test('[synthetic, theorem] the Śakābda form reproduces parahita-madhyama.js: f
     assert.equal(f.mul * r.div * r.fraction[1], f.div * r.mul * r.fraction[0], `${b}: the verse's numbers with Parameśvara's fraction`);
     assert.equal(f.zeroYear, 444n, `${b}: zero at Śaka 444 (vāgbhāva)`);
     const form = { canon: 'aryabhata', mul: f.mul, div: f.div, zeroYear: f.zeroYear };
-    for (const Sp of [0n, PM.spandasOfDays(BigInt(AT)), PM.spandasOfDays(AT + 0.123), PM.spandasOfDays(2000000n)]) {
+    for (const Sp of [0n, PM.spandasOfDays(BigInt(AT)), addT(PM.spandasOfDays(BigInt(AT)), 98765432101n), PM.spandasOfDays(2000000n)]) {
       assert.ok(ratEq(SK.sakabdaMinutes(form, Sp), PM.sakabdaMinutes(pmb, Sp)), `${b}: the minutes, exactly`);
       assert.ok(ratEq(SK.sakabdaArcsec(form, b, Sp), PM.parahitaArcsec(pmb, Sp)), `${b}: the place, exactly`);
     }
     const rpy = PM.sakabdaRevPerYuga(pmb);
     assert.ok(ratEq({ num: f.revPerYuga.num < 0n ? -f.revPerYuga.num : f.revPerYuga.num, den: f.revPerYuga.den }, rpy), `${b}: ${f.revPerYuga.num}/${f.revPerYuga.den} a yuga`);
     // the wheel opens: after one yuga the correction is not a whole number of revolutions
-    const Y = PM.YUGA_SPANDAS, a = SK.sakabdaMinutes(form, 0n), z = SK.sakabdaMinutes(form, Y);
+    const Y = PM.spandasOfDays(PM.YUGA_DAYS), a = SK.sakabdaMinutes(form, 0n), z = SK.sakabdaMinutes(form, Y);
     const diff = { num: z.num * a.den - a.num * z.den, den: z.den * a.den };
     assert.notEqual(diff.num % (21600n * diff.den), 0n);
     assert.ok(/open/.test(f.wheel) && f.memory.mul.checked && f.memory.div.checked);

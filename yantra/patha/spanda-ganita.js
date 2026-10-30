@@ -4,13 +4,13 @@
  * Time. SS 1.11-1.12: sixty nāḍīs are one turn of the star-wheel; 1.34-1.37: in a yuga the wheel turns 1,582,237,828
  * times while 1,577,917,828 civil days pass. So days ÷ yuga-days = turns ÷ yuga-turns, and a body's mean place is
  * frac(R·(1811/4 + τ/1,582,237,828)) with τ the turns since the Kali epoch — time IS the turn. τ is counted here in
- * spandas of the turn: 656,100,000,000 to a turn (30⁸ = 2⁸·3⁸·5⁸, owner D1/D1a), a BigInt — the engine's one clock (D1c).
+ * spandas of the turn: 656,100,000,000 to a turn (30⁸ = 2⁸·3⁸·5⁸; owner D1/D1a, the pure turn clock D1c), a BigInt.
  *
  * Space. The circle is the same lattice: N = 656,100,000,000 arc-spandas; 1′ = 30,375,000, 1″ = 506,250. Every
  * limb is an exact integer partition of N (the owner's council, 2026-09-28): tithi N/30 = 21,870,000,000 (= 2 ghaṭīs
- * of the turn), karaṇa N/60 = 10,935,000,000 (= 1 ghaṭī), nakṣatra and yoga N/27 = 24,300,000,000, pāda N/108 =
- * 6,075,000,000 (= 200 prāṇas). 108 = 4 × 27 = 9 × 12 joins nakṣatra and rāśi; N is divisible by 108² = 11,664 but
- * not by 108³.
+ * of the turn = a muhūrta = 30⁷), karaṇa N/60 = 10,935,000,000 (= 1 ghaṭī), nakṣatra and yoga N/27 = 24,300,000,000,
+ * pāda N/108 = 6,075,000,000 (= 200 prāṇas). 108 = 4 × 27 = 9 × 12 joins nakṣatra and rāśi; N is divisible by 108² = 11,664
+ * but not by 108³.
  *
  * The true place is rational at every step of the text: the mean place from integers (1.53-1.54, 1.57-1.58); the sine
  * by the 24-entry table and linear interpolation (2.17-2.22, 2.31-2.32); the epicycle varying with it (2.38); the arc
@@ -43,7 +43,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (S) {
   "use strict";
   function build(tier) {
-  const SPT = S.N;                                // spandas in one turn (time) — and arc-spandas in the circle (space): sphuta.js's lattice
+  const SPT = S.SPT;                               // spandas in one turn (time) — and arc-spandas in the circle (space): sphuta.js's N
   const N = SPT;
   const RISINGS = S.RISINGS, YUGA = S.YUGA_DAYS, SUN_REVS = 4320000n;
   const ARCMIN = 21600n, SP_PER_ARCMIN = N / ARCMIN;                     // 30,375,000
@@ -167,15 +167,14 @@
   }
 
   // ── time ──────────────────────────────────────────────────────────────────────────────────────
-  /** Turn-spandas from civil days since the Kali epoch (the clock's door, sphuta.js: within ½ spanda), and back (exact rational of days). */
-  const tauOfDays = (days) => S.spandasOfDays(Number(days));
+  /** Turn-spandas from civil days since the Kali epoch (a float: the whole days exact, the fraction to the nearest spanda), and back (exact rational of days). */
+  const tauOfDays = (days) => { const w = Math.floor(days), n = BigInt(w) * RISINGS * SPT, q = n / YUGA - (n % YUGA < 0n ? 1n : 0n); return q + BigInt(Math.round(Number(n - q * YUGA) / Number(YUGA) + (days - w) * Number(RISINGS) / Number(YUGA) * Number(SPT))); };
   const daysOfTau = (tau) => Q(tau * YUGA, RISINGS * SPT);
   /** Split a turn-spanda count: whole turns since the epoch, then the pāda of the turn (1…108, 200 prāṇas each) and
    *  ghaṭī / vināḍī / prāṇa / spanda within the turn. */
   function turnClock(tau) {
     const turn = tau / SPT, w = tau % SPT;
-    const GH = SPT / 60n, VI = SPT / 3600n, PR = SPT / 21600n;                 // ghaṭī, vināḍī, prāṇa of the turn (SS 1.11-1.12)
-    const pada = w / (SPT / 108n), gh = w / GH, r1 = w % GH, vi = r1 / VI, r2 = r1 % VI, pr = r2 / PR, sp = r2 % PR;
+    const GH = SPT / 60n, VI = SPT / 3600n, PR = SPT / 21600n, pada = w / (SPT / 108n), gh = w / GH, r1 = w % GH, vi = r1 / VI, r2 = r1 % VI, pr = r2 / PR, sp = r2 % PR;
     return { turn, padaOfTurn: Number(pada) + 1, ghati: Number(gh), vinadi: Number(vi), prana: Number(pr), spanda: Number(sp) };
   }
 
@@ -246,5 +245,5 @@
     limbs, past, firstAtEdge, tauOfDays, daysOfTau, turnClock, tithiEnd, amavasya, purnima, parvaByIteration, gati,
     sine: tier, MADHAVA_R, MADHAVA_C, madhavaJya, madhavaArc, withSine: build });
   }
-  return build("madhava");                                            // the default sine: Mādhava's (owner, 2026-10-07)
+  return build("table");                                              // the default sine: the text's 24 jyās (owner, 2026-10-27); withSine("madhava") for Mādhava's
 });

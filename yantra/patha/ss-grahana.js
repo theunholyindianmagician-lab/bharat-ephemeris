@@ -29,8 +29,18 @@
  *             in a solar eclipse the koṭi × mean ÷ true sthityardha (4.19).                                `grasaAt`
  *   4.22-4.23 the inverse: half-sum − grāsa = śravas; √(śravas² − latitude²) = koṭi; × true ÷ mean sthityardha for the
  *             Sun; × 60 ÷ motion difference → nāḍīs from the middle.                                    `timeForGrasa`
- *   4.24-4.25 valana: arc(jyā nata × jyā akṣa ÷ R), north in the eastern kapāla, south in the western; with the
- *             declination of the eclipsed + 3 signs, summed when alike, differenced when not; jyā ÷ 70 → aṅgulas. `valanaAt`
+ *   4.24-4.25 valana: the deflection at the eclipsed body of the observer's north (the north point of the horizon) from
+ *             the pole's (ākṣa), and of the ecliptic's pole from the pole's (āyana); jyā ÷ 70 → aṅgulas. `valanaAt`
+ *             Default (owner, 2026-10-27: "what is perfect for the model"): the exact angles of those two triangles,
+ *             computed with this build's own sine —
+ *               ākṣa  tan V = jyā H · jyā φ ÷ (koṭi δ · koṭi φ + jyā δ · jyā φ · koṭi H)   (pole – body – north point)
+ *               āyana tan η = koṭi α · jyā ε ÷ (koṭi δ · koṭi ε + jyā δ · jyā ε · jyā α)    (pole – body – ecliptic pole)
+ *             The text's rules — arc(jyā nata × jyā akṣa ÷ R), and the declination of the eclipsed + 3 signs — are these
+ *             when the body is a quadrant from the north point and on the ecliptic at δ = 0: { valana: "text" }.
+ *   12.80-12.90 the orbits (KAKSHYA): each the brahmāṇḍa (12.90) ÷ its kalpa revolutions, exactly; the printed integers
+ *             are those values rounded, except Budha's śīghra orbit, printed 1,043,209 for 1,043,207.798 (a slip of 1.2).
+ *             The stars' orbit is 60 × the Sun's exact 4,331,500.2 = 259,890,012 (12.80 with 12.89).
+ *   6 (the figure) the discs' exact overlap: the common chord and the covered area of the eclipsed disc. `overlapAt`
  *   4.26      the aṅgula: by the phala DIVIDE (chindyāt) the latitude and the measures. The phala is a reading (see
  *             ANGULA_READINGS): this edition has "dinamadhyārdhaṃ", a second e-text "dinamadhyardhaṃ" (= adhyardha, 1½).
  *   5.1-5.2   no lambana when the Sun is at the madhya-lagna; no nati when akṣa and the northern declination of the
@@ -76,7 +86,7 @@
     earthYojana: 1600,                                           // 1.59: eight hundred, doubled
     tithi: 15,                                                   // 4.3 tithyāptā; 5.10 tithighna
     sashti: 60,                                                  // 4.13, 4.14, 4.18
-    moonOrbit: 324000, sunOrbit: 4331500,                        // 12.85, 12.86 (4.3's kakṣā)
+    moonOrbit: 324000, sunOrbit: 18712080864000000 / 4320000000, // 12.85, 12.86 (4.3's kakṣā): the brahmāṇḍa ÷ revolutions, exact (4,331,500.2)
     moonGreatestLatitude: S.MOON_MAX_LATITUDE_ARCMIN,            // 1.68: 21600 ÷ 80 = 270′
     saptati: 70,                                                 // 4.25, 5.11
     saptaSaptaka: 49,                                            // 5.11: seven sevens
@@ -84,6 +94,20 @@
     moonSeenPart: 12,                                            // 6.13: a twelfth part of the Moon is seen
     sunUnseenArcmin: 3,                                          // 6.13: three minutes of the Sun are not
   });
+  /** 12.80-12.90: every orbit exactly — the brahmāṇḍa (12.90) ÷ the wheel's kalpa revolutions — beside the integer the text
+   *  prints; and the one linear motion of every body (12.90 ÷ the kalpa's civil days). */
+  const BRAHMANDA = 18712080864000000;
+  const KAKSHYA = (() => {
+    const kalpa = (r) => Number(r) * 1000, rows = { moon: [S.REV.moon, 324000], mercurySighra: [G.REV ? G.REV.mercury_sighra : 17937060, 1043209],
+      venusSighra: [G.REV ? G.REV.venus_sighra : 7022376, 2664637], sun: [S.REV.sun, 4331500], mars: [G.REV ? G.REV.mars : 2296832, 8146909],
+      moonApogee: [S.REV.moonApogee || 488203, 38328484], jupiter: [G.REV ? G.REV.jupiter : 364220, 51375764], node: [S.REV.node, 80572864], saturn: [G.REV ? G.REV.saturn : 146568, 127668255] };
+    const out = {};
+    for (const [k, [rev, printed]] of Object.entries(rows)) { const exact = BRAHMANDA / kalpa(rev); out[k] = Object.freeze({ exact, printed, printedMinusExact: printed - exact }); }
+    out.stars = Object.freeze({ exact: 60 * BRAHMANDA / kalpa(S.REV.sun), printed: 259890012, rule: '12.80: sixty times the Sun\'s orbit' });
+    out.dailyYojana = BRAHMANDA / (1000 * CIVIL);
+    out.brahmanda = BRAHMANDA;
+    return Object.freeze(out);
+  })();
   /** Mean daily motions, arcminutes per civil day, from the revolutions (1.29-1.37). */
   const MEAN = Object.freeze({ sun: 21600 * SUN_REV / CIVIL, moon: 21600 * MOON_REV / CIVIL, node: 21600 * NODE_REV / CIVIL });
   const NATI_RULES = Object.freeze(["5.10", "5.11", "5.11b"]);
@@ -279,7 +303,7 @@
     const beta = lunar ? k.trueLat(t) : 0;
     const kj = lunar ? S.jya(U.kranti(lam) + beta / 60) : U.krantiJya(lam);           // 2.58: the Moon's latitude joins its declination
     const halfDay = halfDayOfKj(kj, st.palabha);                                      // 2.60-2.63
-    return { lambdaTrop: lam, hourAngleAsus: ha, halfDayAsus: halfDay, unnataAsus: halfDay - Math.abs(ha), above: Math.abs(ha) < halfDay };
+    return { lambdaTrop: lam, betaArcmin: beta, hourAngleAsus: ha, halfDayAsus: halfDay, unnataAsus: halfDay - Math.abs(ha), above: Math.abs(ha) < halfDay };
   }
   /** The clock at the site: civil date and local mean time; the ghaṭīs since sunrise and to sunset in nāḍīs of the turn
    *  (1.11-1.12, what a kapāla calibrated on the stars counts), and in the Sun's own asus (its hour angle, 2.59-2.62),
@@ -436,16 +460,53 @@
   }
 
   // ── 4.24-4.26: valana and aṅgulas ─────────────────────────────────────────────────────────────────
-  /** 4.24-4.25: the valana of the eclipsed body at t — ākṣa and āyana in degrees (north +), their join, and jyā ÷ 70 aṅgulas. */
-  function valanaAt(E, t) {
+  // this build's own trigonometry (its sine and arc; no other)
+  const sinD = (d) => S.jya(d) / R, cosD = (d) => S.jya(90 - d) / R;
+  const asinD = (x) => Math.sign(x) * arcOf(Math.min(1, Math.abs(x)) * R) / 60;
+  function atan2D(y, x) { const r = Math.sqrt(x * x + y * y); if (r === 0) return 0; let a = arcOf(R * Math.abs(y) / r) / 60; if (x < 0) a = 180 - a; return y < 0 ? -a : a; }
+  const SIN_EPS = 1397 / R, COS_EPS = Math.sqrt(1 - SIN_EPS * SIN_EPS);               // 2.28
+  /** right ascension and declination (degrees) of a tropical λ, latitude β (degrees), by the build's sine */
+  function equatorialOf(lam, betaDeg) {
+    const cb = cosD(betaDeg), sb = sinD(betaDeg), x = cb * cosD(lam), y = cb * sinD(lam) * COS_EPS - sb * SIN_EPS, z = cb * sinD(lam) * SIN_EPS + sb * COS_EPS;
+    return { alpha: mod(atan2D(y, x), 360), delta: asinD(z) };
+  }
+  /** 4.24-4.25: the valana of the eclipsed body at t — ākṣa and āyana in degrees (north +), their join, and jyā ÷ 70 aṅgulas.
+   *  opts.valana: "sphere" (default: the exact angles, see the header) or "text" (4.24-4.25 as written). */
+  function valanaAt(E, t, opts) {
+    const how = (opts && opts.valana) || "sphere";
+    if (how !== "sphere" && how !== "text") throw new RangeError("ss-grahana: valana is \"sphere\" or \"text\"");
     const b = bodyState(E, t), st = E._k.site;
     const nata = Math.abs(b.hourAngleAsus) / 60;                                      // degrees of the turn from the meridian
     const kapala = b.hourAngleAsus < 0 ? "east" : "west";
-    const akshaMag = arcOf(S.jya(nata) * st.akshajya / R) / 60;                       // 4.24
-    const aksha = (kapala === "east" ? 1 : -1) * Math.sign(st.akshajya || 1) * akshaMag;   // north in the east, south in the west
-    const ayana = U.kranti(b.lambdaTrop + 90);                                        // 4.25: the eclipsed + three signs
+    let aksha, ayana;
+    if (how === "text") {
+      const akshaMag = arcOf(S.jya(nata) * st.akshajya / R) / 60;                     // 4.24
+      aksha = (kapala === "east" ? 1 : -1) * Math.sign(st.akshajya || 1) * akshaMag;  // north in the east, south in the west
+      ayana = U.kranti(b.lambdaTrop + 90);                                            // 4.25: the eclipsed + three signs
+    } else {
+      const H = b.hourAngleAsus / 60, sp = st.akshajya / R, cp = st.lambajya / R;     // west +; the site's own akṣa and lamba
+      const { alpha, delta } = equatorialOf(b.lambdaTrop, (b.betaArcmin || 0) / 60);
+      aksha = -atan2D(sinD(H) * sp, cosD(delta) * cp + sinD(delta) * sp * cosD(H));   // pole – body – north point; north in the east
+      ayana = atan2D(cosD(alpha) * SIN_EPS, cosD(delta) * COS_EPS + sinD(delta) * SIN_EPS * sinD(alpha));   // pole – body – ecliptic pole
+    }
     const degrees = aksha + ayana;                                                    // alike: sum; unlike: difference
-    return { kapala, nataDeg: nata, aksha, ayana, degrees, angula: S.jya(degrees) / TEXT.saptati, direction: degrees >= 0 ? "north" : "south" };
+    return { method: how, kapala, nataDeg: nata, aksha, ayana, degrees, angula: S.jya(degrees) / TEXT.saptati, direction: degrees >= 0 ? "north" : "south" };
+  }
+  /** Chapter 6's figure, exactly: the two discs (radii in arcminutes) with their centres the śravas apart — the common chord
+   *  and the covered part of the eclipsed disc by area; beside the text's linear grāsa (4.20). null when they do not meet. */
+  function discOverlap(rEclipsed, rEclipsing, centres) {
+    const r1 = rEclipsed, r2 = rEclipsing, s = centres;
+    if (s >= r1 + r2) return null;
+    if (s <= Math.abs(r1 - r2)) return { chord: 0, areaFraction: r2 >= r1 ? 1 : (r2 * r2) / (r1 * r1), contained: true };
+    const d1 = (s * s + r1 * r1 - r2 * r2) / (2 * s), d2 = s - d1, rad = Math.PI / 180;
+    const half = Math.sqrt(Math.max(0, r1 * r1 - d1 * d1));
+    const seg = (r, d) => r * r * (90 - asinD(d / r)) * rad - d * Math.sqrt(Math.max(0, r * r - d * d));   // r² acos(d/r) − d√(r² − d²)
+    return { chord: 2 * half, areaFraction: (seg(r1, d1) + seg(r2, d2)) / (Math.PI * r1 * r1), contained: false };
+  }
+  function overlapAt(E, t) {
+    const g = grasaAt(E, t); if (!g) return null;
+    const o = discOverlap(E.grahyaDisc / 2, E.grahakaDisc / 2, g.sravas);
+    return o && { ...o, linearFraction: g.fraction, sravas: g.sravas };
   }
   /** 4.26: the eclipse's measures in aṅgulas at t, the minutes DIVIDED by the phala (chindyāt). null below the horizon.
    *  opts.reading: "adhyardha" (default), "dinamadhyardha" or "dinardha" (ANGULA_READINGS). */
@@ -498,7 +559,7 @@
     return out;
   }
 
-  return Object.freeze({ TEXT, MEAN, NATI_RULES, ANGULA_READINGS, TURN_DAYS,
+  return Object.freeze({ TEXT, KAKSHYA, MEAN, NATI_RULES, ANGULA_READINGS, TURN_DAYS, equatorialOf, discOverlap, overlapAt,
     bhukti, bhuktiAtTau, discs, discsFrom, moonLatitude, channa, sambhava, ardhas, parvaNear, siteOf, meridianAsus,
     parallaxAt, lambanaAt, natiAt, harijantara, lunarEclipse, solarEclipse, grasaAt, timeForGrasa, valanaAt, angulaAt,
     eclipsesBetween, clock, sine: S.sine || "table", withSine: (name) => ssGrahana(S.withSine(name), G.withSine(name), U.withSine(name), K) });

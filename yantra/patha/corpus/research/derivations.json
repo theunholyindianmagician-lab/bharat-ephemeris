@@ -528,7 +528,7 @@
     },
     {
      "claim": "The pañcāṅga's default lagna (SS 3.42 with Mādhava's sine) is within 0.1″ of the sphere's ascendant over a day at 23.18° N",
-     "where": "ss-madhava.test.js:93",
+     "where": "ss-madhava.test.js:94",
      "verbatim": "assert.ok(e * 3600 < 0.1, `${e * 3600}″`);"
     }
    ],
@@ -863,42 +863,42 @@
    "figures": [
     {
      "claim": "Mean discs from the text's numbers: Moon 32′, Sun 32′24.8″, the Earth's shadow 82′32.6″.",
-     "where": "ss-grahana.test.js:82",
+     "where": "ss-grahana.test.js:85",
      "verbatim": "test('[theorem] the mean discs: Moon 32′, Sun 6500·4,320,000/57,753,336/15 = 32′24.8″, shadow (1600 − 4900·480/6500)/15 = 82′32.6″', () => {"
     },
     {
      "claim": "Reading 5.7 as ekajyā squared, the greatest lambana is exactly 4 ghaṭikās; the text's own Earth and orbits give 4.05.",
-     "where": "ss-grahana.test.js:119",
+     "where": "ss-grahana.test.js:122",
      "verbatim": "test('[theorem] 5.7-5.8 read \"ekajyā-varga\": the greatest lambana is R² ÷ 1719² = 4 ghaṭikās — what the text\\'s own Earth, orbits and motions give (4.05)', () => {"
     },
     {
      "claim": "Greatest nati: 48.76′ by 5.10, 49.11′ by 5.11 (÷70) and 49′ by 5.11b (×49÷R); the three agree within 0.8%.",
-     "where": "ss-grahana.test.js:130",
+     "where": "ss-grahana.test.js:133",
      "verbatim": "assert.ok(Math.abs(n510 - 48.76) < 0.01 && Math.abs(n511 - 49.11) < 0.01 && n511b === 49);"
     },
     {
      "claim": "2026 at Ujjayinī by the text: two lunar eclipses, both total, 3 March and 28 August; no solar eclipse.",
-     "where": "ss-grahana.test.js:273",
+     "where": "ss-grahana.test.js:276",
      "verbatim": "assert.deepEqual(ecl.map((E) => [E.kind, E.clock.madhya.date, E.total]), [['lunar', '2026-03-03', true], ['lunar', '2026-08-28', true]]);"
     },
     {
      "claim": "Middles of the two 2026 lunar eclipses at Ujjayinī: 16:21:31 LMT (3 March) and 08:26:25 LMT (28 August).",
-     "where": "ss-grahana.test.js:278",
+     "where": "ss-grahana.test.js:281",
      "verbatim": "assert.equal(m.clock.madhya.lmt, '16:21:31'); assert.equal(a.clock.madhya.lmt, '08:26:25');"
     },
     {
      "claim": "Five recorded solar eclipses (SDip-72, 74, 77, 79, 80) fall on the recorded civil day at Parameśvara's village on the Nilā.",
-     "where": "ss-grahana.test.js:304",
+     "where": "ss-grahana.test.js:307",
      "verbatim": "for (const id of ['SDip-72', 'SDip-74', 'SDip-77', 'SDip-79', 'SDip-80']) assert.ok(out[id].E.possible && out[id].inDay, id);"
     },
     {
      "claim": "SDip-77 first contact: recorded 'avama' = 5;40 nāḍikās after sunrise; the text gives between 3.8 and 4.8 ghaṭikās.",
-     "where": "ss-grahana.test.js:321",
+     "where": "ss-grahana.test.js:324",
      "verbatim": "assert.ok(Math.abs(dyugata - 5 - 40 / 60) < 1e-12 && sp > 3.8 && sp < 4.8, `SDip-77 contact: recorded ${dyugata.toFixed(2)}, the text ${sp.toFixed(2)}`);"
     },
     {
      "claim": "Applying 5.14 once instead of until fixed moves the solar contacts by between 1 and 30 minutes.",
-     "where": "ss-grahana.test.js:339",
+     "where": "ss-grahana.test.js:342",
      "verbatim": "assert.ok(worst > 1 && worst < 30, `${worst}`);"
     }
    ],
@@ -940,42 +940,42 @@
    "figures": [
     {
      "claim": "The text's sunrise and sunset (2.46 + cara) are within 10.5 minutes of the sphere's across 2026 at Ujjayinī, never under 5.",
-     "where": "ss-drishya.test.js:186",
+     "where": "ss-drishya.test.js:188",
      "verbatim": "assert.ok(worst < 10.5 && worst > 5, `${worst.toFixed(2)} min: the obliquity part of the day's inequality, which the text omits (§7.20)`);"
     },
     {
      "claim": "Chapter 9's linear kālāṃśa, body 8°-20° from the Sun: under 0.4 at Laṅkā (0.6 at |β| 5°); at Ujjayinī under 0.7, 0.9 at 2°, 1.5 at 5°.",
-     "where": "ss-drishya.test.js:201",
+     "where": "ss-drishya.test.js:203",
      "verbatim": "assert.ok(r.lanka0 < 0.4 && r.lanka5 < 0.6 && r.uj0 < 0.7 && r.uj2 < 0.9 && r.uj5 < 1.5, JSON.stringify(r));"
     },
     {
      "claim": "By each star's own declination and cara (default) every junction star is within 0.5 kālāṃśa of the sphere, its dates within 2 days.",
-     "where": "ss-drishya.test.js:304",
+     "where": "ss-drishya.test.js:306",
      "verbatim": "assert.ok(x.maxDk < 0.5, `${x.name}: |text − sphere| ${x.maxDk.toFixed(2)} kālāṃśa`);"
     },
     {
      "claim": "By the literal ākṣa rule at Ujjayinī, Agastya's heliacal rising falls on 2026-09-04; Mṛgavyādha rises 2026-08-06, sets 2026-06-06.",
-     "where": "ss-drishya.test.js:292",
+     "where": "ss-drishya.test.js:294",
      "verbatim": "assert.equal(ymd(by.Agastya.rising.N), '2026-09-04');"
     },
     {
      "claim": "9.18 holds from latitude 12 (Abhijit), 20 (Svātī), 22 (Dhaniṣṭhā, Brahmahṛdaya), 25 (Śravaṇa), 40 (Uttarabhādrapadā) by the ākṣa rule.",
-     "where": "ss-drishya.test.js:330",
+     "where": "ss-drishya.test.js:332",
      "verbatim": "assert.deepEqual(from, { Abhijit: 12, 'Svātī': 20, 'Dhaniṣṭhā': 22, 'Brahmahṛdaya': 22, 'Śravaṇa': 25, 'Uttarabhādrapadā': 40 });"
     },
     {
      "claim": "In 2026 at Ujjayinī the Moon is unseen 1 to 4 days around each of the 12 amāvāsyās, last morning and first evening both at 12 kālāṃśa.",
-     "where": "ss-drishya.test.js:346",
+     "where": "ss-drishya.test.js:348",
      "verbatim": "assert.ok(r.unseenDays > 1 && r.unseenDays < 4, `unseen ${r.unseenDays}`);"
     },
     {
-     "claim": "Moonrise in the dark half by 10.5, iterated, is within 15 minutes of the geometric moonrise over 100+ nights of 2026 at Ujjayinī.",
-     "where": "ss-drishya.test.js:377",
-     "verbatim": "assert.ok(worst < 15 && worstAsc < worst, `${worst.toFixed(1)} min (text sunset), ${worstAsc.toFixed(1)} min (sunset by the right ascension)`);"
+     "claim": "Moonrise in the dark half by 10.5, iterated, with the sunset by the bhujāntara and the udayāntara (owner, 2026-10-28), is within 2 minutes of the geometric moonrise over 100+ nights of 2026 at Ujjayinī; by the Laṅkā risings it is worse, and by the text's bhujāntara alone within 15 minutes.",
+     "where": "ss-drishya.test.js:379",
+     "verbatim": "assert.ok(worst < 2 && worst < worstAsc && worstAsc < worstOld && worstOld < 15, `${worst.toFixed(1)} min (bhujāntara + udayāntara), ${worstAsc.toFixed(1)} min (by the Laṅkā risings), ${worstOld.toFixed(1)} min (the text's sunset as written)`);"
     },
     {
      "claim": "With the karṇa of the moment the horn tilt over 60+ crescents of 2026 is under 5° on average, under 20° at most, never the wrong horn.",
-     "where": "ss-drishya.test.js:423",
+     "where": "ss-drishya.test.js:425",
      "verbatim": "assert.ok(st.dT / st.n < 5 && st.wrongT === 0 && st.maxT < 20, `tatkāla: mean ${(st.dT / st.n).toFixed(2)}°, max ${st.maxT.toFixed(1)}°, wrong horn ${st.wrongT}`);"
     }
    ],
@@ -1101,9 +1101,9 @@
      "verbatim": "assert.ok(Math.abs(adhika - expected) <= 1.5, `${adhika} adhika vs ${expected.toFixed(2)}`);"
     },
     {
-     "claim": "Sunrise at Ujjayinī on 7 October 2026 is 06:22:23 IST, so 06:00 IST on 8 October is still budhavāra (measured)",
+     "claim": "Sunrise at Ujjayinī on 7 October 2026 is 06:22:22 IST by the text's rule on its 24 jyās with the udayāntara (owner, 2026-10-27 and 2026-10-28; the sphere's 06:22:23 is asserted two lines below), so 06:00 IST on 8 October is still budhavāra (measured)",
      "where": "panchanga.test.js:148",
-     "verbatim": "assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:23');            // [measured]"
+     "verbatim": "assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:22');            // [measured] the text's rule on its table"
     },
     {
      "claim": "Of the corpus's recorded eclipses only SDip-82 lies more than a day from its syzygy; every one has the Moon under 14° from a node",
@@ -1122,7 +1122,7 @@
     },
     {
      "claim": "At Ujjayinī on 17 August 2026 moonset comes 176.0 minutes after sunset, within half a minute (measured)",
-     "where": "utsava.test.js:153",
+     "where": "utsava.test.js:155",
      "verbatim": "assert.ok(Math.abs(late - 176.0) < 0.5, `moonset − sunset ${late.toFixed(2)} min`);"
     }
    ],
@@ -1862,42 +1862,42 @@
    "figures": [
     {
      "claim": "ρ (the radius in minutes of its own arc) gives a whole circle's arc length as 2πr to within 4 parts in 10^8; no π is typed in.",
-     "where": "yantra.test.js:133",
+     "where": "yantra.test.js:138",
      "verbatim": "assert.ok(Math.abs(rhoRel) < 4e-8, `${rhoRel}`);"
     },
     {
      "claim": "Horizon frame by 3.34b-3.36, 3.27b, 3.23b-3.24 vs the sphere: components under 2e-4 R-units, altitude and azimuth under 0.01 arcsec.",
-     "where": "yantra.test.js:158",
+     "where": "yantra.test.js:163",
      "verbatim": "assert.ok(m['components (R-units)'] < 2e-4 && m['altitude (″)'] < 0.01 && m['azimuth (″)'] < 0.01, fmt(m));"
     },
     {
      "claim": "A true kapālaka sinks 60 times between two transits of one star (Citrā, Revatī, Maghā, Śravaṇa; 3 days, 3 latitudes), to 1e-5.",
-     "where": "yantra.test.js:241",
+     "where": "yantra.test.js:246",
      "verbatim": "assert.ok(Math.abs(sinks - 60) < 1e-5, `${name} ${N} ${lat}: ${sinks}`);"
     },
     {
      "claim": "The gola's radius is 180 ÷ 2π aṅgula to 4e-8 (relative); its diurnal radii r cos δ and offsets δ ÷ 2 aṅgula to 1e-6.",
-     "where": "yantra.test.js:295",
+     "where": "yantra.test.js:300",
      "verbatim": "assert.ok(m['radius vs 180 ÷ 2π (relative)'] < 4e-8 && m['diurnal radius vs r cos δ'] < 1e-6 && m['from the equator vs δ ÷ 2 (aṅgula)'] < 1e-6, fmt(m));"
     },
     {
      "claim": "The samrāṭ gnomon is the equinoctial shadow triangle 12 : palabhā : akṣakarṇa and rises at the latitude, both to 1e-6.",
-     "where": "yantra.test.js:342",
+     "where": "yantra.test.js:347",
      "verbatim": "for (const k of ['gnomon angle (″)', 'base : height : hypotenuse = 12 : palabhā : akṣakarṇa']) assert.ok(m[k] < 1e-6, fmt(m));"
     },
     {
      "claim": "Nāḍīvalaya and samrāṭ read one hour angle: alike and equal to the engine's to 1e-4 asus, to the sphere's to 1e-3 asus.",
-     "where": "yantra.test.js:379",
+     "where": "yantra.test.js:384",
      "verbatim": "assert.ok(m['nāḍīvalaya vs samrāṭ hour angle (asus)'] < 1e-4 && m['nāḍīvalaya vs the engine (asus)'] < 1e-4 && m['nāḍīvalaya vs the sphere\\'s hour angle (asus)'] < 1e-3, fmt(m));"
     },
     {
      "claim": "A synthetic samrāṭ reading made 2′ north and 30 asus west is measured back by the ledger reduction as 2′ and 30 asus, to 1e-4.",
-     "where": "yantra.test.js:640",
+     "where": "yantra.test.js:651",
      "verbatim": "assert.ok(Math.abs(by['samrat-off'].antara.krantiArcmin - 2) < 1e-4 && Math.abs(by['samrat-off'].antara.natAsus - 30) < 1e-4, JSON.stringify(by['samrat-off'].antara));"
     },
     {
      "claim": "On the text's 24-sine table (withSine('table')) the same frame is off the sphere by under 3′ in altitude and 10′ in azimuth.",
-     "where": "yantra.test.js:672",
+     "where": "yantra.test.js:683",
      "verbatim": "assert.ok(m['altitude (′)'] < 3 && m['azimuth (′)'] < 10, fmt(m));"
     }
    ],

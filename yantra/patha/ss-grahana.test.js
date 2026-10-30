@@ -64,7 +64,10 @@ test('[text] every number the module uses is in the verse words: 4.1, 1.59, 4.3,
   const plain = (v, n) => assert.ok(numbers.plain.some((e) => e.v === v && e.n === n), `${v} ${n}`);
   plain('4.1', 6500); plain('4.1', 480); plain('4.3', 15);
   const reg = (v, n) => assert.ok(numbers.verses.find((e) => e.v === v).items.some((i) => i.n === n), `${v} ${n}`);
-  reg('12.85', Gr.TEXT.moonOrbit); reg('12.86', Gr.TEXT.sunOrbit); reg('2.28', U.PARAMA);
+  reg('12.85', Gr.TEXT.moonOrbit); reg('12.86', Gr.KAKSHYA.sun.printed); reg('2.28', U.PARAMA);
+  // corrected (owner, 2026-10-27): the Sun's orbit is the brahmāṇḍa ÷ its revolutions (12.90 with 1.29), 4,331,500.2 — 12.86 prints it whole
+  assert.equal(Gr.TEXT.sunOrbit, Gr.KAKSHYA.brahmanda / 4320000000); assert.equal(Math.round(Gr.TEXT.sunOrbit), Gr.KAKSHYA.sun.printed);
+  assert.equal(Gr.KAKSHYA.stars.exact, 60 * Gr.TEXT.sunOrbit, '12.80: the stars\' orbit is sixty times the Sun\'s');
 });
 
 // ── 4.1-4.5 ────────────────────────────────────────────────────────────────────────────────────────

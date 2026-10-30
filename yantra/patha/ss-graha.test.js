@@ -80,9 +80,9 @@ test('[theorem] mean places: Meṣa 0 at the Kali epoch and at the end of the K�
     assert.notEqual(y[n].mandocca, a[n].mandocca, 'a per-kalpa body moves rev/1000 in a yuga');
     assert.deepEqual(k[n], a[n], `${n}: a kalpa closes every body`);
   }
-  // the float day count agrees with the BigInt day count to half a spanda of the turn (D1c: civil midnight is not a lattice point), and the nodes run backwards (1.54)
+  // the float day count agrees with the BigInt day count, and the nodes run backwards (1.54)
   const b = G.meanPlaces(1872576.0);
-  for (const n of G.NAMES) assert.ok(Math.abs(wrap(b[n].mean - a[n].mean)) < 1e-12, n);
+  for (const n of G.NAMES) assert.equal(b[n].mean, a[n].mean);
   const c = G.meanPlaces(1872576 + 3650.25);
   for (const n of G.NAMES) {
     const mo = G.motions(n);
@@ -435,4 +435,15 @@ test('[measured] 2026: Siddhārthī until mean Jupiter enters a new sign on 11 M
   const x = c - MER / 360 + 5.5 / 24, N = Math.floor(x), minutes = (x - N) * 1440;
   assert.deepEqual(K.civilFromKaliDay(N, 'gregorian'), { year: 2026, month: 3, day: 11 });
   assert.ok(Math.abs(minutes - (14 * 60 + 53)) < 1, `${Math.floor(minutes / 60)}:${(minutes % 60).toFixed(1)} IST`);
+});
+
+test('[TEXT 2.44 + asakṛt] the four steps again and again (the text\'s own asakṛt of 3.20, 5.9, 11.11): the first pass is the text; it settles; only Maṅgala moves by degrees', () => {
+  const w = (x) => ((x % 360) + 540) % 360 - 180, most = {}, passes = {};
+  for (let t = 1500000; t < 2000000; t += 137.7) for (const n of G.NAMES) {
+    const a = G.truePlace(t, n), b = G.truePlace(t, n, { asakrt: true });
+    assert.equal(a.asakrtPasses, undefined, 'the text by default');
+    most[n] = Math.max(most[n] || 0, Math.abs(w(a.longitude - b.longitude))); passes[n] = Math.max(passes[n] || 0, b.asakrtPasses);
+  }
+  assert.ok(Object.values(passes).every((p) => p < 60), JSON.stringify(passes));
+  assert.ok(most.mars > 3 && most.mars < 4 && ['mercury', 'jupiter', 'venus', 'saturn'].every((n) => most[n] < 0.2), JSON.stringify(most));
 });

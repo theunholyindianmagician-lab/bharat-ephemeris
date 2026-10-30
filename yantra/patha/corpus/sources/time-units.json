@@ -42,8 +42,8 @@
       "note": "no Bhāgavata text is in any repository; the twelve steps paramāṇu → ahorātra carry this label in code only, and math-core.js itself gives no source"
     },
     "spandaFactor": {
-      "value": 200, "tag": "[claim-only]",
-      "note": "the 13th factor, 200 spandas to a paramāṇu (100 until owner decision D1, 2026-10-29: N = 30⁸, the smallest power of 30 that holds the 2⁵·3⁸·5⁶ paramāṇu of the chain; स्वामी-परम्परा), has no located source; its arithmetic role is to make 1″ of the turn a whole number of cells (3,280,500,000 ÷ 1,296,000 = 10125/4 paramāṇu, so ×4 would already do); the name 'spanda' is shared with the Spanda-kārikā, which states no unit or ratio"
+      "value": 200, "tag": "[owner-statement]",
+      "note": "the 13th factor, 200 spandas to a paramāṇu: the owner's lattice D1 (2026-10-29), N = 30⁸ = 2⁸·3⁸·5⁸ = 656,100,000,000 spandas to the nākṣatra ahorātra (D1a; 2026-10-28 → 29 it was 500, N = 2⁷·3⁸·5⁹ per civil day; until 2026-10-28 100, N = 2⁷·3⁸·5⁸); every rung of the chain is a whole number of spandas and 1″ of the turn is 506,250 (3,280,500,000 ÷ 1,296,000 = 10125/4 paramāṇu, so ×4 would already make it whole); the name 'spanda' is shared with the Spanda-kārikā, which states no unit or ratio"
     },
     "ahoratra": "D1a/D1c (owner, 2026-10-29): the lattice counts the turn of the star-wheel (SS 1.12's nākṣatra ahorātra; SS 13.23's bowl sinks sixty times in it) everywhere — kala-dvara.js SPANDAS_PER_DAY, math-core.js SUBDAY_CHAIN, sphuta.js N; every count of time is in spandas of the turn, and a civil day is spandasPerSavanaDay, exact (before D1 math-core.js counted the same number per civil day).",
     "agreesWithText": "60 nāḍikā to the ahorātra = SS 1.12's 60 nāḍī; one prāṇa of SS 1.11 = 151,875 paramāṇu = 30,375,000 spandas, a whole number. Below the prāṇa the local SS names only the truṭi (1.11) and gives no ratio, so nothing in a local text checks the chain there."

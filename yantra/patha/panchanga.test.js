@@ -145,8 +145,10 @@ test('nameMonth is the one naming rule: it reproduces 68905b9\'s inline rule and
 test('civilDayOf: the civil day runs sunrise to sunrise (SS 14.18) — at Ujjayinī on 8 October 2026, 06:00 IST is still budhavāra and 06:30 is guruvāra', () => {
   const U0 = { latitude: 23.1765, deshantara: 0 };
   const a = P.civilDayOf(tIST(2026, 10, 8, 6), U0), b = P.civilDayOf(tIST(2026, 10, 8, 6.5), U0);
-  assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:23');            // [measured]
-  assert.equal(b.vara.name, 'guruvāra'); assert.equal(istOf(b.sunrise), '2026-10-08 06:22:46');             // [measured]
+  assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:22');            // [measured] the text's rule on its table
+  assert.equal(b.vara.name, 'guruvāra'); assert.equal(istOf(b.sunrise), '2026-10-08 06:22:45');             // [measured]
+  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6), U0, { sunrise: 'sphere' }).sunrise), '2026-10-07 06:22:23');   // [measured] the sphere's
+  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6.5), U0, { sunrise: 'sphere' }).sunrise), '2026-10-08 06:22:46');
   assert.equal(b.N, a.N + 1); assert.deepEqual(K.civilFromKaliDay(b.N, 'gregorian'), { year: 2026, month: 10, day: 8 });
   assert.equal(a.nextSunrise, b.sunrise); assert.equal(a.polar, false); assert.match(a.rule, /SS 14\.18/);
   // every instant lies in its day, at Ujjayinī and away from the meridian
@@ -190,9 +192,11 @@ test('meridianAt: the madhya-lagna\'s own right ascension (SS 3.42 at the point)
   }
 });
 
-test('in-range bit identity with commit 68905b9 (the Sun, Moon and lagna longitudes within 1e-10°: D1, SANKALP BE-S08d): panchanga(N), lagnaAt by all four methods and lunarMonth at 60 days from JDN 0 to Kali day 8,388,000 (test-fixtures/panchanga-days-68905b9.json)', () => {
+test('in-range identity with commit 68905b9 (exact in every name, index and count; within 1e-10 in every number since the final N, 2026-10-28): panchanga(N), lagnaAt by all four methods and lunarMonth at 60 days from JDN 0 to Kali day 8,388,000 (test-fixtures/panchanga-days-68905b9.json)', () => {
+  // the fixture was recorded with Mādhava's sine (the default 2026-10-07 to 2026-10-27): it is that build's, bit for bit
+  const P = require('./panchanga.js').withSine('madhava');
   const fx = require('./test-fixtures/panchanga-days-68905b9.json');
-  const J = (x) => JSON.parse(JSON.stringify(x)), near = (a, b, keys, at) => { for (const k of keys) { assert.ok(Math.abs(((a[k] - b[k]) % 360 + 540) % 360 - 180) <= 1e-10, `${at} ${k}: ${a[k]} vs ${b[k]} (D1 moves a longitude by the lattice's rounding only: |Δ| ≤ 1e-10°, SANKALP BE-S08d)`); a[k] = b[k]; } return a; };
+  const J = (x) => JSON.parse(JSON.stringify(x));
   // The fixture is 68905b9's output as it was. Decision P1 (2026-10-08) renamed the third sexagesimal place of a count
   // after sunrise from 'pala' to 'vipala' (it is 1/60 vināḍī); only the name changed, so the old name is read as the new.
   const renamed = (x) => {
@@ -202,12 +206,23 @@ test('in-range bit identity with commit 68905b9 (the Sun, Moon and lagna longitu
     for (const [k, v] of Object.entries(x)) out[k === 'pala' && 'vinadi' in x ? 'vipala' : k] = renamed(v);
     return out;
   };
+  // The fixture is bit for bit on the lattice 2⁷·3⁸·5⁸; on the final N = 2⁷·3⁸·5⁹ (owner, 2026-10-28) the floats of the last
+  // places move (the most 1.75e-11 — degrees, days), and nothing else: every name, index and count is the same.
+  const same = (a, b, at) => {
+    if (typeof a === 'number' && typeof b === 'number') return assert.ok(a === b || Math.abs(a - b) < 1e-10, `${at}: ${a} vs ${b}`);
+    if (a && b && typeof a === 'object' && typeof b === 'object') {
+      assert.deepStrictEqual(Object.keys(a).sort(), Object.keys(b).sort(), at);
+      for (const k of Object.keys(a)) same(a[k], b[k], `${at}.${k}`);
+      return;
+    }
+    assert.strictEqual(a, b, at);
+  };
   assert.equal(fx.days.length, 60); assert.match(fx.provenance, /68905b9/);
   for (const d of fx.days) {
     const pan = P.panchanga(d.N, fx.site);
-    assert.deepStrictEqual(near(J(pan), renamed(d.panchanga), ['sun', 'moon'], `panchanga ${d.N}`), renamed(d.panchanga), `panchanga ${d.N}`);   // every other field, bit for bit
-    for (const how of ['madhava', 'text', 'text-linear', 'sphere']) assert.deepStrictEqual(near(J(P.lagnaAt(pan.sunrise, fx.site, { lagna: how })), d.lagnaAt[how], ['longitude'], `lagnaAt ${how} ${d.N}`), d.lagnaAt[how], `lagnaAt ${how} ${d.N}`);
-    assert.deepStrictEqual(J(P.lunarMonth(pan.sunrise + 0.5)), d.lunarMonth, `lunarMonth ${d.N}`);
+    same(J(pan), renamed(d.panchanga), `panchanga ${d.N}`);
+    for (const how of ['madhava', 'text', 'text-linear', 'sphere']) same(J(P.lagnaAt(pan.sunrise, fx.site, { lagna: how })), d.lagnaAt[how], `lagnaAt ${how} ${d.N}`);
+    same(J(P.lunarMonth(pan.sunrise + 0.5)), d.lunarMonth, `lunarMonth ${d.N}`);
   }
 });
 

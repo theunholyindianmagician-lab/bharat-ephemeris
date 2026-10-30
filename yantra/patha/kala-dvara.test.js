@@ -237,7 +237,7 @@ test('[JM p.36] deśāntara is a rotation: Parameśvara\'s "nakha" = 20 vināḍ
   assert.equal(r.num * 40n, 790n * r.den);                           // = 790/40 = 19.75′
 });
 
-test('[CROSS-CHECK] this module agrees with the repository\'s existing civil door, day for day (the only place math-core is loaded)', () => {
+test('[CROSS-CHECK] this module agrees with the repository\'s existing civil door, day for day (the only place math-core is loaded)', { skip: !fs.existsSync(path.join(__dirname, 'math-core.js')) && 'math-core.js is not in this tree (archived)' }, () => {
   // Whole days are compared, by BigInt division of math-core's spandas: adding less than a day to these non-negative counts
   // (as counting from midnight at Laṅkā adds 75.7885/360 of a day to Greenwich's) leaves the quotient unchanged, so the
   // check stays true, and is understood to, when math-core's civil door moves to the Laṅkā epoch.
@@ -306,18 +306,21 @@ test('[JM] Parameśvara\'s four epoch values are inside their rāśi and in the 
 test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT table, no IERS product, and import only each other', () => {
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine/;
   const ROOTS = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js', 'radau.js', 'parampara.js', 'sukshma-kala.js'];   // import nothing at all
-  const LAYERS = ['panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-ahargana.js', 'ss-parilekha.js', 'candravakya.js', 'vedha-lekha.js', 'samskara.js', 'yantra.js', 'kalachakra.js'];       // import only the sovereign files
+  const LAYERS = ['panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-chakra.js', 'ss-ahargana.js', 'ss-parilekha.js', 'candravakya.js', 'vedha-lekha.js', 'samskara.js', 'yantra.js', 'kalachakra.js'];       // import only the sovereign files
   for (const f of [...ROOTS, ...LAYERS, 'corpus/jyotirmimamsa/eclipses.json', 'corpus/jyotirmimamsa/readings.json', 'scripts/parampara-samskara.cjs', 'corpus/surya-siddhanta/yogatara.json', 'corpus/surya-siddhanta/numbers.json',
     'corpus/gurutva/candra.json', 'scripts/derive-gurutva.cjs', 'corpus/parampara/registry.json', 'corpus/parampara/graha.json', 'corpus/sources/time-units.json', 'corpus/vedha/README.md', 'corpus/vedha/LEDGER.md', 'vedha.html', 'vedha-page.js',
     'siddhanta-panchanga.html', 'siddhanta-panchanga-page.js']) {
+    if (!fs.existsSync(path.join(__dirname, f))) continue;   // only the files present in this tree are checked (the archived pages are not here)
     const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
     assert.equal(FORBIDDEN.test(text), false, `${f} mentions a forbidden source`);
   }
   for (const f of ROOTS) {
+    if (!fs.existsSync(path.join(__dirname, f))) continue;   // only the files present in this tree are checked (the archived pages are not here)
     assert.equal(/\brequire\s*\(|\bimport\s/.test(fs.readFileSync(path.join(__dirname, f), 'utf8')), false, `${f} must have no imports`);
   }
   const allowed = new Set([...ROOTS, ...LAYERS].map((f) => './' + f));
   for (const f of LAYERS) {
+    if (!fs.existsSync(path.join(__dirname, f))) continue;   // only the files present in this tree are checked (the archived pages are not here)
     const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
     assert.equal(/\bimport\s/.test(text), false, `${f} uses no import statement`);
     const reqs = [...text.matchAll(/\brequire\s*\(\s*["']([^"']+)["']\s*\)/g)].map((m) => m[1]);
@@ -331,7 +334,7 @@ test('the trigonometry left in the sovereign files is pinned, and no module reac
   const PINNED = { 'dhruva.js': 39, 'panchanga.js': 12, 'muhurta.js': 3, 'utsava.js': 5, 'gurutva.js': 40, 'gurutva-candra.js': 2 };
   const files = fs.readdirSync(__dirname).filter((f) => /\.js$/.test(f) && !/\.test\.js$/.test(f));
   const sovereign = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js', 'radau.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js',
-    'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-ahargana.js', 'ss-parilekha.js',
+    'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-chakra.js', 'ss-ahargana.js', 'ss-parilekha.js',
     'candravakya.js', 'vedha-lekha.js', 'samskara.js', 'yantra.js', 'parampara.js', 'sukshma-kala.js'].filter((f) => files.includes(f));
   for (const f of sovereign) {
     const text = fs.readFileSync(path.join(__dirname, f), 'utf8');
@@ -341,4 +344,36 @@ test('the trigonometry left in the sovereign files is pinned, and no module reac
     assert.equal(/\bimport\s*\(|\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b/.test(text), false, `${f}: reaches outside`);
     assert.equal(/\b(?:vsop\d*|elp\d*|swisseph|de4\d\d)\b/i.test(text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), false, `${f}: names a modern ephemeris in code`);
   }
+});
+
+
+test('[D1, D1a, D1c, D1d] the pure turn clock: 30⁸ spandas a turn; a civil day is N·R/S of them, exact and never whole; the two seconds', () => {
+  const m = K.mana('surya');
+  assert.equal(K.SPANDAS_PER_DAY, 30n ** 8n);
+  assert.deepEqual([K.SAVANA_DAY.num, K.SAVANA_DAY.den], [K.SPANDAS_PER_DAY * m.nakshatra, m.savana]);   // N·R/S (SS 1.34, 1.37)
+  // reduced: 259,526,559,737,700,000,000 / 394,479,457 (gcd(R, S) = 4; 394,479,457 prime, so never whole)
+  assert.equal(K.SAVANA_DAY.num * 394479457n, 259526559737700000000n * K.SAVANA_DAY.den);
+  assert.notEqual(K.SAVANA_DAY.num % K.SAVANA_DAY.den, 0n);
+  for (const d of [0, 1, -1, 1871845, 588466]) {                       // whole days enter exactly and come back exactly
+    const t = K.turnSpandasOfDays(d), back = K.daysOfTurnSpandas(t);
+    assert.equal(back.num, BigInt(d) * back.den);
+  }
+  const f = K.turnSpandasOfDays(1871845.25), exact = K.turnSpandasOfDays(1871845);   // a float instant: the nearest whole spanda
+  assert.equal(f.den, 1n);
+  const quarter = Number(f.num * exact.den - exact.num) / Number(exact.den) / (Number(K.SAVANA_DAY.num) / Number(K.SAVANA_DAY.den));
+  assert.ok(Math.abs(quarter - 0.25) < 1e-12);
+  assert.equal(K.SPANDAS_PER_DAY / 86400n, 7593750n, 'the nākṣatra second');              // D1d
+  const civilSecond = { num: K.SAVANA_DAY.num, den: K.SAVANA_DAY.den * 86400n };
+  assert.equal(civilSecond.num * 394479457n, 3003779626593750n * civilSecond.den, 'the civil second = 3,003,779,626,593,750 / 394,479,457');
+});
+
+test('[D1] the time-unit registry is on 30⁸: its chain multiplies to the turn, 200 spandas a paramāṇu, and parampara.js validates it (the old 500 is refused)', () => {
+  const PP = require('./parampara.js'), tu = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus/sources/time-units.json'), 'utf8'));
+  const onLattice = { spandasPerAhoratra: K.SPANDAS_PER_DAY };                 // parampara.js imports nothing: the lattice is handed to it (as ss-tier.js does)
+  assert.deepEqual(PP.validateTimeUnits(tu, onLattice), []);
+  assert.deepEqual(tu.canonical.chain[0], ['spanda', 200]);
+  assert.equal(BigInt(tu.canonical.spandasPerAhoratra), K.SPANDAS_PER_DAY);
+  for (const [id, sp] of [['paramanu', 200], ['truti', 3600], ['nadika', 10935000000], ['muhurta', 21870000000], ['prana', 30375000]]) { const u = tu.units.find((x) => x.id === id); if (u) assert.equal(u.spandas, sp, id); }
+  const old = JSON.parse(JSON.stringify(tu)); old.canonical.chain[0] = ['spanda', 500]; old.canonical.spandasPerAhoratra = 1640250000000;   // the pre-D1 lattice
+  assert.ok(PP.validateTimeUnits(old, onLattice).some((e) => /200 × paramāṇu/.test(e)));
 });

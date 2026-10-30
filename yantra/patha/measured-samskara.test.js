@@ -47,7 +47,7 @@ test('the wiring: the Kerala tier with the measured forms reproduces the measure
 });
 
 test('the planets\' bīja on the means (the paramparā\'s form through the text\'s four steps): the tier reproduces the measurement script\'s formula to 1e-6°, Venus and Jupiter gain more than tenfold, the plain tier is untouched', () => {
-  const A = require('./scripts/parampara-apply.cjs'), G = require('./ss-graha.js');
+  const A = require('./scripts/parampara-apply.cjs'), G = require('./ss-graha.js').withSine('madhava');
   const all = ST.measuredFromRecord(REC, 'kerala+all'); assert.ok(all.planets && Object.keys(all.planets).length === 5);
   for (const g of Object.keys(all.planets)) for (const k of ['mandaScale', 'sighraScale', 'manda2']) assert.equal(typeof all.planets[g][k], 'number');
   const EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' }, d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
@@ -95,7 +95,7 @@ test('the joint candidates (both paramparā tiers, 2026-10-15): the record\'s sc
 });
 
 test('a bīja is epoch-bound: its rate is held at ±20 Julian centuries from J2000 (continuous; deep-time.test.js measured the rates as real mean-motion corrections that far), so the 100,000-year calendar never sees a linear extrapolation', () => {
-  const G = require('./ss-graha.js'); assert.equal(ST.BIJA_SPAN_CENTURIES, 20);
+  const G = require('./ss-graha.js').withSine('madhava'); assert.equal(ST.BIJA_SPAN_CENTURIES, 20);
   const means = G.meanPlaces(1870000).jupiter, bija = { form: 'text', mean: { epochDeg: 0, ratePerCentury: 1 }, sighrocca: { epochDeg: 0, ratePerCentury: 0 }, mandocca: { epochDeg: 0, ratePerCentury: 0 }, mandaScale: 0, sighraScale: 0, manda2: 0, radialOwn: 0, radialSun: 0, series: [0, 0, 0], radial: [0, 0] };
   const at = (T) => ST.planetWithBija('jupiter', means, bija, 2451545 + T * 36525).measuredMeans.mean;
   assert.equal(at(20), at(50)); assert.equal(at(-20), at(-500)); assert.notEqual(at(19), at(20)); assert.ok(Math.abs(((at(5) - at(4) + 540) % 360) - 180 - 1) < 1e-9, 'one degree a century inside the span');
@@ -112,7 +112,7 @@ test('the latitudes and the true node: the planets\' latitudes on the heliocentr
     assert.ok(c.score.holdout.candraLat.rmsArcsec < 1, `${tier}: the Moon's latitude ${c.score.holdout.candraLat.rmsArcsec}″ held out`);
     assert.ok(c.nodeFit.crossingsFit > 2000 && c.nodeFit.before.rmsArcsec > 3000 && c.score.trueNode.holdout.rmsArcsec < 10, `${tier}: true node ${c.nodeFit.before.rmsArcsec} → ${c.score.trueNode.holdout.rmsArcsec}″ (the crossing method on the tier's own Moon)`);
     assert.ok(Math.abs(c.nodeFit.amplitudes.nodeTrue2SF - 1.6) < 0.1, `the principal term ${c.nodeFit.amplitudes.nodeTrue2SF} (the sky's 1.498° + 0.123° folded)`);
-    const jd = 2461041.5, g = ST.grahas(jd, { samskara: tier }), h = ST.grahas(jd, { samskara: tier, measured: false }), G = require('./ss-graha.js');
+    const jd = 2461041.5, g = ST.grahas(jd, { samskara: tier }), h = ST.grahas(jd, { samskara: tier, measured: false }), G = require('./ss-graha.js').withSine('madhava');
     assert.notEqual(g.rahuTrue, g.rahu); assert.equal(h.rahuTrue, h.rahu); assert.equal(h.ketuTrue, h.ketu); assert.ok(Math.abs(((g.ketuTrue - g.rahuTrue + 360) % 360) - 180) < 1e-9, 'Ketu opposite the true Rāhu');
     assert.notEqual(g.latitudeDeg.candra, h.latitudeDeg.candra); assert.ok(Math.abs(h.latitudeDeg.guru * 60 - G.truePlaces(jd - 588465.5 + 75.7885 / 360).jupiter.latitude) < 1e-9, 'the plain tier keeps the text\'s latitude');
     const m = ST.measuredFromRecord(REC, ST.DEFAULT_CANDIDATES[tier]); assert.ok(m.moonLatScale !== undefined && m.nodeTrue2SF !== undefined && m.moonLatTerms && m.nodeTermsX && m.planets.guru.node && typeof m.planets.guru.latScale === 'number' && m.planets.guru.latTerms.length);

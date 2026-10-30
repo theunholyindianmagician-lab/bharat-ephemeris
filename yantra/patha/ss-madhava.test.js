@@ -32,7 +32,7 @@ test('[text, theorem] the coefficients are the Kaṭapayādi words spanda-ganita
   assert.ok(tbl > 1.6 && tbl < 1.75, `the table's own kinks: ${tbl}`);
   for (let x = 0; x <= 3438; x += 1.3) assert.ok(Math.abs(SM.jyaOfArcmin(SM.arcminOfJya(x)) - x) < 1e-9);
   for (let m = 0; m < 5400; m += 7) assert.ok(Math.abs(S.sineSlope(m) * 225 - (S.JYA[Math.min(Math.floor(m / 225), 23) + 1] - S.JYA[Math.min(Math.floor(m / 225), 23)])) < 1e-12, '2.48 unchanged');
-  assert.equal(S.sine, 'table'); assert.equal(SM.sine, 'madhava'); assert.equal(require('./sphuta.js').sine, 'madhava', 'the engine\'s default');
+  assert.equal(S.sine, 'table'); assert.equal(SM.sine, 'madhava'); assert.equal(require('./sphuta.js').sine, 'table', 'the engine\'s default: the text\'s 24 jyās (the formulary, 2026-10-27)');
   assert.throws(() => S.withSine('aryabhata'), RangeError);
 });
 
@@ -82,11 +82,12 @@ test('[MEASURED] eclipses: the middle moves by seconds of time, the contacts by 
   t.diagnostic(`lunar eclipse 2026-03-03: middle ${dm.toFixed(1)} s, sparśa ${ds.toFixed(1)} s apart`);
 });
 
-test('[MEASURED] the pañcāṅga\'s lagna by default is the text\'s own rule with Mādhava\'s sine: the sphere\'s, with no trigonometry, to a hundredth of an arcsecond', () => {
+test('[MEASURED] the pañcāṅga\'s lagna by the text\'s own rule with Mādhava\'s sine (lagna "madhava") is the sphere\'s, with no trigonometry, to a hundredth of an arcsecond; the default is the table ("text")', () => {
   const P = require('./panchanga.js'), site = { latitude: 23.18, deshantara: 0.05 }, t0 = kali(2026, 10, 7);
+  assert.deepStrictEqual(P.lagnaAt(t0, site), P.lagnaAt(t0, site, { lagna: 'text' }), 'the default lagna is the table\'s');
   let e = 0;
   for (let k = 0; k < 96; k++) {
-    const t = t0 + k / 96, a = P.lagnaAt(t, site), b = P.lagnaAt(t, site, { lagna: 'sphere' });
+    const t = t0 + k / 96, a = P.lagnaAt(t, site, { lagna: 'madhava' }), b = P.lagnaAt(t, site, { lagna: 'sphere' });
     assert.equal(a.method, "SS 3.42 at the point with 2.61-2.63, Mādhava's sine");
     e = Math.max(e, Math.abs(w180(a.longitude - b.longitude)));
   }

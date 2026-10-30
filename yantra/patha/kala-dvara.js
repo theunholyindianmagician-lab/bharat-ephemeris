@@ -4,15 +4,18 @@
  *   1.11  6 prāṇa = 1 vināḍī;  60 vināḍī = 1 nāḍikā (ghaṭī).
  *   1.12  60 nāḍī = the NĀKṢATRA ahorātra — one turn of the star-wheel (bhacakra).
  *         So 21,600 prāṇa = 21,600 kalā = 360°: a prāṇa is the time of one arc-minute of that turn.
- *         TIME IS THE ANGLE THE WHEEL HAS TURNED. On the spanda lattice (656,100,000,000 = 30⁸ per turn, D1/D1a)
- *         1″ of the turn = 506,250 spandas, 1 prāṇa = 1′ = 30,375,000, 1 nāḍī = 6°.
+ *         TIME IS THE ANGLE THE WHEEL HAS TURNED. On the spanda lattice (656,100,000,000 = 30⁸ per turn: owner D1, D1a)
+ *         1″ of the turn = 506,250 spandas, 1 prāṇa = 1′ = 30,375,000, 1 nāḍī = 6° = 10,935,000,000.
+ *         The clock is the turn (D1c, the pure turn clock): every time here is counted in spandas of the turn, and a civil
+ *         day is R/S turns — 30⁸·1,582,237,828/1,577,917,828 spandas, an exact rational that is never whole (SAVANA_DAY;
+ *         turnSpandasOfDays, turnSpandasAt and daysOfTurnSpandas are the only doors between the two).
  *   THE LATTICE AND ITS SOURCES (corpus/sources/time-units.json, "canonical"; owner decision P1, 2026-10-08):
  *         only SS 1.11-1.12 is the text here — 6 prāṇa, 60 vināḍī, 60 nāḍī to the turn — and it reaches down to the
  *         prāṇa and no further (SS 1.11 names the truṭi but gives it no ratio). Below the prāṇa the lattice is the
  *         engine's chain (math-core.js SUBDAY_CHAIN): its twelve steps paramāṇu → ahorātra carry the label
  *         'Bhāgavata 3.11' in code only, a claim awaiting an edition [claim-only; no Bhāgavata text is in any
- *         repository]; the thirteenth factor, 200 spandas to a paramāṇu (D1: N = 30⁸), is the owner's [स्वामी-परम्परा; no
- *         located source] and makes 1″ of the turn a whole number of cells. This file divides the lattice only by SS 1.11-1.12.
+ *         repository]; the thirteenth factor, 100 spandas to a paramāṇu, is an engine choice [claim-only; no located
+ *         source; 200 on 30⁸] that makes 1″ of the turn a whole number of cells. This file divides the lattice only by SS 1.11-1.12.
  *         Names: 'pala' = 1/60 ghaṭī (= vināḍī), vipala = 1/60 pala [standard; no local text] (time-units.json, P1).
  *   1.34  In a yuga the stars rise 1,582,237,828 times; a body's own risings are that count less its
  *         own revolutions.
@@ -27,8 +30,7 @@
  *
  * The kapāla bowl sinks 60 times in an ahorātra (SS 13.23), and the ahorātra of 60 nāḍī is the nākṣatra one
  * (1.12): a bowl is calibrated on two transits of the same star, and its readings are nāḍīs of the TURN.
- * They become civil time only through the identity above, never by assuming the two days are equal. Every count of time in the
- * engine is in spandas of the TURN (owner D1c, Design A): a civil day is the exact rational N × 1,582,237,828 ÷ 1,577,917,828.
+ * They become civil time only through the identity above, never by assuming the two days are equal.
  *
  * Also: civil date (Julian or Gregorian, proleptic) ↔ Kali-ahargaṇa (civil days since Friday 18 Feb 3102
  * BCE Julian, JD 588465.5 at 0h); vāra. No imports, no floating point, no Earth-rotation correction: the
@@ -46,13 +48,13 @@
   "use strict";
 
   const KALI_JDN = 588466;                         // JDN of Kali day 0 (civil day beginning at JD 588465.5)
-  const SPANDAS_PER_DAY = 656100000000n;           // 30⁸ = 2⁸·3⁸·5⁸ in one nākṣatra ahorātra: one turn of the star-wheel (D1, D1a)
+  const SPANDAS_PER_DAY = 656100000000n;            // 30⁸ in the nākṣatra ahorātra: one turn of the star-wheel (SS 1.12; D1, D1a)
   const PRANA_PER_VINADI = 6n, VINADI_PER_GHATI = 60n, GHATI_PER_DAY = 60n;
-  const SPANDAS_PER_GHATI = SPANDAS_PER_DAY / GHATI_PER_DAY;               // 10,935,000,000 = 6° of the turn
-  const SPANDAS_PER_VINADI = SPANDAS_PER_GHATI / VINADI_PER_GHATI;         //    182,250,000 = 6′
-  const SPANDAS_PER_PRANA = SPANDAS_PER_VINADI / PRANA_PER_VINADI;         //     30,375,000 = 1′
+  const SPANDAS_PER_GHATI = SPANDAS_PER_DAY / GHATI_PER_DAY;               // 10,935,000,000  = 6° of the turn
+  const SPANDAS_PER_VINADI = SPANDAS_PER_GHATI / VINADI_PER_GHATI;         //    182,250,000  = 6′
+  const SPANDAS_PER_PRANA = SPANDAS_PER_VINADI / PRANA_PER_VINADI;         //     30,375,000  = 1′
   const ARCSEC_PER_TURN = 1296000n;
-  const SPANDAS_PER_ARCSEC = SPANDAS_PER_DAY / ARCSEC_PER_TURN;            //        506,250 = 1″
+  const SPANDAS_PER_ARCSEC = SPANDAS_PER_DAY / ARCSEC_PER_TURN;            //        506,250  = 1″ (2·3⁴·5⁵)
   const VARA = Object.freeze(["ravivāra", "somavāra", "maṅgalavāra", "budhavāra", "guruvāra", "śukravāra", "śanivāra"]);
 
   // ── the three integers of each canon ────────────────────────────────────────────────────────────
@@ -98,10 +100,45 @@
     return { num: big(pranas, "prāṇas") * big(dailyMotionArcmin, "daily motion"), den: 21600n };
   }
 
-  /** The instant of a kapāla reading taken on sāvana (civil) Kali day `kaliDay`, counted from that day's origin, in spandas of
-   *  the TURN since the Kali epoch (D1c: the clock is the turn; the day's origin is kaliDay × N × nakṣatra ÷ sāvana).
-   *  `calibration`: "nakshatra" (the bowl sinks 60 times per turn — SS 1.12 with 13.23; the default: the reading is of the turn)
-   *  or "savana" (60 to the civil day: the reading is × nakṣatra ÷ sāvana). Exact rational { num, den } (den = the canon's sāvana). */
+  // ── the clock (D1c): civil time enters the turn exactly ──────────────────────────────────────────────────────
+  // The engine's one clock is the Sūrya-Siddhānta's wheel: a civil day is R/S turns (1.34, 1.37), R/S =
+  // 395,559,457/394,479,457 after the common 4 (both prime). Every time below is spandas of that turn since the Kali epoch.
+  const CLOCK = mana("surya");
+  /** One civil day in spandas of the turn: SPANDAS_PER_DAY·R/S, exact (259,526,559,737,700,000,000 / 394,479,457 after reduction). */
+  const SAVANA_DAY = Object.freeze({ num: SPANDAS_PER_DAY * CLOCK.nakshatra, den: CLOCK.savana });
+  const SAVANA_DAY_F = Number(SAVANA_DAY.num) / Number(SAVANA_DAY.den);
+  const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
+  /** Civil days since the Kali epoch → spandas of the turn: exact {num, den} for a whole number of days (BigInt or integer);
+   *  a fractional day count (a float) is put on the turn lattice, the nearest whole spanda (≤ 66 ns). */
+  function turnSpandasOfDays(days) {
+    if (typeof days === "bigint" || Number.isSafeInteger(days)) return { num: BigInt(days) * SAVANA_DAY.num, den: SAVANA_DAY.den };
+    if (typeof days !== "number" || !Number.isFinite(days)) throw new TypeError("kala-dvara: days must be a BigInt or a finite number");
+    const whole = Math.floor(days), w = BigInt(whole) * SAVANA_DAY.num, q = floorDiv(w, SAVANA_DAY.den), r = w - q * SAVANA_DAY.den;
+    return { num: q + BigInt(Math.round(Number(r) / Number(SAVANA_DAY.den) + (days - whole) * SAVANA_DAY_F)), den: 1n };
+  }
+  /** Spandas of the turn (BigInt or {num, den}) → civil days since the Kali epoch, exact {num, den}: τ·S/(N·R). */
+  function daysOfTurnSpandas(t) {
+    const x = typeof t === "bigint" ? { num: t, den: 1n } : t;
+    return { num: big(x.num, "spandas") * SAVANA_DAY.den, den: big(x.den, "spandas") * SAVANA_DAY.num };
+  }
+  /** Spandas of the turn since the Kali epoch for a kapāla reading taken on Kali day `kaliDay`, counted from that day's origin
+   *  (exact rational). `calibration`: "nakshatra" (the bowl sinks 60 times per turn — SS 1.12 with 13.23; the default: its
+   *  reading IS spandas of the turn, of the canon's own wheel) or "savana" (a bowl calibrated to sixty a civil day: its reading
+   *  is that many sixtieths of a civil day, × R/S). The day's origin is kaliDay civil days on the engine's clock. */
+  function turnSpandasAt(kaliDay, reading, { calibration = "nakshatra", canon = "surya" } = {}) {
+    if (!isInt(kaliDay)) throw new TypeError("kala-dvara: Kali day must be an integer");
+    const r = kapalaToSpandas(reading);
+    if (calibration !== "nakshatra" && calibration !== "savana") throw new RangeError(`kala-dvara: calibration must be "nakshatra" or "savana"`);
+    const c = mana(canon);
+    // the reading in spandas of the engine's turn: as read (nakshatra, Sūrya-Siddhānta canon); × S_c·R/(R_c·S) for another
+    // canon's turn (Āryabhaṭa: its own day-count, so that the days come back exactly); × R/S for a civil-calibrated bowl
+    const rNum = calibration === "savana" ? r * CLOCK.nakshatra : r * c.savana * CLOCK.nakshatra, rDen = calibration === "savana" ? CLOCK.savana : c.nakshatra * CLOCK.savana;
+    return { num: BigInt(kaliDay) * SAVANA_DAY.num * rDen + rNum * SAVANA_DAY.den, den: SAVANA_DAY.den * rDen };
+  }
+
+  /** The same reading in the convention of bharat-ephemeris-offline (kept for its consumers): spandas of the CANON'S turn since
+   *  the Kali epoch, the day's origin kaliDay × N × nakṣatra ÷ sāvana; "savana" = × nakṣatra ÷ sāvana. Exact { num, den }
+   *  (den = the canon's sāvana). For the Sūrya-Siddhānta canon it equals turnSpandasAt. */
   function savanaSpandasAt(kaliDay, reading, { calibration = "nakshatra", canon = "surya" } = {}) {
     if (!isInt(kaliDay)) throw new TypeError("kala-dvara: Kali day must be an integer");
     const day = BigInt(kaliDay) * SPANDAS_PER_DAY;
@@ -111,7 +148,7 @@
     if (calibration === "savana") return { num: (day + r) * m.nakshatra, den: m.savana };
     return { num: day * m.nakshatra + r * m.savana, den: m.savana };
   }
-  /** One civil (sāvana) day of a canon in spandas of the turn: N × nakṣatra ÷ sāvana, exact, in lowest terms. The Sūrya-Siddhānta's
+  /** One civil (sāvana) day of a canon in spandas of its turn: N × nakṣatra ÷ sāvana, exact, in lowest terms. The Sūrya-Siddhānta's
    *  is 259,526,559,737,700,000,000/394,479,457 (394,479,457 is prime: no civil day is a whole number of spandas, D1d). */
   function savanaDay(canonName = "surya") {
     const m = mana(canonName), num = SPANDAS_PER_DAY * m.nakshatra;
@@ -194,8 +231,8 @@
   }
 
   return Object.freeze({
-    KALI_JDN, SPANDAS_PER_DAY, SPANDAS_PER_GHATI, SPANDAS_PER_VINADI, SPANDAS_PER_PRANA, SPANDAS_PER_ARCSEC, ARCSEC_PER_TURN, VARA, CANON,
-    mana, udayaCount, savanaFromNakshatra, nakshatraFromSavana, arcsecOfTurn, turnSpandasFromArcsec, arcFromPranas, savanaSpandasAt, savanaDay,
+    KALI_JDN, SPANDAS_PER_DAY, SPANDAS_PER_GHATI, SPANDAS_PER_VINADI, SPANDAS_PER_PRANA, SPANDAS_PER_ARCSEC, ARCSEC_PER_TURN, VARA, CANON, SAVANA_DAY,
+    mana, udayaCount, savanaFromNakshatra, nakshatraFromSavana, arcsecOfTurn, turnSpandasFromArcsec, arcFromPranas, turnSpandasOfDays, daysOfTurnSpandas, turnSpandasAt, savanaSpandasAt, savanaDay,
     kaliDayFromCivil, civilFromKaliDay, varaOfKaliDay, kapalaToSpandas, spandasToKapala,
   });
 });
