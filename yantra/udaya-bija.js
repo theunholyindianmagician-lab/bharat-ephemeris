@@ -73,7 +73,8 @@ const dot = (x, c) => c.reduce((s, v, i) => s + v * x[i], 0);
 /** parama-krānti (degrees) at civil ahargaṇa t. */
 const epsilon = (t) => 24 + dot(rec().bija.eps, design(t));
 /** ayanāṃśa (degrees) at civil ahargaṇa t. */
-const ayanamsha = (t) => segmentAyanamsha(t) + dot(rec().bija.ayanamsha, design(t));
+const ayanamshaIAE = (t) => segmentAyanamsha(t) + dot(rec().bija.ayanamsha, design(t));   // the measured frame's ayanāṃśa (zero: IAE 1956), kept for the record
+const ayanamsha = (t) => ayanamshaIAE(t) - require('./ss8-dhruva.js').dhruvaDeg(t);         // served: the zero is SS 8's Citrā (D21)
 /** the Greenwich meridian's sāyana place (degrees; its right ascension) at civil ahargaṇa t. */
 const rotation = (t) => mod(textRotation(t) + dot(rec().bija.rotation, design(t)), 360);
 /** the mean parts (the cubic bīja only, without the nodding): { eps, ayan, rot } — the nodding is the difference from frame(t). */
@@ -82,7 +83,7 @@ function meanFrame(t) {
   return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) };
 }
 /** all three at once (one design row). */
-function frame(t) { const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
+function frame(t) { const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c) - require('./ss8-dhruva.js').dhruvaDeg(t), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
 
 /** Lagna and madhya-lagna (nirayaṇa, degrees) at civil ahargaṇa t for latitude φ and longitude east λ (degrees). */
 function lagna(t, lat, lonEast) {
@@ -125,4 +126,4 @@ function sunRiseSet(dayStart, lat, lonEast, sunAt, convention = 'text') {
   return { rise: solve(+1), set: solve(-1), convention };
 }
 
-module.exports = Object.freeze({ epsilon, ayanamsha, rotation, frame, meanFrame, lagna, equatorial, sunRiseSet, textAyanamsha, segmentAyanamsha, textRotation, nodArgs, design, SIDEREAL_RATE, HORIZON, record: rec });
+module.exports = Object.freeze({ epsilon, ayanamsha, ayanamshaIAE, rotation, frame, meanFrame, lagna, equatorial, sunRiseSet, textAyanamsha, segmentAyanamsha, textRotation, nodArgs, design, SIDEREAL_RATE, HORIZON, record: rec });

@@ -55,7 +55,8 @@ const Gurutva = require('./gurutva-sarani.js');
 const Udaya = require('../udaya-bija.js');
 const num = (x) => (typeof x === 'bigint' ? Number(x) : (x && x.toNumber ? x.toNumber() : Number(x)));
 /** The Sun for the frame's sunrise: the gurutva-sāraṇī inside its window, the text outside it. */
-const sunForUdaya = (t) => { const g = Gurutva.grahasAt(t); return g ? { lam: g.surya.lam, beta: g.surya.beta } : { lam: Sphuta.sphutaAtDays(t).sun, beta: 0 }; };
+const dhruva = (t) => require('../ss8-dhruva.js').dhruvaDeg(t);   // the gurutva-sāraṇī is in the measured frame; served with the SS 8 zero (D21) by this rotation
+const sunForUdaya = (t) => { const g = Gurutva.grahasAt(t); return g ? { lam: ((g.surya.lam + dhruva(t)) % 360 + 360) % 360, beta: g.surya.beta } : { lam: Sphuta.sphutaAtDays(t).sun, beta: 0 }; };
 /** Lagna and madhya-lagna (nirayaṇa) at a civil ahargaṇa, on the udaya-bīja frame (the text's ε, ayanāṃśa and star-rotation
  *  with measured bīja). The text's own lagna by rising times is SSUdaya.lagna. */
 function lagna(ahargana, lat, lonEast) { return Udaya.lagna(num(ahargana), lat, lonEast); }
@@ -72,7 +73,7 @@ function sunRiseSet(dayStart, lat, lonEast, convention = 'text') { return Udaya.
  */
 function grahas(ahargana, opts = {}) {
   const t = typeof ahargana === 'bigint' ? Number(ahargana) : (ahargana && ahargana.toNumber ? ahargana.toNumber() : Number(ahargana));
-  if (opts.tier !== 'text') { const g = Gurutva.grahasAt(t); if (g) return { tier: 'gurutva', grahas: g }; }
+  if (opts.tier !== 'text') { const g = Gurutva.grahasAt(t); if (g) { const dh = dhruva(t), out = {}; for (const k of Object.keys(g)) out[k] = g[k] && typeof g[k].lam === 'number' ? { ...g[k], lam: ((g[k].lam + dh) % 360 + 360) % 360 } : g[k]; return { tier: 'gurutva', grahas: out, servedZero: 'SS 8 Citrā (D21)' }; } }
   const s = Sphuta.sphutaAtDays(t), p = SSGraha.truePlaces(t), m = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
   const g = { surya: { lam: s.sun, beta: 0 }, candra: { lam: s.moon, beta: null }, rahu: { lam: s.rahu, beta: 0 }, ketu: { lam: s.ketu, beta: 0 } };
   for (const [k, e] of Object.entries(m)) g[k] = { lam: p[e].longitude, beta: null };

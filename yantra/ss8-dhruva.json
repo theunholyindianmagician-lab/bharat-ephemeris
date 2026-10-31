@@ -1,0 +1,13 @@
+{
+ "name": "ss8-dhruva",
+ "purpose": "the zero of the served nirayana frame: Citra's yogatara at 180° 00' 00\" (SS 8), the owner's decision of 2026-10-31 — the ICRC 1956 constant (IAE) is no longer the anchor",
+ "pramana": "पाठ SS 8 (Citra 180°) · दृक् (Citra's star: Hipparcos 2007 place and proper motion, annual aberration; tulana/nasa-frame.js citra()) · भारतीय-रूप·पुनर्मापित (one measured number and its drift)",
+ "measuredAgainst": "Citra (alpha Virginis) in the udaya-bija frame as served until 2026-10-31 (its zero: IAE 1956 + measured precession): 179.98287° at J2000, 179.98355° (1950), 179.98233° (2049)",
+ "epochCivilDay": 1863079.710524,
+ "epoch": "J2000.0 (the bija window's middle, BIJA_MADHYA)",
+ "citraOffsetArcsecAtEpoch": -61.65,
+ "citraDriftArcsecPerCentury": -4.42,
+ "rule": "dhruva(t) = -(citraOffsetArcsecAtEpoch + citraDriftArcsecPerCentury × T) / 3600 degrees, T = centuries from the epoch; served nirayana longitude = frame longitude + dhruva; served ayanamsha = frame ayanamsha − dhruva; the sayana place is unchanged. The frame follows the text's star: Citra stays at 180° as its own proper motion carries it.",
+ "sealedOn": "2026-10-31",
+ "decision": "D21 (owner, 2026-10-31): 'hatao IAE' — the zero is SS 8's Citra, not a committee's constant"
+}

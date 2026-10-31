@@ -32,7 +32,8 @@ function nasaDir(b, jd) {
   return aberrate(p, Ev);
 }
 /** A GCRS direction at jd TT → our frame: { lon (nirayaṇa Citrā-pakṣa, degrees), lat (ecliptic of date) }. */
-function inOurFrame(u, jd) { const e = EO.apparentEclipticOfDate(u, (jd - J2000) / 36525), a = ST.ayanamsha(jd, { timeScale: 'TT' }); return { lon: m360(e.lonMeanDeg - a.meanDeg), lat: e.latDeg }; }
+const DH = require('../yantra/ss8-dhruva.js');
+function inOurFrame(u, jd) { const e = EO.apparentEclipticOfDate(u, (jd - J2000) / 36525), a = ST.ayanamsha(jd, { timeScale: 'TT' }); return { lon: m360(e.lonMeanDeg - a.meanDeg + DH.dhruvaDeg(engineDayOfTT(jd))), lat: e.latDeg }; }   // the served zero: SS 8 Citrā (D21, 2026-10-31)
 /** NASA's place of a body in our frame at jd TT. */
 const nasa = (b, jd) => inOurFrame(nasaDir(b, jd), jd);
 // Citrā, α Virginis (Hipparcos 2007): ICRS J2000 13h25m11.57937s −11°09′40.7501″, μα* −42.35, μδ −30.67 mas/yr

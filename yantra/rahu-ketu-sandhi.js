@@ -31,15 +31,16 @@ const record = () => REC || (REC = require('./_records.js').load('rahu-ketu-sand
 /** The engine's Moon (bīja tier) at civil ahargaṇa t, with the means it stands on. */
 function moonCivil(t) {
   const P = BM.patra().params, tu = t + BM.kalaBija(t, P.kala) / 86400, cm = BM.correctedMeans(tu, P), m = BM.moonAt(cm, P), s = BM.sunAt(cm, P);
-  return { lam: m.lam, beta: m.beta, sun: s.lam, c: cm.c };
+  const dh = require('./ss8-dhruva.js').dhruvaDeg(t);   // served zero (SS 8 Citrā, D21); c stays in the measured frame for the laws' arguments
+  return { lam: mod360(m.lam + dh), beta: m.beta, sun: mod360(s.lam + dh), c: cm.c, dh };
 }
 /** The crossing between civil days a and b (latitudes of opposite signs): { kind, t, lon, sun, meanPata, ω, … }. */
 function crossingIn(a, b) {
   let fa = moonCivil(a).beta;
   const up = fa < 0;
   for (let i = 0; i < 60 && b - a > 1e-9; i++) { const m = (a + b) / 2, fm = moonCivil(m).beta; if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; }
-  const t = (a + b) / 2, x = moonCivil(t), c = x.c, kind = up ? 'rahu' : 'ketu', pata = mod360(c.rahu + (up ? 0 : 180));
-  return { kind, t, lon: x.lam, sun: x.sun, meanPata: pata, meanRahu: mod360(c.rahu), offset: w180(x.lam - pata), args: argsOf(c, x.lam, pata) };
+  const t = (a + b) / 2, x = moonCivil(t), c = x.c, kind = up ? 'rahu' : 'ketu', pata = mod360(c.rahu + x.dh + (up ? 0 : 180));
+  return { kind, t, lon: x.lam, sun: x.sun, meanPata: pata, meanRahu: mod360(c.rahu + x.dh), offset: w180(x.lam - pata), args: argsOf(c, x.lam - x.dh, pata - x.dh) };
 }
 /** The arguments the laws read, at a crossing (degrees). */
 function argsOf(c, lon, pata) {

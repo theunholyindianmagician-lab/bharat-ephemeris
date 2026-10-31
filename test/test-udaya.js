@@ -28,7 +28,7 @@ run('2. its sine and arc are Mādhava\'s, bit for bit the same as madhava-ganita
   assert.strictEqual(a.ra, MG.capa(cb * MG.jya(L) * ce - sb * se, cb * MG.kojya(L)));
 });
 const eL = [], eM = [];
-for (const ins of fx.instants) for (const p of fx.places) { const L = UB.lagna(ins.t, p.lat, p.lon); eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60); eM.push(wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
+for (const ins of fx.instants) for (const p of fx.places) { const L = UB.lagna(ins.t, p.lat, p.lon), dh = require('../yantra/ss8-dhruva.js').dhruvaDeg(ins.t); L.lagna -= dh; L.madhyaLagna -= dh; eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60); eM.push(wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
 run('3. lagna and madhya-lagna (200 cases, never fitted): rms < 0.1′, none beyond 0.5′', () => {
   assert(rms(eL) < 0.1 && max(eL) < 0.5, `lagna ${rms(eL).toFixed(3)}′ / ${max(eL).toFixed(3)}′`);
   assert(rms(eM) < 0.1 && max(eM) < 0.5, `madhya ${rms(eM).toFixed(3)}′ / ${max(eM).toFixed(3)}′`);

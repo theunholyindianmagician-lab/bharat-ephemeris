@@ -14,6 +14,7 @@ const LOADERS = Object.freeze({
   'patha-bandha.json': () => require('./patha-bandha.json'),
   'rahu-ketu-sandhi.json': () => require('./rahu-ketu-sandhi.json'),
   'udaya-bija.json': () => require('./udaya-bija.json'),
+  'ss8-dhruva.json': () => require('./ss8-dhruva.json'),
 });
 const over = new Map();
 // each load is a fresh copy: the loaders annotate what they get (BigInt fields, caches), and the cached JSON must stay the record as written

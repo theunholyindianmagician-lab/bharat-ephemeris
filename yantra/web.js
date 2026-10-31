@@ -33,7 +33,7 @@ function grahasAtDays(t) {
   // corrected means are computed only when read — a chart reads hundreds of places and a few motions
   const P = BM.patra().params, g0 = placesAt(t); let gm = null, gp = null, c = null;
   const motion = () => { if (!gm) { gm = placesAt(t - 0.5); gp = placesAt(t + 0.5); } };
-  const means = () => c || (c = BM.correctedMeans(t + BM.kalaBija(t, P.kala) / 86400, P).c);
+  const means = () => c || (c = ((m) => { const dh = require('./ss8-dhruva.js').dhruvaDeg(t); const o = {}; for (const k in m) o[k] = typeof m[k] === 'number' ? mod(m[k] + dh) : m[k]; return o; })(BM.correctedMeans(t + BM.kalaBija(t, P.kala) / 86400, P).c));   // served zero: SS 8 Citrā (D21)
   const out = {};
   for (const k of BODIES) {
     out[k] = {
@@ -48,7 +48,8 @@ function grahasAtDays(t) {
 }
 /** the calendar modules' places(t): the shape of sphuta.sphutaAtDays, on the bīja tier */
 function bijaPlaces(t) {
-  const g = placesAt(t), c = BM.correctedMeans(t + BM.kalaBija(t, BM.patra().params.kala) / 86400, BM.patra().params).c;   // the bīja's corrected means (deg), at the same instant the places use
+  const dh = require('./ss8-dhruva.js').dhruvaDeg(t), c0 = BM.correctedMeans(t + BM.kalaBija(t, BM.patra().params.kala) / 86400, BM.patra().params).c, c = {}; for (const k in c0) c[k] = typeof c0[k] === 'number' ? mod(c0[k] + dh) : c0[k];   // the bīja's corrected means (deg) in the served frame (SS 8 zero, D21)
+  const g = placesAt(t);
   return { sun: g.sun.lam, moon: g.moon.lam, get rahu() { return g.rahu.lam; }, get ketu() { return g.ketu.lam; }, moonLatitude: g.moon.beta || 0, mean: { sun: c.sun, moon: c.moon, node: g.meanRahu, moonApogee: c.moonApogee, sunApogee: c.sunApogee }, tier: 'bija' };
 }
 const ayanamshaAtDays = (t) => UB.ayanamsha(t);

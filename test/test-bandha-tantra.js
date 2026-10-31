@@ -27,7 +27,8 @@ const tau0 = BP._tau0, epochOK = Object.values(BP.angles).every((a) => {
 chk('9.epoch', epochOK, 'at J2000 every lattice angle is the series\' a0, to the spanda');
 chk('9.locks', BP._maxLockOrder * Number(NB) < Number.MAX_SAFE_INTEGER, `every term's argument Σ mⱼAⱼ (Σ|mⱼ| ≤ ${BP._maxLockOrder}) is an exact integer of spandas`);
 const B = require('../yantra/bija-samskara.js').bijaGrahas(t.toNumber()).grahas;
-const dd = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu'].map((k) => Math.abs((((g[k].deg - B[k].lam) % 360) + 540) % 360 - 180) * 3600);
+const dh9 = require('../yantra/ss8-dhruva.js').dhruvaDeg(t.toNumber());   // the bandha tier is the exact lattice in the measured frame; the served zero (SS 8) is a boundary rotation
+const dd = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu'].map((k) => Math.abs((((g[k].deg - (B[k].lam - dh9)) % 360) + 540) % 360 - 180) * 3600);
 chk('9.sky', Math.max(...dd) < 3, `beside the bīja tier at 2026-10-27 11:01 IST: ${dd.map((x) => x.toFixed(2)).join(', ')}″ (both on the owner's N-body sky)`);
 chk('9.via-engine', G.computeAllSpashtaGrahasBija(t, { tier: 'bandha' }).saturn.spandas === g.saturn.spandas, "computeAllSpashtaGrahasBija(t, { tier: 'bandha' }) serves the tier");
 

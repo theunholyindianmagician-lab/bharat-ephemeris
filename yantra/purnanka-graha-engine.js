@@ -1044,8 +1044,11 @@ function computeAllSpashtaGrahasPatha(aharganaQ, options = {}) {
 let BIJA = null;
 function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
   if (options.tier === 'patha') return computeAllSpashtaGrahasPatha(aharganaQ, options);
-  if (options.tier === 'bandha') return require('./purnanka-bandha-tantra').bandhaGrahas(aharganaQ);
-  if (options.tier === 'loka') return require('./purnanka-bandha-tantra').lokaGrahas(aharganaQ);
+  if (options.tier === 'bandha' || options.tier === 'loka') {   // the exact lattice tiers are measured in the IAE-zero frame; served in the SS 8 zero (D21) by a rotation at this boundary
+    const BT = require('./purnanka-bandha-tantra'), out = options.tier === 'bandha' ? BT.bandhaGrahas(aharganaQ) : BT.lokaGrahas(aharganaQ), dh = require('./ss8-dhruva.js').dhruvaDeg(Rational.from(aharganaQ).toNumber());
+    for (const k of Object.keys(out)) if (out[k] && typeof out[k].deg === 'number') { out[k].deg = ((out[k].deg + dh) % 360 + 360) % 360; out[k].servedZero = 'SS 8 Citrā (D21)'; }
+    return out;
+  }
   if (!BIJA) BIJA = require('./bija-samskara');
   const text = computeAllSpashtaGrahasPatha(aharganaQ, options);
   const t = Rational.from(aharganaQ).toNumber();

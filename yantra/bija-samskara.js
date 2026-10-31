@@ -388,6 +388,8 @@ function grahasAt(t, P) {
   const rahu = mod360(cm.c.rahu + termSum(P.rahu.terms, cm.B, cm.Ts));
   const out = { sun: { lam: sun.lam, beta: 0 }, moon: { lam: moon.lam, beta: moon.beta }, rahu: { lam: rahu, beta: 0 }, ketu: { lam: mod360(rahu + 180), beta: 0 } };
   for (const p of PLANETS) if (P[p]) { const x = planetAt(p, cm, P, sun); out[p] = { lam: x.lam, beta: x.beta, karna: x.rho, helio: x.helio }; }
+  const dh = require('./ss8-dhruva.js').dhruvaDeg(t);   // the served zero is SS 8's Citrā (D21, 2026-10-31): a rotation at the boundary, the measured frame inside
+  for (const k of Object.keys(out)) out[k].lam = mod360(out[k].lam + dh);
   return out;
 }
 
