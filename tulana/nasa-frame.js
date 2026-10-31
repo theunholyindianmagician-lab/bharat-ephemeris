@@ -43,6 +43,8 @@ function citra(jd) {
   const y = (jd - J2000) / 365.25, dec = SPICA.dec + SPICA.pmdec * y / 3.6e6, ra = SPICA.ra + SPICA.pmra * y / 3.6e6 / Math.cos(SPICA.dec / D);
   return inOurFrame(aberrate([Math.cos(dec / D) * Math.cos(ra / D), Math.cos(dec / D) * Math.sin(ra / D), Math.sin(dec / D)], vel('earth', jd)), jd);
 }
+/** Citrā's MEAN place of date in the frame (proper motion, precession; no aberration, no nutation) — the served zero's anchor since D21a. */
+function citraMean(jd) { return { lon: m360(180 + require('./citra-dhruva.js').citraMeanOffsetArcsec(jd) / 3600 + DH.dhruvaDeg(engineDayOfTT(jd))), lat: null }; }
 /** The engine's uniform day for a TT Julian day. */
 const engineDayOfTT = (jd) => jd - 588465.5 + LANKA;
-module.exports = { nasa, nasaDir, inOurFrame, citra, engineDayOfTT, ST, EO, wrap, m360, LANKA, SPAN_TT: [2433282.5, 2469807.5] };
+module.exports = { nasa, nasaDir, inOurFrame, citra, citraMean, engineDayOfTT, ST, EO, wrap, m360, LANKA, SPAN_TT: [2433282.5, 2469807.5] };
