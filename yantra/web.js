@@ -73,6 +73,18 @@ function kulaAtDays(t) {
     bodies[p] = { kp: mod(k), Ts: cm.Ts, arrays }; }
   return { days: t, T: cm0.T, Ts: cm0.Ts, basis, units: KULA_UNITS, bodies };
 }
+const PV = require('./parashara-hora-vargas.js');
+const VARGA_KEYS = Object.freeze(['d1', 'd2', 'd3', 'd4', 'd7', 'd9', 'd10', 'd12', 'd16', 'd20', 'd24', 'd27', 'd30', 'd40', 'd45', 'd60']);
+/** वर्ग · the sixteen ṣoḍaśavargas of the nine grahas and the lagna at the instant, cut on the served places by
+ *  parashara-hora-vargas.js: per body the rāśi index (0 = Meṣa) in each varga and the navāṃśa pāda; the lagna from udaya-bija on
+ *  the place. प्रमाण: पाठ BPHS ch. 6–7 as the local Parāśara edition carries it (4.24: the 30° rāśi and its equal parts) · गणित on
+ *  the bīja tier's places */
+function vargasAtDays(t, lat, lonEast) {
+  const g = grahasAtDays(t), L = UB.lagna(t, lat, lonEast);
+  const one = (lon) => { const all = PV.evaluateShodashavargas(Q(BigInt(Math.round(mod(lon) * 60 * 1e6)), 1000000n)), o = {}; for (const k of VARGA_KEYS) o[k] = all[k].rashiIndex; o.navamsaPada = all.d9.padaInRashi; return o; };
+  const bodies = {}; for (const k of BODIES) bodies[k] = one(g[k].lon); bodies.lagna = one(L.lagna);
+  return { vargas: VARGA_KEYS, lagna: L.lagna, bodies };
+}
 const ayanamshaAtDays = (t) => UB.ayanamsha(t);
 const calendar = P.withPlaces(bijaPlaces, 'bīja (the text carried to the sky by the measured bīja)', ayanamshaAtDays);
 const utsava = UT.withPanchanga(calendar), muhurta = MU.withPanchanga(calendar), dasha = DA.withPanchanga(calendar);
@@ -143,7 +155,7 @@ function facesOfDays(t, lonEast = MERIDIAN_DEG) { const q = K.turnSpandasOfDays(
  *  this map complete. aside = the JD/clock/site doors (the only place a Julian day or a wall clock is read; gate 11). */
 const CHANNELS = Object.freeze({
   star:     { modules: 'udaya-bija.js + ss8-dhruva.js', names: ['ayanamsha', 'ayanamshaText', 'lagna'] },
-  graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas)', names: ['grahas', 'grahasAtDays', 'bijaPlaces', 'kula', 'kulaAtDays'] },
+  graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas; parashara-hora-vargas.js cuts the vargas on the served places)', names: ['grahas', 'grahasAtDays', 'bijaPlaces', 'kula', 'kulaAtDays', 'vargas', 'vargasAtDays'] },
   calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
   kalpa:    { modules: 'patha/kala-dvara.js (the turn clock, N = 30⁸)', names: ['faces', 'facesOfDays', 'facesOfTurnSpandas', 'K'] },
   drk:      { modules: 'drk-lambana.js, drk-udaya.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet'] },
@@ -154,6 +166,7 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces, kulaAtDays, kula: (jd) => Object.assign(kulaAtDays(daysOfJd(jd)), { jd }),
+  vargasAtDays, vargas: (jd, lat, lonEast) => Object.assign(vargasAtDays(daysOfJd(jd), lat, lonEast), { jd }),
   ayanamsha: (jd) => ayanamshaAtDays(daysOfJd(jd)),   // the pāṭha sibling of this number is ayanamshaText(jd); every door's pāṭha sibling: web-patha.js
   /** the text's own ayanāṃśa (SS 3.9–12: the libration, ±27°, 600 a yuga) at a day number — the pāṭha frame, never mixed with the served one (D12) */
   ayanamshaText: (jd) => UB.textAyanamsha(daysOfJd(jd)),
