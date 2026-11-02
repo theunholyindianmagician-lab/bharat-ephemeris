@@ -1319,9 +1319,9 @@
      "verbatim": "assert.ok(Math.abs(pEnd[1]) < 1e-4, `Expected y near 0, got ${pEnd[1]}`);"
     },
     {
-     "claim": "IAS15: over 100 orbits of an e = 0.2, a = 1 Kepler orbit the relative total-energy drift is below 1e-6 (the pass condition).",
-     "where": "../../gurutva/ias15.test.js:34",
-     "verbatim": "console.log(\"\\n[PASS] IAS15 JS Energy Conservation Verified: Relative Drift < 10^-6\");"
+     "claim": "the leapfrog named ias15-integrator.js (NOT Gauss–Radau; the owner's IAS15 is gurutva/radau.js): over 100 orbits of an e = 0.2, a = 1 Kepler orbit the relative total-energy drift is below 1e-6, with a negative control (dt 0.05 drifts 1.6e8× more).",
+     "where": "../../gurutva/ias15.test.js:37",
+     "verbatim": "assert.ok(dE_rel < 1e-6, `drift ${dE_rel}`);"
     }
    ],
    "tags": [

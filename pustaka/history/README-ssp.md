@@ -1,3 +1,5 @@
+> History: the README of the parent repository (SSP) before the one-engine join of 2026-10-30. Not current.
+
 # Sūrya-Siddhānta Pūrṇāṅka Cosmic Engine
 ### ॥ सूर्यसिद्धान्त पूर्णाङ्क यन्त्रम् ॥
 

@@ -1,3 +1,5 @@
+> History: the README of the parent repository (BEO) before the one-engine join of 2026-10-30. Not current.
+
 # Bharat Ephemeris Offline
 
 Free public browser tools for exploring Indian astronomical texts, observing the sky, and comparing explicit mathematical models. Calculations run locally. The service worker supports subsequent offline use; verify the release cache before distributing an offline copy.

@@ -1,0 +1,40 @@
+{
+  "pramana": "दृक् (JPL Horizons geocentric, as recorded in the audit)",
+  "source": "/Users/theunholyindianmagician/Projects/sangraha/audits/multi-centric-py-vs-one-engine-2026-10-31.md §19, step 15",
+  "rows": [
+    {
+      "id": "1715-05-03-newmoon",
+      "kind": "conjunction",
+      "ut": "1715-05-03T09:29:00Z",
+      "jdUT": 2347572.895138889,
+      "note": "Halley's total eclipse, Gregorian 1715-05-03. Referee = Horizons GEOCENTRIC conjunction 09:29 UT (= 14:59 IST), audit §19. The topocentric Jaipur value 10:55 UT (16:25 IST) is NOT the referee: it is an observer-at-Jaipur table (a different quantity), per the audit's own correction in §19."
+    },
+    {
+      "id": "1732-12-02-lunar",
+      "kind": "lunar-eclipse",
+      "contacts": {
+        "U1": "1732-12-02T01:22+05:30",
+        "U2": "1732-12-02T02:20+05:30",
+        "max": "1732-12-02T03:09+05:30"
+      },
+      "jdMaxUT": 2353995.402083333,
+      "umbraScale": 1.02,
+      "note": "Delhi total lunar eclipse, Gregorian 1732-12-02, Horizons GEOCENTRIC umbral contacts with umbra x1.02, audit step 15 (IST = UT + 5:30). U3 03:59 and U4 04:57 IST are recorded in the audit and not tested. Other audit tables give other nearest full-moon times for this eclipse (21:35 UT / 03:05 IST in §11-12, 03:10 IST in §12); step 15's 03:09 IST is the referee used here."
+    },
+    {
+      "id": "1398-partial",
+      "kind": "conjunction",
+      "note": "partial: date not recorded in the audit. Audit: engine 11:03 vs Horizons geocentric 10:59 LMT (4 min). Not tested."
+    },
+    {
+      "id": "1425-partial",
+      "kind": "conjunction",
+      "note": "partial: date not recorded in the audit. Audit: engine 14:34 vs Horizons geocentric 14:31 LMT (3 min). Not tested."
+    },
+    {
+      "id": "1429-partial",
+      "kind": "conjunction",
+      "note": "partial: date not recorded in the audit. Audit: engine 04:06 vs Horizons geocentric 03:57 LMT (9 min). Not tested."
+    }
+  ]
+}

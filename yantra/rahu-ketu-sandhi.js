@@ -24,7 +24,7 @@ const BM = require('./bija-samskara');
 
 const w180 = (x) => ((((x + 180) % 360) + 360) % 360) - 180;
 const mod360 = (x) => ((x % 360) + 360) % 360;
-const sinD = (x) => Math.sin(x * Math.PI / 180);
+const sinD = (x) => Math.sin(x * Math.PI / 180);   // library sine, deliberately: the crossing laws below are a MEASURED record (rahu-ketu-sandhi.json) fitted with this sine; the record keeps its own arithmetic (Mādhava's jyā differs by < 0.01″ and would move the sealed fit). The bīja path itself (bija-samskara) is Mādhava-only.
 let REC = null;
 const record = () => REC || (REC = require('./_records.js').load('rahu-ketu-sandhi.json'));
 

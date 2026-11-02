@@ -1,5 +1,6 @@
 /**
- * Everhart Symplectic IAS15 Integrator Engine
+ * ias15-integrator.js — a kick-drift-kick LEAPFROG (2nd order, symplectic). The file keeps its historical name; it is NOT Everhart's
+ * 15th-order Gauss–Radau IAS15 — the owner's Gauss–Radau is gurutva/radau.js. Label: गणित (a textbook stepper, no data).
  * Web & Node.js Module for Sovereign Ephemeris Suite
  */
 

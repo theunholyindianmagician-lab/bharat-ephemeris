@@ -2,7 +2,7 @@
 
 The one engine: the Sūrya-Siddhānta pūrṇāṅka engine on the spanda lattice **N = 30⁸ = 656,100,000,000 spandas per nākṣatra turn** (owner decision D1, 2026-10-29), with its text tier, the bīja tier, the closed system of the text's integers, the Rāhu–Ketu crossing tracks, the udaya-bīja frame, the five limbs of time, the bhāvas, the vargas and the daśās — pure integers and exact rationals, no foreign ephemeris, no modern table.
 
-Born 2026-10-30 from two histories joined with `git filter-repo`: `surya-siddhanta-purnanka-engine` (the engine) and `bharat-ephemeris-offline` (the text tier, the texts, the book). Their old READMEs are kept as `README-ssp.md` and `README-beo.md`; the plan is `~/Projects/sangraha/plans/EKA-YANTRA-2026-10-30.md`.
+Born 2026-10-30 from two histories joined with `git filter-repo`: `surya-siddhanta-purnanka-engine` (the engine) and `bharat-ephemeris-offline` (the text tier, the texts, the book). Their old READMEs are kept as history in `pustaka/history/README-ssp.md` and `pustaka/history/README-beo.md`.
 
 ```
 yantra/            the engine (yantra/index.js is the API)        pure; gate 2 keeps it so
@@ -18,9 +18,23 @@ test/ tools/       suites; test runner, gates, build
 Run it:
 
 ```bash
-npm test             # every suite: the engine's files, the text tier, gurutva
-npm run gates        # the eight gates (--report lists without failing)
+npm test             # 13 runs: the 10 legacy test/test-*.js files, the door tests test/*.test.js, the text tier yantra/patha/*.test.js, gurutva/*.test.js
+npm run gates        # the ten gates: lattice, walls of yantra/, no foreign kernel, pinned lines, seals, pramāṇa headers, D11, nothing generated tracked, rule 17, test assertions (--report lists without failing)
 node -e "const Y = require('./yantra'); console.log(Y.evaluateOmniCosmicSystem({ ahargana: 1872865 }).planets.Sun)"
 ```
 
+Four archive-parity suites (tier-unity, engine-mode, granthas, measured-samskara) skip their archive tests without `BEO_ARCHIVE`.
+
 Accuracy is reported in arcseconds against a named reference (see `tulana/`): the bīja tier against NASA-JPL DE432s in the owner's Citrā-pakṣa frame, 1850–2150. Every served report carries the D11 disclaimer: computation, not prediction.
+
+## Doors
+
+The served doors, one row each.
+
+| Door | Input | Output | Frame |
+|---|---|---|---|
+| `yantra/web.js` | JD (UT) + site (latitude, east longitude) | grahas, panchanga, lagna, ayanāṃśa | udaya-bīja; SS 8 Citrā mean-place zero |
+| `spanda/zi-compat.js` | ms, or turn-spandas T | ZI and AM surfaces (~45 names) | `patha` (default) or `udaya-bija` |
+| `yantra/omni-cosmic-orchestrator.js` | ahargaṇa + iṣṭakāla (ghaṭī) + palabhā | full report: nine grahas, lagna, bhāvas, vargas, daśās, eclipses | `bija` (default) or `patha` |
+| `yantra/patha/ss-tier.js` | JD (UT) | the text tier; paramparā tiers `parameshvara` (default), `kerala`, plain (`null`) | SS 3.9–3.10 ayanāṃśa; measured default on Citrā |
+| `yantra/index.js` | one function call per module | the engine's API: every module spread | per module |

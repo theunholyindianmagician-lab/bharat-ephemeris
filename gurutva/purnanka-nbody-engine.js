@@ -1,14 +1,14 @@
 'use strict';
 /**
- * purnanka-nbody-engine.js — Pure Integer Symplectic N-Body Gravitational Engine
+ * purnanka-nbody-engine.js — integer N-body sketch on the spanda lattice (leapfrog in form; what is TESTED is in test/test-parashara-bhrigu-nbody.js)
  *
  * Implements the N-Body gravitational perturbation concept strictly on the
  * Pūrṇāṅka (Integer Rational / Spanda Lattice) framework without copying
  * empirical float constants or divergent external polynomials:
  *
  * 1. Integer Mass-Tensor Matrix (scaled relative to Solar Mass M_Sun = 10^8 units)
- * 2. Symplectic Integer Leapfrog/Verlet Integrator:
- *    - Preserves phase space and Hamiltonian energy exactly on the integer grid
+ * 2. Integer leapfrog/Verlet stepper (symplectic in form; energy conservation on the integer grid is NOT tested here —
+ *    the owner's tested integrators are gurutva/radau.js (Gauss–Radau) and the lattice N-body of purnanka-gurutva-jala.js)
  * 3. Emergent Multi-Body Phenomena from First Principles:
  *    - Jupiter-Saturn 5:2 Mean Motion Resonance & the 883-yr Great Inequality
  *    - Sun-Earth-Moon 3-Body Tidal Differential (Evection & Variation)
@@ -19,7 +19,8 @@
 const { Rational, Q, N_SPANDAS } = require('../yantra/spanda-lattice');
 
 // ── 1. Integer Relative Mass Weights (Scaled to Solar Mass M_Sun = 10^8) ─────
-// Derived strictly from planetary volume and density ratios
+// Typed integer approximations of the accepted inverse masses (दृक्, named: 1/1047.35 …) — not derived here, not measured here;
+// the owner's measured masses are tantra/bija-tantra/masses-fb.json (Guru 1571.99, Śani 5256.69) and masses-from-locks.json (usable: Venus, Earth, Saturn)
 const INTEGER_GRAHA_MASSES = Object.freeze({
   sun:     100000000n, // Solar Mass Baseline (1.0)
   jupiter:     95479n, // ~ 1 / 1047.35

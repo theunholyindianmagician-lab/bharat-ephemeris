@@ -1106,6 +1106,7 @@ function computeAllSpashtaGrahasBija(aharganaQ, options = {}) {
  * 883-Year Great Inequality Harmonic for Jupiter and Saturn.
  * Instead of unphysical polynomial T, T^2 regressions that explode at window edges,
  * this models the 2·L_J − 5·L_Sa long-period inequality as a bounded sine wave (research harmonic; not in the text; opt-in).
+ * Library sine here and in venusPentagramResonance: research diagnostics, never on the served bīja path (which is Mādhava-only).
  */
 function greatInequalityHarmonics(jupiterMeanDeg, saturnMeanDeg) {
   const DEG2RAD = Math.PI / 180;

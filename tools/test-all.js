@@ -17,4 +17,4 @@ for (const [cmd, args] of plan) {
   const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
   if (r.status !== 0) { console.error(`\n✗ failed: ${cmd} ${args[0]} (exit ${r.status})`); process.exit(r.status || 1); }
 }
-console.log(`\n✓ ${plan.length} runs passed in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+console.log(`\n✓ ${plan.length} runs passed in ${((Date.now() - t0) / 1000).toFixed(0)} s (archive-parity suites skip without BEO_ARCHIVE: tier-unity, engine-mode, granthas, measured-samskara — see the "# skipped" lines above)`);

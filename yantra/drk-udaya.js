@@ -3,7 +3,7 @@
  * प्रमाण: पाठ (SS 3.1–3.8 śaṅku and chāyā — the 12-aṅgula gnomon, palabhā, the noon shadow; 2.46, 2.61 udayāntara and cara —
  * why the Sun's hour is not the mean hour; 7.8–7.10 dṛkkarma for a body with latitude; SS 5 lambana for the Moon at the horizon)
  * · गणित (altitude on the exact sphere by madhava-ganita) · भारतीय-रूप·पुनर्मापित (udaya-bija's measured rotation, ε and ayanāṃśa)
- * · आधुनिक, named: the horizon dip of refraction 34′ (the text has none; the owner's 'refracted' convention in udaya-bija) — never दर्शन.
+ * · दृक्, named: standard refraction at the horizon 34′ (the text has none) · स्वामी-परम्परा: the owner's 'refracted' convention in udaya-bija — never दर्शन.
  *
  * drk-udaya.js — दृक्-उदय: what a person at a place sees against the sky, as numbers anyone can check with a stick or a dial:
  *   shadow(t, lat, lonEast, shankuAngula = 12)   the gnomon's shadow now: length (aṅgula), direction, the Sun's altitude/azimuth,

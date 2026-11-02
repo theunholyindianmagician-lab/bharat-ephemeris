@@ -36,7 +36,7 @@ function ujjainAkshaGanita() {
   return {
     shankuAngula: 12,
     palabhaAngula: UJJAIN_PALABHA_ANGULA,
-    palabhaVivarana: '५ अङ्गुल ८ व्यङ्गुल (विषुवद् दिवस मध्याह्न शङ्कुच्छाया)',
+    palabhaVivarana: '5 अङ्गुल 8 व्यङ्गुल (विषुवद् दिवस मध्याह्न शङ्कुच्छाया)',
     akshaKarna: Number(karna.toFixed(3)) + ' अङ्गुल',
     akshajyaArcmin: Math.round(akshajya) + "'",
     lambajyaArcmin: Math.round(lambajya) + "'",

@@ -12,6 +12,8 @@
  *  6. every module of yantra/ declares its pramāṇa class in its header
  *  7. D11: the orchestrator's report carries the disclaimer and never a lifespan or death prediction
  *  8. nothing generated is tracked (dist/, bundles, PDFs)
+ *  9. rule 17: no Devanagari digit inside a served string of yantra/ or spanda/ (comments may keep them)
+ * 10. every test file asserts something (assert, chk(, run(, expect()
  */
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..'); process.chdir(ROOT);
@@ -48,6 +50,14 @@ try { const O = require(path.join(ROOT, 'yantra', 'omni-cosmic-orchestrator.js')
   if (!r.disclaimer) say(7, 'the orchestrator report has no disclaimer'); const { disclaimer, ...rest } = r, s = JSON.stringify(rest, (k, v) => (typeof v === 'bigint' ? v.toString() : v)); for (const w of ['lifespan', 'death', 'maraka', 'māraka', 'āyurdāya', 'ayurdaya', 'longevity']) if (new RegExp(w, 'i').test(s)) say(7, `the report mentions "${w}"`); } catch (e) { say(7, `the orchestrator did not run: ${e.message.split('\n')[0]}`); }
 // 8. nothing generated tracked
 for (const f of tracked) if (/^dist\/|\.pdf$|^spanda\/bundles\/|\.ndjson\.gz$/.test(f)) say(8, `${f} is tracked`);
+// 9. ASCII digits in served strings (rule 17): a Devanagari digit may sit in a comment, never inside a string literal of code
+const SERVED = tracked.filter((f) => /^(yantra|spanda)\/.*\.js$/.test(f) && !f.endsWith('.test.js'));
+const DEVA_DIGIT = /[०-९]/, STRING_LIT = /(['"`])(?:\\.|(?!\1)[^\\])*\1/g;
+for (const f of SERVED) { const src = fs.readFileSync(f, 'utf8');
+  for (const [n, l] of codeLines(src)) { const strs = l.match(STRING_LIT) || []; if (strs.some((s) => DEVA_DIGIT.test(s))) say(9, `${f}:${n} Devanagari digit inside a served string`); } }
+// 10. every test file asserts something
+const TESTS = tracked.filter((f) => /^(test\/test-.*\.js|test\/.*\.test\.js|yantra\/patha\/.*\.test\.js|gurutva\/.*\.test\.js)$/.test(f));
+for (const f of TESTS) { const src = fs.readFileSync(f, 'utf8'); if (!['assert', 'chk(', 'run(', 'expect('].some((w) => src.includes(w))) say(10, `${f} has no assertion`); }
 if (process.argv.includes('--pin')) { const files = tracked.filter((f) => /^yantra\/patha\/editions\/|^yantra\/patha\/corpus\/parampara\/registry\.json$/.test(f)); const out = {}; for (const f of files) out[f] = fs.readFileSync(f, 'utf8').split('\n').length; fs.writeFileSync(PINS, JSON.stringify(out, null, 1) + '\n'); console.log('pinned', files.length, 'files'); }
 const counts = {}; for (const b of bad) { const g = b.slice(0, 7); counts[g] = (counts[g] || 0) + 1; }
 console.log(bad.length ? `${bad.length} violations: ${JSON.stringify(counts)}` : 'all gates pass');

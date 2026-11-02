@@ -265,10 +265,10 @@
 
       // Pure integer sums (step-by-step audit trail)
       ledger: Object.freeze([
-        { sa: "६ मन्वंतर (स्वायम्भुव … चाक्षुष)", num: yPastManus, expr: "6 × 30,67,20,000 yr" },
-        { sa: "७ मन्वंतर-संध्याएँ", num: yPastSandhyas, expr: "7 × 17,28,000 yr" },
-        { sa: "२७ महायुग (वैवस्वत मन्वंतर के)", num: yPastMahayugas, expr: "27 × 43,20,000 yr" },
-        { sa: "२८वें महायुग के सत्य+त्रेता+द्वापर", num: yPastIn28, expr: "17,28,000 + 12,96,000 + 8,64,000 yr" },
+        { sa: "6 मन्वंतर (स्वायम्भुव … चाक्षुष)", num: yPastManus, expr: "6 × 30,67,20,000 yr" },
+        { sa: "7 मन्वंतर-संध्याएँ", num: yPastSandhyas, expr: "7 × 17,28,000 yr" },
+        { sa: "27 महायुग (वैवस्वत मन्वंतर के)", num: yPastMahayugas, expr: "27 × 43,20,000 yr" },
+        { sa: "28वें महायुग के सत्य+त्रेता+द्वापर", num: yPastIn28, expr: "17,28,000 + 12,96,000 + 8,64,000 yr" },
         { sa: "कलियुग के बीते वर्ष", num: yKali, expr: `${formatInr(kali)} yr` },
         { sa: "कुल कल्प के बीते वर्ष (श्वेतवाराह)", num: kalpaYearsElapsed, expr: "Σ = 1,97,29,49,127 yr" },
         { sa: "सृष्टि-काल अन्तर (SS 1.24)", num: -K.YEARS_SRISHTI, expr: "− 47,400 दिव्य वर्ष = − 1,70,64,000 yr" },

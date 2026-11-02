@@ -32,7 +32,19 @@ const H_DAY = 1 / 60;                                  // the step in civil days
 const BODIES = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn'];
 
 /** the bīja elements from the locks, and the lattice's GM☉ and radii. */
+/** Refuse a mass the Loha ledger forbids: masses-from-locks.json gives Mars NEGATIVE, Mercury 1e-12 (unresolved) and Jupiter 1/1849
+ *  (77% off the accepted 1/1047) — only Venus, Earth, Saturn are usable there; Guru/Śani come from masses-fb.json (1571.99, 5256.69). */
+function guardMasses(mu) {
+  for (const [k, v] of Object.entries(mu || {})) {
+    if (v === undefined || v === null) continue;
+    if (typeof v !== 'number' || !Number.isFinite(v)) throw new RangeError(`gurutva: mass of ${k} must be a finite number (μ = m/m☉)`);
+    if (v < 0) throw new RangeError(`gurutva: mass of ${k} is negative (${v}) — masses-from-locks.json's ${k} is rejected (khagolshastra Loha ledger); use the measured masses`);
+    if (v > 0 && v < 1e-9) throw new RangeError(`gurutva: mass of ${k} = ${v} is below 1e-9 (unresolved) — masses-from-locks.json's ${k} is rejected (Loha ledger)`);
+  }
+  return mu || {};
+}
 function elements(h = H_DAY, mu = {}, nScale = {}, withMoon = false) {
+  mu = guardMasses(mu);
   const S = T.bijaSeed(), b = S.bodies, thE = b.earth.n * h, muEM = (mu.earth || 0) + (withMoon ? mu.moon || 0 : 0);
   const vers = (th) => 2 * Math.sin(th / 2) ** 2;          // 1 − cos θ without cancellation (θ is ~1e-5 rad a step)
   // Earth (a = 1) circles the Sun under GM☉(1 + μ⊕): that fixes GM☉; each orbit's a under GM☉(1 + μ) at its own rate,
@@ -155,4 +167,4 @@ function tuneRates(masses, { years = 1000, rounds = 6, tol = 1e-9, perDay = 60n,
   return { nScale, history };
 }
 
-module.exports = { N_DAY, STEP_SPANDAS, LEN, H_DAY, BODIES, elements, keplerPos, system, tuneRates };
+module.exports = { guardMasses, N_DAY, STEP_SPANDAS, LEN, H_DAY, BODIES, elements, keplerPos, system, tuneRates };
