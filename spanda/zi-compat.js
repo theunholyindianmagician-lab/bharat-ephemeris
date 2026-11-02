@@ -264,6 +264,7 @@ function ganana(p = {}) {
   const rasiOf = {}; for (const k in G) rasiOf[k] = Number(G[k].sp / RASI);
   const res = { T, ahargana: cU.ahargana, dina: cU.dina, ujjainKala: kalaRupa(cU.dina), desa: D, get ramc() { return ld().ramc; },
     ishta: { spanda: ishta, kala: kalaRupa(ishta), hora: horaK, horaSvami: pan.hora.svami, sukshmaHora: sukshma, muhurta: pan.muhurta.kr, nadi: Number(ishta / GHATI) + 1, ratri: !inDay },
+    get faces() { return this._faces || (this._faces = W.facesOfTurnSpandas(T, D.lon)); },   // D1a: the instant on both the nākṣatra and the sāvana face
     local: { ahargana: aharLoc, dina: Tloc, kala: kalaRupa(Tloc), polar: dm.polar, sunrise: dm.rise, noon: dm.noon, sunset: dm.set, dinamana: dm.dina, ratrimana: dm.ratri, cara: dm.cara, kranti: dm.delta, palabha: D.pS, carakhanda: D.cara, udaya: D.ud },
     ayanamsa: ay, frame: { id: FRAME, ...FRAMES[FRAME], A: undefined }, graha: G, panchanga: pan, rasiOf,
     get lagna() { return ld().lagna; }, get lagnaBhoga() { return bhoga(ld().lagna); }, get mc() { return ld().mc; }, get bhava() { return this._bh || (this._bh = bhava(ld().lagna, ld().mc)); },

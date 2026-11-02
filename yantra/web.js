@@ -90,7 +90,35 @@ function civilDayBy(t, site, opts) {
   return { ...d, N, sunrise: rise, sunset: set, nextSunrise: next, vara: require('./patha/kala-dvara.js').varaOfKaliDay(N), sunriseRule: S.key, rule: d.rule + "; the instants by drk-udaya (what is seen)" };
 }
 
-module.exports = Object.freeze({ SUNRISE_RULES,
+/** D1a parallel faces (owner 2026-11-02: "add nakshtra also parallel"): ONE instant on BOTH decompositions, side by side.
+ *  nakshatra — the turn clock (D1): τ turn-spandas since the Kali epoch; turns = whole nākṣatra ahorātras, spandas = the rest of the
+ *              turn (N = 30⁸ a turn), kapāla = the bowl that sinks 60 times a turn (SS 1.12 with 13.23).
+ *  savana    — the civil day (SS 1.36, 14.18): ahargaṇa = whole civil days, dina = the day's fraction as spanda with N ≡ one civil day
+ *              (ZI's convention), kapāla = the bowl calibrated to sixty a civil day.
+ *  The two are the same instant: one civil day = N·R/S turn-spandas, exact (kala-dvara.SAVANA_DAY; R/S = 395,559,457/394,479,457).
+ *  lonEast: the place — both faces count from that place's own midnight (deśāntara, SS 1.60–61); default the served meridian. */
+const floorDivB = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
+function facesOfTurnSpandas(tau, lonEast = MERIDIAN_DEG) {
+  if (typeof tau !== 'bigint') throw new TypeError('web: faces take turn-spandas as a BigInt (use facesOfDays for a day count)');
+  const N = K.SPANDAS_PER_DAY, SD = K.SAVANA_DAY, SDf = Number(SD.num) / Number(SD.den);
+  const desh = (lonEast - MERIDIAN_DEG) / 360, tl = tau + BigInt(Math.round(desh * SDf));             // the instant on the place's own clock (≤ 66 ns)
+  const turns = floorDivB(tl, N), spandas = tl - turns * N;
+  const dn = tl * SD.den; let ah = floorDivB(dn, SD.num), rem = dn - ah * SD.num;                     // civil days = τ·S/(N·R), exact
+  let dina = BigInt(Math.round(Number(rem) / Number(SD.num) * Number(N)));                            // the day's fraction, N ≡ the civil day
+  if (dina >= N) { ah += 1n; dina = 0n; }                                                             // a midnight put on the lattice half a spanda early
+  const kap = (x) => { const k = K.spandasToKapala(x < N ? x : N - 1n); return { ghati: Number(k.ghati), vinadi: Number(k.vinadi), prana: Number(k.prana), spanda: Number(k.spanda) }; };
+  return Object.freeze({
+    lonEast, tau: tl, unit: 'spanda; N = 30⁸ a turn (D1)',
+    nakshatra: Object.freeze({ turns, spandas, ghati: Number(spandas) / Number(K.SPANDAS_PER_GHATI), kapala: kap(spandas), rule: 'the turn clock: N spandas a nākṣatra ahorātra (SS 1.12, 13.23)' }),
+    savana: Object.freeze({ ahargana: ah, spandas: dina, ghati: Number(dina) / Number(K.SPANDAS_PER_GHATI), kapala: kap(dina), rule: 'the civil (sāvana) day as the clock counts it, from the place\'s midnight (SS 1.45–47; the day of SS 1.36): N ≡ one civil day' }),
+    civilDayInTurnSpandas: Object.freeze(K.savanaDay()), nakshatraPerSavana: Object.freeze({ num: 395559457n, den: 394479457n }),
+    note: 'D1a: both faces of one instant; neither is derived from the other by a float — the civil day is exactly N·R/S turn-spandas',
+  });
+}
+/** the faces of a civil day count (the engine's clock, Laṅkā): a float is put on the turn lattice (nearest spanda, ≤ 66 ns) */
+function facesOfDays(t, lonEast = MERIDIAN_DEG) { const q = K.turnSpandasOfDays(t); return facesOfTurnSpandas(q.den === 1n ? q.num : floorDivB(2n * q.num + q.den, 2n * q.den), lonEast); }
+
+module.exports = Object.freeze({ SUNRISE_RULES, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast),
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces,
