@@ -19,7 +19,7 @@ Run it:
 
 ```bash
 npm test             # 13 runs: the 10 legacy test/test-*.js files, the door tests test/*.test.js, the text tier yantra/patha/*.test.js, gurutva/*.test.js
-npm run gates        # the ten gates: lattice, walls of yantra/, no foreign kernel, pinned lines, seals, pramāṇa headers, D11, nothing generated tracked, rule 17, test assertions (--report lists without failing)
+npm run gates        # the eleven gates: lattice, walls of yantra/, no foreign kernel, pinned lines, seals, pramāṇa headers, D11, nothing generated tracked, rule 17, test assertions, the aside boundary (--report lists without failing)
 node -e "const Y = require('./yantra'); console.log(Y.evaluateOmniCosmicSystem({ ahargana: 1872865 }).planets.Sun)"
 ```
 
