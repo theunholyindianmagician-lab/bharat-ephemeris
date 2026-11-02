@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * tools/gates.js — the gates that keep the one engine small and pure (plan EKA-YANTRA-2026-10-30 §1). Exit 1 on any violation;
+ * tools/gates.js — the gates that keep the one engine small and pure (plan EKA-YANTRA-2026-10-30 §1; gate 11 = the aside boundary, APEX §3.14). Exit 1 on any violation;
  * `--report` lists everything without failing. Every gate reads the tree; none runs the engine except gate 5 (the records' seals).
  *
  *  1. the lattice is defined where the plan says and nowhere else; the withdrawn lattices appear in no code line
@@ -58,6 +58,14 @@ for (const f of SERVED) { const src = fs.readFileSync(f, 'utf8');
 // 10. every test file asserts something
 const TESTS = tracked.filter((f) => /^(test\/test-.*\.js|test\/.*\.test\.js|yantra\/patha\/.*\.test\.js|gurutva\/.*\.test\.js)$/.test(f));
 for (const f of TESTS) { const src = fs.readFileSync(f, 'utf8'); if (!['assert', 'chk(', 'run(', 'expect('].some((w) => src.includes(w))) say(10, `${f} has no assertion`); }
+// gate 11 — the aside boundary (APEX §3.14): the Julian-day epoch (588465.5 / JDN 588466) is written in meridian.js and kala-dvara.js only;
+// every other served module takes the JD ↔ civil-day relation from there (comments may say the number)
+const ASIDE = new Set(['yantra/meridian.js', 'yantra/patha/kala-dvara.js']);
+const JD_LIT = /\b588465\.5\b|\b588466\b/;
+for (const f of tracked.filter((x) => /^(yantra|spanda|gurutva)\/.*\.js$/.test(x) && !x.endsWith('.test.js') && !ASIDE.has(x))) {
+  const src = fs.readFileSync(f, 'utf8');
+  for (const [n, l] of codeLines(src)) if (JD_LIT.test(l)) say(11, `${f}:${n} the Julian-day epoch literal belongs to meridian.js / kala-dvara.js (the aside boundary)`);
+}
 if (process.argv.includes('--pin')) { const files = tracked.filter((f) => /^yantra\/patha\/editions\/|^yantra\/patha\/corpus\/parampara\/registry\.json$/.test(f)); const out = {}; for (const f of files) out[f] = fs.readFileSync(f, 'utf8').split('\n').length; fs.writeFileSync(PINS, JSON.stringify(out, null, 1) + '\n'); console.log('pinned', files.length, 'files'); }
 const counts = {}; for (const b of bad) { const g = b.slice(0, 7); counts[g] = (counts[g] || 0) + 1; }
 console.log(bad.length ? `${bad.length} violations: ${JSON.stringify(counts)}` : 'all gates pass');

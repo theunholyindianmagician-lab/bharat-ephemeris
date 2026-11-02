@@ -27,6 +27,13 @@ Four archive-parity suites (tier-unity, engine-mode, granthas, measured-samskara
 
 Accuracy is reported in arcseconds against a named reference (see `tulana/`): the bīja tier against NASA-JPL DE432s in the owner's Citrā-pakṣa frame, 1850–2150. Every served report carries the D11 disclaimer: computation, not prediction.
 
+## The aside boundary
+
+The core counts civil days and spandas. A Julian day, a wall clock or a place's longitude is read only at the aside doors: `yantra/meridian.js`
+(JD ↔ civil day, the D13 meridian, deśāntara, the records' own day) and `yantra/patha/kala-dvara.js` (civil dates, the turn clock). Gate 11
+refuses the epoch literal anywhere else under `yantra/`, `spanda/`, `gurutva/`. `W.CHANNELS` names the channel (star, graha, calendar, kalpa,
+dṛk, aside) of every served name on the web door.
+
 ## Doors
 
 The served doors, one row each.

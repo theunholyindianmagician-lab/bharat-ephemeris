@@ -46,5 +46,7 @@ function recordDays(t, recordMeridianDeg = RECORD_MERIDIAN_DEG) {
 }
 /** the inverse: a record's day count back to the engine's civil day */
 const engineDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec - (recordMeridianDeg - MERIDIAN_DEG) / 360;
+/** a record's own day count → Julian day (UT): the record's chronology, jd = t_rec + KALI_JD0 − record/360 (gurutva-sāraṇī) */
+const jdOfRecordDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec + KALI_JD0 - recordMeridianDeg / 360;
 
-module.exports = Object.freeze({ MERIDIAN_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays });
+module.exports = Object.freeze({ MERIDIAN_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });

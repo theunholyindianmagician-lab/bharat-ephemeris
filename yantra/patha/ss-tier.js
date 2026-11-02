@@ -71,7 +71,7 @@
   for (const [name, mod] of Object.entries(need)) if (!mod) throw new Error(`ss-tier: ${name} must be loaded before ss-tier.js`);
 
   const MERIDIAN_DEG = (typeof require === 'function' ? require('../meridian.js').MERIDIAN_DEG : (root.Meridian ? root.Meridian.MERIDIAN_DEG : 75.7682));   // D13 (meridian.js): 75.7682, aside only
-  const KALI_JD0 = 588465.5;                         // JD (UT) of Greenwich midnight opening Kali day 0
+  const KALI_JD0 = typeof require === 'function' ? require('../meridian.js').KALI_JD0 : K.KALI_JDN - 0.5;   // JD (UT) of Greenwich midnight opening Kali day 0 — from meridian.js / kala-dvara (the aside boundary)
   const LANKA_OFFSET = MERIDIAN_DEG / 360;           // Laṅkā midnight precedes Greenwich midnight by this part of a day (the text's day, D13)
   const RECORD_OFFSET = (typeof require === 'function' ? require('../meridian.js').RECORD_MERIDIAN_DEG : (root.Meridian ? root.Meridian.RECORD_MERIDIAN_DEG : 75.7885)) / 360;   // the paramparā/measured records' own day (75.7885): owner rule A (D13, 2026-11-02) — a record keeps the chronology it was measured on
   const SPAN_YEARS = Object.freeze([-50000, 50000]); // the span the text tier is tested over (deep-time.test.js, tier-unity.test.js)

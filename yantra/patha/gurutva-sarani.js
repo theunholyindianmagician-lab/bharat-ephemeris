@@ -57,8 +57,8 @@ function kala(t) {
 /** The grahas at a civil ahargaṇa (days since Laṅkā midnight at the Kali start; number, BigInt or rational with toNumber). */
 function grahasAt(ahargana) {
   const t = typeof ahargana === 'bigint' ? Number(ahargana) : (ahargana && ahargana.toNumber ? ahargana.toNumber() : Number(ahargana));
-  const tr = require('../meridian.js').recordDays(t), tu = tr + kala(tr) / 86400;   // the engine's day → this table's own (its LANKA)
-  return atJDTT(tu + 588465.5 - LANKA);
+  const M = require('../meridian.js'), tr = M.recordDays(t), tu = tr + kala(tr) / 86400;   // the engine's day → this table's own (its LANKA)
+  return atJDTT(M.jdOfRecordDays(tu, LANKA * 360));                                    // the JD ↔ day relation lives in meridian.js (the aside boundary)
 }
 function header() { load(); return H; }
 module.exports = Object.freeze({ atJDTT, grahasAt, kala, header, KEYS,

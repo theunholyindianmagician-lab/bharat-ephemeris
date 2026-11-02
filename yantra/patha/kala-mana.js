@@ -30,7 +30,7 @@
   });
   const SYNODIC_REVS = SS.moon - SS.sun;                     // 53,433,336 lunations
   const LANKA_OFFSET_DAYS = (typeof require === 'function' ? require('../meridian.js').MERIDIAN_DEG : 75.7682) / 360;   // D13 (meridian.js): Laṅkā midnight precedes Greenwich midnight
-  const KALI_EPOCH_JD = 588465.5;
+  const KALI_EPOCH_JD = typeof require === 'function' ? require('../meridian.js').KALI_JD0 : (typeof globalThis !== 'undefined' && globalThis.Meridian ? globalThis.Meridian.KALI_JD0 : NaN);   // the JD ↔ day relation lives in meridian.js (the aside boundary)
 
   const MONTH_IAST = Object.freeze(["Caitra", "Vaiśākha", "Jyeṣṭha", "Āṣāḍha", "Śrāvaṇa", "Bhādrapada", "Āśvina", "Kārttika",
     "Mārgaśīrṣa", "Pauṣa", "Māgha", "Phālguna"]);

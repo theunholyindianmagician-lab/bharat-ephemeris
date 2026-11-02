@@ -118,7 +118,18 @@ function facesOfTurnSpandas(tau, lonEast = MERIDIAN_DEG) {
 /** the faces of a civil day count (the engine's clock, Laṅkā): a float is put on the turn lattice (nearest spanda, ≤ 66 ns) */
 function facesOfDays(t, lonEast = MERIDIAN_DEG) { const q = K.turnSpandasOfDays(t); return facesOfTurnSpandas(q.den === 1n ? q.num : floorDivB(2n * q.num + q.den, 2n * q.den), lonEast); }
 
-module.exports = Object.freeze({ SUNRISE_RULES, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast),
+/** The channel of every served name (APEX §3.14; the nava-kala channel idea): which lattice/record each number comes from. A test keeps
+ *  this map complete. aside = the JD/clock/site doors (the only place a Julian day or a wall clock is read; gate 11). */
+const CHANNELS = Object.freeze({
+  star:     { modules: 'udaya-bija.js + ss8-dhruva.js', names: ['ayanamsha', 'ayanamshaText', 'lagna'] },
+  graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas)', names: ['grahas', 'grahasAtDays', 'bijaPlaces'] },
+  calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
+  kalpa:    { modules: 'patha/kala-dvara.js (the turn clock, N = 30⁸)', names: ['faces', 'facesOfDays', 'facesOfTurnSpandas', 'K'] },
+  drk:      { modules: 'drk-lambana.js, drk-udaya.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet'] },
+  aside:    { modules: 'meridian.js (JD ↔ civil day, the meridian, deśāntara); omni-cosmic-orchestrator.js (the disclaimer)', names: ['daysOfJd', 'jdOfDays', 'KALI_JD0', 'MERIDIAN_DEG', 'siteOf', 'DISCLAIMER', 'CHANNELS'] },
+});
+
+module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast),
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces,
