@@ -169,6 +169,19 @@ function termSum(terms, B, Ts) {
   return s;
 }
 
+/** The same sum, term by term, for a page that shows the derivation: the argument a (deg, the whole-number combination of the
+ *  basis), its jyā and koṭijyā, the measured amplitudes (s, c; their slopes sT, cT in Ts) and the term's value — exactly what termSum
+ *  adds, so Σ value ≡ termSum(terms, B, Ts). Display only: kula-pariksha.js tests the families, this only lays them out. */
+function termParts(terms, B, Ts) {
+  const out = [];
+  for (const tm of terms || []) {
+    let a = 0; for (let i = 0; i < tm.k.length; i++) if (tm.k[i]) a += tm.k[i] * B[i];
+    const sn = MG.jya(a), cs = MG.kojya(a), s = tm.s + (tm.sT || 0) * Ts, c = tm.c + (tm.cT || 0) * Ts;
+    out.push({ k: tm.k, a: mod360(a), jya: sn, kojya: cs, s: tm.s, c: tm.c, sT: tm.sT || 0, cT: tm.cT || 0, sNow: s, cNow: c, value: s * sn + c * cs });
+  }
+  return out;
+}
+
 // ── बन्ध: the Sun–Moon means on whole counts of a para ──────────────────────────────────────────────────────────────────
 // The binding is a rule, not a stored table: from whatever record is loaded, the Sun's, the Moon's, their uccas' and Rāhu's
 // rates at the epoch (the text's integers + the bīja slots) × the para's civil days (the text's, 1,577,917,828 × 72,000,000),
@@ -415,4 +428,4 @@ function bijaGrahas(ahargana) {
 
 module.exports = { REV, KALPA_APSIS, KALPA_NODE, PLANETS, BASIS, BIJA_MADHYA, WINDOW_T, PHALA_FAMILIES, textMeans, bijaTime, correctedMeans, sunAt, moonAt, planetAt, planetCore, bareOf, coreOf, grahasAt,
   dirghaOf, dirghaPhala, dirghaHR, dirghaB,
-  kalaBija, mandaPhala, paridhi, termSum, prakashaVakrata, bijaGrahas, patra, wrap, mod360, BANDHA, BANDHA_BODIES, BANDHA_N, BANDHA_EPOCH, attachBandha, bandhaFor, boundMeans, deriveBandha };
+  kalaBija, mandaPhala, paridhi, termSum, termParts, phalaCm, prakashaVakrata, bijaGrahas, patra, wrap, mod360, BANDHA, BANDHA_BODIES, BANDHA_N, BANDHA_EPOCH, attachBandha, bandhaFor, boundMeans, deriveBandha };

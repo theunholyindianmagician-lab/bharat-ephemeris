@@ -52,6 +52,27 @@ function bijaPlaces(t) {
   const g = placesAt(t);
   return { sun: g.sun.lam, moon: g.moon.lam, get rahu() { return g.rahu.lam; }, get ketu() { return g.ketu.lam; }, moonLatitude: g.moon.beta || 0, mean: { sun: c.sun, moon: c.moon, node: g.meanRahu, moonApogee: c.moonApogee, sunApogee: c.sunApogee }, tier: 'bija' };
 }
+const BV = require('./bija-vyakhya.js');
+const KULA_UNITS = Object.freeze({ terms: 'deg', latTerms: 'deg', geoTerms: 'deg', helioTerms: 'deg', nodeTerms: 'deg', incTerms: 'deg', radialTerms: 'ratio', sunRadTerms: 'ratio' });
+/** कुल · every phala term of every body at the instant, laid out one by one: the argument (a whole-number combination of the
+ *  record's basis means D g gp F Me V E Ma J Sa kp Ar Va — bija-samskara.js), its jyā/koṭijyā, the measured amplitudes with their
+ *  slope in Ts, the term's value, and the family it belongs to (bija-vyakhya.js; 'avyakhyata' = measured, not yet read).
+ *  Σ value over an array = the termSum bija-samskara adds on that array (deg, or a ratio for the two distance arrays); kp is the
+ *  graha's own manda-kendra; the Moon's latitude terms take F on the true Moon as moonAt does. Display only: no served place is
+ *  changed by reading this. प्रमाण: गणित · the families' classes are bija-vyakhya.js's (स्वामी-परम्परा where it says so) */
+function kulaAtDays(t) {
+  const P = BM.patra().params, cm0 = BM.correctedMeans(t + BM.kalaBija(t, P.kala) / 86400, P);
+  const basis = {}; BM.BASIS.forEach((n, i) => { if (n !== 'kp') basis[n] = mod(cm0.B[i]); });
+  const read = (body, key, terms, B, Ts) => BM.termParts(terms, B, Ts).map((q) => { const f = BV.familyOf(q.k, body); return { ...q, family: f ? f.id : 'avyakhyata', unit: KULA_UNITS[key] }; });
+  const bodies = {};
+  { const cm = BM.phalaCm('sun', cm0); bodies.sun = { kp: null, Ts: cm.Ts, arrays: { terms: read('sun', 'terms', P.sun.terms, cm.B, cm.Ts) } }; }
+  { const cm = BM.phalaCm('moon', cm0), Mo = P.moon, F = BM.moonAt(cm0, P).lam - cm.c.rahu;
+    bodies.moon = { kp: null, Ts: cm.Ts, F: mod(F), arrays: { terms: read('moon', 'terms', Mo.terms, cm.B, cm.Ts), latTerms: read('moon', 'latTerms', Mo.latTerms, [cm.B[0], cm.B[1], cm.B[2], F, ...cm.B.slice(4)], cm.Ts) } }; }
+  for (const p of BM.PLANETS) { const Q = P[p]; if (!Q) continue; const cm = BM.phalaCm(p, cm0), k = cm.c[p] - cm.c[p + 'Apogee'], Bp = cm.B.slice(); Bp[10] = k; const arrays = {};
+    for (const key of ['helioTerms', 'radialTerms', 'geoTerms', 'sunRadTerms', 'nodeTerms', 'incTerms', 'latTerms']) if (Array.isArray(Q[key]) && Q[key].length) arrays[key] = read(p, key, Q[key], Bp, cm.Ts);
+    bodies[p] = { kp: mod(k), Ts: cm.Ts, arrays }; }
+  return { days: t, T: cm0.T, Ts: cm0.Ts, basis, units: KULA_UNITS, bodies };
+}
 const ayanamshaAtDays = (t) => UB.ayanamsha(t);
 const calendar = P.withPlaces(bijaPlaces, 'bīja (the text carried to the sky by the measured bīja)', ayanamshaAtDays);
 const utsava = UT.withPanchanga(calendar), muhurta = MU.withPanchanga(calendar), dasha = DA.withPanchanga(calendar);
@@ -122,7 +143,7 @@ function facesOfDays(t, lonEast = MERIDIAN_DEG) { const q = K.turnSpandasOfDays(
  *  this map complete. aside = the JD/clock/site doors (the only place a Julian day or a wall clock is read; gate 11). */
 const CHANNELS = Object.freeze({
   star:     { modules: 'udaya-bija.js + ss8-dhruva.js', names: ['ayanamsha', 'ayanamshaText', 'lagna'] },
-  graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas)', names: ['grahas', 'grahasAtDays', 'bijaPlaces'] },
+  graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas)', names: ['grahas', 'grahasAtDays', 'bijaPlaces', 'kula', 'kulaAtDays'] },
   calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
   kalpa:    { modules: 'patha/kala-dvara.js (the turn clock, N = 30⁸)', names: ['faces', 'facesOfDays', 'facesOfTurnSpandas', 'K'] },
   drk:      { modules: 'drk-lambana.js, drk-udaya.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet'] },
@@ -132,7 +153,7 @@ const CHANNELS = Object.freeze({
 module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast),
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
-  grahasAtDays, bijaPlaces,
+  grahasAtDays, bijaPlaces, kulaAtDays, kula: (jd) => Object.assign(kulaAtDays(daysOfJd(jd)), { jd }),
   ayanamsha: (jd) => ayanamshaAtDays(daysOfJd(jd)),   // the pāṭha sibling of this number is ayanamshaText(jd); every door's pāṭha sibling: web-patha.js
   /** the text's own ayanāṃśa (SS 3.9–12: the libration, ±27°, 600 a yuga) at a day number — the pāṭha frame, never mixed with the served one (D12) */
   ayanamshaText: (jd) => UB.textAyanamsha(daysOfJd(jd)),
