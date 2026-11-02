@@ -57,7 +57,7 @@ function kala(t) {
 /** The grahas at a civil ahargaṇa (days since Laṅkā midnight at the Kali start; number, BigInt or rational with toNumber). */
 function grahasAt(ahargana) {
   const t = typeof ahargana === 'bigint' ? Number(ahargana) : (ahargana && ahargana.toNumber ? ahargana.toNumber() : Number(ahargana));
-  const tu = t + kala(t) / 86400;
+  const tr = require('../meridian.js').recordDays(t), tu = tr + kala(tr) / 86400;   // the engine's day → this table's own (its LANKA)
   return atJDTT(tu + 588465.5 - LANKA);
 }
 function header() { load(); return H; }

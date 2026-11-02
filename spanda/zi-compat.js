@@ -23,7 +23,7 @@
  *     ayanāṃśa (the D19 civil→turn patch in ZI.lagnaSpec is gone with ZI).
  *   · the names (zi-names.js) and the BPHS / SS-4 arithmetic on the lattice (zi-hora.js: varga, aṣṭakavarga, gocāra,
  *     Viṃśottarī, grahaṇa bimba, the display forms) are ZI's own lines, verbatim.
- *   · D13: the meridian is the engine's (75.7885° E, web.js MERIDIAN_DEG); the one-value decision is still the owner's.
+ *   · D13: the meridian is the engine's (meridian.js MERIDIAN_DEG = 75.7682° E, Mahākāleśvara; owner 2026-11-01); the records keep their own day (rule A)
  *
  * pramāṇa: गणित (the lattice arithmetic) · पाठ (SS 1.11-1.12, 1.34, 1.37, 2.43-2.47, 3.9-3.17, 3.42-3.49, 14; BPHS 6, 66, 69;
  * Āryabhaṭīya 1.7) · भारतीय-रूप·पुनर्मापित (the bīja tier's places and frame). Computation, not prediction (D11): the
@@ -297,9 +297,10 @@ const ZI = {
 
 // ── AM · the machine's surface (window.AM), served by the engine ─────────────────────────────────────────────────────
 const SPD = AMSAf;
-function amAt(ms) { const t = W.daysOfJd(jdOfMs(ms)), g = W.grahasAtDays(t), sp = {}, lat = {}; for (const z of Object.keys(BODY)) { const e = g[BODY[z]]; sp[z] = inText(t, e.lon); lat[z] = e.lat || 0; } return { sp, lat }; }
-function sunPair(ms) { const t = W.daysOfJd(jdOfMs(ms)), g = W.grahasAtDays(t).sun; return [Number(inText(t, g.lon)), Number(inText(t, g.meanLon === undefined ? g.lon : g.meanLon))]; }
-function drikShape(ms) { const t = W.daysOfJd(jdOfMs(ms)), g = W.grahasAtDays(t), dg = (k) => ({ degrees: toDeg(inText(t, g[k].lon)) }); const lat = {};
+/** AM's instant is the same turn-spanda ZI reads (fromMs → daysOfT), so ZI.grahaAt and AM.at agree to the spanda by construction */
+function amAt(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), sp = {}, lat = {}; for (const z of Object.keys(BODY)) { const e = g[BODY[z]]; sp[z] = inText(t, e.lon); lat[z] = e.lat || 0; } return { sp, lat }; }
+function sunPair(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t).sun; return [Number(inText(t, g.lon)), Number(inText(t, g.meanLon === undefined ? g.lon : g.meanLon))]; }
+function drikShape(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), dg = (k) => ({ degrees: toDeg(inText(t, g[k].lon)) }); const lat = {};
   for (const z of ['chandra', 'mangala', 'budha', 'guru', 'shukra', 'shani']) lat[z] = g[BODY[z]].lat || 0; lat.candra = lat.chandra;
   return { surya: dg('sun'), candra: dg('moon'), chandra: dg('moon'), mangala: dg('mars'), budha: dg('mercury'), guru: dg('jupiter'), shukra: dg('venus'), shani: dg('saturn'),
     rahu: dg('rahu'), ketu: dg('ketu'), rahuTrue: dg('rahu'), ketuTrue: dg('ketu'), rahuMean: { degrees: toDeg(inText(t, g.rahu.meanLon)) }, ketuMean: { degrees: toDeg(inText(t, g.ketu.meanLon)) },   // the served node is the crossing track (rahu-ketu-sandhi); the machine's 'true' and 'mean' names both answer

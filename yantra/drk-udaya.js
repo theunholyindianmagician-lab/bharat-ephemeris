@@ -22,7 +22,7 @@ const DL = require('./drk-lambana.js');
 const CH = require('./patha/ss-chaya.js');
 const RKS = require('./rahu-ketu-sandhi.js');
 
-const MERIDIAN = 75.7885;                                  // the engine's Laṅkā–Ujjayinī meridian (D13 pending)
+const MERIDIAN = require('./meridian.js').MERIDIAN_DEG;    // the served meridian (D13: 75.7682, aside only)
 const mod360 = (x) => ((x % 360) + 360) % 360, wrap = (x) => mod360(x + 180) - 180;
 const REFRACTION_ARCMIN = 34, MOON_SEMIDIAMETER_MEAN_ARCMIN = 15.54, SUN_SEMIDIAMETER_ARCMIN = 16.0;
 

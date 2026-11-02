@@ -3,7 +3,7 @@
  * yantra/web.js — the engine's door for a site or a page: the bīja tier (the text carried to the sky by the measured bīja) and the
  * text tier's calendar, muhūrta and utsava rules run ON the bīja tier's Sun and Moon (panchanga.withPlaces), the udaya-bīja frame
  * (ayanāṃśa, sunrise, lagna). Time in and out is the civil day number (JD, UT); inside, the engine's own count: civil days since
- * midnight at Laṅkā at the Kali epoch (SS 1.45-47) — jd − 588465.5 + 75.7885/360 (ss-tier.js daysOfJd). Degrees out, nirayaṇa in
+ * midnight at Laṅkā at the Kali epoch (SS 1.45-47) — jd − 588465.5 + MERIDIAN_DEG/360 (meridian.js, D13; the records keep their own day). Degrees out, nirayaṇa in
  * the owner's Citrā-pakṣa frame (udaya-bīja); sāyana = + ayanamsha(jd). No file, no foreign kernel.
  * प्रमाण: गणित (composition) · the classes are on the modules named · D11: every object carries the disclaimer
  */
@@ -12,7 +12,7 @@ const UB = require('./udaya-bija');
 const P = require('./patha/panchanga.js'), UT = require('./patha/utsava.js'), MU = require('./patha/muhurta.js'), DA = require('./patha/dasha.js'), K = require('./patha/kala-dvara.js');
 const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
 
-const KALI_JD0 = 588465.5, MERIDIAN_DEG = 75.7885, LANKA_OFFSET = MERIDIAN_DEG / 360;
+const { KALI_JD0, MERIDIAN_DEG } = require('./meridian.js'), LANKA_OFFSET = MERIDIAN_DEG / 360;   // D13: 75.7682, aside only (meridian.js)
 const mod = (a, m = 360) => ((a % m) + m) % m;
 /** civil days since midnight at Laṅkā at the Kali epoch ↔ the day number (JD, UT) */
 const daysOfJd = (jd) => jd - KALI_JD0 + LANKA_OFFSET, jdOfDays = (t) => t + KALI_JD0 - LANKA_OFFSET;

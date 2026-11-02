@@ -174,12 +174,12 @@ function evaluateOmniCosmicSystem(params = {}) {
   //  patha tier: the text alone (SS 3.10, 3.42–3.50) from the istakāla and palabhā the caller gives.
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA;
   const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : 23.1765),
-    lon: params.longitudeDeg !== undefined ? params.longitudeDeg : 75.7885 };
+    lon: params.longitudeDeg !== undefined ? params.longitudeDeg : require('./meridian.js').MERIDIAN_DEG };
   let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null;
   if (tier === 'bija') {
     const t = aharganaQ.toNumber(), f = UB.frame(t), L = UB.lagna(t, site.lat, site.lon);
     const sunAt = (x) => ({ lam: BM.bijaGrahas(x).grahas.sun.lam, beta: 0 });
-    const desh = (site.lon - 75.7885) / 360;                                  // deśāntara from Laṅkā's meridian, in days
+    const desh = require('./meridian.js').deshantaraDays(site.lon);                                  // deśāntara from Laṅkā's meridian, in days
     let dayStart = Math.floor(t + desh) - desh;                                // the place's mean midnight that starts its civil day
     let rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text');
     if (rs.rise !== null && t < rs.rise) { dayStart -= 1; rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text'); }

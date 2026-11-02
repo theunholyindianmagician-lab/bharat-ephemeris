@@ -140,7 +140,7 @@ run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — t
   assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, 75.7885);
+  const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, require('../yantra/meridian.js').MERIDIAN_DEG);
   assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
   assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);

@@ -179,8 +179,8 @@ function computePurnankaPanchanga(ahargana, spandaOffset = 0n, opts = {}) {
   //    patha: counted from the Laṅkā-midnight ahargaṇa; bīja: the place's civil day, which begins at its sunrise
   let dayIndex = ahargana, sunrise = null;
   if (tier === 'bija') {
-    const lat = opts.latitudeDeg !== undefined ? opts.latitudeDeg : 23.1765, lon = opts.longitudeDeg !== undefined ? opts.longitudeDeg : 75.7885;
-    const t = aharganaQ.toNumber(), desh = (lon - 75.7885) / 360, d0 = Math.floor(t + desh);
+    const lat = opts.latitudeDeg !== undefined ? opts.latitudeDeg : 23.1765, lon = opts.longitudeDeg !== undefined ? opts.longitudeDeg : require('./meridian.js').MERIDIAN_DEG;
+    const t = aharganaQ.toNumber(), desh = require('./meridian.js').deshantaraDays(lon), d0 = Math.floor(t + desh);
     const sunAt = (x) => ({ lam: BM().bijaGrahas(x).grahas.sun.lam, beta: 0 });
     let rs = UB().sunRiseSet(d0 - desh, lat, lon, sunAt, opts.sunriseConvention || 'text'); dayIndex = BigInt(d0);
     if (rs.rise !== null && t < rs.rise) { dayIndex -= 1n; rs = UB().sunRiseSet(d0 - 1 - desh, lat, lon, sunAt, opts.sunriseConvention || 'text'); }

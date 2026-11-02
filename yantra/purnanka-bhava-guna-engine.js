@@ -576,7 +576,7 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   //    (the text's lagna takes the sāyana Sun: SS 3.10 adds the text's own ayanāṃśa — it was missing here before 2026-10-21)
   let lagnaAndMC;
   if (tier === 'bija') {
-    const L = require('./udaya-bija').lagna(aharganaQ.toNumber(), params.latitudeDeg !== undefined ? params.latitudeDeg : 23.1765, params.longitudeDeg !== undefined ? params.longitudeDeg : 75.7885);
+    const L = require('./udaya-bija').lagna(aharganaQ.toNumber(), params.latitudeDeg !== undefined ? params.latitudeDeg : 23.1765, params.longitudeDeg !== undefined ? params.longitudeDeg : require('./meridian.js').MERIDIAN_DEG);
     lagnaAndMC = { lagnaDeg: L.lagna, madhyaLagnaDeg: L.madhyaLagna, mcDeg: L.madhyaLagna, ayanamshaDeg: L.ayanamsha, epsilonDeg: L.eps, model: 'udaya-bīja (bīja tier)' };
   } else {
     const kaliYears = aharganaQ.toNumber() * 4320000 / 1577917828;

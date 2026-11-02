@@ -28,7 +28,8 @@ run('2. its sine and arc are Mādhava\'s, bit for bit the same as madhava-ganita
   assert.strictEqual(a.ra, MG.capa(cb * MG.jya(L) * ce - sb * se, cb * MG.kojya(L)));
 });
 const eL = [], eM = [];
-for (const ins of fx.instants) for (const p of fx.places) { const L = UB.lagna(ins.t, p.lat, p.lon), dh = require('../yantra/ss8-dhruva.js').dhruvaDeg(ins.t); L.lagna -= dh; L.madhyaLagna -= dh; eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60); eM.push(wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
+const MER = require('../yantra/meridian.js');   // the fixture's instants and days are record days (measured on 75.7885); the doors take the engine's civil day (owner rule A)
+for (const ins of fx.instants) for (const p of fx.places) { const te = MER.engineDays(ins.t), L = UB.lagna(te, p.lat, p.lon), dh = require('../yantra/ss8-dhruva.js').dhruvaDeg(te); L.lagna -= dh; L.madhyaLagna -= dh; eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60); eM.push(wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
 run('3. lagna and madhya-lagna (200 cases, never fitted): rms < 0.1′, none beyond 0.5′', () => {
   assert(rms(eL) < 0.1 && max(eL) < 0.5, `lagna ${rms(eL).toFixed(3)}′ / ${max(eL).toFixed(3)}′`);
   assert(rms(eM) < 0.1 && max(eM) < 0.5, `madhya ${rms(eM).toFixed(3)}′ / ${max(eM).toFixed(3)}′`);
@@ -36,7 +37,7 @@ run('3. lagna and madhya-lagna (200 cases, never fitted): rms < 0.1′, none bey
 const sunAt = (t) => ({ lam: BM.bijaGrahas(t).grahas.sun.lam, beta: 0 });
 const eR = { text: [], refracted: [] };
 for (const d of fx.days) for (const p of fx.places) { const s = d.sites[p.key]; if (!s) continue;
-  for (const c of ['text', 'refracted']) { const r = UB.sunRiseSet(d.dayStart, p.lat, p.lon, sunAt, c); eR[c].push((s[c === 'text' ? 'riseText' : 'riseRef'] - r.rise) * 86400, (s[c === 'text' ? 'setText' : 'setRef'] - r.set) * 86400); } }
+  for (const c of ['text', 'refracted']) { const r = UB.sunRiseSet(MER.engineDays(d.dayStart), p.lat, p.lon, sunAt, c); eR[c].push((s[c === 'text' ? 'riseText' : 'riseRef'] - MER.recordDays(r.rise)) * 86400, (s[c === 'text' ? 'setText' : 'setRef'] - MER.recordDays(r.set)) * 86400); } }
 run('4. sunrise and sunset by both conventions (bīja Sun, 400 events, never fitted): rms < 1 s, none beyond 3 s', () => {
   for (const c of ['text', 'refracted']) assert(rms(eR[c]) < 1 && max(eR[c]) < 3, `${c} ${rms(eR[c]).toFixed(2)} s / ${max(eR[c]).toFixed(2)} s`);
 });

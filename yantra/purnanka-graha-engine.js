@@ -134,7 +134,8 @@ const KALPA_NODE_REVS = Object.freeze({ mars_node: 214n, mercury_node: 488n, jup
 
 function meanLongitudeArcmin(grahaKey, aharganaDaysQ, numbers) {
   if (numbers && numbers.mean[grahaKey]) {                       // पाठ-बन्ध: dhruva + count × (days since the epoch) ÷ the para's days (1.53)
-    const l = numbers.mean[grahaKey], dt = Rational.from(aharganaDaysQ).sub(Q(numbers.epoch, 1n));
+    const MO = require('./meridian.js').RECORD_OFFSET_Q;                                                 // the engine's day → the record's (owner rule A)
+    const l = numbers.mean[grahaKey], dt = Rational.from(aharganaDaysQ).add(Q(MO.num, MO.den)).sub(Q(numbers.epoch, 1n));
     let pos = Q(l.dhruva * 21600n, numbers.N).add(dt.mul(Q(l.count * 21600n, numbers.days))).mod(21600n);
     if (pos.lt(0)) pos = pos.add(21600n);
     return pos;

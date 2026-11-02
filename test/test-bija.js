@@ -41,7 +41,8 @@ const DH = require('../yantra/ss8-dhruva.js');   // the fixture is in the measur
 const rec = BM.patra(), fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-holdout.json'), 'utf8'));
 const MAP = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn', rahu: 'rahu' };
 const errs = Object.fromEntries(fx.keys.map((k) => [k, { lon: [], lat: [] }]));
-fx.t.forEach((t, i) => { const g = BM.bijaGrahas(t).grahas;
+const MER = require('../yantra/meridian.js');   // the fixture's t are record days (measured on 75.7885); bijaGrahas takes the engine's civil day (owner rule A)
+fx.t.forEach((tr, i) => { const t = MER.engineDays(tr), g = BM.bijaGrahas(t).grahas;
   fx.keys.forEach((k, j) => { const x = g[MAP[k]]; errs[k].lon.push(BM.wrap(fx.lon[i][j] - (x.lam - DH.dhruvaDeg(t))) * 3600); if (k !== 'surya' && k !== 'rahu') errs[k].lat.push((fx.lat[i][j] - x.beta) * 3600); }); });
 const rms = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length), max = (a) => Math.max(...a.map(Math.abs));
 

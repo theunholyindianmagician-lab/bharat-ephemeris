@@ -15,5 +15,6 @@
 let REC = null;
 const rec = () => REC || (REC = require('./_records.js').load('ss8-dhruva.json'));
 /** the rotation in degrees at civil ahargaṇa t (positive: the served longitudes grow) */
-function dhruvaDeg(t) { const r = rec(), T = (t - r.epochCivilDay) / 36525; return -(r.citraOffsetArcsecAtEpoch + r.citraDriftArcsecPerCentury * T) / 3600; }
+// t: the engine's civil day; the record's epoch is a record day (meridian.recordDays, owner rule A)
+function dhruvaDeg(t) { const r = rec(), T = (require('./meridian.js').recordDays(t) - r.epochCivilDay) / 36525; return -(r.citraOffsetArcsecAtEpoch + r.citraDriftArcsecPerCentury * T) / 3600; }
 module.exports = Object.freeze({ dhruvaDeg, record: rec });

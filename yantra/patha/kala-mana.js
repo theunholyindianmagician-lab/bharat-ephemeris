@@ -29,7 +29,7 @@
     source: "Sūrya-Siddhānta 1.29-1.37 (bhagaṇas and civil days of the mahāyuga)",
   });
   const SYNODIC_REVS = SS.moon - SS.sun;                     // 53,433,336 lunations
-  const LANKA_OFFSET_DAYS = 75.7885 / 360;                   // Laṅkā midnight precedes Greenwich midnight (site rule)
+  const LANKA_OFFSET_DAYS = (typeof require === 'function' ? require('../meridian.js').MERIDIAN_DEG : 75.7682) / 360;   // D13 (meridian.js): Laṅkā midnight precedes Greenwich midnight
   const KALI_EPOCH_JD = 588465.5;
 
   const MONTH_IAST = Object.freeze(["Caitra", "Vaiśākha", "Jyeṣṭha", "Āṣāḍha", "Śrāvaṇa", "Bhādrapada", "Āśvina", "Kārttika",
@@ -126,7 +126,7 @@
   }
 
   // ── the text's mean clock (madhyama) on the exact lattice ─────────────────────────────────────────────────────────
-  /** Civil days since midnight at Laṅkā at the Kali epoch (the site rule: t = jd − 588465.5 + 75.7885/360). */
+  /** Civil days since midnight at Laṅkā at the Kali epoch (the site rule: t = jd − 588465.5 + MERIDIAN_DEG/360, D13). */
   function aharganaOfJd(jd) { return jd - KALI_EPOCH_JD + LANKA_OFFSET_DAYS; }
   function jdOfAhargana(a) { return a + KALI_EPOCH_JD - LANKA_OFFSET_DAYS; }
 

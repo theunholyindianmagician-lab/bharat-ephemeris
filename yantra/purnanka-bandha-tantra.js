@@ -402,7 +402,8 @@ function apparentB(key, tau) {
 let BM_ = null;
 const BMk = () => (BM_ || (BM_ = require('./bija-samskara.js')));
 /** civil ahargaṇa t (exact) → uniform τ: + the kāla-bīja (measured TT − civil, seconds), to the nanosecond. */
-function tauOf(tQ) { const t = Rational.from(tQ), M = BMk(); return t.add(Q(BigInt(Math.round(M.kalaBija(t.toNumber(), M.patra().params.kala) * 1e9)), 86400n * 10n ** 9n)); }
+/** the engine's civil day t → the record's own day (meridian.RECORD_OFFSET_Q, owner rule A: the record's epochs E are record days) → + the kāla-bīja */
+function tauOf(tQ) { const MO = require('./meridian.js').RECORD_OFFSET_Q, t = Rational.from(tQ).add(Q(MO.num, MO.den)), M = BMk(); return t.add(Q(BigInt(Math.round(M.kalaBija(t.toNumber(), M.patra().params.kala) * 1e9)), 86400n * 10n ** 9n)); }
 /** one graha at civil t: Citrā-pakṣa longitude and latitude in whole spandas, distance (AU). */
 function bandhaGraha(key, tQ) {
   const tau = tauOf(tQ), P = patra();
@@ -457,12 +458,12 @@ function limbEnd(name, tQ, spanDays = 2n) {
 }
 /** a float civil day count → the nearest whole spanda of the turn, as civil days (the time lattice, D1c) */
 const onTimeLattice = (x) => daysOfTurnSpandas(turnSpandasOfDays(x).round());
-const UJJAYINI = Object.freeze({ lat: Q(231765n, 10000n), lon: Q(757885n, 10000n) });
+const UJJAYINI = Object.freeze({ lat: Q(231765n, 10000n), lon: Q(BigInt(Math.round(require('./meridian.js').MERIDIAN_DEG * 10000)), 10000n) });   // D13: the served meridian (meridian.js), exact
 let UB_ = null;
 /** the sunrise of the civil day that contains t at a place, on the time lattice. */
 function sunrise(tQ, place = UJJAYINI) {
   if (!UB_) UB_ = require('./udaya-bija.js');
-  const t = Rational.from(tQ), lat = place.lat.toNumber(), lon = place.lon.toNumber(), desh = (lon - 75.7885) / 360;
+  const t = Rational.from(tQ), lat = place.lat.toNumber(), lon = place.lon.toNumber(), desh = require('./meridian.js').deshantaraDays(lon);
   const sunAt = (x) => ({ lam: toDeg(bandhaGraha('sun', Q(BigInt(Math.round(x * 1e9)), 10n ** 9n)).spandas), beta: 0 });
   const rise = (d) => { const r = UB_.sunRiseSet(d - desh, lat, lon, sunAt, 'text').rise; return onTimeLattice(r); };
   let day = Math.floor(t.toNumber() + desh), r = rise(day);

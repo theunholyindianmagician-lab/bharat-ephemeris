@@ -71,19 +71,21 @@ function design(t) {
 }
 const dot = (x, c) => c.reduce((s, v, i) => s + v * x[i], 0);
 /** parama-krānti (degrees) at civil ahargaṇa t. */
-const epsilon = (t) => 24 + dot(rec().bija.eps, design(t));
+const RD = (t) => require('./meridian.js').recordDays(t);   // the engine's civil day → this record's own day (owner rule A, 2026-11-02; D13 aside)
+const epsilon = (t) => { t = RD(t); return 24 + dot(rec().bija.eps, design(t)); };
 /** ayanāṃśa (degrees) at civil ahargaṇa t. */
-const ayanamshaIAE = (t) => segmentAyanamsha(t) + dot(rec().bija.ayanamsha, design(t));   // the measured frame's ayanāṃśa (zero: IAE 1956), kept for the record
+const ayanamshaIAE = (t) => { t = RD(t); return segmentAyanamsha(t) + dot(rec().bija.ayanamsha, design(t)); };   // the measured frame's ayanāṃśa (zero: IAE 1956), kept for the record
 const ayanamsha = (t) => ayanamshaIAE(t) - require('./ss8-dhruva.js').dhruvaDeg(t);         // served: the zero is SS 8's Citrā (D21)
 /** the Greenwich meridian's sāyana place (degrees; its right ascension) at civil ahargaṇa t. */
-const rotation = (t) => mod(textRotation(t) + dot(rec().bija.rotation, design(t)), 360);
+const rotation = (t) => { t = RD(t); return mod(textRotation(t) + dot(rec().bija.rotation, design(t)), 360); };
 /** the mean parts (the cubic bīja only, without the nodding): { eps, ayan, rot } — the nodding is the difference from frame(t). */
 function meanFrame(t) {
+  t = RD(t);
   const c = design(t).map((v, i) => (i < 4 ? v : 0)), r = rec();
   return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) };
 }
 /** all three at once (one design row). */
-function frame(t) { const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c) - require('./ss8-dhruva.js').dhruvaDeg(t), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
+function frame(t) { const t0 = t; t = RD(t); const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c) - require('./ss8-dhruva.js').dhruvaDeg(t0), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
 
 /** Lagna and madhya-lagna (nirayaṇa, degrees) at civil ahargaṇa t for latitude φ and longitude east λ (degrees). */
 function lagna(t, lat, lonEast) {

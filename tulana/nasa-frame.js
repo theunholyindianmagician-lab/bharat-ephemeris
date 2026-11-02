@@ -15,7 +15,8 @@ const SSP = require('path').join(__dirname, '..', 'yantra') + '/', BEO = (proces
 require(BEO + 'math-core.js');
 const ST = require(BEO + 'siddhanta-tier.js'), EO = require(BEO + 'siddhanta-drik.js').EO;
 const SPK = require('./spk.js').open(process.env.DE432S || require('os').homedir() + '/de432s.bsp');
-const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, J2000 = 2451545, D = 180 / Math.PI, LANKA = 75.7885 / 360;
+const MER = require('../yantra/meridian.js');
+const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, J2000 = 2451545, D = 180 / Math.PI, LANKA = MER.MERIDIAN_DEG / 360;   // D13: the engine's civil day
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));
 const m360 = (x) => ((x % 360) + 360) % 360, wrap = (x) => ((x + 540) % 360 + 360) % 360 - 180;

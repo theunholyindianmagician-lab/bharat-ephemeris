@@ -381,8 +381,10 @@ function prakashaVakrata(lam, beta, hLon, hLat, eLon, E) {
   let b = MG.capaOfJya(v[2] / n);
   return [MG.capa(v[1], v[0]), b > 180 ? b - 360 : b];
 }
-/** The grahas at civil ahargaṇa t: moved onto uniform days by the kāla-bīja, then means → bīja → manda/śīghra → phala. */
+/** The grahas at civil ahargaṇa t (the engine's day, D13 meridian): carried to the record's own day (meridian.recordDays, owner rule A
+ *  2026-11-02), moved onto uniform days by the kāla-bīja, then means → bīja → manda/śīghra → phala. */
 function grahasAt(t, P) {
+  t = require('./meridian.js').recordDays(t);
   t += kalaBija(t, P.kala) / 86400;
   const cm = correctedMeans(t, P), sun = sunAt(cm, P), moon = moonAt(cm, P);
   const rahu = mod360(cm.c.rahu + termSum(P.rahu.terms, cm.B, cm.Ts));

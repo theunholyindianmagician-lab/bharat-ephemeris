@@ -30,7 +30,7 @@ const record = () => REC || (REC = require('./_records.js').load('rahu-ketu-sand
 
 /** The engine's Moon (bīja tier) at civil ahargaṇa t, with the means it stands on. */
 function moonCivil(t) {
-  const P = BM.patra().params, tu = t + BM.kalaBija(t, P.kala) / 86400, cm = BM.correctedMeans(tu, P), m = BM.moonAt(cm, P), s = BM.sunAt(cm, P);
+  const P = BM.patra().params, tr = require('./meridian.js').recordDays(t), tu = tr + BM.kalaBija(tr, P.kala) / 86400, cm = BM.correctedMeans(tu, P), m = BM.moonAt(cm, P), s = BM.sunAt(cm, P);   // t: the engine's civil day; tr: the record's
   const dh = require('./ss8-dhruva.js').dhruvaDeg(t);   // served zero (SS 8 Citrā, D21); c stays in the measured frame for the laws' arguments
   return { lam: mod360(m.lam + dh), beta: m.beta, sun: mod360(s.lam + dh), c: cm.c, dh };
 }

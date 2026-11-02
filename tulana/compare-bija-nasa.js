@@ -16,15 +16,19 @@ const st = (a) => ({ rms: Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length)
 const fmt = (x) => (x ? `${x.rms.toFixed(3)} / ${x.mean.toFixed(3)} / ${x.max.toFixed(2)}` : '—');
 const out = {};
 function ours(jd) {
-  const t = F.engineDayOfTT(jd), cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P), moon = BM.moonAt(cm, P), o = { surya: { lon: sun.lam, lat: 0 }, candra: { lon: moon.lam, lat: moon.beta } };
-  for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { const x = BM.planetAt(ENGINE[k], cm, P, sun); o[k] = { lon: x.lam, lat: x.beta }; }
+  // correctedMeans takes the record's own day (meridian.recordDays, owner rule A); the raw tier sits in the measured frame, so the served
+  // zero (ss8-dhruva, D21a) is added here as the served door adds it — both columns are then in the one frame
+  const te = F.engineDayOfTT(jd), t = require('../yantra/meridian.js').recordDays(te), dh = require('../yantra/ss8-dhruva.js').dhruvaDeg(te);
+  const cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P), moon = BM.moonAt(cm, P), o = { surya: { lon: F.m360(sun.lam + dh), lat: 0 }, candra: { lon: F.m360(moon.lam + dh), lat: moon.beta } };
+  for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { const x = BM.planetAt(ENGINE[k], cm, P, sun); o[k] = { lon: F.m360(x.lam + dh), lat: x.beta }; }
   return o;
 }
 if (mode !== 'served') {
   const rows = [];
   for (let jd = F.SPAN_TT[0] + 1.13; jd < F.SPAN_TT[1] - 2; jd += 3.7) {
     const me = ours(jd), sky = {}, na = {};
-    for (const x of ST.grahas(jd, { timeScale: 'TT', speed: false })) sky[x.key] = { lon: x.longitude, lat: x.latitude };
+    const dhS = require('../yantra/ss8-dhruva.js').dhruvaDeg(F.engineDayOfTT(jd));   // the served zero (D21a), as inOurFrame adds it to NASA
+    for (const x of ST.grahas(jd, { timeScale: 'TT', speed: false })) sky[x.key] = { lon: F.m360(x.longitude + dhS), lat: x.latitude };
     for (const k of K) na[k] = F.nasa(ENGINE[k], jd);
     rows.push({ jd, me, sky, na, citra: F.citra(jd).lon });
   }
