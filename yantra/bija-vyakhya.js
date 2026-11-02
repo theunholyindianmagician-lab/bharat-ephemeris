@@ -45,6 +45,7 @@ const PATHA = Object.freeze({
     { on: '7.21–7.23', hi: 'जयी: उत्तर-विक्षेपी; समान विक्षेप में बड़ा बिम्ब', by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा' },
     { on: '10.9', hi: 'शुक्लाङ्गुल = 12·(1 − cos D)/2 (उत्क्रमज्या-रूप), पाठ के रैखिक 10.9 के साथ', by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा' },
     { on: '11.1–11.13', hi: 'पात-स्थिति 4.25 घटी; क्रान्ति सायन भोगांश से, चन्द्र-विक्षेप सहित', by: 'Pardeep Sehrawat (स्वामी), 2026-10-31', pramana: 'स्वामी-परम्परा' },
+    { on: '12.73–12.80', hi: 'कुल-नामानि: बीज-पत्र के 2004 पदों के 42 कुल — 12 पाठ/परम्परा-नामित, 30 स्वामी-नामित (RATIFIED_FAMILIES), यथा-सेवित अनुमोदित', by: 'Pardeep Sehrawat (स्वामी), ratified 2026-11-02 ("Ratify all")', pramana: 'स्वामी-परम्परा — the family names and the centre-reading are his; the forms measured', editionId: 'svami-kula-nama', editionLine: 6528 },
   ]),
   principle: {
     sa: 'एकैव योजनगतिः, कक्षाभेदेन भागभेदः; न कस्यापि ग्रहस्य कक्षा द्रष्टृकेन्द्रा — केन्द्रचलनं फलम्।',
@@ -170,7 +171,11 @@ function matchPattern(kk, f) {
   return want.every((w, i) => free.has(i) || kk[i] === w * n) || want.every((w, i) => free.has(i) || kk[i] === -w * n);
 }
 /** The family of a term's k-vector (bija-samskara BASIS order) for a body, or null if no family claims it. */
-function familyOf(k, body) {
+/** the 30 family names the owner ratified as served (2026-11-02, "Ratify all"; sangraha/svami-ganita/KULA-NAMA-ANUMODANA-2026-11-02.md); the other 12 carry the text's or a paramparā's name */
+const RATIFIED_FAMILIES = Object.freeze({ on: '2026-11-02', by: 'Pardeep Sehrawat (स्वामी)', ids: Object.freeze(["bahya-graha", "bhauma-manda-yugma", "bhauma-manda-yugma-2", "bhu-manda-phala", "bhu-manda-samyoga", "budha-bhu-akarsana", "candra-dhruva", "candra-graha-akarsana", "candra-samyoga", "guru-svamadhya", "jupiter-ma-akarsana", "jupiter-v-akarsana", "manda-shighra-samyoga", "mars-j-akarsana", "mars-sa-akarsana", "mars-v-akarsana", "mercury-j-akarsana", "mercury-ma-akarsana", "mercury-sa-akarsana", "mercury-v-akarsana", "parallactic", "saturn-ma-akarsana", "saturn-v-akarsana", "surya-guru-shani", "surya-manda-harmonika", "sva-manda-phala", "venus-j-akarsana", "venus-ma-akarsana", "venus-me-akarsana", "venus-sa-akarsana"]) });
+const ratify = (f) => (f && RATIFIED_FAMILIES.ids.includes(f.id) ? { ...f, pramana: `${f.pramana} · स्वामी-परम्परा (Pardeep Sehrawat), ratified ${RATIFIED_FAMILIES.on}`, ratified: RATIFIED_FAMILIES.on } : f);
+function familyOf(k, body) { return ratify(familyOf0(k, body)); }
+function familyOf0(k, body) {
   if (!Array.isArray(k) || k.length !== 13) return null;
   const s = sign(k), kk = unphase(k.map((v) => v * s), body);
   const used = kk.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
@@ -191,4 +196,4 @@ function explain(terms, body) {
   return (terms || []).map((t) => { const f = familyOf(t.k, body); return { k: t.k, amplitudeArcsec: { s: t.s * 3600, c: t.c * 3600 }, family: f ? f.id : 'अव्याख्यात', sa: f ? f.sa : 'मापितं, अद्यापि अपठितम्', en: f ? f.en : 'measured; not yet read as a family', pramana: f ? f.pramana : 'भारतीय-रूप·पुनर्मापित' }; });
 }
 
-module.exports = Object.freeze({ PATHA, FAMILIES, SUPPORT, MOON_NAMED, KP_FAMILIES, GP_FAMILIES, IX, familyOf, explain });
+module.exports = Object.freeze({ PATHA, RATIFIED_FAMILIES, FAMILIES, SUPPORT, MOON_NAMED, KP_FAMILIES, GP_FAMILIES, IX, familyOf, explain });
