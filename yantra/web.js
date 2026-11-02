@@ -57,7 +57,40 @@ const calendar = P.withPlaces(bijaPlaces, 'bīja (the text carried to the sky by
 const utsava = UT.withPanchanga(calendar), muhurta = MU.withPanchanga(calendar), dasha = DA.withPanchanga(calendar);
 const siteOf = (lat, lonEast) => ({ latitude: lat, deshantara: lonEast - MERIDIAN_DEG });
 
-module.exports = Object.freeze({
+/** Sunrise rules as NAMED OPTIONS on panchanga/civilDay (APEX §3.9; owner 2026-10-28: "purana tareeka option mein"). The engine has
+ *  two machines today: the text's own rule (patha/panchanga.sunEventText — SS 2.60–2.63 with 3.42 on the 24 jyās: the Sun's asus since
+ *  rising through the mean-Sun meridian, i.e. bhujāntara + udayāntara + cara, ¼ civil day as the seed) and the sphere
+ *  (udaya-bija.sunRiseSet on the measured rotation; convention 'text' = the centre on the true horizon, 'refracted' = 34′ dip).
+ *  Table (owner 2026-11-02 'you pick'): key → { machine, convention?, note }; the FIRST key is the default a page gets when it asks for
+ *  nothing — 'patha', what the door has always served, so no served number moves. opts.sunrise = key on panchanga and civilDay. */
+const SUNRISE_RULES = Object.freeze({   // the first key is the default (the door has always served it: no served number moves)
+  patha:     { machine: 'text',   note: "the text's own rule — SS 2.60–2.63 with 3.42 on the 24 jyās: bhujāntara + udayāntara + cara through the mean-Sun meridian, the Sun's centre on the horizon, no refraction (पाठ)" },
+  sphere:    { machine: 'sphere', convention: 'text',      note: "the exact sphere on the text's meridian (mean Sun + the hour) and ε = 24°: the Sun's centre on the true horizon, no refraction (गणित)" },
+  refracted: { machine: 'sphere', convention: 'refracted', dipArcmin: 34, note: "the sphere with the 34′ horizon dip (दृक्, named: standard refraction; स्वामी-परम्परा: the owner's 'refracted' convention)" },
+  drk:       { machine: 'drk',    note: "what is SEEN from the place: drk-udaya.riseSet on the udaya-bīja rotation, refraction and the Sun's semidiameter (दृक्) — the pratyakṣa door, also served as W.riseSet(jd, lat, lon, 'sun', 'rise'|'set')" },
+});
+const DEFAULT_SUNRISE = Object.keys(SUNRISE_RULES)[0];
+/** opts.sunrise = a key of SUNRISE_RULES → the calendar's own options and site (its sphere path reads opts.sunrise 'sphere' and site.dip). */
+function sunriseOf(opts, site) {
+  const key = opts && opts.sunrise !== undefined ? opts.sunrise : DEFAULT_SUNRISE, R = SUNRISE_RULES[key];
+  if (!R) throw new RangeError(`web: opts.sunrise must be one of ${Object.keys(SUNRISE_RULES).join(', ')} (got ${JSON.stringify(key)})`);
+  const o = { ...(opts || {}) }; delete o.sunrise;
+  if (R.machine === 'text') return { key, opts: o, site };
+  if (R.machine === 'sphere') return { key, opts: { ...o, sunrise: 'sphere' }, site: R.dipArcmin ? { ...site, dip: R.dipArcmin } : site };
+  return { key, opts: o, site, drk: true };
+}
+/** the civil day by a named sunrise rule: for 'drk' the rise/set instants come from drk-udaya on the text's day number N */
+function civilDayBy(t, site, opts) {
+  const S = sunriseOf(opts, site), d = calendar.civilDayOf(t, S.site, S.opts);
+  if (!S.drk || d.polar) return { ...d, sunriseRule: S.key };
+  const lat = site.latitude, lon = site.deshantara + MERIDIAN_DEG, at = (N, kind) => { const r = DU.riseSet(N, lat, lon, 'sun', kind); return r ? r.t : null; };
+  let N = d.N, rise = at(N, 'rise'); if (rise !== null && t < rise) { N -= 1; rise = at(N, 'rise'); } else if (rise !== null) { const nr = at(N + 1, 'rise'); if (nr !== null && t >= nr) { N += 1; rise = nr; } }
+  const set = at(N, 'set'), next = at(N + 1, 'rise');
+  if (rise === null || set === null || next === null) return { ...d, sunriseRule: S.key };
+  return { ...d, N, sunrise: rise, sunset: set, nextSunrise: next, vara: require('./patha/kala-dvara.js').varaOfKaliDay(N), sunriseRule: S.key, rule: d.rule + "; the instants by drk-udaya (what is seen)" };
+}
+
+module.exports = Object.freeze({ SUNRISE_RULES,
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces,
@@ -65,11 +98,12 @@ module.exports = Object.freeze({
   /** the text's own ayanāṃśa (SS 3.9–12: the libration, ±27°, 600 a yuga) at a day number — the pāṭha frame, never mixed with the served one (D12) */
   ayanamshaText: (jd) => UB.textAyanamsha(daysOfJd(jd)),
   /** sunrise, sunset of the civil day holding jd at a site, as day numbers (JD, UT) — the calendar's rule on the bīja Sun */
-  civilDay: (jd, lat, lonEast, opts) => { const d = calendar.civilDayOf(daysOfJd(jd), siteOf(lat, lonEast), opts); return { ...d, sunriseJd: jdOfDays(d.sunrise), sunsetJd: d.sunset === undefined ? undefined : jdOfDays(d.sunset) }; },
+  civilDay: (jd, lat, lonEast, opts) => { const d = civilDayBy(daysOfJd(jd), siteOf(lat, lonEast), opts); return { ...d, sunriseJd: d.sunrise === null ? null : jdOfDays(d.sunrise), sunsetJd: d.sunset === undefined || d.sunset === null ? d.sunset : jdOfDays(d.sunset) }; },
   /** the five limbs of the civil day N (Kali day) at a site */
   /** the pañcāṅga of the day holding jd — the day runs sunrise to sunrise (SS 14.18 udayād udayaṃ bhānoḥ; K3): before the day's
    *  sunrise the instant belongs to the previous civil day's vāra and tithi-at-sunrise (calendar.civilDayOf) */
-  panchanga: (jd, lat, lonEast, opts) => calendar.panchanga(calendar.civilDayOf(daysOfJd(jd), siteOf(lat, lonEast), opts).N, siteOf(lat, lonEast), opts),
+  panchanga: (jd, lat, lonEast, opts) => { const site = siteOf(lat, lonEast), d = civilDayBy(daysOfJd(jd), site, opts), S = sunriseOf(opts, site), p = calendar.panchanga(d.N, S.site, S.opts);
+    return S.drk && !d.polar ? { ...p, sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise, sunriseRule: S.key } : { ...p, sunriseRule: S.key }; },
   limbsAt: (jd) => calendar.limbsAt(daysOfJd(jd)),
   lunarMonth: (jd) => calendar.lunarMonth(daysOfJd(jd)),
   /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */

@@ -1,0 +1,43 @@
+'use strict';
+/**
+ * test/sunrise-rules.test.js — the sunrise rule is a NAMED OPTION on the web door (APEX §3.9; owner 2026-10-28 "purana tareeka option
+ * mein", 2026-11-02 "you pick"): W.SUNRISE_RULES = patha (default: the text's own rule), sphere, refracted, drk. The default is what the door
+ * always served (the 30-instant seal stays); the others differ from it by the physics each names. pramāṇa: गणित (a regression on the door).
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const W = require('../yantra/web.js');
+const UJJ = [23.1765, W.MERIDIAN_DEG], JD = [2461347.0, 2451545.0, 2456000.25, 2466000.75];   // 2026-11-02, J2000, 2012, 2039
+const sec = (a, b) => (a - b) * 86400;
+
+test('the table: four named rules, patha first (the default), each with a machine and a note', () => {
+  assert.deepEqual(Object.keys(W.SUNRISE_RULES), ['patha', 'sphere', 'refracted', 'drk']);
+  for (const [k, r] of Object.entries(W.SUNRISE_RULES)) assert.ok(['text', 'sphere', 'drk'].includes(r.machine) && typeof r.note === 'string' && r.note.length > 20, k);
+  assert.throws(() => W.panchanga(JD[0], ...UJJ, { sunrise: 'nope' }), /opts\.sunrise must be one of patha, sphere, refracted, drk/);
+});
+
+test('asking for nothing = patha: the same instants to the nanosecond (no served number moves)', () => {
+  for (const jd of JD) {
+    const a = W.civilDay(jd, ...UJJ), b = W.civilDay(jd, ...UJJ, { sunrise: 'patha' }), p = W.panchanga(jd, ...UJJ);
+    assert.equal(a.sunrise, b.sunrise); assert.equal(a.sunset, b.sunset); assert.equal(a.N, b.N); assert.equal(p.sunriseRule, 'patha');
+    assert.equal(p.sunrise, a.sunrise, 'panchanga and civilDay agree on the rise');
+  }
+});
+
+test('the rules differ by what they name: sphere ≈ patha (< 60 s), refracted earlier than sphere by the 34′ dip (90–240 s at Ujjain), drk (upper limb + refraction, another machine) within 5 min and rising earliest', () => {
+  for (const jd of JD) {
+    const r = Object.fromEntries(Object.keys(W.SUNRISE_RULES).map((k) => [k, W.civilDay(jd, ...UJJ, { sunrise: k })]));
+    for (const k of Object.keys(r)) { assert.ok(Number.isFinite(r[k].sunrise) && Number.isFinite(r[k].sunset), `${k} at ${jd}`); assert.equal(r[k].sunriseRule, k); assert.equal(r[k].N, r.patha.N, `${k}: the same civil day`); }
+    assert.ok(Math.abs(sec(r.sphere.sunrise, r.patha.sunrise)) < 60, `sphere − patha rise ${sec(r.sphere.sunrise, r.patha.sunrise).toFixed(1)} s`);
+    const dip = sec(r.sphere.sunrise, r.refracted.sunrise); assert.ok(dip > 90 && dip < 240, `refracted rises ${dip.toFixed(1)} s before the sphere`);
+    const dipSet = sec(r.refracted.sunset, r.sphere.sunset); assert.ok(dipSet > 90 && dipSet < 240, `refracted sets ${dipSet.toFixed(1)} s after the sphere`);
+    // drk is another machine (the measured rotation and ε, the upper limb): within 5 min of refracted, and its rise earlier (the semidiameter
+    // 16′ ≈ 70 s, the rest the text's ε = 24° against the measured 23.44° and the text's meridian against the measured rotation)
+    assert.ok(r.drk.sunrise < r.refracted.sunrise, `drk rises before refracted: ${sec(r.drk.sunrise, r.refracted.sunrise).toFixed(1)} s`);
+    assert.ok(Math.abs(sec(r.drk.sunrise, r.refracted.sunrise)) < 300 && Math.abs(sec(r.drk.sunset, r.refracted.sunset)) < 300, `drk − refracted rise ${sec(r.drk.sunrise, r.refracted.sunrise).toFixed(1)} s, set ${sec(r.drk.sunset, r.refracted.sunset).toFixed(1)} s`);
+  }
+});
+
+test('the vāra and the tithi at sunrise do not depend on the rule at these instants (the rules move the rise by minutes, not a day)', () => {
+  for (const jd of JD) { const t = Object.keys(W.SUNRISE_RULES).map((k) => { const p = W.panchanga(jd, ...UJJ, { sunrise: k }); return `${p.vara && p.vara.name}|${p.tithi[0].index}`; }); assert.ok(t.every((x) => x === t[0]), t.join(' ')); }
+});
