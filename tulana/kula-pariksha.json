@@ -314,15 +314,15 @@
     "latWithout": 2.098
    },
    {
-    "family": "avyakhyata",
-    "sa": "अव्याख्यात",
-    "terms": 198,
+    "family": "mars-j-akarsana",
+    "sa": "भौम-कक्षायां गुरु-आकर्षणम्",
+    "terms": 88,
     "maxArcsec": 25.49,
-    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
     "lonWith": 0.531,
-    "lonWithout": 29.25,
+    "lonWithout": 28.938,
     "latWith": 0.391,
-    "latWithout": 1.592
+    "latWithout": 1.519
    },
    {
     "family": "bhu-manda-phala",
@@ -336,6 +336,17 @@
     "latWithout": 0.391
    },
    {
+    "family": "mars-v-akarsana",
+    "sa": "भौम-कक्षायां शुक्र-आकर्षणम्",
+    "terms": 43,
+    "maxArcsec": 6.71,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.531,
+    "lonWithout": 4.949,
+    "latWith": 0.391,
+    "latWithout": 0.415
+   },
+   {
     "family": "surya-guru-kendra",
     "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
     "terms": 17,
@@ -345,6 +356,17 @@
     "lonWithout": 3.914,
     "latWith": 0.391,
     "latWithout": 0.424
+   },
+   {
+    "family": "mars-sa-akarsana",
+    "sa": "भौम-कक्षायां शनि-आकर्षणम्",
+    "terms": 64,
+    "maxArcsec": 1.83,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.531,
+    "lonWithout": 2.282,
+    "latWith": 0.391,
+    "latWithout": 0.402
    },
    {
     "family": "guru-shani-mahayugma",
@@ -367,6 +389,17 @@
     "lonWithout": 1.631,
     "latWith": 0.391,
     "latWithout": 0.756
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun's distance)",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 2.911,
+    "latWith": 0.391,
+    "latWithout": 0.417
    },
    {
     "family": "bhu-manda-samyoga",
@@ -437,15 +470,15 @@
     "latWithout": 0.64
    },
    {
-    "family": "avyakhyata",
-    "sa": "अव्याख्यात",
-    "terms": 80,
+    "family": "mercury-v-akarsana",
+    "sa": "बुध-कक्षायां शुक्र-आकर्षणम्",
+    "terms": 33,
     "maxArcsec": 7.34,
-    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
     "lonWith": 0.749,
-    "lonWithout": 2.509,
+    "lonWithout": 1.95,
     "latWith": 0.64,
-    "latWithout": 0.765
+    "latWithout": 0.678
    },
    {
     "family": "surya-guru-kendra",
@@ -459,6 +492,28 @@
     "latWithout": 0.715
    },
    {
+    "family": "mercury-sa-akarsana",
+    "sa": "बुध-कक्षायां शनि-आकर्षणम्",
+    "terms": 8,
+    "maxArcsec": 4.7,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.749,
+    "lonWithout": 0.752,
+    "latWith": 0.64,
+    "latWithout": 0.65
+   },
+   {
+    "family": "mercury-j-akarsana",
+    "sa": "बुध-कक्षायां गुरु-आकर्षणम्",
+    "terms": 21,
+    "maxArcsec": 3.27,
+    "arrays": "helioTerms+radialTerms+latTerms",
+    "lonWith": 0.749,
+    "lonWithout": 1.099,
+    "latWith": 0.64,
+    "latWithout": 0.697
+   },
+   {
     "family": "guru-shani-mahayugma",
     "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
     "terms": 2,
@@ -468,6 +523,28 @@
     "lonWithout": 0.749,
     "latWith": 0.64,
     "latWithout": 0.64
+   },
+   {
+    "family": "mercury-ma-akarsana",
+    "sa": "बुध-कक्षायां भौम-आकर्षणम्",
+    "terms": 15,
+    "maxArcsec": 0.6,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.749,
+    "lonWithout": 0.756,
+    "latWith": 0.64,
+    "latWithout": 0.638
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun's distance)",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.749,
+    "lonWithout": 1.562,
+    "latWith": 0.64,
+    "latWithout": 0.672
    },
    {
     "family": "bhauma-bhu-akarsana",
@@ -549,15 +626,26 @@
     "latWithout": 4.034
    },
    {
-    "family": "avyakhyata",
-    "sa": "अव्याख्यात",
-    "terms": 66,
+    "family": "jupiter-ma-akarsana",
+    "sa": "गुरु-कक्षायां भौम-आकर्षणम्",
+    "terms": 48,
     "maxArcsec": 0.57,
-    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
     "lonWith": 0.053,
-    "lonWithout": 0.878,
+    "lonWithout": 0.612,
     "latWith": 0.084,
-    "latWithout": 0.086
+    "latWithout": 0.085
+   },
+   {
+    "family": "jupiter-v-akarsana",
+    "sa": "गुरु-कक्षायां शुक्र-आकर्षणम्",
+    "terms": 15,
+    "maxArcsec": 0.43,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.094,
+    "latWith": 0.084,
+    "latWithout": 0.085
    },
    {
     "family": "bhu-manda-samyoga",
@@ -580,6 +668,17 @@
     "lonWithout": 0.137,
     "latWith": 0.084,
     "latWithout": 0.084
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun's distance)",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.629,
+    "latWith": 0.084,
+    "latWithout": 0.085
    },
    {
     "family": "bhauma-bhu-akarsana",
@@ -628,15 +727,15 @@
     "latWithout": 0.606
    },
    {
-    "family": "avyakhyata",
-    "sa": "अव्याख्यात",
-    "terms": 100,
+    "family": "venus-ma-akarsana",
+    "sa": "शुक्र-कक्षायां भौम-आकर्षणम्",
+    "terms": 33,
     "maxArcsec": 28.03,
-    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
     "lonWith": 0.64,
-    "lonWithout": 16.434,
+    "lonWithout": 14.816,
     "latWith": 0.606,
-    "latWithout": 1.953
+    "latWithout": 1.598
    },
    {
     "family": "bhu-manda-samyoga",
@@ -672,6 +771,17 @@
     "latWithout": 0.994
    },
    {
+    "family": "venus-j-akarsana",
+    "sa": "शुक्र-कक्षायां गुरु-आकर्षणम्",
+    "terms": 35,
+    "maxArcsec": 9.86,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.64,
+    "lonWithout": 5.12,
+    "latWith": 0.606,
+    "latWithout": 1.034
+   },
+   {
     "family": "bhauma-bhu-akarsana",
     "sa": "भौम-भू-कक्षाकर्षणम्",
     "terms": 7,
@@ -683,6 +793,28 @@
     "latWithout": 0.608
    },
    {
+    "family": "venus-sa-akarsana",
+    "sa": "शुक्र-कक्षायां शनि-आकर्षणम्",
+    "terms": 20,
+    "maxArcsec": 0.67,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.64,
+    "lonWithout": 0.646,
+    "latWith": 0.606,
+    "latWithout": 0.607
+   },
+   {
+    "family": "venus-me-akarsana",
+    "sa": "शुक्र-कक्षायां बुध-आकर्षणम्",
+    "terms": 9,
+    "maxArcsec": 0.36,
+    "arrays": "helioTerms+radialTerms",
+    "lonWith": 0.64,
+    "lonWithout": 0.692,
+    "latWith": 0.606,
+    "latWithout": 0.607
+   },
+   {
     "family": "guru-shani-mahayugma",
     "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
     "terms": 1,
@@ -692,6 +824,17 @@
     "lonWithout": 0.645,
     "latWith": 0.606,
     "latWithout": 0.605
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun's distance)",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.64,
+    "lonWithout": 3.446,
+    "latWith": 0.606,
+    "latWithout": 0.742
    }
   ],
   "saturn": [
@@ -718,13 +861,13 @@
     "latWithout": 11.291
    },
    {
-    "family": "avyakhyata",
-    "sa": "अव्याख्यात",
-    "terms": 31,
+    "family": "saturn-ma-akarsana",
+    "sa": "शनि-कक्षायां भौम-आकर्षणम्",
+    "terms": 25,
     "maxArcsec": 47.41,
-    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms",
     "lonWith": 0.046,
-    "lonWithout": 22.369,
+    "lonWithout": 22.366,
     "latWith": 0.047,
     "latWithout": 0.772
    },
@@ -804,6 +947,28 @@
     "lonWithout": 0.914,
     "latWith": 0.047,
     "latWithout": 0.07
+   },
+   {
+    "family": "saturn-v-akarsana",
+    "sa": "शनि-कक्षायां शुक्र-आकर्षणम्",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "helioTerms+radialTerms+nodeTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.054,
+    "latWith": 0.047,
+    "latWithout": 0.047
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun's distance)",
+    "terms": 3,
+    "maxArcsec": 0.11,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.339,
+    "latWith": 0.047,
+    "latWithout": 0.049
    },
    {
     "family": "bhauma-bhu-akarsana",
