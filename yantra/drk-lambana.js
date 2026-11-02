@@ -15,7 +15,7 @@
  *     natiArcmin (β_topo − β_geo), horizontalParallaxArcmin, distanceEarthRadii, altitudeDeg, hourAngleDeg, karnaRatio }
  *
  * The Moon's distance (opts.distanceLaw): 'area' (default) — r = mean ÷ √(gati ÷ madhya-gati), the swept-area law on the
- * served true motion (आधुनिक: no Indian text states it; said so); 'text-linear' — SS 5.7-5.9's own proxy, the greatest lambana
+ * served true motion (स्वामी-परम्परा — Pardeep Sehrawat's own rule, 2026-10-31: no verse states it; recorded in his name, SVAMI-GANITA §10.1); 'text-linear' — SS 5.7-5.9's own proxy, the greatest lambana
  * a fifteenth of the motion (HP = gati ÷ 15 × the re-measured factor), linear in the motion; 'karna' — the text's manda-karṇa
  * (SS 2.39-2.42), which over-swings the distance (the Moon's epicycle of 32° is a longitude device, not a distance).
  * Geometry: equatorial vectors in Earth-radii; the observer at geographic latitude φ on a sphere (the text's Earth is a sphere;

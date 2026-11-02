@@ -1,0 +1,821 @@
+{
+ "instants": 1001,
+ "span": "1950–2050 TT",
+ "referee": "NASA DE432s in the engine frame (nasa-frame.js)",
+ "full": {
+  "sun": {
+   "lonArcsec": 0.279,
+   "latArcsec": 0.462
+  },
+  "moon": {
+   "lonArcsec": 0.377,
+   "latArcsec": 0.163
+  },
+  "mars": {
+   "lonArcsec": 0.531,
+   "latArcsec": 0.391
+  },
+  "mercury": {
+   "lonArcsec": 0.749,
+   "latArcsec": 0.64
+  },
+  "jupiter": {
+   "lonArcsec": 0.053,
+   "latArcsec": 0.084
+  },
+  "venus": {
+   "lonArcsec": 0.64,
+   "latArcsec": 0.606
+  },
+  "saturn": {
+   "lonArcsec": 0.046,
+   "latArcsec": 0.047
+  }
+ },
+ "families": {
+  "sun": [
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 15,
+    "maxArcsec": 7.22,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 5.604,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "bhu-candra-kendra",
+    "sa": "भू-चन्द्र-साधारण-केन्द्र-चलनम्",
+    "terms": 1,
+    "maxArcsec": 6.47,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 4.581,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 31,
+    "maxArcsec": 5.52,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 6.204,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "guru-svamadhya",
+    "sa": "गुरु-मध्यम-फलम्",
+    "terms": 1,
+    "maxArcsec": 2.58,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 1.84,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 17,
+    "maxArcsec": 2.05,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 1.615,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "bhauma-manda-yugma",
+    "sa": "भौम-मन्द-युग्मम्",
+    "terms": 1,
+    "maxArcsec": 1.74,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 1.264,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "surya-guru-shani",
+    "sa": "सूर्य-गुरु-शनि-त्रिकम्",
+    "terms": 23,
+    "maxArcsec": 1.18,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 1.322,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 16,
+    "maxArcsec": 1.13,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 0.467,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "bhauma-manda-yugma-2",
+    "sa": "भौम-मन्द-युग्मम् (द्वितीय)",
+    "terms": 1,
+    "maxArcsec": 0.43,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 0.41,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "surya-shani-kendra",
+    "sa": "सूर्य-शनि-साधारण-केन्द्र-चलनम्",
+    "terms": 2,
+    "maxArcsec": 0.42,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 0.409,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "surya-manda-harmonika",
+    "sa": "सूर्य-मन्दफल-हार्मोनिकम् (2g′, 3g′)",
+    "terms": 4,
+    "maxArcsec": 0.09,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 3.554,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   },
+   {
+    "family": "budha-bhu-akarsana",
+    "sa": "बुध-भू-कक्षाकर्षणम्",
+    "terms": 2,
+    "maxArcsec": 0.03,
+    "arrays": "terms",
+    "lonWith": 0.279,
+    "lonWithout": 0.28,
+    "latWith": 0.462,
+    "latWithout": 0.462
+   }
+  ],
+  "moon": [
+   {
+    "family": "pakshika",
+    "sa": "पाक्षिक-संस्कारः (2D)",
+    "terms": 2,
+    "maxArcsec": 2369.93,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 1675.74,
+    "latWith": 0.163,
+    "latWithout": 106.821
+   },
+   {
+    "family": "varshika",
+    "sa": "वार्षिक-संस्कारः (g′)",
+    "terms": 4,
+    "maxArcsec": 666.43,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 471.197,
+    "latWith": 0.163,
+    "latWithout": 30.014
+   },
+   {
+    "family": "candra-samyoga",
+    "sa": "चन्द्र-सूर्य-संयोगफलम्",
+    "terms": 246,
+    "maxArcsec": 519.5,
+    "arrays": "terms+latTerms",
+    "lonWith": 0.377,
+    "lonWithout": 194.312,
+    "latWith": 0.163,
+    "latWithout": 379.182
+   },
+   {
+    "family": "pata-samskara",
+    "sa": "पात-संस्कारः (2F)",
+    "terms": 1,
+    "maxArcsec": 411.59,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 290.934,
+    "latWith": 0.163,
+    "latWithout": 18.533
+   },
+   {
+    "family": "candra-dhruva",
+    "sa": "चन्द्र-ध्रुवकम्",
+    "terms": 1,
+    "maxArcsec": 395.69,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 3.279,
+    "latWith": 0.163,
+    "latWithout": 0.256
+   },
+   {
+    "family": "munjala-dvitiya-2",
+    "sa": "मुञ्जाल-द्वितीय-हरमोनिकम् (2D − 2g)",
+    "terms": 6,
+    "maxArcsec": 211.66,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 149.777,
+    "latWith": 0.163,
+    "latWithout": 9.564
+   },
+   {
+    "family": "munjala-mishra",
+    "sa": "मुञ्जाल-द्वितीय-मिश्रम् (2D − g ± g′)",
+    "terms": 9,
+    "maxArcsec": 205.44,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 146.781,
+    "latWith": 0.163,
+    "latWithout": 9.337
+   },
+   {
+    "family": "candra-manda",
+    "sa": "चन्द्र-मन्दफलम् (SS 2.39)",
+    "terms": 25,
+    "maxArcsec": 147.32,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 130.466,
+    "latWith": 0.163,
+    "latWithout": 8.315
+   },
+   {
+    "family": "parallactic",
+    "sa": "भू-चन्द्र-एक-दिवसीयम् (D)",
+    "terms": 8,
+    "maxArcsec": 124.99,
+    "arrays": "terms+latTerms",
+    "lonWith": 0.377,
+    "lonWithout": 89.258,
+    "latWith": 0.163,
+    "latWithout": 8.455
+   },
+   {
+    "family": "candra-graha-akarsana",
+    "sa": "चन्द्रे ग्रहाकर्षणम्",
+    "terms": 124,
+    "maxArcsec": 6.97,
+    "arrays": "terms",
+    "lonWith": 0.377,
+    "lonWithout": 5.29,
+    "latWith": 0.163,
+    "latWithout": 0.353
+   }
+  ],
+  "mars": [
+   {
+    "family": "manda-shighra-samyoga",
+    "sa": "मन्द-शीघ्र-संयोगफलम् (kp, E)",
+    "terms": 21,
+    "maxArcsec": 298.46,
+    "arrays": "geoTerms+latTerms",
+    "lonWith": 0.531,
+    "lonWithout": 18.302,
+    "latWith": 0.391,
+    "latWithout": 0.423
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 39,
+    "maxArcsec": 243.65,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 212.716,
+    "latWith": 0.391,
+    "latWithout": 7.84
+   },
+   {
+    "family": "sva-manda-phala",
+    "sa": "स्व-मन्दफलम् (kp के हार्मोनिक)",
+    "terms": 12,
+    "maxArcsec": 31.73,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms",
+    "lonWith": 0.531,
+    "lonWithout": 44.443,
+    "latWith": 0.391,
+    "latWithout": 2.098
+   },
+   {
+    "family": "avyakhyata",
+    "sa": "अव्याख्यात",
+    "terms": 198,
+    "maxArcsec": 25.49,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 29.25,
+    "latWith": 0.391,
+    "latWithout": 1.592
+   },
+   {
+    "family": "bhu-manda-phala",
+    "sa": "भू-मन्दफलम् (g′ on the graha)",
+    "terms": 2,
+    "maxArcsec": 18.94,
+    "arrays": "geoTerms",
+    "lonWith": 0.531,
+    "lonWithout": 13.787,
+    "latWith": 0.391,
+    "latWithout": 0.391
+   },
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 17,
+    "maxArcsec": 4.35,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 3.914,
+    "latWith": 0.391,
+    "latWithout": 0.424
+   },
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 7,
+    "maxArcsec": 0.31,
+    "arrays": "helioTerms+radialTerms",
+    "lonWith": 0.531,
+    "lonWithout": 0.677,
+    "latWith": 0.391,
+    "latWithout": 0.392
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 13,
+    "maxArcsec": 0.21,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 1.631,
+    "latWith": 0.391,
+    "latWithout": 0.756
+   },
+   {
+    "family": "bhu-manda-samyoga",
+    "sa": "भू-मन्द-संयोगफलम् (g′ with the graha's circles)",
+    "terms": 2,
+    "maxArcsec": 0,
+    "arrays": "sunRadTerms",
+    "lonWith": 0.531,
+    "lonWithout": 0.536,
+    "latWith": 0.391,
+    "latWithout": 0.391
+   }
+  ],
+  "mercury": [
+   {
+    "family": "budha-bhu-akarsana",
+    "sa": "बुध-भू-कक्षाकर्षणम्",
+    "terms": 70,
+    "maxArcsec": 2189.65,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.749,
+    "lonWithout": 488.497,
+    "latWith": 0.64,
+    "latWithout": 84.389
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 23,
+    "maxArcsec": 830.96,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.749,
+    "lonWithout": 186.903,
+    "latWith": 0.64,
+    "latWithout": 26.721
+   },
+   {
+    "family": "sva-manda-phala",
+    "sa": "स्व-मन्दफलम् (kp के हार्मोनिक)",
+    "terms": 16,
+    "maxArcsec": 149.75,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.749,
+    "lonWithout": 41.818,
+    "latWith": 0.64,
+    "latWithout": 20.904
+   },
+   {
+    "family": "manda-shighra-samyoga",
+    "sa": "मन्द-शीघ्र-संयोगफलम् (kp, E)",
+    "terms": 37,
+    "maxArcsec": 107.53,
+    "arrays": "geoTerms+latTerms",
+    "lonWith": 0.749,
+    "lonWithout": 79.022,
+    "latWith": 0.64,
+    "latWithout": 29.658
+   },
+   {
+    "family": "bhu-manda-samyoga",
+    "sa": "भू-मन्द-संयोगफलम् (g′ with the graha's circles)",
+    "terms": 9,
+    "maxArcsec": 12.56,
+    "arrays": "geoTerms",
+    "lonWith": 0.749,
+    "lonWithout": 49.06,
+    "latWith": 0.64,
+    "latWithout": 0.64
+   },
+   {
+    "family": "avyakhyata",
+    "sa": "अव्याख्यात",
+    "terms": 80,
+    "maxArcsec": 7.34,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.749,
+    "lonWithout": 2.509,
+    "latWith": 0.64,
+    "latWithout": 0.765
+   },
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 14,
+    "maxArcsec": 7.28,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.749,
+    "lonWithout": 1.133,
+    "latWith": 0.64,
+    "latWithout": 0.715
+   },
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 2,
+    "maxArcsec": 0.97,
+    "arrays": "nodeTerms",
+    "lonWith": 0.749,
+    "lonWithout": 0.749,
+    "latWith": 0.64,
+    "latWithout": 0.64
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 2,
+    "maxArcsec": 0.11,
+    "arrays": "helioTerms+sunRadTerms",
+    "lonWith": 0.749,
+    "lonWithout": 0.777,
+    "latWith": 0.64,
+    "latWithout": 0.64
+   }
+  ],
+  "jupiter": [
+   {
+    "family": "bahya-graha",
+    "sa": "बाह्यग्रह-फलम् (अरुण, वरुण)",
+    "terms": 100,
+    "maxArcsec": 144.58,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.053,
+    "lonWithout": 163.028,
+    "latWith": 0.084,
+    "latWithout": 3.337
+   },
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 148,
+    "maxArcsec": 140.74,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.053,
+    "lonWithout": 215.931,
+    "latWith": 0.084,
+    "latWithout": 4.853
+   },
+   {
+    "family": "manda-shighra-samyoga",
+    "sa": "मन्द-शीघ्र-संयोगफलम् (kp, E)",
+    "terms": 8,
+    "maxArcsec": 18.42,
+    "arrays": "geoTerms+latTerms",
+    "lonWith": 0.053,
+    "lonWithout": 13.075,
+    "latWith": 0.084,
+    "latWithout": 0.093
+   },
+   {
+    "family": "sva-manda-phala",
+    "sa": "स्व-मन्दफलम् (kp के हार्मोनिक)",
+    "terms": 8,
+    "maxArcsec": 17.16,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms",
+    "lonWith": 0.053,
+    "lonWithout": 20.536,
+    "latWith": 0.084,
+    "latWithout": 0.362
+   },
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 33,
+    "maxArcsec": 4.78,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.053,
+    "lonWithout": 1.255,
+    "latWith": 0.084,
+    "latWithout": 3.418
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 4,
+    "maxArcsec": 0.82,
+    "arrays": "incTerms+sunRadTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.349,
+    "latWith": 0.084,
+    "latWithout": 4.034
+   },
+   {
+    "family": "avyakhyata",
+    "sa": "अव्याख्यात",
+    "terms": 66,
+    "maxArcsec": 0.57,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.878,
+    "latWith": 0.084,
+    "latWithout": 0.086
+   },
+   {
+    "family": "bhu-manda-samyoga",
+    "sa": "भू-मन्द-संयोगफलम् (g′ with the graha's circles)",
+    "terms": 5,
+    "maxArcsec": 0.19,
+    "arrays": "geoTerms+sunRadTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.162,
+    "latWith": 0.084,
+    "latWithout": 0.084
+   },
+   {
+    "family": "bhu-manda-phala",
+    "sa": "भू-मन्दफलम् (g′ on the graha)",
+    "terms": 2,
+    "maxArcsec": 0.16,
+    "arrays": "geoTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.137,
+    "latWith": 0.084,
+    "latWithout": 0.084
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 8,
+    "maxArcsec": 0.02,
+    "arrays": "helioTerms+radialTerms+sunRadTerms",
+    "lonWith": 0.053,
+    "lonWithout": 0.129,
+    "latWith": 0.084,
+    "latWithout": 0.084
+   }
+  ],
+  "venus": [
+   {
+    "family": "sva-manda-phala",
+    "sa": "स्व-मन्दफलम् (kp के हार्मोनिक)",
+    "terms": 8,
+    "maxArcsec": 169.58,
+    "arrays": "helioTerms+radialTerms+latTerms",
+    "lonWith": 0.64,
+    "lonWithout": 139.416,
+    "latWith": 0.606,
+    "latWithout": 17.811
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 55,
+    "maxArcsec": 92.65,
+    "arrays": "geoTerms+helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.64,
+    "lonWithout": 164.541,
+    "latWith": 0.606,
+    "latWithout": 18.902
+   },
+   {
+    "family": "bhu-manda-phala",
+    "sa": "भू-मन्दफलम् (g′ on the graha)",
+    "terms": 2,
+    "maxArcsec": 30.46,
+    "arrays": "geoTerms",
+    "lonWith": 0.64,
+    "lonWithout": 21.564,
+    "latWith": 0.606,
+    "latWithout": 0.606
+   },
+   {
+    "family": "avyakhyata",
+    "sa": "अव्याख्यात",
+    "terms": 100,
+    "maxArcsec": 28.03,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.64,
+    "lonWithout": 16.434,
+    "latWith": 0.606,
+    "latWithout": 1.953
+   },
+   {
+    "family": "bhu-manda-samyoga",
+    "sa": "भू-मन्द-संयोगफलम् (g′ with the graha's circles)",
+    "terms": 13,
+    "maxArcsec": 26.6,
+    "arrays": "geoTerms+sunRadTerms",
+    "lonWith": 0.64,
+    "lonWithout": 26.916,
+    "latWith": 0.606,
+    "latWithout": 0.606
+   },
+   {
+    "family": "manda-shighra-samyoga",
+    "sa": "मन्द-शीघ्र-संयोगफलम् (kp, E)",
+    "terms": 15,
+    "maxArcsec": 23.76,
+    "arrays": "geoTerms+latTerms",
+    "lonWith": 0.64,
+    "lonWithout": 16.966,
+    "latWith": 0.606,
+    "latWithout": 1.727
+   },
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 15,
+    "maxArcsec": 15.22,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.64,
+    "lonWithout": 2.57,
+    "latWith": 0.606,
+    "latWithout": 0.994
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 7,
+    "maxArcsec": 0.93,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.64,
+    "lonWithout": 1,
+    "latWith": 0.606,
+    "latWithout": 0.608
+   },
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 1,
+    "maxArcsec": 0.19,
+    "arrays": "helioTerms",
+    "lonWith": 0.64,
+    "lonWithout": 0.645,
+    "latWith": 0.606,
+    "latWithout": 0.605
+   }
+  ],
+  "saturn": [
+   {
+    "family": "guru-shani-mahayugma",
+    "sa": "गुरु-शनि-महायुग्मम् (5:2, षष्ट्यब्द)",
+    "terms": 93,
+    "maxArcsec": 233.58,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.046,
+    "lonWithout": 116.904,
+    "latWith": 0.047,
+    "latWithout": 9.511
+   },
+   {
+    "family": "bahya-graha",
+    "sa": "बाह्यग्रह-फलम् (अरुण, वरुण)",
+    "terms": 124,
+    "maxArcsec": 222.9,
+    "arrays": "helioTerms+radialTerms+latTerms+incTerms+nodeTerms",
+    "lonWith": 0.046,
+    "lonWithout": 275.214,
+    "latWith": 0.047,
+    "latWithout": 11.291
+   },
+   {
+    "family": "avyakhyata",
+    "sa": "अव्याख्यात",
+    "terms": 31,
+    "maxArcsec": 47.41,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 22.369,
+    "latWith": 0.047,
+    "latWithout": 0.772
+   },
+   {
+    "family": "manda-shighra-samyoga",
+    "sa": "मन्द-शीघ्र-संयोगफलम् (kp, E)",
+    "terms": 10,
+    "maxArcsec": 19.04,
+    "arrays": "geoTerms+latTerms",
+    "lonWith": 0.046,
+    "lonWithout": 13.493,
+    "latWith": 0.047,
+    "latWithout": 0.049
+   },
+   {
+    "family": "surya-guru-shani",
+    "sa": "सूर्य-गुरु-शनि-त्रिकम्",
+    "terms": 16,
+    "maxArcsec": 7.66,
+    "arrays": "geoTerms+helioTerms+radialTerms+incTerms+nodeTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.112,
+    "latWith": 0.047,
+    "latWithout": 0.671
+   },
+   {
+    "family": "sva-manda-phala",
+    "sa": "स्व-मन्दफलम् (kp के हार्मोनिक)",
+    "terms": 5,
+    "maxArcsec": 2.99,
+    "arrays": "helioTerms+radialTerms+latTerms",
+    "lonWith": 0.046,
+    "lonWithout": 3.963,
+    "latWith": 0.047,
+    "latWithout": 0.155
+   },
+   {
+    "family": "bhu-manda-samyoga",
+    "sa": "भू-मन्द-संयोगफलम् (g′ with the graha's circles)",
+    "terms": 2,
+    "maxArcsec": 1.36,
+    "arrays": "geoTerms+sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.965,
+    "latWith": 0.047,
+    "latWithout": 0.047
+   },
+   {
+    "family": "bhu-manda-phala",
+    "sa": "भू-मन्दफलम् (g′ on the graha)",
+    "terms": 1,
+    "maxArcsec": 1.34,
+    "arrays": "geoTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.949,
+    "latWith": 0.047,
+    "latWithout": 0.047
+   },
+   {
+    "family": "surya-guru-kendra",
+    "sa": "सूर्य-गुरु-साधारण-केन्द्र-चलनम्",
+    "terms": 10,
+    "maxArcsec": 1.04,
+    "arrays": "radialTerms+latTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 3.148,
+    "latWith": 0.047,
+    "latWithout": 0.143
+   },
+   {
+    "family": "shukra-bhu-akarsana",
+    "sa": "शुक्र-भू-कक्षाकर्षणम् (13:8)",
+    "terms": 6,
+    "maxArcsec": 0.3,
+    "arrays": "helioTerms+radialTerms+incTerms+nodeTerms+sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.914,
+    "latWith": 0.047,
+    "latWithout": 0.07
+   },
+   {
+    "family": "bhauma-bhu-akarsana",
+    "sa": "भौम-भू-कक्षाकर्षणम्",
+    "terms": 4,
+    "maxArcsec": 0.04,
+    "arrays": "helioTerms+radialTerms+sunRadTerms",
+    "lonWith": 0.046,
+    "lonWithout": 0.129,
+    "latWith": 0.047,
+    "latWithout": 0.048
+   }
+  ]
+ }
+}

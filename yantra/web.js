@@ -67,7 +67,9 @@ module.exports = Object.freeze({
   /** sunrise, sunset of the civil day holding jd at a site, as day numbers (JD, UT) — the calendar's rule on the bīja Sun */
   civilDay: (jd, lat, lonEast, opts) => { const d = calendar.civilDayOf(daysOfJd(jd), siteOf(lat, lonEast), opts); return { ...d, sunriseJd: jdOfDays(d.sunrise), sunsetJd: d.sunset === undefined ? undefined : jdOfDays(d.sunset) }; },
   /** the five limbs of the civil day N (Kali day) at a site */
-  panchanga: (jd, lat, lonEast, opts) => calendar.panchanga(Math.floor(daysOfJd(jd) + (lonEast - MERIDIAN_DEG) / 360), siteOf(lat, lonEast), opts),
+  /** the pañcāṅga of the day holding jd — the day runs sunrise to sunrise (SS 14.18 udayād udayaṃ bhānoḥ; K3): before the day's
+   *  sunrise the instant belongs to the previous civil day's vāra and tithi-at-sunrise (calendar.civilDayOf) */
+  panchanga: (jd, lat, lonEast, opts) => calendar.panchanga(calendar.civilDayOf(daysOfJd(jd), siteOf(lat, lonEast), opts).N, siteOf(lat, lonEast), opts),
   limbsAt: (jd) => calendar.limbsAt(daysOfJd(jd)),
   lunarMonth: (jd) => calendar.lunarMonth(daysOfJd(jd)),
   /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */

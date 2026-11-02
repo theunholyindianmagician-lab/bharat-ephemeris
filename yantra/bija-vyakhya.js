@@ -104,6 +104,54 @@ const SUPPORT = Object.freeze([
   { id: 'candra-graha-akarsana', moon: true, anyOf: ['V', 'J', 'Ma', 'Sa', 'Me'], sa: 'चन्द्रे ग्रहाकर्षणम्', en: 'the planets\' pull on the Moon\'s circle (Venus and Jupiter chiefly)', pramana: 'the owner\'s own physics · भारतीय-रूप·पुनर्मापित' },
   { id: 'candra-dhruva', moon: true, zero: true, sa: 'चन्द्र-ध्रुवकम्', en: 'a constant on the Moon\'s mean (the fixed-phase form of a dhruva)', pramana: 'भारतीय-रूप·पुनर्मापित (a bīja slot in disguise)' },
 ]);
+/** families on a star-planet's own manda-kendra kp (the graha's own eccentric circle), by the SET of basis elements beside kp —
+ *  reading proposed 2026-11-02 from the record's 650 unread terms (Maṅgala 235, Budha 142, Śukra 138, Guru 89, Śani 49);
+ *  pramāṇa स्वामी-परम्परा (Pardeep Sehrawat) unless the owner names them otherwise */
+const OWN = Object.freeze({ mars: 'Ma', mercury: 'Me', jupiter: 'J', venus: 'V', saturn: 'Sa' });
+const KP_FAMILIES = Object.freeze([
+  { id: 'sva-manda-phala', others: [], sa: 'स्व-मन्दफलम् (kp के हार्मोनिक)', en: 'the graha\'s own eccentric circle beyond the text\'s first manda (2kp, 3kp… on its own mean): the ellipse\'s higher harmonics', pramana: 'पाठ SS 2.39 (the manda; its harmonics beyond the first) · भारतीय-रूप·पुनर्मापित' },
+  { id: 'manda-shighra-samyoga', others: ['E'], sa: 'मन्द-शीघ्र-संयोगफलम् (kp, E)', en: 'the Earth\'s circle (śīghra) crossed with the graha\'s own eccentric circle: what Nīlakaṇṭha\'s construction (TS 2.68b–74) leaves as cross terms', pramana: 'भारतीय-सदृश (Tantrasaṅgraha 2.68b–74) · the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-guru-akarsana', others: ['J'], sa: 'स्व-मन्दे गुर्वाकर्षणम्', en: 'Jupiter\'s pull felt on the graha\'s own eccentric circle', pramana: 'the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-shani-akarsana', others: ['Sa'], sa: 'स्व-मन्दे शन्याकर्षणम्', en: 'Saturn\'s pull felt on the graha\'s own eccentric circle', pramana: 'the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-shukra-akarsana', others: ['V'], sa: 'स्व-मन्दे शुक्राकर्षणम्', en: 'Venus\'s pull felt on the graha\'s own eccentric circle', pramana: 'the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-bhauma-akarsana', others: ['Ma'], sa: 'स्व-मन्दे भौमाकर्षणम्', en: 'Mars\'s pull felt on the graha\'s own eccentric circle', pramana: 'the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-budha-akarsana', others: ['Me'], sa: 'स्व-मन्दे बुधाकर्षणम्', en: 'Mercury\'s pull felt on the graha\'s own eccentric circle', pramana: 'the owner\'s own physics · पुनर्मापित' },
+  { id: 'sva-manda-bahu-akarsana', others: null, sa: 'स्व-मन्दे बहुग्रहाकर्षणम्', en: 'two or more grahas\' pulls felt on the graha\'s own eccentric circle (kp with the Earth and another graha, or two grahas)', pramana: 'the owner\'s own physics · पुनर्मापित' },
+]);
+/** families on the Sun's own anomaly g′ (the Earth's eccentric circle) seen on a graha — the text's śīghra is drawn on the MEAN Sun
+ *  (SS 2.43–45), so the Earth's own ellipse (2g′ 72″ on the Sun itself; up to the full 2M on a planet) is never in the text's place;
+ *  Nīlakaṇṭha's true-Sun śīghrocca (TS 2.68b–74) carries the first order, these terms the rest. Reading proposed 2026-11-02. */
+const GP_FAMILIES = Object.freeze({
+  sun: { id: 'surya-manda-harmonika', sa: 'सूर्य-मन्दफल-हार्मोनिकम् (2g′, 3g′)', en: 'the Sun\'s own eccentric circle beyond the text\'s first manda (the ellipse\'s 2M, 3M) — the 72″ the text\'s arc-of-r·|sin κ| cannot hold', pramana: 'पाठ SS 2.39 (the manda; its harmonics beyond the first) · भारतीय-रूप·पुनर्मापित' },
+  pure: { id: 'bhu-manda-phala', sa: 'भू-मन्दफलम् (g′ on the graha)', en: 'the Earth\'s own eccentric circle seen on the graha: the śīghra drawn from the true Sun instead of the mean (Nīlakaṇṭha), to all orders', pramana: 'भारतीय-सदृश (Tantrasaṅgraha 2.68b–74) · पाठ SS 2.43–45 · पुनर्मापित' },
+  mixed: { id: 'bhu-manda-samyoga', sa: 'भू-मन्द-संयोगफलम् (g′ with the graha\'s circles)', en: 'the Earth\'s eccentric circle mixing with the graha\'s own mean, kendra or the other grahas\' pulls', pramana: 'the owner\'s own physics · पुनर्मापित' },
+});
+function gpFamily(kk, body) {
+  if (body === 'moon' || !kk[IX.gp]) return null;
+  const others = kk.map((v, i) => (v ? Object.keys(IX)[i] : null)).filter((a) => a && a !== 'gp');
+  if (others.some((a) => a === 'Ar' || a === 'Va')) return null;
+  if (body === 'sun') return others.length === 0 ? GP_FAMILIES.sun : null;
+  return others.length === 0 ? GP_FAMILIES.pure : GP_FAMILIES.mixed;
+}
+/** a star-planet's own circle pulled by one other graha (the set {own, X}), or by several — the counterpart of the Sun's families above */
+const GRAHA_NAME = Object.freeze({ Me: 'बुध', V: 'शुक्र', Ma: 'भौम', J: 'गुरु', Sa: 'शनि' });
+const SVA_NAME = Object.freeze({ mars: 'भौम', mercury: 'बुध', jupiter: 'गुरु', venus: 'शुक्र', saturn: 'शनि' });
+function grahaOnOwnFamily(kk, body) {
+  const own = OWN[body]; if (!own) return null;
+  const others = kk.map((v, i) => (v ? Object.keys(IX)[i] : null)).filter((a) => a && a !== own);
+  if (others.length === 0) return { id: 'sva-madhyama-phala', sa: 'स्व-मध्यम-फलम्', en: 'the graha\'s own mean alone (a term on its own period: its circle\'s own breathing)', pramana: 'पाठ SS 12.75–77 · पुनर्मापित' };
+  if (others.some((a) => !GRAHA_NAME[a])) return null;                                  // E, D, g, g′, F, kp, Ar, Va: other families
+  if (others.length === 1) { const x = others[0]; return { id: `${body}-${x.toLowerCase()}-akarsana`, sa: `${SVA_NAME[body]}-कक्षायां ${GRAHA_NAME[x]}-आकर्षणम्`, en: `${GRAHA_NAME[x]}\'s pull on ${SVA_NAME[body]}\'s own circle (${own} with ${x})`, pramana: 'पाठ SS 12.75–77 (the centre\'s circle) · the owner\'s own physics · पुनर्मापित' }; }
+  return { id: `${body}-bahu-graha-akarsana`, sa: `${SVA_NAME[body]}-कक्षायां बहुग्रहाकर्षणम्`, en: `two or more grahas\' pulls on ${SVA_NAME[body]}\'s own circle`, pramana: 'the owner\'s own physics · पुनर्मापित' };
+}
+function kpFamily(kk, body) {
+  const own = OWN[body]; if (!own || !kk[IX.kp]) return null;
+  const others = kk.map((v, i) => (v ? Object.keys(IX)[i] : null)).filter((a) => a && a !== 'kp' && a !== own);
+  if (others.some((a) => a === 'Ar' || a === 'Va')) return null;                       // bāhya-graha claims those
+  if (others.length === 0) return KP_FAMILIES[0];
+  if (others.length === 1) return KP_FAMILIES.find((f) => f.others && f.others[0] === others[0]) || KP_FAMILIES[KP_FAMILIES.length - 1];
+  return KP_FAMILIES[KP_FAMILIES.length - 1];
+}
 const MOON_NAMED = Object.freeze([
   { id: 'pakshika', pattern: { D: 2 }, sa: 'पाक्षिक-संस्कारः (2D)', en: 'the fortnightly term: the Sun pulling the Moon\'s circle twice a month (Candraśekhara Sāmanta, Siddhānta-darpaṇa 1899, found it on his own)', pramana: 'भारतीय-सदृश (Siddhānta-darpaṇa) · पुनर्मापित' },
   { id: 'varshika', pattern: { gp: 1 }, harmonics: true, sa: 'वार्षिक-संस्कारः (g′)', en: 'the yearly term: the Sun\'s own anomaly on the Moon (Candraśekhara Sāmanta)', pramana: 'भारतीय-सदृश (Siddhānta-darpaṇa) · पुनर्मापित' },
@@ -131,6 +179,9 @@ function familyOf(k, body) {
     for (const f of MOON_NAMED) { if (f.pattern ? matchPattern(kk, f) : used.every((i) => f.only.includes(Object.keys(IX)[i]))) return f; }
     return SUPPORT.find((f) => f.moon && f.anyOf && f.anyOf.some((a) => kk[IX[a]] !== 0)) || null;
   }
+  { const f = kpFamily(kk, body) || gpFamily(kk, body); if (f) return f; }
+  if (OWN[body]) { const used = kk.map((v, i) => (v ? Object.keys(IX)[i] : null)).filter(Boolean); if (used.length && used.every((a) => a === 'D' || a === 'g')) return { id: 'bhu-candra-kendra', sa: 'भू-चन्द्र-साधारण-केन्द्र-चलनम् (on the graha, via the Sun\'s distance)', en: 'the Earth swinging about its common point with the Moon, seen on the graha through the Sun\'s distance (D, D ± g)', pramana: 'पाठ SS 12.75–77 · the owner\'s own physics · पुनर्मापित' }; }
+  { const f = grahaOnOwnFamily(kk, body); if (f) { for (const g of FAMILIES.concat(SUPPORT)) { if (g.set && !g.moon && !g.anyOf && kk.map((v, i) => (v ? Object.keys(IX)[i] : null)).filter(Boolean).every((a) => g.set.includes(a))) return g; } return f; } }
   for (const f of FAMILIES) { if (f.bodies && body && !f.bodies.includes(body)) continue; if (f.anyOf) { if (f.anyOf.some((a) => kk[IX[a]] !== 0)) return f; continue; } if (matchPattern(kk, f)) return f; }
   for (const f of SUPPORT) { if (f.moon || f.zero) continue; if (f.anyOf) { if (f.anyOf.some((a) => kk[IX[a]] !== 0)) return f; continue; } if (used.every((i) => f.set.includes(Object.keys(IX)[i]))) return f; }
   return null;
@@ -140,4 +191,4 @@ function explain(terms, body) {
   return (terms || []).map((t) => { const f = familyOf(t.k, body); return { k: t.k, amplitudeArcsec: { s: t.s * 3600, c: t.c * 3600 }, family: f ? f.id : 'अव्याख्यात', sa: f ? f.sa : 'मापितं, अद्यापि अपठितम्', en: f ? f.en : 'measured; not yet read as a family', pramana: f ? f.pramana : 'भारतीय-रूप·पुनर्मापित' }; });
 }
 
-module.exports = Object.freeze({ PATHA, FAMILIES, SUPPORT, MOON_NAMED, IX, familyOf, explain });
+module.exports = Object.freeze({ PATHA, FAMILIES, SUPPORT, MOON_NAMED, KP_FAMILIES, GP_FAMILIES, IX, familyOf, explain });
