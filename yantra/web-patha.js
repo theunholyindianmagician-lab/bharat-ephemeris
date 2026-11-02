@@ -1,0 +1,30 @@
+// web-patha.js — पाठ beside the served value, on every door (APEX §3.10). A SEPARATE entry so that web.js and the Spanda door stay light
+// (the text tier with its records doubles a bundle: 3.5 → 6.6 MB); a page that wants the text beside the sky requires this instead of web.js.
+// The text as written: means from the Kali start (SS 1.29–34), the four steps on the 24 jyās (2.17–45), the ayanāṃśa of 3.9–12, the day
+// from midnight at the D13 meridian — no bīja, no measured term (patha/ss-tier.js, samskara null). Served lazily: W.patha.* asks for it
+// outright; every door's answer also carries a non-enumerable `.patha` getter (JSON and Object.keys never see it; reading it computes once).
+'use strict';
+const W = require('./web.js');
+const ST = () => require('./patha/ss-tier.js');
+const PLAIN = Object.freeze({ samskara: null });
+const PATHA_LABEL = Object.freeze({ tier: 'patha', pramana: 'पाठ', rule: 'the Sūrya-Siddhānta as written: means from the Kali start (1.29–34), the four steps on the 24 jyās (2.17–45), the ayanāṃśa of 3.9–12 (the libration), the civil day from midnight at the D13 meridian; no bīja, no measured term' });
+const PATHA_BODY = Object.freeze({ sun: 'surya', moon: 'candra', mars: 'mangala', mercury: 'budha', jupiter: 'guru', venus: 'shukra', saturn: 'shani', rahu: 'rahu', ketu: 'ketu' });
+const patha = Object.freeze({
+  label: PATHA_LABEL,
+  grahas: (jd) => { const g = ST().grahas(jd, PLAIN), o = { ...PATHA_LABEL, jd }; for (const [k, sk] of Object.entries(PATHA_BODY)) { const m = g.mean && g.mean[sk]; o[k] = { lon: g[sk], lat: g.latitudeDeg && g.latitudeDeg[sk] !== undefined ? g.latitudeDeg[sk] : 0, meanLon: m === undefined ? undefined : typeof m === 'number' ? m : m.mean }; } return o; },
+  ayanamsha: (jd) => ST().ayanamshaDeg(jd, PLAIN),
+  lagna: (jd, lat, lonEast) => { const S = ST(), site = { latitude: lat, longitude: lonEast }, L = S.lagna(jd, site, PLAIN), M = S.meridian(jd, site, PLAIN); return { ...PATHA_LABEL, lagna: L.longitude, madhyaLagna: M.madhyaLagna.longitude, ramc: M.ramcDeg, ayanamsha: S.ayanamshaDeg(jd, PLAIN), method: `${L.method}; ${M.method}` }; },
+  day: (jd, lat, lonEast) => ({ ...PATHA_LABEL, ...ST().dayOf(jd, { latitude: lat, longitude: lonEast }, PLAIN) }),
+  limbs: (jd) => ({ ...PATHA_LABEL, ...ST().limbsAt(jd, PLAIN) }),
+});
+/** hang a lazy, non-enumerable `.patha` on a door's answer */
+function beside(obj, get) { const o = Object.isFrozen(obj) || Object.isSealed(obj) ? { ...obj } : obj; Object.defineProperty(o, 'patha', { enumerable: false, configurable: true, get() { const v = get(); Object.defineProperty(o, 'patha', { value: v, enumerable: false, configurable: false }); return v; } }); return o; }
+
+/** the same door as web.js, every answer of grahas, panchanga, civilDay, lagna carrying its `.patha` sibling, plus `patha.*` outright */
+module.exports = Object.freeze({
+  ...W, patha,
+  grahas: (jd) => beside(W.grahas(jd), () => patha.grahas(jd)),
+  civilDay: (jd, lat, lonEast, opts) => beside(W.civilDay(jd, lat, lonEast, opts), () => patha.day(jd, lat, lonEast)),
+  panchanga: (jd, lat, lonEast, opts) => beside(W.panchanga(jd, lat, lonEast, opts), () => ({ ...patha.day(jd, lat, lonEast), limbs: patha.limbs(jd) })),
+  lagna: (jd, lat, lonEast) => beside(W.lagna(jd, lat, lonEast), () => patha.lagna(jd, lat, lonEast)),
+});

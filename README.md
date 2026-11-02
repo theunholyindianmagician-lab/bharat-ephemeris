@@ -34,6 +34,7 @@ The served doors, one row each.
 | Door | Input | Output | Frame |
 |---|---|---|---|
 | `yantra/web.js` | JD (UT) + site (latitude, east longitude) | grahas, panchanga, lagna, ayanāṃśa | udaya-bīja; SS 8 Citrā mean-place zero |
+| `yantra/web-patha.js` | the same calls as web.js | web.js's answers with a lazy `.patha` sibling (the text as written) + `patha.*` | served beside पाठ (SS 3.9–12 ayanāṃśa, 24 jyās) — a separate entry so web.js stays 3.5 MB |
 | `spanda/zi-compat.js` | ms, or turn-spandas T | ZI and AM surfaces (~45 names) | `patha` (default) or `udaya-bija` |
 | `yantra/omni-cosmic-orchestrator.js` | ahargaṇa + iṣṭakāla (ghaṭī) + palabhā | full report: nine grahas, lagna, bhāvas, vargas, daśās, eclipses | `bija` (default) or `patha` |
 | `yantra/patha/ss-tier.js` | JD (UT) | the text tier; paramparā tiers `parameshvara` (default), `kerala`, plain (`null`) | SS 3.9–3.10 ayanāṃśa; measured default on Citrā |

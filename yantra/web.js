@@ -122,7 +122,7 @@ module.exports = Object.freeze({ SUNRISE_RULES, facesOfTurnSpandas, facesOfDays,
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces,
-  ayanamsha: (jd) => ayanamshaAtDays(daysOfJd(jd)),
+  ayanamsha: (jd) => ayanamshaAtDays(daysOfJd(jd)),   // the pāṭha sibling of this number is ayanamshaText(jd); every door's pāṭha sibling: web-patha.js
   /** the text's own ayanāṃśa (SS 3.9–12: the libration, ±27°, 600 a yuga) at a day number — the pāṭha frame, never mixed with the served one (D12) */
   ayanamshaText: (jd) => UB.textAyanamsha(daysOfJd(jd)),
   /** sunrise, sunset of the civil day holding jd at a site, as day numbers (JD, UT) — the calendar's rule on the bīja Sun */
