@@ -318,6 +318,23 @@ runTest('Pure Integer Spanda, Substrate Ring ℤ/9ℤ, Aditi/Diti 648 & Cosmic E
   assert(planets.Sun.eggOrbit === undefined && result.brahmandaEggGeometry === undefined && result.nbodyResonances === undefined, 'nothing speculative is served');
 });
 
+// ── Test 8: the text tier's istakāla comes from the instant and the place, never a fixed number ──
+runTest('Text-tier istakāla from the text\'s sunrise (SS 2.60–2.63), not a constant', () => {
+  const { turnSpandasOfDays } = require('../yantra/spanda-lattice.js');
+  const at = (frac, extra = {}) => evaluateOmniCosmicSystem({ tier: 'patha', ahargana: 1872891, subDaySpanda: turnSpandasOfDays(Q(BigInt(Math.round(frac * 1e9)), 1000000000n)).round(), ...extra }).meta;
+  const morning = at(0.35), noon = at(0.6), evening = at(0.85);   // 08:24, 14:24, 20:24 local mean time, all after the text's sunrise
+  // six hours of the civil day are fifteen ghaṭīs of istakāla (to the turn/civil difference), and the lagna moves with it
+  assert(Math.abs((noon.ishtakalaGhati - morning.ishtakalaGhati) - 15) < 0.1, `istakāla advances 15 ghaṭī in a quarter day (got ${noon.ishtakalaGhati - morning.ishtakalaGhati})`);
+  assert(new Set([morning.lagnaDeg, noon.lagnaDeg, evening.lagnaDeg].map((x) => x.toFixed(2))).size === 3, 'the lagna moves through the day');
+  assert(/sunrise/.test(morning.istakalaSource), 'the source of the istakāla is named');
+  // a caller's istakāla is still honoured and labelled so
+  const given = at(0.5, { istakalaGhati: 10 });
+  assert.strictEqual(given.ishtakalaGhati, 10); assert.strictEqual(given.istakalaSource, 'given by the caller');
+  // the bīja tier at the same instant (the day's sunrise by udaya-bīja) differs from the text tier by less than a ghaṭī
+  const b = evaluateOmniCosmicSystem({ ahargana: 1872891, subDaySpanda: turnSpandasOfDays(Q(3n, 5n)).round() }).meta;
+  assert(Math.abs(b.ishtakalaGhati - noon.ishtakalaGhati) < 1, `bīja and text istakāla within one ghaṭī (got ${b.ishtakalaGhati} vs ${noon.ishtakalaGhati})`);
+});
+
 console.log('\n================================================================');
 console.log(`  ALL ${passedTests}/${totalTests} OMNI-ENGINE TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');

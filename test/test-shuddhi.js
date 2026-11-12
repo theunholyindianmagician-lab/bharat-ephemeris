@@ -132,12 +132,14 @@ run('12. Rāhu/Ketu kakṣyā = 80,572,864 (SS 12.88), karṇa ratio 1', () => {
   assert.strictEqual(r.kakshaYojanas, 80572864); assert.strictEqual(r.karnaRatio, 1);
 });
 
-run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — text: SS 3.9–3.12 and the given iṣṭakāla; bīja: udaya-bīja, iṣṭakāla from the solved sunrise', () => {
+run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — text: SS 3.9–3.12 and the iṣṭakāla from the text sunrise (or the given one); bīja: udaya-bīja, iṣṭakāla from the solved sunrise', () => {
   const txt = omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha' });                 // the text's own numbers
   assert(Math.abs(txt.meta.ayanamshaDeg - A.computeAyanamshaSuryaSiddhantaTrepidation(txt.meta.yearCE)) < 1e-6);
   const tb = omni.evaluateOmniCosmicSystem({ tier: 'patha' });                                       // its re-measured, bound numbers: the frame's ayanāṃśa
   assert(Math.abs(tb.meta.ayanamshaDeg - require('../yantra/udaya-bija').ayanamsha(1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber())) < 1e-9);
-  assert.strictEqual(txt.specialLagnas.ishtakala.ghatis, 27.5);
+  // the text tier's iṣṭakāla is the instant less the text's sunrise at the place (SS 2.60–2.63), never a fixed 27.5; a given one is honoured
+  assert(Math.abs(txt.specialLagnas.ishtakala.ghatis - txt.meta.ishtakalaGhati) < 1e-4 && /sunrise/.test(txt.meta.istakalaSource));
+  assert.strictEqual(omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha', istakalaGhati: 27.5 }).specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
   const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, require('../yantra/meridian.js').MERIDIAN_DEG);

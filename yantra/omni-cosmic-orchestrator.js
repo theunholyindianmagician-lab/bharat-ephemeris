@@ -175,7 +175,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA;
   const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : 23.1765),
     lon: params.longitudeDeg !== undefined ? params.longitudeDeg : require('./meridian.js').MERIDIAN_DEG };
-  let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null;
+  let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null, istakalaSource;
   if (tier === 'bija') {
     const t = aharganaQ.toNumber(), f = UB.frame(t), L = UB.lagna(t, site.lat, site.lon);
     const sunAt = (x) => ({ lam: BM.bijaGrahas(x).grahas.sun.lam, beta: 0 });
@@ -183,7 +183,10 @@ function evaluateOmniCosmicSystem(params = {}) {
     let dayStart = Math.floor(t + desh) - desh;                                // the place's mean midnight that starts its civil day
     let rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text');
     if (rs.rise !== null && t < rs.rise) { dayStart -= 1; rs = UB.sunRiseSet(dayStart, site.lat, site.lon, sunAt, params.sunriseConvention || 'text'); }
-    istakalaGhati = rs.rise !== null ? (t - rs.rise) * 60 : 27.5;
+    // no sunrise at this latitude and season (polar day or night): the istakāla is counted from the place's mean sixth hour
+    // (15 ghaṭī after its mean midnight) and labelled so — never a fixed number
+    istakalaGhati = rs.rise !== null ? (t - rs.rise) * 60 : (t - dayStart - 0.25) * 60;
+    istakalaSource = rs.rise !== null ? 'the day\'s sunrise (udaya-bīja)' : 'no sunrise: from the mean 15th ghaṭī after the place\'s midnight';
     if (rs.rise !== null) sunriseSunDeg = sunAt(rs.rise).lam;
     ayanamshaUsed = f.ayan;
     lagnaAndMC = { lagnaDeg: Number(L.lagna.toFixed(6)), madhyaLagnaDeg: Number(L.madhyaLagna.toFixed(6)), mcDeg: Number(L.madhyaLagna.toFixed(6)),
@@ -192,11 +195,23 @@ function evaluateOmniCosmicSystem(params = {}) {
       ayanamshaDeg: f.ayan, epsilonDeg: f.eps, ramcDeg: L.ramc, site,
       model: "udaya-bīja: the text's ε 24°, ayanāṃśa (SS 3.9–3.12) and star-rotation (SS 1.34) with measured bīja; the sphere's relations in R-sine form (Mādhava)" };
   } else {
-    istakalaGhati = params.istakalaGhati !== undefined ? params.istakalaGhati : 27.5;
     // the text's ayanāṃśa formula (SS 3.9–3.12): on its own numbers ('shuddha'), or re-measured like the places (udaya-bīja's,
     // the same formula with its measured bīja) — one frame with the bound places
     ayanamshaUsed = params.patha === 'shuddha' ? ayanamshaSS : UB.ayanamsha(aharganaQ.toNumber());
-    lagnaAndMC = computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaUsed);
+    if (params.istakalaGhati !== undefined) { istakalaGhati = params.istakalaGhati; istakalaSource = 'given by the caller'; }
+    else {
+      // the istakāla from the instant and the place, by the text alone: the place's mean midnight (deśāntara from the meridian),
+      // its sunrise = local midday less the half-day of SS 2.60–2.63 (cara from the text's krānti and the palabhā)
+      const t = aharganaQ.toNumber(), local = t + require('./meridian.js').deshantaraDays(site.lon);
+      const sunTrop = ((planets.Sun.trueLongitudeDeg + ayanamshaUsed) % 360 + 360) % 360;
+      const halfDayAsus = require('./patha/ss-udaya.js').halfDay(sunTrop, palabhaAngula);
+      const hasRise = Number.isFinite(halfDayAsus) && halfDayAsus > 0 && halfDayAsus < 10800;
+      const riseFrac = hasRise ? (10800 - halfDayAsus) / 21600 : 0.25;
+      let since = local - Math.floor(local) - riseFrac; if (since < 0) since += 1;
+      istakalaGhati = since * 60;
+      istakalaSource = hasRise ? 'the text\'s sunrise at the place (SS 2.60–2.63, deśāntara from the meridian)' : 'no sunrise: from the mean 15th ghaṭī after the place\'s midnight';
+    }
+    lagnaAndMC = { ...computeSiddhanticLagnaAndMC(planets.Sun.trueLongitudeDeg, istakalaGhati, palabhaAngula, ayanamshaUsed), ishtakalaGhati: Number(istakalaGhati.toFixed(6)) };
   }
   const lagnaSign = Math.floor(lagnaAndMC.lagnaDeg / 30);
 
@@ -357,6 +372,7 @@ function evaluateOmniCosmicSystem(params = {}) {
       site,
       lagnaDeg: lagnaAndMC.lagnaDeg,
       ishtakalaGhati: istakalaGhati,
+      istakalaSource,
     },
     planets,
     grahaYuddha,
