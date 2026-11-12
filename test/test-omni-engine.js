@@ -330,6 +330,9 @@ runTest('Text-tier istakāla from the text\'s sunrise (SS 2.60–2.63), not a co
   // a caller's istakāla is still honoured and labelled so
   const given = at(0.5, { istakalaGhati: 10 });
   assert.strictEqual(given.ishtakalaGhati, 10); assert.strictEqual(given.istakalaSource, 'given by the caller');
+  // the palabhā follows the place's latitude when only the latitude is given (Dehradun 30.3165° N: 12·tan φ = 7.02 aṅgula)
+  const dun = at(0.6, { latitudeDeg: 30.3165, longitudeDeg: 78.0322 });
+  assert(Math.abs(dun.palabhaAngula - 12 * Math.tan(30.3165 * Math.PI / 180)) < 1e-9 && Math.abs(noon.palabhaAngula - (5 + 8 / 60)) < 1e-9, 'palabhā from the latitude, Ujjayinī\'s by default');
   // the bīja tier at the same instant (the day's sunrise by udaya-bīja) differs from the text tier by less than a ghaṭī
   const b = evaluateOmniCosmicSystem({ ahargana: 1872891, subDaySpanda: turnSpandasOfDays(Q(3n, 5n)).round() }).meta;
   assert(Math.abs(b.ishtakalaGhati - noon.ishtakalaGhati) < 1, `bīja and text istakāla within one ghaṭī (got ${b.ishtakalaGhati} vs ${noon.ishtakalaGhati})`);
