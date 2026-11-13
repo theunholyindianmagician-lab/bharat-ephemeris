@@ -44,5 +44,14 @@ run('4. sunrise and sunset by both conventions (bīja Sun, 400 events, never fit
 run('5. outside the measured window the bīja holds: finite, and ε stays within 24° ± 1°', () => {
   for (const t of [0, 500000, 3000000]) { const f = UB.frame(t); assert(Number.isFinite(f.eps) && Math.abs(f.eps - 24) < 1 && Number.isFinite(f.ayan) && Number.isFinite(f.rot)); }
 });
+run('6. the ayanāṃśa stands on the text\'s libration (D23): within ±27° (+ the nodding) at every epoch, turning with the text after 2299 CE, and unchanged inside the measured window', () => {
+  const D = 1577917828, tOfKali = (K) => K * D / 4320000;
+  let worst = 0; for (let K = -2000; K <= 12000; K += 7.3) worst = Math.max(worst, Math.abs(UB.ayanamsha(tOfKali(K))));
+  assert(worst < 27.05, `|ayanāṃśa| stays within the libration (worst ${worst.toFixed(4)}°)`);
+  // inside the rising segment the phase form equals the segment carried straight plus the bīja (the measured window untouched)
+  for (const K of [3700, 4950, 5050, 5150, 5250]) { const t = tOfKali(K); assert(Math.abs(UB.librationAyanamsha(t, 1.2, 0.003) - ((K - 3600) * 27 / 1800 + 1.2 + 0.003)) < 1e-9, `rising segment, Kali ${K}`); }
+  // after the libration's crest the frame comes down with the text: 3000 CE (Kali 6101) within 1° of D23
+  const t3000 = tOfKali(6100.67); assert(Math.abs(UB.ayanamsha(t3000) - UB.textAyanamsha(t3000)) < 1, `3000 CE: frame ${UB.ayanamsha(t3000).toFixed(3)}° vs D23 ${UB.textAyanamsha(t3000).toFixed(3)}°`);
+});
 console.log(`\n  lagna ${rms(eL).toFixed(3)}′ rms · madhya ${rms(eM).toFixed(3)}′ · sunrise text ${rms(eR.text).toFixed(2)} s, refracted ${rms(eR.refracted).toFixed(2)} s`);
-console.log(`  ${passed}/5 udaya gates pass.\n`);
+console.log(`  ${passed}/6 udaya gates pass.\n`);

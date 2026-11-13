@@ -13,6 +13,8 @@
  * On it: lagna and madhya-lagna (the sphere's exact relations in R-sine form), and sunrise/sunset of any Sun the caller gives
  * (two conventions: the text's — the Sun's centre on the true horizon; and the upper limb with 34′ refraction).
  * Outside the measured window the measured rates carry on to ±5 centuries; the curvature and the nodding's drift are held.
+ * The ayanāṃśa stands on the text's whole libration (D23): its measured bīja is a shift of the libration's phase, so beyond the
+ * rising segment (2299 CE) it turns with the text and stays within ±27° (+ the nodding) at every epoch.
  * Every sine and arc by Mādhava (carried inside this file, identical to madhava-ganita.js). Time: civil ahargaṇa (days since
  * Laṅkā midnight at the Kali start). Self-contained: this file and udaya-bija.json travel together to every engine.
  */
@@ -53,6 +55,15 @@ function textAyanamsha(t) {
  *  the one the measurement sits on) carried straight on — a frame measured in 1850–2150 cannot follow a turning it never saw.
  *  Identical to textAyanamsha inside 499–2299 CE. */
 const segmentAyanamsha = (t) => ((t * 4320000 / D) - 3600) * 27 / 1800;
+/** The measured frame's ayanāṃśa on the text's whole libration (D23, owner 2026-11-10: the formula is permanent, from Kali 0).
+ *  The measured mean bīja (constant + cubic, degrees) is read as a shift of the libration's PHASE: on the rising segment the
+ *  text moves 54″ a year, so a bīja of b degrees is b ÷ (27°/1800 y) years of the same triangle. Inside 499–2299 CE this is
+ *  identical to segmentAyanamsha + b (the measured window 1850–2150 is untouched, to the last digit); beyond the segment the
+ *  frame turns with the text instead of running on in a straight line, so it never leaves ±27° (it reached 38° in 3000 CE
+ *  before). The periodic nodding is added as it is: it is a nodding, not a part of the libration. */
+const RATE_DEG_PER_YEAR = 27 / 1800;
+const librationAyanamsha = (t, meanBija, nodBija) => textAyanamsha(t + (meanBija / RATE_DEG_PER_YEAR) * D / 4320000) + nodBija;
+const splitBija = (b, c) => { let mean = 0, nod = 0; for (let i = 0; i < c.length; i++) { if (i < 4) mean += b[i] * c[i]; else nod += b[i] * c[i]; } return { mean, nod }; };
 /** The nodding's arguments: the text's means of the Moon's node, the Sun and the Moon, with their measured bīja (degrees). */
 function nodArgs(t) {
   const A = rec().argMeans, T = (t - A.madhya) / 36525, Tl = Math.max(-5, Math.min(5, T)), Ts = Math.max(-1.6, Math.min(1.6, T));
@@ -74,7 +85,7 @@ const dot = (x, c) => c.reduce((s, v, i) => s + v * x[i], 0);
 const RD = (t) => require('./meridian.js').recordDays(t);   // the engine's civil day → this record's own day (owner rule A, 2026-11-02; D13 aside)
 const epsilon = (t) => { t = RD(t); return 24 + dot(rec().bija.eps, design(t)); };
 /** ayanāṃśa (degrees) at civil ahargaṇa t. */
-const ayanamshaIAE = (t) => { t = RD(t); return segmentAyanamsha(t) + dot(rec().bija.ayanamsha, design(t)); };   // the measured frame's ayanāṃśa (zero: IAE 1956), kept for the record
+const ayanamshaIAE = (t) => { t = RD(t); const b = splitBija(rec().bija.ayanamsha, design(t)); return librationAyanamsha(t, b.mean, b.nod); };   // the measured frame's ayanāṃśa (zero: IAE 1956), kept for the record
 const ayanamsha = (t) => ayanamshaIAE(t) - require('./ss8-dhruva.js').dhruvaDeg(t);         // served: the zero is SS 8's Citrā (D21)
 /** the Greenwich meridian's sāyana place (degrees; its right ascension) at civil ahargaṇa t. */
 const rotation = (t) => { t = RD(t); return mod(textRotation(t) + dot(rec().bija.rotation, design(t)), 360); };
@@ -82,10 +93,10 @@ const rotation = (t) => { t = RD(t); return mod(textRotation(t) + dot(rec().bija
 function meanFrame(t) {
   t = RD(t);
   const c = design(t).map((v, i) => (i < 4 ? v : 0)), r = rec();
-  return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) };
+  return { eps: 24 + dot(r.bija.eps, c), ayan: librationAyanamsha(t, dot(r.bija.ayanamsha, c), 0), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) };
 }
 /** all three at once (one design row). */
-function frame(t) { const t0 = t; t = RD(t); const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: segmentAyanamsha(t) + dot(r.bija.ayanamsha, c) - require('./ss8-dhruva.js').dhruvaDeg(t0), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
+function frame(t) { const t0 = t; t = RD(t); const c = design(t), r = rec(); return { eps: 24 + dot(r.bija.eps, c), ayan: (() => { const b = splitBija(r.bija.ayanamsha, c); return librationAyanamsha(t, b.mean, b.nod); })() - require('./ss8-dhruva.js').dhruvaDeg(t0), rot: mod(textRotation(t) + dot(r.bija.rotation, c), 360) }; }
 
 /** Lagna and madhya-lagna (nirayaṇa, degrees) at civil ahargaṇa t for latitude φ and longitude east λ (degrees). */
 function lagna(t, lat, lonEast) {
@@ -128,4 +139,4 @@ function sunRiseSet(dayStart, lat, lonEast, sunAt, convention = 'text') {
   return { rise: solve(+1), set: solve(-1), convention };
 }
 
-module.exports = Object.freeze({ epsilon, ayanamsha, ayanamshaIAE, rotation, frame, meanFrame, lagna, equatorial, sunRiseSet, textAyanamsha, segmentAyanamsha, textRotation, nodArgs, design, SIDEREAL_RATE, HORIZON, record: rec });
+module.exports = Object.freeze({ epsilon, ayanamsha, ayanamshaIAE, librationAyanamsha, rotation, frame, meanFrame, lagna, equatorial, sunRiseSet, textAyanamsha, segmentAyanamsha, textRotation, nodArgs, design, SIDEREAL_RATE, HORIZON, record: rec });
