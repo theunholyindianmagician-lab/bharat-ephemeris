@@ -176,7 +176,7 @@ function evaluateOmniCosmicSystem(params = {}) {
   // and Ujjayinī's only when no place is given
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula
     : params.latitudeDeg !== undefined ? 12 * Math.tan(params.latitudeDeg * Math.PI / 180) : UJJAIN_PALABHA_ANGULA;
-  const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : 23.1765),
+  const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : require('./meridian.js').UJJAYINI_LAT_DEG),
     lon: params.longitudeDeg !== undefined ? params.longitudeDeg : require('./meridian.js').MERIDIAN_DEG };
   let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null, istakalaSource;
   if (tier === 'bija') {

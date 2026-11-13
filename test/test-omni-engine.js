@@ -330,6 +330,9 @@ runTest('Text-tier istakāla from the text\'s sunrise (SS 2.60–2.63), not a co
   // a caller's istakāla is still honoured and labelled so
   const given = at(0.5, { istakalaGhati: 10 });
   assert.strictEqual(given.ishtakalaGhati, 10); assert.strictEqual(given.istakalaSource, 'given by the caller');
+  // the default site is the Mahākāleśvara jyotirliṅga: 23.1830° N on the D13 meridian 75.7682° E
+  const M = require('../yantra/meridian.js'); assert.strictEqual(M.UJJAYINI_LAT_DEG, 23.1830); assert.strictEqual(M.MERIDIAN_DEG, 75.7682);
+  assert.strictEqual(evaluateOmniCosmicSystem({ ahargana: 1872891 }).meta.site.lat, 23.1830, 'default site latitude = Mahākāleśvara');
   // the palabhā follows the place's latitude when only the latitude is given (Dehradun 30.3165° N: 12·tan φ = 7.02 aṅgula)
   const dun = at(0.6, { latitudeDeg: 30.3165, longitudeDeg: 78.0322 });
   assert(Math.abs(dun.palabhaAngula - 12 * Math.tan(30.3165 * Math.PI / 180)) < 1e-9 && Math.abs(noon.palabhaAngula - (5 + 8 / 60)) < 1e-9, 'palabhā from the latitude, Ujjayinī\'s by default');

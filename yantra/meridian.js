@@ -13,7 +13,9 @@
  *     sealed (sha256) and must not be re-interpreted: a record carries its own chronology (owner, DES-2, 2026-11-01).
  * The two differ by (75.7885 − 75.7682)/360 day = 4.872 s. recordDays() below is the one door between them.
  */
-const MERIDIAN_DEG = 75.7682;           // D13: the served meridian (aside only)
+const MERIDIAN_DEG = 75.7682;
+const UJJAYINI_LAT_DEG = 23.1830;       // the default site's latitude: the Mahākāleśvara jyotirliṅga itself (OSM 23.18297° N, 75.76819° E), owner 2026-11-13;
+                                        // 23.1765 came with a city geocoder point (75.7885, a highway in Freeganj) and is withdrawn as a default           // D13: the served meridian (aside only)
 const RECORD_MERIDIAN_DEG = 75.7885;    // the meridian every sealed record was measured on (their "time" field)
 const KALI_JD0 = 588465.5;              // JD at 0h UT of Friday 18 Feb 3102 BCE (Julian); Laṅkā midnight = KALI_JD0 − MERIDIAN_DEG/360
 /** record day − engine day, as an exact rational of days: (75.7885 − 75.7682)/360 = +203/3,600,000 (the record's midnight is 4.872 s earlier) */
@@ -49,4 +51,4 @@ const engineDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec - (re
 /** a record's own day count → Julian day (UT): the record's chronology, jd = t_rec + KALI_JD0 − record/360 (gurutva-sāraṇī) */
 const jdOfRecordDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec + KALI_JD0 - recordMeridianDeg / 360;
 
-module.exports = Object.freeze({ MERIDIAN_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });
+module.exports = Object.freeze({ MERIDIAN_DEG, UJJAYINI_LAT_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });

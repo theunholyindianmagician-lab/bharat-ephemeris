@@ -142,7 +142,7 @@ run('13. the orchestrator: one ayanāṃśa per tier, carried by the lagna — t
   assert.strictEqual(omni.evaluateOmniCosmicSystem({ tier: 'patha', patha: 'shuddha', istakalaGhati: 27.5 }).specialLagnas.ishtakala.ghatis, 27.5);
   assert.strictEqual(txt.bhavas.lagnaAndMC.ayanamshaDeg, txt.meta.ayanamshaDeg);
   const rep = omni.evaluateOmniCosmicSystem({});
-  const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, 23.1765, require('../yantra/meridian.js').MERIDIAN_DEG);
+  const UB = require('../yantra/udaya-bija'), t = 1872865 + require('../yantra/spanda-lattice').daysOfTurnSpandas(omni.OMNI_DEFAULT.subDaySpanda).toNumber(), L = UB.lagna(t, require('../yantra/meridian.js').UJJAYINI_LAT_DEG, require('../yantra/meridian.js').MERIDIAN_DEG);   // the default site: Mahākāleśvara
   assert(Math.abs(rep.meta.ayanamshaDeg - UB.ayanamsha(t)) < 1e-9);
   assert.strictEqual(rep.bhavas.lagnaAndMC.ayanamshaDeg, rep.meta.ayanamshaDeg);
   assert(Math.abs(rep.bhavas.lagnaAndMC.lagnaDeg - L.lagna) < 1e-5);
