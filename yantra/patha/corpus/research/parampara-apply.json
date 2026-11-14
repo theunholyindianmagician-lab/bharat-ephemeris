@@ -41090,15 +41090,15 @@
       "against": "the own series' true Citrā-pakṣa ayanāṃśa"
      },
      "lagna": {
-      "rmsArcsec": 0.023809872443618825,
+      "rmsArcsec": 0.023809950101025382,
       "maxArcsec": 0.10771775550892926,
-      "meanArcsec": -0.00017389204920096511,
+      "meanArcsec": -0.0001476782767629148,
       "against": "the own series' lagna (siddhanta-tier.js: IAU 2006 GAST at UT1, the true obliquity, the true Citrā-pakṣa ayanāṃśa) on the holdout grid 1850-2150, at Ujjain, Delhi, Chennai, Kochi and Srinagar in turn"
      },
      "madhyaLagna": {
-      "rmsArcsec": 0.022801608861213164,
+      "rmsArcsec": 0.022806188123578475,
       "maxArcsec": 0.07751946668577148,
-      "meanArcsec": -0.0001572534319895549,
+      "meanArcsec": -0.00013331589314927305,
       "against": "the own series' madhya-lagna, the same instants and sites"
      }
     },
@@ -81947,15 +81947,15 @@
       "against": "the own series' true Citrā-pakṣa ayanāṃśa"
      },
      "lagna": {
-      "rmsArcsec": 0.02444576233239018,
-      "maxArcsec": 0.11711646129697328,
-      "meanArcsec": -0.000182148872343362,
+      "rmsArcsec": 0.02444589633258263,
+      "maxArcsec": 0.11711645802279236,
+      "meanArcsec": -0.00015593307724148708,
       "against": "the own series' lagna (siddhanta-tier.js: IAU 2006 GAST at UT1, the true obliquity, the true Citrā-pakṣa ayanāṃśa) on the holdout grid 1850-2150, at Ujjain, Delhi, Chennai, Kochi and Srinagar in turn"
      },
      "madhyaLagna": {
-      "rmsArcsec": 0.022898875864095104,
+      "rmsArcsec": 0.02290340014852259,
       "maxArcsec": 0.07790953050061944,
-      "meanArcsec": -0.0001645629672005669,
+      "meanArcsec": -0.00014062508229591378,
       "against": "the own series' madhya-lagna, the same instants and sites"
      }
     },
