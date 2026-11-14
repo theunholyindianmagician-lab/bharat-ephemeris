@@ -23,10 +23,10 @@ const ROOT = require('../_roots.js').YANTRA, BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require((process.env.SEED_ROOT ? process.env.SEED_ROOT.replace(/\/?$/, '/') : ROOT) + 'bija-samskara.js'), P = BM.patra().params;
 const G = require(ROOT + 'shastra-patha/ss-graha.js'), S = require(ROOT + 'shastra-patha/sphuta.js');
-const LANKA = 75.7885 / 360, E = 1871845, C = 1577917828n, PARA = 72000000n, N = require(ROOT + 'spanda-lattice.js').N_SPANDAS, DAYS = C * PARA;
+const LANKA = require(require('../_roots.js').YANTRA + 'meridian.js').RECORD_MERIDIAN_DEG / 360, E = 1871845, C = 1577917828n, PARA = 72000000n, N = require(ROOT + 'spanda-lattice.js').N_SPANDAS, DAYS = C * PARA;
 const mod = (a, m) => ((a % m) + m) % m, w = (x) => mod(x + 180, 360) - 180;
 const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani'], PL = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
-const civilOfUT = (jd) => jd - 588465.5 + LANKA;
+const civilOfUT = (jd) => jd - require(require('../_roots.js').YANTRA + 'meridian.js').KALI_JD0 + LANKA;   // the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 // the owner's sky: a fit grid in civil time, and the independent judge grid (TT → UT by his own ΔT)
 function skyRow(jdUT) { const r = ST.grahas(jdUT, { speed: false }), o = { t: civilOfUT(jdUT), lon: {}, lat: {} }; for (const x of r) { o.lon[x.key] = x.longitude; o.lat[x.key] = x.latitude; } return o; }
 const FIT = []; for (let jd = 2396758.5 + 2.71; jd < 2506332.5 - 2; jd += 8.7) FIT.push(skyRow(jd));

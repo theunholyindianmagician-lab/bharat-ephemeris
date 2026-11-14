@@ -24,7 +24,7 @@ function load() {
   catch (e) { const fs = require('node:fs'), path = require('node:path'), dir = DIR_ENV || path.join(__dirname, 'corpus', 'gurutva'); json = JSON.parse(fs.readFileSync(path.join(dir, 'sarani.json'), 'utf8')); bytes = fs.readFileSync(path.join(dir, 'sarani.bin')); }
   H = json; DV = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 }
-const LANKA = 75.7885 / 360;
+const LANKA = require('../meridian.js').RECORD_MERIDIAN_DEG / 360;   // the table's own day: Laṅkā midnight on the meridian it was sealed on (D13 rule A)
 const KEYS = Object.freeze(['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani']);
 /** Σ c_n·T_n(x) by the recurrence T_{n+1} = 2x·T_n − T_{n−1} (Clenshaw's backward form). */
 function series(off, m, x) {

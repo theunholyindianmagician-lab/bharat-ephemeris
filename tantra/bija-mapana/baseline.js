@@ -2,6 +2,7 @@
 // baseline.js — every candidate against the owner's N-body sky on the holdout grid (every `step`-th instant)
 const P = require('os').homedir() + '/Projects/';
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
+const MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // the fixture's t is the record's own day: Laṅkā midnight on the meridian it was measured on (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const step = Number(process.argv[2] || 25);
 const KEYS = ref.keys;                       // surya candra mangala budha guru shukra shani rahu
 const wrap = (x) => ((x % 360) + 540) % 360 - 180;
@@ -18,8 +19,8 @@ const cands = {
   'SSP पाठ': (t) => Object.fromEntries(KEYS.map((k) => [k, E.computeSpashtaGrahaSS(ssp[k], t).spashtaDeg])),
   'शास्त्र-पाठ पाठ': (t) => { const s = SP.Sphuta.sphutaAtDays(t), g = SP.SSGraha.truePlaces(t); return Object.fromEntries(KEYS.map((k) => [k, k === 'surya' ? s.sun : k === 'candra' ? s.moon : k === 'rahu' ? s.rahu : g[tp[k]].longitude])); },
   'अण्ड पाठ': (t) => { const a = SG.sadhayahSarvaSpashtaGraha(t); const mk = { surya: 'surya', candra: 'chandra', mangala: 'mangala', budha: 'budha', guru: 'guru', shukra: 'shukra', shani: 'shani', rahu: 'rahu' }; return Object.fromEntries(KEYS.map((k) => [k, Number(BigInt(a[mk[k]].spashtaSpanda) % BigInt(N)) / N * 360])); },
-  'अण्ड दृक्-पूर्ण': (t) => { const d = DE.calculateDrikPlaces(t + 588465.5 - 75.7885 / 360, { deepTimeBounded: true }); const mk = { surya: 'surya', candra: 'candra', mangala: 'mangala', budha: 'budha', guru: 'guru', shukra: 'shukra', shani: 'shani', rahu: 'rahu' }; return Object.fromEntries(KEYS.map((k) => [k, d[mk[k]].degrees])); },
-  'केरल मापित (BEO)': (t) => { const g = ST.grahas(t + 588465.5 - 75.7885 / 360, { samskara: 'kerala' }); return Object.fromEntries(KEYS.map((k) => [k, g[k]])); },
+  'अण्ड दृक्-पूर्ण': (t) => { const d = DE.calculateDrikPlaces(MER.jdOfRecordDays(t), { deepTimeBounded: true }); const mk = { surya: 'surya', candra: 'candra', mangala: 'mangala', budha: 'budha', guru: 'guru', shukra: 'shukra', shani: 'shani', rahu: 'rahu' }; return Object.fromEntries(KEYS.map((k) => [k, d[mk[k]].degrees])); },
+  'केरल मापित (BEO)': (t) => { const g = ST.grahas(MER.jdOfRecordDays(t), { samskara: 'kerala' }); return Object.fromEntries(KEYS.map((k) => [k, g[k]])); },
 };
 const out = {};
 for (const [name, f] of Object.entries(cands)) {

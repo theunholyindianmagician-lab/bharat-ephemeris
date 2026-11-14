@@ -19,7 +19,8 @@ const tune = J.tuneRates(mu, { years: 1000, rounds: 6, tol: 1e-9, moon, log: (r,
 const S = J.system(mu, { nScale: tune.nScale, moon }), seed = S.state();
 fs.writeFileSync(`${__dirname}/bija-seed-${mode}.json`, JSON.stringify({ epoch: 'Kali start, Laṅkā midnight (ahargaṇa 0)', step: '1 civil ghaṭī = 1/60 civil day = N·R/(60·S) spandas of the turn (N = 30⁸, D1/D1c)', unitsPerAU: '30^14', GMsun_AU3_day2: S.GM,
   masses: mu, nScale: tune.nScale, tuning: tune.history, bodies: S.BODIES, x: seed.x.map(String), d: seed.d.map(String) }, null, 1));
-const tNow = 2461340.5 + 6.5 / 24 - 588465.5 + 75.7885 / 360, steps = Math.round(tNow * 60), t0 = Date.now();
+const MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // the gurutva-sāraṇī's own day: Laṅkā midnight on the record meridian (RECORD_MERIDIAN_DEG, D13 rule A)
+const tNow = 2461340.5 + 6.5 / 24 - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360, steps = Math.round(tNow * 60), t0 = Date.now();
 for (let k = 0; k < steps; k++) S.step();
 const p = S.places(), m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180, E = p.earth.vec;
 const geo = (b) => { const v = p[b].vec.map((x, i) => x - E[i]); return m360(Math.atan2(v[1], v[0]) * 180 / Math.PI); };

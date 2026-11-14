@@ -28,7 +28,7 @@ run('2. its sine and arc are Mādhava\'s, bit for bit the same as madhava-ganita
   assert.strictEqual(a.ra, MG.capa(cb * MG.jya(L) * ce - sb * se, cb * MG.kojya(L)));
 });
 const eL = [], eM = [];
-const MER = require('../yantra/meridian.js');   // the fixture's instants and days are record days (measured on 75.7885); the doors take the engine's civil day (owner rule A)
+const MER = require('../yantra/meridian.js');   // the fixture's instants and days are record days (measured on meridian.js RECORD_MERIDIAN_DEG); the doors take the engine's civil day (owner rule A)
 for (const ins of fx.instants) for (const p of fx.places) { const te = MER.engineDays(ins.t), L = UB.lagna(te, p.lat, p.lon), dh = require('../yantra/ss8-dhruva.js').dhruvaDeg(te); L.lagna -= dh; L.madhyaLagna -= dh; eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60); eM.push(wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
 run('3. lagna and madhya-lagna (200 cases, never fitted): rms < 0.1′, none beyond 0.5′', () => {
   assert(rms(eL) < 0.1 && max(eL) < 0.5, `lagna ${rms(eL).toFixed(3)}′ / ${max(eL).toFixed(3)}′`);

@@ -22,7 +22,8 @@ const T_SPLIT = 1500 * 365.2425 + 3101 * 365.25;                       // ≈ ci
 const NASA = JSON.parse(fs.readFileSync(require('../_roots.js').MAHAKAAL + 'sarva-pariksha/jagat/tulana-out.json', 'utf8'));
 const NA = NASA.length, NT = NS + NA, t = new Float64Array(NT), MILL = 365250, KALPA_MILL = 1000 * 1577917828 / MILL;
 for (let i = 0; i < NS; i++) t[i] = F[i * W];
-for (let j = 0; j < NA; j++) t[NS + j] = NASA[j].ut - 588465.5 + 75.7885 / 360;
+const MER = createRequire(import.meta.url)('../../yantra/meridian.js');   // the series' own day: Laṅkā midnight on the record meridian (RECORD_MERIDIAN_DEG, D13 rule A)
+for (let j = 0; j < NA; j++) t[NS + j] = NASA[j].ut - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360;
 const val = (name, i) => (i < NS ? F[i * W + col[name]] : NaN);
 // ── the text at every sample ────────────────────────────────────────────────────────────────────────────────────────────────
 const KEYS = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'rahu'], NB = { sun: 'sun', moon: 'moon', mercury: 'mercury', venus: 'venus', mars: 'mars', jupiter: 'jupiter', saturn: 'saturn', rahu: 'moonNode' };

@@ -4,7 +4,7 @@ const SSP = require('../_roots.js').YANTRA, BEO = require('../_roots.js').BEO;
 const T = require(SSP + 'purnanka-bandha-tantra.js'), { Q } = require(SSP + 'spanda-lattice.js');
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
 const DE = require(require('../_roots.js').BSE + 'data/de440-reference.json'), SW = require('/tmp/res/swiss-grid.json');
-const C = 173.1446326847695, GMS = 2.9591220828411951e-4, J2000 = 2451545, LANKA = 75.7885 / 360, NB = require(SSP + 'spanda-lattice.js').N_SPANDAS, N = Number(NB);
+const C = 173.1446326847695, GMS = 2.9591220828411951e-4, J2000 = 2451545, LANKA = require(require('../_roots.js').YANTRA + 'meridian.js').RECORD_MERIDIAN_DEG / 360, NB = require(SSP + 'spanda-lattice.js').N_SPANDAS, N = Number(NB);
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));
 const w = (x) => ((x + 540) % 360 + 360) % 360 - 180;
@@ -30,7 +30,7 @@ const push = (k, v) => (acc[k] = acc[k] || []).push(v);
 const t0 = Date.now();
 SW.jd.forEach((jd, n) => {
   const i = idx.get(jd), Tc = (jd - J2000) / 36525, ay = ST.ayanamsha(jd, { timeScale: 'TT' }).deg;   // jd TT (= DE440 TDB within 2 ms)
-  const tau = Q(BigInt(Math.round((jd - 588465.5 + LANKA) * 1e9)), 10n ** 9n);                  // the tier's τ is TT: no ΔT enters
+  const tau = Q(BigInt(Math.round((jd - require(require('../_roots.js').YANTRA + 'meridian.js').KALI_JD0 + LANKA) * 1e9)), 10n ** 9n);                  // the tier's τ is TT: no ΔT enters
   for (const b of BODIES) {
     const nv = EO.apparentEclipticOfDate(nasa(b, i), Tc);
     const g = T.apparentB(b, tau), u = g.u, P = T.patra();

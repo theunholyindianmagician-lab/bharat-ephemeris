@@ -17,12 +17,12 @@ const BM = require(SSP + 'bija-samskara.js');
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
 const file = process.argv[2] || 'terms-kala.json';
 const P = JSON.parse(fs.readFileSync(__dirname + '/' + file, 'utf8')).params;
-const LANKA = 75.7885 / 360;
+const MER = require(SSP + 'meridian.js'), LANKA = MER.RECORD_MERIDIAN_DEG / 360;   // the record's own day: it was measured on this meridian (D13 rule A)
 
 // kāla-bīja knots: half a year apart, a year beyond each end of the window
 const STEP = 182.625, t0 = ref.fit.t[0] - 365.25, t1 = ref.fit.t[ref.fit.t.length - 1] + 365.25;
 const sec = [];
-for (let t = t0; t <= t1 + 1e-9; t += STEP) sec.push(+ST.deltaTSeconds(t + 588465.5 - LANKA).toFixed(3));
+for (let t = t0; t <= t1 + 1e-9; t += STEP) sec.push(+ST.deltaTSeconds(t + MER.KALI_JD0 - LANKA).toFixed(3));
 P.kala = { t0: +t0.toFixed(6), step: STEP, sec };
 
 // holdout score through the civil path
@@ -46,7 +46,7 @@ const rec = {
   name: 'बीज-पत्र — the measured bīja record of the Sūrya-Siddhānta pūrṇāṅka engine',
   technique: 'vaidika-bija-samskara: SS integers + paramparā bīja slots (dhruva, bīja, vṛddhi; mandocca, pāta; re-measured paridhi as Parameśvara did) + Muñjāla dvitīya + Nīlakaṇṭha geo-heliocentric construction + phala terms; Mādhava jyā/cāpa; kāla-bīja civil→uniform days',
   frame: 'nirayana, Citra-paksha (Citra yogatara at 180 deg, SS 8), mean node; degrees',
-  time: 'input: civil ahargana (days since Lanka midnight at the Kali start = JD - 588465.5 + 75.7885/360); moved to uniform days by kala',
+  time: `input: civil ahargana (days since Lanka midnight at the Kali start = JD - ${MER.KALI_JD0} + ${MER.RECORD_MERIDIAN_DEG}/360); moved to uniform days by kala`,
   measuredAgainst: "the owner's own sky: BEO siddhanta-tier drik tier (own series fitted to the owner's EIH-1PN N-body), 1850-2150",
   window: { fromJD: 2396758.5, toJD: 2506332.5, fitSamples: ref.fit.t.length, holdoutSamples: n, holdoutOffsetDays: 3.65625 },
   holds: { linearCenturies: 5, slowCenturies: 1.6, kala: 'edge value held outside the knots' },

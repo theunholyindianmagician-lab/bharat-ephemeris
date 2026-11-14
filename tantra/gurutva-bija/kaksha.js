@@ -22,7 +22,7 @@ const G = require(BEO + 'gurutva.js');
 const PURNA = require(BEO + 'corpus/gurutva/purna.json');
 const EL = require(BEO + 'corpus/research/parampara-apply.json').measured.candidates['kerala+all+bija'].elements;
 
-const D2R = Math.PI / 180, R2D = 180 / Math.PI, AS = 180 / Math.PI * 3600, LANKA = 75.7885 / 360;
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, AS = 180 / Math.PI * 3600, LANKA = require(require('../_roots.js').YANTRA + 'meridian.js').RECORD_MERIDIAN_DEG / 360;   // the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const C = 299792458 * 86400 / (NB.AU_KM * 1000);              // light, AU/day (from the force file's AU)
 const JD0 = 2396758.5, JD1 = 2506332.5, STEP = 4;             // the window and the sky's grid (TT)
 const EPOCH_JD = JD0 + STEP * 16141;                           // 2461322.5 TT: the grid instant next after the owner's Moon epoch
@@ -53,7 +53,7 @@ function seed() {
   const sys = GP.system(PURNA.epoch.kaliDay, moonEl, {});
   const pos = sys.pos.map((p) => p.slice()), vel = sys.vel.map((v) => v.slice());
   // aruṇa and varuṇa: circles in the text's ecliptic at the owner's measured means, moved into the text frame through the Earth
-  const jdK = PURNA.epoch.kaliDay + 588465.5 - LANKA, at = (e) => e.a0 + e.n * (jdK - 2451545);
+  const jdK = PURNA.epoch.kaliDay + require(require('../_roots.js').YANTRA + 'meridian.js').KALI_JD0 - LANKA, at = (e) => e.a0 + e.n * (jdK - 2451545);
   const eh = sys.frame.toEcl([0, 1, 2].map((k) => sys.pos[3][k] - sys.pos[0][k])), lamE = Math.atan2(eh[1], eh[0]) * R2D;
   for (const [X, key] of [['Ur', 8], ['Ne', 9]]) {
     const L = (at(EL['L_' + X]) - at(EL.L_E) + lamE) * D2R, n = EL['L_' + X].n * D2R, a = Math.cbrt((GM[0] + GM[key]) / (n * n));

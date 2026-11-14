@@ -17,7 +17,7 @@ test('[GURUTVA] independent-grid accuracy (60 instants, never fitted): longitude
   for (const k of fx.keys) { assert.ok(rms(e[k].l) < 1, `${k} lon rms ${rms(e[k].l).toFixed(2)}″`); if (e[k].b.length) assert.ok(rms(e[k].b) < 1.5, `${k} lat rms ${rms(e[k].b).toFixed(2)}″`); }
 });
 test('[GURUTVA] civil ahargaṇa goes through the kāla-bīja: grahasAt(t) equals atJDTT of the uniform instant', () => {
-  const t = fx.t[10], g1 = G.grahasAt(require('../meridian.js').engineDays(t)), g2 = G.atJDTT(t + G.kala(t) / 86400 + 588465.5 - 75.7885 / 360);   // fx.t is a record day (75.7885); grahasAt takes the engine's day (owner rule A)
+  const t = fx.t[10], g1 = G.grahasAt(require('../meridian.js').engineDays(t)), g2 = G.atJDTT(require('../meridian.js').jdOfRecordDays(t + G.kala(t) / 86400));   // fx.t is a record day (RECORD_MERIDIAN_DEG); grahasAt takes the engine's day (owner rule A)
   assert.ok(Math.abs(wrap(g1.candra.lam - g2.candra.lam)) * 3600 < 1e-6);
   assert.ok(Math.abs(wrap(g1.candra.lam - fx.lon[10][1])) * 3600 < 3);
 });
@@ -34,7 +34,7 @@ test('[GURUTVA] Ketu is Rāhu + 180°', () => { const g = G.atJDTT(2451545); ass
 test('[UDAYA] lagna, madhya-lagna and sunrise on the udaya-bīja frame with the gurutva Sun (A-to-Z fixture, never fitted)', () => {
   const ux = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'test', 'test-udaya-holdout.json'), 'utf8'));
   const eL = [], eR = [];
-  const MER = require('../meridian.js');   // the fixture's instants and days are record days (75.7885); the doors take the engine's civil day (owner rule A)
+  const MER = require('../meridian.js');   // the fixture's instants and days are record days (RECORD_MERIDIAN_DEG); the doors take the engine's civil day (owner rule A)
   for (const ins of ux.instants) for (const p of ux.places) { const te = MER.engineDays(ins.t), L = SP.lagna(te, p.lat, p.lon), dh = require('../ss8-dhruva.js').dhruvaDeg(te); L.lagna -= dh; L.madhyaLagna -= dh; eL.push(wrap(ins.site[p.key][0] - L.lagna) * 60, wrap(ins.site[p.key][1] - L.madhyaLagna) * 60); }
   for (const d of ux.days) for (const p of ux.places) { const s = d.sites[p.key]; if (!s) continue; const r = SP.sunRiseSet(MER.engineDays(d.dayStart), p.lat, p.lon, 'refracted'); eR.push((s.riseRef - MER.recordDays(r.rise)) * 86400, (s.setRef - MER.recordDays(r.set)) * 86400); }
   assert.ok(rms(eL) < 0.1, `lagna rms ${rms(eL).toFixed(3)}′`);

@@ -15,8 +15,9 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const SRC = require('../_roots.js').BSE + 'data/drik-siddhanta-series.json';
 const raw = fs.readFileSync(SRC), S = JSON.parse(raw);
 const N = require(path.join(__dirname, '..', '..', 'spanda-lattice.js')).N_SPANDAS, KD = 1577917828000n;   // spandas per turn (the engine's N); civil days per kalpa
-// τ₀ = J2000 TT in τ (days from Laṅkā midnight at the Kali start): 2451545 − 588465.5 + 75.7885/360
-const TAU0 = { n: 2451545n * 3600000n - 588465n * 3600000n - 1800000n + 757885n, d: 3600000n };
+// τ₀ = J2000 TT in τ (days from Laṅkā midnight at the Kali start, on the record's own meridian): 2451545 − 588465.5 + RECORD_MERIDIAN_DEG/360
+// (meridian.js, D13 rule A), exact: the meridian in ten-thousandths of a degree over 360·10⁴
+const TAU0 = { n: 2451545n * 3600000n - 588465n * 3600000n - 1800000n + BigInt(Math.round(require(require('../_roots.js').YANTRA + 'meridian.js').RECORD_MERIDIAN_DEG * 1e4)), d: 3600000n };
 const toRat = (x, scale = 10n ** 18n) => { const s = x.toFixed(18); const neg = s.startsWith('-'); const [i, f] = s.replace('-', '').split('.'); let v = BigInt(i) * scale + BigInt((f + '0'.repeat(18)).slice(0, 18)); return neg ? -v : v; }; // x·10¹⁸ as BigInt
 const roundDiv = (a, b) => { const q = a / b, r = a % b; return 2n * (r < 0n ? -r : r) >= b ? q + (a < 0n ? -1n : 1n) : q; };
 const mod = (a, m) => ((a % m) + m) % m;

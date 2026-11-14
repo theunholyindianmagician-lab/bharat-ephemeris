@@ -1,8 +1,8 @@
 // the Moon's latitude residual on the independent grid, projected on many arguments (F replaced by λ☾ − Rāhu as the model does)
-const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js'), MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // T is the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + process.argv[2], 'utf8')).params;
 const parts = [0, 1, 2, 3, 4, 5].map((i) => require(__dirname + '/gurutva/pariksha-' + i + '.json'));
-const T = [], LAT = []; for (const p of parts) p.jdTT.forEach((jd, j) => { T.push(jd - 588465.5 + 75.7885 / 360); LAT.push(p.lat[j][1]); });
+const T = [], LAT = []; for (const p of parts) p.jdTT.forEach((jd, j) => { T.push(jd - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360); LAT.push(p.lat[j][1]); });
 const n = T.length, res = new Float64Array(n), B = [];
 for (let i = 0; i < n; i++) { const cm = BM.correctedMeans(T[i], P), m = BM.moonAt(cm, P); res[i] = (LAT[i] - m.beta) * 3600; const b = cm.B.slice(); b[3] = m.lam - cm.c.rahu; B.push(b.map((x) => x * Math.PI / 180)); }
 const cands = [];

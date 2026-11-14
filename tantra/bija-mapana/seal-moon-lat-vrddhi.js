@@ -14,8 +14,8 @@ require(BEO + 'math-core.js'); const ST = require(BEO + 'siddhanta-tier.js');
 const BM = require(SSP + 'bija-samskara.js'), MG = require(SSP + 'madhava-ganita.js');
 const REC = JSON.parse(fs.readFileSync(SSP + 'bija-patra.json', 'utf8')), P = REC.params;
 if (P.moon.latVrddhi) throw new Error('the record already has moon.latVrddhi');
-const LANKA = 75.7885 / 360, W = REC.window, step = 2 * W.holdoutOffsetDays;
-const tOf = (jd) => jd - 588465.5 + LANKA;
+const MER = require(SSP + 'meridian.js'), LANKA = MER.RECORD_MERIDIAN_DEG / 360, W = REC.window, step = 2 * W.holdoutOffsetDays;
+const tOf = (jd) => jd - MER.KALI_JD0 + LANKA;   // the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const skyRow = (jd) => { const g = ST.grahas(jd, { timeScale: 'TT', speed: false }).find((x) => x.key === 'candra'); return { jd, lon: g.longitude, lat: g.latitude }; };
 const grid = (off, n) => Array.from({ length: n }, (_, k) => skyRow(W.fromJD + off + k * step));
 const FIT = grid(0, W.fitSamples), HOLD = grid(W.holdoutOffsetDays, W.holdoutSamples);

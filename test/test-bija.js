@@ -41,7 +41,7 @@ const DH = require('../yantra/ss8-dhruva.js');   // the fixture is in the measur
 const rec = BM.patra(), fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-holdout.json'), 'utf8'));
 const MAP = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn', rahu: 'rahu' };
 const errs = Object.fromEntries(fx.keys.map((k) => [k, { lon: [], lat: [] }]));
-const MER = require('../yantra/meridian.js');   // the fixture's t are record days (measured on 75.7885); bijaGrahas takes the engine's civil day (owner rule A)
+const MER = require('../yantra/meridian.js');   // the fixture's t are record days (measured on meridian.js RECORD_MERIDIAN_DEG); bijaGrahas takes the engine's civil day (owner rule A)
 fx.t.forEach((tr, i) => { const t = MER.engineDays(tr), g = BM.bijaGrahas(t).grahas;
   fx.keys.forEach((k, j) => { const x = g[MAP[k]]; errs[k].lon.push(BM.wrap(fx.lon[i][j] - (x.lam - DH.dhruvaDeg(t))) * 3600); if (k !== 'surya' && k !== 'rahu') errs[k].lat.push((fx.lat[i][j] - x.beta) * 3600); }); });
 const rms = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length), max = (a) => Math.max(...a.map(Math.abs));
@@ -99,12 +99,12 @@ run('11. outside 1850–2150: every graha against the owner\'s own N-body (test-
   // dīrgha-phala, measured against the owner's N-body over 500–3000 (record.dirgha). The fixture's sky is that N-body turned into
   // the record's frame by the frame turn measured inside the window. Bounds (arcminutes, λ and β): the record's own judged worst
   // on the 3.3-day grid never fitted (record.dirgha.judged), with a quarter added and rounded up.
-  const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-dirgha.json'), 'utf8')), REC = BM.patra(), P = REC.params, LANKA = 75.7885 / 360;
+  const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-bija-dirgha.json'), 'utf8')), REC = BM.patra(), P = REC.params, LANKA = MER.RECORD_MERIDIAN_DEG / 360;   // correctedMeans takes the record's own day
   const MAP = { surya: 'sun', candra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
   const BOUND = {"surya": [0.3,null], "candra": [1,0.3], "mangala": [1.1,0.4], "budha": [0.4,0.3], "guru": [0.9,0.4], "shukra": [1.3,0.9], "shani": [1,0.3]};
   const at = (cm, k, sun) => (k === 'surya' ? { lam: sun.lam, beta: 0 } : k === 'candra' ? BM.moonAt(cm, P) : BM.planetAt(MAP[k], cm, P, sun));
   for (const r of D.rows) {
-    const y = 2000 + (r[0] - 2451545) / 365.25, cm = BM.correctedMeans(r[0] - 588465.5 + LANKA, P), sun = BM.sunAt(cm, P);
+    const y = 2000 + (r[0] - 2451545) / 365.25, cm = BM.correctedMeans(r[0] - MER.KALI_JD0 + LANKA, P), sun = BM.sunAt(cm, P);
     D.keys.forEach((k, j) => { const x = at(cm, k, sun), dl = Math.abs(BM.wrap(x.lam - r[1 + 2 * j])) * 60, db = Math.abs((x.beta || 0) - r[2 + 2 * j]) * 60;
       assert(dl < BOUND[k][0], `${k} ${y.toFixed(0)}: λ ${dl.toFixed(2)}′ from the owner's N-body`);
       if (k !== 'surya') assert(db < BOUND[k][1], `${k} ${y.toFixed(0)}: β ${db.toFixed(2)}′ from the owner's N-body`); });

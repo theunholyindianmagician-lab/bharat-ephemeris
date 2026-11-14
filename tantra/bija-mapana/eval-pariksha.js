@@ -8,7 +8,7 @@ const path = require('path');
 const BEO = require('../_roots.js').BEO;
 require(BEO + 'math-core.js');
 const ST = require(BEO + 'siddhanta-tier.js');
-const LANKA = 75.7885 / 360, wrap = (d) => ((d % 360) + 540) % 360 - 180;
+const LANKA = require(require('../_roots.js').YANTRA + 'meridian.js').RECORD_MERIDIAN_DEG / 360, wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const parts = [0, 1, 2, 3, 4, 5].map((i) => require(path.join(__dirname, 'gurutva', `pariksha-${i}.json`)));
 const rows = []; for (const p of parts) p.jdTT.forEach((jd, j) => rows.push([jd, p.lon[j], p.lat[j]])); rows.sort((a, b) => a[0] - b[0]);
 const KEYS = parts[0].keys;
@@ -33,7 +33,7 @@ for (const arg of process.argv.slice(2)) {
     const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
     const file = arg.split(':')[1];
     const P = file ? JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')).params : BM.patra().params;
-    results.ssp = score(`SSP bīja (${file || 'sealed'})`, (jd) => { const t = jd - 588465.5 + LANKA, cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P), moon = BM.moonAt(cm, P);
+    results.ssp = score(`SSP bīja (${file || 'sealed'})`, (jd) => { const t = jd - require(require('../_roots.js').YANTRA + 'meridian.js').KALI_JD0 + LANKA, cm = BM.correctedMeans(t, P), sun = BM.sunAt(cm, P), moon = BM.moonAt(cm, P);
       const o = { surya: [sun.lam], candra: [moon.lam, moon.beta], rahu: [BM.mod360(cm.c.rahu + BM.termSum(P.rahu.terms, cm.B, cm.Ts))] };
       for (const k of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { const x = BM.planetAt(MAP[k], cm, P, sun); o[k] = [x.lam, x.beta]; } return o; });
   } else if (arg === 'anda') {

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const ST = require('./ss-tier.js');
-const REC = require('./corpus/research/parampara-apply.json');
+const REC = require('./corpus/research/parampara-apply.json'), MER = require('../meridian.js');   // the records' own day is RECORD_MERIDIAN_DEG's (D13 rule A)
 const BEO = require('../../tantra/_roots.js').BEO, HAS_ARCHIVE = fs.existsSync(BEO + 'math-core.js');   // the archived bharat-ephemeris-offline checkout (BEO_ARCHIVE): the dṛk series the records were measured against lives there
 
 test('the record: five candidates fitted on 1862-2138 with provenance per form; the amplitudes agree with the values the forms are known to have (the measurement is physical, not a tuning)', () => {
@@ -53,7 +53,7 @@ test('the planets\' bīja on the means (the paramparā\'s form through the text\
   for (const g of Object.keys(all.planets)) for (const k of ['mandaScale', 'sighraScale', 'manda2']) assert.equal(typeof all.planets[g][k], 'number');
   const EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' }, d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
   for (const jd of [2451545.0, 2461041.5, 2415020.5, 2470000.25]) {
-    const t = jd - 588465.5 + 75.7885 / 360, T = (jd - 2451545) / 36525, g = ST.grahas(jd, { samskara: 'kerala', measured: all }), plain = ST.grahas(jd, { samskara: 'kerala', measured: false });
+    const t = jd - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360, T = (jd - 2451545) / 36525, g = ST.grahas(jd, { samskara: 'kerala', measured: all }), plain = ST.grahas(jd, { samskara: 'kerala', measured: false });
     for (const [key, en] of Object.entries(EN)) { const b = all.planets[key], p = [b.mean.epochDeg, b.mean.ratePerCentury, b.sighrocca.epochDeg, b.sighrocca.ratePerCentury, b.mandocca.epochDeg, b.mandocca.ratePerCentury];
       const sixOnly = { ...all.planets[key], form: 'text', mandaScale: 0, sighraScale: 0, manda2: 0, radialOwn: 0, radialSun: 0 };
       assert.ok(d(ST.planetWithBija(en, G.meanPlaces(t)[en], sixOnly, jd).longitude, A.planetOnShiftedMeans(en, t, T, p)) < 1e-6, `${key} at ${jd}: the six-parameter bīja is the script's formula`);
@@ -115,7 +115,7 @@ test('the latitudes and the true node: the planets\' latitudes on the heliocentr
     assert.ok(Math.abs(c.nodeFit.amplitudes.nodeTrue2SF - 1.6) < 0.1, `the principal term ${c.nodeFit.amplitudes.nodeTrue2SF} (the sky's 1.498° + 0.123° folded)`);
     const jd = 2461041.5, g = ST.grahas(jd, { samskara: tier }), h = ST.grahas(jd, { samskara: tier, measured: false }), G = require('./ss-graha.js').withSine('madhava');
     assert.notEqual(g.rahuTrue, g.rahu); assert.equal(h.rahuTrue, h.rahu); assert.equal(h.ketuTrue, h.ketu); assert.ok(Math.abs(((g.ketuTrue - g.rahuTrue + 360) % 360) - 180) < 1e-9, 'Ketu opposite the true Rāhu');
-    assert.notEqual(g.latitudeDeg.candra, h.latitudeDeg.candra); assert.ok(Math.abs(h.latitudeDeg.guru * 60 - G.truePlaces(jd - 588465.5 + 75.7885 / 360).jupiter.latitude) < 1e-9, 'the plain tier keeps the text\'s latitude');
+    assert.notEqual(g.latitudeDeg.candra, h.latitudeDeg.candra); assert.ok(Math.abs(h.latitudeDeg.guru * 60 - G.truePlaces(jd - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360).jupiter.latitude) < 1e-9, 'the plain tier keeps the text\'s latitude');
     const m = ST.measuredFromRecord(REC, ST.DEFAULT_CANDIDATES[tier]); assert.ok(m.moonLatScale !== undefined && m.nodeTrue2SF !== undefined && m.moonLatTerms && m.nodeTermsX && m.planets.guru.node && typeof m.planets.guru.latScale === 'number' && m.planets.guru.latTerms.length);
   }
 });

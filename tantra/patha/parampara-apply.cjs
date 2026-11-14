@@ -35,7 +35,8 @@ const REG = require(path.join(ROOT, 'corpus/parampara/registry.json'));
 const SAM = require(path.join(ROOT, 'corpus/parampara/samskara.json'));
 
 const SUNRISE = 0.25;   // Āryabhaṭa's day begins at sunrise at Laṅkā: a quarter day after the text's midnight [reading, as the registry's PAR-epoch assumption]
-const LANKA = 75.7885 / 360, KALI_JD = 588465.5, YEAR = S.YUGA_DAYS ? Number(S.YUGA_DAYS) / 4320000 : 365.258756;
+const MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // the measurement's own day: Laṅkā midnight on the meridian it was measured on (RECORD_MERIDIAN_DEG, D13 rule A)
+const LANKA = MER.RECORD_MERIDIAN_DEG / 360, KALI_JD = MER.KALI_JD0, YEAR = S.YUGA_DAYS ? Number(S.YUGA_DAYS) / 4320000 : 365.258756;
 const mod = (a, m) => ((a % m) + m) % m;
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
 const tOf = (jd) => jd - KALI_JD + LANKA;

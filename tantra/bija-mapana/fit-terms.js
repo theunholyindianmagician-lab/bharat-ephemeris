@@ -8,17 +8,17 @@
  */
 const fs = require('fs');
 const SSP = require('../_roots.js').YANTRA;
-const BM = require(SSP + 'bija-samskara.js');
+const BM = require(SSP + 'bija-samskara.js'), MER = require(SSP + 'meridian.js');   // every t here is the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const MG = require(SSP + 'madhava-ganita.js');
 const ref = require(__dirname + '/sandarbha-1850-2150.json');
 if (process.env.KALA) { const K = require(__dirname + '/sandarbha-kala.json'); ref.fit.t = ref.fit.t.map((t, i) => t + K.fit[i] / 86400); }   // uniform (kāla-bīja) time
 // AUG: add the owner's sky on the 4-day uniform-time grid (gurutva/sandarbha-tt.json) to the fit grid — two incommensurate
 // spacings, so a term cannot hide as an alias of another (the holdout grid stays untouched)
-if (process.env.AUG) { const A = require(__dirname + '/gurutva/sandarbha-tt.json'), LK = 75.7885 / 360, st = +(process.env.AUG_STRIDE || 1);
-  for (let i = 0; i < A.jdTT.length; i += st) { ref.fit.t.push(A.jdTT[i] - 588465.5 + LK); ref.fit.lon.push([...A.lon[i], 0]); ref.fit.lat.push([...A.lat[i], 0]); } }
+if (process.env.AUG) { const A = require(__dirname + '/gurutva/sandarbha-tt.json'), LK = MER.RECORD_MERIDIAN_DEG / 360, st = +(process.env.AUG_STRIDE || 1);
+  for (let i = 0; i < A.jdTT.length; i += st) { ref.fit.t.push(A.jdTT[i] - MER.KALI_JD0 + LK); ref.fit.lon.push([...A.lon[i], 0]); ref.fit.lat.push([...A.lat[i], 0]); } }
 // DENSE: fit on the owner's sky every 2 days in uniform time (gurutva/ghana-*.json) instead — no lunar term can alias there
-if (process.env.DENSE) { const LK = 75.7885 / 360, F = { t: [], lon: [], lat: [] };
-  for (let i = 0; i < 6; i++) { const g = require(__dirname + `/gurutva/ghana-${i}.json`); g.jdTT.forEach((jd, j) => { F.t.push(jd - 588465.5 + LK); F.lon.push([...g.lon[j], 0]); F.lat.push([...g.lat[j], 0]); }); }
+if (process.env.DENSE) { const LK = MER.RECORD_MERIDIAN_DEG / 360, F = { t: [], lon: [], lat: [] };
+  for (let i = 0; i < 6; i++) { const g = require(__dirname + `/gurutva/ghana-${i}.json`); g.jdTT.forEach((jd, j) => { F.t.push(jd - MER.KALI_JD0 + LK); F.lon.push([...g.lon[j], 0]); F.lat.push([...g.lat[j], 0]); }); }
   const o = F.t.map((_, i) => i).sort((a, b) => F.t[a] - F.t[b]); ref.fit = { t: o.map((i) => F.t[i]), lon: o.map((i) => F.lon[i]), lat: o.map((i) => F.lat[i]) }; }
 const SLOTS = process.env.SLOTS || 'bija-patra-slots.json', TERMS = process.env.TERMS || 'bija-patra-terms.json';
 const P = JSON.parse(fs.readFileSync(__dirname + '/' + (process.env.FROM || SLOTS), 'utf8')).params;
@@ -27,9 +27,9 @@ const KEYS = ref.keys, KI = Object.fromEntries(KEYS.map((k, i) => [k, i]));
 // record's frame through the Earth: X_here = L_X − L_E + E_here, then fitted as a line in days from the window's middle.
 if (!P.bahya) {
   const EL = require(require('../_roots.js').BEO + 'corpus/research/parampara-apply.json').measured.candidates['kerala+all+bija'].elements;
-  const LANKA = 75.7885 / 360, at = (e, jd) => e.a0 + e.n * (jd - 2451545);
+  const LANKA = MER.RECORD_MERIDIAN_DEG / 360, at = (e, jd) => e.a0 + e.n * (jd - 2451545);
   const fitLine = (X) => { let sx = 0, sy = 0, sxx = 0, sxy = 0, m = 0, ref0 = null;
-    for (let i = 0; i < ref.fit.t.length; i += 7) { const t = ref.fit.t[i], jd = t + 588465.5 - LANKA, cm = BM.correctedMeans(t, P);
+    for (let i = 0; i < ref.fit.t.length; i += 7) { const t = ref.fit.t[i], jd = t + MER.KALI_JD0 - LANKA, cm = BM.correctedMeans(t, P);
       let y = at(EL['L_' + X], jd) - at(EL.L_E, jd) + cm.B[6]; if (ref0 === null) ref0 = y; y = ref0 + BM.wrap(y - ref0);
       const x = t - BM.BIJA_MADHYA; sx += x; sy += y; sxx += x * x; sxy += x * y; m++; }
     const n = (m * sxy - sx * sy) / (m * sxx - sx * sx), a0 = (sy - n * sx) / m; return [+BM.mod360(a0).toFixed(8), +n.toPrecision(12)]; };

@@ -1,7 +1,7 @@
 // periodogram of the SSP Moon's longitude residual on the dense 2-day grid (no aliasing above 4 d), then match peaks to arguments
-const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js');
+const BM = require(require('../_roots.js').YANTRA + 'bija-samskara.js'), MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // T is the record's own day (meridian.js RECORD_MERIDIAN_DEG, D13 rule A)
 const P = JSON.parse(require('fs').readFileSync(__dirname + '/' + process.argv[2], 'utf8')).params;
-const T = [], Y = []; for (let i = 0; i < 6; i++) { const g = require(__dirname + `/gurutva/ghana-${i}.json`); g.jdTT.forEach((jd, j) => { T.push(jd - 588465.5 + 75.7885 / 360); Y.push(g.lon[j][1]); }); }
+const T = [], Y = []; for (let i = 0; i < 6; i++) { const g = require(__dirname + `/gurutva/ghana-${i}.json`); g.jdTT.forEach((jd, j) => { T.push(jd - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360); Y.push(g.lon[j][1]); }); }
 const o = T.map((_, i) => i).sort((a, b) => T[a] - T[b]); const t = o.map((i) => T[i]), y0 = o.map((i) => Y[i]);
 const n = t.length, r = new Float64Array(n); const rate = new Array(13).fill(0);
 for (let i = 0; i < n; i++) { const cm = BM.correctedMeans(t[i], P); r[i] = BM.wrap(y0[i] - BM.moonAt(cm, P).lam) * 3600;

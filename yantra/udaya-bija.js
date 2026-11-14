@@ -44,8 +44,10 @@ const turns = (rev, t) => ((rev * 1811) % 4) / 4 + (rev / D) * t;            // 
 let REC = null;
 function rec() { if (!REC) REC = require('./_records.js').load('udaya-bija.json'); return REC; }
 
-/** The text's star-rotation: the Greenwich meridian among the stars (degrees) at civil ahargaṇa t. */
-const textRotation = (t) => mod(180 - 75.7885 + 360 * frac((STAR_DAYS / D) * t), 360);
+/** The text's star-rotation: the Greenwich meridian among the stars (degrees) at civil ahargaṇa t — t on this record's own day,
+ *  counted from midnight on the meridian it was measured on (meridian.js RECORD_MERIDIAN_DEG, D13 rule A; udaya-bija.json rotationAtKali) */
+const RECORD_MERIDIAN_DEG = require('./meridian.js').RECORD_MERIDIAN_DEG;
+const textRotation = (t) => mod(180 - RECORD_MERIDIAN_DEG + 360 * frac((STAR_DAYS / D) * t), 360);
 /** The text's ayanāṃśa (SS 3.9–3.12): a triangle of ±27° over 7200 years, zero in Kali 3600; years are the text's. */
 function textAyanamsha(t) {
   const kaliYears = t * 4320000 / D, ph = mod(kaliYears - 3600, 7200);
