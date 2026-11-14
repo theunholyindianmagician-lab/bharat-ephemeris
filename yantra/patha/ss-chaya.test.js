@@ -92,7 +92,7 @@ test('3.15-3.20: the text\'s "sum when unlike, difference when alike" is signed 
     // 3.15a: the nata is named opposite to the shadow
     assert.equal(nataName === 'N', n.dir === 'S');
   }
-  assert.equal(C.noonShadow(85, P_UJJ).dir, 'S', 'at Ujjayinī the summer noon shadow falls south (φ 23°11′ < 23°59′)');
+  assert.equal(C.noonShadow(85, P_UJJ).dir, 'S', `at Ujjayinī the summer noon shadow falls south (φ ${UJJAIN.toFixed(4)}° < ε ${(EPS * R2D).toFixed(4)}°)`);   // the site's φ (meridian.js) and the text's ε (1397/3438)
 });
 
 test('3.14b-3.19: noon shadow → declination → the Sun; round trip and the sphere [measured]; the quadrant is not in the shadow', () => {

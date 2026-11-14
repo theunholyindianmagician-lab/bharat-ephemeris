@@ -392,7 +392,7 @@ test('a grazing eclipse is reported, not thrown: the 400-day tables of Khartoum,
 
 test('the float screen drops no eclipse: the screened list equals the exact one over four years at two sites (council G-2)', () => {
   const GD = require('./ss-grahana.js');
-  for (const site of [UJJAIN, { latitude: 51.5, deshantara: -75.8 }]) {
+  for (const site of [UJJAIN, { latitude: 51.5, deshantara: -require('../meridian.js').MERIDIAN_DEG }]) {   // the site, and 51.5° N on the Greenwich meridian (deśāntara counted from the D13 meridian)
     const a = kali(2026, 1, 1), b = kali(2030, 1, 1);
     const fast = GD.eclipsesBetween(a, b, site).map((e) => e.kind + e.middle.toFixed(6));
     const exact = GD.eclipsesBetween(a, b, site, { all: true }).filter((e) => e.possible).map((e) => e.kind + e.middle.toFixed(6));
