@@ -1,6 +1,6 @@
 {
   "pramana": "दृक् (JPL Horizons geocentric, as recorded in the audit)",
-  "source": "/Users/theunholyindianmagician/Projects/sangraha/audits/multi-centric-py-vs-one-engine-2026-10-31.md §19, step 15",
+  "source": "sangraha/audits/multi-centric-py-vs-one-engine-2026-10-31.md §19, step 15",
   "rows": [
     {
       "id": "1715-05-03-newmoon",
