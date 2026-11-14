@@ -458,7 +458,7 @@ function limbEnd(name, tQ, spanDays = 2n) {
 }
 /** a float civil day count → the nearest whole spanda of the turn, as civil days (the time lattice, D1c) */
 const onTimeLattice = (x) => daysOfTurnSpandas(turnSpandasOfDays(x).round());
-const UJJAYINI = Object.freeze({ lat: Q(231765n, 10000n), lon: Q(BigInt(Math.round(require('./meridian.js').MERIDIAN_DEG * 10000)), 10000n) });   // D13: the served meridian (meridian.js), exact
+const UJJAYINI = Object.freeze({ lat: Q(BigInt(Math.round(require('./meridian.js').UJJAYINI_LAT_DEG * 10000)), 10000n), lon: Q(BigInt(Math.round(require('./meridian.js').MERIDIAN_DEG * 10000)), 10000n) });   // Mahākāleśvara (meridian.js: D13 meridian, latitude owner 2026-11-13), exact
 let UB_ = null;
 /** the sunrise of the civil day that contains t at a place, on the time lattice. */
 function sunrise(tQ, place = UJJAYINI) {
