@@ -37,7 +37,8 @@ for (const [k, v] of Object.entries(S.angles)) {
 const FRAME_DEG = 23.857092287629797;
 const out = {
   name: 'bandha-patra', technique: 'the closed system (purnanka-bandha-tantra.js): integer kalpa bhagaṇas, lattice epochs, lock-pulse terms, vector composition',
-  source: { file: SRC, built: S.built, sha256: crypto.createHash('sha256').update(raw).digest('hex'), certification: S.certification && S.certification.inSpan },
+  // the record names its source by the folder's own name, not by where that folder sat on one machine
+  source: { file: 'BHARAT-SOVEREIGN-ENGINE/' + path.relative(require('../_roots.js').BSE, SRC), built: S.built, sha256: crypto.createHash('sha256').update(raw).digest('hex'), certification: S.certification && S.certification.inSpan },
   lattice: { spandasPerTurn: N.toString(), kalpaCivilDays: KD.toString(), tauJ2000: { n: TAU0.n.toString(), d: TAU0.d.toString() } },
   frame: { name: 'citra-paksha', seriesFrame: S.frame, offsetDeg: FRAME_DEG, offsetSpandas: roundDiv(toRat(FRAME_DEG) * N, 360n * SC).toString() },
   time: 'τ = uniform (TT) days from Laṅkā midnight at the Kali start; civil ahargaṇa + the kāla-bīja (bija-patra.json params.kala)',
