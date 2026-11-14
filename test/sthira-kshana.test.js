@@ -16,7 +16,7 @@ const DU = require('../yantra/drk-udaya.js');
 const DL = require('../yantra/drk-lambana.js');
 
 const FILE = path.join(__dirname, 'sthira-kshana.json');
-const SITES = [{ name: 'Ujjayinī', lat: 23.1765, lon: 75.7885 }, { name: 'Rohtak', lat: 28.8955, lon: 76.6066 }, { name: 'Kanyākumārī', lat: 8.0883, lon: 77.5385 }];
+const SITES = [{ name: 'Ujjayinī', lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: require('../yantra/meridian.js').MERIDIAN_DEG }, { name: 'Rohtak', lat: 28.8955, lon: 76.6066 }, { name: 'Kanyākumārī', lat: 8.0883, lon: 77.5385 }];   // Ujjayinī: the site, the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-14)
 const J2000 = 2451545;
 const r6 = (x) => (typeof x === 'number' ? Number(x.toFixed(6)) : x);
 function snapshot() {
