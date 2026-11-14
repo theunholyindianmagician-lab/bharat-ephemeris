@@ -33,7 +33,7 @@ function runTest(name, fn) {
 
 // ── Test 1: Sūrya-Siddhānta Svadīya Udayapramāṇa & 21,600 Asu Invariant ──────
 runTest('SS Svadīya Udayapramāṇa Rising Time Sum = Exactly 21,600 Asus (60 Ghaṭīs)', () => {
-  const rising = engine.computeSiddhanticRisingTimes(5.1407); // Ujjayinī Palabhā
+  const rising = engine.computeSiddhanticRisingTimes(engine.UJJAIN_PALABHA_ANGULA); // the site's palabhā (12·tan φ of meridian.js, R7)
   assert.strictEqual(rising.lankodaya.length, 12);
   assert.strictEqual(rising.svadeshUdayaAsus.length, 12);
 
@@ -46,7 +46,7 @@ runTest('SS Svadīya Udayapramāṇa Rising Time Sum = Exactly 21,600 Asus (60 G
 runTest('Sūrya-Siddhānta Tripraśna Lagna & Daśama (MC) Sādhana', () => {
   const sunDeg = 179.0619; // Kanyā 29°04'
   const ishtakalaGhati = 27.2692; // ~10h 55m from sunrise
-  const coords = engine.computeSiddhanticLagnaAndMC(sunDeg, ishtakalaGhati, 5.1407);
+  const coords = engine.computeSiddhanticLagnaAndMC(sunDeg, ishtakalaGhati, engine.UJJAIN_PALABHA_ANGULA);
 
   // At 17:10 LMT, sunset is at ~17:44 LMT -> Lagna must be in Pisces (Mīna, 330° to 360°)
   assert(coords.lagnaDeg >= 330 && coords.lagnaDeg < 360, `Lagna ${coords.lagnaDeg}° is not in Pisces!`);

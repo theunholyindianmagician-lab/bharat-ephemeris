@@ -551,7 +551,7 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   // 152,658,675,089/1,640,250,000,000 of the civil day (02:14:01.6), as the nearest spanda of the turn (22 ns earlier)
   const spandaTick = params.spandaTick !== undefined ? BigInt(params.spandaTick) : 61230648697n;
   const ishtakalaGhati = params.ishtakalaGhati !== undefined ? params.ishtakalaGhati : 27.2692; // ~10h 55m
-  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // Ujjayinī 5;8 aṅgula
+  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // the site's palabhā (12·tan φ of meridian.js)
 
   // 1. 9 Grahas (Sūrya-Siddhānta 4-Step Spashta)
   const dayFracQ = daysOfTurnSpandas(spandaTick);

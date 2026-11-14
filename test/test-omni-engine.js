@@ -330,12 +330,12 @@ runTest('Text-tier istakāla from the text\'s sunrise (SS 2.60–2.63), not a co
   // a caller's istakāla is still honoured and labelled so
   const given = at(0.5, { istakalaGhati: 10 });
   assert.strictEqual(given.ishtakalaGhati, 10); assert.strictEqual(given.istakalaSource, 'given by the caller');
-  // the default site is the Mahākāleśvara jyotirliṅga: 23.1830° N on the D13 meridian 75.7682° E
+  // the default site is the Mahākāleśvara jyotirliṅga (meridian.js): the owner's rulings pinned on the one place (D13 2026-11-01, latitude 2026-11-13)
   const M = require('../yantra/meridian.js'); assert.strictEqual(M.UJJAYINI_LAT_DEG, 23.1830); assert.strictEqual(M.MERIDIAN_DEG, 75.7682);
-  assert.strictEqual(evaluateOmniCosmicSystem({ ahargana: 1872891 }).meta.site.lat, 23.1830, 'default site latitude = Mahākāleśvara');
+  assert.strictEqual(evaluateOmniCosmicSystem({ ahargana: 1872891 }).meta.site.lat, M.UJJAYINI_LAT_DEG, 'default site latitude = Mahākāleśvara');
   // the palabhā follows the place's latitude when only the latitude is given (Dehradun 30.3165° N: 12·tan φ = 7.02 aṅgula)
   const dun = at(0.6, { latitudeDeg: 30.3165, longitudeDeg: 78.0322 });
-  assert(Math.abs(dun.palabhaAngula - 12 * Math.tan(30.3165 * Math.PI / 180)) < 1e-9 && Math.abs(noon.palabhaAngula - (5 + 8 / 60)) < 1e-9, 'palabhā from the latitude, Ujjayinī\'s by default');
+  assert(Math.abs(dun.palabhaAngula - 12 * Math.tan(30.3165 * Math.PI / 180)) < 1e-9 && Math.abs(noon.palabhaAngula - 12 * Math.tan(M.UJJAYINI_LAT_DEG * Math.PI / 180)) < 1e-9, 'palabhā from the latitude; by default the site\'s (12·tan φ of meridian.js, R7)');
   // the bīja tier at the same instant (the day's sunrise by udaya-bīja) differs from the text tier by less than a ghaṭī
   const b = evaluateOmniCosmicSystem({ ahargana: 1872891, subDaySpanda: turnSpandasOfDays(Q(3n, 5n)).round() }).meta;
   assert(Math.abs(b.ishtakalaGhati - noon.ishtakalaGhati) < 1, `bīja and text istakāla within one ghaṭī (got ${b.ishtakalaGhati} vs ${noon.ishtakalaGhati})`);

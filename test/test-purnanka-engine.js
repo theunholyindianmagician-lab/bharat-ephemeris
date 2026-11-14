@@ -159,13 +159,14 @@ runTest('Traditional Siddhāntic Ahargaṇa (No Julian Days) & Palabhā', () => 
   const aksha = engine.ujjainAkshaGanita();
   assert.strictEqual(aksha.shankuAngula, 12);
   assert.strictEqual(aksha.deshantaraYojana, 0); // Ujjain Prime Meridian = 0
+  assert.strictEqual(engine.PALABHA_5_8_ANGULA, 5 + 8 / 60); assert.match(engine.ujjainAkshaGanita(engine.PALABHA_5_8_ANGULA).palabhaVivarana, /^5 अङ्गुल 8 व्यङ्गुल/);   // the commentarial 5;8 stays, named (itara)
 });
 
 // ── Test 9: Paripūrṇa Vedic Siddhānta Engine End-to-End Execution ─────────────
 runTest('Paripūrṇa Vedic Engine (Tripraśna, Palabhā, Dinamāna, Saṅkalpa)', () => {
   const v = engine.computeParipurnaVedicEngine();
   assert.strictEqual(v.sthana.nagari, 'अवन्तिका (उज्जयिनी)');
-  assert.strictEqual(v.sthana.palabha, `${5 + 8 / 60} अङ्गुल (विषुवच्छाया)`);
+  assert.strictEqual(v.sthana.palabha, `${12 * Math.tan(require('../yantra/meridian.js').UJJAYINI_LAT_DEG * Math.PI / 180)} अङ्गुल (विषुवच्छाया)`);   // the site's (R7)
   assert.strictEqual(v.panchanga.vara.name, 'शनिवासरः (मन्दवासरः)');
   assert.strictEqual(v.panchanga.tithi.name, 'शुक्ल पक्ष सप्तमी');
   assert.strictEqual(v.panchanga.nakshatra.name, 'पूर्वाषाढा (Pūrvāṣāḍhā)');
