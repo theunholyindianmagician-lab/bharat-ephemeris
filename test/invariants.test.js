@@ -13,7 +13,7 @@ const DL = require('../yantra/drk-lambana.js');
 const DU = require('../yantra/drk-udaya.js');
 const RKS = require('../yantra/rahu-ketu-sandhi.js');
 
-const UJJ = { lat: 23.1765, lon: 75.7885 }, SITE = { latitude: UJJ.lat, deshantara: 0 };
+const UJJ = { lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: require('../yantra/meridian.js').MERIDIAN_DEG }, SITE = { latitude: UJJ.lat, deshantara: 0 };   // the site: the Mahākāleśvara jyotirliṅga, on the D13 meridian
 const J2000 = 2451545, DAY = 86400;
 let seed = 20261031; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 const instants = Array.from({ length: 24 }, () => J2000 + (rnd() * 150 - 75) * 365.25);   // 1925–2075, random

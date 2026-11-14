@@ -343,7 +343,7 @@ test('7.23 with the Moon; 7.7-7.10 dṛkkarma at an hour angle reduces to ss-uda
   const cm = G.conjunctions(T2026, T2026 + 59.06, { bodies: ['moon', ...G.NAMES] }).filter((c) => c.a === 'moon');
   assert.ok(cm.length >= 9 && cm.length <= 11, `${cm.length}: each planet about twice in two months`);
   for (const c of cm) assert.equal(G.yuddha(c).kind, 'samāgama');
-  const pb = U.palabhaOf(23.18);
+  const pb = U.palabhaOf(require('../meridian.js').UJJAYINI_LAT_DEG);   // the site's
   for (const [lam, beta] of [[100, 240], [10, -90], [250, 60]]) {
     const A = 23, trop = lam + A;
     const kr = U.kranti(trop) * 60 + beta, kj = Math.sign(kr) * S.jyaOfArcmin(Math.abs(kr));
@@ -382,7 +382,7 @@ test('the owner\'s choice (2026-10-07): stations by the place\'s own turning poi
 });
 
 // ── 1.55: the sixty-year cycle (2026-10-08, owner decision D3: the text's saṃvatsara in the text tier) ─────────────────
-const MER = 75.7885;
+const MER = require('../meridian.js').MERIDIAN_DEG;   // the text's civil day counts from midnight on the D13 meridian
 const tIST = (y, m, d, h) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d }) + (h - 5.5) / 24 + MER / 360;
 
 test('[SS 1.55] the verse: Jupiter\'s revolutions gone × 12, with the signs, cleared of sixties, give the years from Vijaya', () => {

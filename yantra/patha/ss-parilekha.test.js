@@ -3,7 +3,7 @@
  * ss-parilekha.test.js — SS chapter 6, the chedyaka: the text's compass rules, the fish construction, the rods, the
  * colours, and how far the text's three-point arc is from the eclipser's path by the text's own quantities.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,7 +11,7 @@ const Pl = require('./ss-parilekha.js');
 const Gr = require('./ss-grahana.js');
 const K = require('./kala-dvara.js');
 
-const UJJAIN = { latitude: 23.18, deshantara: 0.05 };
+const UJJAIN = { latitude: SITE_LAT, deshantara: 0 };
 const kali = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const len = (p) => Math.sqrt(p.x * p.x + p.y * p.y);
 const dist = (a, b) => len({ x: a.x - b.x, y: a.y - b.y });

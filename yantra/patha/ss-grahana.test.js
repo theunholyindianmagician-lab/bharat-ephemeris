@@ -5,7 +5,7 @@
  * and Nīlakaṇṭha recorded (corpus/jyotirmimamsa/eclipses.json, Jyotirmīmāṃsā, the 1977 edition). No modern ephemeris is a
  * referee here; Math.sin and the sphere appear only where a test measures something, never in the module.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const { test } = require('node:test');
 const fs = require('fs');
 const path = require('path');
@@ -22,7 +22,7 @@ const numbers = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'surya
 const edition = fs.readFileSync(path.join(__dirname, 'editions', 'surya-siddhanta-full-edition.html'), 'utf8');
 
 const R = S.R;
-const UJJAIN = { latitude: 23.18, deshantara: 0.05 };
+const UJJAIN = { latitude: SITE_LAT, deshantara: 0 };
 const kali = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const iast = (ch, v) => {
   const m = edition.match(new RegExp(`id="v${ch}-${String(v).padStart(2, '0')}"[\\s\\S]*?<div class="iast">([\\s\\S]*?)</div>`));
@@ -278,7 +278,7 @@ test('[measured] 2026 at Ujjayinī: the text gives two lunar eclipses, both tota
   assert.deepEqual(solar.map((E) => E.clock.madhya.date), ['2026-02-17', '2026-03-19', '2026-08-12', '2026-09-11'], 'the four amāvāsyās the screen tries');
   assert.ok(solar.every((E) => !E.possible));
   const [m, a] = ecl;
-  assert.equal(m.clock.madhya.lmt, '16:21:31'); assert.equal(a.clock.madhya.lmt, '08:26:25');
+  assert.equal(m.clock.madhya.lmt, '16:21:19'); assert.equal(a.clock.madhya.lmt, '08:26:13');   // LMT at the site (deśāntara 0, meridian.js), computed 2026-11-15
   assert.ok(m.seenAtSite && !m.horizon.madhya.above && m.horizon.moksha.above);
   assert.ok(!a.seenAtSite && !a.horizon.sparsha.above && !a.horizon.moksha.above);
   const row = (E) => ['sparsha', 'nimilana', 'madhya', 'unmilana', 'moksha'].map((k) => `${k} ${E.clock[k].lmt}`).join(', ');
@@ -381,7 +381,7 @@ test('a grazing eclipse is reported, not thrown: the 400-day tables of Khartoum,
   const GD = require('./ss-grahana.js');
   const N0 = kali(2026, 10, 7);
   for (const [lat, lon] of [[15.6, 32.5], [5.6, -0.19], [6.5, 3.4]]) {
-    const site = { latitude: lat, deshantara: +(lon - 75.77).toFixed(2) };
+    const site = { latitude: lat, deshantara: +(lon - require('../meridian.js').MERIDIAN_DEG).toFixed(2) };
     assert.doesNotThrow(() => GD.eclipsesBetween(N0, N0 + 400, site));
   }
   for (const [y, m, d] of [[1928, 6, 18], [1934, 8, 10], [1941, 3, 28]]) {

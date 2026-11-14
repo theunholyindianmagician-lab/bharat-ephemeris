@@ -12,7 +12,7 @@
  * text (a bowl that runs 22 asus fast in a turn, a Moon 6′ ahead), the departure is stated in the generator and the test
  * checks that the reduction measures it back. No modern source is computation, seed or referee.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), MERID = require('../meridian.js'), PHI_V = Math.round(MERID.UJJAYINI_LAT_DEG * 3600);   // the site's latitude in whole vikalā: the same point in the ledger's own unit (R10)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -57,7 +57,7 @@ test('canonical JSON: key order does not matter, no white space; nothing but pla
 
 // ── a small ledger ──────────────────────────────────────────────────────────────────────────────────
 const GEN_SMALL = 'vedha-lekha.test.js: hand-made shapes for the ledger tests (SYNTHETIC: no sky behind them)';
-const SITE = { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: 23.18 };
+const SITE = { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: PHI_V / 3600 };
 function small() {
   let l = L.create({ site: SITE });
   const N = day(2026, 10, 12);
@@ -164,8 +164,8 @@ test('certify: the modern fields are refused, each named for what it is', () => 
   refusedWith((x) => { x.entries[3].record.ra = 1.5; }, /field "ra" is an equatorial .*RA\/Dec/);
   refusedWith((x) => { x.entries[3].record.dec = -0.2; }, /field "dec" is an equatorial/);
   refusedWith((x) => { x.entries[3].record.altitude = 55; }, /field "altitude" is an equatorial or horizontal/);
-  refusedWith((x) => { x.site.wgs84 = { lat: 23.18, lon: 75.78 }; }, /field "wgs84" is a geodetic field \(WGS84 style\)/);
-  refusedWith((x) => { x.site.lon = 75.78; }, /field "lon" is a geodetic/);
+  refusedWith((x) => { x.site.wgs84 = { lat: MERID.UJJAYINI_LAT_DEG, lon: MERID.MERIDIAN_DEG }; }, /field "wgs84" is a geodetic field \(WGS84 style\)/);
+  refusedWith((x) => { x.site.lon = MERID.MERIDIAN_DEG; }, /field "lon" is a geodetic/);
   refusedWith((x) => { x.entries[2].record.day = { jd: 2461326.5 }; }, /field "jd" is a day-number field/);
   refusedWith((x) => { x.entries[2].record.day = { mjd: 61326 }; }, /field "mjd" is a day-number field/);
   refusedWith((x) => { x.deltaT = 69.2; }, /rotation-correction/);
@@ -284,10 +284,10 @@ test('the turn is the clock [theorem, measured]: a star returns to the meridian 
   // one civil day is 21,600 × 1,582,237,828 ÷ 1,577,917,828 asus of the turn (1.34-1.37)
   const M = K.mana('surya');
   assert.equal(L.ASUS_PER_DAY, 21600 * Number(M.nakshatra) / Number(M.savana));
-  // the dhruva: a star 40′ from the point, at 23.18°, gives the latitude back exactly (dhruva.js)
-  const alt = Dh.meridianAltitudes(90 - 40 / 60, 23.18);
+  // the dhruva: a star 40′ from the point, at the site's latitude (whole vikalā), gives the latitude back exactly (dhruva.js)
+  const alt = Dh.meridianAltitudes(90 - 40 / 60, PHI_V / 3600);
   const q = Dh.dhruvaFromCulminations({ upper: Math.round(alt.upper * 3600), lower: Math.round(alt.lower * 3600) });
-  assert.equal(q.elevation.num / q.elevation.den, 83448n);
+  assert.equal(q.elevation.num / q.elevation.den, BigInt(PHI_V));
 });
 function S_ayan(t) { const S = require('./sphuta.js'); return S.ayanamshaSS(S.spandasOfDays(t)); }
 
@@ -430,7 +430,7 @@ test('a SYNTHETIC season: generated from the text, sealed, written to a file, re
   // the Dhruva star: no place in the text, but its two transits give the dhruva's elevation exactly (12.72)
   assert.equal(out.records.find((r) => r.id === 'dhruva-upper').text, null);
   const dh = out.summary.dhruva.find((x) => x.star === 'Dhruva');
-  assert.ok(dh.exact && Math.abs(dh.latitudeDeg - 23.18) < 1e-12 && Math.abs(dh.polarDistanceDeg * 60 - 40) < 1e-9 && Math.abs(dh.antaraArcmin) < 1e-9, JSON.stringify(dh));
+  assert.ok(dh.exact && Math.abs(dh.latitudeDeg - PHI_V / 3600) < 1e-12 && Math.abs(dh.polarDistanceDeg * 60 - 40) < 1e-9 && Math.abs(dh.antaraArcmin) < 1e-9, JSON.stringify(dh));
 
   // the eclipses: each contact back to the text's; the middle and the length; the lunar one puts the place where it is
   const gr = out.records.filter((r) => r.kind === 'grahana');
@@ -499,7 +499,7 @@ test('a sky the text misses is reported, not repaired: an eclipse contact 3 vin�
 test('the kind "yantra": an instrument\'s reading in its own graduation is certified; a modern coordinate inside the reading, an unknown instrument or a half-read pair is refused [synthetic]', () => {
   const Y = require('./yantra.js');
   const GEN = 'vedha-lekha.test.js: yantra.js forward model (SYNTHETIC)';
-  const N = day(2026, 10, 14), site = { latitude: 23.18, deshantara: 0, palabha: C.palabhaOfLatitude(23.18).palabha };
+  const N = day(2026, 10, 14), site = { latitude: PHI_V / 3600, deshantara: 0, palabha: C.palabhaOfLatitude(PHI_V / 3600).palabha };
   const rise = L.sunriseAt(N, site), t0 = rise + 0.2, q = Y.quantitiesOf(Y.sunAt(t0, site), site);
   const rec = Y.record('samrat', { id: 'samrat-1', day: { kali: N }, reading: Y.readingOfQuantities('samrat', q), kapala: L.kapalaOfAsus(L.turnAsusBetween(rise, t0)), synthetic: true, generator: GEN });
   assert.deepEqual(L.KINDS.yantra.fields, ['yantra', 'body', 'reading', 'kapala', 'calibration']);
@@ -606,7 +606,7 @@ test('the kind "ayananta-yugma" [theorem, synthetic]: ε and the latitude from t
   const NK = day(2026, 6, 21), NM = day(2025, 12, 21);
   const eps0 = Dh.SS_EPSILON_DEG;
   // φ and ε in vikalā: north of the tropic, inside it (the karka Sun north of the zenith), the equator, the south
-  for (const [phi, eps] of [[83448, 84375], [100000, 84000], [39060, 86311], [0, 86400], [-108000, 84375], [-83448, 84375]]) {
+  for (const [phi, eps] of [[PHI_V, 84375], [100000, 84000], [39060, 86311], [0, 86400], [-108000, 84375], [-PHI_V, 84375]]) {
     const r = { id: 'y', kind: 'ayananta-yugma', karka: noonAt(NK, phi - eps), makara: noonAt(NM, phi + eps), sigma: SIGMA10 };
     const x = L.solsticePair(r);
     assert.deepEqual([x.epsilon.vikala, x.latitude.vikala], [eps, phi], `φ ${phi}, ε ${eps}`);
@@ -619,11 +619,11 @@ test('the kind "ayananta-yugma" [theorem, synthetic]: ε and the latitude from t
   const odd = L.solsticePair({ id: 'o', kind: 'ayananta-yugma', karka: noonAt(NK, 1), makara: noonAt(NM, 4), sigma: SIGMA10 });
   assert.deepEqual([odd.epsilon.vikala, odd.latitude.vikala, odd.epsilon.exact, odd.latitude.exact], [1.5, 2.5, '3/2 vikalā', '5/2 vikalā']);
 
-  // through the ledger, at Ujjayinī (23.18° = 83,448 vikalā), with the prediction written first
+  // through the ledger, at Ujjayinī (the site's latitude in whole vikalā, meridian.js), with the prediction written first
   let l = L.create({ site: SITE });
   l = L.append(l, { id: 'g-ayana', kind: 'ganita', day: { kali: NK }, for: 'ayananta-yugma', model: 'the text: ε = arc of 1397/3438 (SS 2.28)',
     values: { epsilon: L.arcOfDegrees(eps0, true) }, synthetic: true, generator: GEN_FRAME }, { at: NM - 1 });
-  const rec = { id: 'ayana-2026', kind: 'ayananta-yugma', karka: noonAt(NK, 83448 - 84375), makara: noonAt(NM, 83448 + 84375), sigma: SIGMA10,
+  const rec = { id: 'ayana-2026', kind: 'ayananta-yugma', karka: noonAt(NK, PHI_V - 84375), makara: noonAt(NM, PHI_V + 84375), sigma: SIGMA10,
     ganita: 'g-ayana', synthetic: true, generator: GEN_FRAME };
   l = L.append(l, rec, { at: NK + 1 });
   assert.equal(l.entries[1].at, NK + 1);
@@ -631,25 +631,25 @@ test('the kind "ayananta-yugma" [theorem, synthetic]: ε and the latitude from t
   assert.ok(cert.ok, reasonsOf(cert));
   const out = L.reduce(L.seal(l), { allowSynthetic: true });
   const r = out.records.find((x) => x.id === 'ayana-2026');
-  assert.deepEqual([r.kind, r.day, r.epsilon.vikala, r.latitude.vikala, r.observed.daysApart, r.ganita.id], ['ayananta-yugma', NK, 84375, 83448, NK - NM, 'g-ayana']);
-  assert.ok(Math.abs(r.antara.latitudeArcmin) < 1e-9 && r.site.latitudeDeg === 23.18, JSON.stringify(r.antara));
+  assert.deepEqual([r.kind, r.day, r.epsilon.vikala, r.latitude.vikala, r.observed.daysApart, r.ganita.id], ['ayananta-yugma', NK, 84375, PHI_V, NK - NM, 'g-ayana']);
+  assert.ok(Math.abs(r.antara.latitudeArcmin) < 1e-9 && r.site.latitudeDeg === PHI_V / 3600, JSON.stringify(r.antara));
   assert.ok(Math.abs(r.antara.epsilonArcmin + 32.26) < 0.01, `${r.antara.epsilonArcmin}`);     // 23°26′15″ against the text's 23°58′30.65″
   for (const re of [/Geometric/, /Refraction does not cancel/, /arc of 1397\/3438/, /nothing measured is applied/]) assert.match(r.note, re);
   assert.deepEqual(out.warnings, []);
   assert.deepEqual(out.summary.ayanantaYugma.map((x) => [x.id, x.epsilonDeg, x.latitudeDeg, x.textEpsilonDeg, x.preview, x.applied]),
-    [['ayana-2026', 84375 / 3600, 83448 / 3600, eps0, true, false]]);
+    [['ayana-2026', 84375 / 3600, PHI_V / 3600, eps0, true, false]]);
   // nothing is applied: the ledger keeps its place, and the text's ε is what it was
-  assert.equal(out.site.latitude, 23.18);
+  assert.equal(out.site.latitude, PHI_V / 3600);
   assert.ok(Object.isFrozen(Dh) && Dh.SS_EPSILON_DEG === eps0);
 
   // a noon far from its solstice by the text's own Sun is reported, not refused
-  const far = L.append(L.create({ site: SITE }), { ...rec, ganita: undefined, karka: noonAt(day(2026, 4, 21), 83448 - 84375) }, { at: NK + 1 });
+  const far = L.append(L.create({ site: SITE }), { ...rec, ganita: undefined, karka: noonAt(day(2026, 4, 21), PHI_V - 84375) }, { at: NK + 1 });
   const fo = L.reduce(far, { allowSynthetic: true });
   assert.equal(fo.warnings.length, 1);
   assert.match(fo.warnings[0], /^ayana-2026: the karka noon .* from the karka solstice by the text's Sun; it is reduced as a solstice noon/);
 
   const refused = (mutate, re) => { const x = clone(rec); delete x.ganita; mutate(x); assert.throws(() => L.append(L.create({ site: SITE }), x, { at: NK + 1 }), re); };
-  refused((x) => { [x.karka, x.makara] = [x.makara, x.karka]; }, /at the makara noon the Sun must stand further south than at the karka noon \(karka 46° 37′ 3″ south of the zenith, makara 0° 15′ 27″ north of the zenith\)/);
+  const dms = (v) => `${Math.floor(v / 3600)}° ${Math.floor(v % 3600 / 60)}′ ${v % 60}″`;   refused((x) => { [x.karka, x.makara] = [x.makara, x.karka]; }, new RegExp(`at the makara noon the Sun must stand further south than at the karka noon \\(karka ${dms(PHI_V + 84375)} south of the zenith, makara ${dms(84375 - PHI_V)} north of the zenith\\)`));
   refused((x) => { x.makara.disha = 'N'; }, /further south/);
   refused((x) => { x.makara.natamsha = { amsha: 90 }; }, /less than 90°: at noon the Sun stands above the horizon/);
   refused((x) => { x.karka.day = x.makara.day; }, /on one day/);
@@ -722,7 +722,7 @@ test('[FRAME] vedha-lekha.js is sovereign: the gate\'s own names, only sovereign
 
 test('sunrise and sunset by one rule: the day they bound is the pañcāṅga\'s to a second (council G-3)', () => {
   const P = require('./panchanga.js'), Kd = require('./kala-dvara.js');
-  const site = { latitude: 23.18, deshantara: 0 };
+  const site = { latitude: PHI_V / 3600, deshantara: 0 };
   const N0 = Kd.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
   for (let N = N0; N < N0 + 365; N += 7) {
     const d = (L.sunsetAt(N, site) - L.sunriseAt(N, site)) - (P.sunset(N, site) - P.sunrise(N, site));

@@ -16,7 +16,7 @@ const ZI_NAMES = ['mod', 'N', 'NM', 'fromMs', 'bhoga', 'AMSA', 'RASI', 'toMs', '
   'ashtakavarga', 'VARGA_N', 'R', 'PADA', 'KARANA', 'DASHA'];
 const AM_NAMES = ['at', 'drikShape', 'lunarEclipse', 'solarEclipse', 'sunPair'];
 const ROHTAK = { ms: Date.UTC(1993, 0, 13, 15, 30), lat: 28.8955, lon: 76.6066 };     // the D11 check's chart: 1993-01-13 21:00 IST
-const UJJAIN = { ms: Date.UTC(2026, 9, 30, 6, 30), lat: 23.1765, lon: 75.7885 };
+const UJJAIN = { ms: Date.UTC(2026, 9, 30, 6, 30), lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: require('../yantra/meridian.js').MERIDIAN_DEG };   // the site (meridian.js)
 const jdOf = (ms) => ms / 86400000 + 2440587.5;
 const deg = (sp) => ZI.toDeg(sp);
 const BODY = { surya: 'sun', chandra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn', rahu: 'rahu', ketu: 'ketu' };

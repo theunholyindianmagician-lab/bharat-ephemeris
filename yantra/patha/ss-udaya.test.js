@@ -4,7 +4,7 @@
  * the text's own statements, against its own internal identities, and against the sphere (only to measure how far the
  * text's arithmetic is from it — the sphere is not used to compute anything in the module).
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const { test } = require('node:test');
 // This suite checks the text as written: its 24-entry sine table (withSine('table')). The engine's default sine is
 // Mādhava's (owner, 2026-10-07); ss-madhava.test.js measures what that changes.
@@ -15,13 +15,13 @@ const K = require('./kala-dvara.js');
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const mod = (a, m) => ((a % m) + m) % m;
 const EPS = Math.asin(1397 / 3438);                                         // the text's greatest declination, for the sphere comparisons
-const UJJAIN = { latitude: 23.18, deshantara: 0.05 };
+const UJJAIN = { latitude: SITE_LAT, deshantara: 0 };
 
 test('3.42-3.45: from 1397 the Laṅkā risings are 3.44\'s 1670, 1795, 1935 to within an asu; any place\'s twelve add to the turn', () => {
   const l = U.lankaRisings();
   [1670, 1795, 1935].forEach((v, i) => assert.ok(Math.abs(l[i] - v) < 1.5, `${v} vs ${l[i].toFixed(2)}`));
   assert.ok(Math.abs(l[0] + l[1] + l[2] - 5400) < 1e-9);
-  for (const lat of [0, 12, 23.18, 28.6]) {
+  for (const lat of [0, 12, SITE_LAT, 28.6]) {
     const rs = U.risings(U.palabhaOf(lat));
     assert.ok(Math.abs(rs.reduce((a, b) => a + b) - 21600) < 1e-9, 'a turn is 21,600 asus');
     for (let i = 0; i < 6; i++) assert.equal(rs[i], rs[11 - i], '3.45: Tulā… Mīna are Meṣa… Kanyā reversed');
@@ -31,7 +31,7 @@ test('3.42-3.45: from 1397 the Laṅkā risings are 3.44\'s 1670, 1795, 1935 to 
 });
 
 test('2.60-2.62: the cara by the table is the sphere\'s ascensional difference to within an asu', () => {
-  for (const lat of [10, 23.18, 35]) {
+  for (const lat of [10, SITE_LAT, 35]) {
     const pb = U.palabhaOf(lat);
     assert.ok(Math.abs(pb - 12 * Math.tan(lat * D2R)) < 0.01, 'palabhā = 12 tan φ by the table');
     for (let lam = 0; lam < 360; lam += 7.5) {
@@ -40,11 +40,11 @@ test('2.60-2.62: the cara by the table is the sphere\'s ascensional difference t
       assert.ok(Math.abs(U.caraAsus(lam, pb) - exact) < 1, `φ ${lat}, λ ${lam}`);
     }
   }
-  assert.ok(Math.abs(U.halfDay(90, U.palabhaOf(23.18)) / 360 - 16.83) < 0.01, 'Ujjain\'s longest half-day ≈ 16.83 ghaṭīs: 15 + asin(tan φ tan ε) in asus');
+  assert.ok(Math.abs(U.halfDay(90, U.palabhaOf(SITE_LAT)) / 360 - 16.83) < 0.01, 'Ujjain\'s longest half-day ≈ 16.83 ghaṭīs: 15 + asin(tan φ tan ε) in asus');
 });
 
 test('3.46-3.50: the literal lagna equals the ascension rule; at sunrise the lagna is the Sun; 3.50 adds up', () => {
-  const rs = U.risings(U.palabhaOf(23.18));
+  const rs = U.risings(U.palabhaOf(SITE_LAT));
   for (const sun of [3, 47.5, 118, 181, 266.6, 359]) {
     assert.ok(Math.abs(mod(U.lagna(sun, 0, rs) - sun + 180, 360) - 180) < 1e-9, 'sunrise');
     for (const since of [100, 3000, 9000, 15000, 21000]) {
@@ -67,7 +67,7 @@ test('the text\'s lagna against the sphere: within 0.4° at Laṅkā and 1.1° a
     }
     return [mx, mxMC];
   };
-  const [l0, m0] = worst(0), [l23] = worst(23.18);
+  const [l0, m0] = worst(0), [l23] = worst(SITE_LAT);
   assert.ok(l0 < 0.4 && m0 < 0.4 && l23 < 1.1, `Laṅkā ${l0.toFixed(3)}°, MC ${m0.toFixed(3)}°, Ujjayinī ${l23.toFixed(3)}°`);
   assert.ok(l23 > 0.5, 'and the difference is real, not rounding');
   // through the pañcāṅga: the same instant, both methods
@@ -80,7 +80,7 @@ test('the text\'s lagna against the sphere: within 0.4° at Laṅkā and 1.1° a
 });
 
 test('the text\'s lagna by each point\'s own rising (3.42 at the point, 2.61-2.63): within 0.3° of the sphere at every latitude — the table\'s own limit — where 3.46-3.48\'s proportion reaches 1.7° at 35°', () => {
-  for (const lat of [0, 12, 23.18, 28.6, 35]) {
+  for (const lat of [0, 12, SITE_LAT, 28.6, 35]) {
     const pb = U.palabhaOf(lat), phi = lat * D2R; let own = 0, lin = 0, mc = 0;
     for (let r = 0; r < 360; r += 1) {
       const ramc = r * D2R;
@@ -96,7 +96,7 @@ test('the text\'s lagna by each point\'s own rising (3.42 at the point, 2.61-2.6
 });
 
 test('7.8-7.10 at the horizon: a northern latitude sets later (west +) and rises earlier (east −); āyana by the declination of λ + 90°', () => {
-  const pb = U.palabhaOf(23.18);
+  const pb = U.palabhaOf(SITE_LAT);
   const w = U.drkkarma(100, 240, pb, 'west'), e = U.drkkarma(100, 240, pb, 'east');
   assert.ok(w.aksaArcmin > 0 && e.aksaArcmin < 0 && Math.abs(w.aksaArcmin + e.aksaArcmin) < 1e-12);
   assert.ok(Math.abs(w.aksaArcmin - 240 * pb / 12) < 1e-12);
@@ -131,14 +131,14 @@ test('each body\'s own horizon (2.58, 2.61-2.63, 3.42 at the point): within 0.55
   assert.ok(Math.abs(U.rightAscension(30) - l[0]) < 1e-9 && Math.abs(U.rightAscension(60) - l[0] - l[1]) < 1e-9 && U.rightAscension(90) === 5400);
   for (let lam = 0; lam < 360; lam += 1) assert.ok(U.rightAscension(lam + 1) > U.rightAscension(lam) || lam === 359);
   // rising and setting are a half-day either side of the meridian: their difference is twice the half-day
-  const pb = U.palabhaOf(23.18);
+  const pb = U.palabhaOf(SITE_LAT);
   assert.ok(Math.abs(mod(U.horizonAsus(90, U.kranti(90), pb, 'west') - U.horizonAsus(90, U.kranti(90), pb, 'east'), 21600) - 2 * U.halfDay(90, pb)) < 1e-6);
   const H0 = (phi, d) => Math.acos(Math.max(-1, Math.min(1, -Math.tan(phi) * Math.tan(d)))) * R2D;
   const eq = (lam, beta) => {                                               // the sphere, for measurement only
     const l = lam * D2R, b = beta * D2R;
     return { a: mod(Math.atan2(Math.sin(l) * Math.cos(EPS) - Math.tan(b) * Math.sin(EPS), Math.cos(l)) * R2D, 360), d: Math.asin(Math.sin(b) * Math.cos(EPS) + Math.cos(b) * Math.sin(EPS) * Math.sin(l)) };
   };
-  for (const lat of [0, 23.18, 28.6]) {
+  for (const lat of [0, SITE_LAT, 28.6]) {
     const p = U.palabhaOf(lat), phi = lat * D2R, rs = U.risings(p); let own = 0, aksa = 0;
     for (const beta of [0, 2, -5, 5]) for (let sun = 0; sun < 360; sun += 3) for (const off of [8, 12, 16, 20]) for (const side of ['east', 'west']) {
       const lam = mod(sun + (side === 'east' ? -off : off), 360), s = eq(sun, 0), b = eq(lam, beta);

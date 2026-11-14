@@ -527,7 +527,7 @@
      "verbatim": "assert.ok(sun * 3600 < 10 && moon * 3600 < 30, `Sun ${sun * 3600}″, Moon ${moon * 3600}″`);"
     },
     {
-     "claim": "The pañcāṅga's default lagna (SS 3.42 with Mādhava's sine) is within 0.1″ of the sphere's ascendant over a day at 23.18° N",
+     "claim": "The pañcāṅga's default lagna (SS 3.42 with Mādhava's sine) is within 0.1″ of the sphere's ascendant over a day at the site's latitude (meridian.js)",
      "where": "ss-madhava.test.js:94",
      "verbatim": "assert.ok(e * 3600 < 0.1, `${e * 3600}″`);"
     }
@@ -717,14 +717,14 @@
      "verbatim": "[1670, 1795, 1935].forEach((v, i) => assert.ok(Math.abs(l[i] - v) < 1.5, `${v} vs ${l[i].toFixed(2)}`));"
     },
     {
-     "claim": "The cara by the table is within 1 asu of the sphere's ascensional difference at latitudes 10°, 23.18°, 35°, every 7.5° of longitude.",
+     "claim": "The cara by the table is within 1 asu of the sphere's ascensional difference at latitudes 10°, the site's (meridian.js) and 35°, every 7.5° of longitude.",
      "where": "ss-udaya.test.js:40",
      "verbatim": "assert.ok(Math.abs(U.caraAsus(lam, pb) - exact) < 1, `φ ${lat}, λ ${lam}`);"
     },
     {
-     "claim": "Ujjain's longest half-day (Sun at 90°) is 16.83 ghaṭīs to within 0.01.",
+     "claim": "Ujjain's longest half-day (Sun at 90°) is 16.83 ghaṭīs to within 0.01 (at the site's latitude, meridian.js, since 2026-11-15).",
      "where": "ss-udaya.test.js:43",
-     "verbatim": "assert.ok(Math.abs(U.halfDay(90, U.palabhaOf(23.18)) / 360 - 16.83) < 0.01, 'Ujjain\\'s longest half-day ≈ 16.83 ghaṭīs: 15 + asin(tan φ tan ε) in asus');"
+     "verbatim": "assert.ok(Math.abs(U.halfDay(90, U.palabhaOf(SITE_LAT)) / 360 - 16.83) < 0.01, 'Ujjain\\'s longest half-day ≈ 16.83 ghaṭīs: 15 + asin(tan φ tan ε) in asus');"
     },
     {
      "claim": "The text's linear lagna (3.46-3.48) and madhya-lagna are within 0.4° of the sphere at Laṅkā, and the lagna within 1.1° at Ujjayinī.",
@@ -732,7 +732,7 @@
      "verbatim": "assert.ok(l0 < 0.4 && m0 < 0.4 && l23 < 1.1, `Laṅkā ${l0.toFixed(3)}°, MC ${m0.toFixed(3)}°, Ujjayinī ${l23.toFixed(3)}°`);"
     },
     {
-     "claim": "Lagna and madhya-lagna by each point's own rising (3.42 at the point) are within 0.3° of the sphere at latitudes 0°, 12°, 23.18°, 28.6°, 35°.",
+     "claim": "Lagna and madhya-lagna by each point's own rising (3.42 at the point) are within 0.3° of the sphere at latitudes 0°, 12°, the site's (meridian.js), 28.6°, 35°.",
      "where": "ss-udaya.test.js:93",
      "verbatim": "assert.ok(own < 0.3 && mc < 0.3, `φ ${lat}: own ${own.toFixed(3)}, MC ${mc.toFixed(3)}`);"
     },
@@ -747,7 +747,7 @@
      "verbatim": "assert.ok(mad < 1e-3, `Mādhava ${mad}`);"
     },
     {
-     "claim": "Kālāṃśa by each body's own horizon is within 0.55 of the sphere for ecliptic latitudes up to 5°, at φ 0°, 23.18°, 28.6°.",
+     "claim": "Kālāṃśa by each body's own horizon is within 0.55 of the sphere for ecliptic latitudes up to 5°, at φ 0°, the site's (meridian.js), 28.6°.",
      "where": "ss-udaya.test.js:150",
      "verbatim": "assert.ok(own < 0.55, `φ ${lat}: own ${own.toFixed(2)}`);"
     }
@@ -791,7 +791,7 @@
      "verbatim": "assert.equal(Math.round(a.akshaArcmin), 10 * 60 + 51, `${a.akshaArcmin.toFixed(2)}′`);"
     },
     {
-     "claim": "Declination from the noon shadow: round trip within 1.9′ and within 2.0′ of the sphere, at latitudes 10.85°, 23.18° and 28.6°",
+     "claim": "Declination from the noon shadow: round trip within 1.9′ and within 2.0′ of the sphere, at latitudes 10.85°, the site's (meridian.js) and 28.6°",
      "where": "ss-chaya.test.js:118",
      "verbatim": "assert.ok(rtD < 1.9 && spD < 2.0, report.at(-1));                              // √(144 + s²) is not 12R ÷ koṭijyā on the table"
     },
@@ -882,9 +882,9 @@
      "verbatim": "assert.deepEqual(ecl.map((E) => [E.kind, E.clock.madhya.date, E.total]), [['lunar', '2026-03-03', true], ['lunar', '2026-08-28', true]]);"
     },
     {
-     "claim": "Middles of the two 2026 lunar eclipses at Ujjayinī: 16:21:31 LMT (3 March) and 08:26:25 LMT (28 August).",
+     "claim": "Middles of the two 2026 lunar eclipses at Ujjayinī: 16:21:19 LMT (3 March) and 08:26:13 LMT (28 August), at the site on the D13 meridian (until 2026-11-15 the test's site sat at deśāntara 0.05°: 16:21:31 and 08:26:25 LMT, the same instants).",
      "where": "ss-grahana.test.js:281",
-     "verbatim": "assert.equal(m.clock.madhya.lmt, '16:21:31'); assert.equal(a.clock.madhya.lmt, '08:26:25');"
+     "verbatim": "assert.equal(m.clock.madhya.lmt, '16:21:19'); assert.equal(a.clock.madhya.lmt, '08:26:13');   // LMT at the site (deśāntara 0, meridian.js), computed 2026-11-15"
     },
     {
      "claim": "Five recorded solar eclipses (SDip-72, 74, 77, 79, 80) fall on the recorded civil day at Parameśvara's village on the Nilā.",
@@ -1101,9 +1101,9 @@
      "verbatim": "assert.ok(Math.abs(adhika - expected) <= 1.5, `${adhika} adhika vs ${expected.toFixed(2)}`);"
     },
     {
-     "claim": "Sunrise at Ujjayinī on 7 October 2026 is 06:22:22 IST by the text's rule on its 24 jyās with the udayāntara (owner, 2026-10-27 and 2026-10-28; the sphere's 06:22:23 is asserted two lines below), so 06:00 IST on 8 October is still budhavāra (measured)",
+     "claim": "Sunrise at Ujjayinī on 7 October 2026 is 06:22:27 IST by the text's rule on its 24 jyās with the udayāntara (owner, 2026-10-27 and 2026-10-28; the sphere's 06:22:28 is asserted two lines below), so 06:00 IST on 8 October is still budhavāra (measured; re-measured 2026-11-15 at the site and on the D13 day: it read 06:22:22 and 06:22:23 at 23.1765° on the 75.7885 day)",
      "where": "panchanga.test.js:148",
-     "verbatim": "assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:22');            // [measured] the text's rule on its table"
+     "verbatim": "assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:27');            // [measured] the text's rule on its table (at the site, D13; re-measured 2026-11-15)"
     },
     {
      "claim": "Of the corpus's recorded eclipses only SDip-82 lies more than a day from its syzygy; every one has the Moon under 14° from a node",
@@ -1945,9 +1945,9 @@
      "verbatim": "assert.equal(L.ASUS_PER_DAY, 21600 * Number(M.nakshatra) / Number(M.savana));"
     },
     {
-     "claim": "A circumpolar star 40′ from the pole, by its two meridian transits in the ledger, gives latitude 23.18° and polar distance 40′ exactly",
+     "claim": "A circumpolar star 40′ from the pole, by its two meridian transits in the ledger, gives the site's latitude (in whole vikalā, meridian.js, since 2026-11-15) and polar distance 40′ exactly",
      "where": "vedha-lekha.test.js:433",
-     "verbatim": "assert.ok(dh.exact && Math.abs(dh.latitudeDeg - 23.18) < 1e-12 && Math.abs(dh.polarDistanceDeg * 60 - 40) < 1e-9 && Math.abs(dh.antaraArcmin) < 1e-9, JSON.stringify(dh));"
+     "verbatim": "assert.ok(dh.exact && Math.abs(dh.latitudeDeg - PHI_V / 3600) < 1e-12 && Math.abs(dh.polarDistanceDeg * 60 - 40) < 1e-9 && Math.abs(dh.antaraArcmin) < 1e-9, JSON.stringify(dh));"
     },
     {
      "claim": "A bowl made to run 22 asus fast per turn is found: drift 22/360 ghaṭī, and its rate times 21,622 asus is one turn of 21,600",
@@ -2136,7 +2136,7 @@
     "corpus/calendar/README.md",
     "VEDHA-YANTRA-DESIGN-2026-10-07.md (§23, lines 1527-1558)"
    ],
-   "caveats": "Year start (which Caitra opens a year) is [unverified convention]; month names a [standard rule; no local text]; equal hashes on other JS engines is [reasoning], not measured; the manifest-hash test skips without a manifest; dṛk is not generated (refused outside 1850–2150)."
+   "caveats": "Year start (which Caitra opens a year) is [unverified convention]; month names a [standard rule; no local text]; equal hashes on other JS engines is [reasoning], not measured; the manifest-hash test skips without a manifest; dṛk is not generated (refused outside 1850–2150). Correction appended 2026-11-15 (D13 and rule A): the day count in fromText (SS 1.45-1.47) is the one the three manifests were sealed on, before D13; in this engine the plain text tier counts from midnight on the served meridian (yantra/meridian.js MERIDIAN_DEG) and the paramparā/measured tiers keep their record's own day (RECORD_MERIDIAN_DEG); the manifests are re-sealed on that in the seal step."
   },
   {
    "id": "granthas-editions",

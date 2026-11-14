@@ -10,15 +10,17 @@ const DL = require('../yantra/drk-lambana.js');
 const W = require('../yantra/web.js');
 const { ZI } = require('../spanda/zi-compat.js');
 
-const UJJ = { lat: 23.1765, lon: 75.7885 }, ms = Date.UTC(2026, 9, 30, 17, 51, 37), jd = ms / 86400000 + 2440587.5, t = W.daysOfJd(jd);
+// REFEREE: the coordinate the owner's standalone audit computed its referee values at (HP 59.80′, lambana +55.26′) — the referee's, not the
+// site; this repository cannot recompute that referee, so input and referee stay together (R5). UJJ: the site, for the tests that compare live.
+const REFEREE = { lat: 23.1765, lon: 75.7885 }, UJJ = { lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: require('../yantra/meridian.js').MERIDIAN_DEG }, ms = Date.UTC(2026, 9, 30, 17, 51, 37), jd = ms / 86400000 + 2440587.5, t = W.daysOfJd(jd);
 
 test('the audit instant: HP and the lambana agree with the standalone to 0.2′ on the area law; the two text laws are named and larger', () => {
-  const a = DL.topocentric(t, UJJ.lat, UJJ.lon, 'moon');
+  const a = DL.topocentric(t, REFEREE.lat, REFEREE.lon, 'moon');
   assert.equal(a.distanceLaw, 'area');
   assert.ok(Math.abs(a.horizontalParallaxArcmin - 59.80) < 0.2, `HP ${a.horizontalParallaxArcmin}`);
   assert.ok(Math.abs(a.lambanaArcmin - 55.26) < 0.2, `lambana ${a.lambanaArcmin}`);
   assert.ok(a.altitudeDeg > 19 && a.altitudeDeg < 22 && a.hourAngleDeg < -70, 'the Moon low in the east');
-  for (const law of ['text-linear', 'karna']) { const x = DL.topocentric(t, UJJ.lat, UJJ.lon, 'moon', { distanceLaw: law }); assert.equal(x.distanceLaw, law); assert.ok(x.horizontalParallaxArcmin > 61 && x.horizontalParallaxArcmin < 64, `${law}: ${x.horizontalParallaxArcmin}`); }
+  for (const law of ['text-linear', 'karna']) { const x = DL.topocentric(t, REFEREE.lat, REFEREE.lon, 'moon', { distanceLaw: law }); assert.equal(x.distanceLaw, law); assert.ok(x.horizontalParallaxArcmin > 61 && x.horizontalParallaxArcmin < 64, `${law}: ${x.horizontalParallaxArcmin}`); }
   assert.ok(Math.abs(DL.TEXT_MEAN_DISTANCE - 64.46) < 0.01 && Math.abs(DL.MOON_MEAN_MOTION - 13.17635) < 1e-4);
 });
 

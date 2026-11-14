@@ -6,7 +6,7 @@
  * nothing with it. Every vedha record here is SYNTHETIC: made by the module's own forward model, labelled so, and reduced
  * back. No observation is invented.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -23,7 +23,7 @@ const EPS = Math.asin(1397 / 3438);                                          // 
 const R = 3438;
 const mod = (a, m) => ((a % m) + m) % m;
 const w180 = (a) => mod(a + 180, 360) - 180;
-const UJJAIN = 23.18;
+const UJJAIN = SITE_LAT;
 const P_UJJ = C.palabhaOfLatitude(UJJAIN).palabha;
 const ayanaOf = (lam) => (mod(lam, 360) < 90 || mod(lam, 360) >= 270 ? 'uttara' : 'dakshina');
 const sphere = (lat, lam) => {                                                // φ from the same palabhā, δ from 1397

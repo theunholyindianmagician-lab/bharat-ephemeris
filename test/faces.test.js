@@ -48,7 +48,7 @@ test('the place: 15° east moves the sāvana face by a quarter day\'s spandas...
 });
 
 test('the ZI surface carries the same faces (ganana.faces), lazily, for the place it was asked for', () => {
-  const ms = Date.UTC(2026, 10, 2, 12, 0, 0), D = { lat: 23.1765, lon: W.MERIDIAN_DEG, name: 'Ujjayinī', ms };
+  const ms = Date.UTC(2026, 10, 2, 12, 0, 0), D = { lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: W.MERIDIAN_DEG, name: 'Ujjayinī', ms };   // the site (meridian.js)
   const g = ZI.ganana(D), f = W.faces(2440587.5 + ms / 86400000, D.lon);
   assert.equal(g.faces.savana.ahargana, f.savana.ahargana); assert.ok(g.faces.savana.spandas - f.savana.spandas <= 1n && f.savana.spandas - g.faces.savana.spandas <= 1n);
   assert.ok(g.faces.tau - f.tau <= 1n && f.tau - g.faces.tau <= 1n);

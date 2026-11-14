@@ -7,7 +7,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const W = require('../yantra/web.js');
-const UJJ = [23.1765, W.MERIDIAN_DEG], JD = [2461347.0, 2451545.0, 2456000.25, 2466000.75];   // 2026-11-02, J2000, 2012, 2039
+const UJJ = [require('../yantra/meridian.js').UJJAYINI_LAT_DEG, W.MERIDIAN_DEG], JD = [2461347.0, 2451545.0, 2456000.25, 2466000.75];   // 2026-11-02, J2000, 2012, 2039
 const sec = (a, b) => (a - b) * 86400;
 
 test('the table: four named rules, patha first (the default), each with a machine and a note', () => {

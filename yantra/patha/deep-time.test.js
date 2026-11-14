@@ -21,7 +21,7 @@ const A = require('./ss-ahargana.js');
 const P = require('./panchanga.js');
 const K = require('./kala-dvara.js');
 const SST = require('./ss-tier.js');
-const UJJAYINI = { latitude: 23.1765, deshantara: 0 };
+const UJJAYINI = (tier) => SST.siteFor({ latitude: require('../meridian.js').UJJAYINI_LAT_DEG, longitude: require('../meridian.js').MERIDIAN_DEG }, { samskara: { 'ss+parameshvara': 'parameshvara', ss: null, kerala: 'kerala' }[tier] });   // the site, on the tier's own day count
 const TIERS = ['ss+parameshvara', 'ss', 'kerala'];
 // measured per tier (2026-10-09): the first and last years' starts, and how 2028-29 ends (the Kerala Sun and Moon differ from the text's)
 const FIRST_START = { 'ss+parameshvara': '-50001-12-20', ss: '-50001-12-20', kerala: '-50001-12-18' };
@@ -102,8 +102,8 @@ for (const TIER of TIERS) {
     for (const k of samples) {
       const b = year(k, TIER);
       let N = Math.floor(b.y.start) + 1;               // the first civil day whose sunrise is inside the year
-      let p = PT.panchanga(N, UJJAYINI);
-      if (p.sunrise <= b.y.start) { N++; p = PT.panchanga(N, UJJAYINI); }
+      let p = PT.panchanga(N, UJJAYINI(TIER));
+      if (p.sunrise <= b.y.start) { N++; p = PT.panchanga(N, UJJAYINI(TIER)); }
       assert.ok(p.sunrise < p.sunset && p.sunset < p.nextSunrise && p.sunrise > b.y.start, `Kali ${k}: day order`);
       assert.equal(p.vara, K.varaOfKaliDay(N).name);
       assert.equal(((K.varaOfKaliDay(N).index - v0 - (N - N0)) % 7 + 7) % 7, 0, `Kali ${k}: vāra continuity`);

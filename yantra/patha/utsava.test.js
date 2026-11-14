@@ -4,7 +4,7 @@
  * verse numbers (corpus/surya-siddhanta/numbers.json, "plain"); the festival rules are common practice and are tested
  * only for being applied consistently, never against a printed calendar.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), { UJJAYINI_LAT_DEG: SITE_LAT, MERIDIAN_DEG } = require('../meridian.js');   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -14,7 +14,7 @@ const K = require('./kala-dvara.js');
 const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'surya-siddhanta', 'numbers.json'), 'utf8'));
 const edition = fs.readFileSync(path.join(__dirname, 'editions', 'surya-siddhanta-full-edition.html'), 'utf8');
 const plain = (v, what) => reg.plain.find((x) => x.v === v && x.what.startsWith(what)).n;
-const UJJAYINI = { latitude: 23.18, deshantara: 0 };
+const UJJAYINI = { latitude: SITE_LAT, deshantara: 0 };
 const day = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const block = (id) => edition.match(new RegExp(`<article class="verse" id="${id}">([\\s\\S]*?)</article>`))[1];
 
@@ -101,7 +101,7 @@ test('a kṣaya month keeps the rites of the month it drops (council JY-01): 198
 });
 
 test('a saṅkrānti whose puṇya time is all night goes to the day whose daylight is nearer, never a day before it (council JY-02)', () => {
-  const DELHI = { latitude: 28.6139, deshantara: 77.2090 - 75.7885 }, SRINAGAR = { latitude: 34.0837, deshantara: 74.7973 - 75.7885 };
+  const DELHI = { latitude: 28.6139, deshantara: 77.2090 - MERIDIAN_DEG }, SRINAGAR = { latitude: 34.0837, deshantara: 74.7973 - MERIDIAN_DEG };
   let night = 0;
   for (const site of [DELHI, SRINAGAR]) for (let y = 1900; y < 2100; y++) {
     const x = U.festivals(day(y, 1, 5), day(y, 1, 25), site, { rules: U.RULES.filter((r) => r.solar === 9) })[0];
@@ -117,7 +117,7 @@ test('a saṅkrānti whose puṇya time is all night goes to the day whose dayli
 
 test('a polar site loses no year: festivals no day can hold are listed as unplaced, never thrown (page-builder report)', () => {
   for (const latitude of [65, 78.22]) {
-    const f = U.festivals(day(2026, 1, 1), day(2027, 1, 1), { latitude, deshantara: 25 - 75.7885 });
+    const f = U.festivals(day(2026, 1, 1), day(2027, 1, 1), { latitude, deshantara: 25 - MERIDIAN_DEG });
     assert.ok(Array.isArray(f.unplaced));
     assert.ok(f.unplaced.length > 0, `${latitude}°: some rule has no window`);
     for (const u of f.unplaced) assert.match(u.reason, /no civil day near the tithi/);
@@ -175,7 +175,7 @@ test('D16 (owner decision 2026-10-29): Smārta and Vaiṣṇava dates side by si
   const REF = { 2026: ['2026-09-04', '2026-09-04'], 2027: ['2027-08-24', '2027-08-25'], 2028: ['2028-08-13', '2028-08-13'], 2029: ['2029-08-31', '2029-09-01'], 2030: ['2030-08-20', '2030-08-21'] };
   const rules = UD.RULES.filter((r) => r.tradition);
   assert.deepEqual(rules.map((r) => r.id).sort(), ['devashayani-ekadashi', 'devashayani-ekadashi-vaishnava', 'janmashtami', 'janmashtami-vaishnava', 'prabodhini-ekadashi', 'prabodhini-ekadashi-vaishnava']);
-  for (const [lat, lon] of [[23.1765, 75.7682], [28.6139, 77.2090]]) {
+  for (const [lat, lon] of [[SITE_LAT, MERIDIAN_DEG], [28.6139, 77.2090]]) {
     const site = { latitude: lat, deshantara: lon - MER };
     for (const y of [2026, 2027, 2028, 2029, 2030]) {
       const f = UD.festivals(day(y, 1, 1), day(y + 1, 1, 1), site, { rules });

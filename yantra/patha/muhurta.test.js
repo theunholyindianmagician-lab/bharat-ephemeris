@@ -11,7 +11,7 @@ const D = require('./dhruva.js');
 const K = require('./kala-dvara.js');
 const canon = require('./corpus/bphs/canon.json');
 const verse = (c, n) => canon.chapters[String(c)].verses.find((v) => v.n === n).iast;
-const UJJAYINI = { latitude: 23.18, deshantara: 0 };
+const UJJAYINI = { latitude: require('../meridian.js').UJJAYINI_LAT_DEG, deshantara: 0 };   // the site (meridian.js)
 const day = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const mod = (a, m) => ((a % m) + m) % m;
 
@@ -132,7 +132,7 @@ test('deep time: muhūrtas, lagnas and pātas end at Kali day 8,388,700 (past 2^
 });
 
 test('a polar day has no windows and says so', () => {
-  const N = day(2026, 6, 21), POLAR = { latitude: 78.22, deshantara: 15.6 - 75.7885 };
+  const N = day(2026, 6, 21), POLAR = { latitude: 78.22, deshantara: 15.6 - require('../meridian.js').MERIDIAN_DEG };
   assert.equal(P.sunrise(N, POLAR), null);
   for (const list of [M.varjya(N, POLAR), M.lagnas(N, POLAR)]) { assert.deepEqual(list, []); assert.equal(list.polar, true); }
   assert.equal(M.muhurtas(N, POLAR), null);

@@ -10,7 +10,7 @@
  *   at Ujjayinī's equinox [measured: ss-chaya.test.js]; a kapāla read to the prāṇa with a vināḍī of contact error
  *   [unverified: the vināḍī is an assumption, §4.4]; Moon–star timings to two vināḍī [assumption].
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -30,7 +30,7 @@ const w180 = (a) => mod(a + 180, 360) - 180;
 const bhuta = (values) => Number(values.map((v) => String(v).split('').reverse().join('')).join('').split('').reverse().join(''));   // first word = units
 const dayOf = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const T0 = dayOf(2026, 1, 1);
-const UJJ = { name: 'Ujjayinī (synthetic site)', latitude: 23.18, deshantara: 0 };   // the latitude ss-chaya.test.js uses
+const UJJ = { name: 'Ujjayinī (synthetic site)', latitude: SITE_LAT, deshantara: 0 };   // the latitude ss-chaya.test.js uses
 const ratEq = (a, b) => a.num * b.den === b.num * a.den;
 // times on the turn clock (D1c): a BigInt of spandas or an exact {num, den}; addT(a, b, k) = a + k·b
 const addT = (a, b, k = 1n) => { const x = typeof a === 'bigint' ? { num: a, den: 1n } : a, y = typeof b === 'bigint' ? { num: b, den: 1n } : b; return { num: x.num * y.den + k * y.num * x.den, den: x.den * y.den }; };
@@ -102,8 +102,8 @@ test('[theorem, measured] at the text\'s values the model IS sphuta.js, ss-graha
   const mine = SK.synthesize({ epoch: T0, crescents: { site: UJJ, from: T0 + 1, to: T0 + 365 } }).map((o) => o.N);
   assert.deepEqual(mine.filter((N) => N >= vis[0] && N <= vis.at(-1)), vis);
   // a noon shadow of the model is ss-chaya's of the text's sāyana Sun
-  const t = T0 + 80.5, n = C.noonShadow(mod(S.sphutaAtDays(t).sun + S.ayanamshaSS(S.spandasOfDays(t)), 360), C.palabhaOfLatitude(23.18).palabha);
-  assert.ok(Math.abs(C.noonShadow(M.sayanaSun(t), C.palabhaOfLatitude(23.18).palabha).chaya - n.chaya) < 1e-12);
+  const t = T0 + 80.5, n = C.noonShadow(mod(S.sphutaAtDays(t).sun + S.ayanamshaSS(S.spandasOfDays(t)), 360), C.palabhaOfLatitude(SITE_LAT).palabha);
+  assert.ok(Math.abs(C.noonShadow(M.sayanaSun(t), C.palabhaOfLatitude(SITE_LAT).palabha).chaya - n.chaya) < 1e-12);
 });
 
 test('[synthetic] the closed loop without noise: nine moved parameters come back, from shadows, eclipse contacts and Moon–star timings', () => {
@@ -361,7 +361,7 @@ test('[FRAME] samskara.js is sovereign: it requires only the sovereign files, na
   assert.throws(() => SK.samskara(ok, { epoch: T0, params: ['sun.epoch', 'moon.wobble'] }), /unknown parameter/);
   assert.throws(() => SK.samskara(ok, { canon: 'aryabhata', epoch: T0 }), /madhyama observations only/);
   // the owner's shadow file (ss-chaya.js, vedha-chaya/1) enters as the same noon-shadow equations
-  const file = { format: C.FORMAT, site: { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: 23.18 }, records: ok.map((o) => ({ id: o.id, kind: 'madhyahna', day: o.day, chaya: o.chaya, dir: o.dir, ayana: o.ayana, synthetic: true, generator: o.generator })) };
+  const file = { format: C.FORMAT, site: { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: SITE_LAT }, records: ok.map((o) => ({ id: o.id, kind: 'madhyahna', day: o.day, chaya: o.chaya, dir: o.dir, ayana: o.ayana, synthetic: true, generator: o.generator })) };
   const fromFile = SK.fromVedha(file);
   const a = SK.samskara(fromFile, { epoch: T0, params: ['sun.epoch'], bija: false }), b = SK.samskara(ok, { epoch: T0, params: ['sun.epoch'], bija: false });
   assert.ok(Math.abs(a.params['sun.epoch'].delta - b.params['sun.epoch'].delta) < 1e-6 && a.tag === '[synthetic]');
@@ -412,7 +412,7 @@ test('[measured §4.5] a rate only from two epochs at least ten years apart: the
 
 test('[the owner\'s ledger] fromLedger: a certified vedha-lekha/1 file becomes saṃskāra observations — the lunar contacts one grahana, the evening crescent a darshana, the Moon on a junction star a polar candra at its dhruvaka; transits and solar contacts are named as not used', () => {
   const GEN = 'samskara.test.js: a ledger made from the text\'s own predictions, the bowl read 2 vināḍī late (SYNTHETIC)';
-  const site = { latitude: 23.18, deshantara: 0 }, MS = (() => { const p = V.placeOf(site); return { latitude: p.latitude, deshantara: p.deshantara, palabha: p.palabha }; })();
+  const site = { latitude: SITE_LAT, deshantara: 0 }, MS = (() => { const p = V.placeOf(site); return { latitude: p.latitude, deshantara: p.deshantara, palabha: p.palabha }; })();
   const lunar = GH.eclipsesBetween(dayOf(2027, 2, 1), dayOf(2027, 3, 1), MS).find((e) => e.kind === 'lunar');
   let NL = Math.floor(lunar.contacts.sparsha); while (V.sunriseAt(NL, MS) > lunar.contacts.sparsha) NL--;
   const late = 12;                                                                   // 2 vināḍī = 12 asus of the turn
@@ -470,7 +470,7 @@ test('[decision 36] the default correction is robust: every record used as the f
 });
 
 test('[synthetic, council KH-03] solar contacts enter the fit: at the text\'s values the model gives ss-grahana\'s contacts, and a moved Moon and node come back from them', () => {
-  const site = { latitude: 23.18, deshantara: 0 };
+  const site = { latitude: SITE_LAT, deshantara: 0 };
   const sols = GH.eclipsesBetween(dayOf(2026, 1, 1), dayOf(2040, 1, 1), site).filter((e) => e.kind === 'solar' && e.contacts.sparsha !== null && e.contacts.moksha !== null);
   assert.ok(sols.length >= 5, `${sols.length} solar eclipses`);
   const X0 = SK.solarEclipseOnModel(SK.model({}, { epoch: T0 }), sols[0].middle, site);
@@ -484,7 +484,7 @@ test('[synthetic, council KH-03] solar contacts enter the fit: at the text\'s va
 });
 
 test('[council KH-03] an eclipse seen or not seen, untimed, is an inequality on 6.13\'s limit; at the text\'s values its sign is the text\'s own verdict', () => {
-  const site = { latitude: 23.18, deshantara: 0 };
+  const site = { latitude: SITE_LAT, deshantara: 0 };
   const list = GH.eclipsesBetween(dayOf(2026, 1, 1), dayOf(2031, 1, 1), site);
   for (const E of list) {
     const body = E.kind === 'lunar' ? 'candra' : 'surya';
@@ -499,7 +499,7 @@ test('[council KH-03] an eclipse seen or not seen, untimed, is an inequality on 
 
 // A partial eclipse has no inner contacts; absence must never become the middle time.
 test('solar model preserves absent contacts and rejects unknown contact names', () => {
-  const model = SK.model({}), site = { latitude: 23.1765, deshantara: 0 };
+  const model = SK.model({}), site = { latitude: SITE_LAT, deshantara: 0 };
   const text = GH.solarEclipse(1870377, site);
   assert.equal(text.contacts.nimilana, null);
   const eclipse = SK.solarEclipseOnModel(model, 1870377, site);

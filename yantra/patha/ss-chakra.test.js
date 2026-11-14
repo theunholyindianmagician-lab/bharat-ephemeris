@@ -1,7 +1,7 @@
 'use strict';
 // ss-chakra.js: the cycles of the text's yutis and pāta-gates, from its integers — the rule against the text's own events.
 const test = require('node:test');
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('fs');
 const path = require('path');
 const X = require('./ss-chakra.js');
@@ -106,7 +106,7 @@ test('[MEASURED] the pāta\'s gate: Śukra\'s transits (its latitude under the h
 });
 
 test('[MEASURED] the eclipses of the text keep the saros: a lunar eclipse 223 amāvāsyās later, 1950–2050', (t) => {
-  const site = { latitude: 23.18, deshantara: 0 }, all = H.eclipsesBetween(KD(1950), KD(2069), site), syn = X.eclipseCycles().synodic;
+  const site = { latitude: SITE_LAT, deshantara: 0 }, all = H.eclipsesBetween(KD(1950), KD(2069), site), syn = X.eclipseCycles().synodic;
   const lunar = all.filter((e) => e.kind === 'lunar' || e.lunar || /lunar|candra/i.test(String(e.kind || e.type || '')));
   const tOf = (e) => (typeof e.middle === 'number' ? e.middle : e.t), base = lunar.filter((e) => tOf(e) < KD(2051));
   const again = base.filter((e) => lunar.some((f) => Math.abs(tOf(f) - tOf(e) - 223 * syn) < 1));

@@ -4,7 +4,8 @@
  * A tier counts its civil day from a midnight on one meridian: the plain text on the served one (meridian.js MERIDIAN_DEG, D13),
  * every paramparā/measured tier on its record's (RECORD_MERIDIAN_DEG, rule A: a record keeps the day it was measured on). The
  * place's local time is t + deśāntara/360 only when the deśāntara is counted from the SAME meridian as t. Until 2026-11-15 the
- * record tiers took t on the record's day and the deśāntara from the served meridian, so their local time ran 4.872 s ahead:
+ * record tiers took t on the record's day and the deśāntara from the served meridian, so their local time ran ahead by the record
+ * offset ((RECORD_MERIDIAN_DEG − MERIDIAN_DEG)/360 d):
  * the meridian (and the lagna) 73″ east, sunrise and sunset 4.9 s early, against the physical instant they were measured on.
  * These tests fail on that code and hold on the fix (siteOn in ss-tier.js). pramāṇa: गणित (the identity) · दृक् (the referee).
  */
@@ -37,7 +38,7 @@ test("SS 3.42 on every tier: the meridian puts the tier's mean Sun at the hour a
 test('the measured tiers keep the sidereal time they were measured to: their meridian stands on the udaya-bīja rotation within its own error', () => {
   // two of the owner's measurements of the same sky, independent of each other: the tiers' measured rotation (fitted to the own
   // series' sidereal time) and the udaya-bīja star-rotation (fitted to the owner's sky, rms 2″). On one chronology they agree to a
-  // few arcseconds; with the record's day and the served deśāntara mixed they stood 73″ apart (4.872 s of the Earth's turning)
+  // few arcseconds; with the record's day and the served deśāntara mixed they stood 73″ apart (the record offset of the Earth's turning)
   for (const opts of MEASURED) {
     const d = [];
     for (const site of SITES) for (const jd of JDS) d.push(wrap(ST.meridian(jd, site, opts).ramcDeg - UB.lagna(MER.daysOfJd(jd), site.latitude, site.longitude).ramc) * 3600);

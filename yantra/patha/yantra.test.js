@@ -13,7 +13,7 @@
  * labelled `synthetic: true` with its generator, and never stored. Sizes are DEMO sizes: demo, not a measurement.
  * No modern ephemeris is computation, seed or referee.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -33,7 +33,7 @@ const mod = (a, m) => ((a % m) + m) % m;
 const w180 = (a) => mod(a + 180, 360) - 180;
 const day = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });
 const N0 = day(2026, 10, 7);
-const LATS = [1, 10.85, 19, 23.18, 28, 35, 45, 55];
+const LATS = [1, 10.85, 19, SITE_LAT, 28, 35, 45, 55];
 const DAYS = Array.from({ length: 24 }, (_, i) => N0 + i * 16);       // a year, every 16 days
 const HOURS = [0.29, 0.34, 0.4, 0.46, 0.5, 0.54, 0.6, 0.66, 0.71];    // fractions of the civil day at the place
 const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus', 'surya-siddhanta', 'yogatara.json'), 'utf8'));
@@ -172,7 +172,7 @@ test('[measured] the hour angle from the turn: 3.42 at the point is the sphere\'
     maxOf(m, 'ascension (asus)', w180((U.rightAscension(lam) - ra) / 60) * 60);
     maxOf(m, 'declination (″)', (U.kranti(lam) - deltaOf(lam) * R2D) * 3600);
   }
-  for (const { st } of grid([23.18], DAYS, [0.3, 0.5, 0.7])) {             // nata = the meridian's asus less the ascension
+  for (const { st } of grid([SITE_LAT], DAYS, [0.3, 0.5, 0.7])) {             // nata = the meridian's asus less the ascension
     assert.ok(Math.abs(w180((st.meridianAsus - st.raAsus - st.natAsus) / 60)) < 1e-9);
   }
   assert.ok(m['ascension (asus)'] < 1e-3 && m['declination (″)'] < 0.01, fmt(m));
@@ -229,7 +229,7 @@ test('śaṅku: the instrument\'s noon shadow is ss-chaya.js\'s noonShadow; its 
   for (const k of ['shadowTip vs noonShadow, z < 5° (″)', 'any hour: shadowTip length vs the instrument, z < 5° (″)']) assert.ok((m[k] || 0) < 1.5, `${k}: ${fmt(m)}`);
   assert.ok(m['gnomon of 30 aṅgula: scaled (″)'] < 0.02 && m['noon(λ) wraps noonShadow (aṅgula)'] < 1e-12 && m['latitude from the palabhā (″)'] < 1e-6, fmt(m));
   // graduation: the noon shadows of the sign ends grow from the summer solstice to the winter one
-  const gr = Y.shanku({ site: { latitude: 23.18 } }).graduation();
+  const gr = Y.shanku({ site: { latitude: SITE_LAT } }).graduation();
   const noonS = (lam) => gr.signEnds.find((x) => x.lambda === lam).noon;
   assert.ok(noonS(90).chaya < noonS(60).chaya && noonS(60).chaya < noonS(30).chaya && noonS(30).chaya < noonS(0).chaya && noonS(0).chaya < noonS(330).chaya && noonS(330).chaya < noonS(300).chaya && noonS(300).chaya < noonS(270).chaya);
   t.diagnostic(`[measured] ${fmt(m)}`);
@@ -239,7 +239,7 @@ test('kapālaka (13.23): a true bowl sinks 60 times between two transits of one 
   const bowl = Y.kapalaka(), out = [];
   assert.equal(bowl.NOMINAL_SINKS, 60);
   assert.equal(K.SPANDAS_PER_GHATI * 60n, K.SPANDAS_PER_DAY, 'a sinking is a nāḍī: 60 to the turn (1.11-1.12)');
-  for (const name of ['Citrā', 'Revatī', 'Maghā', 'Śravaṇa']) for (const N of [N0, N0 + 100, N0 + 200]) for (const lat of [10.85, 23.18, 45]) {
+  for (const name of ['Citrā', 'Revatī', 'Maghā', 'Śravaṇa']) for (const N of [N0, N0 + 100, N0 + 200]) for (const lat of [10.85, SITE_LAT, 45]) {
     const tr = bowl.transits(N, STAR[name], { latitude: lat, deshantara: 0 });
     const sinks = bowl.sinksBetween(tr.t1, tr.t2, 360);
     out.push(Math.abs(sinks - 60));
@@ -271,7 +271,7 @@ test('kapālaka (13.23): a true bowl sinks 60 times between two transits of one 
   // the ledger record is the README's kapala kind
   const rec = bowl.record({ id: 'bowl', star: 'Citrā', count: { ghati: 60 }, synthetic: true, generator: 'yantra.test.js (SYNTHETIC)' });
   assert.deepEqual(Object.keys(rec).sort(), ['count', 'generator', 'id', 'kind', 'star', 'synthetic']);
-  assert.ok(C.validate({ format: C.FORMAT, site: { latitude: 23.18 }, records: [rec] }));
+  assert.ok(C.validate({ format: C.FORMAT, site: { latitude: SITE_LAT }, records: [rec] }));
   t.diagnostic(`[measured] a true bowl between two transits: |sinks − 60| ≤ ${Math.max(...out).toExponential(2)} (the ayanāṃśa's motion in a day)`);
 });
 
@@ -299,7 +299,7 @@ test('gola (13.3-13.17): 180 aṅgulas a ring is half an aṅgula a degree; the 
   }
   assert.ok(m['radius vs 180 ÷ 2π (relative)'] < 4e-8 && m['diurnal radius vs r cos δ'] < 1e-6 && m['from the equator vs δ ÷ 2 (aṅgula)'] < 1e-6, fmt(m));
   assert.ok(m['half-day vs the sphere (asus)'] < 1e-3 && m['caradalajyā vs R tan φ tan δ'] < 1e-3 && m['antyā = R + carajyā'] < 1e-9 && m['rings → λ, δ, ascension (round trip)'] < 1e-9, fmt(m));
-  const gr = Y.gola({ site: { latitude: 23.18 } }).graduation();
+  const gr = Y.gola({ site: { latitude: SITE_LAT } }).graduation();
   assert.deepEqual(gr.eclipticSigns.map((x) => x.at), [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165]);
   t.diagnostic(`[measured] ${fmt(m)}`);
 });
@@ -347,7 +347,7 @@ test('samrāṭ: the gnomon is the equinoctial shadow triangle; the hypotenuse\'
   for (const k of ['gnomon angle (″)', 'base : height : hypotenuse = 12 : palabhā : akṣakarṇa']) assert.ok(m[k] < 1e-6, fmt(m));
   for (const k of ['quadrant point vs the ray (r)', 'arc from noon vs the ray (r)', 'hypotenuse point vs r tan δ (r)', 'its shadow lies on the rim (r)', 'hour marks vs r × H (r)', 'hour chords vs 2r sin(H/2) (r)', 'declination marks vs r tan δ (r)']) assert.ok(m[k] < 1e-6, `${k}: ${fmt(m)}`);
   assert.ok(m['position → nata (asus)'] < 1e-6 && m['position → δ (″)'] < 0.01 && m['reading → nata (asus)'] < 1e-9 && m['reading → quantities → reading (asus, ″)'] < 1e-9, fmt(m));
-  assert.equal(Y.samrat({ site: { latitude: 23.18 }, ...Y.DEMO.samrat }).construction.fits.quadrantAboveGround, true);
+  assert.equal(Y.samrat({ site: { latitude: SITE_LAT }, ...Y.DEMO.samrat }).construction.fits.quadrantAboveGround, true);
   t.diagnostic(`[measured] ${fmt(m)}`);
 });
 
@@ -500,7 +500,7 @@ test('ṣaṣṭhāṃśa and the meridian wall: at the text\'s noon the image a
     for (let i = 1; i < gm.length; i++) assert.ok(gm[i].arcFromUnder > gm[i - 1].arcFromUnder && gm[i].krantiDeg < gm[i - 1].krantiDeg);
   }
   // the Sun's diameter from the breadth of its image: b × (21,600 ÷ 2π) ÷ r minutes
-  const sh = Y.shashthamshaYantra({ site: { latitude: 23.18 }, radius: 40 });
+  const sh = Y.shashthamshaYantra({ site: { latitude: SITE_LAT }, radius: 40 });
   assert.ok(Math.abs(sh.discArcmin(0.37) / (0.37 / 40 * R2D * 60) - 1) < 4e-8);
   for (const k of ['ṣaṣṭhāṃśa image vs φ − δ (″)', 'its declination label vs the sphere\'s δ (″)', 'wall: noon altitude vs 90° − |φ − δ| (″)']) assert.ok(m[k] < 0.01, `${k}: ${fmt(m)}`);
   assert.ok(m['image point vs the pinhole ray (r)'] < 1e-6 && m['position → zenith distance (″)'] < 1e-6 && m['wall mark vs the sphere (r)'] < 1e-6, fmt(m));
@@ -559,7 +559,7 @@ test('rāśivalaya: each sign\'s moment is its first point\'s ascension; each gn
 
 // ── the readings and the ledger ───────────────────────────────────────────────────────────────────
 test('readings: the schema of each instrument; reading → quantities → reading round-trips; a modern field is refused', () => {
-  const lat = 23.18, x = sky(lat, N0 + 0.43);
+  const lat = SITE_LAT, x = sky(lat, N0 + 0.43);
   for (const key of Y.LEDGER_YANTRAS) {
     const rd = Y.readingOfQuantities(key, x.q, { rashi: 6, meridian: false });
     assert.ok(Y.checkReading(key, rd, 'surya'), key);
@@ -589,9 +589,9 @@ test('readings: the schema of each instrument; reading → quantities → readin
 
 test('the ledger: every instrument\'s reading, made from the text, is certified and reduced back to the text; a reading off by 2′ or 30 asus is measured back [measured, synthetic]', (t) => {
   const GEN = 'yantra.test.js: the text\'s forward model (yantra.js predict) — SYNTHETIC, no sky behind it';
-  const SITE = { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: 23.18 };
-  const site = { latitude: 23.18, deshantara: 0, palabha: C.palabhaOfLatitude(23.18).palabha };
-  const N = N0 + 3, rise = L.sunriseAt(N, site), sy = (tt) => sky(23.18, tt);
+  const SITE = { name: 'Ujjayinī (synthetic)', deshantara: 0, latitude: SITE_LAT };
+  const site = { latitude: SITE_LAT, deshantara: 0, palabha: C.palabhaOfLatitude(SITE_LAT).palabha };
+  const N = N0 + 3, rise = L.sunriseAt(N, site), sy = (tt) => sky(SITE_LAT, tt);
   const bowlAt = (tt) => L.kapalaOfAsus(L.turnAsusBetween(rise, tt));
   const recs = [];
   const add = (key, m) => recs.push(Y.record(key, { ...m, day: { kali: N }, synthetic: true, generator: GEN }));
@@ -670,7 +670,7 @@ test('the table tier: the same instruments on the text\'s 24 sines, measured aga
   const Yt = Y.withSine('table');
   assert.equal(Yt.sine, 'table');
   const m = {};
-  for (const lat of [10.85, 23.18, 35, 45]) {
+  for (const lat of [10.85, SITE_LAT, 35, 45]) {
     const place = Yt.placeOf({ latitude: lat }), phi = Math.atan(place.palabha / 12);
     for (const dDeg of [-23, -10, 0, 12, 23]) for (let H = -90; H <= 90; H += 7.5) {
       const h = Yt.horizonOf(Yt.jya(dDeg), Yt.koti(dDeg), H * 60, place), s = bodyVec(phi, dDeg * D2R, H * D2R);

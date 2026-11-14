@@ -273,7 +273,7 @@ test('what the paramparā missed, found by measurement (2026-10-16): the Earth c
 });
 
 test('the measured defaults\' eclipses as the sky gives them (2026-10-16), computed live: the lunar middle at the least distance from the shadow, the solar eclipse seen from the site — middles and contacts within seconds of the dṛk tier; deep in time the search still finds the model\'s eclipse', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
-  const M = require(BEO + 'math-core.js'), at = [23.18, 75.78], min = (a, b) => Math.abs(a - b) * 1440;
+  const M = require(BEO + 'math-core.js'), at = [MER.UJJAYINI_LAT_DEG, MER.MERIDIAN_DEG], min = (a, b) => Math.abs(a - b) * 1440;
   for (const tier of ['ss+parameshvara', 'kerala']) {
     // the lunar eclipses of 2026-03-03 and 2026-08-28
     const D = M.tierEclipses(2461090, 2461290, at[0], at[1], 'drik').list.filter((e) => e.kind === 'lunar' && !e.penumbral), K = M.tierEclipses(2461090, 2461290, at[0], at[1], tier).list.filter((e) => e.kind === 'lunar');
@@ -288,7 +288,7 @@ test('the measured defaults\' eclipses as the sky gives them (2026-10-16), compu
     assert.match(ks.method, /seen from the site/);
   }
   // in deep time the plain text's middle drifts hours from the model's eclipse: the search starts at the model's own conjunction
-  const ST2 = require('./ss-tier.js'), deep = ST2.eclipsesNear(1356082.5134, { latitude: 23.18, longitude: 75.78 }, 3, { samskara: 'kerala' }).filter((e) => e.kind === 'solar');
+  const ST2 = require('./ss-tier.js'), deep = ST2.eclipsesNear(1356082.5134, { latitude: MER.UJJAYINI_LAT_DEG, longitude: MER.MERIDIAN_DEG }, 3, { samskara: 'kerala' }).filter((e) => e.kind === 'solar');
   assert.ok(deep.length === 1 && deep[0].magnitude > 0.2, 'the Kerala model\'s solar eclipse near −1500 is found');
 });
 

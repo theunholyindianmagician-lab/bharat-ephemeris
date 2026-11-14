@@ -4,7 +4,7 @@
  * text's R = 3438: what it is, that the radius does not matter, and what it changes. The sphere (Math.sin) appears here
  * only to measure.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const { test } = require('node:test');
 const S = require('./sphuta.js').withSine('table');                   // the text's table; SM below is the engine's
 const G = require('./spanda-ganita.js');
@@ -57,7 +57,7 @@ test('[MEASURED] what the smooth sine changes: Sun and Moon by seconds, the plan
   assert.ok(sun * 3600 < 10 && moon * 3600 < 30, `Sun ${sun * 3600}″, Moon ${moon * 3600}″`);
   assert.ok(pl * 60 < 4, `planets ${pl * 60}′`);
   const rows = [];
-  for (const lat of [0, 23.18, 35]) {
+  for (const lat of [0, SITE_LAT, 35]) {
     const phi = lat * D2R, pbT = U.palabhaOf(lat), pbM = UM.palabhaOf(lat);
     let eT = 0, eM = 0;
     for (let r = 0; r < 360; r += 1) {
@@ -73,7 +73,7 @@ test('[MEASURED] what the smooth sine changes: Sun and Moon by seconds, the plan
 });
 
 test('[MEASURED] eclipses: the middle moves by seconds of time, the contacts by under a minute', (t) => {
-  const site = { latitude: 23.18, deshantara: 0.05 };
+  const site = { latitude: SITE_LAT, deshantara: 0 };
   const a = Gr.lunarEclipse(kali(2026, 3, 3), site), b = GrM.lunarEclipse(kali(2026, 3, 3), site);
   assert.equal(GrM.sine, 'madhava');
   const dm = Math.abs(a.middle - b.middle) * 86400, ds = Math.abs(a.contacts.sparsha - b.contacts.sparsha) * 86400;
@@ -83,7 +83,7 @@ test('[MEASURED] eclipses: the middle moves by seconds of time, the contacts by 
 });
 
 test('[MEASURED] the pañcāṅga\'s lagna by the text\'s own rule with Mādhava\'s sine (lagna "madhava") is the sphere\'s, with no trigonometry, to a hundredth of an arcsecond; the default is the table ("text")', () => {
-  const P = require('./panchanga.js'), site = { latitude: 23.18, deshantara: 0.05 }, t0 = kali(2026, 10, 7);
+  const P = require('./panchanga.js'), site = { latitude: SITE_LAT, deshantara: 0 }, t0 = kali(2026, 10, 7);
   assert.deepStrictEqual(P.lagnaAt(t0, site), P.lagnaAt(t0, site, { lagna: 'text' }), 'the default lagna is the table\'s');
   let e = 0;
   for (let k = 0; k < 96; k++) {

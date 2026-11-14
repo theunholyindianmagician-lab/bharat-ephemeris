@@ -12,7 +12,7 @@
  * [ALGEBRA]/[EXACT] tests check the exact arithmetic; [PHYSICAL DOMAIN] tests check that what no observation can give is
  * refused (owner audit A1, 2026-10-08), and that inside the domain every result is 68905b9's, bit for bit.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), PHI_SITE = Math.round(require('../meridian.js').UJJAYINI_LAT_DEG * 3600);   // the site's latitude in whole vikalā (arcseconds): the same point in this test's unit (R10)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -30,7 +30,7 @@ test('[SS 12.72-12.73] the dhruva\'s elevation is the mean of a circumpolar star
   // Every case here is physical: 0 < lower ≤ upper and an elevation of at most 90°. Altitudes are read from the north point
   // of the horizon (dhruva.js); the arithmetic is exact for every such integer pair.
   let n = 0;
-  for (const phi of [2, 39060, 83448, 216000, 324000]) {             // 2″, 10°51′, 23°10′48″, 60°, 90° (integer arcseconds)
+  for (const phi of [2, 39060, PHI_SITE, 216000, 324000]) {           // 2″, 10°51′, the site's latitude, 60°, 90° (integer arcseconds)
     for (const p of [0, 1, 2340, 2399, 36000, 123457, 200000]) {     // the star's distance from the dhruva: unknown to the observer
       if (!(p < phi)) continue;                                     // circumpolar only if its lower transit stays above the horizon
       const r = D.dhruvaFromCulminations({ upper: phi + p, lower: phi - p });
@@ -44,7 +44,7 @@ test('[SS 12.72-12.73] the dhruva\'s elevation is the mean of a circumpolar star
   const s = D.dhruvaFromCulminations({ upper: 360000, lower: 72000 });
   assert.equal(s.elevation.num / s.elevation.den, 216000n); assert.equal(s.polarDistance.num / s.polarDistance.den, 144000n);
   // BigInt readings are taken as they are
-  assert.equal(D.dhruvaFromCulminations({ upper: 83448n + 7n, lower: 83448n - 7n }).elevation.num, 166896n);
+  assert.equal(D.dhruvaFromCulminations({ upper: BigInt(PHI_SITE) + 7n, lower: BigInt(PHI_SITE) - 7n }).elevation.num, 2n * BigInt(PHI_SITE));
   assert.throws(() => D.dhruvaFromCulminations({ upper: 1, lower: 2 }), RangeError);
   assert.throws(() => D.dhruvaFromCulminations({ upper: 1.5, lower: 0 }), TypeError);
 });
@@ -62,7 +62,7 @@ test('[EXACT] true north is the midpoint of the two greatest elongations; a mis-
 });
 
 test('[EXACT] obliquity and latitude from the two solstitial noon zenith distances, also where the summer Sun passes north of the zenith', () => {
-  for (const [phi, eps] of [[39060, 86313], [83448, 86313], [100000, 84000], [0, 86400], [-120000, 86313], [324000 - 86313, 86313]]) {
+  for (const [phi, eps] of [[39060, 86313], [PHI_SITE, 86313], [100000, 84000], [0, 86400], [-120000, 86313], [324000 - 86313, 86313]]) {
     const r = D.fromSolsticeZenithDistances({ summer: phi - eps, winter: phi + eps });
     assert.equal(r.epsilon.num, BigInt(2 * eps)); assert.equal(r.latitude.num, BigInt(2 * phi));
   }
@@ -81,12 +81,12 @@ test('[PHYSICAL DOMAIN] the culmination method refuses what no circumpolar star 
   // method takes is the star 1″ from the dhruva at an elevation of 2″ (the [SS 12.72-12.73] test).
   assert.throws(() => D.dhruvaFromCulminations({ upper: 2340, lower: -2340 }), RangeError, 'the equator: no circumpolar star');
   assert.throws(() => D.dhruvaFromCulminations({ upper: 0, lower: 0 }), RangeError, 'the dhruva itself on the horizon');
-  for (const phi of [39060, 83448]) {
+  for (const phi of [39060, PHI_SITE]) {
     assert.throws(() => D.dhruvaFromCulminations({ upper: 2 * phi, lower: 0 }), RangeError, 'a star that grazes the horizon');
     assert.throws(() => D.dhruvaFromCulminations({ upper: phi + 123457, lower: phi - 123457 }), RangeError, 'a star that sets');
   }
   assert.throws(() => D.dhruvaFromCulminations({ upper: 1000, lower: 2000 }), RangeError, 'reversed pair');
-  for (const bad of [NaN, Infinity, -Infinity, '83448', null, undefined, 1.5]) {
+  for (const bad of [NaN, Infinity, -Infinity, String(PHI_SITE), null, undefined, 1.5]) {
     assert.throws(() => D.dhruvaFromCulminations({ upper: bad, lower: 1 }), TypeError, `upper ${bad}`);
     assert.throws(() => D.dhruvaFromCulminations({ upper: 90000, lower: bad }), TypeError, `lower ${bad}`);
     assert.throws(() => D.northFromElongations({ east: bad, west: 0 }), TypeError, `east ${bad}`);
@@ -96,7 +96,7 @@ test('[PHYSICAL DOMAIN] the culmination method refuses what no circumpolar star 
 });
 
 test('[PHYSICAL DOMAIN] the solstice pair refuses an obliquity outside (0°, 90°) and a latitude beyond ±90° — a reversed pair no longer returns a negative ε', () => {
-  const phi = 83448, eps = 86313;
+  const phi = PHI_SITE, eps = 86313;
   assert.throws(() => D.fromSolsticeZenithDistances({ summer: phi + eps, winter: phi - eps }), RangeError, 'reversed pair (was ε = −23°58′33″)');
   assert.throws(() => D.fromSolsticeZenithDistances({ summer: phi, winter: phi }), RangeError, 'ε = 0');
   assert.throws(() => D.fromSolsticeZenithDistances({ summer: -324000, winter: 324000 }), RangeError, 'ε = 90°');

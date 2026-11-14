@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const W = require('../yantra/web-patha.js');   // web.js + the text beside (a separate entry: web.js stays light)
 const W0 = require('../yantra/web.js');
 const ST = require('../yantra/patha/ss-tier.js');
-const JD = 2461347.0, LAT = 23.1765, LON = W.MERIDIAN_DEG, wrap = (x) => ((x + 540) % 360 + 360) % 360 - 180;
+const JD = 2461347.0, LAT = require('../yantra/meridian.js').UJJAYINI_LAT_DEG, LON = W.MERIDIAN_DEG, wrap = (x) => ((x + 540) % 360 + 360) % 360 - 180;
 
 test('W.patha is labelled पाठ and is the plain text tier (ss-tier, samskara null) body for body', () => {
   assert.equal(W.patha.label.tier, 'patha'); assert.equal(W.patha.label.pramana, 'पाठ'); assert.match(W.patha.label.rule, /24 jyās/);

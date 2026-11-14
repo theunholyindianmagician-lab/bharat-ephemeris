@@ -4,7 +4,7 @@
  * are the text's; the lunisolar dates come from the pañcāṅga (panchanga.js, the text's own Sun and Moon); the actual day
  * number and weekday from kala-dvara.js.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const { test } = require('node:test');
 const A = require('./ss-ahargana.js');
 const K = require('./kala-dvara.js');
@@ -55,7 +55,7 @@ test('[MEASURED 1.48-1.50] the text\'s day-count from the lunisolar date, 2024-2
 });
 
 test('[READING 12.79] the horā at a moment: equal horās of the day from sunrise by default; unequal on request', () => {
-  const site = { latitude: 23.18, deshantara: 0.05 }, N = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 10, day: 7 });
+  const site = { latitude: SITE_LAT, deshantara: 0 }, N = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 10, day: 7 });
   const rise = P.sunrise(N, site), next = P.sunrise(N + 1, site), set = P.sunset(N, site);
   const h0 = A.horaAt(rise + 1e-6, N, rise, next), h1 = A.horaAt(rise + (next - rise) / 24 + 1e-6, N, rise, next);
   assert.equal(h0.hora, 1); assert.equal(h0.lord, h0.dayLord); assert.equal(h1.lord, A.horaLord(h0.dayLord, 1));

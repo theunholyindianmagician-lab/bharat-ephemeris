@@ -9,7 +9,7 @@ const { test } = require('node:test');
 const P = require('./panchanga.js');
 const K = require('./kala-dvara.js');
 const eclipses = require('./corpus/jyotirmimamsa/eclipses.json');
-const UJJAYINI = { latitude: 23 + 10 / 60 + 48 / 3600, deshantara: 0 };
+const UJJAYINI = { latitude: require('../meridian.js').UJJAYINI_LAT_DEG, deshantara: 0 };   // the site: the Mahākāleśvara jyotirliṅga, on the D13 meridian
 const N2026 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
 const mod = (a, m) => ((a % m) + m) % m;
 
@@ -116,7 +116,7 @@ test('[P1] a count after sunrise is { ghati, vinadi, vipala }: the vināḍī is
 });
 
 // ── the shared rules (2026-10-08): one month-naming rule, one meridian, one civil day ──────────────────
-const MER = 75.7885;
+const MER = require('../meridian.js').MERIDIAN_DEG;   // the text's civil day counts from midnight on the D13 meridian (meridian.js)
 const tIST = (y, m, d, h) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d }) + (h - 5.5) / 24 + MER / 360;
 const istOf = (t) => { const x = t - MER / 360 + 5.5 / 24, N = Math.floor(x), s = Math.round((x - N) * 86400); const c = K.civilFromKaliDay(N, 'gregorian');
   return `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')} ${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
@@ -143,12 +143,12 @@ test('nameMonth is the one naming rule: it reproduces 68905b9\'s inline rule and
 });
 
 test('civilDayOf: the civil day runs sunrise to sunrise (SS 14.18) — at Ujjayinī on 8 October 2026, 06:00 IST is still budhavāra and 06:30 is guruvāra', () => {
-  const U0 = { latitude: 23.1765, deshantara: 0 };
+  const U0 = { latitude: require('../meridian.js').UJJAYINI_LAT_DEG, deshantara: 0 };   // the site
   const a = P.civilDayOf(tIST(2026, 10, 8, 6), U0), b = P.civilDayOf(tIST(2026, 10, 8, 6.5), U0);
-  assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:22');            // [measured] the text's rule on its table
-  assert.equal(b.vara.name, 'guruvāra'); assert.equal(istOf(b.sunrise), '2026-10-08 06:22:45');             // [measured]
-  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6), U0, { sunrise: 'sphere' }).sunrise), '2026-10-07 06:22:23');   // [measured] the sphere's
-  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6.5), U0, { sunrise: 'sphere' }).sunrise), '2026-10-08 06:22:46');
+  assert.equal(a.vara.name, 'budhavāra'); assert.equal(istOf(a.sunrise), '2026-10-07 06:22:27');            // [measured] the text's rule on its table (at the site, D13; re-measured 2026-11-15)
+  assert.equal(b.vara.name, 'guruvāra'); assert.equal(istOf(b.sunrise), '2026-10-08 06:22:50');             // [measured]
+  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6), U0, { sunrise: 'sphere' }).sunrise), '2026-10-07 06:22:28');   // [measured] the sphere's
+  assert.equal(istOf(P.civilDayOf(tIST(2026, 10, 8, 6.5), U0, { sunrise: 'sphere' }).sunrise), '2026-10-08 06:22:51');
   assert.equal(b.N, a.N + 1); assert.deepEqual(K.civilFromKaliDay(b.N, 'gregorian'), { year: 2026, month: 10, day: 8 });
   assert.equal(a.nextSunrise, b.sunrise); assert.equal(a.polar, false); assert.match(a.rule, /SS 14\.18/);
   // every instant lies in its day, at Ujjayinī and away from the meridian
@@ -256,6 +256,6 @@ test('a site is a place: latitude in [−90°, 90°] and deśāntara within one 
     assert.throws(() => P.civilDayOf(N + 0.5, site), RangeError);
   }
   assert.throws(() => P.sunrise(N, { latitude: '23', deshantara: 0 }), TypeError);
-  // deśāntara = longitude − 75.79°, so every real site lies in about [−255.8°, +104.2°]: San Francisco −198.2°, Honolulu −233.6°
-  for (const site of [{ latitude: 90, deshantara: 180 }, { latitude: -90, deshantara: -180 }, { latitude: 0, deshantara: 0 }, { latitude: 37.77, deshantara: -198.21 }, { latitude: 21.31, deshantara: -233.65 }]) assert.doesNotThrow(() => P.sunrise(N, site));
+  // deśāntara = longitude − MERIDIAN_DEG (meridian.js), so every real site lies in about [−255.8°, +104.2°]: San Francisco −198.2°, Honolulu −233.6°
+  for (const site of [{ latitude: 90, deshantara: 180 }, { latitude: -90, deshantara: -180 }, { latitude: 0, deshantara: 0 }, { latitude: 37.77, deshantara: -122.42 - MER }, { latitude: 21.31, deshantara: -157.86 - MER }]) assert.doesNotThrow(() => P.sunrise(N, site));
 });

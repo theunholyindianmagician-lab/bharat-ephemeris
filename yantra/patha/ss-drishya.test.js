@@ -8,7 +8,7 @@
  * epicycle of 2.36-2.37 only), built in this file to exercise the API — it is not ss-graha.js and not the sky.
  * Stars: corpus/surya-siddhanta/yogatara.json. Edition: editions/surya-siddhanta-full-edition.html.
  */
-const assert = require('node:assert/strict');
+const assert = require('node:assert/strict'), SITE_LAT = require('../meridian.js').UJJAYINI_LAT_DEG;   // the site's latitude: the Mahākāleśvara jyotirliṅga (meridian.js; owner 2026-11-13, 2026-11-14)
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -25,7 +25,7 @@ const edition = fs.readFileSync(path.join(__dirname, 'editions', 'surya-siddhant
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const mod = (a, m) => ((a % m) + m) % m;
 const w180 = (a) => mod(a + 180, 360) - 180;
-const UJJAIN = { latitude: 23.18, deshantara: 0.05 };
+const UJJAIN = { latitude: SITE_LAT, deshantara: 0 };
 const T2026 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 1, day: 1 });
 const T2027 = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2027, month: 1, day: 1 });
 const ymd = (N) => { const c = K.civilFromKaliDay(N, 'gregorian'); return `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`; };
@@ -147,7 +147,7 @@ test('[THEOREM 9.2-9.3, 9.7-9.8] the phenomenon by greater/less and slow/fast; V
 });
 
 test('[TEXT 9.5, 9.10, 9.11, 9.16] kālāṃśa, kālagati, the days to go, kṣetrāṃśa: the text\'s identities', () => {
-  const lanka = U.risings(0, { stated: true }), rs = U.risings(U.palabhaOf(23.18));
+  const lanka = U.risings(0, { stated: true }), rs = U.risings(U.palabhaOf(SITE_LAT));
   // 9.11 with the edition's own example: the Sun's 59′ in Meṣa at Laṅkā (1670 asus) → 54.74 asus a day
   assert.ok(Math.abs(Dr.kalagati(59, 10, lanka, 'east') - 59 * 1670 / 1800) < 1e-12);
   assert.ok(Math.abs(Dr.kalagati(59, 10, lanka, 'east') - 54.74) < 0.005);
@@ -199,7 +199,7 @@ test('[MEASURED] the text\'s kālāṃśa (risings + 7.8-7.10) against the spher
     }
     return mx;
   };
-  const r = { lanka0: worst(0, 0), lanka5: worst(0, 5), uj0: worst(23.18, 0), uj2: worst(23.18, 2), uj5: worst(23.18, -5) };
+  const r = { lanka0: worst(0, 0), lanka5: worst(0, 5), uj0: worst(SITE_LAT, 0), uj2: worst(SITE_LAT, 2), uj5: worst(SITE_LAT, -5) };
   assert.ok(r.lanka0 < 0.4 && r.lanka5 < 0.6 && r.uj0 < 0.7 && r.uj2 < 0.9 && r.uj5 < 1.5, JSON.stringify(r));
 });
 
@@ -288,7 +288,7 @@ test('[TEXT 9.12-9.17, drk "aksa", MEASURED] the junction stars at Ujjayinī in 
     lines.push(`${x.name.padEnd(17)} ${String(x.limit).padStart(2)}  sets(W) ${ymd(x.setting.N)}  rises(E) ${ymd(x.rising.N)}  ${x.neverLost ? 'never lost' : 'lost ' + String(x.lost).padStart(2) + ' d'}`
       + `  | sphere Δ ${x.sphereSetting === null ? '–' : x.sphereSetting - x.setting.N} / ${x.sphereRising === null ? '–' : x.sphereRising - x.rising.N} d, max |Δk| ${x.maxDk.toFixed(1)}`);
   }
-  t.diagnostic('Junction stars, Ujjayinī (23.18° N, deśāntara 0.05), 2026, text (sunrise/sunset by the text, ākṣa dṛkkarma on the dhruvaka):\n' + lines.join('\n'));
+  t.diagnostic('Junction stars, Ujjayinī (' + SITE_LAT.toFixed(4) + '° N, deśāntara 0), 2026, text (sunrise/sunset by the text, ākṣa dṛkkarma on the dhruvaka):\n' + lines.join('\n'));
   const by = Object.fromEntries(rows.map((x) => [x.name, x]));
   // Agastya's heliacal rising (prāg-udaya) falls in the first days of September; Mṛgavyādha rises in early August
   assert.equal(ymd(by.Agastya.rising.N), '2026-09-04');
@@ -378,13 +378,13 @@ test('[TEXT 10.5, MEASURED] the dark half: moonrise after sunset by the Sun + ha
   assert.ok(n > 100);
   assert.ok(worst < 2 && worst < worstAsc && worstAsc < worstOld && worstOld < 15, `${worst.toFixed(1)} min (bhujāntara + udayāntara), ${worstAsc.toFixed(1)} min (by the Laṅkā risings), ${worstOld.toFixed(1)} min (the text's sunset as written)`);
   // at opposition the Moon rises with the Sun's setting: 10.5's asus are near zero just after full moon
-  const pb = U.palabhaOf(23.18);
+  const pb = U.palabhaOf(SITE_LAT);
   const r = Dr.moonriseAfterSunset({ sun: 100, moon: 280.5, moonLatArcmin: 0, sunBhukti: 57.3, moonBhukti: 790, palabha: pb });
   assert.ok(r.moonriseAfterSunsetAsus > 0 && r.moonriseAfterSunsetAsus < 120 && r.moonriseAfterSunsetAsus > r.firstAsus, JSON.stringify(r));
 });
 
 test('[TEXT 10.6-10.8] the figure: declinations alike → difference, else sum; bāhu = (12·akṣajyā ∓ jyā × karṇa) ÷ lambajyā; śruti² = bāhu² + 12²', () => {
-  const pb = U.palabhaOf(23.18), ax = Dr.aksha(pb);
+  const pb = U.palabhaOf(SITE_LAT), ax = Dr.aksha(pb);
   assert.ok(Math.abs(ax.akshajya ** 2 + ax.lambajya ** 2 - 3438 ** 2) < 1e-6, '3.13-3.14 from the palabhā');
   assert.ok(Math.abs(12 * ax.akshajya / ax.lambajya - pb) < 1e-12);
   // the edition's own example of 10.6: δ☉ +12, δ☽ +18 → 6; δ☉ +12, δ☽ −5 → 17 (sun at λ with that declination; Moon by latitude)
@@ -400,13 +400,13 @@ test('[TEXT 10.6-10.8] the figure: declinations alike → difference, else sum; 
   // 3.34-3.36: the text's śaṅku against the sphere's sin(altitude)
   let mx = 0;
   for (const d of [-23, -10, 0, 12, 24]) for (let H = 0; H < 110; H += 5) {
-    const exact = 3438 * (Math.sin(23.18 * D2R) * Math.sin(d * D2R) + Math.cos(23.18 * D2R) * Math.cos(d * D2R) * Math.cos(H * D2R));
+    const exact = 3438 * (Math.sin(SITE_LAT * D2R) * Math.sin(d * D2R) + Math.cos(SITE_LAT * D2R) * Math.cos(d * D2R) * Math.cos(H * D2R));
     mx = Math.max(mx, Math.abs(Dr.shanku(d, H * 60, pb) - exact));
   }
   assert.ok(mx < 6, `${mx.toFixed(2)} of 3438`);
   // the noon karṇa: zenith distance φ − δ
-  assert.ok(Math.abs(Dr.madhyahnaKarna(23.18, pb) - 12) < 0.01, 'a body at the zenith casts (almost) no shadow: karṇa = gnomon');
-  assert.ok(Math.abs(Dr.madhyahnaKarna(0, pb) - 12 / Math.cos(23.18 * D2R)) < 0.02, 'on the equator: 12 ÷ cos φ');
+  assert.ok(Math.abs(Dr.madhyahnaKarna(SITE_LAT, pb) - 12) < 0.01, 'a body at the zenith casts (almost) no shadow: karṇa = gnomon');
+  assert.ok(Math.abs(Dr.madhyahnaKarna(0, pb) - 12 / Math.cos(SITE_LAT * D2R)) < 0.02, 'on the equator: 12 ÷ cos φ');
 });
 
 test('[MEASURED 10.6-10.14] the horns at Ujjayinī in 2026: with the karṇa of the moment the tilt follows the sphere; with the words\' midday karṇa it does not', (t) => {
@@ -414,7 +414,7 @@ test('[MEASURED 10.6-10.14] the horns at Ujjayinī in 2026: with the karṇa of 
   for (let N = T2026; N < T2027; N++) {
     const h = Dr.hornsOn(N, UJJAIN); if (!h) continue;
     if (!(h.elongation <= 40 || h.elongation >= 320)) continue;          // crescents: where the horns are drawn
-    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, 23.18);
+    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, SITE_LAT);
     if (sp.altitude < 2) continue;
     const tt = Math.sign(h.tatkala.bahu) * h.tatkala.tiltDeg, tm = Math.sign(h.madhyahna.bahu) * h.madhyahna.tiltDeg;
     st.n++; st.dT += Math.abs(tt - sp.tilt); st.dM += Math.abs(tm - sp.tilt); st.maxT = Math.max(st.maxT, Math.abs(tt - sp.tilt));
@@ -429,7 +429,7 @@ test('[MEASURED 10.6-10.14] the horns at Ujjayinī in 2026: with the karṇa of 
   const lines = [];
   for (let N = K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 9, day: 11 }); N < K.kaliDayFromCivil({ calendar: 'gregorian', year: 2026, month: 10, day: 10 }); N++) {
     const h = Dr.hornsOn(N, UJJAIN); if (!h) continue;
-    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, 23.18);
+    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, SITE_LAT);
     lines.push(`${ymd(N)} ${h.moment.padEnd(7)} E ${h.elongation.toFixed(1).padStart(5)}°  bright ${h.illuminationText.suklaTwelfths.toFixed(2).padStart(5)}/12 (sphere ${(12 * sp.fraction).toFixed(2).padStart(5)})  bāhu ${h.tatkala.bahu.toFixed(2).padStart(6)}  tilt ${h.tatkala.tiltDeg.toFixed(1).padStart(4)}° ${h.tatkala.elevatedHorn} horn up (sphere ${Math.abs(sp.tilt).toFixed(1)}°; midday karṇa ${h.madhyahna.tiltDeg.toFixed(1)}° ${h.madhyahna.elevatedHorn})`);
   }
   t.diagnostic('lunation of 2026-09-11, Ujjayinī:\n' + lines.join('\n'));
@@ -440,7 +440,7 @@ test('[EXACT 10.6-10.15] the horns and the bright part by the sphere (the defaul
   for (let N = T2026; N < T2027; N++) {
     const h = Dr.hornsOn(N, UJJAIN); if (!h || !h.sphere) continue;
     if (!(h.elongation <= 40 || h.elongation >= 320)) continue;
-    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, 23.18);
+    const dark = h.elongation > 180, sp = sphereHorns(dark ? P.sunrise(N, UJJAIN) : P.sunset(N, UJJAIN), dark, SITE_LAT);
     if (sp.altitude < 2) continue;
     const ts = (h.sphere.elevatedHorn === 'north' ? 1 : -1) * h.sphere.tiltDeg;
     n++; dS += Math.abs(ts - sp.tilt); mxS = Math.max(mxS, Math.abs(ts - sp.tilt));
