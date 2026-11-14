@@ -95,7 +95,8 @@
   const jdOfDays = (t) => (fin(t, "the day count") - LANKA_OFFSET) + KALI_JD0;
   const daysOfJdAt = (off, jd) => (fin(jd, "the day number (JD)") - KALI_JD0) + off, jdOfDaysAt = (off, t) => (fin(t, "the day count") - off) + KALI_JD0;   // a tier's own chronology (T.offset)
   const jdOrNull = (t) => (t === null || t === undefined ? null : jdOfDays(t));
-  /** { latitude, longitude (east +) } → the text's site { latitude, deshantara = longitude − MERIDIAN_DEG } (palabha kept). */
+  /** { latitude, longitude (east +) } → the text's site { latitude, deshantara = longitude − MERIDIAN_DEG } (palabha kept): the site on
+   *  the served meridian. A caller of calendar(opts) on a record tier takes siteFor(site, opts) instead (the site on the tier's own day). */
   function siteOf(site) {
     if (!site || typeof site !== "object") throw new TypeError("ss-tier: a site is { latitude, longitude } in degrees (east +)");
     if (typeof site.deshantara === "number" && site.longitude === undefined) return site;
@@ -103,6 +104,18 @@
     const out = { latitude, deshantara: longitude - MERIDIAN_DEG };
     if (typeof site.palabha === "number") out.palabha = site.palabha;
     return out;
+  }
+  /** A site on a tier's own day count. Every tier counts its civil day from a midnight on one meridian — the served one (D13) for
+   *  the plain text, the record's (RECORD_MERIDIAN_DEG, rule A) for every paramparā/measured tier — and t + deśāntara/360 is the
+   *  place's local time only when the deśāntara is counted from that same meridian. A site comes in on the served meridian (a
+   *  longitude east, or siteOf's deśāntara); on a record tier it is put on the record's meridian here, so that one chronology runs
+   *  inside the tier and the physical instant gives the place's own local time: the same meridian, lagna, sunrise and muhūrtas of
+   *  the tier's own model whichever day count it keeps. (Until 2026-11-15 the record tiers mixed the record's day with the served
+   *  deśāntara: their local time ran 4.872 s ahead — the meridian and lagna 73″ east, sunrise and sunset 4.9 s early.) */
+  function siteOn(T, site) {
+    const s = siteOf(site);
+    if (T.offset === LANKA_OFFSET) return s;
+    return { ...s, deshantara: typeof site.longitude === "number" ? site.longitude - RECORD_MERIDIAN_DEG : s.deshantara - (RECORD_MERIDIAN_DEG - MERIDIAN_DEG) };
   }
   /** The spandas of the turn ({num, den}, the engine's clock: D1c) of a day count. */
   const spandasOf = (t) => S.spandasOfDays(t);
@@ -775,20 +788,20 @@
   /** The civil day holding jd at the site (SS 14.18: sunrise to sunrise), in JDs: { N, sunriseJd, sunsetJd, nextSunriseJd,
    *  vara: { index, name }, polar, rule } — on the tier's calendar: its Sun and its ayanāṃśa make its sunrise. */
   function dayOf(jd, site, opts) {
-    const T = T_(opts), st = siteOf(site), d = T.calendar.civilDayOf(T.daysOfJd(jd), st, optsOf(opts).panchanga);
+    const T = T_(opts), st = siteOn(T, site), d = T.calendar.civilDayOf(T.daysOfJd(jd), st, optsOf(opts).panchanga);
     return { N: d.N, sunriseJd: T.jdOrNull(d.sunrise), sunsetJd: T.jdOrNull(d.sunset), nextSunriseJd: T.jdOrNull(d.nextSunrise), vara: d.vara, polar: d.polar, rule: d.rule,
       sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise };
   }
   /** Sunrise, sunset and the next sunrise of civil day N at the site (JDs; null where the Sun does not cross). */
   function dayEvents(N, site, opts) {
-    const T = T_(opts), st = siteOf(site), o = optsOf(opts).panchanga, cal = T.calendar;
+    const T = T_(opts), st = siteOn(T, site), o = optsOf(opts).panchanga, cal = T.calendar;
     const rise = cal.sunrise(N, st, o), set = cal.sunset(N, st, o), next = cal.sunrise(N + 1, st, o);
     return { N, sunriseJd: T.jdOrNull(rise), sunsetJd: T.jdOrNull(set), nextSunriseJd: T.jdOrNull(next), vara: K.varaOfKaliDay(N), polar: rise === null || set === null || next === null };
   }
   /** Panchanga.lagnaAt at jd (sidereal, the text's frame: SS ε and SS 3.9-3.10). */
-  const lagna = (jd, site, opts) => T_(opts).calendar.lagnaAt(T_(opts).daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
+  const lagna = (jd, site, opts) => { const T = T_(opts); return T.calendar.lagnaAt(T.daysOfJd(jd), siteOn(T, site), optsOf(opts).panchanga); };
   /** Panchanga.meridianAt at jd: { ramcDeg (sāyana), madhyaLagna: { longitude (sidereal), rashi, index }, method }. */
-  const meridian = (jd, site, opts) => T_(opts).calendar.meridianAt(T_(opts).daysOfJd(jd), siteOf(site), optsOf(opts).panchanga);
+  const meridian = (jd, site, opts) => { const T = T_(opts); return T.calendar.meridianAt(T.daysOfJd(jd), siteOn(T, site), optsOf(opts).panchanga); };
 
   // ── months, years, saṃvatsara ──────────────────────────────────────────────────────────────────────────
   const hit = (list, t) => list.find((x) => x.start <= t && t < x.end) || null;
@@ -834,21 +847,21 @@
   /** Fifteen muhūrtas of the day and fifteen of the night of civil day N (muhurta.js), in JDs; Abhijit is the 8th of the
    *  day [standard usage, unverified: muhurta.js says so]. null in a polar day. */
   function muhurtas(N, site, opts) {
-    const T = T_(opts), r = T.muhurta.muhurtas(N, siteOf(site), optsOf(opts).panchanga);
+    const T = T_(opts), r = T.muhurta.muhurtas(N, siteOn(T, site), optsOf(opts).panchanga);
     if (!r) return null;
     const j = (x) => ({ index: x.index, part: x.part, startJd: T.jdOfDays(x.start), endJd: T.jdOfDays(x.end) });
     return { list: r.list.map(j), abhijit: { ...j(r.abhijit), source: r.abhijit.source }, brahma: { ...j(r.brahma), source: r.brahma.source }, division: r.division };
   }
   /** Moonrise and moonset in civil day N (utsava.js: the Moon's centre on the horizon, no parallax, no refraction). */
   function moonEvents(N, site, opts) {
-    const T = T_(opts), U_ = T.utsava, st = siteOf(site), o = optsOf(opts).panchanga || {};
+    const T = T_(opts), U_ = T.utsava, st = siteOn(T, site), o = optsOf(opts).panchanga || {};
     return { riseJd: T.jdOrNull(U_.moonrise(N, st, o)), setJd: T.jdOrNull(U_.moonset(N, st, o)), rule: "the Moon's centre on the horizon; no parallax (SS ch.5 not applied), no refraction (utsava.js)" };
   }
   /** The gnomon's shadow at jd (ss-chaya.js): the noon shadow of the sāyana Sun (SS 3.20b-3.22a) and the shadow at the
    *  Sun's hour angle at jd (3.34b-3.36); the sāyana Sun is the text's Sun + SS 3.9-3.10. { error } where the text's chain
    *  does not reach (a southern place, SS 3.14; the Sun below the horizon at noon). */
   function shadow(jd, site, opts) {
-    const T = T_(opts), st = siteOf(site), t = T.daysOfJd(jd);
+    const T = T_(opts), st = siteOn(T, site), t = T.daysOfJd(jd);
     if (st.latitude < 0) return { error: "SS 3.14 states the chain for northern places; not computed for a southern latitude" };
     const p = T.places(t), A_ = T.ayanamsha(t), sayanaSun = mod(p.sun + A_, 360);
     const palabha = typeof st.palabha === "number" ? st.palabha : C.palabhaOfLatitude(st.latitude).palabha;
@@ -895,7 +908,7 @@
    *  seenAtSite (SS 6.13 and the text's horizon, see seenRule), aboveAtMiddle (the eclipsed body above the text's horizon
    *  at the middle), method }. */
   function eclipsesNear(jd, site, spanDays = 16, opts) {
-    const T = T_(opts), st = siteOf(site), t = T.daysOfJd(jd);
+    const T = T_(opts), st = siteOn(T, site), t = T.daysOfJd(jd);
     if (!T.correction) return GH.eclipsesBetween(t - spanDays, t + spanDays, st).map((E) => plainEclipse(E, T, st));
     const SK = samskaraModule ? samskaraModule() : null;
     if (!SK) throw new Error("ss-tier: the saṃskāra tier's eclipses need samskara.js (and its modules) loaded");
@@ -964,7 +977,7 @@
 
   const API = {
     MERIDIAN_DEG, KALI_JD0, LANKA_OFFSET, SPAN_YEARS, EPSILON_DEG, SAMSKARAS, DEFAULT_SAMSKARA, SUNRISE_DAY, MEASURED_KEYS, AMPLITUDE_KEYS, BIJA_KEYS, TERM_KEYS, MOON_BASIS, PLANET_BASIS, DEFAULT_CANDIDATE, DEFAULT_CANDIDATES, X_TERM_KEYS, LP_TERM_KEYS, X_BASIS, A_BASIS, LP_BASIS, BIJA_SPAN_CENTURIES, useDynamicalTime, deltaTFromTable, timeScaleOf, trueNodeAt: (t, opts) => crossingNode(T_(opts), t), crossingNodeOf: (places, t, store = { crossings: [] }) => crossingNode({ places, crossings: store.crossings }, t), measuredOf, measuredFromRecord, planetWithBija, planetsAt, frameShiftOf, placesOf, centuriesOf, useMeasured, measuredRecord,
-    daysOfJd, jdOfDays, spandasOfJd, daysOfSpandas, jdOfSpandas, SAVANA_DAY, meanAtDays, siteOf, useParampara, correction, label,
+    daysOfJd, jdOfDays, spandasOfJd, daysOfSpandas, jdOfSpandas, SAVANA_DAY, meanAtDays, siteOf, siteFor: (site, opts) => siteOn(T_(opts), site), useParampara, correction, label,
     calendar: (opts) => T_(opts).calendar, places: (t, opts) => T_(opts).places(t), ayanamshaAt: (t, opts) => T_(opts).ayanamsha(t), dasha: (opts) => T_(opts).dasha, utsava: (opts) => T_(opts).utsava, muhurta: (opts) => T_(opts).muhurta,
     model: (opts) => { const T = T_(opts); if (!T.correction) return null; const SK = samskaraModule ? samskaraModule() : null; if (!SK) throw new Error("ss-tier: the model needs samskara.js loaded"); return modelOf(T, SK); },
     grahas, sunMoon, ayanamshaDeg, ayanamshaRateArcsecPerYear, ayanamshaRule, limbsAt, dayOf, dayEvents, lagna, meridian, lunarMonth, lunarYear, samvatsara,
