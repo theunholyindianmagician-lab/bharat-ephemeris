@@ -4,7 +4,7 @@
  *
  * RIGOROUS 100% PRECISION AUDIT:
  * 1. Spanda Lattice BigInt Arithmetic & Normalization (N = 656,100,000,000 = 30⁸ spandas).
- * 2. Lanka Midnight Chronometry (JD 588,465.2895), Reversibility & Parabolic ΔT.
+ * 2. Lanka Midnight Chronometry (the fitted record's own day: KALI_JD0 − RECORD_MERIDIAN_DEG/360, meridian.js), Reversibility & Parabolic ΔT.
  * 3. 2026 Holdout Verification (-30, -7, 0, +7, +30 days): Strict < 2.0" Arcsecond Error!
  * 4. Full-Year 2026 Monthly Holdout Sweep (12 Months): Strict Arcsecond Error vs Drik.
  * 5. 73-Sample 2026 Comprehensive Sweep (Every 5 Days): Sub-Arcsecond RMS & Max Error.
@@ -28,6 +28,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const Drik = require('../tulana/purnanka-drik-tier.js');
+const MER = require('../yantra/meridian.js');
 const { N_SPANDAS, Q, Rational } = require('../yantra/spanda-lattice.js');
 
 // Load high-precision reference dataset
@@ -108,17 +109,17 @@ runTest('Spanda Lattice BigInt Coordinates & Integer Normalization', () => {
 });
 
 // ── Test 2: Lanka Midnight Chronometry & Parabolic ΔT ────────────────────────
-runTest('Lanka Midnight Chronometry (JD 588465.2895), Reversibility & Parabolic ΔT', () => {
-  // 1. Canonical Lanka Midnight Kali Epoch (JD 588,465.2894763889)
+runTest('Lanka Midnight Chronometry (the fitted record\'s day), Reversibility & Parabolic ΔT', () => {
+  // 1. Canonical Lanka Midnight Kali Epoch, on the meridian the coefficients were fitted on (D13 rule A), computed from meridian.js
   assert(Math.abs(Drik.daysOfJd(Drik.KALI_LANKA_JD0)) < 1e-10);
-  assert(Math.abs(Drik.KALI_LANKA_JD0 - 588465.2894763889) < 1e-8);
+  assert(Math.abs(Drik.KALI_LANKA_JD0 - (MER.KALI_JD0 - MER.RECORD_MERIDIAN_DEG / 360)) < 1e-8);
 
-  // 2. Greenwich Midnight Kali Day 0 (JD 588465.5) -> exactly Lanka offset (75.7885° / 360° = 0.21052361111111112)
+  // 2. Greenwich Midnight Kali Day 0 (JD 588465.5) -> exactly the Lanka offset (RECORD_MERIDIAN_DEG / 360)
   const gOffset = Drik.daysOfJd(Drik.KALI_JD0);
   assert(Math.abs(gOffset - Drik.LANKA_OFFSET) < 1e-12);
 
   // 3. Exact Reversibility: jdOfDays(daysOfJd(jd)) === jd
-  const testJDs = [588465.289476, 1721060.5, 2086303.5, 2451545.0, 2461331.165278];
+  const testJDs = [Drik.KALI_LANKA_JD0, 1721060.5, 2086303.5, 2451545.0, 2461331.165278];
   for (const jd of testJDs) {
     const revJd = Drik.jdOfDays(Drik.daysOfJd(jd));
     assert(Math.abs(revJd - jd) < 1e-12, `Reversibility failed at JD ${jd}: diff = ${Math.abs(revJd - jd)}`);
@@ -467,18 +468,18 @@ runTest('Tri-Point Epoch Anchors Physical Calibration: 20m, 27m, 31.33m & 47m', 
   assert(Math.abs(res20.anchorOffsetMinutes - 20.38) < 1e-4);
   assert(Math.abs(res20.jd - (jd0 + 20.38 / 1440.0)) < 1e-8);
 
-  // 3. Point 2: 26.89m (Deshāntara IST vs Ujjain)
-  const res27 = Drik.calculateDrikPlaces(jd0, { anchor: 'DESHANTARA' });
-  assert(Math.abs(res27.anchorOffsetMinutes - 26.89) < 1e-4);
-  assert(Math.abs(res27.jd - (jd0 + 26.89 / 1440.0)) < 1e-8);
+  // 3. Point 2: the deśāntara of IST (82.5° E) from the site (meridian.js MERIDIAN_DEG), minutes, computed here independently
+  const res27 = Drik.calculateDrikPlaces(jd0, { anchor: 'DESHANTARA' }), DESH = (82.5 - MER.MERIDIAN_DEG) * 4;
+  assert(Math.abs(res27.anchorOffsetMinutes - DESH) < 1e-4);
+  assert(Math.abs(res27.jd - (jd0 + DESH / 1440.0)) < 1e-8);
 
   // 4. Point 3: 31.33m (Harmonic Average)
   const resAvg = Drik.calculateDrikPlaces(jd0, { anchor: 'HARMONIC_AVERAGE' });
   assert(Math.abs(resAvg.anchorOffsetMinutes - 31.3333333333) < 1e-4);
 
-  // 5. Combined: 47.27m (20.38m + 26.89m)
+  // 5. Combined: the equation of time + the deśāntara
   const resComb = Drik.calculateDrikPlaces(jd0, { anchor: 'COMBINED' });
-  assert(Math.abs(resComb.anchorOffsetMinutes - 47.27) < 1e-4);
+  assert(Math.abs(resComb.anchorOffsetMinutes - (20.38 + DESH)) < 1e-4);
 
   // 6. Verify Moon physical advancement across time anchors:
   // At Kali epoch (-3102 BCE), Moon daily motion is ~13.58°/day => ~0.5657' per minute.
@@ -486,21 +487,21 @@ runTest('Tri-Point Epoch Anchors Physical Calibration: 20m, 27m, 31.33m & 47m', 
   const moonShift20 = (wrap180(res20.candra.degrees - res0.candra.degrees)) * 60;
   assert(Math.abs(moonShift20 - 11.5293) < 0.05, `Moon shift at 20.38m unexpected: ${moonShift20.toFixed(2)}'`);
 
-  // 26.89m shift: Moon advances by 15.21'
+  // the deśāntara shift: the Moon advances in proportion to the minutes (its rate over 20.38m, computed above), to 0.05'
   const moonShift27 = (wrap180(res27.candra.degrees - res0.candra.degrees)) * 60;
-  assert(Math.abs(moonShift27 - 15.2114) < 0.05, `Moon shift at 26.89m unexpected: ${moonShift27.toFixed(2)}'`);
+  assert(Math.abs(moonShift27 - moonShift20 * DESH / 20.38) < 0.05, `Moon shift at ${DESH.toFixed(2)}m unexpected: ${moonShift27.toFixed(2)}'`);
 
-  // 6.51m interval (from 20.38m to 26.89m): Moon advances by 3.68'
+  // the interval from 20.38m to the deśāntara: the same rate
   const moonShiftDelta = (wrap180(res27.candra.degrees - res20.candra.degrees)) * 60;
-  assert(Math.abs(moonShiftDelta - 3.6821) < 0.05, `Moon delta shift unexpected: ${moonShiftDelta.toFixed(2)}'`);
+  assert(Math.abs(moonShiftDelta - moonShift20 * (DESH - 20.38) / 20.38) < 0.05, `Moon delta shift unexpected: ${moonShiftDelta.toFixed(2)}'`);
 
   // 31.33m harmonic average shift: Moon advances by 17.72'
   const moonShiftAvg = (wrap180(resAvg.candra.degrees - res0.candra.degrees)) * 60;
   assert(Math.abs(moonShiftAvg - 17.7243) < 0.05, `Moon harmonic average shift unexpected: ${moonShiftAvg.toFixed(2)}'`);
 
-  // 47.27m combined shift: Moon advances by 26.74'
+  // the combined shift (20.38m + the deśāntara): the same rate
   const moonShiftComb = (wrap180(resComb.candra.degrees - res0.candra.degrees)) * 60;
-  assert(Math.abs(moonShiftComb - 26.7359) < 0.05, `Moon combined shift unexpected: ${moonShiftComb.toFixed(2)}'`);
+  assert(Math.abs(moonShiftComb - moonShift20 * (20.38 + DESH) / 20.38) < 0.05, `Moon combined shift unexpected: ${moonShiftComb.toFixed(2)}'`);
 
   // 7. Verify Panchanga accepts anchor options
   const pAnchor = Drik.calculateDrikPanchanga(jd0, { anchor: 'HARMONIC_AVERAGE' });

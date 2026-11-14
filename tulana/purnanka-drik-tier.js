@@ -16,8 +16,9 @@
  * on the discrete Spanda Lattice (N = 656,100,000,000 = 30⁸ spandas per turn):
  *
  * 1. Chronometric Anchor:
- *    - Canonical Lanka Midnight Kali Epoch: JD 588,465.2894763889 (Ahargaṇa = 0)
- *    - Greenwich Midnight Kali Day 0: JD 588,465.5 (Lanka offset = +75.7885°/360° = +0.210524 d)
+ *    - Canonical Lanka Midnight Kali Epoch: JD = KALI_JD0 − RECORD_MERIDIAN_DEG/360 (Ahargaṇa = 0), the day count the coefficients
+ *      were fitted on (bharat-ephemeris-offline, pre-D13): a measured record keeps its own day (D13 rule A; meridian.js)
+ *    - Greenwich Midnight Kali Day 0: JD 588,465.5 (Lanka offset = +RECORD_MERIDIAN_DEG/360 d)
  *    - Dynamical Time: Calibrated historical table ΔT with edge-holding for 100% parity with ss-tier;
  *      optional Stephenson-Morrison continuous parabolic ΔT via `deepTimeBounded = false`
  *    - Civil time to Dynamical time: t_dyn = t_civil + ΔT / 86400
@@ -64,8 +65,8 @@
  *
  * 7. Time Anchors:
  *    - Canonical baseline is Lanka Mean Midnight (MEAN_MIDNIGHT, offset = 0) with sub-arcsecond accuracy.
- *    - Optional exploratory anchors: EQUATION_OF_TIME (+20.38m), DESHANTARA (+26.89m),
- *      HARMONIC_AVERAGE (+31.33m), COMBINED (+47.27m).
+ *    - Optional exploratory anchors: EQUATION_OF_TIME (+20.38m), DESHANTARA (IST − the site's mean time, (82.5° − MERIDIAN_DEG)·4 min),
+ *      HARMONIC_AVERAGE (+31.33m), COMBINED (EQUATION_OF_TIME + DESHANTARA).
  *    - Shifting anchor by Δt translates evaluation time by Δt, advancing fast bodies like Moon (~0.55'/min).
  */
 
@@ -102,10 +103,14 @@ function getDrikData() {
 }
 
 // ── Chronometric Constants ──────────────────────────────────────────────────
-const KALI_JD0 = 588465.5; // JD (UT) of Greenwich midnight opening Kali day 0
-const LANKA_MERIDIAN_DEG = 75.7885;
-const LANKA_OFFSET = LANKA_MERIDIAN_DEG / 360; // 0.21052361111111112
-const KALI_LANKA_JD0 = KALI_JD0 - LANKA_OFFSET; // 588465.2894763889 (Lanka midnight opening Kali day 0)
+const MER = require('../yantra/meridian.js');
+const KALI_JD0 = MER.KALI_JD0; // JD (UT) of Greenwich midnight opening Kali day 0
+// The day count the fitted coefficients (purnanka-drik-data.json: the parameshvara+all+bija joint measurement, made in
+// bharat-ephemeris-offline before D13) were measured on: Laṅkā midnight on RECORD_MERIDIAN_DEG. A measured record keeps its own day
+// (D13 rule A): the SS bhagaṇas here are inside that fit (evaluated on another day the Moon leaves the fit by 2.7″: 4.872 s of motion).
+const LANKA_MERIDIAN_DEG = MER.RECORD_MERIDIAN_DEG;
+const LANKA_OFFSET = LANKA_MERIDIAN_DEG / 360;
+const KALI_LANKA_JD0 = KALI_JD0 - LANKA_OFFSET; // Lanka midnight opening Kali day 0, on that meridian
 const R = 3438;
 const Q_NUM = 1811n;
 const Q_DEN = 4n;
@@ -155,12 +160,14 @@ const SS_JYA_TABLE = Object.freeze([
   2978, 3084, 3177, 3256, 3321, 3372, 3409, 3431, 3438
 ]);
 
+const IST_MERIDIAN_DEG = 82.5;                                     // Indian Standard Time: 82°30′ E
+const DESHANTARA_MINUTES = (IST_MERIDIAN_DEG - MER.MERIDIAN_DEG) * 4; // IST − the site's mean time (the site: meridian.js, D13), minutes
 const TIME_ANCHORS = Object.freeze({
   MEAN_MIDNIGHT: 0,
   EQUATION_OF_TIME: 20.38,
-  DESHANTARA: 26.89,
+  DESHANTARA: DESHANTARA_MINUTES,
   HARMONIC_AVERAGE: 31.3333333333,
-  COMBINED: 47.27
+  COMBINED: 20.38 + DESHANTARA_MINUTES
 });
 
 // ── Basic Arithmetic Helpers ────────────────────────────────────────────────
