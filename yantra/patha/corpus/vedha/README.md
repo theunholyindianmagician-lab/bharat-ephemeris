@@ -101,7 +101,7 @@ counts 60 ghaṭī; the difference is its drift, and `reduce` corrects every `is
 Noon is taken as the local mean noon of the record's day (Kali day + ½ − deśāntara ÷ 360); the text's arithmetic has no
 equation of time there, and the Sun moves under 0.7′ in the minutes it would add.
 
-## What the arithmetic can resolve (measured in `ss-chaya.test.js`, Ujjayinī, 23°10′48″)
+## What the arithmetic can resolve (measured in `ss-chaya.test.js`, Ujjayinī: the site's latitude, `yantra/meridian.js`)
 
 - At the equinox noon, 1/8 aṅgula of shadow is 30′ of declination and 75′ of the Sun; one vyaṅgula is 4′ and 10′. Near
   the solstices the shadow fixes the declination as well but not λ. The observed ayanāṃśa is best taken from many noon

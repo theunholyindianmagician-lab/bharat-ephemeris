@@ -101,3 +101,10 @@
 - `purnanka-parashara-advanced.js` षड्बल placeholder; D5/D6/D8/D11 आदि गैर-पाराशर प्रारम्भ-नियम; `parashara-hora-vargas` 25/150 नाड़ी-नाम।
 - `purnanka-bhava-guna-engine.js` गुण-भार; `purnanka-sriyantra-resonances.js` के पाश्चात्य कोण (Sextile/Trine) — स्वामी-सामग्री; शास्त्र-दृष्टि नहीं, लेबल §3।
 - `purnanka-graha-engine.js` ग्रह-युद्ध कला-सीमाएँ 5′/15′/30′/60′ (पाठ बिम्ब-मान से, SS 7.18–7.23) — शास्त्र-पाठ `SSGraha.yuddha` उपलब्ध।
+
+## 7. सुधार · correction appended 2026-11-15 (R7; owner 2026-11-14: the site is Mahākāleśvara everywhere)
+
+- §5, `paramparik-ganita.js`: the shared default palabhā written above (5;8) is no longer the default. The default is the site's own
+  shadow, `UJJAIN_PALABHA_ANGULA = 12·tan φ` with φ = `yantra/meridian.js` `UJJAYINI_LAT_DEG` (the Mahākāleśvara jyotirliṅga, owner
+  2026-11-13), the rule the orchestrator uses for a given latitude. The commentarial 5 aṅgula 8 vyaṅgula is kept, named
+  `PALABHA_5_8_ANGULA` (इतर, D-TIER), and is not the default. The record above stays as it was written.

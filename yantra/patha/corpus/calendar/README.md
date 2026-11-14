@@ -65,7 +65,8 @@ node scripts/calendar-100k.cjs --tier ss --from-year 1900 --to-year 2100 --out <
   directory inside the repository is refused, so the shards cannot be committed by accident.
 - `--workers N`: the number of worker threads. The default is the number of CPUs.
 - `--days`: also writes one row per civil day (`day_kali_<from>_<to>.ndjson.gz`). Each row holds the sunrise at Ujjayinī
-  (latitude 23.1765°, on the prime meridian), the vāra, and tithi, nakṣatra, yoga and karaṇa at sunrise. Off by default.
+  (the site: the Mahākāleśvara jyotirliṅga, `yantra/meridian.js` UJJAYINI_LAT_DEG on the D13 meridian, put on each tier's own day count
+  by `ss-tier.js` siteFor), the vāra, and tithi, nakṣatra, yoga and karaṇa at sunrise. Off by default.
   Sunrise uses the library's trigonometry, so these hashes are valid for one Node version only (see Determinism).
 - `--write-manifest`: writes the tier's manifest (`manifest-100k-ss-parameshvara.json` for the default,
   `manifest-100k.json` for `ss`, in `corpus/calendar/`), for the full span only. The manifest records the tier, basenames only and no absolute path.
