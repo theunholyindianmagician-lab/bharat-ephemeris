@@ -34,6 +34,11 @@ The core counts civil days and spandas. A Julian day, a wall clock or a place's 
 refuses the epoch literal anywhere else under `yantra/`, `spanda/`, `gurutva/`. `W.CHANNELS` names the channel (star, graha, calendar, kalpa,
 dṛk, aside) of every served name on the web door.
 
+The meaning gate (`test/meaning-gate.test.js`, part of `npm test`) refuses a bare literal of the site (the Mahākāleśvara jyotirliṅga), a
+meridian or a number derived from them in any tracked code or data file outside `yantra/meridian.js`; each legitimate occurrence (a sealed
+record's own day, quoted history, another engine's own value, a frozen fixture waiting for its re-seal) is named in its allowlist with
+its meaning. A day count belongs to the engine that consumes it: this engine's civil day is D13's, a sealed record keeps its own (rule A).
+
 ## Doors
 
 The served doors, one row each.
