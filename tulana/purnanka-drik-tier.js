@@ -974,7 +974,7 @@ function calculateDrikPlaces(jdUT, options = {}) {
 
   // ── Vedic Sunrise Calculation (उदयादुदयं वारः) ──────────────────────────────
   const DEG_RAD = Math.PI / 180;
-  function getSunriseUT(jdMidnightUT, lat = 23.1765, lon = 75.7885) {
+  function getSunriseUT(jdMidnightUT, lat = require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon = require('../yantra/meridian.js').MERIDIAN_DEG) {
     let t = jdMidnightUT + 0.25 - lon / 360.0;
     for (let i = 0; i < 5; i++) {
       const p = calculateDrikPlaces(t);
@@ -1061,8 +1061,8 @@ function calculateDrikPlaces(jdUT, options = {}) {
 
     // 5. Vāra (Day of Week): Vedic Sunrise-to-Sunrise (उदयादुदयं वारः)
     const tz = options.timezoneHours !== undefined ? options.timezoneHours : 5.5;
-    const siteLat = options.latitude !== undefined ? options.latitude : (options.site ? options.site.latitude : 23.1765);
-    const siteLon = options.longitude !== undefined ? options.longitude : (options.site ? options.site.longitude : 75.7885);
+    const siteLat = options.latitude !== undefined ? options.latitude : (options.site ? options.site.latitude : require('../yantra/meridian.js').UJJAYINI_LAT_DEG);
+    const siteLon = options.longitude !== undefined ? options.longitude : (options.site ? options.site.longitude : require('../yantra/meridian.js').MERIDIAN_DEG);
     let midUT = Math.floor(jdUT + tz / 24.0 - 0.5) + 0.5 - tz / 24.0;
     const riseUT = getSunriseUT(midUT, siteLat, siteLon);
     if (riseUT !== null && jdUT < riseUT) {

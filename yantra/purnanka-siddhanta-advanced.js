@@ -225,16 +225,20 @@ function evaluateLunarEclipse(
  * @param {number} sunNirayanaDeg
  * @param {number} moonNirayanaDeg
  * @param {number} moonVikshepaArcmin
- * @param {number} localHourAngleDeg - Hour angle from meridian
- * @param {number} observerLatDeg - Observer latitude (e.g. 23.176° for Ujjain)
+ * @param {number} localHourAngleDeg - the Sun's hour angle from the place's meridian (0 = local noon)
+ * @param {number} observerLatDeg - the place's latitude; required: no place is put in for the caller (the old default 23.176
+ *   was the withdrawn city point, and every place was answered for it)
  */
 function evaluateSolarEclipse(
   sunNirayanaDeg,
   moonNirayanaDeg,
   moonVikshepaArcmin,
-  localHourAngleDeg = 0,
-  observerLatDeg = 23.176
+  localHourAngleDeg,
+  observerLatDeg
 ) {
+  if (!Number.isFinite(localHourAngleDeg) || !Number.isFinite(observerLatDeg)) {
+    throw new TypeError('evaluateSolarEclipse: the hour angle and the latitude of the place must be given');
+  }
   let elongation = Math.abs(moonNirayanaDeg - sunNirayanaDeg);
   if (elongation > 180) elongation = 360 - elongation;
 

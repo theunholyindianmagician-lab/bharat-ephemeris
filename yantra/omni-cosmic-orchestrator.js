@@ -295,7 +295,10 @@ function evaluateOmniCosmicSystem(params = {}) {
   const moonSayana = nirayanaToSayana(moonNirayana, ayanamshaUsed);
 
   const lunarEclipse = evaluateLunarEclipse(sunNirayana, moonNirayana, moonVikshepa);
-  const solarEclipse = evaluateSolarEclipse(sunNirayana, moonNirayana, moonVikshepa);
+  // the nati is the place's: its latitude, and the mean Sun's hour angle from its local mean time (deśāntara from the meridian)
+  const localDay = aharganaQ.toNumber() + require('./meridian.js').deshantaraDays(site.lon);
+  const sunHourAngleDeg = (localDay - Math.floor(localDay) - 0.5) * 360;
+  const solarEclipse = evaluateSolarEclipse(sunNirayana, moonNirayana, moonVikshepa, sunHourAngleDeg, site.lat);
   const pata = evaluatePata(sunSayana, moonSayana, moonVikshepa);
 
   const heliacalVisibility = {};

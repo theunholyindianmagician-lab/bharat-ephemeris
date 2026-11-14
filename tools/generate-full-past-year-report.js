@@ -12,8 +12,7 @@ const STier = require(R + 'siddhanta-tier.js');
 const K = require(P_ + 'kala-dvara.js');
 const U = require(P_ + 'utsava.js');
 
-const UJJAIN_LAT = 23.18;
-const UJJAIN_LON = 75.76833;
+const { UJJAYINI_LAT_DEG: UJJAIN_LAT, MERIDIAN_DEG: UJJAIN_LON } = require('../yantra/meridian.js');   // D13 + owner 2026-11-13 (75.76833 is withdrawn)
 const UJJAYINI = { latitude: UJJAIN_LAT, deshantara: 0 };
 
 const day = (y, m, d) => K.kaliDayFromCivil({ calendar: 'gregorian', year: y, month: m, day: d });

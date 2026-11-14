@@ -10,8 +10,7 @@
 const engine = require('../yantra/index');
 
 // ── 1. Geographical Coordinates of Ujjayinī (उज्जयिनी / अवन्ती) ──────────────
-const UJJAIN_LAT_DEG = 23 + 10 / 60 + 58 / 3600; // 23.18278° N (कर्क रेखा / Tropic of Cancer proximate)
-const UJJAIN_LON_DEG = 75 + 46 / 60 + 6 / 3600; // 75.76833° E (Modern Greenwich longitude)
+const { UJJAYINI_LAT_DEG: UJJAIN_LAT_DEG, MERIDIAN_DEG: UJJAIN_LON_DEG } = require('../yantra/meridian.js'); // Mahākāleśvara: D13 75.7682° E, owner 2026-11-13 23.1830° N (75.76833 is withdrawn)
 // In Surya-Siddhanta: Ujjain Longitude = 0° (मध्यरेखा / Prime Meridian)
 
 // ── 2. Time Conversion: IST -> UTC -> Ujjain LMT ────────────────────────────
@@ -26,14 +25,14 @@ const utcH = istH - 5;
 const utcM = istM - 30;
 const utcS = istS;
 
-// Ujjain offset from UTC: 75.76833° * 4 min/deg = 303.0733 min = 5h 03m 04.4s
+// Ujjain offset from UTC: longitude × 4 min/deg (75.7682° → 303.0728 min = 5h 03m 04.4s)
 const ujjainOffsetSec = UJJAIN_LON_DEG * 240; // 18184.4 seconds
 const ujjainOffsetH = Math.floor(ujjainOffsetSec / 3600);
 const ujjainOffsetM = Math.floor((ujjainOffsetSec % 3600) / 60);
 const ujjainOffsetS = ujjainOffsetSec % 60;
 
-// Difference between IST (82.5° E) and Ujjain (75.76833° E):
-// 82.5° - 75.76833° = 6.73167° * 4 min = 26 min 55.6 sec
+// Difference between IST (82.5° E) and Ujjain (75.7682° E):
+// 82.5° - 75.7682° = 6.7318° * 4 min = 26 min 55.6 sec
 const istMinusUjjainSec = (82.5 - UJJAIN_LON_DEG) * 240; // 1615.6 sec = 26m 55.6s
 
 // Ujjain Local Mean Time (LMT):
