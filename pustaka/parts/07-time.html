@@ -1,7 +1,7 @@
 <h1 id="s7">7. ΔT and the time scales · <span class="sa">काल-मान का भेद</span></h1>
 <p>The planets move in uniform time (TT); the day, the sunrise and the lagna follow the Earth's rotation (UT). Their difference ΔT = TT − UT grows irregularly as the tides slow the Earth; one second of ΔT moves the Moon by about 0.55″. Each tier treats this according to its nature:</p>
 <ul>
-  <li><b>The Sūrya-Siddhānta tier</b> counts civil days, t = JD − 588465.5 + 75.7885/360 (days from midnight at Laṅkā), and needs no ΔT: the text's rates are rates per civil day. No clock correction of any kind is applied — the text's day is the civil day.</li>
+  <li><b>The Sūrya-Siddhānta tier</b> counts civil days, t = JD − 588465.5 + 75.7682/360 (days from midnight at Laṅkā on the meridian of the Mahākāleśvara jyotirliṅga, 75.7682° E: owner's ruling D13; <span class="k">yantra/meridian.js daysOfJd</span>), and needs no ΔT; a sealed measurement record keeps the day it was measured on, t = JD − 588465.5 + 75.7885/360 (D13 rule A; <span class="k">meridian.recordDays</span>), 4.872 s apart: the text's rates are rates per civil day. No clock correction of any kind is applied — the text's day is the civil day.</li>
   <li><b>The measured text tiers</b> run their measured forms in dynamical time, t + ΔT, on the record's ΔT table (−1000 … +3000, held at its edges outside) and on the recorded civil time scale for modern dates.</li>
   <li><b>The dṛk tier</b> uses the observed annual ΔT table 1800–2027 (IERS) and the Espenak–Meeus polynomials outside it, joined continuously (<span class="k">observedDeltaTSeconds</span>); for civil time it uses the IERS record itself — the leap seconds (TAI − UTC) and UT1 − TAI every ten days up to the last observed value (MJD 61300, mid-September 2026) — so that UTC, UT1 and TT are kept apart (<span class="k">civilDeltaTSeconds</span>, <span class="k">IERS_TIME</span>).</li>
 </ul>
@@ -27,7 +27,8 @@
 <table class="small">
   <thead><tr><th style="width:34%">Epoch</th><th>Definition</th><th style="width:28%">JD (UT)</th></tr></thead>
   <tbody>
-    <tr><td>Sūrya-Siddhānta (the text tiers)</td><td>midnight at Laṅkā, 18 February 3102 BCE (Julian), the meridian 75.7885° E</td><td>588465.5 − 75.7885/360 = 588465.289476</td></tr>
+    <tr><td>Sūrya-Siddhānta (the text tiers)</td><td>midnight at Laṅkā, 18 February 3102 BCE (Julian), the meridian 75.7682° E (D13, the Mahākāleśvara jyotirliṅga)</td><td>588465.5 − 75.7682/360 = 588465.289533</td></tr>
+    <tr><td>The sealed measurement records (D13 rule A)</td><td>the same midnight on the meridian the records were measured on, 75.7885° E</td><td>588465.5 − 75.7885/360 = 588465.289476</td></tr>
     <tr><td>Āryabhaṭa (the Kerala tier)</td><td>sunrise at Laṅkā of the same day</td><td>a quarter-day later</td></tr>
     <tr><td>From creation to the Kali epoch</td><td>1,955,880,000 years of motion = 452¾ yugas = 714,402,296,627 civil days</td><td>—</td></tr>
   </tbody>

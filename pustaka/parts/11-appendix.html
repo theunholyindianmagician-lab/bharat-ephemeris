@@ -107,13 +107,13 @@ SS.grahas(2461331.165278, { samskara: 'parameshvara', measured: false });
 
 surya 179.4689 · candra 259.7276 · mangala 105.3834 · shukra 165.7276 · rahu 305.3274</pre>
 <h4>G.3. The pañcāṅga</h4>
-<pre>M.panchangExtended(2461331.165278, 23.1765, 75.7885, 5.5, 'drik');
+<pre>M.panchangExtended(2461331.165278, 23.1830, 75.7682, 5.5, 'drik');   // the default site: the Mahākāleśvara jyotirliṅga
 
 vāra शनिवार · tithi शुक्ल सप्तमी · nakṣatra पू.आषाढ़ा 2 · yoga अतिगण्ड · karaṇa वणिज · māsa Āśvina
 saṃvatsara रौद्र · ṛtu शरद् · ayana दक्षिणायन · lagna वृषभ · Kali 5127 · Vikrama 2083 · Śaka 1948</pre>
 <h4>G.4. The eclipses of 2026 with their visibility at Ujjayinī</h4>
 <pre>const S = require('./siddhanta-tier.js');
-S.eclipses(2461041.5, 2461406.5, { latitude: 23.1765, longitude: 75.7885 });
+S.eclipses(2461041.5, 2461406.5, { latitude: 23.1830, longitude: 75.7682 });
 
 solar annular  2461089.00829  0.964  seen: false
 lunar total    2461102.98174  1.151  seen: true
@@ -133,14 +133,16 @@ KM.kalpaChronology(5127);
 kalpa Śveta Vārāha · years gone 1,972,949,127 · manvantara Vaivasvata · mahāyuga 28 · Brahmā's year 51 · Brahmā's clock 10:57:38</pre>
 <h4>G.7. The text's four steps for Maṅgala</h4>
 <pre>const G = require('./ss-graha.js');
-G.truePlace(2461331.165278 - 588465.5 + 75.7885 / 360, 'mars');
+G.truePlace(2461331.165278 - 588465.5 + 75.7682 / 360, 'mars');   // the D13 day (meridian.daysOfJd)
 
-days 1872865.8758 · steps 77.9779 → 82.5564 → 66.5846 → 105.3834 · longitude 105.3834 · latitude 43.08′</pre>
+days 1872865.8757 · steps 77.9876 → 82.5654 → 66.5793 → 105.3820 · longitude 105.3820 · latitude 43.05′</pre>
+<p class="note">Edition 3: run on the one engine's <span class="k">yantra/patha/ss-graha.js</span> (bharat-ephemeris), whose default sine is the text's 24 jyās (owner, 27 October 2026); edition 1 printed 77.9779 → 82.5564 → 66.5846 → 105.3834 on the day of the withdrawn meridian 75.7885° E. G.3 and G.4 give the same output at the new default site as at the old.</p>
 <h4>G.8. The Bhārat Sovereign Engine</h4>
 <pre>const BSE = require('~/Desktop/BHARAT-SOVEREIGN-ENGINE/src/index.cjs');
 BSE.computeSovereignChart({ year: 2026, month: 10, day: 17, hour: 21, minute: 28, second: 0,
-                            tzOffsetHours: 5.5, latDeg: 23.1765, lonDegEast: 75.7885 }).grahas.chandra;
+                            tzOffsetHours: 5.5, latDeg: 23.1765, lonDegEast: 75.7885 }).grahas.chandra;   // edition 1's call
 
 siderealLon 259.089576 · rashi Dhanu · nakshatra P.Āṣāḍhā, pāda 2 · retrograde false · D9 Kanyā</pre>
+<p class="note">Edition 1's call at the then default site, 23.1765° N, 75.7885° E, now withdrawn; the Bhārat Sovereign Engine is no longer on disk, so it is not re-run at the Mahākāleśvara jyotirliṅga.</p>
 
 <p style="margin-top:14pt; text-align:center;" class="dev">॥ इति भारत पञ्चाङ्ग-गणितस्य सामान्य-प्रलेखः समाप्तः ॥</p>

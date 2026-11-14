@@ -268,7 +268,7 @@ Format of each task: **source files**, what to extract or run, and the output pa
 
 **T-B2. Ch. 20 Festival calendar 2026–2030 (generated)**
 - Write the generator `gen-utsava.cjs`, using `utsava.js` on the default tier and the dṛk tier.
-- Sites: Ujjayinī (23.1765, 75.7885) plus Delhi, Vārāṇasī, Chennai and Kolkata. Ask the owner if he wants other cities.
+- Sites: Ujjayinī, the Mahākāleśvara jyotirliṅga (23.1830, 75.7682: yantra/meridian.js, owner's rulings D13 2026-11-01 and 2026-11-13; the 23.1765, 75.7885 of edition 2 is withdrawn), plus Delhi, Vārāṇasī, Chennai and Kolkata. Ask the owner if he wants other cities.
 - Columns: festival, date, the governing instant (tithi start/end, saṅkrānti instant), the rule satisfied, the tier, and the date per the other engines (from the 34-festival comparison) where available.
 - Add the Ekādaśī, Pūrṇimā, Amāvāsyā, Pradoṣa and Saṅkaṣṭī lists for 2026–2027, if `utsava.js`/`panchanga.js` expose them.
 - Part: `parts/20-utsava-tables.html`.
