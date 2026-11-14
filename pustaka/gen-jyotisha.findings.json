@@ -1,9 +1,9 @@
 {
  "commits": {
-  "beo": "9b42fdc",
-  "ssp": "dd035c9",
-  "sphuta": "516bf54",
-  "ghadi": "cbb6a4b",
+  "beo": "8175e8b",
+  "ssp": "32ab3ad",
+  "sphuta": "a8f7e00",
+  "ghadi": "8e7dfbf",
   "web": "2309ac0"
  },
  "findings": [
@@ -12,10 +12,10 @@
   "bharat-ephemeris-offline math-core.js computeShadbala: Kāla constant 45, Ceṣṭā constant 40, Dṛk constant 30 virūpas for every graha; sthāna is 120 (+60 in the exaltation rāśi) and dig 30 or 60 by whole-sign house (EXPANSION-PLAN T-C5 named the kāla constant).",
   "sphuta computeShadbala: by default it takes its longitudes from its own siddhānta-frame geometry, not from the chart's kernel (options.lonDeg passes the chart's); graha-yuddha is omitted (the module says so). In the worked chart Sūrya's ceṣṭā is 15.05 in sphuta, 15.40 in vedic-ghadi and 30.16 in SSP.",
   "Aṣṭakavarga of Candra in the worked chart: ghadi gives 5 6 2 6 7 2 2 3 5 5 4 2 where sphuta gives 5 6 3 6 6 2 2 2 5 5 4 3 (same rāśis in both).",
-  "Varga cells of the worked chart where an engine differs from sphuta: ssp 30, beo 8 (vargas D5, D11, D81, D108, D144); listed in §27.3.",
+  "Varga cells of the worked chart where an engine differs from sphuta: ssp 41, beo 8 (vargas D5, D9, D10, D11, D12, D20, D24, D27, D40, D45, D60, D81, D108, D144); listed in §27.3.",
   "corpus/bphs/canon.json (witness-a) 46.15 reads “नृपाला नवचन्द्राश्च नवचन्द्रा नगा नखाः”: Budha's years read as 19 (नवचन्द्रा) where the usual text has 17 (नगचन्द्राः); the engines carry: sphuta (L4-vibhaga/nakshatra.ts) 17; vedic-ghadi (vimshottari.py) 17; bharat-ephemeris-offline (dasha.js YEARS) 17; bharat-ephemeris-offline (math-core.js VIMSHOTTARI_YEARS) 17; SSP (parashara-dasha-engine.js) 17; bharat-ephemeris-web (lib/dasha.ts VIMSHOTTARI_YEARS) 17.",
   "Ārūḍha padas of the worked chart that differ from sphuta's: beo A1, beo A3, beo A4, beo A5, beo A6, beo A7, web A8, beo A8, beo A9, beo A10, beo A11, beo A12 (the engines read the exceptions of BPHS 29 / JS 1.1.29–30 differently).",
-  "sphuta computeVisheshaLagna without a SunriseContext falls back to “sunrise ≈ local noon − 6h” and the instantaneous Sun; for the worked chart (05:30 IST, before sunrise) it gives 11.053 hours since sunrise, against 22.984 from its own trueDayAt.",
+  "sphuta computeVisheshaLagna without a SunriseContext falls back to “sunrise ≈ local noon − 6h” and the instantaneous Sun; for the worked chart (05:30 IST, before sunrise) it gives 11.051 hours since sunrise, against 22.983 from its own trueDayAt.",
   "SSP omni-cosmic-orchestrator.js evaluateOmniCosmicSystem: its gochara and its current daśā hierarchy use default natal values (Moon in Dhanu, lagna Vṛṣabha) and a default elapsedYears of 32.5, not the instant passed in; only the janma balance follows the instant."
  ]
 }

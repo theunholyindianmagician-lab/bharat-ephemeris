@@ -1,7 +1,8 @@
 {
  "commits": {
-  "beo": "9b42fdc",
-  "kaal": "f4931ed0"
+  "bharat-ephemeris": "32ab3ad",
+  "bharat-ephemeris-offline": "8175e8b",
+  "kaal": null
  },
  "findings": [
   "corpus/mahabhashya/manifest.json: source.shape reads “marker-structured plaintext (adhyāyas 1–3, 5–8 and the two āhnikas)”, while files lists adhyaya-4.json (Adhyāya 4 — the bhāṣya on Pāṇini 4.1–4.4).",

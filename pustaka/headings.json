@@ -879,7 +879,7 @@
   "id": "s19-3",
   "level": 2,
   "key": "19.3. The rules of bharat-ephemeri",
-  "text": "19.3. The rules of bharat-ephemeris-offline"
+  "text": "19.3. The rules of bharat-ephemeris"
  },
  {
   "id": "s19-4",
@@ -896,8 +896,8 @@
  {
   "id": "s19-5-1",
   "level": 3,
-  "key": "19.5.1. bharat-ephemeris-offline, ",
-  "text": "19.5.1. bharat-ephemeris-offline, utsava.test.js"
+  "key": "19.5.1. bharat-ephemeris, utsava.t",
+  "text": "19.5.1. bharat-ephemeris, utsava.test.js"
  },
  {
   "id": "s19-5-2",
@@ -1575,19 +1575,19 @@
   "id": "s39-s-rya-siddh-nta-p-r-ka-ssp",
   "level": 2,
   "key": "Sūrya-Siddhānta Pūrṇāṅka (SSP)",
-  "text": "Sūrya-Siddhānta Pūrṇāṅka (SSP) · dd035c9"
+  "text": "Sūrya-Siddhānta Pūrṇāṅka (SSP) · 5e08dfa"
  },
  {
   "id": "s39-vedic-gha",
   "level": 2,
   "key": "Vedic Ghaḍī",
-  "text": "Vedic Ghaḍī · cbb6a4b"
+  "text": "Vedic Ghaḍī · 8e7dfbf"
  },
  {
   "id": "s39-sphuta",
   "level": 2,
   "key": "sphuta",
-  "text": "sphuta · 516bf54"
+  "text": "sphuta · a8f7e00"
  },
  {
   "id": "s39-bharatephemeris-com-bharat-ephemeris-web",
@@ -1599,13 +1599,13 @@
   "id": "s39-mangalkaalyantra",
   "level": 2,
   "key": "mangalkaalyantra",
-  "text": "mangalkaalyantra · e950b74"
+  "text": "mangalkaalyantra · 7b9cc12"
  },
  {
   "id": "s39-jyotish-deep-report",
   "level": 2,
   "key": "jyotish-deep-report",
-  "text": "jyotish-deep-report · 16aa573"
+  "text": "jyotish-deep-report · de3b859"
  },
  {
   "id": "s39-bh-rat-sovereign-engine",

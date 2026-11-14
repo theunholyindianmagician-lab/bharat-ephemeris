@@ -4,18 +4,6 @@
   "paramanuPerAhoratra() is defined inside the module (beside spandaPerAhoratra) but is not in its exports, so a caller cannot reach it; EXPANSION-PLAN T-A1 names it. The figure 3,280,500,000 is printed from the chain's product and from time-units.json canonical.paramanuPerAhoratra, which agree."
  ],
  [
-  "kaal-sacred-discovery ATOMIC_LATTICE_10^27.md",
-  "states ~3.48 × 10²⁶ coordinates for ℤ/3^57ℤ; the unit group of ℤ/3^57ℤ has φ(3^57) = 2·3^56 ≈ 1.05 × 10²⁷ elements"
- ],
- [
-  "kaal-sacred-discovery PLANCK_LATTICE_10^100.md",
-  "states ~6.9 × 10⁹⁹ coordinates for ℤ/3^210ℤ; the unit group of ℤ/3^210ℤ has φ(3^210) = 2·3^209 ≈ 1.05 × 10¹⁰⁰ elements"
- ],
- [
-  "kaal-sacred-discovery KALA_LATTICE_10^160.md",
-  "states ~1.2 × 10¹⁶⁰ coordinates for ℤ/3^337ℤ; the unit group of ℤ/3^337ℤ has φ(3^337) = 2·3^336 ≈ 4.11 × 10¹⁶⁰ elements"
- ],
- [
   "ss-kalpa.js",
   "kalpaChronology(k).ledger rows 6 and 8 carry fixed expr strings (“Σ = 1,97,29,49,127 yr”, “1,95,58,85,127 yr (कलि आरम्भ: …)”) written for Kali 5127; they are right for that year only, while their num fields are computed for any k"
  ],

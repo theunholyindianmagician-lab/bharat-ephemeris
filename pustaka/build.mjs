@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { chromium } = require(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../node_modules/playwright'));
+// Playwright from bharat-ephemeris-offline's node_modules (the one engine carries none)
+const { chromium } = require(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../bharat-ephemeris-offline/node_modules/playwright'));
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');
@@ -41,9 +42,10 @@ const doc = (inner) => `<!doctype html><html lang="en"><head><meta charset="utf-
 fs.writeFileSync(path.join(DIR, 'bharat-ephemeris.html'), doc(cover + body));
 fs.writeFileSync(path.join(DIR, 'headings.json'), JSON.stringify(heads.map(({ id, level, key, text }) => ({ id, level, key, text })), null, 1));
 
-const browser = await chromium.launch();
+// Playwright's own Chromium when installed, else the installed Google Chrome (the same engine; nothing is downloaded)
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const page = await browser.newPage();
-const header = `<div style="font-family:Palatino,'Kohinoor Devanagari',serif;font-size:7.4pt;color:#7a6a50;width:100%;padding:0 17mm;display:flex;justify-content:space-between;"><span>Bharat Ephemeris · भारत पञ्चाङ्ग-गणित</span><span>bharat-ephemeris.doc · edition 2 · 29 October 2026</span></div>`;
+const header = `<div style="font-family:Palatino,'Kohinoor Devanagari',serif;font-size:7.4pt;color:#7a6a50;width:100%;padding:0 17mm;display:flex;justify-content:space-between;"><span>Bharat Ephemeris · भारत पञ्चाङ्ग-गणित</span><span>bharat-ephemeris.doc · edition 3 · 14 November 2026</span></div>`;
 const footer = `<div style="font-family:Palatino,serif;font-size:8pt;color:#7a6a50;width:100%;text-align:center;">~ <span class="pageNumber"></span> ~</div>`;
 await page.setContent(doc(cover), { waitUntil: 'load' });
 await page.pdf({ path: path.join(DIR, 'cover.pdf'), format: 'A4', printBackground: true, margin: { top: '21mm', bottom: '19mm', left: '17mm', right: '17mm' } });
