@@ -23,7 +23,8 @@
  *     ayanāṃśa (the D19 civil→turn patch in ZI.lagnaSpec is gone with ZI).
  *   · the names (zi-names.js) and the BPHS / SS-4 arithmetic on the lattice (zi-hora.js: varga, aṣṭakavarga, gocāra,
  *     Viṃśottarī, grahaṇa bimba, the display forms) are ZI's own lines, verbatim.
- *   · D13: the meridian is the engine's (meridian.js MERIDIAN_DEG = 75.7682° E, Mahākāleśvara; owner 2026-11-01); the records keep their own day (rule A)
+ *   · D13: the meridian is the engine's (meridian.js MERIDIAN_DEG, the Mahākāleśvara jyotirliṅga; owner 2026-11-01); the records keep their own day (rule A)
+ *   · the default observer (ganana, natal) is the site, read from meridian.js (owner D23b(3), 2026-11-14); Rohtak only when the caller gives it
  *
  * pramāṇa: गणित (the lattice arithmetic) · पाठ (SS 1.11-1.12, 1.34, 1.37, 2.43-2.47, 3.9-3.17, 3.42-3.49, 14; BPHS 6, 66, 69;
  * Āryabhaṭīya 1.7) · भारतीय-रूप·पुनर्मापित (the bīja tier's places and frame). Computation, not prediction (D11): the
@@ -57,6 +58,7 @@ const Nf = Number(N), AMSAf = Number(AMSA);
 
 // ── काल · the one clock: ms ↔ T (spandas of the turn since the Kali epoch; kala-dvara D1c) ───────────────────────────
 const UNIX_JD0 = 2440587.5, MERIDIAN = W.MERIDIAN_DEG;
+const SITE = Object.freeze({ lat: require('../yantra/meridian.js').UJJAYINI_LAT_DEG, lon: require('../yantra/meridian.js').MERIDIAN_DEG });   // the default observer: the Mahākāleśvara jyotirliṅga (D23b(3))
 const jdOfMs = (ms) => ms / 86400000 + UNIX_JD0, msOfJd = (jd) => (jd - UNIX_JD0) * 86400000;
 /** civil days since the Kali epoch (midnight at Laṅkā–Ujjayinī) ↔ T */
 const daysOfT = (T) => { const q = K.daysOfTurnSpandas(typeof T === 'bigint' ? T : BigInt(T)); return Number(q.num) / Number(q.den); };
@@ -250,7 +252,7 @@ function setFrame(name) { if (!FRAMES[name]) throw new RangeError(`ZI.frame: ${O
 function ganana(p = {}) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const T = p.T !== undefined ? BigInt(p.T) : fromMs(p.ms !== undefined ? p.ms : Date.now());
-  const lat = p.lat ?? 28.8955, lon = p.lon ?? 76.6066;
+  const lat = p.lat ?? SITE.lat, lon = p.lon ?? SITE.lon;
   const key = p.natal ? null : `${FRAME}|${T / SPANDAS_PER_SECOND}|${lat}|${lon}`;   // the same second at the same place: one gaṇanā (live panels ask many times a frame)
   if (key && MEMO.has(key)) return MEMO.get(key);
   const D = desa(fromDeg(lat), fromDeg(lon));
@@ -277,7 +279,7 @@ function ganana(p = {}) {
   if (key) { if (MEMO.size > 256) MEMO.clear(); MEMO.set(key, res); }
   return res;
 }
-ganana.natal = (n) => { const T = n.T !== undefined ? BigInt(n.T) : fromMs(n.ms), lat = n.lat ?? 28.8955, lon = n.lon ?? 76.6066, D = desa(fromDeg(lat), fromDeg(lon)), G = grahaAt(T), ay = ayanamsa(T);
+ganana.natal = (n) => { const T = n.T !== undefined ? BigInt(n.T) : fromMs(n.ms), lat = n.lat ?? SITE.lat, lon = n.lon ?? SITE.lon, D = desa(fromDeg(lat), fromDeg(lon)), G = grahaAt(T), ay = ayanamsa(T);
   const lagna = lagnaSpec(T, D).lagna, rasiOf = {}; for (const k in G) rasiOf[k] = Number(G[k].sp / RASI); return { T, graha: G, lagna, rasiOf, ay }; };
 
 const ZI = {

@@ -14,7 +14,7 @@ const T = require(SSP + 'purnanka-bandha-tantra.js'), { Q } = require(SSP + 'spa
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
 const DE = require(require('../_roots.js').BSE + 'data/de440-reference.json');
 const SPK = require(SSP + 'scripts/bandha/spk.js').open(require('../_roots.js').DE432S);
-const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, LANKA = 75.7885 / 360, J2000 = 2451545;
+const C = 173.1446326847695, GMS = 2.9591220828411951e-4, AU = 149597870.7, MER = require(require('../_roots.js').YANTRA + 'meridian.js'), J2000 = 2451545;   // the loka places are the text's own integers on the text's civil day (D13: meridian.js daysOfJd)
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -64,7 +64,7 @@ const MEAN = {
   'Sūrya-ucca': [fit(SERIES.A_earth, 1), 0, 'suryaUcca'], 'Maṅgala-ucca': [fit(SERIES.A_mars, 1), 180, 'mangalaUcca'], 'Guru-ucca': [fit(SERIES.A_jupiter, 1), 180, 'guruUcca'], 'Śani-ucca': [fit(SERIES.A_saturn, 1), 180, 'shaniUcca'],
 };
 const nasaMean = (k, jd) => m360(MEAN[k][0](jd) + MEAN[k][1]);
-const civilQ = (jdTT) => { const ut = ST.utOfTT(jdTT); return Q(BigInt(Math.round((ut - 588465.5 + LANKA) * 1e9)), 10n ** 9n); };
+const civilQ = (jdTT) => { const ut = ST.utOfTT(jdTT); return Q(BigInt(Math.round(MER.daysOfJd(ut) * 1e9)), 10n ** 9n); };
 const TRUE = { 'Sūrya': 'sun', 'Candra': 'moon', 'Maṅgala': 'mars', 'Budha': 'mercury', 'Guru': 'jupiter', 'Śukra': 'venus', 'Śani': 'saturn' };
 // ── the grid ────────────────────────────────────────────────────────────────────────────────────────────────────────
 const acc = {}, push = (k, v) => (acc[k] = acc[k] || []).push(v);
@@ -75,7 +75,7 @@ for (let i = 0; i < n; i += 7) {
   for (const nm of Object.keys(MEAN)) push('M:' + nm, w(T.lokaTurn(MEAN[nm][2], t).turns.toNumber() * 360 - nasaMean(nm, jd)));
 }
 // ── now: NASA DE432s at the instant itself ───────────────────────────────────────────────────────────────────────────
-const nowUT = Date.now() / 86400000 + 2440587.5, jdNow = nowUT + ST.deltaTSeconds(nowUT) / 86400, tNow = Q(BigInt(Math.round((nowUT - 588465.5 + LANKA) * 1e9)), 10n ** 9n);
+const nowUT = Date.now() / 86400000 + 2440587.5, jdNow = nowUT + ST.deltaTSeconds(nowUT) / 86400, tNow = Q(BigInt(Math.round(MER.daysOfJd(nowUT) * 1e9)), 10n ** 9n);
 const spk = (b, jd) => { const ch = { sun: [[10, 0]], mercury: [[1, 0], [199, 1]], venus: [[2, 0], [299, 2]], earth: [[3, 0], [399, 3]], moon: [[3, 0], [301, 3]], mars: [[4, 0]], jupiter: [[5, 0]], saturn: [[6, 0]] }[b];
   return ch.reduce((s, [tg, c]) => add(s, SPK.pos(tg, c, jd)), [0, 0, 0]).map((x) => x / AU); };
 const vspk = (b, jd) => scl(sub(spk(b, jd + 1e-3), spk(b, jd - 1e-3)), 500);

@@ -107,7 +107,7 @@ const MER = require('../yantra/meridian.js');
 const KALI_JD0 = MER.KALI_JD0; // JD (UT) of Greenwich midnight opening Kali day 0
 // The day count the fitted coefficients (purnanka-drik-data.json: the parameshvara+all+bija joint measurement, made in
 // bharat-ephemeris-offline before D13) were measured on: Laṅkā midnight on RECORD_MERIDIAN_DEG. A measured record keeps its own day
-// (D13 rule A): the SS bhagaṇas here are inside that fit (evaluated on another day the Moon leaves the fit by 2.7″: 4.872 s of motion).
+// (D13 rule A): the SS bhagaṇas here are inside that fit (evaluated on another day the Moon leaves the fit by 2.7″: (RECORD_MERIDIAN_DEG − MERIDIAN_DEG)/360 d of its motion).
 const LANKA_MERIDIAN_DEG = MER.RECORD_MERIDIAN_DEG;
 const LANKA_OFFSET = LANKA_MERIDIAN_DEG / 360;
 const KALI_LANKA_JD0 = KALI_JD0 - LANKA_OFFSET; // Lanka midnight opening Kali day 0, on that meridian

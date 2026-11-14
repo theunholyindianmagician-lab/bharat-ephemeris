@@ -475,7 +475,7 @@ candidate.score.servedEdges = { ...verify(served, 'the served span\'s ends, 1850
   log(`ayanāṃśa as served: ${candidate.score.ayanamsha.holdout.rmsArcsec.toFixed(3)}″ rms held out`); }
 // the lagna and the madhya-lagna as served (the measured rotation, obliquity and ayanāṃśa) against the own series' (siddhanta-tier.js
 // lagna: IAU 2006 GAST at UT1, true obliquity), on the holdout grid inside the served span, at five sites in turn
-{ const SITES = [[23.1765, 75.7885], [28.6139, 77.209], [13.0827, 80.2707], [9.9312, 76.2673], [34.0837, 74.7973]], la = [], mc = [];
+{ const SITES = [[require('../../yantra/meridian.js').UJJAYINI_LAT_DEG, require('../../yantra/meridian.js').MERIDIAN_DEG], [28.6139, 77.209], [13.0827, 80.2707], [9.9312, 76.2673], [34.0837, 74.7973]], la = [], mc = [];
   hold.filter((s) => SERVED(s)).forEach((s, i) => { const [lat, lon] = SITES[i % SITES.length], site = { latitude: lat, longitude: lon }, o = { samskara: TIER, measured };
     const own = SDT.lagna(s.jd, lat, lon), asc = ST.lagna(s.jd, site, o), md = ST.meridian(s.jd, site, o);
     la.push(wrap((typeof asc === 'number' ? asc : asc.longitude) - own.asc)); mc.push(wrap(md.madhyaLagna.longitude - own.mc)); });

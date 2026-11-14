@@ -18,7 +18,8 @@ const T = require(SSP + 'purnanka-bandha-tantra.js'), GE = require(SSP + 'purnan
 require(BEO + 'math-core.js'); const EO = require(BEO + 'siddhanta-drik.js').EO, ST = require(BEO + 'siddhanta-tier.js');
 const SPK = require(SSP + 'scripts/bandha/spk.js').open(require('../_roots.js').DE432S);
 const SL = require(SSP + 'spanda-lattice.js');
-const N_DAY = T.N_DAY, LANKA = 75.7885 / 360, J2000 = 2451545, AU = 149597870.7, C_AUD = 173.1446326847695, GMS = 2.9591220828411951e-4, RE_KM = 6378.137;
+const MER = require(require('../_roots.js').YANTRA + 'meridian.js');   // the text's civil day (D13) and the site (the Mahākāleśvara jyotirliṅga): meridian.js
+const N_DAY = T.N_DAY, J2000 = 2451545, AU = 149597870.7, C_AUD = 173.1446326847695, GMS = 2.9591220828411951e-4, RE_KM = 6378.137;
 const D = 180 / Math.PI, m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180;
 const sub = (a, b) => a.map((x, i) => x - b[i]), add = (a, b) => a.map((x, i) => x + b[i]), scl = (a, s) => a.map((x) => x * s);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = (a) => Math.sqrt(dot(a, a)), unit = (a) => scl(a, 1 / nrm(a));
@@ -26,11 +27,11 @@ const spN = (deg) => BigInt(Math.round(m360(deg) / 360 * Number(N_DAY)));       
 const dms = (d) => { const s = d < 0 ? '−' : ''; d = Math.abs(d); const a = Math.floor(d), m = Math.floor((d - a) * 60), x = ((d - a) * 60 - m) * 60; return `${s}${a}°${String(m).padStart(2, '0')}′${x.toFixed(1).padStart(4, '0')}″`; };
 const sgn = (x, u = '°', p = 4) => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(p) + u;
 // time: civil days t (Laṅkā midnight, Kali start = 0) ↔ JD UT ↔ TT
-const jdUTof = (t) => t + 588465.5 - LANKA, tOf = (jdUT) => jdUT - 588465.5 + LANKA, ttOf = (jdUT) => jdUT + ST.deltaTSeconds(jdUT) / 86400;
+const jdUTof = (t) => MER.jdOfDays(t), tOf = (jdUT) => MER.daysOfJd(jdUT), ttOf = (jdUT) => jdUT + ST.deltaTSeconds(jdUT) / 86400;
 const ist = (t) => { const ms = (jdUTof(t) - 2440587.5) * 86400000 + 330 * 60000; return new Date(ms).toISOString().replace('T', ' ').slice(0, 19); };
 const arg = process.argv[2];
 const nowUT = arg ? (Date.parse(arg + ':00Z') - 330 * 60000) / 86400000 + 2440587.5 : Date.now() / 86400000 + 2440587.5;
-const t = tOf(nowUT), N = Math.floor(t), UJ = { latitude: 23.18, deshantara: 0 }, LAT = 23.18, LON = 75.7885;
+const t = tOf(nowUT), N = Math.floor(t), UJ = { latitude: MER.UJJAYINI_LAT_DEG, deshantara: 0 }, LAT = MER.UJJAYINI_LAT_DEG, LON = MER.MERIDIAN_DEG;
 
 // ── NASA ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const CHAIN = { sun: [[10, 0]], mercury: [[1, 0], [199, 1]], venus: [[2, 0], [299, 2]], earth: [[3, 0], [399, 3]], moon: [[3, 0], [301, 3]], mars: [[4, 0]], jupiter: [[5, 0]], saturn: [[6, 0]] };
@@ -56,7 +57,7 @@ function nasa(b, jd) {
 const nasaAtT = (b, tt) => nasa(b, ttOf(jdUTof(tt)));
 function bisect(f, a, b, it = 50) { let fa = f(a); for (let k = 0; k < it; k++) { const m = (a + b) / 2, fm = f(m); if ((fm < 0) === (fa < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; }
 const out = (s) => console.log(s);
-out(`SŪRYA-SIDDHĀNTA, every adhyāya — ${ist(t)} IST, Ujjayinī (φ 23.18° N, the text's prime meridian) — civil day t = ${t.toFixed(6)} (Kali, Laṅkā midnight)`);
+out(`SŪRYA-SIDDHĀNTA, every adhyāya — ${ist(t)} IST, Ujjayinī (φ ${MER.UJJAYINI_LAT_DEG.toFixed(4)}° N, ${MER.MERIDIAN_DEG.toFixed(4)}° E: the Mahākāleśvara jyotirliṅga, the text's prime meridian) — civil day t = ${t.toFixed(6)} (Kali, Laṅkā midnight)`);
 out(`Lattice: N = 30⁸ = ${N_DAY} spandas a turn (a civil day is N·R/S of them, D1c). NASA: DE432s, apparent, Citrā-pakṣa sidereal of date; ΔT ${ST.deltaTSeconds(nowUT).toFixed(2)} s.\n`);
 
 // ── ADHYĀYA 1 ───────────────────────────────────────────────────────────────────────────────────────────────────────

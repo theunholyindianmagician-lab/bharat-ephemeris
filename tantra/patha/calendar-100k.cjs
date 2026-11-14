@@ -48,7 +48,11 @@ const YUGA = 1577917828, SUN = 4320000;
 const SAMVATSARA_INTERVAL = YUGA / (364220 * 12);                  // days between mean-Jupiter sign changes [theorem]
 const ADHIKA_PER_YEAR = 1593336 / 4320000;                          // the text's adhimāsas a year, SS 1.37-1.39
 const MODULES = ['kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'panchanga.js', 'ss-graha.js', 'ss-ahargana.js', 'scripts/calendar-100k.cjs'];
-const DAY_SITE = Object.freeze({ latitude: 23.1765, deshantara: 0 });  // Ujjayinī, on the prime meridian (--days only)
+const MER = require('../../yantra/meridian.js');
+const DAY_SITE = Object.freeze({ latitude: MER.UJJAYINI_LAT_DEG, longitude: MER.MERIDIAN_DEG });   // Ujjayinī = the Mahākāleśvara jyotirliṅga, on the D13 meridian (--days only)
+/** the site on a tier's own day count (ss-tier siteFor): the record tiers count from the record meridian's midnight (D13 rule A) */
+const SST_OPTS = Object.freeze({ 'ss+parameshvara': { samskara: 'parameshvara' }, ss: { samskara: null }, kerala: { samskara: 'kerala' } });
+const daySiteOf = (tier) => SST.siteFor(DAY_SITE, SST_OPTS[tierOf(tier).id]);
 const SHARD = 1000;
 
 const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
@@ -270,7 +274,7 @@ function mergeStats(a, b) {
 function dayRows(b) {
   const rows = [], C = tierOf(b.tier).calendar;
   for (let N = Math.floor(b.y.start); N < Math.floor(b.y.end); N++) {
-    const r = C.sunrise(N, DAY_SITE);
+    const r = C.sunrise(N, daySiteOf(b.tier));
     if (r === null) { rows.push(JSON.stringify({ N, gregorian: ymd(K.civilFromKaliDay(N, 'gregorian')), polar: true })); continue; }
     const L = C.limbsAt(r);
     rows.push(JSON.stringify({ N, gregorian: ymd(K.civilFromKaliDay(N, 'gregorian')), vara: K.varaOfKaliDay(N).name, sunrise: r6(r),

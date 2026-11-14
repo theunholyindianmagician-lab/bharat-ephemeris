@@ -10,7 +10,7 @@ const REC = require(path.join(ROOT, 'corpus', 'research', 'parampara-apply.json'
 // the reference at a civil instant: the dṛk tier inside its span, the own series' measurement rows beyond it (identical inside, verified)
 const refAt = (jd) => { const r = SDT.measurementRows(jd); if (r) return { R: Object.fromEntries(Object.keys(r.sid).map((k) => [k, { longitude: r.sid[k], latitudeDeg: r.lat[k] }])), ayD: r.ayD };
   return { R: Object.fromEntries(M.tierGrahaRows(jd, 'drik').map((x) => [x.key, x])), ayD: M.tierAyanamsha(jd, 'drik').deg }; };
-const mod = (a, m) => ((a % m) + m) % m, wrap = (d) => mod(d + 180, 360) - 180, tOf = (jd) => jd - 588465.5 + 75.7885 / 360;
+const mod = (a, m) => ((a % m) + m) % m, wrap = (d) => mod(d + 180, 360) - 180, tOf = (jd) => jd - require('../../yantra/meridian.js').KALI_JD0 + require('../../yantra/meridian.js').RECORD_MERIDIAN_DEG / 360;   // the measurement's own day (rule A)
 const stat = (a) => ({ n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3), rms: +Math.sqrt(a.reduce((x, y) => x + y * y, 0) / a.length).toFixed(3), max: +Math.max(...a.map(Math.abs)).toFixed(2) });
 const KER = ST.correction('kerala');
 function residuals(jds, opts) {
@@ -51,7 +51,7 @@ out.tithiEnds = [compareTithi(2461041.5, 365, '2026 (inside the fit window, inst
 // eclipses: the Kerala default's eclipse search (the measured places on the saṃskāra model) against the dṛk tier's, 1900-2100, at Ujjain —
 // lunar eclipses matched by middle instant within 0.1 d (times in minutes, magnitudes as such); solar ones where both tiers list them as seen at the site
 function compareEclipses(fromJd, toJd) {
-  const site = [23.18, 75.78], win = 3600, lists = { kerala: [], drik: [] };
+  const site = [require('../../yantra/meridian.js').UJJAYINI_LAT_DEG, require('../../yantra/meridian.js').MERIDIAN_DEG], win = 3600, lists = { kerala: [], drik: [] };   // the site (meridian.js)
   for (let a = fromJd; a < toJd; a += win) for (const t of ['kerala', 'drik']) lists[t].push(...M.tierEclipses(a, Math.min(a + win, toJd), site[0], site[1], t).list);
   const uniq = (L) => L.filter((e, i) => !L.slice(0, i).some((f) => f.kind === e.kind && Math.abs(f.middleJd - e.middleJd) < 0.01));
   const K = uniq(lists.kerala), D = uniq(lists.drik);

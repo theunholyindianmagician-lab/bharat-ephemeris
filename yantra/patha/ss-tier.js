@@ -111,7 +111,8 @@
    *  longitude east, or siteOf's deśāntara); on a record tier it is put on the record's meridian here, so that one chronology runs
    *  inside the tier and the physical instant gives the place's own local time: the same meridian, lagna, sunrise and muhūrtas of
    *  the tier's own model whichever day count it keeps. (Until 2026-11-15 the record tiers mixed the record's day with the served
-   *  deśāntara: their local time ran 4.872 s ahead — the meridian and lagna 73″ east, sunrise and sunset 4.9 s early.) */
+   *  deśāntara: their local time ran ahead by (RECORD_MERIDIAN_DEG − MERIDIAN_DEG)/360 of a day — the meridian and lagna 73″ east,
+   *  sunrise and sunset 4.9 s early.) */
   function siteOn(T, site) {
     const s = siteOf(site);
     if (T.offset === LANKA_OFFSET) return s;

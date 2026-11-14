@@ -12,7 +12,7 @@ const UB = require('./udaya-bija');
 const P = require('./patha/panchanga.js'), UT = require('./patha/utsava.js'), MU = require('./patha/muhurta.js'), DA = require('./patha/dasha.js'), K = require('./patha/kala-dvara.js');
 const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
 
-const { KALI_JD0, MERIDIAN_DEG } = require('./meridian.js'), LANKA_OFFSET = MERIDIAN_DEG / 360;   // D13: 75.7682, aside only (meridian.js)
+const { KALI_JD0, MERIDIAN_DEG } = require('./meridian.js'), LANKA_OFFSET = MERIDIAN_DEG / 360;   // D13: the Mahākāleśvara meridian, aside only (meridian.js)
 const mod = (a, m = 360) => ((a % m) + m) % m;
 /** civil days since midnight at Laṅkā at the Kali epoch ↔ the day number (JD, UT) */
 const daysOfJd = (jd) => jd - KALI_JD0 + LANKA_OFFSET, jdOfDays = (t) => t + KALI_JD0 - LANKA_OFFSET;

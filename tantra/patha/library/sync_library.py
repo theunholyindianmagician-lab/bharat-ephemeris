@@ -219,8 +219,8 @@ def corrections(C):
     g1 = C['grantha']['chapters'][0]
     g1['nameEn'] = 'Cosmological Baseline & the Ujjayinī Prime Meridian'
     g1['overview'] = ('The prime meridian of the Sūrya-Siddhānta tradition — SS 1.62 names the line through Laṅkā, Rohītaka and Avantī (Ujjayinī) — '
-                      'and the deśāntara longitude-time correction. The snippet converts UT to local mean time at a given longitude (75.7885° E, the Ujjain '
-                      'longitude used in this snippet).')
+                      'and the deśāntara longitude-time correction. The snippet converts UT to local mean time at the longitude it is given (the '
+                      'engine counts Ujjayinī at the Mahākāleśvara jyotirliṅga, yantra/meridian.js MERIDIAN_DEG, D13).')
     g1['formula']['notes'] = 'Local mean time = UT + longitude ⁄ 15° per hour; the snippet applies it at the stated longitude.'
     for sl in g1['slokas']:
         sl['translation'] = ('The prime meridian of Ujjayinī, aligned with Laṅkā, is the line from which time and longitude (deśāntara) are reckoned. '

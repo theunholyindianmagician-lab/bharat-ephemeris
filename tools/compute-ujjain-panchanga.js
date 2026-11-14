@@ -10,7 +10,7 @@
 const engine = require('../yantra/index');
 
 // ── 1. Geographical Coordinates of Ujjayinī (उज्जयिनी / अवन्ती) ──────────────
-const { UJJAYINI_LAT_DEG: UJJAIN_LAT_DEG, MERIDIAN_DEG: UJJAIN_LON_DEG } = require('../yantra/meridian.js'); // Mahākāleśvara: D13 75.7682° E, owner 2026-11-13 23.1830° N (75.76833 is withdrawn)
+const { UJJAYINI_LAT_DEG: UJJAIN_LAT_DEG, MERIDIAN_DEG: UJJAIN_LON_DEG } = require('../yantra/meridian.js'); // Mahākāleśvara: the D13 meridian and the latitude of owner 2026-11-13 (75.76833 is withdrawn)
 // In Surya-Siddhanta: Ujjain Longitude = 0° (मध्यरेखा / Prime Meridian)
 
 // ── 2. Time Conversion: IST -> UTC -> Ujjain LMT ────────────────────────────
@@ -25,15 +25,15 @@ const utcH = istH - 5;
 const utcM = istM - 30;
 const utcS = istS;
 
-// Ujjain offset from UTC: longitude × 4 min/deg (75.7682° → 303.0728 min = 5h 03m 04.4s)
-const ujjainOffsetSec = UJJAIN_LON_DEG * 240; // 18184.4 seconds
+// Ujjain offset from UTC: longitude × 4 min/deg (the site's longitude, meridian.js)
+const ujjainOffsetSec = UJJAIN_LON_DEG * 240; // seconds
 const ujjainOffsetH = Math.floor(ujjainOffsetSec / 3600);
 const ujjainOffsetM = Math.floor((ujjainOffsetSec % 3600) / 60);
 const ujjainOffsetS = ujjainOffsetSec % 60;
 
-// Difference between IST (82.5° E) and Ujjain (75.7682° E):
-// 82.5° - 75.7682° = 6.7318° * 4 min = 26 min 55.6 sec
-const istMinusUjjainSec = (82.5 - UJJAIN_LON_DEG) * 240; // 1615.6 sec = 26m 55.6s
+// Difference between IST (82.5° E) and Ujjain (the site's longitude):
+// (82.5° − longitude) × 4 min
+const istMinusUjjainSec = (82.5 - UJJAIN_LON_DEG) * 240; // seconds
 
 // Ujjain Local Mean Time (LMT):
 const totalIstSec = istH * 3600 + istM * 60 + istS;
@@ -164,8 +164,8 @@ console.log(JSON.stringify({
     classicalDesignation: 'Sūrya-Siddhānta 0° Deśāntara Rekhā (मध्यरेखा)',
     latitude: `${Math.floor(UJJAIN_LAT_DEG)}° ${Math.floor((UJJAIN_LAT_DEG % 1) * 60)}' ${Math.round(((UJJAIN_LAT_DEG % 1) * 60 % 1) * 60)}'' N`,
     modernGreenwichLongitude: `${Math.floor(UJJAIN_LON_DEG)}° ${Math.floor((UJJAIN_LON_DEG % 1) * 60)}' ${Math.round(((UJJAIN_LON_DEG % 1) * 60 % 1) * 60)}'' E`,
-    timeOffsetFromGreenwich: '+05:03:04.4 LMT',
-    timeDifferenceFromIST: '-00:26:55.6 (Ujjain is 26m 56s earlier than IST)',
+    timeOffsetFromGreenwich: `+${String(ujjainOffsetH).padStart(2, '0')}:${String(ujjainOffsetM).padStart(2, '0')}:${ujjainOffsetS.toFixed(1).padStart(4, '0')} LMT`,
+    timeDifferenceFromIST: `-00:${String(Math.floor(istMinusUjjainSec / 60)).padStart(2, '0')}:${(istMinusUjjainSec % 60).toFixed(1).padStart(4, '0')} (Ujjain is ${Math.floor(istMinusUjjainSec / 60)}m ${Math.round(istMinusUjjainSec % 60)}s earlier than IST)`,
   },
   timestamp: {
     gregorianDate: 'Saturday, October 17, 2026',
