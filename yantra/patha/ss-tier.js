@@ -3,7 +3,7 @@
  * only by the sovereign modules. math-core.js's text tiers ('ss+parameshvara', 'ss') call nothing else.
  *
  * TIME. The text counts civil days from midnight at Laṅkā at the start of the Kali-yuga (SS 1.45-1.47). Laṅkā is on the
- * Ujjayinī meridian (meridian.js MERIDIAN_DEG, D13: 75.7682° east of Greenwich), so its midnight comes MERIDIAN_DEG/360 of a day before Greenwich's:
+ * Ujjayinī meridian (meridian.js MERIDIAN_DEG, D13: the Mahākāleśvara jyotirliṅga, east of Greenwich), so its midnight comes MERIDIAN_DEG/360 of a day before Greenwich's:
  *     t = jd − 588465.5 + MERIDIAN_DEG/360     (no clock correction of any kind: the text's day is the civil day)
  * The text's obliquity is the arc of 1397 on R = 3438 (SS 2.28; Dhruva.SS_EPSILON_DEG) and its ayanāṃśa is SS 3.9-3.10
  * (Sphuta.ayanamshaSS); both are used everywhere in this tier (lagna, madhya-lagna, sunrise, moonrise, the shadow).
@@ -70,10 +70,13 @@
   const need = { KalaDvara: K, Sphuta: S, Dhruva: D, SSUdaya: U, SSGraha: G, SSChaya: C, SSGrahana: GH, SSAhargana: A, Panchanga: P, Dasha: DA, Muhurta: MU, Utsava: UT };
   for (const [name, mod] of Object.entries(need)) if (!mod) throw new Error(`ss-tier: ${name} must be loaded before ss-tier.js`);
 
-  const MERIDIAN_DEG = (typeof require === 'function' ? require('../meridian.js').MERIDIAN_DEG : (root.Meridian ? root.Meridian.MERIDIAN_DEG : 75.7682));   // D13 (meridian.js): 75.7682, aside only
-  const KALI_JD0 = typeof require === 'function' ? require('../meridian.js').KALI_JD0 : K.KALI_JDN - 0.5;   // JD (UT) of Greenwich midnight opening Kali day 0 — from meridian.js / kala-dvara (the aside boundary)
+  const MER = typeof require === 'function' ? require('../meridian.js') : (typeof globalThis !== 'undefined' ? globalThis.Meridian : undefined);   // the meridians' one place (D13, aside only); a page loads meridian.js first (window.Meridian)
+  if (!MER) throw new Error("ss-tier: Meridian (yantra/meridian.js) must be loaded before ss-tier.js");
+  const MERIDIAN_DEG = MER.MERIDIAN_DEG;               // D13: the served meridian, the Mahākāleśvara jyotirliṅga (aside only)
+  const KALI_JD0 = MER.KALI_JD0;                       // JD (UT) of Greenwich midnight opening Kali day 0 (the aside boundary)
   const LANKA_OFFSET = MERIDIAN_DEG / 360;           // Laṅkā midnight precedes Greenwich midnight by this part of a day (the text's day, D13)
-  const RECORD_OFFSET = (typeof require === 'function' ? require('../meridian.js').RECORD_MERIDIAN_DEG : (root.Meridian ? root.Meridian.RECORD_MERIDIAN_DEG : 75.7885)) / 360;   // the paramparā/measured records' own day (75.7885): owner rule A (D13, 2026-11-02) — a record keeps the chronology it was measured on
+  const RECORD_MERIDIAN_DEG = MER.RECORD_MERIDIAN_DEG; // the meridian the paramparā/measured records were measured on: owner rule A (D13, 2026-11-02) — a record keeps the chronology it was measured on
+  const RECORD_OFFSET = RECORD_MERIDIAN_DEG / 360;   // their own day: Laṅkā midnight on that meridian, this part of a day before Greenwich's
   const SPAN_YEARS = Object.freeze([-50000, 50000]); // the span the text tier is tested over (deep-time.test.js, tier-unity.test.js)
   const EPSILON_DEG = D.SS_EPSILON_DEG;              // SS 2.28: arc of 1397 on R = 3438
   const SAVANA_DAY = S.SAVANA_DAY;                   // one civil day in spandas of the turn, exact { num, den } (D1c)

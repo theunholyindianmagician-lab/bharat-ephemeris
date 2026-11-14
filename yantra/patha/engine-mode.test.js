@@ -14,9 +14,9 @@ const M = (() => { try { return process.env.ENGINE_CORE_PATH || process.env.BEO_
 // the text tier is the sovereign modules on the text's 24 jyās (owner, 2026-10-27, the formulary)
 const S = require('./sphuta.js').withSine('table');
 const G = require('./ss-graha.js').withSine('table');
-const fixture = require('./test-fixtures/engine-mode-regressions.json');
+const fixture = require('./test-fixtures/engine-mode-regressions.json'), MER = require('../meridian.js');
 const jd = 2461290.7708333335;
-const SOVEREIGN = ['kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js',
+const SOVEREIGN = ['../meridian.js', 'kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js',
   'ss-ahargana.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'parampara.js', 'ss-tier.js'];
 const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 
@@ -26,7 +26,7 @@ test("the text tier ('ss'; 'classical' is its alias) equals the re-derived fixtu
   for (const row of fixture.classical) {
     assert.deepEqual(M.sphutaGrahaModel(row.jd, 'ss').map((g) => g.longitude), row.longitudes);
     assert.deepEqual(M.sphutaGrahaModel(row.jd, 'classical').map((g) => g.longitude), row.longitudes);
-    const t = (row.jd - 588465.5) + 75.7885 / 360, p = S.sphutaAtDays(t), q = G.truePlaces(t);
+    const t = (row.jd - MER.KALI_JD0) + MER.RECORD_MERIDIAN_DEG / 360, p = S.sphutaAtDays(t), q = G.truePlaces(t);   // the archived engine's own day (pre-D13, R1): the fixture is its
     assert.deepEqual([p.sun, p.moon, q.mars.longitude, q.mercury.longitude, q.jupiter.longitude, q.venus.longitude, q.saturn.longitude, p.rahu, p.ketu], row.longitudes);
   }
 });

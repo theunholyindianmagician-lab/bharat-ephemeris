@@ -239,7 +239,7 @@ test('[JM p.36] deśāntara is a rotation: Parameśvara\'s "nakha" = 20 vināḍ
 
 test('[CROSS-CHECK] this module agrees with the repository\'s existing civil door, day for day (the only place math-core is loaded)', { skip: !fs.existsSync(require('../../tantra/_roots.js').BEO + 'math-core.js') && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   // Whole days are compared, by BigInt division of math-core's spandas: adding less than a day to these non-negative counts
-  // (as counting from midnight at Laṅkā adds 75.7885/360 of a day to Greenwich's) leaves the quotient unchanged, so the
+  // (as counting from midnight at Laṅkā adds the meridian's part of a day, meridian.js, to Greenwich's) leaves the quotient unchanged, so the
   // check stays true, and is understood to, when math-core's civil door moves to the Laṅkā epoch.
   const M = require(require('../../tantra/_roots.js').BEO + 'math-core.js');
   for (const [y, m, d] of [[2025, 1, 1], [2000, 1, 1], [1900, 3, 1], [1582, 10, 15], [1600, 2, 29], [-3101, 1, 23], [2100, 12, 31]]) {
@@ -305,7 +305,7 @@ test('[JM] Parameśvara\'s four epoch values are inside their rāśi and in the 
 // ── the frame, as a gate ────────────────────────────────────────────────────────────────────────
 test('[FRAME] the sovereign files and corpus name no modern ephemeris, no ΔT table, no IERS product, and import only each other', () => {
   const FORBIDDEN = /\b(?:DE4\d\d|VSOP\d*|ELP\d*|Swiss|swisseph|Gaia|IERS|DrikTier)\b|finals\.all|DeltaT|astronomy-engine/;
-  const ROOTS = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js', 'radau.js', 'parampara.js', 'sukshma-kala.js'];   // import nothing at all
+  const ROOTS = ['../meridian.js', 'katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'dhruva.js', 'sphuta.js', 'radau.js', 'parampara.js', 'sukshma-kala.js'];   // import nothing at all (meridian.js: the meridians' one place, D13)
   const LAYERS = ['panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'gurutva.js', 'gurutva-candra.js', 'spanda-ganita.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-drishya.js', 'ss-chakra.js', 'ss-ahargana.js', 'ss-parilekha.js', 'candravakya.js', 'vedha-lekha.js', 'samskara.js', 'yantra.js', 'kalachakra.js'];       // import only the sovereign files
   for (const f of [...ROOTS, ...LAYERS, 'corpus/jyotirmimamsa/eclipses.json', 'corpus/jyotirmimamsa/readings.json', '../../tantra/patha/parampara-samskara.cjs', 'corpus/surya-siddhanta/yogatara.json', 'corpus/surya-siddhanta/numbers.json',
     'corpus/gurutva/candra.json', 'scripts/derive-gurutva.cjs', 'corpus/parampara/registry.json', 'corpus/parampara/graha.json', 'corpus/sources/time-units.json', 'corpus/vedha/README.md', 'corpus/vedha/LEDGER.md', 'vedha.html', 'vedha-page.js',

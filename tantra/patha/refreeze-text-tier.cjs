@@ -6,7 +6,8 @@
  * WHAT IT DERIVES (printed; --write applies the fixture):
  *   1. test-fixtures/engine-mode-regressions.json "classical": 8 epochs × 9 longitudes of the plain Sūrya-Siddhānta,
  *      from sphuta.js (Sun, Moon, node; Ketu = node + 180) and ss-graha.js (the five planets) at the text's own day count
- *      t = jd − 588465.5 + 75.7885/360 (civil days from midnight at Laṅkā, SS 1.45-1.47; no ΔT).
+ *      t = jd − 588465.5 + RECORD_MERIDIAN_DEG/360 (civil days from midnight at Laṅkā, SS 1.45-1.47; no ΔT) — the ARCHIVED
+ *      engine's own day: 8175e8b and 68905b9 are pre-D13 and count Laṅkā on that meridian (meridian.js, R1), so the pins match them.
  *   2. kernel-regression.test.js CANONICAL_ANCHORS: the same at JD 2461269.4375, + bijaDeltaDeg(key, jd,
  *      'empirical-2026-08-29') (the opt-in experiment).
  *   3. triveni.test.js: the empirical anchor of the Sun, and the BE-S09 gate's offsets at J2000.0 Ujjain.
@@ -15,7 +16,7 @@
  * THE INDEPENDENT PATH: after the delegation math-core equals the sovereign modules by construction, so it cannot check
  * them. The check is the old arithmetic: math-core.js of commit 68905b9 (and its vsop87-full.js / elp-moon.js, written to
  * a temporary directory by `git show`), whose ssSphutaAt computes the same text with Math.sin, a Greenwich-midnight
- * epoch, ΔT and a modern three-term Moon. It is fed t′ with t′ + ΔT(t′)/86400 = (jd − J2000) + 75.7885/360, which cancels
+ * epoch, ΔT and a modern three-term Moon. It is fed t′ with t′ + ΔT(t′)/86400 = (jd − J2000) + RECORD_MERIDIAN_DEG/360 (its own day), which cancels
  * its ΔT and moves its epoch to Laṅkā; its three-term total is subtracted from its Moon. The script fails if any value
  * differs from the sovereign one by more than 2e-6° (measured ≤ 1.07e-6° over −2000…+4000 in the plan's critic run;
  * this script prints its own maximum). Without the git history (the public snapshot) it says the check was skipped.
@@ -42,7 +43,8 @@ const KEYS = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 
 const PLANET_EN = { mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn' };
 const OLD_KEY = { surya: 'surya', candra: 'chandra', mangala: 'mangal', budha: 'budh', guru: 'guru', shukra: 'shukra', shani: 'shani', rahu: 'rahu', ketu: 'ketu' };
 const TOL_DEG = 2e-6;
-const daysOf = (jd) => (jd - 588465.5) + 75.7885 / 360;
+const MER = require('../../yantra/meridian.js');
+const daysOf = (jd) => (jd - MER.KALI_JD0) + MER.RECORD_MERIDIAN_DEG / 360;   // the archived (pre-D13) engine's own day count, value-identical (R1)
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
 
 /** The plain text's nine longitudes at jd, straight from the sovereign modules. */
@@ -87,7 +89,7 @@ function independentPath(rev) {
   return {
     rev,
     at(jd) {
-      const tJ = jd - 2451545, target = tJ + 75.7885 / 360;
+      const tJ = jd - 2451545, target = tJ + MER.RECORD_MERIDIAN_DEG / 360;   // 68905b9's own day (pre-D13)
       let tp = target;
       for (let i = 0; i < 6; i++) tp = target - OLD.observedDeltaTSeconds(tp) / 86400;
       return KEYS.map((k) => {
@@ -137,7 +139,7 @@ function main(argv) {
   const J2000_UT = 2451545.0 - 63.829 / 86400, REF = { sun: 256.5072, moon: 199.4539, lagna: 72.2015 };
   const gate = sovereign(J2000_UT);
   check(J2000_UT, gate, 'BE-S09');
-  const lagna = M.siderealAscendantDeg(J2000_UT, 23.1765, 75.7885, 'ss');
+  const lagna = M.siderealAscendantDeg(J2000_UT, 23.1765, 75.7885, 'ss');   // the coordinate BEO's frozen BE-S09 REF lagna was computed at (triveni.test.js), not the site
   const offsets = { sun: wrap(gate[0] - REF.sun), moon: wrap(gate[1] - REF.moon), lagna: wrap(lagna - REF.lagna) };
 
   const report = {

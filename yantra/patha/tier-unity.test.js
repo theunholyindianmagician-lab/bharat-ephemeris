@@ -9,7 +9,7 @@
  *   'drik' — Modern Bhāratīya (dṛk), siddhanta-tier.js only, served 1850.0–2150.0 and refused outside (DK-1).
  *
  * Every equality below is against the sovereign modules called directly at the text's own day count
- * t = jd − 588465.5 + 75.7885/360 (civil days from midnight at Laṅkā, SS 1.45-1.47; no ΔT). The plan's tier-unity list
+ * t = jd − 588465.5 + RECORD_MERIDIAN_DEG/360 (meridian.js: the ARCHIVED engine's own day, pre-D13; R1). The plan's tier-unity list
  * (1)-(12) is covered; the dṛk tier's contract tests need siddhanta-tier.js's contract functions (B2).
  */
 const assert = require('node:assert/strict');
@@ -33,15 +33,15 @@ const REC_PAR = JSON.parse(read('corpus/research/parampara-apply.json')).measure
 /** the record's measured slow model (ayanāṃśa, obliquity) at day count t: its polynomial within ±hold (continued along its rate beyond
  *  when 'linear', held when 'hold') + its terms on the tier's mean node, Sun and Moon, their slow change held at ±hold (an independent
  *  evaluation, library sine) */
-const recModel = (Mo, t) => { const T = (t - 75.7885 / 360 + 588465.5 - 2451545) / 36525, Tc = Math.max(-Mo.hold, Math.min(Mo.hold, T));
+const recModel = (Mo, t) => { const T = (t - MER.RECORD_MERIDIAN_DEG / 360 + MER.KALI_JD0 - 2451545) / 36525, Tc = Math.max(-Mo.hold, Math.min(Mo.hold, T));
   let v = 0, dv = 0; for (let i = Mo.poly.length - 1; i >= 0; i--) { dv = dv * Tc + v; v = v * Tc + Mo.poly[i]; }
   const m = SST.correction('parameshvara').mean(t), amp = (x, y, z) => (x || 0) + (y || 0) * Tc + (z || 0) * Tc * Tc;
   return v + (Mo.continue === 'linear' ? dv * (T - Tc) : 0) + Mo.terms.reduce((a, q) => { const arg = (q.k[0] * m.node + q.k[1] * m.sun + q.k[2] * m.moon) * Math.PI / 180; return a + amp(q.sin, q.sinT, q.sinT2) * Math.sin(arg) + amp(q.cos, q.cosT, q.cosT2) * Math.cos(arg); }, 0); };
-const textDays = (jd) => (jd - 588465.5) + 75.7885 / 360;         // ss-tier.js daysOfJd
-const jdOfDays = (t) => (t - 75.7885 / 360) + 588465.5;           // ss-tier.js jdOfDays
+const textDays = (jd) => (jd - MER.KALI_JD0) + MER.RECORD_MERIDIAN_DEG / 360;   // the archived engine's own day (R1); ss-tier.js counts it for its record tiers (rule A)
+const jdOfDays = (t) => (t - MER.RECORD_MERIDIAN_DEG / 360) + MER.KALI_JD0;   // its inverse
 const wrap = (d) => ((d % 360) + 540) % 360 - 180;
-const UJJAIN = { latitude: 23.1765, longitude: 75.7885 };
-const siteOf = (s) => ({ latitude: s.latitude, deshantara: s.longitude - 75.7885 });
+const MER = require('../meridian.js'), UJJAIN = { latitude: 23.1765, longitude: 75.7885 };
+const siteOf = (s) => ({ latitude: s.latitude, deshantara: s.longitude - MER.RECORD_MERIDIAN_DEG });   // deśāntara on the archived engine's day (textDays)
 const TEXT_TIERS = ['ss', 'ss+parameshvara', 'kerala'];
 
 /** 200 instants over −50,000 … +50,000 years, each at a different time of day (a fixed LCG). */
@@ -509,7 +509,7 @@ test('(5) ss-tier.js is gate-clean: requires only sovereign files (and the param
   assert.equal(FORBIDDEN.test(src), false);
   assert.equal(FORBIDDEN.test(read('corpus/parampara/samskara.json')), false);
   assert.equal((src.match(/Math\.(?:sin|cos|tan|asin|acos|atan2|atan)\b/g) || []).length, 0);
-  const SOVEREIGN = ['kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-ahargana.js', 'panchanga.js',
+  const SOVEREIGN = ['../meridian.js', 'kala-dvara.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'ss-graha.js', 'ss-chaya.js', 'ss-grahana.js', 'ss-ahargana.js', 'panchanga.js',
     'dasha.js', 'muhurta.js', 'utsava.js', 'parampara.js', 'samskara.js', 'parahita-madhyama.js', 'corpus/parampara/registry.json', 'corpus/parampara/samskara.json',
     'corpus/research/parampara-apply.json'];                                   // the measurement record: the Kerala tier's default (owner, 2026-10-12), numbers measured here, no foreign theory
   const gate = read('kala-dvara.test.js');
@@ -558,7 +558,7 @@ test('(6) the text tiers serve every 1,000 years from −50,000 to +50,000 (and 
 // ── (7) the same numbers in a browser-like build ──────────────────────────────────────────────────────────────────
 test('(7) two fresh browser-like contexts give the same text tiers, as Node does', { skip: !M && 'the archived math-core.js (BEO_ARCHIVE) is not present' }, () => {
   // the saṃskāra tier's eclipses need samskara.js and the modules it reads (parahita-madhyama, katapayadi, ss-drishya, vedha-lekha)
-  const FILES = ['katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js',
+  const FILES = ['../meridian.js', 'katapayadi.js', 'kala-dvara.js', 'parahita-madhyama.js', 'sphuta.js', 'dhruva.js', 'ss-udaya.js', 'spanda-ganita.js', 'ss-graha.js', 'ss-chaya.js',
     'ss-grahana.js', 'ss-drishya.js', 'vedha-lekha.js', 'ss-ahargana.js', 'panchanga.js', 'dasha.js', 'muhurta.js', 'utsava.js', 'parampara.js', 'samskara.js', 'ss-tier.js',
     'vsop87-full.js', 'elp-moon.js', 'math-core.js'];
   const build = () => {

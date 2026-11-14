@@ -13,6 +13,7 @@
  *     sealed (sha256) and must not be re-interpreted: a record carries its own chronology (owner, DES-2, 2026-11-01).
  * The two differ by (75.7885 − 75.7682)/360 day = 4.872 s. recordDays() below is the one door between them.
  */
+(function (root) {   // one scope: in node module.exports, in a page window.Meridian (no global names besides it)
 const MERIDIAN_DEG = 75.7682;           // D13: the served meridian (aside only)
 const UJJAYINI_LAT_DEG = 23.1830;       // the default site's latitude: the Mahākāleśvara jyotirliṅga itself (OSM 23.18297° N, 75.76819° E), owner 2026-11-13;
                                         // 23.1765 came with a city geocoder point (75.7885, a highway in Freeganj) and is withdrawn as a default
@@ -51,4 +52,9 @@ const engineDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec - (re
 /** a record's own day count → Julian day (UT): the record's chronology, jd = t_rec + KALI_JD0 − record/360 (gurutva-sāraṇī) */
 const jdOfRecordDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec + KALI_JD0 - recordMeridianDeg / 360;
 
-module.exports = Object.freeze({ MERIDIAN_DEG, UJJAYINI_LAT_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });
+const API = Object.freeze({ MERIDIAN_DEG, UJJAYINI_LAT_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });
+// node and bundlers: module.exports; a page that loads the patha modules as scripts loads this file first (window.Meridian), and
+// ss-tier.js / kala-mana.js read it there — no module carries a typed copy of these numbers
+if (typeof module === 'object' && module.exports) module.exports = API;
+else root.Meridian = API;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
