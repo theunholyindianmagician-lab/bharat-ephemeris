@@ -2,55 +2,61 @@
 // Tājika / special lagnas / upagrahas / yogas / sahams, gocara). Every number in parts/10m…10u and data/drishti-2026.json is
 // produced here (run: node gen-jyotisha.cjs). Five codebases, each at its commit, each computing its own default chart for the
 // same moment and place:
-//   bharat-ephemeris-offline (math-core.js, in this process), surya-siddhanta-purnanka-engine (its orchestrator and modules, in this
-//   process), sphuta (harvest-jyotisha/sphuta.mts, its own node), vedic-ghadi (harvest-jyotisha/ghadi.py, its own interpreter,
-//   isolated), bharat-ephemeris-web (harvest-jyotisha/web.ts, its own vite-node).
-// Every file read is checked unmodified against its commit first; nothing is written outside this folder.
+//   bharat-ephemeris-offline (math-core.js, in this process), the Pūrṇāṅka engine — since 2026-10-30 the one engine, bharat-ephemeris
+//   (yantra/: its orchestrator and modules; yantra/patha: dasha.js, kalachakra.js, the BPHS corpus; in this process; its day on the D13
+//   meridian and the site from yantra/meridian.js), sphuta (harvest-jyotisha/sphuta.mts, its own node), vedic-ghadi
+//   (harvest-jyotisha/ghadi.py, its own interpreter, isolated), bharat-ephemeris-web (harvest-jyotisha/web.ts, its own vite-node).
+// Every file read is checked unmodified against its commit first; sphuta and vedic-ghadi, whose working trees carry uncommitted
+// files, are run on an export of their commit (git archive, into a temporary folder); nothing is written outside this folder.
 const path = require('path'), fs = require('fs'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
-const R = path.resolve(__dirname, '../..') + '/';
-const P = '/Users/theunholyindianmagician/Projects/';
-const REPO = { beo: R, ssp: P + 'surya-siddhanta-purnanka-engine/', sphuta: P + 'sphuta/', ghadi: P + 'vedic-ghadi/', web: P + 'bharat-ephemeris-web/' };
+const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', MER = require('../yantra/meridian.js');   // the one engine; its text tier
+const P = require('os').homedir() + '/Projects/';
+const REPO = { beo: P + 'bharat-ephemeris-offline/', ssp: ENGR + 'yantra/', sphuta: P + 'sphuta/', ghadi: P + 'vedic-ghadi/', web: P + 'bharat-ephemeris-web/' };
 const OUT = path.join(__dirname, 'parts'), DATA = path.join(__dirname, 'data');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
 const H = Object.fromEntries(Object.entries(REPO).map(([k, r]) => [k, headOf(r)]));
-const atHead = (repo, file) => git(repo, 'show', `HEAD:${file}`);
+const atHead = (repo, file) => git(repo, 'show', `HEAD:./${file}`);
+// a repository's commit, exported to a temporary folder (node_modules and a venv linked): a run there is a run at the commit
+const exportHead = (repo) => { const d = fs.mkdtempSync('/tmp/gen-jyotisha-head-'); execFileSync('sh', ['-c', `git -C "${repo}" archive HEAD | tar -x -C "${d}"`]);
+  for (const l of ['node_modules', 'backend/.venv']) if (fs.existsSync(repo + l) && !fs.existsSync(path.join(d, l))) fs.symlinkSync(repo + l, path.join(d, l)); return d + '/'; };
 const clean = (repo, files) => { const d = git(repo, 'status', '--porcelain', '--', ...files).trim(); if (d) throw new Error(`gen-jyotisha: ${repo} differs from its commit:\n${d}`); };
-clean(REPO.beo, ['math-core.js', 'dasha.js', 'kalachakra.js', 'panchanga.js', 'kala-dvara.js', 'siddhanta-tier.js', 'ss-tier.js', 'corpus/bphs/canon.json']);
+clean(REPO.beo, ['math-core.js', 'siddhanta-tier.js']);
+clean(R, ['dasha.js', 'kalachakra.js', 'panchanga.js', 'kala-dvara.js', 'ss-tier.js', 'corpus/bphs/canon.json']);
 clean(REPO.ssp, ['omni-cosmic-orchestrator.js', 'bija-samskara.js', 'bija-patra.json', 'udaya-bija.js', 'udaya-bija.json', 'parashara-shadbala.js', 'parashara-hora-vargas.js',
-  'parashara-dasha-engine.js', 'purnanka-bhava-guna-engine.js', 'purnanka-gochar-transits.js', 'spanda-lattice.js', 'madhava-ganita.js']);
-clean(REPO.sphuta, ['engine-src', 'server.ts']);
-clean(REPO.ghadi, ['backend/vedic_ghadi']);
+  'parashara-dasha-engine.js', 'purnanka-bhava-guna-engine.js', 'purnanka-gochar-transits.js', 'spanda-lattice.js', 'madhava-ganita.js', 'meridian.js']);
+const SPHX = exportHead(REPO.sphuta), GHX = exportHead(REPO.ghadi);   // sphuta and vedic-ghadi at their commits
 clean(REPO.web, ['lib/chart.ts', 'lib/shadbala.ts', 'lib/avastha.ts', 'lib/ashtakavarga.ts', 'lib/varga.ts', 'lib/varga-d144.ts', 'lib/varga-d150.ts', 'lib/dasha.ts', 'lib/dasha-catalog.ts',
   'lib/tajika.ts', 'lib/jaimini.ts', 'lib/yogas.ts', 'lib/dosha.ts', 'lib/karakas.ts', 'lib/arudha.ts', 'lib/bharat-substrate', 'lib/substrate.ts']);
 
 // ── the moments ───────────────────────────────────────────────────────────────────────────────────────────────────────
-const SITE = { lat: 23.1765, lon: 75.7885, tz: 5.5, name: 'Ujjayinī' };
+const SITE = { lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG, tz: 5.5, name: 'Ujjayinī' };   // the Mahākāleśvara jyotirliṅga (yantra/meridian.js)
 const MOMENTS = [[2026, 10, 24, 5, 30], [2026, 1, 1, 5, 30], [2026, 6, 21, 5, 30]];   // the worked chart, and two more for parity
 const DAILY = []; for (let d = new Date(Date.UTC(2026, 0, 1)); d.getUTCFullYear() === 2026; d.setUTCDate(d.getUTCDate() + 1)) DAILY.push([d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]);
 const jdOf = ([y, m, d, h = 5, mi = 30]) => Date.UTC(y, m - 1, d, h, mi) / 864e5 + 2440587.5 - SITE.tz / 24;
-const W = MOMENTS[0], JDW = jdOf(W), LANKA = 75.7885 / 360;
+const W = MOMENTS[0], JDW = jdOf(W);
 
 // ── the three harvests, each in its own process ───────────────────────────────────────────────────────────────────────
 const tmp = fs.mkdtempSync('/tmp/gen-jyotisha-'), inFile = path.join(tmp, 'in.json');
 fs.writeFileSync(inFile, JSON.stringify({ site: SITE, moments: MOMENTS, daily: DAILY }));
 const HV = path.join(__dirname, 'harvest-jyotisha');
 const run = (cmd, args, cwd) => JSON.parse(execFileSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] }));
-const SP = run('node', ['--experimental-strip-types', path.join(HV, 'sphuta.mts'), inFile], REPO.sphuta);
-const GH = run(REPO.ghadi + 'backend/.venv/bin/python', ['-I', path.join(HV, 'ghadi.py'), inFile], tmp);
+const run2 = (cmd, args, cwd, env) => JSON.parse(execFileSync(cmd, args, { cwd, env: { ...process.env, ...env }, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] }));
+const SP = run2('node', ['--experimental-strip-types', path.join(HV, 'sphuta.mts'), inFile], SPHX, { SPHUTA_ROOT: SPHX });
+const GH = run2(REPO.ghadi + 'backend/.venv/bin/python', ['-I', path.join(HV, 'ghadi.py'), inFile], tmp, { GHADI_ROOT: GHX });
 // the site's own vite-node, with a config of this generator's that only maps the site's "@/" import alias to its root
 fs.writeFileSync(path.join(tmp, 'vite.config.mjs'), `export default { resolve: { alias: { '@': ${JSON.stringify(REPO.web.replace(/\/$/, ''))} } } };\n`);
 const WB = run(REPO.web + 'node_modules/.bin/vite-node', ['--config', path.join(tmp, 'vite.config.mjs'), path.join(HV, 'web.ts'), inFile], REPO.web);
-fs.rmSync(tmp, { recursive: true });
+fs.rmSync(tmp, { recursive: true }); for (const d of [SPHX, GHX]) fs.rmSync(d, { recursive: true, force: true });
 
 // ── in this process: bharat-ephemeris-offline and the Pūrṇāṅka engine ────────────────────────────────────────────────
-const M = require(R + 'math-core.js'), DA = require(R + 'dasha.js'), KC = require(R + 'kalachakra.js');
+const M = require(REPO.beo + 'math-core.js'), DA = require(R + 'dasha.js'), KC = require(R + 'kalachakra.js');
 const SSP = REPO.ssp, O = require(SSP + 'omni-cosmic-orchestrator.js'), SL = require(SSP + 'spanda-lattice.js'), BM = require(SSP + 'bija-samskara.js');
 const PS = require(SSP + 'parashara-shadbala.js'), HV24 = require(SSP + 'parashara-hora-vargas.js'), PD = require(SSP + 'parashara-dasha-engine.js');
 const BG = require(SSP + 'purnanka-bhava-guna-engine.js'), GO = require(SSP + 'purnanka-gochar-transits.js');
-const sspAt = (mo) => { const t = jdOf(mo) - 588465.5 + LANKA, A = Math.floor(t), f = t - A;
+const sspAt = (mo) => { const t = MER.daysOfJd(jdOf(mo)), A = Math.floor(t), f = t - A;   // the engine's civil day (D13); the bīja doors carry it to their records
   return O.evaluateOmniCosmicSystem({ ahargana: A, subDaySpanda: (BigInt(Math.round(f * 1e9)) * SL.N_SPANDAS / 1000000000n).toString(), latitudeDeg: SITE.lat, longitudeDeg: SITE.lon }); };
 const SS = MOMENTS.map(sspAt);
 const beoAt = (mo) => { const jd = jdOf(mo), rows = M.tierGrahaRows(jd, 'drik'), bm = M.bhavaModel(jd, SITE.lat, SITE.lon, 'drik');
@@ -78,15 +84,15 @@ const sec = (x) => { const v = x * 3600; return (Math.abs(v) < 0.005 ? 0 : v).to
 const istOf = (jd) => new Date((jd - 2440587.5) * 864e5 + SITE.tz * 36e5).toISOString().replace('T', ' ').slice(0, 16);
 const isoIst = (iso) => istOf(new Date(iso).getTime() / 864e5 + 2440587.5);
 const ymd = ([y, m, d]) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-const C = { beo: `BEO ${H.beo.h}`, ssp: `SSP ${H.ssp.h}`, sphuta: `sphuta ${H.sphuta.h}`, ghadi: `vedic-ghadi ${H.ghadi.h}`, web: `bharat-ephemeris-web ${H.web.h}` };
+const C = { beo: `BEO ${H.beo.h}`, ssp: `SSP (bharat-ephemeris) ${H.ssp.h}`, sphuta: `sphuta ${H.sphuta.h}`, ghadi: `vedic-ghadi ${H.ghadi.h}`, web: `bharat-ephemeris-web ${H.web.h}` };
 const src = (what, commit) => `<span class="src">source: ${what} · ${commit}</span>`;
 const table = (cap, head, rows, cls = 'small') => `<table class="${cls}"><caption>${cap}</caption><thead><tr>${head.map((h) => (h.startsWith('#') ? `<th class="n">${h.slice(1)}</th>` : `<th>${h}</th>`)).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 const tr = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c) => (c && typeof c === 'object' ? `<td class="${c.c}">${c.v}</td>` : `<td>${c}</td>`)).join('')}</tr>`;
 const n_ = (v) => ({ c: 'n', v });
 const shastra = (loc, v, t) => `<div class="shastra"><div class="loc">${loc}</div><div class="v">${v}</div><div class="t">${t}</div></div>`;
-const BPHS = JSON.parse(atHead(REPO.beo, 'corpus/bphs/canon.json')).chapters;
+const BPHS = JSON.parse(atHead(R, 'corpus/bphs/canon.json')).chapters;
 const bphs = (c, vs) => vs.map((v) => { const x = BPHS[String(c)].verses.find((q) => q.n === v); if (!x) throw new Error(`no BPHS ${c}.${v}`); return x.sa.replace(/\n/g, '<br>'); }).join('<br>');
-const bphsBox = (c, vs, t) => shastra(`Bṛhat-Pārāśara-Horāśāstra ${c}.${vs.join(', ')} (${esc(BPHS[String(c)].title.trim())}) · corpus/bphs/canon.json at ${H.beo.h}`, bphs(c, vs), t);
+const bphsBox = (c, vs, t) => shastra(`Bṛhat-Pārāśara-Horāśāstra ${c}.${vs.join(', ')} (${esc(BPHS[String(c)].title.trim())}) · yantra/patha/corpus/bphs/canon.json at ${H.ssp.h}`, bphs(c, vs), t);
 const FIND = [];   // findings, for FINDINGS.md
 const find = (s) => FIND.push(s);
 const parts = {};
@@ -111,8 +117,8 @@ const rashiOf = (x) => Math.floor(mod(x) / 30);
   let h = `<section class="khanda"><h1 id="k4">Khaṇḍa IV · Jyotiṣa-mapana, the jyotiṣa measurements · <span class="sa">ज्योतिष-मापन</span></h1>
 ${bphsBox(1, [2], '“Lord, the highest, holiest and most secret limb of the Veda: jyotiṣa, of three branches, horā, gaṇita and saṃhitā.”')}
 <p>Chapters 23 to 30 take the parts of a chart that rest on the grahas' places: the glances they cast (dṛṣṭi), the houses (bhāva), the states (avasthā), the strengths (bala), the divisions (varga), the periods (daśā), the Jaimini and Tājika apparatus with the special lagnas, upagrahas, yogas and sahams, and the transits (gocara). Five codebases implement them, each in its own way. Every chapter states what each one implements, with the verse it rests on, and then computes one chart in all of them.</p>
-<div class="extra"><p>One worked chart throughout: Ujjayinī (${SITE.lat}° N, ${SITE.lon}° E), ${ymd(W)} at 05:30 IST (JD ${JDW.toFixed(4)} UT). Where a rule is compared alone, the engines are given the same longitudes. Two more moments of 2026 (${ymd(MOMENTS[1])} and ${ymd(MOMENTS[2])}, 05:30 IST) check parity, and for the dṛṣṭi every day of 2026 at 05:30 IST is computed.</p></div>
-<p>The engines and their commits: bharat-ephemeris-offline ${H.beo.h} (${H.beo.d}); surya-siddhanta-purnanka-engine (the Pūrṇāṅka engine, SSP below) ${H.ssp.h} (${H.ssp.d}); sphuta ${H.sphuta.h} (${H.sphuta.d}); vedic-ghadi ${H.ghadi.h} (${H.ghadi.d}); bharat-ephemeris-web ${H.web.h} (${H.web.d}). ${statusLine}</p>`;
+<div class="extra"><p>One worked chart throughout: Ujjayinī, the Mahākāleśvara jyotirliṅga (${SITE.lat.toFixed(4)}° N, ${SITE.lon.toFixed(4)}° E), ${ymd(W)} at 05:30 IST (JD ${JDW.toFixed(4)} UT). Where a rule is compared alone, the engines are given the same longitudes. Two more moments of 2026 (${ymd(MOMENTS[1])} and ${ymd(MOMENTS[2])}, 05:30 IST) check parity, and for the dṛṣṭi every day of 2026 at 05:30 IST is computed.</p></div>
+<p>The engines and their commits: bharat-ephemeris-offline ${H.beo.h} (${H.beo.d}); the Pūrṇāṅka engine (SSP below), since 2026-10-30 the one engine bharat-ephemeris, ${H.ssp.h} (${H.ssp.d}); sphuta ${H.sphuta.h} (${H.sphuta.d}); vedic-ghadi ${H.ghadi.h} (${H.ghadi.d}); bharat-ephemeris-web ${H.web.h} (${H.web.d}). ${statusLine}</p>`;
   h += `<h2 id="k4-1">The worked chart in each engine</h2>
 <p>Each engine computes the chart with its own default sky. sphuta (kernel “${esc(sp0.kernel)}”, frame “${esc(sp0.ayan)}”), vedic-ghadi and the Pūrṇāṅka engine use the same measured bīja record (SSP <span class="k">bija-patra.json</span>), so their places agree to the last digits; bharat-ephemeris-offline's dṛk tier is the owner's sky itself; bharat-ephemeris-web reads its own substrate. The default tier of bharat-ephemeris-offline (ss+parameshvara) is given beside the dṛk tier.</p>`;
   const rows = G9.map((g) => tr([NM[g], dms(lonSP[g]), `${NAK[Math.floor(lonSP[g] / (360 / 27))]} ${sp0.grahas[g].pada}`, n_(sec(wrap(lonGH[g] - lonSP[g]))), n_(sec(wrap(lonSS[g] - lonSP[g]))), n_(sec(wrap(lonBE[g] - lonSP[g]))), n_(sec(wrap(lonBEss[g] - lonSP[g]))), n_(sec(wrap(lonWB[g] - lonSP[g])))]));
@@ -121,12 +127,12 @@ ${bphsBox(1, [2], '“Lord, the highest, holiest and most secret limb of the Ved
     ['Graha', 'sphuta', 'Nakṣatra, pāda', '#ghadi − sphuta (″)', '#SSP − sphuta (″)', '#BEO dṛk − sphuta (″)', '#BEO ss+p. − sphuta (″)', '#web − sphuta (″)'], rows, 'small keep');
   h += `<p class="note">The dṛk tier's starting states come from DE440s; §1.2 gives its provenance as the repository states it.</p>`;
   // the session records
-  const idx = fs.readFileSync('/Users/theunholyindianmagician/BE-doc-work/harvest/INDEX.md', 'utf8');
+  const idx = fs.readFileSync('/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md', 'utf8');
   const status = (idx.match(/^Status: (.*)$/m) || [])[1] || '';
   const hrows = ['drishti', 'bhava', 'avastha', 'kala', 'bala', 'geometry_relations', 'chandra_science'].map((t) => { const m = idx.match(new RegExp(`<tr><td>${t}</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td>`)); return m && tr([t.replace('_', ' '), n_(Number(m[1]).toLocaleString('en-US')), n_(Number(m[2]).toLocaleString('en-US')), n_(Number(m[3]).toLocaleString('en-US'))]); }).filter(Boolean);
   h += `<h2 id="k4-2">The session records · <span class="sa">सत्र-अभिलेख</span></h2>
 <p>The owner's statement is that the dṛṣṭi, the bhāvas, the avasthās, the strengths and every kalā, with the geometry, resonance and relations among them and the whole science of the Moon, were measured day by day in conversation. The transcript harvest of Phase T found the blocks counted below. Its index gives its own status as: “${esc(status)}” Until that review is done nothing from the harvest is printed here as a finding; the daily dṛṣṭi of §23.5 is a new run, made for this document. Appendix J (Phase 5) will list each harvested item with its pointer and status.</p>
-${table('Blocks of the session transcripts on the topics of this Khaṇḍa (the harvest\'s own counts; not counts of validated measurements). source: ~/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12('/Users/theunholyindianmagician/BE-doc-work/harvest/INDEX.md'), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], hrows, 'small keep')}`;
+${table('Blocks of the session transcripts on the topics of this Khaṇḍa (the harvest\'s own counts; not counts of validated measurements). source: ~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12('/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md'), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], hrows, 'small keep')}`;
   parts['10m-khanda-4.html'] = h + '\n</section>\n';
 }
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -189,7 +195,7 @@ ${bphsBox(26, [3, 4], '“In the third and tenth, in the trines, in the fourth a
       sphuta: d.cells.map((c) => [c[0], c[1], c[2], c[3], c[4], c[5]]),
       ghadi: Object.fromEntries(G9.map((a) => [a, Object.fromEntries(G9.filter((b) => b !== a).map((b) => [b, +(g.drsti[EN[a]][EN[b]]).toFixed(4)]))])),
       bhava: Object.fromEntries(d.bhava.map(([k, v]) => [k, v])) }; });
-  const dataObj = { name: 'drishti-2026 — the sphuṭa-dṛṣṭi of every day of 2026 at 05:30 IST, Ujjayinī', generator: 'docs/bharat-ephemeris-doc/gen-jyotisha.cjs',
+  const dataObj = { name: 'drishti-2026 — the sphuṭa-dṛṣṭi of every day of 2026 at 05:30 IST, Ujjayinī', generator: 'pustaka/gen-jyotisha.cjs',
     site: SITE, instant: 'each civil day of 2026, 05:30 IST (00:00 UT)', engines: { sphuta: H.sphuta.h, 'vedic-ghadi': H.ghadi.h },
     fields: { sphuta: '[from, to, whole-rāśi house distance, whole-rāśi virūpa, special (1/0), sphuṭa virūpa] (sphuta drishtiMatrix)', ghadi: '{from: {to: sphuṭa virūpa}} (vedic-ghadi graha_drsti_matrix, mode virupa, no special lift)', bhava: '{graha: sphuṭa virūpa on the 12 bhāva-madhyas of equal houses from the lagna degree} (sphuta sphutaDrishti)' }, days };
   fs.mkdirSync(DATA, { recursive: true });
@@ -375,7 +381,7 @@ ${bphsBox(6, [3, 4], '“Kṣetra, horā, dreṣkāṇa, the fourth part, the se
 // 28. Daśā
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 {
-  const t = jdOf(W) - 588465.5 + LANKA, A = Math.floor(t), f = t - A;
+  const t = MER.daysOfJd(jdOf(W)), A = Math.floor(t), f = t - A;
   const S10 = O.evaluateOmniCosmicSystem({ ahargana: A, subDaySpanda: (BigInt(Math.round(f * 1e9)) * SL.N_SPANDAS / 1000000000n).toString(), latitudeDeg: SITE.lat, longitudeDeg: SITE.lon, elapsedYears: 10 });
   const moonBE = lonBE.candra, v0 = M.vimshottariAtJd(moonBE, be0.jd, be0.jd + 1e-6), y10 = M.yoginiAtJd(moonBE, be0.jd, be0.jd + 3652.5);
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
@@ -476,7 +482,7 @@ ${bphsBox(32, [3], '“Among the grahas from the Sun, the ātmā is the graha wi
   if (pd.length) { h += `<p class="note">Different from sphuta: ${pd.join(', ')}.</p>`; find(`Ārūḍha padas of the worked chart that differ from sphuta's: ${pd.join(', ')} (the engines read the exceptions of BPHS 29 / JS 1.1.29–30 differently).`); }
   // 29.4 special lagnas
   const sunBE = lonBE.surya, moonBE = lonBE.candra, slB = M.computeSpecialLagnas(be0.jd, SITE.lat, SITE.lon, sunBE, moonBE, be0.lagna, SITE.tz, 'drik'), slS = ss0.specialLagnas, slP = sp0.vlagna || {};
-  const sspSunrise = ss0.bhavas.lagnaAndMC.sunriseAhargana + 588465.5 - LANKA;
+  const sspSunrise = MER.jdOfDays(ss0.bhavas.lagnaAndMC.sunriseAhargana);   // the orchestrator's sunrise is on the engine's day (D13)
   h += `<h2 id="s29-4">29.4. The special lagnas (BPHS 5)</h2><p>Each counts from the Sun at sunrise: the bhāva-lagna one rāśi per five ghaṭīs, the horā-lagna one per two and a half, the ghaṭī-lagna one per ghaṭī. They therefore turn on the sunrise each engine finds and on how it counts the ghaṭīs.</p>`;
   h += table(`Special lagnas of the worked chart. ${src('sphuta computeVisheshaLagna (with its own trueDayAt sunrise); BEO computeSpecialLagnas (drik); SSP computeParasharaSpecialLagnas (evaluateOmniCosmicSystem)', `${C.sphuta} · ${C.beo} · ${C.ssp}`)}`,
     ['', 'sphuta', 'bharat-ephemeris-offline', 'SSP'], [
@@ -517,7 +523,7 @@ ${bphsBox(32, [3], '“Among the grahas from the Sun, the ātmā is the graha wi
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 {
   const PB = JSON.parse(atHead(REPO.ssp, 'bija-patra.json')).params, KEY = { shani: 'saturn', guru: 'jupiter', rahu: 'rahu' };
-  const lonAt = (jd, g) => BM.grahasAt(jd - 588465.5 + LANKA, PB)[KEY[g]].lam;
+  const lonAt = (jd, g) => BM.grahasAt(MER.daysOfJd(jd), PB)[KEY[g]].lam;   // grahasAt takes the engine's day and carries it to the record's (rule A)
   const j0 = jdOf([2026, 1, 1, 0, 0]), j1 = jdOf([2027, 1, 1, 0, 0]), ev = [];
   for (const g of Object.keys(KEY)) {
     const part = (x, n) => Math.floor(mod(x) / (360 / n));

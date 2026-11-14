@@ -2,7 +2,7 @@
 // generator (node --experimental-strip-types, cwd = sphuta) with one argument, a JSON file {moments:[[y,m,d,h,min]…], daily:[[y,m,d]…],
 // site:{lat,lon,tz,name}}; writes JSON to stdout. Read-only: it imports the engine's modules and calls them.
 import { readFileSync } from 'node:fs';
-const E = '/Users/theunholyindianmagician/Projects/sphuta/engine-src/';
+const E = (process.env.SPHUTA_ROOT || '/Users/theunholyindianmagician/Projects/sphuta/') + 'engine-src/';   // the generator passes an export of the commit
 const I: any = await import(E + 'index.ts'), D: any = await import(E + 'L7-yoga/drishti.ts'), SB: any = await import(E + 'L6-bala/shadbala.ts');
 const AV: any = await import(E + 'L6-bala/ashtakavarga.ts'), V: any = await import(E + 'L4-vibhaga/varga.ts'), VD: any = await import(E + 'L5-kalacakra/vimshottari.ts');
 const OD: any = await import(E + 'L5-kalacakra/other-dashas.ts'), KJ: any = await import(E + 'L7-yoga/karaka-jaimini.ts'), VL: any = await import(E + 'L7-yoga/vishesh-lagna.ts');

@@ -2,9 +2,9 @@
 // search with the local circumstances at Ujjayinī). Used by gen-tables.cjs; run alone it splices the section into
 // parts/08b-tables.html.
 const path = require('path'), fs = require('fs');
-const R = path.resolve(__dirname, '../..') + '/';
-const S = require(R + 'siddhanta-tier.js');
-const TZ = 5.5, SITE = { latitude: 23.1765, longitude: 75.7885 };
+const S = require(path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/siddhanta-tier.js');   // the dṛk tier lives in bharat-ephemeris-offline
+const MER = require('../yantra/meridian.js');                                                          // the site: the Mahākāleśvara jyotirliṅga
+const TZ = 5.5, SITE = { latitude: MER.UJJAYINI_LAT_DEG, longitude: MER.MERIDIAN_DEG };
 const greg = (y, m, d, h = 0) => { if (m <= 2) { y -= 1; m += 12; } const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + h / 24 + B - 1524.5; };
 const ist = (jd) => new Date((jd - 2440587.5) * 864e5 + TZ * 36e5).toISOString().replace('T', ' ').slice(0, 16);
 

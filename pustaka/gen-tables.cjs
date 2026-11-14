@@ -1,11 +1,15 @@
 // gen-tables.cjs — computes the ephemeris tables of chapter 10 with the repository's own engines and writes
 // parts/08b-tables.html. Every number in that part comes from this script (run: node gen-tables.cjs).
 const path = require('path'), fs = require('fs');
-const R = path.resolve(__dirname, '../..') + '/';
-const M = require(R + 'math-core.js');
-const S = require(R + 'siddhanta-tier.js');
+// the dṛk tier (math-core.js, siddhanta-tier.js) has no counterpart in the one engine: it is read from bharat-ephemeris-offline, where it
+// lives; the text tiers ('ss', 'ss+parameshvara') come from the one engine's yantra/patha/ss-tier.js (the D13 day); the site from yantra/meridian.js
+const BEO = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
+const M = require(BEO + 'math-core.js');
+const S = require(BEO + 'siddhanta-tier.js');
+const ST = require('../yantra/patha/ss-tier.js'), MER = require('../yantra/meridian.js');
+const TIER = { ss: { samskara: null }, 'ss+parameshvara': { samskara: 'parameshvara' } };   // the text tiers, by math-core's names
 
-const LAT = 23.1765, LON = 75.7885, TZ = 5.5;
+const LAT = MER.UJJAYINI_LAT_DEG, LON = MER.MERIDIAN_DEG, TZ = 5.5;
 const K = ['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu'];
 const NAME = { surya: 'Sūrya', candra: 'Candra', mangala: 'Maṅgala', budha: 'Budha', guru: 'Guru', shukra: 'Śukra', shani: 'Śani', rahu: 'Rāhu' };
 const RS = ['Meṣa', 'Vṛṣabha', 'Mithuna', 'Karka', 'Siṃha', 'Kanyā', 'Tulā', 'Vṛścika', 'Dhanu', 'Makara', 'Kumbha', 'Mīna'];
@@ -26,11 +30,15 @@ const hm = (jd) => ist(jd).slice(11, 16);
 const dm = (d) => { const s = mod(d, 30), D = Math.floor(s), m = Math.round((s - D) * 60); return m === 60 ? `${String(D + 1).padStart(2, '0')}°00′` : `${String(D).padStart(2, '0')}°${String(m).padStart(2, '0')}′`; };
 const lonStr = (d) => `${RS3[Math.floor(mod(d, 360) / 30)]} ${dm(d)}`;
 
-const rows = (jd, tier = 'drik') => Object.fromEntries(M.tierGrahaRows(jd, tier).map((r) => [r.key, r]));
+const rows = (jd, tier = 'drik') => { if (tier === 'drik') return Object.fromEntries(M.tierGrahaRows(jd, tier).map((r) => [r.key, r]));
+  const g = ST.grahas(jd, TIER[tier]); return Object.fromEntries(['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu'].map((k) => [k, { key: k, longitude: g[k] }])); };
+const masaOf = (jd, tier) => (tier === 'drik' ? M.panchangAtJd(jd, TZ, 'drik').masa : ST.lunarMonth(jd, TIER[tier]));
+const BEOH = require('child_process').execFileSync('git', ['-C', BEO, 'log', '-1', '--format=%h'], { encoding: 'utf8' }).trim();
+const ENGH = require('child_process').execFileSync('git', ['-C', path.resolve(__dirname, '..'), 'log', '-1', '--format=%h'], { encoding: 'utf8' }).trim();
 const bisect = (f, a, b, n = 40) => { let fa = f(a); for (let i = 0; i < n; i++) { const m = (a + b) / 2, fm = f(m); if ((fa < 0) === (fm < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; };
 
 let html = `<h1 id="s10">10. Ephemerides computed by Bharat Ephemeris · <span class="sa">पञ्चाङ्ग-सारणी</span></h1>
-<div class="extra"><p>These tables are not copied from any almanac. Every value was computed on 18 October 2026 by the engines described in this document (<span class="k">docs/bharat-ephemeris-doc/gen-tables.cjs</span>); the dṛk tier unless a table says otherwise; Ujjayinī (23.1765° N, 75.7885° E, IST) where a place is needed. Longitudes are sidereal (Citrā-pakṣa for the dṛk tier), sign and degrees; (v) marks a vakrī graha.</p></div>`;
+<div class="extra"><p>These tables are not copied from any almanac. Every value was computed on 14 November 2026 by the engines described in this document (<span class="k">pustaka/gen-tables.cjs</span>): the dṛk tier (math-core.js, siddhanta-tier.js of bharat-ephemeris-offline ${BEOH}) unless a table says otherwise, the text tiers by the one engine's <span class="k">yantra/patha/ss-tier.js</span> (bharat-ephemeris ${ENGH}) on the civil day of the D13 meridian; Ujjayinī where a place is needed, the Mahākāleśvara jyotirliṅga (${LAT.toFixed(4)}° N, ${LON.toFixed(4)}° E: <span class="k">yantra/meridian.js</span> UJJAYINI_LAT_DEG, MERIDIAN_DEG), IST. Longitudes are sidereal (Citrā-pakṣa for the dṛk tier), sign and degrees; (v) marks a vakrī graha.</p></div>`;
 
 // 10.1 daily places, Oct–Dec 2026, 05:30 IST
 function dailyTable(id, title, tier, y, mFrom, mTo, caption) {
@@ -126,7 +134,7 @@ html += require('./gen-eclipses.cjs').section();
 
 // 10.7 saṅkrāntis 2026–2028
 {
-  const sun = (jd, t) => M.tierGrahaRows(jd, t).find((r) => r.key === 'surya').longitude;
+  const sun = (jd, t) => rows(jd, t).surya.longitude;
   const out = [];
   for (const tier of ['drik', 'ss+parameshvara', 'ss']) {
     let jd = greg(2026, 1, 1), s0 = sun(jd, tier);
@@ -144,7 +152,7 @@ html += require('./gen-eclipses.cjs').section();
 {
   const seen = new Map();
   for (let jd = greg(2000, 1, 1); jd < greg(2100, 12, 31); jd += 9) {
-    const p = M.panchangAtJd(jd, TZ, 'drik'); const m = p.masa; if (!m) continue;
+    const m = masaOf(jd, 'drik'); if (!m) continue;
     const key = Math.round(m.startJd * 100);
     if (!seen.has(key)) seen.set(key, m);
   }
@@ -162,7 +170,7 @@ html += require('./gen-eclipses.cjs').section();
   html += `<h2 id="s10-9">10.9. Ayanāṃśa and ΔT, every ten years</h2><table class="small"><caption>1 January, 0h UT. dṛk: Citrā-pakṣa, true (mean + Δψ). Text: SS 3.9–3.10. ΔT: math-core observedDeltaTSeconds.</caption><thead><tr><th>Year</th><th class="n">dṛk true</th><th class="n">dṛk mean</th><th class="n">SS + Parameśvara</th><th class="n">Sūrya-Siddhānta</th><th class="n">ΔT (s)</th></tr></thead><tbody>`;
   for (let y = 1850; y <= 2150; y += 10) {
     const jd = greg(y, 1, 1, 0.01); let a = null; try { a = S.ayanamsha(jd); } catch (e) {}
-    const p = M.tierAyanamsha(jd, 'ss+parameshvara').deg, s = M.tierAyanamsha(jd, 'ss').deg, dt = M.observedDeltaTSeconds(jd - 2451545);
+    const p = ST.ayanamshaDeg(jd, TIER['ss+parameshvara']), s = ST.ayanamshaDeg(jd, TIER.ss), dt = M.observedDeltaTSeconds(jd - 2451545);
     html += `<tr><td>${y}</td><td class="n">${a ? dms(a.trueDeg) : '—'}</td><td class="n">${a ? dms(a.meanDeg) : '—'}</td><td class="n">${dms(p)}</td><td class="n">${dms(s)}</td><td class="n">${dt.toFixed(1)}</td></tr>`;
   }
   html += '</tbody></table>';
@@ -171,7 +179,7 @@ html += require('./gen-eclipses.cjs').section();
 
 // 10.10 the lunar months of 2026–27 on three tiers
 {
-  const monthsOf = (tier) => { const seen = new Map(); for (let jd = greg(2026, 3, 1); jd < greg(2027, 5, 15); jd += 4) { const m = M.panchangAtJd(jd, TZ, tier).masa; if (!m) continue; const key = Math.round(m.startJd * 24); if (![...seen.keys()].some((k) => Math.abs(k - key) < 24)) seen.set(key, m); } return [...seen.values()].sort((a, b) => a.startJd - b.startJd); };
+  const monthsOf = (tier) => { const seen = new Map(); for (let jd = greg(2026, 3, 1); jd < greg(2027, 5, 15); jd += 4) { const m = masaOf(jd, tier); if (!m) continue; const key = Math.round(m.startJd * 24); if (![...seen.keys()].some((k) => Math.abs(k - key) < 24)) seen.set(key, m); } return [...seen.values()].sort((a, b) => a.startJd - b.startJd); };
   const D = monthsOf('drik'), P = monthsOf('ss+parameshvara'), T = monthsOf('ss');
   const near = (L, m) => L.filter((x) => Math.abs(x.startJd - m.startJd) < 3).sort((a, b) => Math.abs(a.startJd - m.startJd) - Math.abs(b.startJd - m.startJd))[0];
   html += `<h2 id="s10-10">10.10. The lunar months of 2026–27 on three tiers</h2><table class="small"><caption>Amānta months: the new moon that opens each (IST) on the dṛk tier, and the same month on the default text tier and on the pure Sūrya-Siddhānta (difference of the opening new moon; the month's name where it differs).</caption><thead><tr><th>Month (dṛk)</th><th>Opens (IST)</th><th class="n">SS + Parameśvara</th><th class="n">pure SS</th></tr></thead><tbody>`;

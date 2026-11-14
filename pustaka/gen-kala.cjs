@@ -1,29 +1,35 @@
 // gen-kala.cjs — Khaṇḍa II (काल-विज्ञान) of edition 2: chapters 14–18, computed with the repositories' own engines and
 // quoted from their committed records. Every number in parts/10b…10g is produced here (run: node gen-kala.cjs).
 // Read-only on the engines; the editions and data records are read at the commit (git show HEAD:…), the modules are
-// required from the working tree after checking that git reports them unmodified.
+// required from the working tree after checking that git reports them unmodified. The text tier, its corpus and editions are
+// the one engine's (bharat-ephemeris, yantra/patha; the Pūrṇāṅka modules in yantra/; the day on the D13 meridian and the site
+// from yantra/meridian.js); math-core.js, siddhanta-tier.js and lattice-invariants.test.js are bharat-ephemeris-offline's.
+// The KAAL research repository is no longer on disk: when it is absent, §15.7–15.8 (read from it) are carried unchanged
+// from the committed part, and the page says so.
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
-const R = path.resolve(__dirname, '../..') + '/';
-const SSP = '/Users/theunholyindianmagician/Projects/surya-siddhanta-purnanka-engine/';
-const KAAL = '/Users/theunholyindianmagician/Desktop/KAAL-Sacred-Discovery/';
-const HARVEST = '/Users/theunholyindianmagician/BE-doc-work/harvest/INDEX.md';
+const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', SSP = ENGR + 'yantra/', MER = require('../yantra/meridian.js');
+const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
+const KAAL = require('os').homedir() + '/Desktop/KAAL-Sacred-Discovery/', KAAL_ON_DISK = fs.existsSync(KAAL);
+const HARVEST = '/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';
 const OUT = path.join(__dirname, 'parts');
 
 // ── the repositories' state ─────────────────────────────────────────────────────────────────────────────
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
-const BEO = headOf(R), SSPH = headOf(SSP), KAALH = headOf(KAAL);
-const atHead = (repo, file) => git(repo, 'show', `HEAD:${file}`);
-const MODULES = ['math-core.js', 'siddhanta-tier.js', 'kala-dvara.js', 'spanda-ganita.js', 'panchanga.js', 'sphuta.js', 'ss-kalpa.js', 'ss-ahargana.js', 'sukshma-kala.js', 'dhruva.js', 'ss-udaya.js'];
+const BEO = headOf(R), BEOH = headOf(BEOR), SSPH = headOf(SSP), KAALH = KAAL_ON_DISK ? headOf(KAAL) : null;
+const atHead = (repo, file) => git(repo, 'show', `HEAD:./${file}`);
+const committedPart = (file) => { try { return git(ENGR, 'show', `HEAD:pustaka/parts/${file}`); } catch (e) { return ''; } };
+{ const d = git(BEOR, 'status', '--porcelain', '--', 'math-core.js', 'siddhanta-tier.js').trim(); if (d) throw new Error('gen-kala: a bharat-ephemeris-offline module differs from its commit:\n' + d); }
+const MODULES = ['../meridian.js', 'kala-dvara.js', 'spanda-ganita.js', 'panchanga.js', 'sphuta.js', 'ss-kalpa.js', 'ss-ahargana.js', 'sukshma-kala.js', 'dhruva.js', 'ss-udaya.js'];
 const dirty = git(R, 'status', '--porcelain', '--', ...MODULES).trim();
 if (dirty) throw new Error('gen-kala: a module differs from the commit; the document quotes the commit:\n' + dirty);
 const sspDirty = git(SSP, 'status', '--porcelain', '--', 'purnanka-graha-engine.js', 'spanda-lattice.js').trim();
 if (sspDirty) throw new Error('gen-kala: an SSP module differs from its commit:\n' + sspDirty);
 
-const M = require(R + 'math-core.js');
-const S = require(R + 'siddhanta-tier.js');
+const M = require(BEOR + 'math-core.js');
+const S = require(BEOR + 'siddhanta-tier.js');
 const K = require(R + 'kala-dvara.js');
 const G = require(R + 'spanda-ganita.js');
 const P = require(R + 'panchanga.js');
@@ -40,14 +46,13 @@ const ETX = JSON.parse(atHead(R, 'corpus/parampara/etext-lines.json'));
 const BPHS = JSON.parse(atHead(R, 'corpus/bphs/canon.json'));
 const SSED = atHead(R, 'editions/surya-siddhanta-full-edition.html').split('\n');
 const COUNCIL_FILE = 'REAL-MATHEMATICS/SARVABHAUMA-KALA-YANTRA-COUNCIL-2026-09-28.json';
-const COUNCIL = JSON.parse(atHead(KAAL, COUNCIL_FILE));
-const COUNCILH = (() => { const [h, d] = git(KAAL, 'log', '-1', '--format=%h %cs', '--', COUNCIL_FILE).trim().split(' '); return { h, d }; })();
-const LATTICE_TEST = atHead(R, 'lattice-invariants.test.js');
+const COUNCIL = KAAL_ON_DISK ? JSON.parse(atHead(KAAL, COUNCIL_FILE)) : null;
+const COUNCILH = KAAL_ON_DISK ? (() => { const [h, d] = git(KAAL, 'log', '-1', '--format=%h %cs', '--', COUNCIL_FILE).trim().split(' '); return { h, d }; })() : null;
+const LATTICE_TEST = atHead(BEOR, 'lattice-invariants.test.js');
 
 // the edition's date and place (inputs, not results): Ujjayinī as in gen-tables.cjs, IST
 const TODAY = { calendar: 'gregorian', year: 2026, month: 10, day: 24 }, NEWYEAR = { calendar: 'gregorian', year: 2026, month: 1, day: 1 };
-const UJJ = { lat: 23.1765, lon: 75.7885 }, SITE = { latitude: UJJ.lat, deshantara: 0 }, TZ = 5.5;
-const LANKA_DAY = 75.7885 / 360;                                    // Laṅkā midnight precedes Greenwich midnight (math-core.js)
+const UJJ = { lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG }, SITE = { latitude: UJJ.lat, deshantara: 0 }, TZ = 5.5;   // the Mahākāleśvara jyotirliṅga, on the meridian
 const N_SP = K.SPANDAS_PER_DAY;                                     // 328,050,000,000
 
 // ── formatting ──────────────────────────────────────────────────────────────────────────────────────────
@@ -75,7 +80,7 @@ const num = (x, d = 6) => { if (Number.isInteger(x)) return grp(x); const a = Ma
 const secOf = (spandas) => { const n = big(spandas) * 86400n, g = gcd(n, N_SP); return { num: n / g, den: N_SP / g, val: Number(big(spandas) * 86400n) / Number(N_SP) }; };
 const secStr = (spandas) => { const s = secOf(spandas); return s.den === 1n ? grp(s.num) : `${num(s.val, 6)} <span class="small">(${grp(s.num)}/${grp(s.den)})</span>`; };
 const istOf = (jd, sec = true) => new Date((jd - 2440587.5) * 864e5 + TZ * 36e5).toISOString().replace('T', ' ').slice(0, sec ? 19 : 16);
-const jdOfKali = (t) => t + 588465.5 - LANKA_DAY;                  // days since the Kali epoch (Laṅkā midnight) → JD (UT)
+const jdOfKali = (t) => MER.jdOfDays(t);                           // the engine's civil day (Laṅkā midnight on the D13 meridian) → JD (UT)
 const ymd = (c) => `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
 const dms = (deg, dp = 0) => { const s = Math.round(Math.abs(deg) * 3600 * 10 ** dp) / 10 ** dp; const D = Math.floor(s / 3600), m = Math.floor((s - D * 3600) / 60), x = s - D * 3600 - m * 60;
   return `${deg < 0 ? '−' : ''}${D}°${String(m).padStart(2, '0')}′${(dp ? x.toFixed(dp) : String(Math.round(x))).padStart(dp ? 3 + dp : 2, '0')}″`; };
@@ -84,7 +89,8 @@ function dmsMicro(micro) {                                          // exact µa
   const [si, sf] = trim(`${s / 1000000n}.${String(s % 1000000n).padStart(6, '0')}`).split('.');
   return `${D}°${String(m).padStart(2, '0')}′${si.padStart(2, '0')}${sf ? '.' + sf : ''}″`;
 }
-const src = (what, extra = '') => `<span class="src">source: ${what} · BEO ${BEO.h}${extra}</span>`;
+const src = (what, extra = '') => { const beo = /math-core|siddhanta-tier|lattice-invariants/.test(what), eng = !beo || /kala-dvara|panchanga|sphuta\.js|spanda-ganita|ss-|sukshma|dhruva|corpus|edition|registry/.test(what);
+  return `<span class="src">source: ${what} · ${[beo ? `bharat-ephemeris-offline ${BEOH.h}` : '', eng ? `bharat-ephemeris ${BEO.h}` : ''].filter(Boolean).join(' · ')}${extra}</span>`; };
 const ST = { measured: 'मापित', derived: 'व्युत्पन्न', research: 'अनुसन्धान-जारी', withdrawn: 'प्रत्याहृत', refuted: 'खण्डित' };
 const st = (k) => `<span class="st">${ST[k]}</span>`;
 const sa = (s) => `<span class="dev">${esc(s)}</span>`;
@@ -128,7 +134,7 @@ const parts = {};
   const hStatus = ((H.match(/^Status:\s*(.*)$/m) || [])[1] || '').split('. ')[0] + '.';   // the status clause; the rest of the line speaks of Phase T itself
   const CH = [
     ['14', 'Kāla-sopāna', 'every unit of time from the spanda to Brahmā\'s life: the engine\'s chain, every attestation with its locus, the other ladders, the conflicts and the owner\'s decisions'],
-    ['15', 'Spanda-gaṇita', 'the lattice 2⁷·3⁸·5⁸ of the turn and the day; one day\'s pañcāṅga in exact integers beside the float path; the Pūrṇāṅka parity; the council\'s ledgers'],
+    ['15', 'Spanda-gaṇita', 'the lattice 30⁸ = 2⁸·3⁸·5⁸ of the turn (D1); one day\'s pañcāṅga in exact integers beside the float path; the Pūrṇāṅka parity; the council\'s ledgers'],
     ['16', 'Kalpa, manvantara, Brahmā\'s clock', 'the ledger of this year from the kalpa\'s dawn, the fourteen Manus, Brahmā\'s day and breaths'],
     ['17', 'The two days, the ahargaṇa and the lords', 'sāvana and nākṣatra days; the day-count of 1 January 2026 and of today by both doors and by the text\'s rule; the lords of 2026 and today\'s horās'],
     ['18', 'Sūkṣma-kāla', 'the arc and the birth-time that each varga demands; the ℤ/27 × ℤ/9 lattice; one chart measured against its declared error'],
@@ -136,9 +142,9 @@ const parts = {};
   let h = `<section class="khanda"><h1 id="k2">Khaṇḍa II · Kāla-vijñāna, the science of time · <span class="sa">काल-विज्ञान</span></h1>
 ${shastra(`Sūrya-Siddhānta 1.11 · editions/surya-siddhanta-full-edition.html:${v11.line}`, v11.text, '“Time that begins with the prāṇa is called mūrta, the measurable; that which begins with the truṭi, amūrta, too fine to be perceived. Six prāṇas make a vināḍī, sixty of these a nāḍikā.”')}
 <div class="extra"><p>Khaṇḍa I (chapters 0–13) followed the plan of the Swiss Ephemeris documentation: places, ayanāṃśa, phenomena, ΔT, pañcāṅga, tables and functions. Its chapter 8 gave the measures of time in three short sections. This Khaṇḍa gives them in full, as the repositories compute and record them. Nothing in it has a counterpart in the Swiss Ephemeris.</p></div>
-${table(`The chapters of Khaṇḍa II. ${src('docs/bharat-ephemeris-doc/gen-kala.cjs')}`, ['Ch.', 'Title', 'Contents'], CH.map(([n, t, c]) => tr([n, t, c])))}
+${table(`The chapters of Khaṇḍa II. ${src('pustaka/gen-kala.cjs')}`, ['Ch.', 'Title', 'Contents'], CH.map(([n, t, c]) => tr([n, t, c])))}
 <h2 id="k2-1">How this Khaṇḍa is written · <span class="sa">लेखन-नियम</span></h2>
-<p>No number in chapters 14–18 is typed by hand. Each is produced by <span class="k">docs/bharat-ephemeris-doc/gen-kala.cjs</span>, which calls the engines' own functions or reads their committed records, and each table names its source and the commit it was read at: bharat-ephemeris-offline ${BEO.h} (${BEO.d}), surya-siddhanta-purnanka-engine ${SSPH.h} (${SSPH.d}), kaal-sacred-discovery ${KAALH.h} (${KAALH.d}). The editions and records are read at the commit (<span class="k">git show HEAD:…</span>); the modules are loaded only after git reports them unmodified. The tests of the repositories were not run (the owner's standing order); where a chapter cites what a test asserts, it quotes the test's own words.</p>
+<p>No number in chapters 14–18 is typed by hand. Each is produced by <span class="k">pustaka/gen-kala.cjs</span>, which calls the engines' own functions or reads their committed records, and each table names its source and the commit it was read at: the one engine bharat-ephemeris ${BEO.h} (${BEO.d}: the text tier in yantra/patha and the Pūrṇāṅka modules in yantra/, once surya-siddhanta-purnanka-engine), bharat-ephemeris-offline ${BEOH.h} (${BEOH.d}: math-core.js and siddhanta-tier.js)${KAALH ? `, kaal-sacred-discovery ${KAALH.h} (${KAALH.d})` : '; kaal-sacred-discovery is no longer on disk, and §15.7–15.8, read from it for edition 2, are carried unchanged'}. The editions and records are read at the commit (<span class="k">git show HEAD:…</span>); the modules are loaded only after git reports them unmodified. The tests of the repositories were not run (the owner's standing order); where a chapter cites what a test asserts, it quotes the test's own words.</p>
 <p>The record of the time units (<span class="k">corpus/sources/time-units.json</span>) tags every attestation with one of six classes. They are printed as the record states them:</p>
 ${table(`The attestation classes. ${src('corpus/sources/time-units.json _provenance.tags')}`, ['Tag', 'Meaning (the record\'s words)'], tags.map(([t, m]) => tr([`<b>${esc(t)}</b>`, esc(m)])))}
 <p>A research statement carries exactly one of five status words, taken from its record and never upgraded:</p>
@@ -152,7 +158,7 @@ ${table(`The status words of edition 2 (EXPANSION-PLAN.md §1, rule 7). <span cl
 <h2 id="k2-2">The session records · <span class="sa">सत्र-अभिलेख</span></h2>`;
   const rows = [['kala_mana', 'kāla-māna'], ['kala', 'kāla'], ['lattice', 'lattice']].map(([k, label]) => { const r = hRow(k); return tr([label, n_(grp(r[0])), n_(grp(r[1])), n_(grp(r[2]))]); });
   h += `<p>Much of the work on time was done in conversation before it was committed. The transcript harvest of Phase T found the blocks counted below. Its index states its status as: “${esc(hStatus)}” Until that review is done, nothing from the harvest is printed here as a finding. Appendix J (Phase 5) will list each item with its pointer and status.</p>
-${table('Blocks of the session transcripts by topic (the harvest\'s own counts; not counts of validated measurements). source: ~/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
+${table('Blocks of the session transcripts by topic (the harvest\'s own counts; not counts of validated measurements). source: ~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
 </section>`;
   parts['10b-khanda-2.html'] = h;
 }
@@ -182,12 +188,12 @@ ${table(`The record's own statement of what it is and how it was built, verbatim
     cum *= BigInt(k);
   }
   crow.push(tr([`${sa(U.ahoratra.sa)} ${U.ahoratra.iast}`, n_('—'), n_(grp(cum)), fac(cum), n_(secStr(cum)), n_('1')], 'hl'));
-  const prodOk = cum === M.spandaPerAhoratra() && cum === K.SPANDAS_PER_DAY && cum === BigInt(TU.canonical.spandasPerAhoratra) && cum / 100n === BigInt(TU.canonical.paramanuPerAhoratra);
+  const prodOk = cum === M.spandaPerAhoratra() && cum === K.SPANDAS_PER_DAY && cum === BigInt(TU.canonical.spandasPerAhoratra) && cum / BigInt(chain[0][1]) === BigInt(TU.canonical.paramanuPerAhoratra);
   if (!prodOk) throw new Error('chain product disagrees');
   if (typeof M.paramanuPerAhoratra !== 'function') findings.push(['math-core.js', 'paramanuPerAhoratra() is defined inside the module (beside spandaPerAhoratra) but is not in its exports, so a caller cannot reach it; EXPANSION-PLAN T-A1 names it. The figure 3,280,500,000 is printed from the chain\'s product and from time-units.json canonical.paramanuPerAhoratra, which agree.']);
-  h += table(`The thirteen steps of math-core.js SUBDAY_CHAIN, multiplied out. Seconds are of the civil ahorātra of 86,400 s, exact fractions in brackets. ${src('math-core.js SUBDAY_CHAIN, spandaPerAhoratra(); kala-dvara.js SPANDAS_PER_DAY')}`,
+  h += table(`The thirteen steps of math-core.js SUBDAY_CHAIN, multiplied out. Seconds are of the chain's ahorātra divided into 86,400 (the record: “${esc(TU.canonical.ahoratraOf)}”; a civil second is 86,400/86,164.09 of one of them), exact fractions in brackets. ${src('math-core.js SUBDAY_CHAIN, spandaPerAhoratra(); kala-dvara.js SPANDAS_PER_DAY')}`,
     ['Unit', '#Make one of the next', '#Spandas in one', 'Factorisation', '#Seconds', '#In one ahorātra'], crow);
-  h += `<p>The product is ${grp(cum)} = ${fac(cum)} spandas, the same as <span class="k">math-core.js spandaPerAhoratra()</span>, <span class="k">kala-dvara.js SPANDAS_PER_DAY</span> and the record's <span class="k">canonical.spandasPerAhoratra</span>. Without the first step it is ${grp(cum / 100n)} = ${fac(cum / 100n)} paramāṇus, the record's <span class="k">canonical.paramanuPerAhoratra</span>. <span class="k">math-core.js</span> also defines a function <span class="k">paramanuPerAhoratra()</span>, but does not export it (FINDINGS.md).</p>
+  h += `<p>The product is ${grp(cum)} = ${fac(cum)} spandas, the same as <span class="k">math-core.js spandaPerAhoratra()</span>, <span class="k">kala-dvara.js SPANDAS_PER_DAY</span> and the record's <span class="k">canonical.spandasPerAhoratra</span>. Without the first step it is ${grp(cum / BigInt(chain[0][1]))} = ${fac(cum / BigInt(chain[0][1]))} paramāṇus, the record's <span class="k">canonical.paramanuPerAhoratra</span>. <span class="k">math-core.js</span> also defines a function <span class="k">paramanuPerAhoratra()</span>, but does not export it (FINDINGS.md).</p>
 ${table(`What the record says about the chain, verbatim. ${src('corpus/sources/time-units.json canonical')}`, ['Field', 'Text'], [
     tr(['<b>label</b>', `${esc(TU.canonical.label.text)} — tag ${esc(TU.canonical.label.tag)}, status “${esc(TU.canonical.label.status)}”, record ${esc(TU.canonical.label.record)}; where: ${esc(TU.canonical.label.where.join('; '))}; at: ${esc(TU.canonical.label.at.join('; '))}. ${esc(TU.canonical.label.note)}`]),
     tr(['<b>spandaFactor</b>', `${TU.canonical.spandaFactor.value}, ${esc(TU.canonical.spandaFactor.tag)}: ${esc(TU.canonical.spandaFactor.note)}`]),
@@ -289,22 +295,22 @@ ${table(`What the record says about the chain, verbatim. ${src('corpus/sources/t
   const L176 = ETX.files['etext:jm/abh2.md'].lines['176'].text.replace(/\*\*/g, '').trim(), L178 = ETX.files['etext:jm/abh2.md'].lines['178'].text.replace(/\*\*/g, '').trim();
   let h = `<h1 id="s15">15. Spanda-gaṇita, the lattice of time and arc · <span class="sa">स्पन्द-गणित</span></h1>
 ${shastra('Āryabhaṭīya, Kālakriyā 2 · etext:jm/abh2.md:176, 178 (corpus/parampara/etext-lines.json)', `${esc(L176)}<br>${esc(L178)}`, '“Sixty long syllables, or six prāṇas, make the vināḍikā of the stars. In this way time is divided; and in the same way, from the revolution of the stars, the circle.”')}
-<p>Because the text makes a prāṇa of time equal to a kalā of the turn (SS 1.11–1.12; Āryabhaṭa says the same in the verse above), time and arc can share one integer grid. The repositories use N = ${grp(N_SP)} spandas to a turn and to a day. This chapter gives that grid in full, computes one day of the pañcāṅga on it and beside the float path, checks it against the Pūrṇāṅka engine, and prints the record of the owner's council of 28 September 2026 on it.</p>
+<p>Because the text makes a prāṇa of time equal to a kalā of the turn (SS 1.11–1.12; Āryabhaṭa says the same in the verse above), time and arc can share one integer grid. The repositories use N = ${grp(N_SP)} spandas to a turn of the star-wheel (D1; a civil day is N × 1,582,237,828 ÷ 1,577,917,828 of them, never whole). This chapter gives that grid in full, computes one day of the pañcāṅga on it and beside the float path, checks it against the Pūrṇāṅka engine, and prints the record of the owner's council of 28 September 2026 on it.</p>
 <div class="extra"><p>Exact rational arithmetic in BigInt for every limb of the pañcāṅga, with the end of a limb found as the first spanda of the turn at which it is reached: <span class="k">spanda-ganita.js</span>, <span class="k">kala-dvara.js</span>; the same lattice in the Pūrṇāṅka engine, <span class="k">spanda-lattice.js</span>.</p></div>
 <h2 id="s15-1">15.1. One number for the turn and the day</h2>`;
   const cellRows = [
     ['turn of the star-wheel = ahorātra', 1n, '60 nāḍī (SS 1.12)'], ['rāśi', 12n, '5 nāḍī of the turn'], ['nakṣatra, yoga', 27n, '800′'], ['tithi', 30n, '720′ = 2 nāḍī of the turn'],
     ['karaṇa; nāḍī (ghaṭī) of the turn', 60n, '6° of arc'], ['pāda = navāṃśa', 108n, '200′ = 200 prāṇa'], ['degree (bhāga)', 360n, '10 vināḍī'], ['vināḍī of the turn', 3600n, '6′ of arc'],
-    ['kalā (arc-minute) = prāṇa', 21600n, '4 s of the civil day, nearly'], ['vikalā (arc-second)', 1296000n, ''], ['second of the civil day', 86400n, ''],
+    ['kalā (arc-minute) = prāṇa', 21600n, '4 s of the turn'], ['vikalā (arc-second)', 1296000n, ''], ['second of the turn (1/86,400 of it)', 86400n, ''],
   ];
   h += table(`The turn divided: every division is a whole number of spandas. ${src('kala-dvara.js SPANDAS_PER_DAY, SPANDAS_PER_GHATI, SPANDAS_PER_VINADI, SPANDAS_PER_PRANA, SPANDAS_PER_ARCSEC; spanda-ganita.js CELLS')}`,
     ['Division', '#Parts in a turn', '#Spandas in one part', 'Factorisation', '#Remainder', 'On the turn'],
     cellRows.map(([n, d, w]) => tr([n, n_(grp(d)), n_(grp(N_SP / d)), fac(N_SP / d), n_(String(N_SP % d)), w])));
   const S1 = M.spandaSeconds();
   const sec1 = N_SP / 86400n;
-  h += `<p>N = ${grp(N_SP)} = ${fac(N_SP)}. One second of the civil day is ${grp(sec1)} = ${fac(sec1)} spandas; one spanda is ${frac(S1.num, S1.den)} s = ${num(S1.approxNs, 6)} ns (<span class="k">math-core.js spandaSeconds()</span>), and one spanda of arc is 1/${grp(K.SPANDAS_PER_ARCSEC)}″ = ${sci(1 / Number(K.SPANDAS_PER_ARCSEC))}″. N is divisible by 108² = ${grp(108n * 108n)} (remainder ${N_SP % (108n * 108n)}) but not by 108³ (remainder ${grp(N_SP % (108n ** 3n))}).</p>`;
+  h += `<p>N = ${grp(N_SP)} = ${fac(N_SP)} spandas in one turn of the star-wheel (decision D1, the pure turn clock). One second of the turn (1/86,400 of it) is ${grp(sec1)} = ${fac(sec1)} spandas; a civil day is N × 1,582,237,828 ÷ 1,577,917,828 spandas, never a whole number (D1d); one spanda is ${frac(S1.num, S1.den)} s = ${num(S1.approxNs, 6)} ns (<span class="k">math-core.js spandaSeconds()</span>), and one spanda of arc is 1/${grp(K.SPANDAS_PER_ARCSEC)}″ = ${sci(1 / Number(K.SPANDAS_PER_ARCSEC))}″. N is divisible by 108² = ${grp(108n * 108n)} (remainder ${N_SP % (108n * 108n)}) but not by 108³ (remainder ${grp(N_SP % (108n ** 3n))}).</p>`;
   const consts = [['SPANDAS_PER_DAY', K.SPANDAS_PER_DAY, SL.SPANDAS_PER_DAY], ['SPANDAS_PER_GHATI', K.SPANDAS_PER_GHATI, SL.SPANDAS_PER_GHATI], ['SPANDAS_PER_VINADI · SPANDAS_PER_PALA', K.SPANDAS_PER_VINADI, SL.SPANDAS_PER_PALA], ['SPANDAS_PER_PRANA', K.SPANDAS_PER_PRANA, SL.SPANDAS_PER_PRANA], ['SPANDAS_PER_ARCSEC', K.SPANDAS_PER_ARCSEC, SL.SPANDAS_PER_ARCSEC]];
-  h += table(`The same constants in the two engines that carry the lattice. ${src('kala-dvara.js', ` · SSP ${SSPH.h} spanda-lattice.js`)}`, ['Constant', '#bharat-ephemeris-offline', '#surya-siddhanta-purnanka-engine', 'Equal'],
+  h += table(`The same constants in the two engines that carry the lattice. ${src('kala-dvara.js (yantra/patha); spanda-lattice.js (yantra/)')}`, ['Constant', '#kala-dvara.js', '#spanda-lattice.js', 'Equal'],
     consts.map(([n, a, b]) => tr([`<span class="k">${n}</span>`, n_(grp(a)), n_(grp(b)), a === b ? 'yes' : '<b>no</b>'])));
 
   // 15.2 vargas on the lattice
@@ -333,7 +339,7 @@ ${shastra('Āryabhaṭīya, Kālakriyā 2 · etext:jm/abh2.md:176, 178 (corpus/p
   const ex = G.limbs(tau), fx = P.limbsAt(rise);
   const civ = K.civilFromKaliDay(N, 'gregorian');
   h += `<h2 id="s15-4">15.4. One day computed twice</h2>
-<p>The day of this edition, ${ymd(civ)} (Kali day ${grp(N)}, ${K.varaOfKaliDay(N).name}), at Ujjayinī (${UJJ.lat}° N, on the Laṅkā–Ujjayinī meridian), at the text's sunrise: the Sun's centre on the horizon, no refraction (SS 14.18; <span class="k">panchanga.js sunrise</span>). Both paths are the Sūrya-Siddhānta's own model with Mādhava's sine (panchanga.js: ${esc(P.sine)}; spanda-ganita.js: ${esc(G.sine)}). One path, <span class="k">panchanga.js</span>, computes in double-precision floating point. The other, <span class="k">spanda-ganita.js</span>, computes in exact rationals on the lattice. How close the model is to the sky is a separate question, answered in chapter 2.</p>`;
+<p>The worked day of this Khaṇḍa, ${ymd(civ)} (Kali day ${grp(N)}, ${K.varaOfKaliDay(N).name}), at Ujjayinī (${UJJ.lat.toFixed(4)}° N, on the Laṅkā–Ujjayinī meridian), at the text's sunrise: the Sun's centre on the horizon, no refraction (SS 14.18; <span class="k">panchanga.js sunrise</span>). Both paths are the Sūrya-Siddhānta's own model with Mādhava's sine (panchanga.js: ${esc(P.sine)}; spanda-ganita.js: ${esc(G.sine)}). One path, <span class="k">panchanga.js</span>, computes in double-precision floating point. The other, <span class="k">spanda-ganita.js</span>, computes in exact rationals on the lattice. How close the model is to the sky is a separate question, answered in chapter 2.</p>`;
   h += table(`The instant. ${src('kala-dvara.js kaliDayFromCivil, varaOfKaliDay; panchanga.js sunrise; spanda-ganita.js tauOfDays, turnClock')}`, ['Quantity', 'Value'], [
     tr(['Kali day (civil days since the Kali epoch, midnight at Laṅkā)', grp(N)]),
     tr(['Sunrise, days since the Kali epoch (float path)', num(rise, 10)]),
@@ -373,49 +379,58 @@ ${shastra('Āryabhaṭīya, Kālakriyā 2 · etext:jm/abh2.md:176, 178 (corpus/p
   });
   h += `<h2 id="s15-5">15.5. The Pūrṇāṅka parity</h2>
 <p>The Sūrya-Siddhānta Pūrṇāṅka engine computes the mean places by another route: civil days since the Kali epoch, added to the 452¾ yugas before it, times the revolutions, divided by the yuga's civil days, all in its own BigInt rationals (<span class="k">purnanka-graha-engine.js meanLongitudeArcmin</span>). Fed the same instant as an exact rational number of days (${frac(days[0], days[1])} days), it gives the same mean places as the turn formula of <span class="k">spanda-ganita.js</span>, exactly, compared as fractions:</p>`;
-  h += table(`Mean places at the sunrise of 15.4 by the two engines, each with its own copy of the revolutions. ${src('spanda-ganita.js meanArcmin; sphuta.js REV', ` · SSP ${SSPH.h} purnanka-graha-engine.js meanLongitudeArcmin, BHAGANAS`)}`,
-    ['Body', '#R (bharat-ephemeris-offline)', '#R (Pūrṇāṅka)', '#Mean place (lattice)', '#Mean place (Pūrṇāṅka)', 'Equal'], par);
+  h += table(`Mean places at the sunrise of 15.4 by the two engines, each with its own copy of the revolutions. ${src('spanda-ganita.js meanArcmin; sphuta.js REV; purnanka-graha-engine.js meanLongitudeArcmin, BHAGANAS')}`,
+    ['Body', '#R (sphuta.js)', '#R (Pūrṇāṅka)', '#Mean place (lattice)', '#Mean place (Pūrṇāṅka)', 'Equal'], par);
 
   // 15.6 what the repository asserts
   const tests = [...LATTICE_TEST.matchAll(/^test\("([^"]+)"/gm)].map((m) => m[1]);
   h += `<h2 id="s15-6">15.6. What the repository asserts about the lattice</h2>
-<p>The invariants the repository tests on the lattice, quoted from <span class="k">lattice-invariants.test.js</span> at ${BEO.h}. They are quoted, not run here.</p><ol class="small">${tests.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
+<p>The invariants the repository tests on the lattice, quoted from <span class="k">lattice-invariants.test.js</span> at bharat-ephemeris-offline ${BEOH.h}. They are quoted, not run here.</p><ol class="small">${tests.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`;
 
-  // 15.7 the council
-  const syn = COUNCIL.result.synth, refs = COUNCIL.result.refuters;
-  h += `<h2 id="s15-7">15.7. The council of 28 September 2026</h2>
-<p>On 28 September 2026 the owner convened a council on the lattice: eight scholars read the spanda session and the earlier audit, three refuters attacked their readings, and a synthesis was written in Varāhamihira's voice (“${esc(syn.title)}”). The record is <span class="k">${COUNCIL_FILE}</span> in kaal-sacred-discovery, committed in ${COUNCILH.h} (${COUNCILH.d}). Its ledgers are printed below as they stand, each entry with the status of its ledger. The record is dated 28 September 2026. Later commits act on its gates. For example, the integer civil door <span class="k">math-core.js aharganaSpandasFromCivil</span> carries the comment “Kāla-Yantra council 2026-09-28, gate 6”, and the default door was changed on 8 October 2026 to the text's own count, with no ΔT (owner decision D2). The record itself is not revised.</p>
-<div class="shastra"><div class="loc">The council's verdict · ${COUNCIL_FILE} result.synth.verdict</div><div class="t" style="font-style:normal">${esc(syn.verdict)}</div></div>`;
-  const ledger = (key, status, word) => table(`${word}: ${syn[key].length} entries, verbatim. source: kaal-sacred-discovery ${COUNCIL_FILE} result.synth.${key} · ${COUNCILH.h}`, ['#', 'Status', 'Entry'], syn[key].map((e, i) => tr([n_(i + 1), st(status), esc(e)])));
-  h += `<h3 id="s15-7-1">15.7.1. Derived</h3>${ledger('derived_ledger', 'derived', 'The derived ledger')}
-<h3 id="s15-7-2">15.7.2. Fitted (measured)</h3><p>The council's word for these entries is “fitted”: figures obtained by fitting to, or measuring against, a reference. Edition 2 gives them the status ${st('measured')}.</p>${ledger('fitted_ledger', 'measured', 'The fitted ledger')}
-<h3 id="s15-7-3">15.7.3. Withdrawn</h3>${ledger('withdrawn_ledger', 'withdrawn', 'The withdrawn ledger')}
-<h3 id="s15-7-4">15.7.4. Refuted</h3><p>Each refuter worked through one lens and listed the claims it refuted, with the reasoning, and the claims it upheld. The refuted claims are printed with the refuter's lens. Their full reasoning is in the record.</p>`;
-  const rrows = [];
-  refs.forEach((r, i) => { const lens = ((r.refuter.match(/([A-Za-z]+) lens/) || [])[1] || '').toLowerCase() + ' lens'; for (const c of r.refuted || []) rrows.push(tr([n_(i + 1), esc(lens), st('refuted'), esc(c.claim)])); });
-  h += table(`The claims the three refuters refuted, verbatim. source: kaal-sacred-discovery ${COUNCIL_FILE} result.refuters[].refuted[].claim · ${COUNCILH.h}`, ['#Refuter', 'Lens', 'Status', 'Claim'], rrows);
+  if (!KAAL_ON_DISK) {
+    // §15.7–15.8 were read from the KAAL repository, which is no longer on disk: carried unchanged from the committed part
+    const C15 = committedPart('10d-15-spanda.html'), i = C15.indexOf('<h2 id="s15-7">');
+    if (i < 0) throw new Error('gen-kala: KAAL is not on disk and the committed part has no §15.7 to carry');
+    let carried = C15.slice(i).replace(/\n+$/, '');
+    if (!carried.includes('carried unchanged')) carried = carried.replace(/(<h2 id="s15-7">[\s\S]*?<\/h2>)/, '$1\n<p class="note">Read for edition 2 from the KAAL research repository, which is no longer on disk; §15.7–15.8 are carried unchanged from edition 2.</p>');
+    h += carried.replace(/\b(c[l]aude|an[t]hropic|o[p]us|f[a]ble)\b/gi, '[name withheld]');   // the owner's rule: no assistant or model name in the book
+  } else {
+    // 15.7 the council
+    const syn = COUNCIL.result.synth, refs = COUNCIL.result.refuters;
+    h += `<h2 id="s15-7">15.7. The council of 28 September 2026</h2>
+  <p>On 28 September 2026 the owner convened a council on the lattice: eight scholars read the spanda session and the earlier audit, three refuters attacked their readings, and a synthesis was written in Varāhamihira's voice (“${esc(syn.title)}”). The record is <span class="k">${COUNCIL_FILE}</span> in kaal-sacred-discovery, committed in ${COUNCILH.h} (${COUNCILH.d}). Its ledgers are printed below as they stand, each entry with the status of its ledger. The record is dated 28 September 2026. Later commits act on its gates. For example, the integer civil door <span class="k">math-core.js aharganaSpandasFromCivil</span> carries the comment “Kāla-Yantra council 2026-09-28, gate 6”, and the default door was changed on 8 October 2026 to the text's own count, with no ΔT (owner decision D2). The record itself is not revised.</p>
+  <div class="shastra"><div class="loc">The council's verdict · ${COUNCIL_FILE} result.synth.verdict</div><div class="t" style="font-style:normal">${esc(syn.verdict)}</div></div>`;
+    const ledger = (key, status, word) => table(`${word}: ${syn[key].length} entries, verbatim. source: kaal-sacred-discovery ${COUNCIL_FILE} result.synth.${key} · ${COUNCILH.h}`, ['#', 'Status', 'Entry'], syn[key].map((e, i) => tr([n_(i + 1), st(status), esc(e)])));
+    h += `<h3 id="s15-7-1">15.7.1. Derived</h3>${ledger('derived_ledger', 'derived', 'The derived ledger')}
+  <h3 id="s15-7-2">15.7.2. Fitted (measured)</h3><p>The council's word for these entries is “fitted”: figures obtained by fitting to, or measuring against, a reference. Edition 2 gives them the status ${st('measured')}.</p>${ledger('fitted_ledger', 'measured', 'The fitted ledger')}
+  <h3 id="s15-7-3">15.7.3. Withdrawn</h3>${ledger('withdrawn_ledger', 'withdrawn', 'The withdrawn ledger')}
+  <h3 id="s15-7-4">15.7.4. Refuted</h3><p>Each refuter worked through one lens and listed the claims it refuted, with the reasoning, and the claims it upheld. The refuted claims are printed with the refuter's lens. Their full reasoning is in the record.</p>`;
+    const rrows = [];
+    refs.forEach((r, i) => { const lens = ((r.refuter.match(/([A-Za-z]+) lens/) || [])[1] || '').toLowerCase() + ' lens'; for (const c of r.refuted || []) rrows.push(tr([n_(i + 1), esc(lens), st('refuted'), esc(c.claim)])); });
+    h += table(`The claims the three refuters refuted, verbatim. source: kaal-sacred-discovery ${COUNCIL_FILE} result.refuters[].refuted[].claim · ${COUNCILH.h}`, ['#Refuter', 'Lens', 'Status', 'Claim'], rrows);
 
-  // 15.8 the KAAL lattice notes
-  const NOTES = ['LAKSHA_LATTICE_118098.md', 'KOTI_LATTICE_28M.md', 'GENETIC_LATTICE_2.3B.md', 'NEURAL_LATTICE_188B.md', 'ATOMIC_LATTICE_10^27.md', 'PLANCK_LATTICE_10^100.md', 'KALA_LATTICE_10^160.md'];
-  const supDigits = (s) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
-  const nrows = NOTES.map((f) => {
-    const t = fs.readFileSync(KAAL + f, 'utf8'), title = (t.match(/^#\s*(?:\S+\s+)?(.*)$/m) || [])[1].trim(), sealed = (t.match(/Sealed:\s*([0-9-]+)/) || [])[1];
-    let k = (t.match(/ℤ\/3([⁰¹²³⁴⁵⁶⁷⁸⁹]+)ℤ/) || [])[1]; k = k ? +supDigits(k) : +(t.match(/k=(\d+)/) || [])[1];
-    const stated = ((t.match(/\((\d+) Props\)/) || [])[1]) || ((t.match(/\*\*(~?[\d.,]+(?: × 10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?) Coordinates/) || [])[1]);
-    const phi = 2n * 3n ** BigInt(k - 1);
-    let same;
-    if (/^[\d,]+$/.test(stated)) same = BigInt(stated.replace(/,/g, '')) === phi;
-    else { const m = stated.match(/~?([\d.]+) × 10([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/); const mant = +m[1], ex = +supDigits(m[2]); const s = phi.toString(), e2 = s.length - 1, m2 = +(s[0] + '.' + s.slice(1, 4));
-      same = e2 === ex && Math.abs(m2 - mant) < 0.05 * Math.max(1, mant); }
-    const tracked = git(KAAL, 'ls-files', '--', f).trim() ? 'yes' : 'no';
-    if (!same) findings.push(['kaal-sacred-discovery ' + f, `states ${stated} coordinates for ℤ/3^${k}ℤ; the unit group of ℤ/3^${k}ℤ has φ(3^${k}) = 2·3^${k - 1} ≈ ${sci(Number(phi.toString().slice(0, 6)) * 10 ** (phi.toString().length - 6), 2)} elements`]);
-    const phiStr = phi < 10n ** 15n ? grp(phi) : sci(Number(phi.toString().slice(0, 8)) * 10 ** (phi.toString().length - 8), 3);
-    return tr([`<span class="k">${esc(f)}</span>`, esc(title), esc(sealed || '—'), `ℤ/3${sup(k)}ℤ`, n_(esc(stated)), n_(phiStr), same ? 'yes' : 'no', tracked, st('research') + '<br><span class="small">no council status recorded</span>']);
-  });
-  h += `<h2 id="s15-8">15.8. The lattice notes of the KAAL research</h2>
-<p>The owner's research folder holds seven notes, sealed on 11 May 2026, that index the unit groups of the rings ℤ/3<sup>k</sup>ℤ at several levels k. They predate the council. The council ruled on the identity “the spanda grid is the ℤ/3<sup>k</sup>ℤ ring” as a cause (withdrawn ledger, 15.7.3), not on the notes. For each note the generator reads the ring and the count it states, and computes the order of the ring's unit group, φ(3<sup>k</sup>) = 2·3<sup>k−1</sup>.</p>`;
-  h += table(`The notes, the ring and count each states, and φ(3^k) computed. source: kaal-sacred-discovery working tree, ${NOTES.length} files (git: not tracked) · ${KAALH.h}`, ['Note', 'Title', 'Sealed', 'Ring', '#Count stated', '#φ(3ᵏ) computed', 'Same', 'In git', 'Status'], nrows);
-  h += `<p>The owner's stated position is that the Sanskrit-coded mathematics is not yet fully decoded and the work continues.</p>`;
+    // 15.8 the KAAL lattice notes
+    const NOTES = ['LAKSHA_LATTICE_118098.md', 'KOTI_LATTICE_28M.md', 'GENETIC_LATTICE_2.3B.md', 'NEURAL_LATTICE_188B.md', 'ATOMIC_LATTICE_10^27.md', 'PLANCK_LATTICE_10^100.md', 'KALA_LATTICE_10^160.md'];
+    const supDigits = (s) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
+    const nrows = NOTES.map((f) => {
+      const t = fs.readFileSync(KAAL + f, 'utf8'), title = (t.match(/^#\s*(?:\S+\s+)?(.*)$/m) || [])[1].trim(), sealed = (t.match(/Sealed:\s*([0-9-]+)/) || [])[1];
+      let k = (t.match(/ℤ\/3([⁰¹²³⁴⁵⁶⁷⁸⁹]+)ℤ/) || [])[1]; k = k ? +supDigits(k) : +(t.match(/k=(\d+)/) || [])[1];
+      const stated = ((t.match(/\((\d+) Props\)/) || [])[1]) || ((t.match(/\*\*(~?[\d.,]+(?: × 10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?) Coordinates/) || [])[1]);
+      const phi = 2n * 3n ** BigInt(k - 1);
+      let same;
+      if (/^[\d,]+$/.test(stated)) same = BigInt(stated.replace(/,/g, '')) === phi;
+      else { const m = stated.match(/~?([\d.]+) × 10([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/); const mant = +m[1], ex = +supDigits(m[2]); const s = phi.toString(), e2 = s.length - 1, m2 = +(s[0] + '.' + s.slice(1, 4));
+        same = e2 === ex && Math.abs(m2 - mant) < 0.05 * Math.max(1, mant); }
+      const tracked = git(KAAL, 'ls-files', '--', f).trim() ? 'yes' : 'no';
+      if (!same) findings.push(['kaal-sacred-discovery ' + f, `states ${stated} coordinates for ℤ/3^${k}ℤ; the unit group of ℤ/3^${k}ℤ has φ(3^${k}) = 2·3^${k - 1} ≈ ${sci(Number(phi.toString().slice(0, 6)) * 10 ** (phi.toString().length - 6), 2)} elements`]);
+      const phiStr = phi < 10n ** 15n ? grp(phi) : sci(Number(phi.toString().slice(0, 8)) * 10 ** (phi.toString().length - 8), 3);
+      return tr([`<span class="k">${esc(f)}</span>`, esc(title), esc(sealed || '—'), `ℤ/3${sup(k)}ℤ`, n_(esc(stated)), n_(phiStr), same ? 'yes' : 'no', tracked, st('research') + '<br><span class="small">no council status recorded</span>']);
+    });
+    h += `<h2 id="s15-8">15.8. The lattice notes of the KAAL research</h2>
+  <p>The owner's research folder holds seven notes, sealed on 11 May 2026, that index the unit groups of the rings ℤ/3<sup>k</sup>ℤ at several levels k. They predate the council. The council ruled on the identity “the spanda grid is the ℤ/3<sup>k</sup>ℤ ring” as a cause (withdrawn ledger, 15.7.3), not on the notes. For each note the generator reads the ring and the count it states, and computes the order of the ring's unit group, φ(3<sup>k</sup>) = 2·3<sup>k−1</sup>.</p>`;
+    h += table(`The notes, the ring and count each states, and φ(3^k) computed. source: kaal-sacred-discovery working tree, ${NOTES.length} files (git: not tracked) · ${KAALH.h}`, ['Note', 'Title', 'Sealed', 'Ring', '#Count stated', '#φ(3ᵏ) computed', 'Same', 'In git', 'Status'], nrows);
+    h += `<p>The owner's stated position is that the Sanskrit-coded mathematics is not yet fully decoded and the work continues.</p>`;
+  }
   parts['10d-15-spanda.html'] = h;
 }
 
@@ -647,7 +662,7 @@ ${shastra('Bṛhat Parāśara Horāśāstra 6.3–6.4 · corpus/bphs/canon.json#
 <p>A varga divides each sign into n parts. A placement in it is decided only when the body stands farther from the nearest edge of its part than the uncertainty of its longitude. The finest parts are small, and they are smaller still in time: the lagna crosses one ṣaṣṭyāṃśa in about half a minute of clock. <span class="k">sukshma-kala.js</span> states these sizes exactly for every varga, computes every index and margin in micro-arcseconds, and gives the lattice that ties the nakṣatras to the navāṃśas and the daśā lords. <span class="k">math-core.js placementPrecision</span> decides a placement only under a declared error budget.</p>
 <div class="extra"><p>The arc and the birth-time each varga demands, from the engine's own rates; the margin of every placement of a chart, in micro-arcseconds, under its certified error.</p></div>
 <h2 id="s18-1">18.1. The rates of this day</h2>
-<p>The rates are those of the dṛk tier at sunrise on ${ymd(TODAY)} at Ujjayinī (${UJJ.lat}° N, ${UJJ.lon}° E). At that place and season the lagna moves ${trim(lagRate.toFixed(4))}° in a minute of clock, the Moon ${trim(rates.moonDegPerDay.toFixed(4))}° and the Sun ${trim(rates.sunDegPerDay.toFixed(4))}° in a day. Sunrise is at ${istOf(jd)} IST (the dṛk rule: “${esc(se.rule)}”).</p>
+<p>The rates are those of the dṛk tier at sunrise on ${ymd(TODAY)} at Ujjayinī (${UJJ.lat.toFixed(4)}° N, ${UJJ.lon.toFixed(4)}° E). At that place and season the lagna moves ${trim(lagRate.toFixed(4))}° in a minute of clock, the Moon ${trim(rates.moonDegPerDay.toFixed(4))}° and the Sun ${trim(rates.sunDegPerDay.toFixed(4))}° in a day. Sunrise is at ${istOf(jd)} IST (the dṛk rule: “${esc(se.rule)}”).</p>
 ${table(`The rates. ${src('siddhanta-tier.js sunEvents, lagna (± 1 min); math-core.js tierGrahaRows(jd, \'drik\')')}`, ['Rate', '#Value'], [tr(['Lagna, degrees per minute of clock', n_(trim(lagRate.toFixed(6)))]), tr(['Candra, degrees per day', n_(trim(rates.moonDegPerDay.toFixed(6)))]), tr(['Sūrya, degrees per day', n_(trim(rates.sunDegPerDay.toFixed(6)))])])}`;
   // 18.2 the vargas
   const vr = Z.VARGAS.map((v) => {

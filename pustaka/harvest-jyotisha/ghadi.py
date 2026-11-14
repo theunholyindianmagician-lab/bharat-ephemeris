@@ -1,8 +1,8 @@
 # harvest-jyotisha/ghadi.py — Khaṇḍa IV of edition 2: what vedic-ghadi computes for the charts of gen-jyotisha.cjs. Run by the
 # generator with vedic-ghadi's own interpreter, isolated (-I), from outside every repository: one argument, the same JSON input
 # as sphuta.mts; JSON on stdout. Read-only: it imports the package and calls it.
-import sys, json, math
-sys.path.insert(0, '/Users/theunholyindianmagician/Projects/vedic-ghadi/backend')
+import sys, json, math, os
+sys.path.insert(0, os.path.join(os.environ.get('GHADI_ROOT', '/Users/theunholyindianmagician/Projects/vedic-ghadi/'), 'backend'))   # the generator passes an export of the commit
 from vedic_ghadi import drik, substrate, aspects, bhava, avastha, shadbala, ashtakavarga, vargas, vimshottari, jaimini, yogas, upagraha, vimshopaka, maitri, varshaphala
 IN = json.load(open(sys.argv[1])); S = IN['site']; LAT, LON, TZ = S['lat'], S['lon'], S['tz']
 EN = {'surya': 'Sun', 'candra': 'Moon', 'mangala': 'Mars', 'budha': 'Mercury', 'guru': 'Jupiter', 'shukra': 'Venus', 'shani': 'Saturn', 'rahu': 'Rahu', 'ketu': 'Ketu'}

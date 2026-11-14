@@ -1,31 +1,36 @@
 // gen-shastra.cjs — Khaṇḍa V of edition 2, chapters 31–34 (the library, the ācāryas' gaṇita worked, kaṭapayādi and bhūta-saṅkhyā,
 // the Veda, Upaniṣad and Purāṇa sources). Every number in parts/10v…10z is produced here (run: node gen-shastra.cjs).
-// bharat-ephemeris-offline is read AT ITS COMMIT (several corpus and edition files carry uncommitted changes from another
-// session): editions and corpus through `git show HEAD:`, and the modules (math-core, katapayadi, candravakya, parampara) only
-// after git reports them unmodified. The KAAL research book is read at its commit; the transcript harvest from
-// ~/BE-doc-work/harvest (counts and loci only; its status is quoted).
+// The library is the one engine's (bharat-ephemeris, yantra/patha: editions, corpus, katapayadi, candravakya, parampara), read AT
+// ITS COMMIT: editions and corpus through `git show HEAD:`, and the modules only after git reports them unmodified; math-core.js
+// (the one-letter codec, Mādhava's series) is bharat-ephemeris-offline's, likewise; the kaṭapayādi example of Ujjayinī's place
+// encodes the current default site (yantra/meridian.js). The KAAL research book was read at its commit; that repository is no
+// longer on disk, and when it is absent §34.3 is carried unchanged from the committed part. The transcript harvest from
+// ~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest (counts and loci only; its status is quoted).
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
-const R = path.resolve(__dirname, '../..') + '/';
-const KAAL = '/Users/theunholyindianmagician/Desktop/KAAL-Sacred-Discovery/';
-const HARV = '/Users/theunholyindianmagician/BE-doc-work/harvest/';
+const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', MER = require('../yantra/meridian.js');
+const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
+const KAAL = require('os').homedir() + '/Desktop/KAAL-Sacred-Discovery/', KAAL_ON_DISK = fs.existsSync(KAAL);
+const HARV = '/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/';
 const OUT = path.join(__dirname, 'parts');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
-const BEO = headOf(R), KH = headOf(KAAL);
-const atHead = (repo, file) => git(repo, 'show', `HEAD:${file}`);
+const BEO = headOf(R), BEOH = headOf(BEOR), KH = KAAL_ON_DISK ? headOf(KAAL) : null;
+const atHead = (repo, file) => git(repo, 'show', `HEAD:./${file}`);
+const committedPart = (file) => { try { return git(ENGR, 'show', `HEAD:pustaka/parts/${file}`); } catch (e) { return ''; } };
 const jHead = (file) => JSON.parse(atHead(R, file));
-const MODULES = ['math-core.js', 'katapayadi.js', 'candravakya.js', 'parampara.js', 'parampara-record.js', 'panchanga.js', 'kala-dvara.js'];
+const MODULES = ['katapayadi.js', 'candravakya.js', 'parampara.js', 'panchanga.js', 'kala-dvara.js', '../meridian.js'];
 { const d = git(R, 'status', '--porcelain', '--', ...MODULES).trim(); if (d) throw new Error(`gen-shastra: modules differ from their commit:\n${d}`); }
+{ const d = git(BEOR, 'status', '--porcelain', '--', 'math-core.js', 'parampara-record.js').trim(); if (d) throw new Error(`gen-shastra: bharat-ephemeris-offline modules differ from their commit:\n${d}`); }
 const BOOK = 'REAL-MATHEMATICS/MAHAKAAL-GANITA-COMPLETE-v1.md';
-{ if (git(KAAL, 'status', '--porcelain', '--', BOOK).trim()) throw new Error('gen-shastra: the KAAL book differs from its commit'); }
-const M = require(R + 'math-core.js'), K = require(R + 'katapayadi.js'), CV = require(R + 'candravakya.js'), PP = require(R + 'parampara.js');
+{ if (KAAL_ON_DISK && git(KAAL, 'status', '--porcelain', '--', BOOK).trim()) throw new Error('gen-shastra: the KAAL book differs from its commit'); }
+const M = require(BEOR + 'math-core.js'), K = require(R + 'katapayadi.js'), CV = require(R + 'candravakya.js'), PP = require(R + 'parampara.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const big = (x) => (typeof x === 'bigint' ? x.toLocaleString('en-US') : x);
 const grp = (x) => (typeof x === 'bigint' || Number.isInteger(x) ? BigInt(x).toLocaleString('en-US') : String(x));
-const src = (what, commit = `BEO ${BEO.h}`) => `<span class="src">source: ${what} · ${commit}</span>`;
+const src = (what, commit = /math-core/.test(what) ? `bharat-ephemeris-offline ${BEOH.h}` : `bharat-ephemeris ${BEO.h}`) => `<span class="src">source: ${what} · ${commit}</span>`;
 const table = (cap, head, rows, cls = 'small') => `<table class="${cls}"><caption>${cap}</caption><thead><tr>${head.map((h) => (h.startsWith('#') ? `<th class="n">${h.slice(1)}</th>` : `<th>${h}</th>`)).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 const tr = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c) => (c && typeof c === 'object' ? `<td class="${c.c}">${c.v}</td>` : `<td>${c}</td>`)).join('')}</tr>`;
 const n_ = (v) => ({ c: 'n', v });
@@ -50,7 +55,7 @@ const edBox = (f, vnums, t) => { const vs = vnums.map((n) => edVerse(f, n)); ret
   let h = `<section class="khanda"><h1 id="k5">Khaṇḍa V · Śāstra-bhaṇḍāra and śāstra-gaṇita, the library and its mathematics · <span class="sa">शास्त्र-भण्डार और शास्त्र-गणित</span></h1>
 ${edBox('editions/sulba-full-edition.html', ['१.१'], '“Now, therefore, we shall explain the use of the cord for measuring the altars and the rest of the sacrifice by their measures.”')}
 <p>Chapters 31 to 34 turn from the sky to the texts. Chapter 31 catalogues what the repository holds: twelve editions, the two-witness Bṛhat-Pārāśara canon, the Mahābhāṣya, and the records of the paramparā. Chapter 32 runs each ācārya's mathematics as the code implements it, beside its verse. Chapter 33 decodes the numbers the texts write in words, by the letter-cipher (kaṭapayādi) and by word-numerals (bhūta-saṅkhyā). Chapter 34 states what has been taken from the Veda, the Upaniṣads and the Purāṇas, and in what standing.</p>
-<p>Several edition and corpus files carry uncommitted changes from another session. Everything in this Khaṇḍa is read at the commit: bharat-ephemeris-offline ${BEO.h} (${BEO.d}); the research book at kaal-sacred-discovery ${KH.h} (${KH.d}). No number is typed by hand; each is counted from the file or computed by the module named in its caption.</p>
+<p>Everything in this Khaṇḍa is read at the commit: the one engine bharat-ephemeris ${BEO.h} (${BEO.d}; its library in <span class="k">yantra/patha</span>, once bharat-ephemeris-offline's), and bharat-ephemeris-offline ${BEOH.h} (${BEOH.d}) for math-core.js; ${KH ? `the research book at kaal-sacred-discovery ${KH.h} (${KH.d})` : 'the research book (kaal-sacred-discovery) is no longer on disk, and §34.3, read from it for edition 2, is carried unchanged'}. No number is typed by hand; each is counted from the file or computed by the module named in its caption.</p>
 </section>\n`;
   parts['10v-khanda-5.html'] = h;
 }
@@ -214,7 +219,7 @@ ${shastra(`katapayadi.js header, the rule verse as the module quotes it · ${BEO
   // 33.5 bhūta-saṅkhyā
   const pv = M.madhavaPiSeries(15).bhutasamkhyaMnemonic;
   h += `<h2 id="s33-5">33.5. Bhūta-saṅkhyā</h2>
-${shastra(`math-core.js madhavaPiSeries().bhutasamkhyaMnemonic · ${BEO.h}`, esc(pv.verseSa).replace(/\n/g, '<br>'), `${esc(pv.system)}; ${esc(pv.rule)}.`)}
+${shastra(`math-core.js madhavaPiSeries().bhutasamkhyaMnemonic · bharat-ephemeris-offline ${BEOH.h}`, esc(pv.verseSa).replace(/\n/g, '<br>'), `${esc(pv.system)}; ${esc(pv.rule)}.`)}
 <p>The circumference ${grp(pv.circumference)} for a diameter of ${grp(pv.diameter)} (nava-nikharva): ${esc(pv.ratioFraction)} = ${esc(pv.ratioDecimal)}. The module records as unverified: ${pv.unverified.map((u) => `“${esc(u)}”`).join(' ')}</p>`;
   const nrows = [], nbad = [], nblock = []; for (const v of SSN.verses) for (const it of v.items || [v]) if (it.values) { let d = null; try { d = BigInt(PP.bhutasankhya(it.values)); } catch { nblock.push(v.v); }
     if (d != null && d !== BigInt(it.n)) nbad.push([v.v, it.what]);
@@ -226,10 +231,11 @@ ${shastra(`math-core.js madhavaPiSeries().bhutasamkhyaMnemonic · ${BEO.h}`, esc
   h += table(`The japa counts of BPHS 84.19–20 in word-numerals, ×${grp(japa.multiplier)}. ${src('corpus/parampara/graha.json layers.japa; parampara.js bhutasankhya')}`, ['Graha', 'Word', '#Decoded', '#Japa'],
     japa.numerals.map((x) => { const d = PP.bhutasankhya(x.values); return tr([esc(x.graha), `<span class="dev">${esc(x.form)}</span>`, n_(grp(BigInt(d))), n_(grp(BigInt(d) * BigInt(japa.multiplier)))]); }), 'small keep');
   const digits = [...M.katapayadiEncodeInteger(9876543210n)];   // units first: the letters of 0, 1, … 9
-  const cp = M.encodeCoordinatePair('23.1765', '75.7885'), rt = [0n, 7n, 1729n, 4320000n, 1577917828n].map((x) => [x, M.katapayadiEncodeInteger(x)]);
+  const LATS = MER.UJJAYINI_LAT_DEG.toFixed(4), LONS = MER.MERIDIAN_DEG.toFixed(4);   // the default site, the Mahākāleśvara jyotirliṅga
+  const cp = M.encodeCoordinatePair(LATS, LONS), rt = [0n, 7n, 1729n, 4320000n, 1577917828n].map((x) => [x, M.katapayadiEncodeInteger(x)]);
   h += `<h2 id="s33-6">33.6. math-core's one-letter codec</h2><p><span class="k">math-core.js katapayadiEncodeInteger</span> and <span class="k">katapayadiDecodeInteger</span> are a codec of one letter per digit, units first, with the ten letters ${digits.map((l, i) => `${i} <span class="dev">${esc(l)}</span>`).join(', ')}. They read only these ten letters, not the words of the texts (for those, <span class="k">katapayadi.js</span>, §33.2); <span class="k">encodeCoordinatePair</span> uses them to write a place.</p>`;
   h += table(`Round trips, and Ujjayinī's place written by encodeCoordinatePair. ${src('math-core.js katapayadiEncodeInteger, katapayadiDecodeInteger, encodeCoordinatePair')}`, ['Value', 'Word', 'Decoded back'],
-    [...rt.map(([x, w]) => tr([n_(grp(x)), `<span class="dev">${esc(w)}</span>`, n_(grp(M.katapayadiDecodeInteger(w)))])), tr(['23.1765° N, 75.7885° E', `<span class="dev">${esc(typeof cp === 'string' ? cp : JSON.stringify(cp))}</span>`, '—'])], 'small keep');
+    [...rt.map(([x, w]) => tr([n_(grp(x)), `<span class="dev">${esc(w)}</span>`, n_(grp(M.katapayadiDecodeInteger(w)))])), tr([`${LATS}° N, ${LONS}° E (the Mahākāleśvara jyotirliṅga)`, `<span class="dev">${esc(typeof cp === 'string' ? cp : JSON.stringify(cp))}</span>`, '—'])], 'small keep');
   parts['10y-33-katapayadi.html'] = h;
 }
 
@@ -253,29 +259,38 @@ ${shastra(`math-core.js madhavaPiSeries().bhutasamkhyaMnemonic · ${BEO.h}`, esc
   h += `<h2 id="s34-2">34.2. The owner's attributions</h2><p>The record states its decision: “${esc(TU._provenance.decisions.split(' P2: ')[1] ? 'P2: ' + TU._provenance.decisions.split(' P2: ')[1] : TU._provenance.decisions)}”</p>`;
   h += table(`The owner-statement records. ${src('corpus/parampara/registry.json records (class owner-statement)')}`, ['Record', 'Statement', 'Locus the repository gives', 'Status'],
     owners.map((r) => tr([`<span class="k">${esc(r.id)}</span>`, esc(r.value.statement || r.value.gap || ''), esc(r.locus || '—'), esc(r.status || (r.value && r.value.status) || TU.owner && 'awaiting edition')])), 'small tight');
-  // 34.3 the research book's atlas
-  const BK = atHead(KAAL, BOOK), tierTbl = (BK.match(/\| \*\*✅ Combinatorial\*\*[\s\S]*?\n\n/) || [''])[0];
-  const atlas = []; const re = /^### (I\.\d+) — (.+)$/gm; let m; while ((m = re.exec(BK))) { const blk = BK.slice(m.index, BK.indexOf('\n### ', m.index + 4) > 0 ? BK.indexOf('\n### ', m.index + 4) : m.index + 3000);
-    const math = (blk.match(/\*\*Math:\*\*\s*(.+)/) || [])[1] || ''; atlas.push([m[1], m[2], math.replace(/[*`]/g, '')]); }
-  const tiers = [...tierTbl.matchAll(/\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|/g)].map((x) => [x[1].replace(/^[^\w]+\s*/u, ''), x[2]]);
-  const nF = (BK.split('# APPENDIX F')[1] || '').split('\n# ')[0].split('\n').filter((l) => /^\| /.test(l) && !/^\| (Concept|---)/.test(l)).length;
-  h += `<h2 id="s34-3">34.3. The research book's source atlas</h2><p>The owner's research book, <span class="k">${BOOK}</span>, ties its mathematical claims to verses. Its Appendix F maps ${nF} concepts to a primary source; its Appendix I gives ${atlas.length} verses with their loci. The book tags each claim by its own scheme: ${tiers.map(([t, d]) => `<b>${esc(t)}</b> (${esc(d)})`).join('; ')}. The Vedic readings below are, by that scheme, glosses. Their status in this edition is अनुसन्धान-जारी (research in progress), the owner's position stated above; none is a measurement and none is derived from the texts here.</p>`;
-  h += '<div style="break-before: page"></div>';
-  h += table(`Appendix I of the research book: each verse's locus and the claim the book ties to it (the book's words). ${src(BOOK, 'kaal-sacred-discovery ' + KH.h)}`, ['', 'Locus (the book\'s heading)', 'The book\'s claim', 'Status'],
-    atlas.map(([id, loc, mth]) => tr([esc(id), esc(loc), esc(mth.slice(0, 220)) + (mth.length > 220 ? '…' : ''), 'अनुसन्धान-जारी'])), 'small tight');
+  if (!KAAL_ON_DISK) {
+    // §34.3 was read from the KAAL research book, which is no longer on disk: carried unchanged from the committed part
+    const C = committedPart('10z-34-veda-purana.html'), i = C.indexOf('<h2 id="s34-3">'), j = C.indexOf('<h2 id="s34-4">');
+    if (i < 0 || j < i) throw new Error('gen-shastra: KAAL is not on disk and the committed part has no §34.3 to carry');
+    let carried = C.slice(i, j);
+    if (!carried.includes('carried unchanged')) carried = carried.replace(/(<h2 id="s34-3">[\s\S]*?<\/h2>)/, '$1<p class="note">Read for edition 2 from the research book in the KAAL repository, which is no longer on disk; §34.3 is carried unchanged from edition 2.</p>');
+    h += carried;
+  } else {
+    // 34.3 the research book's atlas
+    const BK = atHead(KAAL, BOOK), tierTbl = (BK.match(/\| \*\*✅ Combinatorial\*\*[\s\S]*?\n\n/) || [''])[0];
+    const atlas = []; const re = /^### (I\.\d+) — (.+)$/gm; let m; while ((m = re.exec(BK))) { const blk = BK.slice(m.index, BK.indexOf('\n### ', m.index + 4) > 0 ? BK.indexOf('\n### ', m.index + 4) : m.index + 3000);
+      const math = (blk.match(/\*\*Math:\*\*\s*(.+)/) || [])[1] || ''; atlas.push([m[1], m[2], math.replace(/[*`]/g, '')]); }
+    const tiers = [...tierTbl.matchAll(/\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|/g)].map((x) => [x[1].replace(/^[^\w]+\s*/u, ''), x[2]]);
+    const nF = (BK.split('# APPENDIX F')[1] || '').split('\n# ')[0].split('\n').filter((l) => /^\| /.test(l) && !/^\| (Concept|---)/.test(l)).length;
+    h += `<h2 id="s34-3">34.3. The research book's source atlas</h2><p>The owner's research book, <span class="k">${BOOK}</span>, ties its mathematical claims to verses. Its Appendix F maps ${nF} concepts to a primary source; its Appendix I gives ${atlas.length} verses with their loci. The book tags each claim by its own scheme: ${tiers.map(([t, d]) => `<b>${esc(t)}</b> (${esc(d)})`).join('; ')}. The Vedic readings below are, by that scheme, glosses. Their status in this edition is अनुसन्धान-जारी (research in progress), the owner's position stated above; none is a measurement and none is derived from the texts here.</p>`;
+    h += '<div style="break-before: page"></div>';
+    h += table(`Appendix I of the research book: each verse's locus and the claim the book ties to it (the book's words). ${src(BOOK, 'kaal-sacred-discovery ' + KH.h)}`, ['', 'Locus (the book\'s heading)', 'The book\'s claim', 'Status'],
+      atlas.map(([id, loc, mth]) => tr([esc(id), esc(loc), esc(mth.slice(0, 220)) + (mth.length > 220 ? '…' : ''), 'अनुसन्धान-जारी'])), 'small tight');
+  }
   // 34.4 the session records
   const idx = fs.readFileSync(HARV + 'INDEX.md', 'utf8'), hst = ((idx.match(/^Status: (.*)$/m) || [])[1] || '').split('. ')[0] + '.';
   const cnt = (t) => { const m2 = idx.match(new RegExp(`<tr><td>${t}</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td>`)); return m2 ? m2.slice(1).map(Number) : [0, 0, 0]; };
   const loci = (t) => { const c = {}; for (const l of fs.readFileSync(HARV + `${t}-loci.jsonl`, 'utf8').split('\n').filter(Boolean)) for (const x of JSON.parse(l).loci || []) c[x] = (c[x] || 0) + 1; return c; };
   const lines = (f) => fs.readFileSync(HARV + f, 'utf8').split('\n').filter(Boolean).length;
   h += `<h2 id="s34-4">34.4. The session records · <span class="sa">सत्र-अभिलेख</span></h2><p>The transcript harvest found the blocks below and extracted the loci they name. Its status: “${esc(hst)}” Its loci records carry <span class="k">quotation_authorized: false</span>: no verse from them is printed here, only the loci and how often each is named. Every row has the status सत्र-अभिलेख, not re-run.</p>`;
-  h += table(`Blocks and loci in the session transcripts. ${src('~/BE-doc-work/harvest/INDEX.md, *-loci.jsonl, *-awaiting-locus.jsonl', 'harvest · INDEX.md sha256 ' + sha12(HARV + 'INDEX.md'))}`, ['Topic', '#Unique blocks', '#Sessions', '#Blocks with a locus', '#Blocks awaiting a locus', '#Distinct loci'],
+  h += table(`Blocks and loci in the session transcripts. ${src('~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md, *-loci.jsonl, *-awaiting-locus.jsonl', 'harvest · INDEX.md sha256 ' + sha12(HARV + 'INDEX.md'))}`, ['Topic', '#Unique blocks', '#Sessions', '#Blocks with a locus', '#Blocks awaiting a locus', '#Distinct loci'],
     ['veda', 'upanishad', 'purana'].map((t) => { const c = cnt(t); return tr([t, n_(grp(c[0])), n_(grp(c[1])), n_(grp(lines(`${t}-loci.jsonl`))), n_(grp(lines(`${t}-awaiting-locus.jsonl`))), n_(Object.keys(loci(t)).length)]); }), 'small keep');
   for (const t of ['veda', 'upanishad', 'purana']) { const top = Object.entries(loci(t)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
-    h += table(`The loci named most often in the ${t} blocks. ${src(`~/BE-doc-work/harvest/${t}-loci.jsonl`, 'harvest · sha256 ' + sha12(HARV + `${t}-loci.jsonl`))}`, ['Locus', '#Blocks', 'Status'], top.map(([l, n]) => tr([esc(l), n_(n), 'सत्र-अभिलेख'])), 'small keep'); }
+    h += table(`The loci named most often in the ${t} blocks. ${src(`~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/${t}-loci.jsonl`, 'harvest · sha256 ' + sha12(HARV + `${t}-loci.jsonl`))}`, ['Locus', '#Blocks', 'Status'], top.map(([l, n]) => tr([esc(l), n_(n), 'सत्र-अभिलेख'])), 'small keep'); }
   parts['10z-34-veda-purana.html'] = h;
 }
 
 module.exports = { parts, FIND };
 if (require.main === module) { for (const [f, h] of Object.entries(parts)) { fs.writeFileSync(path.join(OUT, f), h); console.log('wrote', f, h.length); }
-  fs.writeFileSync(path.join(__dirname, 'gen-shastra.findings.json'), JSON.stringify({ commits: { beo: BEO.h, kaal: KH.h }, findings: FIND }, null, 1) + '\n'); }
+  fs.writeFileSync(path.join(__dirname, 'gen-shastra.findings.json'), JSON.stringify({ commits: { 'bharat-ephemeris': BEO.h, 'bharat-ephemeris-offline': BEOH.h, kaal: KH ? KH.h : null }, findings: FIND }, null, 1) + '\n'); }

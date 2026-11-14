@@ -1,25 +1,31 @@
 // gen-utsava.cjs — Khaṇḍa III (उत्सव और मुहूर्त) of edition 2: the Khaṇḍa's title, chapter 19 (the festival rules, side by
 // side in the three engines that carry them) and chapter 20 (the festival calendar 2026–2030). Every number in parts/10h…10j
-// is produced here (run: node gen-utsava.cjs). Read-only on the engines: bharat-ephemeris-offline's modules are loaded after
-// git reports them unmodified; sphuta's festival arm runs in a child process (node --experimental-strip-types) and
-// bharat-ephemeris-web's in another (its own vite-node), each at its commit; their sources are read with git show HEAD:….
+// is produced here (run: node gen-utsava.cjs). Read-only on the engines: the one engine's text tier (bharat-ephemeris, yantra/patha:
+// utsava.js and its tiers, on the D13 day; the site from yantra/meridian.js) is loaded after git reports it unmodified; sphuta's
+// festival arm runs in a child process (node --experimental-strip-types) on an export of its commit (git archive; its working tree
+// may carry uncommitted files) and bharat-ephemeris-web's in another (its own vite-node), each at its commit; their sources are
+// read with git show HEAD:….
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
-const R = path.resolve(__dirname, '../..') + '/';
-const SPH = '/Users/theunholyindianmagician/Projects/sphuta/';
-const WEB = '/Users/theunholyindianmagician/Projects/bharat-ephemeris-web/';
-const HARVEST = '/Users/theunholyindianmagician/BE-doc-work/harvest/INDEX.md';
+const R = path.resolve(__dirname, '..') + '/yantra/patha/', MER = require('../yantra/meridian.js');
+const HOME = require('os').homedir() + '/';
+const SPH = HOME + 'Projects/sphuta/';
+const WEB = HOME + 'Projects/bharat-ephemeris-web/';
+const HARVEST = HOME + 'Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';
 const OUT = path.join(__dirname, 'parts');
 const YEARS = [2026, 2027, 2028, 2029, 2030];
 
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
 const BEO = headOf(R), SPHH = headOf(SPH), WEBH = headOf(WEB);
-const atHead = (repo, file) => git(repo, 'show', `HEAD:${file}`);
+const atHead = (repo, file) => git(repo, 'show', `HEAD:./${file}`);
+// a repository's commit, exported to a temporary folder (its node_modules linked): a run there is a run at the commit
+const exportHead = (repo) => { const d = fs.mkdtempSync('/tmp/gen-utsava-head-'); execFileSync('sh', ['-c', `git -C "${repo}" archive HEAD | tar -x -C "${d}"`]);
+  if (fs.existsSync(repo + 'node_modules')) fs.symlinkSync(repo + 'node_modules', path.join(d, 'node_modules')); return d + '/'; };
 const clean = (repo, files) => { const d = git(repo, 'status', '--porcelain', '--', ...files).trim(); if (d) throw new Error(`gen-utsava: ${repo} differs from its commit:\n${d}`); };
-clean(R, ['utsava.js', 'panchanga.js', 'ss-tier.js', 'sphuta.js', 'dhruva.js', 'kala-dvara.js', 'ss-udaya.js', 'utsava.test.js']);
-clean(SPH, ['engine-src', 'test/utsava_weld.mts']);
+clean(R, ['utsava.js', 'panchanga.js', 'ss-tier.js', 'sphuta.js', 'dhruva.js', 'kala-dvara.js', 'ss-udaya.js', 'utsava.test.js', '../meridian.js']);
+const SPHX = exportHead(SPH);                                 // sphuta at its commit
 clean(WEB, ['lib/utsavas.ts', 'lib/utsavas.test.ts', 'lib/bharat-substrate', 'lib/substrate.ts']);
 
 const ST = require(R + 'ss-tier.js'), K = require(R + 'kala-dvara.js'), P = require(R + 'panchanga.js');
@@ -27,24 +33,25 @@ const SSED = atHead(R, 'editions/surya-siddhanta-full-edition.html').split('\n')
 
 // the places (inputs): Ujjayinī as in gen-tables.cjs, and four cities for the comparison
 const SITES = [
-  { id: 'ujjayini', name: 'Ujjayinī', lat: 23.1765, lon: 75.7885 }, { id: 'delhi', name: 'Dillī', lat: 28.6139, lon: 77.2090 },
+  // Ujjayinī: the Mahākāleśvara jyotirliṅga (yantra/meridian.js)
+  { id: 'ujjayini', name: 'Ujjayinī', lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG }, { id: 'delhi', name: 'Dillī', lat: 28.6139, lon: 77.2090 },
   { id: 'varanasi', name: 'Vārāṇasī', lat: 25.3176, lon: 82.9739 }, { id: 'chennai', name: 'Cennai', lat: 13.0827, lon: 80.2707 },
   { id: 'kolkata', name: 'Kolkātā', lat: 22.5726, lon: 88.3639 }];
-const siteOf = (s) => ({ latitude: s.lat, deshantara: s.lon - 75.7885 });
-const TZ = 5.5, LANKA_DAY = 75.7885 / 360;
+const siteOf = (s) => ({ latitude: s.lat, deshantara: s.lon - MER.MERIDIAN_DEG });   // deśāntara from the D13 meridian
+const TZ = 5.5;
 
 // ── formatting ──────────────────────────────────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const grp = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const ymd = (c) => `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
-const jdOfKali = (t) => t + 588465.5 - LANKA_DAY;
+const jdOfKali = (t) => MER.jdOfDays(t);                  // the engine's civil day (D13) → JD
 const istOf = (jd, sec = false) => new Date((jd - 2440587.5) * 864e5 + TZ * 36e5).toISOString().replace('T', ' ').slice(0, sec ? 19 : 16);
 const istK = (t, sec) => istOf(jdOfKali(t), sec);
 const hm = (t) => istK(t).slice(11, 16);
 const dayOfK = (t) => istK(t).slice(0, 10);
 const VARA = ['Ravi', 'Soma', 'Maṅgala', 'Budha', 'Guru', 'Śukra', 'Śani'];
 const varaOfDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return VARA[(new Date(Date.UTC(y, m - 1, d)).getUTCDay())]; };
-const src = (what, commit = `BEO ${BEO.h}`) => `<span class="src">source: ${what} · ${commit}</span>`;
+const src = (what, commit = `bharat-ephemeris ${BEO.h}`) => `<span class="src">source: ${what} · ${commit}</span>`;
 const table = (cap, head, rows, cls = 'small') => `<table class="${cls}"><caption>${cap}</caption><thead><tr>${head.map((h) => (h.startsWith('#') ? `<th class="n">${h.slice(1)}</th>` : `<th>${h}</th>`)).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 const tr = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c) => (c && typeof c === 'object' ? `<td class="${c.c}">${c.v}</td>` : `<td>${c}</td>`)).join('')}</tr>`;
 const n_ = (v) => ({ c: 'n', v });
@@ -68,18 +75,18 @@ for (const [tk, T] of Object.entries(TIERS)) { FEST[tk] = {}; for (const s of SI
 
 // ── sphuta and bharat-ephemeris-web, each in its own process at its commit ───────────────────────────────
 const tmp = fs.mkdtempSync('/tmp/gen-utsava-');
-fs.writeFileSync(path.join(tmp, 'sphuta.mts'), `import { utsavaYear, FESTIVAL_RULES } from ${JSON.stringify(SPH + 'engine-src/L4-vibhaga/utsava.ts')}
-const site = { latDeg: 23.1765, lonDeg: 75.7885, altM: 0, name: "Ujjayinī" }
+fs.writeFileSync(path.join(tmp, 'sphuta.mts'), `import { utsavaYear, FESTIVAL_RULES } from ${JSON.stringify(SPHX + 'engine-src/L4-vibhaga/utsava.ts')}
+const site = { latDeg: ${MER.UJJAYINI_LAT_DEG}, lonDeg: ${MER.MERIDIAN_DEG}, altM: 0, name: "Ujjayinī" }
 const out: any = { rules: FESTIVAL_RULES, years: {} }
 for (const y of ${JSON.stringify(YEARS)}) out.years[y] = utsavaYear(y, site)
 process.stdout.write(JSON.stringify(out))`);
-const SP = JSON.parse(execFileSync('node', ['--experimental-strip-types', path.join(tmp, 'sphuta.mts')], { cwd: SPH, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }));
+const SP = JSON.parse(execFileSync('node', ['--experimental-strip-types', path.join(tmp, 'sphuta.mts')], { cwd: SPHX, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }));
 fs.writeFileSync(path.join(tmp, 'web.ts'), `import { computeUtsavas } from ${JSON.stringify(WEB + 'lib/utsavas.ts')}
 const out: any = {}
 for (const y of ${JSON.stringify(YEARS)}) out[y] = computeUtsavas(y).map((u: any) => ({ id: u.id, date: u.date, type: u.type, name: u.name && u.name.iast, basis: u.basis }))
 process.stdout.write(JSON.stringify(out))`);
 const WB = JSON.parse(execFileSync(path.join(WEB, 'node_modules/.bin/vite-node'), [path.join(tmp, 'web.ts')], { cwd: WEB, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }));
-fs.rmSync(tmp, { recursive: true });
+fs.rmSync(tmp, { recursive: true }); fs.rmSync(SPHX, { recursive: true, force: true });
 
 // bharat-ephemeris-web's rule table, read from its source at the commit (an array of plain object literals)
 const webSrc = atHead(WEB, 'lib/utsavas.ts');
@@ -134,18 +141,18 @@ for (const r of WEB_RULES) {
   const hRow = (topic) => { const m = H.match(new RegExp(`<tr><td>${topic}</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td></tr>`)); return m ? m.slice(1).map(Number) : null; };
   const CH = [
     ['19', 'Utsava-nirṇaya, the rules', 'what the Sūrya-Siddhānta itself fixes (saṅkrānti, its puṇya time, the ṣaḍaśītimukhas, the first sighting of the Moon); the rules of every festival in the three engines that carry them, side by side; what each engine\'s tests assert'],
-    ['20', 'The festival calendar 2026–2030', 'every festival of bharat-ephemeris-offline at Ujjayinī and four cities, by its default and its text tier, with the dates of sphuta and bharatephemeris.com beside them; the ekādaśīs, pūrṇimās and amāvāsyās of 2026–2027'],
+    ['20', 'The festival calendar 2026–2030', 'every festival of bharat-ephemeris at Ujjayinī and four cities, by its default and its text tier, with the dates of sphuta and bharatephemeris.com beside them; the ekādaśīs, pūrṇimās and amāvāsyās of 2026–2027'],
     ['21', 'Muhūrta', 'the thirty muhūrtas, the windows the texts tell us to avoid and their sources, Rāhu-kāla, yamagaṇḍa, gulika, abhijit, the choghaḍiyā and the horās; a daily table for 2026 at Ujjayinī'],
     ['22', 'Saṅkalpa', 'the saṅkalpa of the edition\'s day at Ujjayinī, each of its words traced to the function that supplied it'],
   ];
   const rows = [['utsava', 'utsava'], ['muhurta', 'muhūrta']].map(([k, l]) => { const r = hRow(k); return tr([l, n_(grp(r[0])), n_(grp(r[1])), n_(grp(r[2]))]); });
   parts['10h-khanda-3.html'] = `<section class="khanda"><h1 id="k3">Khaṇḍa III · Utsava and muhūrta, the festivals and the hours · <span class="sa">उत्सव और मुहूर्त</span></h1>
-${shastra(`Sūrya-Siddhānta 14.3 · editions/surya-siddhanta-full-edition.html:${v3.line}`, v3.text, '“By the solar measure are reckoned the length of day and night, the ṣaḍaśītimukhas, the ayana and the viṣuvat, and the puṇya time of a saṅkrānti.”')}
+${shastra(`Sūrya-Siddhānta 14.3 · yantra/patha/editions/surya-siddhanta-full-edition.html:${v3.line}`, v3.text, '“By the solar measure are reckoned the length of day and night, the ṣaḍaśītimukhas, the ayana and the viṣuvat, and the puṇya time of a saṅkrānti.”')}
 <div class="extra"><p>The local texts fix the saṅkrānti and its puṇya time, the ayanas and viṣuvats, the ṣaḍaśītimukhas and the pitṛ days (SS 14.3–14.11), the first evening the Moon is seen (SS 10.1–10.4), the junctions to be avoided (SS 11.20–11.22; BPHS 89, 92), the day count and the lords of the day, month, year and horā (SS 1.51–1.52, 12.78–12.79). The rules of the festivals themselves, the five-fold day, pradoṣa, niśītha and aruṇodaya, and the choice between two days are not in any local text. The engines carry them as common practice and say so. This Khaṇḍa prints both, each with its status. Nothing in it has a counterpart in the Swiss Ephemeris.</p></div>
-${table(`The chapters of Khaṇḍa III. ${src('docs/bharat-ephemeris-doc/gen-utsava.cjs, gen-muhurta.cjs')}`, ['Ch.', 'Title', 'Contents'], CH.map(([n, t, c]) => tr([n, t, c])))}
+${table(`The chapters of Khaṇḍa III. ${src('pustaka/gen-utsava.cjs, gen-muhurta.cjs')}`, ['Ch.', 'Title', 'Contents'], CH.map(([n, t, c]) => tr([n, t, c])))}
 <h2 id="k3-1">The engines and their places · <span class="sa">यन्त्र और स्थान</span></h2>
-<p>Three of the owner's engines carry a festival calendar. They are read here at their commits: bharat-ephemeris-offline ${BEO.h} (${BEO.d}), sphuta ${SPHH.h} (${SPHH.d}) and bharat-ephemeris-web ${WEBH.h} (${WEBH.d}), the source of bharatephemeris.com. bharat-ephemeris-offline computes at a place. Its two tiers here are the default, “${esc(TIERS.def.label.label)}”, and the plain text, “${esc(TIERS.txt.label.label)}”. Its dṛk tier has no festival binding in the code. sphuta computes at a place (its default is Kailāśa; it is given Ujjayinī here). bharat-ephemeris-web computes one calendar for India, at noon IST, with no place.</p>
-${table('Blocks of the session transcripts on these topics (the harvest\'s own counts; their semantic and privacy review is pending, so nothing from them is printed as a finding). source: ~/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
+<p>Three of the owner's engines carry a festival calendar. They are read here at their commits: bharat-ephemeris ${BEO.h} (${BEO.d}), sphuta ${SPHH.h} (${SPHH.d}) and bharat-ephemeris-web ${WEBH.h} (${WEBH.d}), the source of bharatephemeris.com. bharat-ephemeris computes at a place. Its two tiers here are the default, “${esc(TIERS.def.label.label)}”, and the plain text, “${esc(TIERS.txt.label.label)}”. Its dṛk tier has no festival binding in the code. sphuta computes at a place (its default is Kailāśa; it is given Ujjayinī here). bharat-ephemeris-web computes one calendar for India, at noon IST, with no place.</p>
+${table('Blocks of the session transcripts on these topics (the harvest\'s own counts; their semantic and privacy review is pending, so nothing from them is printed as a finding). source: ' + HARVEST.replace(HOME, '~/') + ' · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
 </section>`;
 }
 
@@ -158,7 +165,7 @@ ${table('Blocks of the session transcripts on these topics (the harvest\'s own c
   const sk = U.sankrantis(t26, t27);
   const pk = U.punyakala(sk[0].at);
   let h = `<h1 id="s19">19. Utsava-nirṇaya, the rules of the festivals · <span class="sa">उत्सव-निर्णय</span></h1>
-${shastra(`Sūrya-Siddhānta 14.11 · editions/surya-siddhanta-full-edition.html:${v11.line}`, v11.text, '“The minutes of the Sun\'s disc, multiplied by sixty and divided by his daily motion: half those nāḍīs before the saṅkrānti is puṇya, and as much after.”')}
+${shastra(`Sūrya-Siddhānta 14.11 · yantra/patha/editions/surya-siddhanta-full-edition.html:${v11.line}`, v11.text, '“The minutes of the Sun\'s disc, multiplied by sixty and divided by his daily motion: half those nāḍīs before the saṅkrānti is puṇya, and as much after.”')}
 <p>A festival is fixed by a rule: a month, a tithi, and the part of the day that must hold the tithi. When two days qualify, one more rule decides. The Sūrya-Siddhānta gives the solar measures and the first sighting of the Moon. The rest is the practice of the printed pañcāṅgas, which every engine marks as such. This chapter sets out what the text fixes, the rules each engine applies, and what each engine's tests assert.</p>
 <div class="extra"><p>Three engines' rules for the same festival, side by side, each with its kāla window and its tie-break, and the status every rule carries in its own code.</p></div>
 <h2 id="s19-1">19.1. What the Sūrya-Siddhānta fixes</h2>
@@ -179,7 +186,7 @@ ${shastra(`Sūrya-Siddhānta 14.11 · editions/surya-siddhanta-full-edition.html
   // candra-darśana
   const cd = U.candraDarshana(t26, t27, UJ);
   h += `<h3 id="s19-1-1">19.1.1. The first sighting of the Moon (SS 10.1–10.4)</h3>
-${shastra(`Sūrya-Siddhānta 10.1 · editions/surya-siddhanta-full-edition.html:${v101.line}`, v101.text, '“The rule of rising and setting is to be done for the Moon as before: twelve degrees behind the Sun she is seen; ahead of him she passes into invisibility.”')}
+${shastra(`Sūrya-Siddhānta 10.1 · yantra/patha/editions/surya-siddhanta-full-edition.html:${v101.line}`, v101.text, '“The rule of rising and setting is to be done for the Moon as before: twelve degrees behind the Sun she is seen; ahead of him she passes into invisibility.”')}
 <p>The Moon is first seen on the evening when twelve kālāṃśa separate the settings of the Sun and the Moon, the Moon setting after the Sun. <span class="k">utsava.js candraDarshana</span> tries each evening after the new moon at the site.</p>`;
   h += table(`The first evening of each lunar month of 2026 at Ujjayinī, by the default tier. ${src('utsava.js candraDarshana (SS 10.1–10.4, 9.5, 7.8–7.10)')}`, ['New moon (IST)', 'First evening', '#Hours after it', '#Kālāṃśa', 'Moonset (IST)', '#Ghaṭī after sunset'],
     cd.map((c) => c.first ? tr([istK(c.amavasya), ymd(c.civil), n_(c.first.hoursAfterConjunction.toFixed(1)), n_(c.first.kalamsa.toFixed(2)), istK(c.first.moonset), n_(c.first.moonsetAfterSunsetGhati.toFixed(2))]) : tr([istK(c.amavasya), 'not within four evenings', '', '', '', ''])));
@@ -193,7 +200,7 @@ ${shastra(`Sūrya-Siddhānta 10.1 · editions/surya-siddhanta-full-edition.html:
     WIN.map(([k, d]) => { const w = W[k]; return tr([esc(d), w ? istK(w[0]).slice(11) : '—', w ? (w[1] !== w[0] ? istK(w[1]).slice(11) : '') : '']); }));
 
   // BEO rules
-  h += `<h2 id="s19-3">19.3. The rules of bharat-ephemeris-offline</h2>
+  h += `<h2 id="s19-3">19.3. The rules of bharat-ephemeris</h2>
 <p><span class="k">utsava.js</span> carries ${BU.RULES.length} rules. A tithi rule names the amānta month, the pakṣa, the tithi, the part of the day that must hold it, and how to choose between two days: the first, the second, or the one whose window holds more of the tithi. Some rules also name a karaṇa whose time is cut out (Viṣṭi). A rule may give the pūrṇimānta name beside the amānta one. A kṣaya month carries the rites of the month it drops. Every rule's status is the module's: “${esc(U.UNVERIFIED)}”.</p>`;
   h += table(`Every festival rule of utsava.js, in its order. ${src('utsava.js RULES')}`, ['Festival', 'Month (amānta)', 'Pakṣa · tithi', 'Part of the day', 'Two days →', 'Note'],
     BU.RULES.map((r) => typeof r.solar === 'number' ? tr([esc(r.name), '—', `the Sun enters ${RASHI[r.solar]}`, 'the day holding most of the puṇya time', '—', '']) : r.after ? tr([esc(r.name), '—', `${r.days} day after ${esc(BU.RULES.find((x) => x.id === r.after).name)}`, '', '', ''])
@@ -211,11 +218,11 @@ ${shastra(`Sūrya-Siddhānta 10.1 · editions/surya-siddhanta-full-edition.html:
   };
   h += `<h2 id="s19-4">19.4. The three engines side by side</h2>
 <p>The rules of the three engines are joined on the amānta month, the pakṣa and the tithi. A kṛṣṇa tithi named by a pūrṇimānta month belongs to the amānta month before it. Saṅkrāntis are joined on the rāśi. sphuta fixes some festivals by an offset from Dīpāvalī, or by a named ekādaśī, and these are placed at the tithi they stand for. The last column states where the rules differ. It does not judge them.</p>`;
-  h += table(`Every festival rule of the three engines, joined. ${src('utsava.js RULES', `BEO ${BEO.h} · sphuta ${SPHH.h} engine-src/L4-vibhaga/utsava.ts FESTIVAL_RULES · bharat-ephemeris-web ${WEBH.h} lib/utsavas.ts TITHI_RULES`)}`,
-    ['Month · pakṣa · tithi', 'bharat-ephemeris-offline', 'sphuta', 'bharat-ephemeris-web', 'Where they differ'],
+  h += table(`Every festival rule of the three engines, joined. ${src('utsava.js RULES', `bharat-ephemeris ${BEO.h} · sphuta ${SPHH.h} engine-src/L4-vibhaga/utsava.ts FESTIVAL_RULES · bharat-ephemeris-web ${WEBH.h} lib/utsavas.ts TITHI_RULES`)}`,
+    ['Month · pakṣa · tithi', 'bharat-ephemeris', 'sphuta', 'bharat-ephemeris-web', 'Where they differ'],
     rows.map((r) => tr([`<b>${esc(r.key)}</b>`, r.beo.join('<br>') || '—', r.sphuta.join('<br>') || '—', r.web.join('<br>') || '—', diff(r)])), 'small units');
   const cnt = (e) => rows.filter((r) => r[e].length).length;
-  h += `<p class="note">${rows.length} days carry a rule in at least one engine: ${cnt('beo')} in bharat-ephemeris-offline, ${cnt('sphuta')} in sphuta, ${cnt('web')} in bharat-ephemeris-web (its ekādaśīs, saṅkrāntis, eclipses and regional festivals are produced by other parts of the module, outside this table). ${rows.filter((r) => ['beo', 'sphuta', 'web'].every((e) => r[e].length)).length} are in all three.</p>`;
+  h += `<p class="note">${rows.length} days carry a rule in at least one engine: ${cnt('beo')} in bharat-ephemeris, ${cnt('sphuta')} in sphuta, ${cnt('web')} in bharat-ephemeris-web (its ekādaśīs, saṅkrāntis, eclipses and regional festivals are produced by other parts of the module, outside this table). ${rows.filter((r) => ['beo', 'sphuta', 'web'].every((e) => r[e].length)).length} are in all three.</p>`;
 
   // what the tests assert
   const beoTests = [...atHead(R, 'utsava.test.js').matchAll(/^test\('([^']+)'/gm)].map((m) => m[1].replace(/\\'/g, "'"));
@@ -224,7 +231,7 @@ ${shastra(`Sūrya-Siddhānta 10.1 · editions/surya-siddhanta-full-edition.html:
   const asserts = [...webT.matchAll(/assertFestival\("([^"]+)", (\d{4}), "(\d{4}-\d{2}-\d{2})", (\d+)\)/g)].map((m) => ({ id: m[1], year: +m[2], date: m[3], tol: +m[4] }));
   h += `<h2 id="s19-5">19.5. What the engines' tests assert</h2>
 <p>Quoted from the test files at their commits. The tests were not run here.</p>
-<h3 id="s19-5-1">19.5.1. bharat-ephemeris-offline, utsava.test.js</h3><ol class="small">${beoTests.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+<h3 id="s19-5-1">19.5.1. bharat-ephemeris, utsava.test.js</h3><ol class="small">${beoTests.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
 <h3 id="s19-5-2">19.5.2. sphuta, test/utsava_weld.mts</h3><ol class="small">${weld.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
 <h3 id="s19-5-3">19.5.3. bharat-ephemeris-web, lib/utsavas.test.ts</h3>
 <p>Each assertion names a festival, a year, an expected date and a tolerance in days. The engine's own result at its commit, computed here, stands beside it.</p>`;
@@ -251,8 +258,8 @@ ${shastra(`Sūrya-Siddhānta 10.1 · editions/surya-siddhanta-full-edition.html:
     const ids = WEB_RULES.filter((r) => webKey(r) === key && r.id !== 'holi').map((r) => r.id); return (WB[y] || []).filter((x) => ids.includes(x.id)).map((x) => x.date); };
   const mark = (d0, ref) => { const d = [...new Set(d0)]; return !d.length ? '—' : d.map((x) => (x === ref ? x.slice(5) : `<b>${x.slice(5)}</b>`)).join(', '); };
   let h = `<h1 id="s20">20. The festival calendar, 2026–2030 · <span class="sa">उत्सव-पञ्जिका</span></h1>
-${shastra(`Sūrya-Siddhānta 14.15–14.16 · editions/surya-siddhanta-full-edition.html:${v15.line}, ${v16.line}`, `${v15.text}<br>${v16.text}`, '“The constant turning of the star-wheel is called the nākṣatra day; the months are known by the names of the nakṣatras, from the conjunction at the parvan\'s end. In Kārttika and the rest, from Kṛttikā two by two; the last, the one before it and the fifth take three — so are three months remembered.”')}
-<p>Every festival of <span class="k">utsava.js</span> for the five years 2026–2030 at Ujjayinī, by the default tier of bharat-ephemeris-offline, with the instant that governs it. Beside it stand the same festival by the plain text tier, by sphuta at Ujjayinī and by bharatephemeris.com (India, noon IST). A date in bold differs from the default tier's. Months are amānta, and the pūrṇimānta name is added where the rule gives one.</p>
+${shastra(`Sūrya-Siddhānta 14.15–14.16 · yantra/patha/editions/surya-siddhanta-full-edition.html:${v15.line}, ${v16.line}`, `${v15.text}<br>${v16.text}`, '“The constant turning of the star-wheel is called the nākṣatra day; the months are known by the names of the nakṣatras, from the conjunction at the parvan\'s end. In Kārttika and the rest, from Kṛttikā two by two; the last, the one before it and the fifth take three — so are three months remembered.”')}
+<p>Every festival of <span class="k">utsava.js</span> for the five years 2026–2030 at Ujjayinī, by the default tier of bharat-ephemeris, with the instant that governs it. Beside it stand the same festival by the plain text tier, by sphuta at Ujjayinī and by bharatephemeris.com (India, noon IST). A date in bold differs from the default tier's. Months are amānta, and the pūrṇimānta name is added where the rule gives one.</p>
 <div class="extra"><p>Five years of festivals computed at a place by the text's own rules of month and tithi, with every governing instant and every disagreement between the engines shown.</p></div>`;
   let nDiffText = 0, nDiffSp = 0, nDiffWeb = 0, nAll = 0;
   for (const y of YEARS) {
@@ -266,7 +273,7 @@ ${shastra(`Sūrya-Siddhānta 14.15–14.16 · editions/surya-siddhanta-full-edit
       return tr([d.slice(5), varaOfDate(d), esc(f.name), f.month ? esc(f.month) + (f.paksha ? ` · ${f.paksha} ${f.tithi}` : '') : '', `<span class="small">${gov}</span>`, `<span class="small">${how}</span>`, mark(t2, d), mark(sp, d), mark(wb, d)]);
     });
     h += `<h2 id="s20-${y - 2025}">20.${y - 2025}. ${y}</h2>`;
-    h += table(`The festivals of ${y} at Ujjayinī by the default tier; the governing tithi or saṅkrānti (IST); the part of the day and how much of it the tithi fills; the dates by the text tier, sphuta (at Ujjayinī) and bharatephemeris.com. ${src('ss-tier.js utsava(default).festivals, utsava(text).festivals', `BEO ${BEO.h} · sphuta ${SPHH.h} utsavaYear · bharat-ephemeris-web ${WEBH.h} computeUtsavas`)}`,
+    h += table(`The festivals of ${y} at Ujjayinī by the default tier; the governing tithi or saṅkrānti (IST); the part of the day and how much of it the tithi fills; the dates by the text tier, sphuta (at Ujjayinī) and bharatephemeris.com. ${src('ss-tier.js utsava(default).festivals, utsava(text).festivals', `bharat-ephemeris ${BEO.h} · sphuta ${SPHH.h} utsavaYear · bharat-ephemeris-web ${WEBH.h} computeUtsavas`)}`,
       ['Date', 'Vāra', 'Festival', 'Month · tithi', 'Governing (IST)', 'Part of the day', 'Text tier', 'sphuta', 'web'], rows, 'small tight');
   }
   h += `<p class="note">Over the five years, ${nAll} festival days by the default tier. The text tier gives another date for ${nDiffText}, sphuta for ${nDiffSp}, bharatephemeris.com for ${nDiffWeb}. Each engine applies its own rule (§19.4), so a different date says which rules differ, not which is right.</p>`;
@@ -285,12 +292,12 @@ ${shastra(`Sūrya-Siddhānta 14.15–14.16 · editions/surya-siddhanta-full-edit
   const cal = ST.calendar(TIERS.def.opts);
   const syz = (y, deg) => { const out = []; let t = cal.syzygyNear(kaliOf(y), deg, +1); while (t < kaliOf(y + 1)) { out.push(t); t = cal.syzygyNear(t + 25, deg, +1); } return out; };
   h += `<h2 id="s20-7">20.7. Ekādaśī, pūrṇimā and amāvāsyā, 2026–2027</h2>
-<p>The instants of every full and new moon by the default tier of bharat-ephemeris-offline (<span class="k">syzygyNear</span>), and the ekādaśīs, pūrṇimās and amāvāsyās of sphuta at Ujjayinī, with their names and the rule each states. bharat-ephemeris-offline exposes no list of ekādaśīs, and no engine exposes pradoṣa-vrata or saṅkaṣṭī lists, so those are not printed.</p>`;
+<p>The instants of every full and new moon by the default tier of bharat-ephemeris (<span class="k">syzygyNear</span>), and the ekādaśīs, pūrṇimās and amāvāsyās of sphuta at Ujjayinī, with their names and the rule each states. bharat-ephemeris exposes no list of ekādaśīs, and no engine exposes pradoṣa-vrata or saṅkaṣṭī lists, so those are not printed.</p>`;
   for (const y of [2026, 2027]) {
     const fm = syz(y, 180), nm = syz(y, 0), spP = SP.years[y].purnimas, spA = SP.years[y].amavasyas, spE = SP.years[y].ekadashis;
-    h += table(`Pūrṇimā ${y}: the instant of the full moon by bharat-ephemeris-offline (IST) and sphuta's day and name. ${src('ss-tier.js calendar(default).syzygyNear(t, 180)', `BEO ${BEO.h} · sphuta ${SPHH.h} purnimas`)}`, ['Full moon (IST)', 'sphuta: day', 'Name', 'Month (amānta)'],
+    h += table(`Pūrṇimā ${y}: the instant of the full moon by bharat-ephemeris (IST) and sphuta's day and name. ${src('ss-tier.js calendar(default).syzygyNear(t, 180)', `bharat-ephemeris ${BEO.h} · sphuta ${SPHH.h} purnimas`)}`, ['Full moon (IST)', 'sphuta: day', 'Name', 'Month (amānta)'],
       fm.map((t, i) => { const s = spP.find((x) => Math.abs(new Date(x.instantISO).getTime() / 864e5 + 2440587.5 - jdOfKali(t)) < 0.5); return tr([istK(t), s ? s.civilDay : '—', s ? esc(s.name) : '—', s ? esc(s.masaAmanta) : '—']); }));
-    h += table(`Amāvāsyā ${y}: the instant of the new moon by bharat-ephemeris-offline (IST) and sphuta's day and name. ${src('ss-tier.js calendar(default).syzygyNear(t, 0)', `BEO ${BEO.h} · sphuta ${SPHH.h} amavasyas`)}`, ['New moon (IST)', 'sphuta: day', 'Name', 'Month (amānta)'],
+    h += table(`Amāvāsyā ${y}: the instant of the new moon by bharat-ephemeris (IST) and sphuta's day and name. ${src('ss-tier.js calendar(default).syzygyNear(t, 0)', `bharat-ephemeris ${BEO.h} · sphuta ${SPHH.h} amavasyas`)}`, ['New moon (IST)', 'sphuta: day', 'Name', 'Month (amānta)'],
       nm.map((t) => { const s = spA.find((x) => Math.abs(new Date(x.instantISO).getTime() / 864e5 + 2440587.5 - jdOfKali(t)) < 0.5); return tr([istK(t), s ? s.civilDay : '—', s ? esc(s.name) : '—', s ? esc(s.masaAmanta) : '—']); }));
     h += table(`Ekādaśī ${y} by sphuta at Ujjayinī: the day (the ekādaśī current at sunrise) and its name; the tithi's span (IST). ${src(`engine-src/L4-vibhaga/utsava.ts ekadashis`, `sphuta ${SPHH.h}`)}`, ['Day', 'Vāra', 'Name', 'Month (amānta) · pakṣa', 'Tithi from (IST)', 'to'],
       spE.map((e) => { const w = (e.note.match(/window (\S+) → (\S+)/) || []); const ist = (iso) => iso ? istOf(new Date(iso).getTime() / 864e5 + 2440587.5) : '—';
