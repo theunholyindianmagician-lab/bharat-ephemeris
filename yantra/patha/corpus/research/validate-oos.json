@@ -332,12 +332,12 @@
    ]
   },
   "solar": {
-   "drikSeenAtSite": 75,
+   "drikSeenAtSite": 74,
    "keralaListed": 176,
-   "matched": 75,
+   "matched": 74,
    "keralaMinusDrikMiddleMinutes": {
-    "n": 75,
-    "mean": 0.003,
+    "n": 74,
+    "mean": 0.004,
     "rms": 0.086,
     "max": 0.27
    },

@@ -1,10 +1,10 @@
-// node scripts/validate-oos.cjs [--write] — the Kerala default measured OUT OF SAMPLE (the owner's audit point, 2026-10-12): never on the samples the fit used.
+// BEO_ARCHIVE=<extraction of 8175e8b> node tantra/patha/validate-oos.cjs [--write] — the Kerala default measured OUT OF SAMPLE (the owner's audit point, 2026-10-12): never on the samples the fit used.
 // The fit (scripts/text-tier-measure.cjs) used a golden-ratio grid of instants over 1820-2180 (the record's generatedBy names its size).
 // (1) a grid of instants the fit never used, inside its window (every 97 d, 1862-2138), (2) temporal holdouts beyond the fit window
 // (1806-1820 and 2180-2194) against the own series' measurement rows (siddhanta-tier.js measurementRows: the dṛk tier does not serve
 // those years), (3) actual tithi-end instants by root-finding on each tier (every tithi of 2026, 1810 and 2185), compared instant for
 // instant; also the planets on the holdout grids; (4) the eclipses 1900-2100.
-const path = require('path'), ROOT = path.join(__dirname, '..');
+const path = require('path'), ROOT = path.join(__dirname, '..', '..', 'yantra', 'patha');   // the text tier (as text-tier-measure.cjs and refreeze-text-tier.cjs find it)
 const M = require(require('../_roots.js').BEO + 'math-core.js'), ST = require(path.join(ROOT, 'ss-tier.js')), SDT = require(require('../_roots.js').BEO + 'siddhanta-tier.js');   // math-core and the dṛk tier: the archived checkout (BEO_ARCHIVE)
 const REC = require(path.join(ROOT, 'corpus', 'research', 'parampara-apply.json')).measured.candidates[ST.DEFAULT_CANDIDATES.kerala];
 // the reference at a civil instant: the dṛk tier inside its span, the own series' measurement rows beyond it (identical inside, verified)
