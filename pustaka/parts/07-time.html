@@ -62,7 +62,7 @@
 <p class="note">The ledger of the years gone from the kalpa's dawn, the fourteen Manus, Brahmā's clock and the breaths are computed in full in chapter 16, for the year of this edition (Khaṇḍa II).</p>
 
 <h2 id="s8-3">8.3. The spanda lattice · <span class="sa">स्पन्द-जालक</span></h2>
-<p>Because the text equates a prāṇa of time with a kalā of the turn (1.11–1.12), time and angle can share one lattice. Our engines use N = 328,050,000,000 = 2⁷ · 3⁸ · 5⁸ spandas to a turn: then 1″ = 253,125 = 3⁴ · 5⁵ spandas, 1′ = 1 prāṇa = 15,187,500, 1 nāḍī = 6°, and every mean place of the text, every limb of the pañcāṅga and every time-measure of the ladder is an exact integer or rational on it (<span class="k">kala-dvara.js</span>, <span class="k">spanda-ganita.js</span>). A body's mean place is frac(R · (1811/4 + τ / 1,582,237,828)) with τ the turns since the Kali epoch — time is the turn.</p>
+<p>Because the text equates a prāṇa of time with a kalā of the turn (1.11–1.12), time and angle can share one lattice. Our engines use N = 30⁸ = 656,100,000,000 = 2⁸ · 3⁸ · 5⁸ spandas to a turn (decision D1, 2026-10-29: the smallest power of 30 that holds the Bhāgavata 3.11 day, so the paramāṇu is 200 spandas and the muhūrta 30⁷): then 1″ = 506,250 = 2 · 3⁴ · 5⁵ spandas, 1′ = 1 prāṇa = 30,375,000, 1 nāḍī = 6°, and every mean place of the text, every limb of the pañcāṅga and every time-measure of the ladder is an exact integer or rational on it (<span class="k">kala-dvara.js</span>, <span class="k">spanda-ganita.js</span>). A body's mean place is frac(R · (1811/4 + τ / 1,582,237,828)) with τ the turns since the Kali epoch — time is the turn.</p>
 <div class="note">Float64 arithmetic is not the source of the text tier's differences from the sky: at 50,000 years the mean Moon computed in float64 differs from the exact rational by 6.6 × 10⁻⁵″. The lattice is used because it makes every identity of the text exact and testable, not because floating point would drift.</div>
 <p class="note">The lattice in full, one day of the pañcāṅga computed on it beside the float path, the parity with the Pūrṇāṅka engine and the council's ledgers: chapter 15.</p>
 
@@ -72,20 +72,20 @@
 <table class="small">
   <thead><tr><th>Unit</th><th>Size</th><th class="n">Spandas</th><th class="n">Seconds (86,400 to the ahorātra)</th><th>Status · attestation</th></tr></thead>
   <tbody>
-    <tr><td>spanda · <span class="dev">स्पन्द</span></td><td>1/100 paramāṇu</td><td class="n">1</td><td class="n">2.63 × 10⁻⁷</td><td>canonical in the code; [owner-statement] (Gītā synthesis, awaiting edition)</td></tr>
-    <tr><td>paramāṇu · <span class="dev">परमाणु</span></td><td>100 spanda</td><td class="n">100</td><td class="n">2.63 × 10⁻⁵</td><td>[claim-only] code (labelled after Bhāgavata 3.11)</td></tr>
-    <tr><td>aṇu · trasareṇu</td><td>2 paramāṇu · 3 aṇu</td><td class="n">200 · 600</td><td class="n">5.3 × 10⁻⁵ · 1.6 × 10⁻⁴</td><td>[claim-only] code</td></tr>
-    <tr><td>truṭi · <span class="dev">त्रुटि</span></td><td>3 trasareṇu</td><td class="n">1,800</td><td class="n">4.74 × 10⁻⁴</td><td>[text] SS 1.11</td></tr>
-    <tr><td>vedha · lava</td><td>100 truṭi · 3 vedha</td><td class="n">180,000 · 540,000</td><td class="n">0.047 · 0.142</td><td>[claim-only] code</td></tr>
-    <tr><td>nimeṣa · <span class="dev">निमेष</span></td><td>3 lava</td><td class="n">1,620,000</td><td class="n">0.427</td><td>[text] Kālanirṇaya (quoted in the Jyotirmīmāṃsā)</td></tr>
-    <tr><td>kṣaṇa · <span class="dev">क्षण</span></td><td>3 nimeṣa</td><td class="n">4,860,000</td><td class="n">1.28</td><td>[text] BPHS 3.33</td></tr>
-    <tr><td>kāṣṭhā · laghu</td><td>5 kṣaṇa · 15 kāṣṭhā</td><td class="n">24,300,000 · 364,500,000</td><td class="n">6.4 · 96</td><td>[claim-only] code</td></tr>
-    <tr><td>gurvakṣara (vipala)</td><td>1/60 vināḍī</td><td class="n">1,518,750</td><td class="n">0.4</td><td>[text] Āryabhaṭīya, Kālakriyā 2 (vipala: [standard])</td></tr>
-    <tr class="hl"><td>prāṇa (asu) · <span class="dev">प्राण</span></td><td>1/6 vināḍī = 1 kalā of the turn</td><td class="n">15,187,500</td><td class="n">4</td><td>[text] SS 1.11, 3.47</td></tr>
-    <tr><td>vināḍī · <span class="dev">विनाडी</span></td><td>6 prāṇa</td><td class="n">91,125,000</td><td class="n">24</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 2</td></tr>
-    <tr><td>nāḍikā (ghaṭī) · <span class="dev">नाडिका</span></td><td>60 vināḍī</td><td class="n">5,467,500,000</td><td class="n">1,440</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 1</td></tr>
-    <tr><td>muhūrta · <span class="dev">मुहूर्त</span></td><td>2 nāḍikā</td><td class="n">10,935,000,000</td><td class="n">2,880</td><td>[standard]</td></tr>
-    <tr class="hl"><td>ahorātra · <span class="dev">अहोरात्र</span></td><td>60 nāḍikā — one turn of the star-wheel</td><td class="n">328,050,000,000</td><td class="n">86,400</td><td>[text] SS 1.12; Āryabhaṭīya, Kālakriyā 1</td></tr>
+    <tr><td>spanda · <span class="dev">स्पन्द</span></td><td>1/200 paramāṇu</td><td class="n">1</td><td class="n">1.32 × 10⁻⁷</td><td>canonical in the code; [owner-statement] (Gītā synthesis, awaiting edition)</td></tr>
+    <tr><td>paramāṇu · <span class="dev">परमाणु</span></td><td>200 spanda</td><td class="n">200</td><td class="n">2.63 × 10⁻⁵</td><td>[claim-only] code (labelled after Bhāgavata 3.11)</td></tr>
+    <tr><td>aṇu · trasareṇu</td><td>2 paramāṇu · 3 aṇu</td><td class="n">400 · 1,200</td><td class="n">5.3 × 10⁻⁵ · 1.6 × 10⁻⁴</td><td>[claim-only] code</td></tr>
+    <tr><td>truṭi · <span class="dev">त्रुटि</span></td><td>3 trasareṇu</td><td class="n">3,600</td><td class="n">4.74 × 10⁻⁴</td><td>[text] SS 1.11</td></tr>
+    <tr><td>vedha · lava</td><td>100 truṭi · 3 vedha</td><td class="n">360,000 · 1,080,000</td><td class="n">0.047 · 0.142</td><td>[claim-only] code</td></tr>
+    <tr><td>nimeṣa · <span class="dev">निमेष</span></td><td>3 lava</td><td class="n">3,240,000</td><td class="n">0.427</td><td>[text] Kālanirṇaya (quoted in the Jyotirmīmāṃsā)</td></tr>
+    <tr><td>kṣaṇa · <span class="dev">क्षण</span></td><td>3 nimeṣa</td><td class="n">9,720,000</td><td class="n">1.28</td><td>[text] BPHS 3.33</td></tr>
+    <tr><td>kāṣṭhā · laghu</td><td>5 kṣaṇa · 15 kāṣṭhā</td><td class="n">48,600,000 · 729,000,000</td><td class="n">6.4 · 96</td><td>[claim-only] code</td></tr>
+    <tr><td>gurvakṣara (vipala)</td><td>1/60 vināḍī</td><td class="n">3,037,500</td><td class="n">0.4</td><td>[text] Āryabhaṭīya, Kālakriyā 2 (vipala: [standard])</td></tr>
+    <tr class="hl"><td>prāṇa (asu) · <span class="dev">प्राण</span></td><td>1/6 vināḍī = 1 kalā of the turn</td><td class="n">30,375,000</td><td class="n">4</td><td>[text] SS 1.11, 3.47</td></tr>
+    <tr><td>vināḍī · <span class="dev">विनाडी</span></td><td>6 prāṇa</td><td class="n">182,250,000</td><td class="n">24</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 2</td></tr>
+    <tr><td>nāḍikā (ghaṭī) · <span class="dev">नाडिका</span></td><td>60 vināḍī</td><td class="n">10,935,000,000</td><td class="n">1,440</td><td>[text] SS 1.11; Āryabhaṭīya, Kālakriyā 1</td></tr>
+    <tr><td>muhūrta · <span class="dev">मुहूर्त</span></td><td>2 nāḍikā</td><td class="n">21,870,000,000</td><td class="n">2,880</td><td>[standard]</td></tr>
+    <tr class="hl"><td>ahorātra · <span class="dev">अहोरात्र</span></td><td>60 nāḍikā — one turn of the star-wheel</td><td class="n">656,100,000,000</td><td class="n">86,400</td><td>[text] SS 1.12; Āryabhaṭīya, Kālakriyā 1</td></tr>
   </tbody>
 </table>
 <table class="small">

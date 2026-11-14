@@ -53,7 +53,7 @@ const LATTICE_TEST = atHead(BEOR, 'lattice-invariants.test.js');
 // the edition's date and place (inputs, not results): Ujjayinī as in gen-tables.cjs, IST
 const TODAY = { calendar: 'gregorian', year: 2026, month: 10, day: 24 }, NEWYEAR = { calendar: 'gregorian', year: 2026, month: 1, day: 1 };
 const UJJ = { lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG }, SITE = { latitude: UJJ.lat, deshantara: 0 }, TZ = 5.5;   // the Mahākāleśvara jyotirliṅga, on the meridian
-const N_SP = K.SPANDAS_PER_DAY;                                     // 328,050,000,000
+const N_SP = K.SPANDAS_PER_DAY;                                     // 30⁸ = 656,100,000,000 (D1)
 
 // ── formatting ──────────────────────────────────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
