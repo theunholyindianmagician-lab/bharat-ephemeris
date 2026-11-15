@@ -16,13 +16,21 @@ const patha = Object.freeze({
   lagna: (jd, lat, lonEast) => { const S = ST(), site = { latitude: lat, longitude: lonEast }, L = S.lagna(jd, site, PLAIN), M = S.meridian(jd, site, PLAIN); return { ...PATHA_LABEL, lagna: L.longitude, madhyaLagna: M.madhyaLagna.longitude, ramc: M.ramcDeg, ayanamsha: S.ayanamshaDeg(jd, PLAIN), method: `${L.method}; ${M.method}` }; },
   day: (jd, lat, lonEast) => ({ ...PATHA_LABEL, ...ST().dayOf(jd, { latitude: lat, longitude: lonEast }, PLAIN) }),
   limbs: (jd) => ({ ...PATHA_LABEL, ...ST().limbsAt(jd, PLAIN) }),
+  /** the Vedic clock on the text's own civil day (the text's rule on the plain text places, ss-tier dayOf) and the named muhūrtas on
+   *  its calendar: the same cut (kala-vibhaga.js) as the served door; apparent solar time is दृक् and is not repeated here */
+  ghadi: (jd, lat, lonEast) => { const S = ST(), d = S.dayOf(jd, { latitude: lat, longitude: lonEast }, PLAIN), mu = S.muhurta(PLAIN), site = { latitude: lat, deshantara: lonEast - W.MERIDIAN_DEG };
+    return W.ghadi.ofDay(jd, lat, lonEast, { ...d, sunriseRule: 'patha' }, (N) => mu.muhurtas(N, site), PATHA_LABEL, false); },
+  /** the graha clocks with the pitr face on the text's elongation (sphuta.js, the plain text tier's Sun and Moon) */
+  grahaGhadi: (jd) => W.grahaGhadi.onText(jd, PATHA_LABEL),
 });
 /** hang a lazy, non-enumerable `.patha` on a door's answer */
 function beside(obj, get) { const o = Object.isFrozen(obj) || Object.isSealed(obj) ? { ...obj } : obj; Object.defineProperty(o, 'patha', { enumerable: false, configurable: true, get() { const v = get(); Object.defineProperty(o, 'patha', { value: v, enumerable: false, configurable: false }); return v; } }); return o; }
 
-/** the same door as web.js, every answer of grahas, panchanga, civilDay, lagna carrying its `.patha` sibling, plus `patha.*` outright */
+/** the same door as web.js, every answer of grahas, panchanga, civilDay, lagna, ghadi, grahaGhadi carrying its `.patha` sibling, plus `patha.*` outright */
 module.exports = Object.freeze({
   ...W, patha,
+  ghadi: (jd, lat, lonEast, opts) => beside(W.ghadi(jd, lat, lonEast, opts), () => patha.ghadi(jd, lat, lonEast)),
+  grahaGhadi: (jd) => beside(W.grahaGhadi(jd), () => patha.grahaGhadi(jd)),
   grahas: (jd) => beside(W.grahas(jd), () => patha.grahas(jd)),
   civilDay: (jd, lat, lonEast, opts) => beside(W.civilDay(jd, lat, lonEast, opts), () => patha.day(jd, lat, lonEast)),
   panchanga: (jd, lat, lonEast, opts) => beside(W.panchanga(jd, lat, lonEast, opts), () => ({ ...patha.day(jd, lat, lonEast), limbs: patha.limbs(jd) })),
