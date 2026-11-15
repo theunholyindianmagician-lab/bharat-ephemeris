@@ -757,11 +757,11 @@
   }
 
   // ── ayanāṃśa ───────────────────────────────────────────────────────────────────────────────────────────
-  /** The tier's ayanāṃśa at jd, degrees: SS 3.9-3.10 for the plain text; the libration with Parameśvara's phase for the
-   *  default; Nīlakaṇṭha's linear rule for the Kerala tier (see correction()). */
+  /** The tier's ayanāṃśa at jd, degrees: SS 3.9-3.10 for the plain text; for the measured tiers (the paramparā defaults) the sky's
+   *  measured precession, not D23; bare ({ measured: false }): the libration with Parameśvara's phase, the Kerala line (correction()). */
   const ayanamshaDeg = (jd, opts) => (T_(opts).ayanamsha(T_(opts).daysOfJd(jd)));
-  /** Its rate, arcseconds a (sidereal) year: ±54″ by the libration's direction over a day for the text and the default
-   *  [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]; the record's 0.9′ a year for the Kerala tier. */
+  /** Its rate, arcseconds a (sidereal) year: the measured precession's own for the measured tiers; ±54″ by the libration's direction over a
+   *  day for the text [theorem: 600 turns a yuga × 360° ÷ 4,320,000 years × 0.3]; the bare paramparā tiers' fitted rates (correction()). */
   function ayanamshaRateArcsecPerYear(jd, opts) {
     const T = T_(opts), t = T.daysOfJd(jd);
     if (T.measured && T.measured.ayanamshaModel) {
@@ -775,7 +775,7 @@
   }
   /** The rule the tier's ayanāṃśa follows, in words (for the pages' labels). */
   const ayanamshaRule = (opts) => { const T = T_(opts); const AM = T.correction && T.measured && T.measured.ayanamshaModel;
-    if (AM) return `measured from the own series (its Citrā-pakṣa precession and nutation): ${AM.poly[0].toFixed(4)}° at J2000 + ${(AM.poly[1] * 36).toFixed(3)}″ a year${AM.poly[2] ? `, ${(AM.poly[2] * 3600).toFixed(3)}″ per century²` : ""} within ±${AM.hold} centuries, continued along its rate beyond, + ${AM.terms.length} nutation terms; the bare tier keeps ${T.correction.ayanamshaRule}`;
+    if (AM) return `measured from the own series — the sky's measured precession, not D23 (its Citrā-pakṣa precession and nutation): ${AM.poly[0].toFixed(4)}° at J2000 + ${(AM.poly[1] * 36).toFixed(3)}″ a year${AM.poly[2] ? `, ${(AM.poly[2] * 3600).toFixed(3)}″ per century²` : ""} within ±${AM.hold} centuries, continued along its rate beyond (unbounded: not D23's ±27° libration from Kali 0), + ${AM.terms.length} nutation terms; the bare tier keeps ${T.correction.ayanamshaRule}`;
     const FR = T.correction && T.measured && T.measured.frameRate; if (FR) return `${T.correction.ayanamshaRule}; less the measured nirayaṇa frame (${FR.epochDeg.toFixed(4)}° at J2000 + ${(FR.ratePerCentury * 36).toFixed(3)}″ a year; a rotation: sāyana places unchanged; held beyond ±5 centuries)`; return T.correction ? T.correction.ayanamshaRule : "SS 3.9-3.10, the text's libration: 600 turns a yuga, three-tenths of the bhuja; ±54″ a year"; };
 
   // ── the limbs, the day, the lagna ──────────────────────────────────────────────────────────────────────
@@ -972,7 +972,7 @@
   /** The labels a page shows for a text tier. */
   function label(opts) {
     const T = T_(opts);
-    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATES[T.samskara]}, the tier's default: every mean, form, term, the ayanāṃśa, obliquity, rotation and clock measured against the own series, so its places are the other paramparā default's to 10⁻⁶″ — the paramparā's own numbers stand in the bare tier, { measured: false })` : ""} (fitted against the own series, never typed)` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault }
+    return T.correction ? { id: T.correction.tierId, label: T.measured ? (T.measuredDefault ? `${T.correction.label} + the joint measurement` : `${T.correction.label} + measured forms (${Object.keys(T.measured).join(", ")})`) : T.correction.label, labelSa: T.correction.labelSa, caption: T.measured ? `${T.correction.caption}; with the measured forms of corpus/research/parampara-apply.json${T.measuredDefault ? ` (the joint candidate ${DEFAULT_CANDIDATES[T.samskara]}, the tier's default: every mean, form, term, the ayanāṃśa, obliquity, rotation and clock measured against the own series, so its places are the other paramparā default's to 10⁻⁶″ — the paramparā's own numbers stand in the bare tier, { measured: false })` : ""} (fitted against the own series, never typed)${T.measured.ayanamshaModel ? "; the ayanāṃśa it serves is the sky's measured precession (the own series' Citrā-pakṣa precession and nutation), not D23: beyond its window it keeps the measured rate, unbounded; the libration named above is the bare tier's" : ""}` : T.correction.caption, measured: T.measured || null, measuredDefault: !!T.measuredDefault }
       : { id: "ss", label: "Sūrya-Siddhānta", labelSa: "सूर्य-सिद्धान्त", caption: "the text exactly as it stands" };
   }
 
