@@ -24,7 +24,7 @@ const SKIP = new Set(['jd', 'latitude', 'lonEast', 'sunriseRule', 'disclaimer', 
 function walk(o, where, n = { v: 0 }) {
   for (const [k, v] of Object.entries(o)) {
     if (SKIP.has(k) && !(v && typeof v === 'object' && 'value' in v)) continue;
-    if (v && typeof v === 'object' && 'value' in v) { assert.ok(isV(v), `${where}.${k} is {value, sutra, pramana, source}`); assert.doesNotMatch(v.sutra, /[०-९]/, `${where}.${k}: ASCII digits`); n.v += 1; }
+    if (v && typeof v === 'object' && 'value' in v) { assert.ok(isV(v), `${where}.${k} is {value, sutra, pramana, source}`); assert.doesNotMatch(v.sutra, /[\u0966-\u096F]/, `${where}.${k}: ASCII digits`); n.v += 1; }
     else if (v && typeof v === 'object') walk(v, `${where}.${k}`, n);
     else assert.fail(`${where}.${k} is a bare value (${typeof v})`);
   }

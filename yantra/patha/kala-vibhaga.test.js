@@ -26,7 +26,7 @@ function pageDay() {
 const JD_0621 = 2461212.5;                         // 2026-06-21 0h UT
 const LAT = M.UJJAYINI_LAT_DEG, LON = M.MERIDIAN_DEG;
 const isV = (v) => v && typeof v === 'object' && 'value' in v && typeof v.sutra === 'string' && v.sutra && typeof v.pramana === 'string' && v.pramana && typeof v.source === 'string' && v.source;
-const DEVA_DIGIT = /[०-९]/;
+const DEVA_DIGIT = /[\u0966-\u096F]/;
 
 test('[K2 K4 K5 K7 K8 K9] at the canon page instant the day fraction cuts to the canon\'s digits, and K7 equals facesOfDays savana', () => {
   const { days, r } = pageDay();
