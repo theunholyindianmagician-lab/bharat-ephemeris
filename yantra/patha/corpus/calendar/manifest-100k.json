@@ -6,16 +6,16 @@
  "tierRole": "the text tier's secondary, labelled choice (owner decision 2026-10-08); the default is the Sūrya-Siddhānta with Parameśvara's saṃskāra",
  "tierNote": "Built for the plain Sūrya-Siddhānta, the text tier's secondary, labelled choice. The text tier's default (owner decision 2026-10-08) is the Sūrya-Siddhānta with Parameśvara's saṃskāra, which corrects only the Moon and the node; since the Moon makes the new moons that bound every month, that calendar differs from this one [reasoning]. Its 100,000-year calendar has its own manifest, manifest-100k-ss-parameshvara.json; this file stays the plain text's.",
  "moduleSha256": {
-  "kala-dvara.js": "a71ed001c0418c326f49581d7569cefad0684b5e421cc8517e2f46d8d0909854",
-  "sphuta.js": "94cfe385915c1a0bf9b7a58f715199dff514b44fa646885ab7037ea78a5caea2",
-  "dhruva.js": "d647b9459a2a6f58e52d2151a8d75026793daad95b0a5677c0853813142fe5f1",
-  "ss-udaya.js": "eeadb01b0b5da8597e992e0304b89b5cf72b247749bdccf1c4fa9cd0fcbb20fc",
-  "panchanga.js": "898156d0a890e4c6d097786c219231bd78586e61b9e192849137bae99e7ff838",
+  "kala-dvara.js": "231f921fd5874c893ea62f343297ded9cda0a204b0ba8819a4c95ac893effd00",
+  "sphuta.js": "a591fd6d77809c5e1c20d73018d5b2febc6a3665efcb4be5cdf0d6cad676e3f6",
+  "dhruva.js": "0c8ed441fb60136a13c50d78419078f6a3152f85d48c0af63829371cd2081a8d",
+  "ss-udaya.js": "9315f663f31c0e8c61b11ace0fb3454f776684b52362dd53fae1f4c9e4979b03",
+  "panchanga.js": "452bfaff62b2d70280bd19f044c5d68ff9404208ea2f92af0023698f0e86f26c",
   "ss-graha.js": "9b60428844cab87d4077d572f5c04d300d363e80891385f376b2c2e799c53bfd",
   "ss-ahargana.js": "c9905976e4653f2ea3b65d4474d47edf918b3e8068cb15a7d235dd2c96224cbf",
-  "scripts/calendar-100k.cjs": "012fd873e2ab49f02527f5e73bfb2cab605891e73579e997b130385cc018bde6"
+  "scripts/calendar-100k.cjs": "a7fe68c7fd2da64d8223cb8ae4b662589bf1478cfcd2fc167775e526b4e786cc"
  },
- "node": "v22.23.0",
+ "node": "v22.23.4",
  "sine": "table",
  "reading": "A (SS 1.55: remainder 0 = Vijaya)",
  "dateBasis": "civil dates of the Kali day holding the instant: midnight reckoning at the Laṅkā–Ujjayinī meridian; proleptic calendars, astronomical years",
@@ -867,7 +867,7 @@
   "-899": "aed675d59f278616dbe29d72ba260b366492801d913d4eb94d4537ea1bddf402"
  },
  "hashOf": "sha256 of the uncompressed UTF-8 text: a shard is its year lines joined by \\n with a final \\n; a sample is one year line without the \\n",
- "runtimeSeconds": 141.3,
- "workers": 6,
- "msPerYearPerWorker": 8.48
+ "runtimeSeconds": 257.2,
+ "workers": 8,
+ "msPerYearPerWorker": 20.58
 }
