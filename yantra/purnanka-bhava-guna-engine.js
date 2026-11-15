@@ -254,7 +254,7 @@ const GRAHA_GUNAS = Object.freeze({
 /**
  * Rising times of the twelve signs at a place (asus), SS 3.42–3.45 by the text's arithmetic (shastra-patha/ss-udaya.js):
  * the Laṅkā risings 1670, 1795, 1935 as stated in 3.44, the cara-khaṇḍas from the palabhā through the sine table and 1397.
- * @param {number} palabhaAngula - equinoctial noon shadow of the 12-aṅgula gnomon (Ujjayinī 5;8 aṅgula)
+ * @param {number} palabhaAngula - equinoctial noon shadow of the 12-aṅgula gnomon (default: the site's, 5;8,07 aṅgula by the text's 24 jyās, paramparik-ganita)
  */
 function computeSiddhanticRisingTimes(palabhaAngula = UJJAIN_PALABHA_ANGULA) {
   const rs = SSUdaya.risings(palabhaAngula, { stated: true });
@@ -278,7 +278,7 @@ function computeSiddhanticRisingTimes(palabhaAngula = UJJAIN_PALABHA_ANGULA) {
  *   the ayanāṃśa is taken off both at the end (nirayaṇa).
  * @param {number} sunNirayanaDeg  true nirayaṇa Sun
  * @param {number} ishtakalaGhati   ghaṭīs since sunrise
- * @param {number} [palabhaAngula]  site shadow (default Ujjayinī 5;8)
+ * @param {number} [palabhaAngula]  site shadow (default the site's, 5;8,07 by the text's 24 jyās)
  * @param {number} [ayanamshaDeg=0] SS 3.9–3.12 ayanāṃśa for the instant (0 = treat the input as sāyana)
  */
 function computeSiddhanticLagnaAndMC(sunNirayanaDeg, ishtakalaGhati, palabhaAngula = UJJAIN_PALABHA_ANGULA, ayanamshaDeg = 0) {
@@ -551,7 +551,7 @@ function evaluateFourPillarsCosmicSystem(params = {}) {
   // 152,658,675,089/1,640,250,000,000 of the civil day (02:14:01.6), as the nearest spanda of the turn (22 ns earlier)
   const spandaTick = params.spandaTick !== undefined ? BigInt(params.spandaTick) : 61230648697n;
   const ishtakalaGhati = params.ishtakalaGhati !== undefined ? params.ishtakalaGhati : 27.2692; // ~10h 55m
-  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // the site's palabhā (12·tan φ of meridian.js)
+  const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula : UJJAIN_PALABHA_ANGULA; // the site's palabhā (meridian.js φ by the text's 24 jyās, D-TIER)
 
   // 1. 9 Grahas (Sūrya-Siddhānta 4-Step Spashta)
   const dayFracQ = daysOfTurnSpandas(spandaTick);

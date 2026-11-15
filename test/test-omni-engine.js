@@ -333,9 +333,10 @@ runTest('Text-tier istakāla from the text\'s sunrise (SS 2.60–2.63), not a co
   // the default site is the Mahākāleśvara jyotirliṅga (meridian.js): the owner's rulings pinned on the one place (D13 2026-11-01, latitude 2026-11-13)
   const M = require('../yantra/meridian.js'); assert.strictEqual(M.UJJAYINI_LAT_DEG, 23.1830); assert.strictEqual(M.MERIDIAN_DEG, 75.7682);
   assert.strictEqual(evaluateOmniCosmicSystem({ ahargana: 1872891 }).meta.site.lat, M.UJJAYINI_LAT_DEG, 'default site latitude = Mahākāleśvara');
-  // the palabhā follows the place's latitude when only the latitude is given (Dehradun 30.3165° N: 12·tan φ = 7.02 aṅgula)
+  // the palabhā follows the place's latitude when only the latitude is given (Dehradun 30.3165° N: 12 × akṣajyā ÷ lambajyā by the text's 24 jyās = 7.02 aṅgula, D-TIER)
   const dun = at(0.6, { latitudeDeg: 30.3165, longitudeDeg: 78.0322 });
-  assert(Math.abs(dun.palabhaAngula - 12 * Math.tan(30.3165 * Math.PI / 180)) < 1e-9 && Math.abs(noon.palabhaAngula - 12 * Math.tan(M.UJJAYINI_LAT_DEG * Math.PI / 180)) < 1e-9, 'palabhā from the latitude; by default the site\'s (12·tan φ of meridian.js, R7)');
+  const U = require('../yantra/patha/ss-udaya.js'), siteGiven = at(0.6, { latitudeDeg: M.UJJAYINI_LAT_DEG, longitudeDeg: M.MERIDIAN_DEG }), vy = (noon.palabhaAngula - 5) * 60;
+  assert(dun.palabhaAngula === U.palabhaOf(30.3165) && noon.palabhaAngula === U.palabhaOf(M.UJJAYINI_LAT_DEG) && siteGiven.palabhaAngula === noon.palabhaAngula && Math.floor(vy) === 8 && Math.floor((vy - 8) * 60) === 7, 'palabhā from the latitude by the text\'s 24 jyās; by default the site\'s, 5;8,07 (D-TIER); the site\'s latitude given = no place given');
   // the bīja tier at the same instant (the day's sunrise by udaya-bīja) differs from the text tier by less than a ghaṭī
   const b = evaluateOmniCosmicSystem({ ahargana: 1872891, subDaySpanda: turnSpandasOfDays(Q(3n, 5n)).round() }).meta;
   assert(Math.abs(b.ishtakalaGhati - noon.ishtakalaGhati) < 1, `bīja and text istakāla within one ghaṭī (got ${b.ishtakalaGhati} vs ${noon.ishtakalaGhati})`);

@@ -133,7 +133,7 @@ const VARA_DATA = [
 /**
  * स्थान की पलभा (विषुवद् मध्याह्न शङ्कुच्छाया) से अक्षज्या, लम्बज्या, चरखण्ड
  * और दिनमान-रात्रिमान का साधन (SS 2.60–63).
- * @param {number} palabhaAngula - शङ्कु की पलभा (default: the site's, paramparik-ganita UJJAIN_PALABHA_ANGULA = 12·tan φ of meridian.js)
+ * @param {number} palabhaAngula - शङ्कु की पलभा (default: the site's, paramparik-ganita UJJAIN_PALABHA_ANGULA = meridian.js φ by the text's 24 jyās, 5;8,07)
  * @param {number} sayanaSunDeg - सायन सूर्य के अंश [0, 360)
  */
 function tripraśnaSādhana(palabhaAngula = UJJAIN_PALABHA_ANGULA, sayanaSunDeg = 0) {
@@ -295,7 +295,7 @@ function computeParipurnaVedicEngine({
   tithisElapsedInMonth = 5, // ५ तिथि पूर्ण = षष्ठी में वर्तमान
   ishtakalaGhati = 27,
   ishtakalaPala = 17,
-  palabhaAngula = UJJAIN_PALABHA_ANGULA, // the site's equinoctial shadow (12·tan φ, meridian.js; the 5;8 reading is PALABHA_5_8_ANGULA)
+  palabhaAngula = UJJAIN_PALABHA_ANGULA, // the site's equinoctial shadow (meridian.js φ by the text's 24 jyās, D-TIER; the 5;8 reading is PALABHA_5_8_ANGULA)
   deshantaraYojana = 0,   // उज्जयिनी = ० योजन (प्रधान मध्यरेखा)
   tier = 'bija',          // the engine's default: the bīja tier; 'patha' the text tier (patha: 'shuddha' — the text's own numbers)
   patha,

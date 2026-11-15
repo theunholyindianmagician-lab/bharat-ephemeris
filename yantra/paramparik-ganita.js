@@ -18,10 +18,11 @@ const { Rational, Q } = require('./spanda-lattice');
 const SHANKU_ANGULA = 12n; // द्वादशाङ्गुल शङ्कु (12-digit standard vertical staff)
 
 // उज्जयिनी की विषुवच्छाया (the equinoctial midday shadow of the 12-aṅgula gnomon at the site): the default of every door that takes a
-// palabhā is the SITE's, 12·tan φ with φ = meridian.js UJJAYINI_LAT_DEG — the Mahākāleśvara jyotirliṅga (owner 2026-11-13, D13) — by the
-// same rule the orchestrator uses for a given latitude (R7). A site input of the text's own kind (a shadow in aṅgulas), shared by every
-// module; ujjainAkshaGanita() below gives it in aṅgula and vyaṅgula.
-const UJJAIN_PALABHA_ANGULA = 12 * Math.tan(require('./meridian.js').UJJAYINI_LAT_DEG * Math.PI / 180);
+// palabhā is the SITE's, φ = meridian.js UJJAYINI_LAT_DEG — the Mahākāleśvara jyotirliṅga (owner 2026-11-13, D13) — by the text's 24 jyās:
+// 12 × akṣajyā ÷ lambajyā = 12·jyā φ ÷ jyā(90° − φ) (SS 3.13-3.14 reversed; shastra-patha/ss-udaya palabhaOf) = 5;8,07 aṅgula (owner, D-TIER:
+// his latitude by the text's table; the sphere's 12·tan φ is not the default). The orchestrator takes a given latitude's by the same rule.
+// A site input of the text's own kind (a shadow in aṅgulas), shared by every module; ujjainAkshaGanita() below gives it in aṅgula and vyaṅgula.
+const UJJAIN_PALABHA_ANGULA = require('./patha/ss-udaya.js').palabhaOf(require('./meridian.js').UJJAYINI_LAT_DEG);
 // इतर (D-TIER, a commentarial reading, kept and named, not the default): उज्जयिनी विषुवच्छाया 5 अङ्गुल 8 व्यङ्गुल = 5 + 8/60 aṅgula (the
 // paramparā's stated value; Pañcasiddhāntikā 3.13 gives 5). It is a stated round figure, not this site's shadow.
 const PALABHA_5_8_ANGULA = 5 + 8 / 60;

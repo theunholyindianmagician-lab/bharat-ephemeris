@@ -57,8 +57,10 @@ const GUARDED = Object.freeze([
   // the Pūrṇāṅka page instant and its day remainder on each meridian (sangraha R11)
   ['161817621817463', '161[,_]?817[,_]?621[,_]?817[,_]?463'], ['161817621812591', '161[,_]?817[,_]?621[,_]?812[,_]?591'],
   ['12217463', B + '12[,_]?217[,_]?463' + E], ['12212591', B + '12[,_]?212[,_]?591' + E],
-  // the place's palabhā and akṣa-karṇa as typed numbers (the site's palabhā is 12·tan φ of meridian.js: paramparik-ganita.js)
+  // the place's palabhā and akṣa-karṇa as typed numbers (the site's palabhā is meridian.js φ by the text's 24 jyās: paramparik-ganita.js,
+  // ss-udaya palabhaOf, D-TIER; neither it nor the sphere's 12·tan φ of the site is typed in code)
   ['5.1407', B + '5\\.1407' + E, 'code'], ['5.1374', B + '5\\.1374' + E, 'code'], ['5.13375', B + '5\\.13375' + E, 'code'], ['13.053', B + '13\\.053' + E, 'code'],
+  ['5.13536…', B + '5\\.13536\\d*', 'code'], ['5.13899…', B + '5\\.13899\\d*', 'code'],
   // the record offset (RECORD_MERIDIAN_DEG − MERIDIAN_DEG): 4.872 s = 203/3,600,000 d
   ['4.872', B + '4\\.872' + E, 'code'], ['203/3600000', '203\\s*\\/\\s*3[,_]?600[,_]?000' + E],
 ].map(([name, re, scope]) => [name, new RegExp(re), scope || 'all']));

@@ -33,7 +33,7 @@ function runTest(name, fn) {
 
 // ── Test 1: Sūrya-Siddhānta Svadīya Udayapramāṇa & 21,600 Asu Invariant ──────
 runTest('SS Svadīya Udayapramāṇa Rising Time Sum = Exactly 21,600 Asus (60 Ghaṭīs)', () => {
-  const rising = engine.computeSiddhanticRisingTimes(engine.UJJAIN_PALABHA_ANGULA); // the site's palabhā (12·tan φ of meridian.js, R7)
+  const rising = engine.computeSiddhanticRisingTimes(engine.UJJAIN_PALABHA_ANGULA); // the site's palabhā (meridian.js φ by the text's 24 jyās, D-TIER)
   assert.strictEqual(rising.lankodaya.length, 12);
   assert.strictEqual(rising.svadeshUdayaAsus.length, 12);
 

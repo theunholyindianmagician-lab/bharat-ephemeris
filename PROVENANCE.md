@@ -108,3 +108,10 @@
   shadow, `UJJAIN_PALABHA_ANGULA = 12·tan φ` with φ = `yantra/meridian.js` `UJJAYINI_LAT_DEG` (the Mahākāleśvara jyotirliṅga, owner
   2026-11-13), the rule the orchestrator uses for a given latitude. The commentarial 5 aṅgula 8 vyaṅgula is kept, named
   `PALABHA_5_8_ANGULA` (इतर, D-TIER), and is not the default. The record above stays as it was written.
+
+## 8. सुधार · correction appended 2026-11-15 (D-TIER: the site's palabhā by the text's 24 jyās)
+
+- §7, `paramparik-ganita.js`: the default palabhā is still the site's, but no longer 12·tan φ. It is the owner's latitude read through
+  the text's 24 jyās, 12 × akṣajyā ÷ lambajyā (SS 3.13-3.14 reversed; `shastra-patha/ss-udaya` `palabhaOf`): 5;8,07 aṅgula at
+  23.1830 N (D-TIER). The sphere's 12·tan φ (5;8,20) is used by no default. `omni-cosmic-orchestrator.js` takes the palabhā of a
+  given latitude by the same `palabhaOf`, so the site's latitude given and no place given yield one palabhā. The record above stays.

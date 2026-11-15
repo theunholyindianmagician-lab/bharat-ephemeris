@@ -173,9 +173,10 @@ function evaluateOmniCosmicSystem(params = {}) {
   //    bīja) and the bīja Sun: the day's sunrise is solved, the istakāla follows from it (a passed istakalaGhati is not used);
   //  patha tier: the text alone (SS 3.10, 3.42–3.50) from the istakāla and palabhā the caller gives.
   // the palabhā of the place: given, or from its latitude (12 × akṣajyā ÷ lambajyā, the shadow of the 12-aṅgula śaṅku at the equinox, SS 3.13),
-  // and Ujjayinī's only when no place is given
+  // and Ujjayinī's only when no place is given. Both by the text's 24 jyās (ss-udaya palabhaOf, D-TIER), the table the patha tier and its
+  // half-day read it with, so the site's latitude given and no place given yield one palabhā
   const palabhaAngula = params.palabhaAngula !== undefined ? params.palabhaAngula
-    : params.latitudeDeg !== undefined ? 12 * Math.tan(params.latitudeDeg * Math.PI / 180) : UJJAIN_PALABHA_ANGULA;
+    : params.latitudeDeg !== undefined ? require('./patha/ss-udaya.js').palabhaOf(params.latitudeDeg) : UJJAIN_PALABHA_ANGULA;
   const site = { lat: params.latitudeDeg !== undefined ? params.latitudeDeg : (params.palabhaAngula !== undefined ? Math.atan(params.palabhaAngula / 12) * 180 / Math.PI : require('./meridian.js').UJJAYINI_LAT_DEG),
     lon: params.longitudeDeg !== undefined ? params.longitudeDeg : require('./meridian.js').MERIDIAN_DEG };
   let istakalaGhati, lagnaAndMC, ayanamshaUsed, sunriseSunDeg = null, istakalaSource;
