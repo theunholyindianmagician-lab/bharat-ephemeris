@@ -14,7 +14,8 @@
  * 2. Eclipses (सूर्यग्रहण एवं चन्द्रग्रहण, SS Chapters 4, 5, 6):
  *    - Angular Diameters (Bimbamāna): Sun, Moon, and Earth's shadow (तमोबिम्ब)
  *    - Lunar Eclipse (Candra Grahaṇa): Syzygy, shadow contact, magnitude (Grāsa), totality (Pūrṇa/Khaṇḍa)
- *    - Solar Eclipse (Sūrya Grahaṇa): Syzygy, Parallax in Longitude (Lambana / लम्बन) and Latitude (Nati / नति)
+ *    - Solar Eclipse (Sūrya Grahaṇa): Syzygy, Parallax in Longitude (Lambana / लम्बन) and Latitude (Nati / नति); seen at a place
+ *      only while the Sun is above its horizon (the half-day of SS 2.60–2.63 from the Sun's declination, shastra-patha/ss-udaya)
  *
  * 3. Mahāpāta / Pāta Sādhana (वैधृत एवं व्यतीपात, SS Chapter 11):
  *    - Krānti-Sāmya (Equal Declination of Sun and Moon)
@@ -41,6 +42,7 @@ const {
   computeSpashtaGrahaSS,
   PARAMA_VIKSHEPA_ARCMIN,
 } = require('./purnanka-graha-engine');
+const SSU = require('./patha/ss-udaya.js');   // the place's horizon for the solar eclipse: the half-day (SS 2.60–2.63) and the palabhā
 
 // ── 1. AYANĀṂŚA ENGINE (SS 3.9–12) ──────────────────────────────────────────
 
@@ -228,17 +230,26 @@ function evaluateLunarEclipse(
  * @param {number} localHourAngleDeg - the Sun's hour angle from the place's meridian (0 = local noon)
  * @param {number} observerLatDeg - the place's latitude; required: no place is put in for the caller (the old default 23.176
  *   was the withdrawn city point, and every place was answered for it)
+ * @param {number} ayanamshaDeg - the instant's ayanāṃśa; required: the Sun's declination is taken from its place corrected by
+ *   it (SS 3.10), so that the place's horizon can be judged: no eclipse is seen at a place while the Sun is below its horizon
  */
 function evaluateSolarEclipse(
   sunNirayanaDeg,
   moonNirayanaDeg,
   moonVikshepaArcmin,
   localHourAngleDeg,
-  observerLatDeg
+  observerLatDeg,
+  ayanamshaDeg
 ) {
   if (!Number.isFinite(localHourAngleDeg) || !Number.isFinite(observerLatDeg)) {
     throw new TypeError('evaluateSolarEclipse: the hour angle and the latitude of the place must be given');
   }
+  if (!Number.isFinite(ayanamshaDeg)) throw new TypeError('evaluateSolarEclipse: the ayanāṃśa of the instant must be given (the Sun\'s declination, SS 3.10)');
+  // the place's horizon (SS 2.60–2.63): the Sun is up while its hour angle is within the half-day, a quarter turn ± the cara of its
+  // declination (SS 2.28, the text's table, from the Sun corrected by the ayanāṃśa) at the place's palabhā (its latitude by the 24
+  // jyās): shastra-patha/ss-udaya halfDay and palabhaOf; the hour angle in asus, 21,600 to a turn
+  const halfDayAsus = SSU.halfDay(nirayanaToSayana(sunNirayanaDeg, ayanamshaDeg), SSU.palabhaOf(observerLatDeg));
+  const sunAboveHorizon = Math.abs(((((localHourAngleDeg % 360) + 540) % 360) - 180) * 60) <= halfDayAsus;
   let elongation = Math.abs(moonNirayanaDeg - sunNirayanaDeg);
   if (elongation > 180) elongation = 360 - elongation;
 
@@ -262,7 +273,7 @@ function evaluateSolarEclipse(
 
   // Apparent latitude:
   const apparentVikshepa = Math.abs(moonVikshepaArcmin - natiArcmin);
-  const isEclipse = isSyzygy && apparentVikshepa < halfSum;
+  const isEclipse = isSyzygy && sunAboveHorizon && apparentVikshepa < halfSum;
 
   let grasa = 0;
   let eclipseType = 'None';
@@ -280,6 +291,7 @@ function evaluateSolarEclipse(
 
   return {
     isSyzygy,
+    sunAboveHorizon,
     isEclipse,
     eclipseType,
     magnitude: grasa,

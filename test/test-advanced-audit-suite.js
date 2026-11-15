@@ -92,7 +92,7 @@ runTest('Sūrya-Siddhānta Angular Diameters & Lunar/Solar Eclipse Sādhana', ()
   assert.strictEqual(noEc.magnitude, 0);
 
   // Solar Eclipse: Sun at 0°, Moon at 0° (New Moon), Moon latitude 3'
-  const solarEc = evaluateSolarEclipse(0, 0, 3, 0, require('../yantra/meridian.js').UJJAYINI_LAT_DEG);   // the site's latitude
+  const solarEc = evaluateSolarEclipse(0, 0, 3, 0, require('../yantra/meridian.js').UJJAYINI_LAT_DEG, 0);   // the site's latitude, local noon (the Sun up), ayanāṃśa 0
   assert.strictEqual(solarEc.isSyzygy, true);
   assert.strictEqual(solarEc.isEclipse, true);
   assert(solarEc.magnitude > 0);

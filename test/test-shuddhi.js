@@ -83,7 +83,7 @@ run('5. pāta uses ε = 24° (SS 2.28) by default', () => {
 });
 
 run('6. greatest nati = (790′35″ − 59′08″) ÷ 15 from the bhagaṇas (SS 5.7–5.9)', () => {
-  const r = A.evaluateSolarEclipse(0, 0, 0, 90, 0);   // zenith distance 90° → sin z = 1
+  const r = A.evaluateSolarEclipse(0, 0, 0, 90, 0, 0);   // zenith distance 90° → sin z = 1 (the ayanāṃśa, required for the horizon, does not enter the nati)
   assert(Math.abs(r.natiArcmin - (790.5813 - 59.1364) / 15) < 0.05, `nati ${r.natiArcmin}`);
 });
 
