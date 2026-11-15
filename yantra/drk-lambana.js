@@ -11,7 +11,7 @@
  * surface; the text's lambana (SS 5) moves the Moon up to a degree toward the horizon. Owner, 2026-10-31: the one engine takes
  * this from the standalone's step 3 ("भू-पृष्ठीय चन्द्र-लम्बन"), on the engine's own frame and distance.
  *
- *   topocentric(t, lat, lonEast, body = 'moon') → { lon, lat (nirayaṇa, the frame in force), lambanaArcmin (λ_topo − λ_geo),
+ *   topocentric(t, lat, lonEast, body = 'moon') → { lon, lat (nirayaṇa, served: the same in every frame, D23a(2)), lambanaArcmin (λ_topo − λ_geo),
  *     natiArcmin (β_topo − β_geo), horizontalParallaxArcmin, distanceEarthRadii, altitudeDeg, hourAngleDeg, karnaRatio }
  *
  * The Moon's distance (opts.distanceLaw): 'area' (default) — r = mean ÷ √(gati ÷ madhya-gati), the swept-area law on the
@@ -74,7 +74,7 @@ function topocentric(t, lat, lonEast, body = 'moon', opts = {}) {
     altitudeDeg: altitude, hourAngleDeg: H, frame: 'the frame in force (udaya-bija ayanāṃśa on the way back)',
     note: 'SS 5 lambana/nati on the exact sphere; the observer on a spherical Earth at geographic latitude; the Moon\'s distance = the re-measured mean × the text\'s manda-karṇa' };
 }
-/** the same in another ayanāṃśa frame: pass the frame's ayanāṃśa (deg) — the shift itself is frame-free */
-const inFrame = (res, ayanamshaDeg, engineAyanDeg) => ({ ...res, lon: mod360(res.lon + engineAyanDeg - ayanamshaDeg), geocentric: { ...res.geocentric, lon: mod360(res.geocentric.lon + engineAyanDeg - ayanamshaDeg) } });
+// inFrame (D20: the same place moved into another ayanāṃśa frame by A_engine − A_frame) is withdrawn: a frame chooses the ayanāṃśa,
+// never a graha's place (owner D23a(2), D23b, 2026-11-14). The place is the served one in every frame; the shift is frame-free.
 
-module.exports = Object.freeze({ topocentric, moonKarnaRatio, inFrame, MOON_MEAN_DISTANCE, TEXT_MEAN_DISTANCE, MOON_MEAN_MOTION, TEXT_HP_FACTOR, EARTH_DIAMETER_YOJANA, MOON_ORBIT_YOJANA });
+module.exports = Object.freeze({ topocentric, moonKarnaRatio, MOON_MEAN_DISTANCE, TEXT_MEAN_DISTANCE, MOON_MEAN_MOTION, TEXT_HP_FACTOR, EARTH_DIAMETER_YOJANA, MOON_ORBIT_YOJANA });

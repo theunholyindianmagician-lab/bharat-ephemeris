@@ -41,13 +41,14 @@ its meaning. A day count belongs to the engine that consumes it: this engine's c
 
 ## Doors
 
-The served doors, one row each.
+The served doors, one row each. A frame chooses the ayanāṃśa only: what is counted from the equinox follows it (krānti, cara,
+sunrise, shadow, lagna), and no graha place moves with it (owner D23, D23a(2), D23b). A tier chooses whose places are served.
 
-| Door | Input | Output | Frame |
+| Door | Input | Output | Frame or tier |
 |---|---|---|---|
-| `yantra/web.js` | JD (UT) + site (latitude, east longitude) | grahas, panchanga, lagna, ayanāṃśa | udaya-bīja; SS 8 Citrā mean-place zero |
-| `yantra/web-patha.js` | the same calls as web.js | web.js's answers with a lazy `.patha` sibling (the text as written) + `patha.*` | served beside पाठ (SS 3.9–12 ayanāṃśa, 24 jyās) — a separate entry so web.js stays 3.5 MB |
-| `spanda/zi-compat.js` | ms, or turn-spandas T | ZI and AM surfaces (~45 names) | `patha` (default) or `udaya-bija` |
-| `yantra/omni-cosmic-orchestrator.js` | ahargaṇa + iṣṭakāla (ghaṭī) + palabhā | full report: nine grahas, lagna, bhāvas, vargas, daśās, eclipses | `bija` (default) or `patha` |
+| `yantra/web.js` | JD (UT) + site (latitude, east longitude) | grahas, panchanga, lagna, ayanāṃśa | frame udaya-bīja; SS 8 Citrā mean-place zero |
+| `yantra/web-patha.js` | the same calls as web.js | web.js's answers with a lazy `.patha` sibling (the text as written) + `patha.*` | served beside the पाठ tier (SS 3.9–12 ayanāṃśa, 24 jyās) — a separate entry so web.js stays 3.5 MB |
+| `spanda/zi-compat.js` | ms, or turn-spandas T | ZI and AM surfaces (~45 names) | frame `udaya-bija` (default, D23b(2)) or `patha` (SS 3.9–12 as written): A for krānti, cara, sunrise, noon, sunset and the lagna; graha places the served ones in both (D23a(2)) |
+| `yantra/omni-cosmic-orchestrator.js` | ahargaṇa + iṣṭakāla (ghaṭī) + palabhā | full report: nine grahas, lagna, bhāvas, vargas, daśās, eclipses | tier `bija` (default) or `patha` (the text's places; A udaya-bīja, or the SS libration with `patha: 'shuddha'`) |
 | `yantra/patha/ss-tier.js` | JD (UT) | the text tier; paramparā tiers `parameshvara` (default), `kerala`, plain (`null`) | SS 3.9–3.10 ayanāṃśa; measured default on Citrā |
 | `yantra/index.js` | one function call per module | the engine's API: every module spread | per module |

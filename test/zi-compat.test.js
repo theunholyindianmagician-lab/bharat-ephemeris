@@ -1,12 +1,14 @@
 'use strict';
 /**
  * test/zi-compat.test.js — Spanda Observatory's door (spanda/zi-compat.js): the surface its 19 page assets call, the lattice
- * identities, the clock round-trip, and the served places against the engine's own web door at two instants.
+ * identities, the clock round-trip, the served places against the engine's own web door at two instants, and the frame rulings
+ * (owner D23a(2), D23b, 2026-11-14): the frame chooses the ayanāṃśa only — a graha's place is the served one in every frame.
  * pramāṇa: गणित (identities) · पाठ (SS 1.11-1.12: a prāṇa is one kalā of the turn) · दृक् (the two instants are the same
- * numbers the web door serves; nothing here is a prediction, D11).
+ * numbers the web door serves; nothing here is a prediction, D11) · स्वामी-परम्परा (the frame rulings D23a, D23b).
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { isDeepStrictEqual } = require('node:util');
 const { ZI, AM, ENGINE } = require('../spanda/zi-compat.js');
 const W = require('../yantra/web.js');
 
@@ -20,6 +22,10 @@ const UJJAIN = { ms: Date.UTC(2026, 9, 30, 6, 30), lat: require('../yantra/merid
 const jdOf = (ms) => ms / 86400000 + 2440587.5;
 const deg = (sp) => ZI.toDeg(sp);
 const BODY = { surya: 'sun', chandra: 'moon', mangala: 'mars', budha: 'mercury', guru: 'jupiter', shukra: 'venus', shani: 'saturn', rahu: 'rahu', ketu: 'ketu' };
+const wrap = (x) => ((x % 360) + 540) % 360 - 180, m360 = (x) => ((x % 360) + 360) % 360;
+/** run fn in frame f, then put the frame back as it was (the module is shared by every test of this file) */
+const withFrame = (f, fn) => { const was = ZI.frame; ZI.frame = f; try { return fn(); } finally { ZI.frame = was; } };
+const FRAME_IDS = ['udaya-bija', 'patha'];
 
 test('surface: every ZI.* and AM.* name the page assets call is there', () => {
   for (const n of ZI_NAMES) assert.ok(n in ZI, `ZI.${n}`);
@@ -46,32 +52,81 @@ test('clock (D1c): ms → T → ms within 0.1 ms; the civil Kali day and the Kal
   assert.ok(Math.abs(ZI.daysOfT(ZI.tOfDays(123456.789)) - 123456.789) < 1e-9);
 });
 
-test('places: ZI.grahaAt and AM.at are the engine\'s sky in the text\'s frame (web door + (A_engine − A_SS)) to 1e-7°; the nodes on the crossing tracks; rates and the text steps are present', () => {
-  for (const { ms } of [ROHTAK, UJJAIN]) {
-    const T = ZI.fromMs(ms), g = ZI.grahaGati(T), e = W.grahas(jdOf(ms)), a = AM.at(ms), shift = W.ayanamsha(jdOf(ms)) - W.ayanamshaText(jdOf(ms));
-    for (const [z, k] of Object.entries(BODY)) {
-      assert.ok(Math.abs(((deg(g[z].sp) - e[k].lon - shift) % 360 + 540) % 360 - 180) < 1e-7, `${z} ${deg(g[z].sp)} vs ${e[k].lon} + ${shift}`);
-      assert.equal(g[z].sp, a.sp[z], `AM.at ${z}`);
-      assert.ok(Math.abs(deg(g[z].gati) - e[k].speed) < 1e-7, `${z} gati`);
-      assert.equal(g[z].vakri, e[k].retrograde);
+test('frames (owner D23b(2), D23a(1)): udaya-bīja, the served A, is the default; pāṭha (SS 3.9-3.12 as written) is selectable; no third frame on the surface', () => {
+  assert.equal(ZI.frame, 'udaya-bija', 'the default frame is the served one (D23b(2))'); assert.deepEqual(Object.keys(ZI.FRAMES), ['patha', 'udaya-bija']);
+  const T = ZI.fromMs(UJJAIN.ms), jd = jdOf(UJJAIN.ms);
+  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamsha(jd)) < 1e-7, 'the default A is the web door\'s served A'); assert.equal(ZI.ganana(UJJAIN).frame.id, 'udaya-bija');
+  withFrame('patha', () => {
+    assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamshaText(jd)) < 1e-7, 'patha: the libration, the web door\'s pāṭha sibling');
+    assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
+  });
+  assert.equal(ZI.ayanamsaServed, undefined); assert.equal(ZI.ayanamsaText, undefined);
+  assert.throws(() => { ZI.frame = 'lahiri'; }, RangeError); assert.equal(ZI.frame, 'udaya-bija', 'a refused frame leaves the frame as it was');
+});
+
+test('places (owner D23a(2)): ZI.grahaAt and AM.at are the served places (the web door) in every frame to 1e-7°; the nodes on the crossing tracks; rates and the text steps are present', () => {
+  for (const f of FRAME_IDS) withFrame(f, () => {
+    for (const { ms } of [ROHTAK, UJJAIN]) {
+      const T = ZI.fromMs(ms), g = ZI.grahaGati(T), e = W.grahas(jdOf(ms)), a = AM.at(ms);
+      for (const [z, k] of Object.entries(BODY)) {
+        assert.ok(Math.abs(wrap(deg(g[z].sp) - e[k].lon)) < 1e-7, `${f}: ${z} ${deg(g[z].sp)} vs the web door's ${e[k].lon}`);
+        assert.equal(g[z].sp, a.sp[z], `AM.at ${z}`);
+        assert.ok(Math.abs(deg(g[z].gati) - e[k].speed) < 1e-7, `${z} gati`);
+        assert.equal(g[z].vakri, e[k].retrograde);
+      }
+      const sep = deg(ZI.sdiff(g.ketu.sp, g.rahu.sp)); assert.ok(Math.abs(Math.abs(sep) - 180) < 1 && Math.abs(Math.abs(Math.abs(sep) - 180) - Math.abs(e.rahuKetuSeparationMinus180Deg)) < 1e-6, `Ketu − Rāhu on the crossing tracks: ${sep}° (the door says 180 ${e.rahuKetuSeparationMinus180Deg >= 0 ? "+" : "−"} ${Math.abs(e.rahuKetuSeparationMinus180Deg)})`);
+      for (const z of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { assert.equal(typeof g[z].ucca, 'bigint'); assert.equal(typeof g[z].sighrocca, 'bigint'); assert.equal(typeof g[z].mp, 'bigint'); assert.equal(typeof g[z].sph, 'bigint'); assert.equal(ZI.mod(g[z].textSp + g[z].bija), g[z].sp, `${z}: text + bīja = served`); }
+      assert.equal(typeof g.surya.ucca, 'bigint'); assert.equal(g.surya.mp, ZI.sdiff(g.surya.sp, g.surya.madhya));
+      const sp = AM.sunPair(ms); assert.equal(BigInt(sp[0]), g.surya.sp); assert.equal(BigInt(sp[1]), g.surya.madhya);
     }
-    const sep = deg(ZI.sdiff(g.ketu.sp, g.rahu.sp)); assert.ok(Math.abs(Math.abs(sep) - 180) < 1 && Math.abs(Math.abs(Math.abs(sep) - 180) - Math.abs(e.rahuKetuSeparationMinus180Deg)) < 1e-6, `Ketu − Rāhu on the crossing tracks: ${sep}° (the door says 180 ${e.rahuKetuSeparationMinus180Deg >= 0 ? "+" : "−"} ${Math.abs(e.rahuKetuSeparationMinus180Deg)})`);
-    for (const z of ['mangala', 'budha', 'guru', 'shukra', 'shani']) { assert.equal(typeof g[z].ucca, 'bigint'); assert.equal(typeof g[z].sighrocca, 'bigint'); assert.equal(typeof g[z].mp, 'bigint'); assert.equal(typeof g[z].sph, 'bigint'); assert.equal(ZI.mod(g[z].textSp + g[z].bija), g[z].sp, `${z}: text + bīja = served`); }
-    assert.equal(typeof g.surya.ucca, 'bigint'); assert.equal(g.surya.mp, ZI.sdiff(g.surya.sp, g.surya.madhya));
-    const sp = AM.sunPair(ms); assert.equal(BigInt(sp[0]), g.surya.sp); assert.equal(BigInt(sp[1]), g.surya.madhya);
+  });
+});
+
+test('frame invariance (owner D23a(2)): every graha place, mean place, ucca, bīja and AM name is the same spanda in both frames; only A moves', () => {
+  for (const { ms, lat, lon } of [ROHTAK, UJJAIN]) {
+    const T = ZI.fromMs(ms), jd = jdOf(ms);
+    const read = () => { const g = ZI.grahaAt(T), d = AM.drikShape(ms), l = ZI.lambana(T, { lat, lon });
+      return { graha: Object.fromEntries(Object.entries(g).map(([z, o]) => [z, { sp: o.sp, madhya: o.madhya, ucca: o.ucca, bija: o.bija, textSp: o.textSp }])), lite: ZI.grahaAt.lite(T), sunMean: ZI.sunMean(T),
+        at: AM.at(ms).sp, sunPair: AM.sunPair(ms), drik: Object.fromEntries(Object.entries(d).filter(([, v]) => v && v.degrees !== undefined).map(([k, v]) => [k, v.degrees])),
+        lambana: { sp: l.sp, geo: l.geo.sp, lambana: l.lambana, nati: l.nati }, A: ZI.ayanamsa(T) }; };
+    const u = withFrame('udaya-bija', read), p = withFrame('patha', read), dA = deg(ZI.sdiff(u.A, p.A));
+    delete u.A; delete p.A;
+    assert.deepEqual(p, u, 'every place is the same spanda in both frames (the frame chooses A, never a graha\'s place)');
+    assert.ok(isDeepStrictEqual(p, u) && Math.abs(dA - (W.ayanamsha(jd) - W.ayanamshaText(jd))) < 1e-7, `only A moves: the places stay and A_udaya-bija − A_patha = ${dA}°`);
   }
 });
 
-test('ayanāṃśa: ZI.ayanamsa is the Sūrya-Siddhānta\'s (SS 3.9-3.12, the owner\'s frame); no other frame is on the surface', () => {
-  const T = ZI.fromMs(UJJAIN.ms), jd = jdOf(UJJAIN.ms);
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamshaText(jd)) < 1e-7);
-  assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - 22.9131) < 1e-3, 'the libration in 2026 (ZI v9: 22.91308°)');
-  assert.equal(ZI.ayanamsaServed, undefined); assert.equal(ZI.ayanamsaText, undefined);
-  assert.equal(ZI.frame, 'patha'); assert.deepEqual(Object.keys(ZI.FRAMES), ['patha', 'udaya-bija']);
-  ZI.frame = 'udaya-bija';   // the other frame, the owner's too (2026-10-31: keep both): places shift by A_bija − A_patha, the sky does not
-  const g1 = ZI.ganana(UJJAIN); assert.ok(Math.abs(deg(ZI.ayanamsa(T)) - W.ayanamsha(jd)) < 1e-7); assert.ok(Math.abs(deg(g1.graha.surya.sp) - W.grahas(jd).sun.lon) < 1e-7); assert.equal(g1.frame.id, 'udaya-bija');
-  const L1 = W.lagna(jd, UJJAIN.lat, UJJAIN.lon); assert.ok(Math.abs(deg(g1.lagna) - L1.lagna) < 1e-7 && Math.abs(deg(g1.mc) - L1.madhyaLagna) < 1e-7, 'in the udaya-bija frame the lagna and MC are the web door\'s');
-  ZI.frame = 'patha'; assert.throws(() => { ZI.frame = 'lahiri'; }, RangeError);
+test('the lagna moves by the A gap, the grahas do not (owner D23b(1)): nirayaṇa lagna = the measured sky\'s sāyana lagna − A_frame', () => {
+  for (const P of [ROHTAK, UJJAIN]) {
+    const jd = jdOf(P.ms), L = W.lagna(jd, P.lat, P.lon), dA = W.ayanamsha(jd) - W.ayanamshaText(jd), Ap = W.ayanamshaText(jd);
+    const u = withFrame('udaya-bija', () => ZI.ganana(P)), p = withFrame('patha', () => ZI.ganana(P));
+    assert.ok(Math.abs(wrap(deg(u.lagna) - L.lagna)) < 1e-7 && Math.abs(wrap(deg(u.mc) - L.madhyaLagna)) < 1e-7, 'udaya-bija: the web door\'s lagna and MC');
+    assert.ok(Math.abs(wrap(deg(p.lagna) - (L.sayanaLagna - Ap))) < 1e-7 && Math.abs(wrap(deg(p.mc) - (L.madhyaLagna + L.ayanamsha - Ap))) < 1e-7, 'patha: the same sāyana lagna and MC less A_patha');
+    for (const z of Object.keys(BODY)) {
+      const moved = wrap(wrap(deg(p.lagna) - deg(p.graha[z].sp)) - wrap(deg(u.lagna) - deg(u.graha[z].sp)));
+      assert.ok(Math.abs(moved - dA) < 1e-7, `${z}: the lagna's distance from the graha moves by A_served − A_patha = ${dA}° (it moved ${moved}°)`);
+    }
+  }
+});
+
+test('the day in the frame (owner D23, D23b(1)): krānti, sunrise, noon, sunset, dinamāna and cara come from the Sun\'s sāyana place = served + A_frame; the served frame\'s day is the web door\'s', () => {
+  const SSU = require('../yantra/patha/ss-udaya.js'), N = Number(ZI.N);
+  for (const P of [ROHTAK, UJJAIN]) {
+    const jd = jdOf(P.ms), site = { latitude: P.lat, deshantara: P.lon - W.MERIDIAN_DEG };
+    const u = withFrame('udaya-bija', () => ZI.ganana(P)), p = withFrame('patha', () => ZI.ganana(P)), ah = Number(u.local.ahargana);   // one civil day: the frame never moves it
+    const dayOf = (sp) => ah + Number(sp) / N - site.deshantara / 360;                 // spanda of the local civil day → the engine's civil day
+    const krantiAt = (riseSp, aOf) => { const jr = W.jdOfDays(dayOf(riseSp)); return SSU.kranti(m360(W.grahas(jr).sun.lon + aOf(jr))); };   // the text's krānti of the Sun's sāyana place at the rise
+    // each frame's day is the calendar's on that frame's A: udaya-bija the web door's own (to 1 ms); patha the web door's calendar
+    // asked with A_patha (its opts.ayanamsha takes one A for the day, at local noon; ZI takes A_patha at each instant of the
+    // iteration — they agree to 5 ms, measured ≤ 1.75 ms over a year at the site)
+    const door = W.civilDay(jd, P.lat, P.lon), o = { ayanamsha: W.ayanamshaText(W.jdOfDays(ah + 0.5 - site.deshantara / 360)) };
+    const off = (g, rise, set) => [(dayOf(g.local.sunrise) - rise) * 86400, (dayOf(g.local.sunset) - set) * 86400], offU = off(u, W.daysOfJd(door.sunriseJd), W.daysOfJd(door.sunsetJd)), offP = off(p, W.calendar.sunrise(ah, site, o), W.calendar.sunset(ah, site, o));
+    assert.ok(offU.every((x) => Math.abs(x) < 1e-3) && offP.every((x) => Math.abs(x) < 5e-3), `sunrise and sunset on the frame's own A (udaya-bija ${offU.map((x) => x.toFixed(6))} s, patha ${offP.map((x) => x.toFixed(6))} s off)`);
+    const krU = krantiAt(u.local.sunrise, W.ayanamsha), krP = krantiAt(p.local.sunrise, W.ayanamshaText);
+    assert.ok(Math.abs(deg(u.local.kranti) - krU) < 1e-7 && Math.abs(deg(p.local.kranti) - krP) < 1e-7, `krānti of the served Sun + A_frame at the frame's sunrise (udaya-bija ${deg(u.local.kranti)} vs ${krU}, patha ${deg(p.local.kranti)} vs ${krP})`);
+    const sec = (a, b) => Number(a - b) / N * 86400, moved = { rise: sec(p.local.sunrise, u.local.sunrise), noon: sec(p.local.noon, u.local.noon), set: sec(p.local.sunset, u.local.sunset), dina: sec(p.local.dinamana, u.local.dinamana), cara: sec(p.local.cara, u.local.cara), rahuKala: sec(p.panchanga.kala.rahu[0], u.panchanga.kala.rahu[0]) };
+    assert.ok(Object.values(moved).every((x) => Math.abs(x) > 1) && Math.abs(deg(p.local.kranti) - deg(u.local.kranti)) > 0.1, `the frame moves the day: ${JSON.stringify(moved)} s, krānti ${deg(p.local.kranti) - deg(u.local.kranti)}°`);
+  }
 });
 
 test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the bhāvas, the vargas, D11', () => {
@@ -93,9 +148,9 @@ test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the
   assert.ok(p.masa.amaPrev < g.T && g.T < p.masa.amaNext);
   assert.ok(['उत्तरायणम्', 'दक्षिणायनम्'].includes(p.ayana) && typeof p.rtu === 'string' && p.muhurta.kr >= 1 && p.muhurta.kr <= 30);
   assert.ok(p.kala.rahu[0] < p.kala.rahu[1] && p.kala.abhijit[0] < g.local.noon && g.local.noon < p.kala.abhijit[1]);
-  // lagna: the udaya-bīja lagna, one path with the web door
-  const L = W.lagna(jdOf(ROHTAK.ms), ROHTAK.lat, ROHTAK.lon), A = W.ayanamshaText(jdOf(ROHTAK.ms)), m360 = (x) => ((x % 360) + 360) % 360;
-  assert.ok(Math.abs(deg(g.lagna) - m360(L.sayanaLagna - A)) < 1e-7 && Math.abs(deg(g.mc) - m360(L.madhyaLagna + L.ayanamsha - A)) < 1e-7 && Math.abs(deg(g.ramc) - L.ramc) < 1e-7);
+  // lagna: the udaya-bīja lagna, one path with the web door (the default frame is the served one, D23b(2))
+  const L = W.lagna(jdOf(ROHTAK.ms), ROHTAK.lat, ROHTAK.lon);
+  assert.ok(Math.abs(deg(g.lagna) - L.lagna) < 1e-7 && Math.abs(deg(g.mc) - L.madhyaLagna) < 1e-7 && Math.abs(deg(g.ramc) - L.ramc) < 1e-7);
   assert.equal(g.bhava.madhya[0], g.lagna); assert.equal(g.bhava.madhya[9], g.mc); assert.equal(g.bhava.madhya.length, 12);
   assert.equal(Object.keys(g.vargas.surya).length, 16); assert.equal(g.ashtakavarga.sav.reduce((a, b) => a + b, 0), 337, 'BPHS 66: 337 bindus');
   assert.equal(typeof g.grahana.candra.sambhava, 'boolean');
@@ -103,6 +158,15 @@ test('ganana at Rohtak, 1993-01-13 21:00 IST: the day, the limbs, the lagna, the
   const n = ZI.ganana({ ...UJJAIN, natal: ROHTAK });
   assert.equal(n.dasha.levels.length, 5); assert.ok(n.dasha.levels[0].lord && n.gochara.surya !== undefined);
   assert.equal(n.natal.lagna, g.lagna);
+});
+
+test('the default observer (owner D23b(3)): ganana and its natal chart without a place stand at the site (meridian.js); Rohtak only when given', () => {
+  const g = ZI.ganana({ ms: UJJAIN.ms });
+  assert.equal(g.desa.latSp, ZI.fromDeg(UJJAIN.lat)); assert.equal(g.desa.lonSp, ZI.fromDeg(UJJAIN.lon));
+  assert.equal(g, ZI.ganana(UJJAIN), 'the same gaṇanā as with the site given');
+  const n = ZI.ganana.natal({ ms: ROHTAK.ms });
+  assert.equal(n.lagna, ZI.ganana.natal({ ms: ROHTAK.ms, lat: UJJAIN.lat, lon: UJJAIN.lon }).lagna, 'a natal chart without a place: the site');
+  assert.notEqual(n.lagna, ZI.ganana.natal(ROHTAK).lagna, 'Rohtak only when the caller gives it');
 });
 
 test('ganana memo: the same second at the same place is one gaṇanā', () => {

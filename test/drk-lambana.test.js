@@ -24,20 +24,24 @@ test('the audit instant: HP and the lambana agree with the standalone to 0.2′ 
   assert.ok(Math.abs(DL.TEXT_MEAN_DISTANCE - 64.46) < 0.01 && Math.abs(DL.MOON_MEAN_MOTION - 13.17635) < 1e-4);
 });
 
-test('limits on the sphere: near the zenith the shift is tiny, never above HP·sec β; the Sun\'s HP ≈ 8.8″; the shift is frame-free', () => {
+test('limits on the sphere: near the zenith the shift is tiny, never above HP·sec β; the Sun\'s HP ≈ 8.8″', () => {
   let hi = null, lo = null;
   for (let d = 0; d < 30; d += 1 / 48) { const x = DL.topocentric(t + d, UJJ.lat, UJJ.lon); if (!hi || x.altitudeDeg > hi.altitudeDeg) hi = x; if (!lo || Math.abs(x.altitudeDeg) < Math.abs(lo.altitudeDeg)) lo = x; }
   assert.ok(hi.altitudeDeg > 85 && Math.abs(hi.lambanaArcmin) < 2, `zenith: alt ${hi.altitudeDeg}, lambana ${hi.lambanaArcmin}`);
   assert.ok(Math.abs(lo.lambanaArcmin) <= lo.horizontalParallaxArcmin / Math.cos(lo.geocentric.lat * Math.PI / 180) + 0.5, 'at the horizon the shift is at most HP·sec β');
   for (let d = 0; d < 30; d += 0.7) { const x = DL.topocentric(t + d, UJJ.lat, UJJ.lon); assert.ok(Math.hypot(x.lambanaArcmin * Math.cos(x.geocentric.lat * Math.PI / 180), x.natiArcmin) <= x.horizontalParallaxArcmin * 1.01); }
   const s = DL.topocentric(t, UJJ.lat, UJJ.lon, 'sun'); assert.ok(Math.abs(s.horizontalParallaxArcmin * 60 - 8.79) < 0.05);
-  const r1 = DL.topocentric(t, UJJ.lat, UJJ.lon), r2 = DL.inFrame(r1, 22.9131, 24.2342);
-  assert.ok(Math.abs((r2.lon - r2.geocentric.lon) - (r1.lon - r1.geocentric.lon)) < 1e-9, 'the shift does not depend on the ayanāṃśa');
 });
 
-test('the doors: web.topocentric and ZI.lambana serve the same shift; ZI in the pāṭha frame', () => {
-  const w = W.topocentric(jd, UJJ.lat, UJJ.lon), z = ZI.lambana(ZI.fromMs(ms), UJJ);
-  assert.ok(Math.abs(ZI.toDeg(z.lambana) * 60 - w.lambanaArcmin) < 1e-6 && Math.abs(ZI.toDeg(z.nati) * 60 - w.natiArcmin) < 1e-6);
-  assert.ok(Math.abs(ZI.toDeg(z.geo.sp) - (w.geocentric.lon + W.ayanamsha(jd) - W.ayanamshaText(jd))) < 1e-6, 'ZI geocentric Moon in the pāṭha frame');
-  assert.equal(z.law, 'area'); assert.ok(z.alt > 19 && z.alt < 22);
+test('the doors: web.topocentric and ZI.lambana serve the same place and the same shift in every ZI frame (owner D23a(2): a frame never moves a graha)', () => {
+  const w = W.topocentric(jd, UJJ.lat, UJJ.lon), off = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+  for (const f of ['udaya-bija', 'patha']) {
+    const was = ZI.frame; ZI.frame = f;
+    try {
+      const z = ZI.lambana(ZI.fromMs(ms), UJJ);
+      assert.ok(Math.abs(ZI.toDeg(z.lambana) * 60 - w.lambanaArcmin) < 1e-6 && Math.abs(ZI.toDeg(z.nati) * 60 - w.natiArcmin) < 1e-6, `${f}: the shift`);
+      assert.ok(off(ZI.toDeg(z.geo.sp), w.geocentric.lon) < 1e-6 && off(ZI.toDeg(z.sp), w.lon) < 1e-6, `${f}: ZI's geocentric and topocentric Moon are the web door's (${ZI.toDeg(z.geo.sp)} vs ${w.geocentric.lon})`);
+      assert.equal(z.law, 'area'); assert.ok(z.alt > 19 && z.alt < 22);
+    } finally { ZI.frame = was; }
+  }
 });

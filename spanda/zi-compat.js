@@ -16,19 +16,24 @@
  *   · places are the engine's served bīja tier (bija-samskara, Rāhu–Ketu on the crossing tracks of rahu-ketu-sandhi), not
  *     ZI's bare text nor AM's machine; the text's four steps (ss-graha, SS 2.43-2.45) are shown beside them, and `bija`
  *     is the difference. Rates are per civil day (SS 2.47 dina-bhukti, what a pañcāṅga prints).
- *   · THE FRAME IS THE TEXT'S: ZI.ayanamsa is the Sūrya-Siddhānta's ayanāṃśa (SS 3.9-3.12, the libration — the owner's
- *     frame, the one Spanda always served), and every place here is nirayaṇa in it: the engine's sky (sāyana, the same
- *     sky) less this ayanāṃśa. No Citrā-pakṣa, no Lahiri on these pages (the owner, 2026-10-31: the star is not fixed).
- *     Lagna, madhya-lagna and RAMC come from udaya-bija's sphere on one path, the lagna then nirayaṇa by the same
- *     ayanāṃśa (the D19 civil→turn patch in ZI.lagnaSpec is gone with ZI).
+ *   · THE FRAME CHOOSES THE AYANĀṂŚA, NEVER A GRAHA'S PLACE (owner D23, D23a(2), D23b, 2026-11-14): every graha place here
+ *     is the served one in every frame. ZI.frame is 'udaya-bija' by default — the served A, one A on every product (D23b(2),
+ *     D23a(1)) — or 'patha' (SS 3.9-3.12 as written, the libration: Spanda's frame from v0 until D23b), both the owner's.
+ *     The frame's A reaches what is counted from the equinox, through the Sun's sāyana place (served nirayaṇa + A_frame):
+ *     krānti, cara, sunrise, noon, sunset, dinamāna and the kāla windows, ayana and ṛtu. Lagna, madhya-lagna and RAMC come
+ *     from udaya-bija's sphere (the measured sky) on one path; the nirayaṇa lagna is that sāyana lagna less A_frame
+ *     (D23b(1)), so in 'patha' the lagna moves by A_served − A_patha while the grahas stay. The dṛk doors (chaya,
+ *     solarTime, riseSet, lambana's shift) show what is seen, on the measured sky. D20's shift of every place by
+ *     A_bija − A_patha is withdrawn. No Citrā-pakṣa, no Lahiri on these pages (the owner, 2026-10-31: the star is not
+ *     fixed); the D19 civil→turn patch in ZI.lagnaSpec is gone with ZI.
  *   · the names (zi-names.js) and the BPHS / SS-4 arithmetic on the lattice (zi-hora.js: varga, aṣṭakavarga, gocāra,
  *     Viṃśottarī, grahaṇa bimba, the display forms) are ZI's own lines, verbatim.
  *   · D13: the meridian is the engine's (meridian.js MERIDIAN_DEG, the Mahākāleśvara jyotirliṅga; owner 2026-11-01); the records keep their own day (rule A)
  *   · the default observer (ganana, natal) is the site, read from meridian.js (owner D23b(3), 2026-11-14); Rohtak only when the caller gives it
  *
  * pramāṇa: गणित (the lattice arithmetic) · पाठ (SS 1.11-1.12, 1.34, 1.37, 2.43-2.47, 3.9-3.17, 3.42-3.49, 14; BPHS 6, 66, 69;
- * Āryabhaṭīya 1.7) · भारतीय-रूप·पुनर्मापित (the bīja tier's places and frame). Computation, not prediction (D11): the
- * disclaimer rides on every gaṇanā.
+ * Āryabhaṭīya 1.7) · भारतीय-रूप·पुनर्मापित (the bīja tier's places and frame) · स्वामी-परम्परा (the frame rulings D23a,
+ * D23b: the frame chooses A only; udaya-bīja the default). Computation, not prediction (D11): the disclaimer rides on every gaṇanā.
  *
  * Built by tools/build.js into dist/zi-compat.js (IIFE; installs window.ZI and window.AM when a window exists). In node:
  * require('./spanda/zi-compat.js') → { ZI, AM }.
@@ -121,10 +126,10 @@ function grahaAt(T, withGati = false) {
   let TP = null, MP = null; const tp = () => TP || (TP = SSG.truePlaces(t)), mp = () => MP || (MP = SSG.meanPlaces(t));
   const out = {};
   for (const z of Object.keys(BODY)) {
-    const e = g[BODY[z]], sp = inText(t, e.lon), madhya = e.meanLon === undefined ? sp : inText(t, e.meanLon), sara = fromDeg(e.lat || 0);
+    const e = g[BODY[z]], sp = onLattice(e.lon), madhya = e.meanLon === undefined ? sp : onLattice(e.meanLon), sara = fromDeg(e.lat || 0);
     const o = { madhya, sp, sara };
-    if (z === 'surya') { o.ucca = inText(t, bp.mean.sunApogee); o.mp = sdiff(sp, madhya); }
-    else if (z === 'chandra') { o.ucca = inText(t, bp.mean.moonApogee); o.mp = sdiff(sp, madhya); }
+    if (z === 'surya') { o.ucca = onLattice(bp.mean.sunApogee); o.mp = sdiff(sp, madhya); }
+    else if (z === 'chandra') { o.ucca = onLattice(bp.mean.moonApogee); o.mp = sdiff(sp, madhya); }
     else if (TARA[z]) {
       const n = TARA[z];
       lazy(o, 'ucca', () => fromDeg(mp()[n].mandocca)); lazy(o, 'sighrocca', () => fromDeg(mp()[n].sighrocca)); lazy(o, 'pata', () => fromDeg(mp()[n].node));
@@ -138,23 +143,30 @@ function grahaAt(T, withGati = false) {
   }
   return out;
 }
-grahaAt.lite = (T) => { const t = daysOfT(T), p = W.bijaPlaces(t); return { S: inText(t, p.sun), M: inText(t, p.moon) }; };
+grahaAt.lite = (T) => { const t = daysOfT(T), p = W.bijaPlaces(t); return { S: onLattice(p.sun), M: onLattice(p.moon) }; };
 /** every body with its daily motion (spanda per civil day, SS 2.47) and vakrī flag */
 const grahaGati = (T) => grahaAt(T, true);
 const MEAN_GATI = Object.freeze({ surya: 4320000n * N / SAVANA, chandra: 57753336n * N / SAVANA });   // per civil day, like gati
 let sunMeanHook = null;                                       // ZI's hook (JYE set it to AM's mean Sun): kept as a name; the engine's mean Sun is served
-const sunMean = (T) => { const t = daysOfT(T), g = W.grahasAtDays(t).sun; return inText(t, g.meanLon === undefined ? g.lon : g.meanLon); };
+const sunMean = (T) => { const t = daysOfT(T), g = W.grahasAtDays(t).sun; return onLattice(g.meanLon === undefined ? g.lon : g.meanLon); };
 
-// ── अयनांश · two Sūrya-Siddhānta frames, both the owner's (decision 2026-10-31: keep both) ──────────────────────────────
-//   patha      — SS 3.9-3.12 as written (the libration); Spanda's frame since v0: the default here
-//   udaya-bija — the same libration + the owner's measured bīja (udaya-bija.json; the engine's and the web's default)
+// ── अयनांश · two Sūrya-Siddhānta frames, both the owner's (2026-10-31: keep both); a frame chooses A, never a graha's place ──
+//   udaya-bija — SS 3.9-3.12's libration + the owner's measured bīja (udaya-bija.json): the served A on every product
+//                (D23a(1)); the default here (owner D23b(2), 2026-11-14)
+//   patha      — SS 3.9-3.12 as written (the libration); Spanda's frame from v0 until D23b; selectable
+// A reaches krānti, cara, sunrise, noon, sunset (dinamana), ayana and ṛtu through the Sun's sāyana place (served + A_frame), and the
+// lagna (lagnaOf: the measured sky's sāyana lagna − A_frame, D23b(1)); every graha place is the served one (D23a(2)).
 const FRAMES = Object.freeze({ patha: { name: 'सूर्यसिद्धान्त-पाठ', note: 'SS 3.9-3.12 as written', A: (t) => UB.textAyanamsha(t) }, 'udaya-bija': { name: 'उदय-बीज', note: 'SS 3.9-3.12 + the measured bīja', A: (t) => UB.ayanamsha(t) } });
-let FRAME = 'patha';
-const frameA = (t) => FRAMES[FRAME].A(t);
+const SERVED_FRAME = 'udaya-bija';
+let FRAME = SERVED_FRAME;
+const frameA = (t, frame = FRAME) => FRAMES[frame].A(t);
 const ayanamsa = (T) => fromDeg(frameA(daysOfT(T)));
-/** the engine's nirayaṇa (udaya-bīja) → nirayaṇa in the chosen frame: the same sky, λ = λ_sāyana − A = λ_engine + (A_engine − A) */
-const toText = (t) => UB.ayanamsha(t) - frameA(t);
-const inText = (t, lonDeg) => mod(fromDeg(lonDeg + toText(t)));
+/** each frame's calendar for the day's own quantities: the served frame's is the web door's own (W.calendar); another frame's is
+ *  the same calendar on the same bīja places with that frame's A at every instant (built once, when the frame is first used) */
+const FRAME_CALENDAR = {};
+const calendarOf = (frame) => (frame === SERVED_FRAME ? W.calendar : FRAME_CALENDAR[frame] || (FRAME_CALENDAR[frame] = W.calendar.withPlaces(W.bijaPlaces, `bīja places, the ${frame} frame's ayanāṃśa`, FRAMES[frame].A)));
+/** a served place (degrees, nirayaṇa) on the lattice — the same in every frame (D23a(2)) */
+const onLattice = (lonDeg) => mod(fromDeg(lonDeg));
 
 // ── देश · palabhā, cara, udaya, deśāntara (SS 3.13-3.17, 3.42-3.45, 1.60-1.61) ────────────────────────────────────────
 const LU = [1670n, 1795n, 1935n, 1935n, 1795n, 1670n, 1670n, 1795n, 1935n, 1935n, 1795n, 1670n];   // laṅkodaya prāṇa (SS 3.42-45)
@@ -173,12 +185,13 @@ function desa(latSp, lonSp) {
 }
 const siteOf = (D) => ({ latitude: D.lat, deshantara: D.lon - MERIDIAN });
 /** sunrise, noon, sunset of the local civil day aharLoc at D, as spanda of that day (N ≡ the civil day) — the engine's
- *  calendar on the bīja Sun (text rule: the Sun's centre on the horizon, no refraction) */
+ *  calendar on the bīja Sun (text rule: the Sun's centre on the horizon, no refraction), its sāyana place = served + the frame's
+ *  A (D23, D23b(1)); in the served frame the web door's own instants */
 function dinamana(D, aharLoc) {
-  const site = siteOf(D), ah = Number(aharLoc), cal = W.calendar;
+  const site = siteOf(D), ah = Number(aharLoc), cal = calendarOf(FRAME);
   const rise = cal.sunrise(ah, site), set = cal.sunset(ah, site);
   if (rise === null || set === null) {
-    const atNoon = ah + 0.5 - site.deshantara / 360, dec = UB.equatorial(atNoon, W.bijaPlaces(atNoon).sun, 0).dec;
+    const atNoon = ah + 0.5 - site.deshantara / 360, dec = UB.equatorial(atNoon, W.bijaPlaces(atNoon).sun, 0, { ...UB.frame(atNoon), ayan: frameA(atNoon) }).dec;   // krānti on the frame's A
     const polar = (D.lat >= 0) === (dec >= 0) ? 'दिवा' : 'रात्रि';
     return { noon: Q2, rise: null, set: null, cara: null, delta: fromDeg(dec), dina: polar === 'दिवा' ? N : 0n, ratri: polar === 'दिवा' ? 0n : N, ay: ayanamsa(tOfDays(atNoon)), ls: null, sunS: null, polar };
   }
@@ -188,12 +201,17 @@ function dinamana(D, aharLoc) {
   const r = daySp(rise, aharLoc, D.lon), s = daySp(set, aharLoc, D.lon), n = daySp(noon, aharLoc, D.lon), half = (s - r) / 2n;
   return { noon: n, rise: r, set: s, cara: half - Q1, delta: fromDeg(SSU.kranti(toDeg(ls))), dina: s - r, ratri: N - (s - r), ay, ls, sunS, polar: null };
 }
-// ── लग्न · one path: udaya-bija (the frame's rotation, ε and ayanāṃśa) ────────────────────────────────────────────────
-function lagnaSpec(T, D) { const t = daysOfT(T), L = UB.lagna(t, D.lat, D.lon), A = frameA(t); /* nirayaṇa by the frame in force (ZI.frame) */ return { lagna: mod(fromDeg(L.sayanaLagna - A)), mc: mod(fromDeg(L.madhyaLagna + L.ayanamsha - A)), ramc: fromDeg(L.ramc) }; }
+// ── लग्न · one path: udaya-bija (the measured sky's rotation, ε and sāyana lagna), nirayaṇa by the frame's A ──────────────
+/** the sāyana lagna of the measured sky less A of `frame` (D23b(1)): in 'patha' the lagna moves by A_served − A_patha, the
+ *  grahas do not. A gaṇanā passes its own frame, so a lagna read later is still in the gaṇanā's frame. */
+function lagnaOf(T, D, frame) { const t = daysOfT(T), L = UB.lagna(t, D.lat, D.lon), A = frameA(t, frame); return { lagna: mod(fromDeg(L.sayanaLagna - A)), mc: mod(fromDeg(L.madhyaLagna + L.ayanamsha - A)), ramc: fromDeg(L.ramc) }; }
+/** ZI's name: the lagna in the frame in force (ZI's older pages pass a Sun and an ayanāṃśa after D: both ignored, as before) */
+const lagnaSpec = (T, D) => lagnaOf(T, D, FRAME);
 const lagnaDrk = (T, lat, lon) => lagnaSpec(T, { lat, lon });
-/** दृक्-लम्बन: the Moon (or a graha) from the place, in the frame in force — { sp, sara, lambana, nati, hp (spanda), alt (deg), r (Earth-radii) } */
+/** दृक्-लम्बन: the Moon (or a graha) from the place, on the measured sky; its place is the served one in every frame (D23a(2))
+ *  — { sp, sara, lambana, nati, hp (spanda), alt (deg), r (Earth-radii) } */
 function lambana(T, D, body = 'moon', opts) { const t = daysOfT(T), r = DL.topocentric(t, D.lat, D.lon, body, opts);
-  return { sp: inText(t, r.lon), sara: fromDeg(r.lat), geo: { sp: inText(t, r.geocentric.lon), sara: fromDeg(r.geocentric.lat) }, lambana: fromDeg(r.lambanaArcmin / 60), nati: fromDeg(r.natiArcmin / 60), hp: fromDeg(r.horizontalParallaxArcmin / 60), alt: r.altitudeDeg, r: r.distanceEarthRadii, law: r.distanceLaw }; }
+  return { sp: onLattice(r.lon), sara: fromDeg(r.lat), geo: { sp: onLattice(r.geocentric.lon), sara: fromDeg(r.geocentric.lat) }, lambana: fromDeg(r.lambanaArcmin / 60), nati: fromDeg(r.natiArcmin / 60), hp: fromDeg(r.horizontalParallaxArcmin / 60), alt: r.altitudeDeg, r: r.distanceEarthRadii, law: r.distanceLaw }; }
 const lagnaAt = (T, D) => lagnaSpec(T, D).lagna;
 /** Śrīpati's bhāvas from lagna and madhya-lagna (BPHS/Śrīpati; ZI's arithmetic) */
 function bhava(L, X) { const b = new Array(12); b[0] = L; b[9] = X; const d1 = mod(L - X), d2 = mod(mod(X + Q2) - L);
@@ -209,7 +227,7 @@ const kaliYears = (T) => T * YV / (Y * N);                   // gata (elapsed) y
 function panchanga(T, G, D, dm, aharLoc, Tloc) {
   const cal = W.calendar, t = daysOfT(T), lim = cal.limbsAt(t), S0 = G.surya.sp, M0 = G.chandra.sp, el = mod(M0 - S0);
   const endT = (key) => { const e = cal.nextChange(t, key); return e === null ? null : tOfDays(e); };
-  const ti = lim.tithi - 1, ni = Number(M0 / NAK), yi = Number(mod(S0 + M0) / NAK), ki = lim.karana - 1;   // nakṣatra and yoga are frame-bound: from the text-frame places
+  const ti = lim.tithi - 1, ni = Number(M0 / NAK), yi = Number(mod(S0 + M0) / NAK), ki = lim.karana - 1;   // nakṣatra and yoga from the served places: the same in every frame (D23a(2))
   const kNama = ki === 0 ? NM.karanaSthira[0] : ki >= 57 ? NM.karanaSthira[ki - 56] : NM.karana[(ki - 1) % 7];
   const dinaLoc = Tloc, beforeRise = dm.rise !== null && dinaLoc < dm.rise, vDay = aharLoc - (beforeRise ? 1n : 0n), vi = Number(mod(vDay + 5n, 7n));   // Kali day 0 = Friday (SS 1.51-52)
   const kaliYr = kaliYears(T), sauraR = Number(S0 / RASI), ls = mod(S0 + dm.ay), sayR = Number(ls / RASI);
@@ -229,9 +247,9 @@ function panchanga(T, G, D, dm, aharLoc, Tloc) {
     muhurta: { kr: mu + 1, nama: NM.muhurta[mu], ratri: !inDay }, hora: { kr: horaIdx + 1, svami: hora },
     kala: { rahu: span(RK), yama: span(YG), gulika: span(GK), abhijit: [dm.noon - dina / 30n, dm.noon + dina / 30n] } };
   lazy(out.tithi, 'anta', () => endT('tithi')); lazy(out.karana, 'anta', () => endT('karana'));   // elongation: frame-free, the engine's bisection
-  lazy(out.nakshatra, 'anta', () => kshana(T, (x) => toTarget(grahaAt.lite(x).M, (BigInt(ni) + 1n) * NAK), MEAN_GATI.chandra));   // ZI's kṣaṇa on the text-frame Moon
+  lazy(out.nakshatra, 'anta', () => kshana(T, (x) => toTarget(grahaAt.lite(x).M, (BigInt(ni) + 1n) * NAK), MEAN_GATI.chandra));   // ZI's kṣaṇa on the served Moon
   lazy(out.yoga, 'anta', () => kshana(T, (x) => { const s = grahaAt.lite(x); return toTarget(mod(s.S + s.M), (BigInt(yi) + 1n) * NAK); }, MEAN_GATI.chandra + MEAN_GATI.surya));
-  lazy(out, 'masa', () => {   // ZI's month: the new moons by elongation (frame-free), the saṅkrāntis between them by the text-frame Sun
+  lazy(out, 'masa', () => {   // ZI's month: the new moons by elongation, the saṅkrāntis between them by the served Sun (both frame-free)
     const rMS = MEAN_GATI.chandra - MEAN_GATI.surya, amaPrev = prevCross(T, elong, 0n, rMS), amaNext = nextCross(T, elong, 0n, rMS), purNext = nextCross(T, elong, Q2, rMS);
     const rA = Number(grahaAt.lite(amaPrev).S / RASI), rB = Number(grahaAt.lite(amaNext).S / RASI), nSank = (rB - rA + 12) % 12;
     const amanta = nSank === 0 ? rB : rB === 0 && rA === 11 ? 0 : rB, adhika = nSank === 0, purnimanta = ti >= 15 ? (amanta + 1) % 12 : amanta;
@@ -259,7 +277,7 @@ function ganana(p = {}) {
   const cU = civilOf(T), cL = civilOf(T, lon), aharLoc = cL.ahargana, Tloc = cL.dina;
   const dm = dinamana(D, aharLoc);
   const G = grahaGati(T), ay = ayanamsa(T), pan = panchanga(T, G, D, dm, aharLoc, Tloc);
-  let LD = null; const ld = () => LD || (LD = lagnaSpec(T, D));
+  const frame = FRAME; let LD = null; const ld = () => LD || (LD = lagnaOf(T, D, frame));   // the lagna in this gaṇanā's frame, whenever it is read
   const rise = dm.rise === null ? 0n : dm.rise, dina = dm.dina > 0n ? dm.dina : N, ratri = dm.ratri > 0n ? dm.ratri : N;
   const ishta = mod(Tloc - rise, N), inDay = ishta < dina, horaK = inDay ? Number(ishta * 12n / dina) + 1 : 13 + Number((ishta - dina) * 12n / ratri), horaLen = inDay ? dina / 12n : ratri / 12n;
   const hStart = inDay ? rise + BigInt(horaK - 1) * horaLen : rise + dina + BigInt(horaK - 13) * horaLen, sukshma = Number((Tloc - hStart) * 7n / horaLen) + 1;
@@ -301,12 +319,12 @@ const ZI = {
 // ── AM · the machine's surface (window.AM), served by the engine ─────────────────────────────────────────────────────
 const SPD = AMSAf;
 /** AM's instant is the same turn-spanda ZI reads (fromMs → daysOfT), so ZI.grahaAt and AM.at agree to the spanda by construction */
-function amAt(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), sp = {}, lat = {}; for (const z of Object.keys(BODY)) { const e = g[BODY[z]]; sp[z] = inText(t, e.lon); lat[z] = e.lat || 0; } return { sp, lat }; }
-function sunPair(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t).sun; return [Number(inText(t, g.lon)), Number(inText(t, g.meanLon === undefined ? g.lon : g.meanLon))]; }
-function drikShape(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), dg = (k) => ({ degrees: toDeg(inText(t, g[k].lon)) }); const lat = {};
+function amAt(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), sp = {}, lat = {}; for (const z of Object.keys(BODY)) { const e = g[BODY[z]]; sp[z] = onLattice(e.lon); lat[z] = e.lat || 0; } return { sp, lat }; }
+function sunPair(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t).sun; return [Number(onLattice(g.lon)), Number(onLattice(g.meanLon === undefined ? g.lon : g.meanLon))]; }
+function drikShape(ms) { const t = daysOfT(fromMs(ms)), g = W.grahasAtDays(t), dg = (k) => ({ degrees: toDeg(onLattice(g[k].lon)) }); const lat = {};
   for (const z of ['chandra', 'mangala', 'budha', 'guru', 'shukra', 'shani']) lat[z] = g[BODY[z]].lat || 0; lat.candra = lat.chandra;
   return { surya: dg('sun'), candra: dg('moon'), chandra: dg('moon'), mangala: dg('mars'), budha: dg('mercury'), guru: dg('jupiter'), shukra: dg('venus'), shani: dg('saturn'),
-    rahu: dg('rahu'), ketu: dg('ketu'), rahuTrue: dg('rahu'), ketuTrue: dg('ketu'), rahuMean: { degrees: toDeg(inText(t, g.rahu.meanLon)) }, ketuMean: { degrees: toDeg(inText(t, g.ketu.meanLon)) },   // the served node is the crossing track (rahu-ketu-sandhi); the machine's 'true' and 'mean' names both answer
+    rahu: dg('rahu'), ketu: dg('ketu'), rahuTrue: dg('rahu'), ketuTrue: dg('ketu'), rahuMean: { degrees: toDeg(onLattice(g.rahu.meanLon)) }, ketuMean: { degrees: toDeg(onLattice(g.ketu.meanLon)) },   // the served node is the crossing track (rahu-ketu-sandhi); the machine's 'true' and 'mean' names both answer
     latitudeDeg: lat, deltaTSec: 0, engine: ENGINE }; }
 /** SS 4: the eclipse geometry on the given rates (kalā/day) and the Moon's latitude (kalā) — ZI/AM's lines */
 function lunarEclipse(vs, vm, betaK) {
