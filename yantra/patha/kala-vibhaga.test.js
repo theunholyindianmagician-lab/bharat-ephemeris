@@ -133,3 +133,21 @@ test('[module] no dependencies, a browser global window.KalaVibhaga, no trigonom
   assert.equal(typeof ctx.KalaVibhaga.vibhaga, 'function');
   assert.equal(ctx.KalaVibhaga.vibhaga({ num: 1n, den: 2n }).prahara.value, 5);
 });
+
+test('[G2 as written] rashi = floor(12 r), nakshatra = floor(27 r); a place p given puts its rashi floor(12 p) and nakshatra floor(27 p) beside them, labelled, flagged where p != r', () => {
+  const r = { num: 1n, den: 3n }, g = KV.vibhaga(r, { graha: true, place: { num: 3n, den: 4n } });   // a cycle that started at 150 deg: p = 5/12 + 1/3 = 3/4
+  assert.deepEqual([g.rashi.value, g.nakshatra.value], [4, 9], 'G2 cuts r, not p');
+  assert.deepEqual([g.placeRashi.value, g.placeNakshatra.value], [9, 20], 'the place stands in rashi 9 (Makara), nakshatra 20');
+  for (const k of ['rashi', 'nakshatra', 'placeRashi', 'placeNakshatra']) { assert.ok(isV(g[k]), k); assert.doesNotMatch(g[k].sutra, DEVA_DIGIT, k); }
+  assert.match(g.rashi.sutra, /floor\(12 r\)/); assert.match(g.nakshatra.sutra, /floor\(27 r\)/);
+  assert.match(g.placeRashi.sutra, /floor\(12 p\)/); assert.match(g.placeNakshatra.sutra, /floor\(27 p\)/);
+  assert.match(g.placeRashi.source, /SS 1\.28/); assert.match(g.placeNakshatra.source, /SS 2\.64/);
+  assert.equal(g.rashi.pramana, KV.PRAMANA.G2); assert.equal(g.placeRashi.pramana, 'पाठ + गणित');
+  assert.equal(g.placeRashi.beside, 'rashi'); assert.equal(g.placeNakshatra.beside, 'nakshatra');
+  assert.match(g.placeRashi.flag, /owner/); assert.match(g.placeNakshatra.flag, /owner/);
+  const same = KV.vibhaga(r, { graha: true, place: r });
+  assert.deepEqual([same.rashi.value, same.placeRashi.value, same.nakshatra.value, same.placeNakshatra.value], [4, 4, 9, 9], 'p = r: the two agree');
+  assert.equal(same.placeRashi.flag, undefined, 'no flag where p = r');
+  const none = KV.vibhaga(r, { graha: true });
+  assert.equal(none.placeRashi, undefined, 'no place given: no place cut'); assert.equal(none.placeNakshatra, undefined);
+});

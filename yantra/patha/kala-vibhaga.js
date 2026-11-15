@@ -1,5 +1,5 @@
 /* kala-vibhaga.js — काल-विभाग, the one cut of any cycle, and the day's yāma (Phase B, STEP 1a).
- * प्रमाण: पाठ (SS 1.11-12; Bhāgavata 3.11.8, 3.11.10) · गणित · स्वामी-परम्परा (Pardeep Sehrawat): K2, K4, K9 and the one-cut rule
+ * प्रमाण: पाठ (SS 1.11-12, 1.28, 2.64; Bhāgavata 3.11.8, 3.11.10) · गणित · स्वामी-परम्परा (Pardeep Sehrawat): K2, K4, K9 and the one-cut rule
  *
  * r is the fraction of a cycle, an exact rational 0 <= r < 1 (BigInt num/den): the civil day from sunrise (K1: r = (t - sunrise)/
  * (next sunrise - sunrise), the door puts each instant at the whole spanda of the turn), a graha's revolution (graha-ghadi.js G1,
@@ -15,8 +15,12 @@
  *                             text] (गणित; time-units.json, kala-dvara.js)
  *   K9  nava digits           d_k = floor(k r_(k-1)), r_k = k r_(k-1) - d_k, k = 2..9 (r_1 = r); check floor(24 r) = 12 d2 + 4 d3 + d4
  *                             — owner 2026-11-09T20:36Z (स्वामी-परम्परा + गणित)
- *   G2  for a graha's cycle also rāśi floor(12 p) and nakṣatra floor(27 p) (opts.graha), p = the place's fraction of the circle
- *                             from Meṣa 0 (= r for a body that stood at Meṣa 0 at the epoch) — owner 21:23Z "हर ग्रह की घड़ी", 21:18Z
+ *   G2  for a graha's cycle also rāśi floor(12 r) and nakṣatra floor(27 r) (opts.graha), as the spec writes them: the twelfth and
+ *                             the twenty-seventh of the cycle from where it started — owner 21:23Z "हर ग्रह की घड़ी", 21:18Z. With
+ *                             opts.place p (the place's fraction of the circle from Meṣa 0) the place's rāśi floor(12 p) (SS 1.28) and
+ *                             nakṣatra floor(27 p) (SS 2.64) stand beside them, labelled (पाठ + गणित). p = r for a body that stood at
+ *                             Meṣa 0 at the epoch; where p != r (graha-ghadi: the Moon's apogee from 90 deg, Rahu from 180 deg
+ *                             backward) the two differ and both carry a flag: which the surfaces show is the owner's to rule.
  *   K3  yāma (पाठ)            by day floor(4 (t - sunrise)/(sunset - sunrise)) + 1; by night 5 + floor(4 (t - sunset)/(next sunrise
  *                             - sunset)) — Bhāgavata 3.11.10 "यामाश्चत्वारश्चत्वारो मर्त्यानामहनी उभे" (four by day, four by night);
  *                             3.11.8's "six or seven nāḍikā" is printed as the text's words and no number is taken from it; a polar
@@ -81,7 +85,8 @@
 
   // ── the labels ─────────────────────────────────────────────────────────────────────────────────────────────────────
   const SVAMI = "स्वामी-परम्परा (Pardeep Sehrawat)";
-  const PRAMANA = Object.freeze({ K2: `${SVAMI} + गणित`, K3: "पाठ", K4: `${SVAMI} + गणित`, K5: `पाठ + ${SVAMI}`, K7: "पाठ", K8: "गणित", K9: `${SVAMI} + गणित`, G2: `${SVAMI} + गणित` });
+  const PRAMANA = Object.freeze({ K2: `${SVAMI} + गणित`, K3: "पाठ", K4: `${SVAMI} + गणित`, K5: `पाठ + ${SVAMI}`, K7: "पाठ", K8: "गणित", K9: `${SVAMI} + गणित`, G2: `${SVAMI} + गणित`,
+    place: "पाठ + गणित" });
   const SOURCE = Object.freeze({
     K2: "K2: owner 2026-11-09T21:10Z and 21:18Z (8 prahara, 7.5 ghati each); template HEAD:267",
     K3: "K3: Bhāgavata 3.11.10 (यामाश्चत्वारश्चत्वारो मर्त्यानामहनी उभे) and 3.11.8, corpus/sources/bhagavata-3-11.json; time-units.json 'prahara'",
@@ -91,10 +96,14 @@
     K8: "K8: decision P1 (vipala = 1/60 pala, standard, no local text; time-units.json); kala-dvara.js",
     K9: "K9: owner 2026-11-09T20:36Z (the nava digits)",
     G2: "G2: owner 2026-11-09T21:23Z (हर ग्रह की घड़ी) and 21:18Z (एक ही)",
+    placeRashi: "SS 1.28 (तत्त्रिंशता भवेद्राशिः: 30 bhaga a rashi, 12 rashi a bhagana) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
+    placeNakshatra: "SS 2.64 (भभोगो अष्टशतीलिप्ताः: 800 kala a nakshatra; the graha's kala / 800 = the nakshatras gone) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
   });
+  const PLACE_FLAG = "G2 writes rashi floor(12 r) and nakshatra floor(27 r). Here p != r (the cycle did not start at Mesha 0, or it runs backward: in graha-ghadi the Moon's apogee from 90 deg and Rahu from 180 deg backward), so floor(12 r) and floor(27 r) are the clock's own twelfth and twenty-seventh from its start, not the rashi and nakshatra the body stands in. Both are served, labelled; which the surfaces show is the owner's to rule (independent check of Phase B 1b, 2026-11-16).";
   const YAMA_WORDS = "प्रहरः षड्यामः सप्त वा नृणाम् (Bhāgavata 3.11.8: a yāma of men is six or seven nāḍikā): printed as the text's words; no number is taken from them";
 
-  /** The one cut of a cycle's fraction r: K2, K4, K5, K7, K8, K9; with opts.graha also G2's rāśi and nakṣatra (of opts.place, else r). */
+  /** The one cut of a cycle's fraction r: K2, K4, K5, K7, K8, K9; with opts.graha also G2's rāśi floor(12 r) and nakṣatra floor(27 r),
+   *  and with opts.place p the place's rāśi floor(12 p) and nakṣatra floor(27 p) beside them, labelled (flagged where p != r). */
   function vibhaga(x, opts) {
     const r = fraction(x), c = (n) => Number(cut(r, n));
     const nava = navaDigits(r), g24 = c(24), from = 12 * nava[0] + 4 * nava[1] + nava[2];
@@ -113,10 +122,20 @@
         { check: Object.freeze({ ghanta: g24, from, holds: g24 === from }) }),
     };
     if (opts && opts.graha) {
-      const p = opts.place === undefined ? r : fraction(opts.place, "place"), same = p.num === r.num && p.den === r.den;
-      const pc = (n) => Number(cut(p, n)), of = same ? "p = r (the body stood at Mesha 0 at the epoch)" : "p = the place's fraction of the circle from Mesha 0";
-      out.rashi = V(pc(12), `rashi = floor(12 p), 0 = Mesha; ${of}`, PRAMANA.G2, SOURCE.G2);
-      out.nakshatra = V(pc(27), `nakshatra = floor(27 p), 0 = Ashvini; ${of}`, PRAMANA.G2, SOURCE.G2);
+      // G2 as the spec writes it: the cut is of r. A place given stands beside it, cut by the text's rashi (SS 1.28) and nakshatra (SS 2.64).
+      const placed = opts.place !== undefined, p = placed ? fraction(opts.place, "place") : null, same = placed && p.num === r.num && p.den === r.den;
+      const here = !placed ? "" : same ? "; here p = r, so it is also the place's (placeRashi, placeNakshatra)" : "; here p != r: the place's stands beside it (placeRashi, placeNakshatra)";
+      const from = "counted from where the cycle started, in the direction it runs";
+      out.rashi = V(c(12), `rashi = floor(12 r)  (G2 as written: the twelfth of the cycle r is in, ${from}; it is the rashi the body stands in, 0 = Mesha, only for a cycle that started at Mesha 0 and runs forward)${here}`, PRAMANA.G2, SOURCE.G2);
+      out.nakshatra = V(c(27), `nakshatra = floor(27 r)  (G2 as written: the twenty-seventh of the cycle r is in, ${from}; it is the nakshatra the body stands in, 0 = Ashvini, only for a cycle that started at Mesha 0 and runs forward)${here}`, PRAMANA.G2, SOURCE.G2);
+      if (placed) {
+        const pc = (n) => Number(cut(p, n)), of = (k) => same ? `here p = r, so it equals ${k}` : `here p != r, so it differs from ${k} = floor(${k === "rashi" ? 12 : 27} r)`;
+        const flag = same ? {} : { flag: PLACE_FLAG };
+        out.placeRashi = V(pc(12), `placeRashi = floor(12 p), 0 = Mesha  (the rashi the body stands in: p = its place's fraction of the circle from Mesha 0, 30 bhaga a rashi; ${of("rashi")})`,
+          PRAMANA.place, SOURCE.placeRashi, { beside: "rashi", ...flag });
+        out.placeNakshatra = V(pc(27), `placeNakshatra = floor(27 p), 0 = Ashvini  (the nakshatra the body stands in: 800 kala a nakshatra, so the place's kala / 800 = floor(27 p); ${of("nakshatra")})`,
+          PRAMANA.place, SOURCE.placeNakshatra, { beside: "nakshatra", ...flag });
+      }
     }
     return Object.freeze(out);
   }

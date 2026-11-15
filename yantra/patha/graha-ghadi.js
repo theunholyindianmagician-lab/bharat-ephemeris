@@ -8,8 +8,11 @@
  *                             (SS 1.45-47: 452 3/4 yugas of motion gone) every graha stands at Mesha 0, the Moon's apogee at 90 deg
  *                             and Rahu at 180 deg, Rahu running backward: lambda = 360 frac(e + R), e = frac(rev YEARS_GONE / REV_sun)
  *                             (westward: 360 frac(-(e + R))). पाठ + गणित.
- *   G2 one formula            every clock's r is cut by kala-vibhaga.vibhaga (K2, K4, K5, K7-K9) plus rashi floor(12 p) and nakshatra
- *                             floor(27 p) of its place p = lambda/360 (= r for the seven that stood at Mesha 0). स्वामी-परम्परा + गणित.
+ *   G2 one formula            every clock's r is cut by kala-vibhaga.vibhaga (K2, K4, K5, K7-K9) plus rashi floor(12 r) and nakshatra
+ *                             floor(27 r), as the spec writes them. स्वामी-परम्परा + गणित. Beside them, labelled, the place's rashi
+ *                             floor(12 p) (SS 1.28) and nakshatra floor(27 p) (SS 2.64), p = lambda/360 (पाठ + गणित). For the seven that
+ *                             stood at Mesha 0, p = r and the two agree; for Candrocca (from 90 deg) and Rahu (from 180 deg, backward)
+ *                             they differ, and both carry a flag: which the surfaces show is the owner's to rule.
  *   G3 Budha, Shukra          their counts are their shighroccas, their mean place is the Sun's (SS 1.29-30; ss-graha.PLANETS .inner;
  *                             ss-graha.js meanPlaces). पाठ, labelled "shighrocca".
  *   G4 own rising day         U = RISINGS - rev (SS 1.34, kala-dvara.udayaCount; a westward count enters with its sign); own days

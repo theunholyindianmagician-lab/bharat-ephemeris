@@ -121,3 +121,19 @@ test('[G2 G6] one cut for every clock, and the nine manas at t', () => {
   assert.equal(mn.brahma.value.day, SK.K.CURRENT_BRAHMA_DAY); assert.equal(mn.prajapatya.value.manvantara, SK.K.CURRENT_MANVANTARA_INDEX);
   for (const k of ['surya', 'candra', 'mangala']) { assert.ok(isV(g.bodies[k].revolutions) && isV(g.bodies[k].longitude) && isV(g.bodies[k].ownDay)); }
 });
+
+test('[G2 as written] every clock: rashi floor(12 r), nakshatra floor(27 r); the place\'s rashi floor(12 p) and nakshatra floor(27 p) beside them (Candrocca and Rahu differ, flagged)', () => {
+  const g = GG.grahaGhadi(canonT()), fl = (n, a, d) => Number((BigInt(n) * a) / d);
+  for (const [k, row] of Object.entries(g.bodies)) {
+    const r = row.revolutions.value.r, L = row.longitude.value.exact, c = row.cut;
+    assert.equal(c.rashi.value, fl(12, r.num, r.den), `${k}: rashi = floor(12 r)`);
+    assert.equal(c.nakshatra.value, fl(27, r.num, r.den), `${k}: nakshatra = floor(27 r)`);
+    assert.equal(c.placeRashi.value, fl(12, L.num, 360n * L.den), `${k}: the place's rashi = floor(12 p), p = lambda/360`);
+    assert.equal(c.placeNakshatra.value, fl(27, L.num, 360n * L.den), `${k}: the place's nakshatra = floor(27 p)`);
+    assert.equal(c.placeRashi.flag !== undefined, k === 'candrocca' || k === 'rahu', `${k}: flagged only where p != r`);
+  }
+  const at = (k) => { const c = g.bodies[k].cut; return [c.rashi.value, c.nakshatra.value, c.placeRashi.value, c.placeNakshatra.value]; };
+  assert.deepEqual(at('candrocca'), [5, 12, 8, 19], 'Candrocca (from 90 deg): r 0.466231 cuts to 5 and 12; its place 257.8434 deg is rashi 8, nakshatra 19');
+  assert.deepEqual(at('rahu'), [7, 17, 10, 22], 'Rahu (from 180 deg, backward): r 0.651888 cuts to 7 and 17; its place 305.3203 deg is rashi 10, nakshatra 22');
+  assert.deepEqual(at('surya'), [6, 15, 6, 15], 'Surya stood at Mesha 0: r 0.568081, the two agree');
+});
