@@ -15,7 +15,8 @@
     "JM": { "edition": "Jyotirmīmāṃsā, 1977 printed text (e-text; see corpus/parampara/registry.json sources.JM)", "file": "etext:jm/mulam.md" },
     "code": { "edition": "this repository's code and derived editions", "file": "the file named in each entry" },
     "other-repos": { "edition": "the owner's other repositories (sphuta, mangalkaalyantra, kaal-sacred-discovery, vedic-ghadi); not in this repository and not checked by its tests", "file": null },
-    "owner": { "edition": "the owner's statements of 2026-10-08 (corpus/parampara/registry.json, class owner-statement)", "file": null }
+    "owner": { "edition": "the owner's statements of 2026-10-08 (corpus/parampara/registry.json, class owner-statement)", "file": null },
+    "Bhagavata": { "edition": "Śrīmad-Bhāgavatam 3.11.4–8, 10, Sanskrit as printed at vedabase.io (the file's own source note); byte-identical to the website's vendor/bharat-ephemeris/bhagavata-3-11.json (Phase B STEP 1a, 2026-11-16)", "file": "corpus/sources/bhagavata-3-11.json" }
   },
   "numberWords": {
     "tag": "[standard]",
@@ -111,7 +112,10 @@
       "id": "muhurta", "sa": "मुहूर्त", "iast": "muhūrta", "size": { "equals": 2, "of": "nadika" }, "spandas": 21870000000, "status": "claim-only",
       "attestations": [
         { "tag": "[claim-only]", "source": "code", "symbol": "math-core.js SUBDAY_CHAIN", "note": "the chain: 2 nāḍikā; 30 to the ahorātra" },
-        { "tag": "[standard]", "source": "code", "from": "muhurta.js:25", "note": "muhurta.js: fifteen muhūrtas of the day and fifteen of the night, 'standard usage; no local text states it'" }
+        { "tag": "[standard]", "source": "code", "from": "muhurta.js:25", "note": "muhurta.js: fifteen muhūrtas of the day and fifteen of the night, 'standard usage; no local text states it'" },
+        { "tag": "[text]", "source": "Bhagavata", "locus": "Bhāgavata 3.11.8", "quote": [{ "sa": "ते द्वे मुहूर्तः", "from": "corpus/sources/bhagavata-3-11.json:9" }],
+          "states": { "unit": "muhurta", "equals": 2, "of": "nadika" }, "forms": ["द्वे"], "expr": "dvi",
+          "note": "लघूनि वै समाम्नाता दश पञ्च च नाडिका । ते द्वे मुहूर्तः: fifteen laghu a nāḍikā, those two a muhūrta (kala-vibhaga.js K5: 30 equal muhūrtas, 2 nāḍikā each)" }
       ],
       "conflicts": ["muhurta", "prahara"]
     },
@@ -183,7 +187,12 @@
             { "sa": "रात्रिमप्यष्टधा कृत्वा", "from": "corpus/bphs/canon.json#3.67" },
             { "sa": "सोम्यांशोऽर्धप्रहरकः", "from": "corpus/bphs/canon.json#3.69" }],
           "states": { "unit": "divasa (the day, or the night)", "equals": 8, "of": "ardhaprahara" }, "forms": ["दिवसानष्टधा", "रात्रिमप्यष्टधा"], "expr": "aṣṭadhā",
-          "note": "the day and the night are each divided into eight parts and one part is named ardhaprahara: so a prahara is a quarter of the day or of the night and eight make the ahorātra [reading]; with equal day and night 3¾ muhūrta" }
+          "note": "the day and the night are each divided into eight parts and one part is named ardhaprahara: so a prahara is a quarter of the day or of the night and eight make the ahorātra [reading]; with equal day and night 3¾ muhūrta" },
+        { "tag": "[text]", "source": "Bhagavata", "locus": "Bhāgavata 3.11.10", "quote": [{ "sa": "यामाश्चत्वारश्चत्वारो मर्त्यानामहनी उभे", "from": "corpus/sources/bhagavata-3-11.json:10" }],
+          "states": { "unit": "divasa (the day, or the night)", "equals": 4, "of": "yāma" }, "forms": ["चत्वार"], "expr": "catur",
+          "note": "four yāmas and four: the day and the night of mortals, each in four (kala-vibhaga.js K3, the पाठ yāma beside the मुख्य prahara of K2)" },
+        { "tag": "[text]", "source": "Bhagavata", "locus": "Bhāgavata 3.11.8", "quote": [{ "sa": "प्रहरः षड्यामः सप्त वा नृणाम्", "from": "corpus/sources/bhagavata-3-11.json:9" }],
+          "note": "a prahara, the yāma of men, is six or seven nāḍikā: printed as the text's words; no number is taken from them (kala-vibhaga.js K3)" }
       ],
       "conflicts": ["prahara"]
     },
