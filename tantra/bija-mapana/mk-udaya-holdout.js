@@ -27,15 +27,20 @@
  *       madhya-lagna 1e-6°, the refracted rise and set 1e-4 s, the text rise and set 1e-4 s) and the replica's fidelity at −50′;
  *       exit 1 when any of them fails
  *   BEO_ARCHIVE=… node tantra/bija-mapana/mk-udaya-holdout.js --write
- *       only after a passing check: places[0] 'ujjayini' becomes the site — the Mahākāleśvara jyotirliṅga, yantra/meridian.js
- *       UJJAYINI_LAT_DEG and MERIDIAN_DEG (owner 2026-11-14) — and only that key's rows are recomputed; the other four places stay
- *       byte for byte; a `refrozen` record says when, why and from what
- *   --text-tolerance-s <s>  the text columns' tolerance; a wider one only on the owner's word (it is written into the record)
+ *       the owner's ruling of 2026-11-15, "Regenerate all 5 exactly": places[0] 'ujjayini' becomes the site — the Mahākāleśvara
+ *       jyotirliṅga, yantra/meridian.js UJJAYINI_LAT_DEG and MERIDIAN_DEG (owner 2026-11-14) — and EVERY column of all five places
+ *       is recomputed: lagna and madhya-lagna by the archive's lagna(), the refracted rise and set by its riseSet(), the text rise
+ *       and set by the replica below with its own root (1e-9 d). The other four places keep their coordinates; the instants and the
+ *       days (record days) are unchanged. It writes only when the archive is the one that made the file: lagna, the refracted
+ *       columns and the replica pass the check at their tolerances, and the stored text columns are the same events to within the
+ *       old root stop (SAME_EVENT_S). A `refrozen` record says when, why and from what (the old place, the old file's sha256, the check).
+ *   --text-tolerance-s <s>  the text columns' tolerance for --check (it is written into the record)
  *
  * MEASURED 2026-11-15 on the pinned archive: lagna 4.4e-7°, madhya-lagna 3.7e-7°, the refracted rise and set 4.0e-5 s, the
  * replica at −50′ equal to riseSet (0 d); the stored text columns differ from the true-horizon events by up to 4.08 ms, spread
  * evenly within ±4.08 ms with mean 0 — the generator that wrote them stopped its root search coarser than riseSet's 1e-9 d. With
- * the default tolerance the check fails on the text columns only, and --write refuses.
+ * the default tolerance the check failed on the text columns only. After the --write of that day every column is the generator's
+ * own, and --check passes at the default tolerances with every difference 0.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -49,6 +54,9 @@ const mode = argv.includes('--write') ? 'write' : argv.includes('--check') ? 'ch
 if (!mode) { console.error('usage: BEO_ARCHIVE=<extraction of 8175e8b> node tantra/bija-mapana/mk-udaya-holdout.js (--check | --write) [--text-tolerance-s <s>]'); process.exit(2); }
 const TOL = { lagnaDeg: 1e-6, refractedSec: 1e-4, textSec: opt('--text-tolerance-s') !== undefined ? Number(opt('--text-tolerance-s')) : 1e-4 };
 if (!(TOL.textSec > 0)) { console.error('--text-tolerance-s must be a positive number of seconds'); process.exit(2); }
+// --write: the stored text columns must be the same sunrise and sunset events as the replica's: their measured spread is ±4.08 ms
+// (the old generator's coarse root stop), so 5 ms; a larger difference would mean another event or another horizon, not a coarser root
+const SAME_EVENT_S = 0.005;
 
 require(R.BEO + 'math-core.js');                                  // the archive's ΔT and UT1 (siddhanta-tier.js needs it first)
 const SDT = require(R.BEO + 'siddhanta-tier.js');
@@ -143,25 +151,29 @@ const raw = fs.readFileSync(FIXTURE, 'utf8'), fx = JSON.parse(raw);
 if (JSON.stringify(fx) !== raw) { console.error('the fixture does not round-trip through JSON; refusing to rewrite it'); process.exit(1); }
 const c = check(fx);
 console.log(JSON.stringify({ check: { places: fx.places.map((p) => p.key), instants: fx.instants.length, days: fx.days.length, ...c } }, null, 1));
-if (!c.ok) {
-  const failed = Object.entries(c.pass).filter(([, v]) => !v).map(([k]) => k).join(', ');
+// --check: every column at its tolerance. --write: the archive is the one that made the file (lagna, refracted, replica) and the
+// stored text columns are the same events (SAME_EVENT_S); the text columns themselves are what the write regenerates exactly
+const writeRefusal = [...['lagna', 'refracted', 'replica'].filter((k) => !c.pass[k]), ...(c.worst.textSec > SAME_EVENT_S ? [`text beyond ${SAME_EVENT_S} s`] : [])];
+if (mode === 'check' ? !c.ok : writeRefusal.length) {
+  const failed = mode === 'check' ? Object.entries(c.pass).filter(([, v]) => !v).map(([k]) => k).join(', ') : writeRefusal.join(', ');
   console.error(`check failed (${failed})${mode === 'write' ? ': refused, the file is not rewritten' : ''}`);
   process.exit(1);
 }
 if (mode === 'check') process.exit(0);
 
-// --write: places[0] → the site; only its rows recomputed
+// --write (owner 2026-11-15, "Regenerate all 5 exactly"): places[0] → the site; every column of all five places recomputed
 const old = fx.places[0];
 if (old.key !== 'ujjayini') { console.error(`places[0] is '${old.key}', not 'ujjayini'`); process.exit(1); }
-const site = { key: 'ujjayini', lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG };
+const site = { key: 'ujjayini', lat: MER.UJJAYINI_LAT_DEG, lon: MER.MERIDIAN_DEG }, places = [site, ...fx.places.slice(1)];
 const out = { source: fx.source, conventions: fx.conventions,
   refrozen: { on: new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10) + ' (IST)', by: 'BEO_ARCHIVE=<extraction of 8175e8b> node tantra/bija-mapana/mk-udaya-holdout.js --write',
-    why: { owner: '2026-11-14', command: 'जो अपना एक्चुअल महाकालेश्वर वाला है वो करो हर जगह भाई, कहीं भी मत छोड़ो', meaning: "the place 'ujjayini' is the site: the Mahākāleśvara jyotirliṅga (owner 2026-11-13), read from yantra/meridian.js; its rows recomputed on the archive's dṛk tier; the other four places, the instants and the days (record days, D13 rule A) unchanged" },
+    why: [{ owner: '2026-11-14', command: 'जो अपना एक्चुअल महाकालेश्वर वाला है वो करो हर जगह भाई, कहीं भी मत छोड़ो', meaning: "the place 'ujjayini' is the site: the Mahākāleśvara jyotirliṅga (owner 2026-11-13), read from yantra/meridian.js" },
+      { owner: '2026-11-15', ruling: 'Regenerate all 5 exactly', meaning: "every column of all five places recomputed on the archive's dṛk tier: lagna and madhya-lagna by its lagna(), the refracted rise and set by its riseSet(), the text rise and set by this generator's replica with its own root (1e-9 d) in place of the stored columns' coarser root (±4.08 ms); the other four places' coordinates, the instants and the days (record days, D13 rule A) unchanged" }],
     replaced: { key: old.key, lat: old.lat, lon: old.lon, sha256: crypto.createHash('sha256').update(raw).digest('hex') },
-    check: { worst: c.worst, tolerance: c.tolerance } },
-  places: [site, ...fx.places.slice(1)], instants: fx.instants, days: fx.days };
-for (const ins of out.instants) ins.site[site.key] = lagnaRow(ins.t, site);
-for (const d of out.days) d.sites[site.key] = dayRow(d.dayStart, site);
+    check: { worst: c.worst, tolerance: c.tolerance, sameEventSec: SAME_EVENT_S } },
+  places, instants: fx.instants, days: fx.days };
+for (const ins of out.instants) for (const p of places) ins.site[p.key] = lagnaRow(ins.t, p);
+for (const d of out.days) for (const p of places) if (d.sites[p.key]) d.sites[p.key] = dayRow(d.dayStart, p);
 const text = JSON.stringify(out);
 fs.writeFileSync(FIXTURE, text);
 console.log(JSON.stringify({ wrote: 'test/test-udaya-holdout.json', site, sha256: crypto.createHash('sha256').update(text).digest('hex') }));
