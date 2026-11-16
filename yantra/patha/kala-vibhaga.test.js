@@ -151,3 +151,13 @@ test('[G2 as written] rashi = floor(12 r), nakshatra = floor(27 r); a place p gi
   const none = KV.vibhaga(r, { graha: true });
   assert.equal(none.placeRashi, undefined, 'no place given: no place cut'); assert.equal(none.placeNakshatra, undefined);
 });
+
+test('[K7 by meaning] SS 1.12 names the nakshatra ahoratra (ED:377-379); the civil day takes the same sixty-fold cut, kala-dvara\'s savana calibration', () => {
+  const src = KV.vibhaga({ num: 1n, den: 3n }).ghati.source;
+  assert.match(src, /SS 1\.12 \(60 nadika the nakshatra ahoratra/);
+  assert.doesNotMatch(src, /60 nadika the ahoratra/, 'SS 1.12 is never quoted as the bare ahoratra');
+  assert.match(src, /civil day/); assert.match(src, /'savana' calibration/);
+  const ed = fs.readFileSync(path.join(__dirname, 'editions/surya-siddhanta-full-edition.html'), 'utf8').split('\n');
+  assert.match(ed[364], /id="v1-11"/); assert.match(ed[366], /षड्भिः प्राणैर्विनाडी स्यात्तत्षष्ट्या नाडिका स्मृता/);
+  assert.match(ed[376], /id="v1-12"/); assert.match(ed[378], /नाडीषष्ट्या तु नाक्षत्रं अहोरात्रं प्रकीर्तितम्/);
+});

@@ -10,7 +10,7 @@
  *                             (स्वामी-परम्परा + गणित). The ghaṇṭā is the horā; its lords follow SS 12.79 (the door names them).
  *   K5  muhūrta, equal        floor(30 r) + 1, 2 nāḍikā each; an equal muhūrta carries no name — Bhāgavata 3.11.8 "ते द्वे
  *                             मुहूर्तः" + owner 21:18Z (पाठ + स्वामी-परम्परा). The named muhūrtas stay muhurta.js's (K6, इतर).
- *   K7  ghaṭī·vināḍī·prāṇa     floor(60 r), floor(3600 r) mod 60, floor(21600 r) mod 6 — SS 1.11-12 (पाठ; kala-dvara.js)
+ *   K7  ghaṭī·vināḍī·prāṇa     floor(60 r), floor(3600 r) mod 60, floor(21600 r) mod 6 — SS 1.11-12 (पाठ: 60 nāḍī = the NĀKṢATRA ahorātra, 1.12); the civil day takes the same sixty-fold cut (kala-dvara.js 'savana' calibration)
  *   K8  vipala                floor(216000 r) mod 60, beside the prāṇa — decision P1: vipala = 1/60 pala [standard; no local
  *                             text] (गणित; time-units.json, kala-dvara.js)
  *   K9  nava digits           d_k = floor(k r_(k-1)), r_k = k r_(k-1) - d_k, k = 2..9 (r_1 = r); check floor(24 r) = 12 d2 + 4 d3 + d4
@@ -92,7 +92,7 @@
     K3: "K3: Bhāgavata 3.11.10 (यामाश्चत्वारश्चत्वारो मर्त्यानामहनी उभे) and 3.11.8, corpus/sources/bhagavata-3-11.json; time-units.json 'prahara'",
     K4: "K4: owner 2026-11-09T21:18Z (our ghanta:minute:second, from sunrise)",
     K5: "K5: Bhāgavata 3.11.8 (ते द्वे मुहूर्तः: two nadika, corpus/sources/bhagavata-3-11.json) + owner 2026-11-09T21:18Z",
-    K7: "K7: SS 1.11-12 (6 prana a vinadi, 60 vinadi a nadika, 60 nadika the ahoratra); kala-dvara.js",
+    K7: "K7: SS 1.11 (6 prana a vinadi, 60 vinadi a nadika; ED:365-367) and SS 1.12 (60 nadika the nakshatra ahoratra, one turn of the star-wheel; ED:377-379); on the civil day the same sixty-fold cut, kala-dvara.js's 'savana' calibration (sixty a civil day)",
     K8: "K8: decision P1 (vipala = 1/60 pala, standard, no local text; time-units.json); kala-dvara.js",
     K9: "K9: owner 2026-11-09T20:36Z (the nava digits)",
     G2: "G2: owner 2026-11-09T21:23Z (हर ग्रह की घड़ी) and 21:18Z (एक ही)",

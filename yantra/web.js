@@ -185,6 +185,8 @@ function ghadiOfDay(jd, lat, lonEast, day, named, label, withSolar) {
   const at = (k) => { const q = KV.q({ num: (tn - tr) * BigInt(k), den: 30n }); return jdOfSpanda({ num: tr * q.den + q.num, den: q.den }); };
   const equal = []; for (let k = 0; k < 30; k++) equal.push(Object.freeze({ index: k + 1, startJd: at(k), endJd: at(k + 1) }));
   const mu = named(day.N), J = (x) => Object.freeze({ index: x.index, part: x.part, startJd: jdOfDays(x.start), endJd: jdOfDays(x.end) });
+  const gap = mu === null || mu.list[0].start === day.sunrise ? null : (mu.list[0].start - day.sunrise) * 1440;   // minutes: muhurta.js's sunrise less the day's
+  const apart = gap === null ? {} : { note: `the named muhurtas stand on muhurta.js's own sunrise and sunset (the text's rule; K6 keeps muhurta.js unchanged), not on this day's by the sunrise rule '${key}': muhurta.js's sunrise is ${Math.abs(gap).toFixed(1)} min ${gap > 0 ? 'later' : 'earlier'}` };
   const minutes = (q) => { const d = K.daysOfTurnSpandas(q); return Number(d.num) / Number(d.den) * 1440; };
   return Object.freeze({ ...base,
     civilDay: VV(Object.freeze({ N: day.N, vara: day.vara, sunriseJd: jdOfDays(day.sunrise), sunsetJd: jdOfDays(day.sunset), nextSunriseJd: jdOfDays(day.nextSunrise), polar: false }), daySutra, pr, src),
@@ -199,7 +201,7 @@ function ghadiOfDay(jd, lat, lonEast, day, named, label, withSolar) {
       named: mu === null ? VV(null, 'muhurta.js: 15 by day, 15 by night', 'इतर (standard usage; no local text states it)', 'K6: muhurta.js muhurtas', { tier: 'इतर', reason: 'no sunrise or sunset' })
         : VV(Object.freeze({ list: Object.freeze(mu.list.map(J)), abhijit: Object.freeze({ ...J(mu.abhijit), name: 'Abhijit' }), brahma: Object.freeze({ ...J(mu.brahma), name: 'Brahma' }) }),
           'muhurta.js unchanged (K6): 15 equal by day (sunrise to sunset), 15 by night (sunset to the next sunrise); Abhijit the 8th of the day, Brahma the 14th of the night',
-          `इतर (${mu.division})`, 'K6: muhurta.js muhurtas', { tier: 'इतर' }),
+          `इतर (${mu.division})`, 'K6: muhurta.js muhurtas', { tier: 'इतर', ...apart }),
     }),
     faces, ...solar, disclaimer: DISCLAIMER });
 }

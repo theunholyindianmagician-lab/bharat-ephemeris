@@ -99,3 +99,17 @@ test('channels.test.js passes unchanged (ghadi and grahaGhadi are kalpa names); 
   assert.equal(a.cut.ghati.value, before); assert.deepEqual(a.cut, W.ghadi(JD, LAT, LON).cut, 'the served cut is web.js\'s');
   assert.equal(W.ghadi.length, 4); assert.equal(W.patha, undefined);
 });
+
+test('the named muhurtas say whose sunrise they stand on: the day\'s own on patha, sphere and refracted; on drk muhurta.js\'s (the text\'s rule), with a note giving the gap', () => {
+  for (const rule of ['patha', 'sphere', 'refracted']) {
+    const g = W.ghadi(JD, LAT, LON, { sunrise: rule });
+    assert.equal(g.muhurtas.named.value.list[0].startJd, g.civilDay.value.sunriseJd, `${rule}: the first named muhurta starts at the day's sunrise`);
+    assert.equal(g.muhurtas.named.note, undefined, `${rule}: no note`);
+  }
+  const d = W.ghadi(JD, LAT, LON, { sunrise: 'drk' }), named = d.muhurtas.named;
+  const gap = (named.value.list[0].startJd - d.civilDay.value.sunriseJd) * 1440;
+  assert.equal(d.sunriseRule, 'drk'); assert.ok(gap > 0.5, `the text's sunrise is later than the seen one (gap ${gap.toFixed(3)} min)`);
+  assert.equal(typeof named.note, 'string', 'drk: the named muhurtas carry a note');
+  assert.match(named.note, /muhurta\.js/); assert.match(named.note, /'drk'/); assert.match(named.note, new RegExp(`${gap.toFixed(1)} min later`));
+  assert.ok(isV(named), 'still {value, sutra, pramana, source}');
+});
