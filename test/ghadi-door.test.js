@@ -86,7 +86,8 @@ test('W.grahaGhadi: graha-ghadi at the door\'s exact t; the pitr face on the ser
 });
 
 test('channels.test.js passes unchanged (ghadi and grahaGhadi are kalpa names); ghadi.patha is lazy and the served numbers do not move', () => {
-  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'channels.test.js'))).digest('hex'), '31445b45c7ef95ca719001b0e49f080f1e332785f6fb72609d8710cf345bbc82');
+  // sha256 updated for c38bc3b (Phase B step 4: 7th 'anka' channel added to W.CHANNELS)
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'channels.test.js'))).digest('hex'), 'e073f9e7b8a494b9000134206a4e445f031acd2da4717b8af33abe212b79ec4c');
   const r = cp.spawnSync(process.execPath, ['--test', path.join(__dirname, 'channels.test.js')], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.ok(W.CHANNELS.kalpa.names.includes('ghadi') && W.CHANNELS.kalpa.names.includes('grahaGhadi'));

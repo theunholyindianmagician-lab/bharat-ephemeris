@@ -58,7 +58,7 @@ ${ssBox(['3-09'], 'The ayanāṃśa\'s six hundred revolutions in a yuga (3.9): 
 <li>Chapter 52: the audit of 12 November: what was checked, what was corrected, and what is open.</li>
 <li>Chapter 53: the app's v3 (13 November): the prastāra kakṣyās, the Sarvatobhadra ring, the frames, the 7-day scanner, the day without sunrise, and the two year counts, Meṣādi and Caitrādi.</li>
 </ul>
-<p>Read at bharat-ephemeris ${H.be.h} (${H.be.d}), sangraha ${H.sg.h} (${H.sg.d}) and bharat-ephemeris-sangraha ${H.app.h} (${H.app.d}). Where an instant is needed it is ${FIX_LABEL} at Ujjayinī (23.1830° N, 75.7682° E: the Mahākāleśvara jyotirliṅga): ahargaṇa ${f(T_FIX, 6)} days on the D13 meridian.</p>
+<p>Read at bharat-ephemeris ${H.be.h} (${H.be.d}), sangraha ${H.sg.h} (${H.sg.d}) and bharat-ephemeris-sangraha ${H.app.h} (${H.app.d}). Where an instant is needed it is ${FIX_LABEL} at Ujjayinī (${f(MER.UJJAYINI_LAT_DEG, 4)}° N, ${f(MER.MERIDIAN_DEG, 4)}° E: the Mahākāleśvara jyotirliṅga): ahargaṇa ${f(T_FIX, 6)} days on the D13 meridian.</p>
 </section>`;
 
 // ═══════════════════════════════ 47. The one engine ═══════════════════════════════
@@ -197,7 +197,7 @@ ${ssBox(['2-61', '2-62'], 'The cara from the krānti and the palabhā (2.61–2.
   const ROUTER = require(APP + 'backend/src/router.js');
   const reg = atHead(APP, 'frontend/src/index-registry.ts');
   const doors = [...reg.matchAll(/\{ href: "([^"]+)", apiMod: "([^"]+)", sa: "([^"]+)", en: "([^"]+)", khanda: "([^"]+)" \}/g)];
-  const Q = 'date=2026-11-12&time=06:00:00&tzMin=330&lat=23.1830&lon=75.7682';
+  const Q = `date=2026-11-12&time=06:00:00&tzMin=330&lat=${MER.UJJAYINI_LAT_DEG.toFixed(4)}&lon=${MER.MERIDIAN_DEG.toFixed(4)}`;
   const call = (mod, extra = '') => { const r = ROUTER.dispatchApi(mod, new URLSearchParams(Q + extra)); return r; };
   const EPS = [['sky', ''], ['shunyabheda', ''], ['panchanga', ''], ['grahana', ''], ['kala', ''], ['kundali', ''], ['vedha', ''], ['grantha', ''], ['sarani', ''], ['tulana', ''], ['gazetteer', '&q=ujjain'], ['health', '']];
   const erows = EPS.map(([m, x]) => { let r, err = null; try { r = call(m, x); } catch (e) { err = e.message; }
@@ -288,12 +288,12 @@ ${table(`The two Ujjayinī values. ${src('OpenStreetMap Nominatim (search and re
 // ═══════════════════════════════ 53. The app's v3 ═══════════════════════════════
 {
   const ROUTER = require(APP + 'backend/src/router.js');
-  const PLACE = 'tzMin=330&lat=23.1830&lon=75.7682';
+  const PLACE = `tzMin=330&lat=${MER.UJJAYINI_LAT_DEG.toFixed(4)}&lon=${MER.MERIDIAN_DEG.toFixed(4)}`;
   const call = (mod, q) => ROUTER.dispatchApi(mod, new URLSearchParams(q));
   const GR = { sun: 'Sūrya', moon: 'Candra', mars: 'Maṅgala', mercury: 'Budha', jupiter: 'Guru', venus: 'Śukra', saturn: 'Śani', lagna: 'Lagna', Sun: 'Sūrya', Moon: 'Candra', Mars: 'Maṅgala', Mercury: 'Budha', Jupiter: 'Guru', Venus: 'Śukra', Saturn: 'Śani', Rahu: 'Rāhu', Ketu: 'Ketu' };
   const dm = (x) => { const a = ((x % 360) + 360) % 360, S = Math.floor(a / 30), r = a - S * 30, D = Math.floor(r), M = Math.round((r - D) * 60); return `${RASHI[S]} ${D}°${String(M).padStart(2, '0')}′`; };
   // the chart: birth = the khaṇḍa's instant at Ujjayinī, so every table below is reproducible
-  const K = call('kundali', `date=2026-11-12&time=06:00:00&${PLACE}&birthDate=2026-11-12&birthTime=06:00:00&birthLat=23.1830&birthLon=75.7682&birthTzMin=330&targetDate=2026-11-12&targetTime=06:00:00`);
+  const K = call('kundali', `date=2026-11-12&time=06:00:00&${PLACE}&birthDate=2026-11-12&birthTime=06:00:00&birthLat=${MER.UJJAYINI_LAT_DEG.toFixed(4)}&birthLon=${MER.MERIDIAN_DEG.toFixed(4)}&birthTzMin=330&targetDate=2026-11-12&targetTime=06:00:00`);
   const V = K.v3Jyotisha, KP = V.kakshyaPrastara, SB = V.sarvatobhadra, FR = V.frames;
   const prRows = Object.entries(KP.prastara).map(([g, x]) => tr([GR[g], n_(x.total), n_(x.canonicalTotal), x.agreesWithEngineBav ? 'every sign equal' : '<b>differs</b>']));
   const goRows = KP.gocara.map((g) => tr([GR[g.graha], n_(dm(g.lon)), n_(g.kakshya), GR[g.lord], g.binduInOwnBav ? 'yes' : 'no', n_(g.signBindusInOwnBav), n_(f(g.degreesToNextKakshya, 4))]));
