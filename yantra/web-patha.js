@@ -22,11 +22,32 @@ const patha = Object.freeze({
     return W.ghadi.ofDay(jd, lat, lonEast, { ...d, sunriseRule: 'patha' }, (N) => mu.muhurtas(N, site), PATHA_LABEL, false); },
   /** the graha clocks with the pitr face on the text's elongation (sphuta.js, the plain text tier's Sun and Moon) */
   grahaGhadi: (jd) => W.grahaGhadi.onText(jd, PATHA_LABEL),
+  /** Phase B STEP 3b: sankrantis, rtus, saura nakshatras, ayanas and festivals on the plain text's places and SS 3.9-12 ayanamsha */
+  sankrantis: (jd1, jd2) => { const S = ST(), U = S.utsava(PLAIN); return W.sankrantis.on(U, S.daysOfJd, S.jdOfDays, PATHA_LABEL)(jd1, jd2); },
+  rtus: (jd1, jd2) => { const S = ST(), U = S.utsava(PLAIN); return W.rtus.on(U, S.daysOfJd, S.jdOfDays, PATHA_LABEL)(jd1, jd2); },
+  saurNakshatras: (jd1, jd2) => { const S = ST(), U = S.utsava(PLAIN); return W.saurNakshatras.on(U, S.daysOfJd, S.jdOfDays, PATHA_LABEL)(jd1, jd2); },
+  ayanas: (jd1, jd2) => { const S = ST(), U = S.utsava(PLAIN); return W.ayanas.on(U, S.daysOfJd, S.jdOfDays, PATHA_LABEL)(jd1, jd2); },
+  festivals: (jd1, jd2, lat, lonEast, opts) => {
+    const S = ST(), U = S.utsava(PLAIN);
+    const list = U.festivals(S.daysOfJd(jd1), S.daysOfJd(jd2), S.siteOf({ latitude: lat, longitude: lonEast }), opts);
+    Object.defineProperty(list, 'label', { value: PATHA_LABEL, enumerable: false });
+    return list;
+  },
 });
-/** hang a lazy, non-enumerable `.patha` on a door's answer */
-function beside(obj, get) { const o = Object.isFrozen(obj) || Object.isSealed(obj) ? { ...obj } : obj; Object.defineProperty(o, 'patha', { enumerable: false, configurable: true, get() { const v = get(); Object.defineProperty(o, 'patha', { value: v, enumerable: false, configurable: false }); return v; } }); return o; }
+/** hang a lazy, non-enumerable `.patha` on a door's answer (preserving Array identity when the answer is an array) */
+function beside(obj, get) {
+  let o = obj;
+  if (Array.isArray(obj)) {
+    o = Object.isFrozen(obj) || Object.isSealed(obj) ? obj.slice() : obj;
+    if (obj.unplaced !== undefined) Object.defineProperty(o, 'unplaced', { value: obj.unplaced, enumerable: false });
+  } else if (Object.isFrozen(obj) || Object.isSealed(obj)) {
+    o = { ...obj };
+  }
+  Object.defineProperty(o, 'patha', { enumerable: false, configurable: true, get() { const v = get(); Object.defineProperty(o, 'patha', { value: v, enumerable: false, configurable: false }); return v; } });
+  return o;
+}
 
-/** the same door as web.js, every answer of grahas, panchanga, civilDay, lagna, ghadi, grahaGhadi carrying its `.patha` sibling, plus `patha.*` outright */
+/** the same door as web.js, every answer of grahas, panchanga, civilDay, lagna, ghadi, grahaGhadi, sankrantis, rtus, saurNakshatras, ayanas, festivals carrying its `.patha` sibling, plus `patha.*` outright */
 module.exports = Object.freeze({
   ...W, patha,
   ghadi: (jd, lat, lonEast, opts) => beside(W.ghadi(jd, lat, lonEast, opts), () => patha.ghadi(jd, lat, lonEast)),
@@ -35,4 +56,9 @@ module.exports = Object.freeze({
   civilDay: (jd, lat, lonEast, opts) => beside(W.civilDay(jd, lat, lonEast, opts), () => patha.day(jd, lat, lonEast)),
   panchanga: (jd, lat, lonEast, opts) => beside(W.panchanga(jd, lat, lonEast, opts), () => ({ ...patha.day(jd, lat, lonEast), limbs: patha.limbs(jd) })),
   lagna: (jd, lat, lonEast) => beside(W.lagna(jd, lat, lonEast), () => patha.lagna(jd, lat, lonEast)),
+  sankrantis: (jd1, jd2) => beside(W.sankrantis(jd1, jd2), () => patha.sankrantis(jd1, jd2)),
+  rtus: (jd1, jd2) => beside(W.rtus(jd1, jd2), () => patha.rtus(jd1, jd2)),
+  saurNakshatras: (jd1, jd2) => beside(W.saurNakshatras(jd1, jd2), () => patha.saurNakshatras(jd1, jd2)),
+  ayanas: (jd1, jd2) => beside(W.ayanas(jd1, jd2), () => patha.ayanas(jd1, jd2)),
+  festivals: (jd1, jd2, lat, lonEast, opts) => beside(W.festivals(jd1, jd2, lat, lonEast, opts), () => patha.festivals(jd1, jd2, lat, lonEast, opts)),
 });

@@ -218,19 +218,100 @@ function grahaGhadiAt(jd, elongation, tier, label) {
 const grahaGhadi = (jd) => grahaGhadiAt(jd, (x) => calendar.limbsAt(x).elongation, 'served: the bīja tier\'s true Sun and Moon give the pitr face\'s elongation (web.calendar.limbsAt)');
 Object.defineProperty(grahaGhadi, 'onText', { value: (jd, label) => grahaGhadiAt(jd, null, 'पाठ: the text\'s true Sun and Moon (sphuta.js) give the pitr face\'s elongation', label) });
 
+const BA = require('./bhugola-aside.js'), AS = require('./anka-sarani.js');
+const sthana = BA.sthana, tirthas = BA.tirthas, anka = AS.anka;
+
+/** Phase B STEP 3b: sankrantis, rtus, saurNakshatras and ayanas on a given utsava instance, JD in and JD out, {value, sutra, pramana, source}. */
+function sankrantisOn(U, dOf, jOf, label) {
+  return (jd1, jd2) => {
+    const list = U.sankrantis(dOf(jd1), dOf(jd2)).map((s) => Object.freeze({
+      ...s,
+      atJd: jOf(s.at),
+      punya: Object.freeze({ ...s.punya, fromJd: jOf(s.punya.from), toJd: jOf(s.punya.to) }),
+      sutra: `true sidereal Sun = ${s.index * 30} deg (${s.rashi}); punya = disc x 60 / bhukti nadi (SS 14.11)`,
+      pramana: 'पाठ + गणित',
+    }));
+    return Object.freeze({
+      ...(label || {}),
+      jd1,
+      jd2,
+      ...VV(Object.freeze(list), 'true sidereal Sun reaching k x 30 deg; punya = disc x 60 / bhukti nadi, half before and half after', 'पाठ (SS 14.3-11, 4.1-3) + गणित', 'U1, U2: utsava.js sankrantis'),
+      disclaimer: DISCLAIMER,
+    });
+  };
+}
+function rtusOn(U, dOf, jOf, label) {
+  return (jd1, jd2) => {
+    const list = U.rtus(dOf(jd1), dOf(jd2)).map((r) => Object.freeze({
+      ...r,
+      atJd: jOf(r.at),
+      sankranti: Object.freeze({ ...r.sankranti, atJd: jOf(r.sankranti.at), punya: Object.freeze({ ...r.sankranti.punya, fromJd: jOf(r.sankranti.punya.from), toJd: jOf(r.sankranti.punya.to) }) }),
+    }));
+    return Object.freeze({
+      ...(label || {}),
+      jd1,
+      jd2,
+      ...VV(Object.freeze(list), 'rtu = floor(((rashi - 9) mod 12) / 2), 0 = Shishira (Makara + Kumbha); begins at the true sankranti of its first rashi', 'पाठ', 'U3: SS 14.10 with 14.9 (ED:6283, 6295); utsava.js rtus'),
+      disclaimer: DISCLAIMER,
+    });
+  };
+}
+function saurNakshatrasOn(U, dOf, jOf, label) {
+  return (jd1, jd2) => {
+    const list = U.saurNakshatras(dOf(jd1), dOf(jd2)).map((n) => Object.freeze({ ...n, atJd: jOf(n.at) }));
+    return Object.freeze({
+      ...(label || {}),
+      jd1,
+      jd2,
+      ...VV(Object.freeze(list), "true sidereal Sun = k x 13 deg 20' (k x 800', 0 = Ashvini)", 'पाठ (SS 2.64) + गणित', 'U4: SS 2.64; utsava.js saurNakshatras'),
+      disclaimer: DISCLAIMER,
+    });
+  };
+}
+function ayanasOn(U, dOf, jOf, label) {
+  return (jd1, jd2) => {
+    const a = U.ayanas(dOf(jd1), dOf(jd2));
+    const sankranti = Object.freeze(a.sankranti.map((s) => Object.freeze({
+      ...s,
+      atJd: jOf(s.at),
+      punya: Object.freeze({ ...s.punya, fromJd: jOf(s.punya.from), toJd: jOf(s.punya.to) }),
+    })));
+    const sky = Object.freeze(a.sky.map((c) => Object.freeze({ ...c, atJd: jOf(c.at) })));
+    const val = Object.freeze({ sankranti, sky });
+    return Object.freeze({
+      ...(label || {}),
+      jd1,
+      jd2,
+      sankranti,
+      sky,
+      ...VV(val, a.sutra, a.pramana, a.source),
+      disclaimer: DISCLAIMER,
+    });
+  };
+}
+const sankrantis = sankrantisOn(utsava, daysOfJd, jdOfDays, null);
+const rtus = rtusOn(utsava, daysOfJd, jdOfDays, null);
+const saurNakshatras = saurNakshatrasOn(utsava, daysOfJd, jdOfDays, null);
+const ayanas = ayanasOn(utsava, daysOfJd, jdOfDays, null);
+Object.defineProperty(sankrantis, 'on', { value: sankrantisOn });
+Object.defineProperty(rtus, 'on', { value: rtusOn });
+Object.defineProperty(saurNakshatras, 'on', { value: saurNakshatrasOn });
+Object.defineProperty(ayanas, 'on', { value: ayanasOn });
+
 /** The channel of every served name (APEX §3.14; the nava-kala channel idea): which lattice/record each number comes from. A test keeps
  *  this map complete. aside = the JD/clock/site doors (the only place a Julian day or a wall clock is read; gate 11). */
 const CHANNELS = Object.freeze({
   star:     { modules: 'udaya-bija.js + ss8-dhruva.js', names: ['ayanamsha', 'ayanamshaText', 'lagna'] },
   graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas; parashara-hora-vargas.js cuts the vargas on the served places)', names: ['grahas', 'grahasAtDays', 'bijaPlaces', 'kula', 'kulaAtDays', 'vargas', 'vargasAtDays'] },
-  calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
+  calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'sankrantis', 'rtus', 'saurNakshatras', 'ayanas', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
   kalpa:    { modules: 'patha/kala-dvara.js (the turn clock, N = 30⁸); patha/kala-vibhaga.js (the one cut of a cycle, the yāma) and patha/graha-ghadi.js (the graha clocks, the nine mānas, the pitṛ face)', names: ['faces', 'facesOfDays', 'facesOfTurnSpandas', 'K', 'ghadi', 'grahaGhadi'] },
   drk:      { modules: 'drk-lambana.js, drk-udaya.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet'] },
-  aside:    { modules: 'meridian.js (JD ↔ civil day, the meridian, deśāntara); omni-cosmic-orchestrator.js (the disclaimer)', names: ['daysOfJd', 'jdOfDays', 'KALI_JD0', 'MERIDIAN_DEG', 'siteOf', 'DISCLAIMER', 'CHANNELS'] },
+  aside:    { modules: 'meridian.js (JD ↔ civil day, the meridian, deśāntara); bhugola-aside.js + bhugola-tirtha.json (places on the 24 jyās); omni-cosmic-orchestrator.js (the disclaimer)', names: ['daysOfJd', 'jdOfDays', 'KALI_JD0', 'MERIDIAN_DEG', 'siteOf', 'sthana', 'tirthas', 'DISCLAIMER', 'CHANNELS'] },
+  anka:     { modules: 'anka-sarani.js (verified गणित on the text counts; never feeds a śāstra number)', names: ['anka'] },
 });
 
 module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast), ghadi, grahaGhadi,
-  DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf,
+  DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf, sthana, tirthas, anka,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces, kulaAtDays, kula: (jd) => Object.assign(kulaAtDays(daysOfJd(jd)), { jd }),
   vargasAtDays, vargas: (jd, lat, lonEast) => Object.assign(vargasAtDays(daysOfJd(jd), lat, lonEast), { jd }),
@@ -249,6 +330,7 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
   /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */
   festivals: (jd1, jd2, lat, lonEast, opts) => utsava.festivals(daysOfJd(jd1), daysOfJd(jd2), siteOf(lat, lonEast), opts),
   utsavaRules: utsava.RULES,
+  sankrantis, rtus, saurNakshatras, ayanas,
   /** the Moon (or a graha) as seen from the place: SS 5 lambana/nati on the exact sphere (drk-lambana.js) — the jātaka stands on the surface */
   topocentric: (jd, lat, lonEast, body = 'moon', opts) => DL.topocentric(daysOfJd(jd), lat, lonEast, body, opts),
   /** pratyakṣa doors (drk-udaya.js): the gnomon's shadow (SS 3.1–3.8), apparent solar time (a Samrāṭ-yantra's dial), rising/setting seen from the place */

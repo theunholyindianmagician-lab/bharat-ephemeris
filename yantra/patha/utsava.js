@@ -1,4 +1,5 @@
-/* utsava.js — उत्सव: saṅkrānti, ayana and the festival days.
+/* utsava.js — उत्सव: saṅkrānti, ṛtu, saura-nakṣatra, ayana and the festival days (Phase B, STEP 3a).
+ * प्रमाण: पाठ (SS 2.64, 4.1-3, 10.1-4, 14.3-11) · गणित · दृक् + स्वामी-परम्परा (Pardeep Sehrawat): D16, D23a · इतर (unverified festival rules)
  *
  * Sourced in the Sūrya-Siddhānta (local edition, checked against the verse words):
  *   14.3        the solar measure gives the ṣaḍaśītimukhas, the ayanas, the viṣuvas and the saṅkrānti's puṇya time.
@@ -6,12 +7,14 @@
  *               Kanyā 14°; 4 × 86 = 344, and the 16 left of the circle are Kanyā 14°-30°, the pitṛ days (14.6).
  *   14.7, 14.9  the two viṣuvas (Meṣa, Tulā) and the two ayanas: uttarāyaṇa from the Makara saṅkrānti, dakṣiṇāyana from Karka.
  *   14.8        the saṅkrānti right after each of those four is a viṣṇupadī [reading of "nairantaryāt": Vṛṣa, Siṃha, Vṛścika, Kumbha].
+ *   14.10       the six ṛtus, two rāśis each counted from Makara ("tataḥ"): Śiśira = Makara+Kumbha, Vasanta = Mīna+Meṣa,
+ *               Grīṣma = Vṛṣabha+Mithuna, Varṣā = Karka+Siṃha, Śarad = Kanyā+Tulā, Hemanta = Vṛścika+Dhanu.
  *   14.11       puṇya time: the Sun's disc in minutes × 60 ÷ its daily motion = nāḍīs; half before the saṅkrānti, half after.
  *   4.1-4.3     the disc: 6500 yojanas × true/mean motion, carried to the Moon's orbit by the ratio of revolutions, ÷ 15 → minutes.
  *               The true motion cancels between 4.2 and 14.11: every saṅkrānti's puṇya time is the same, half of it
  *               6500 × civil days ÷ (Moon revolutions × 10800) = (65/108) × the Moon's sidereal month in days = 16.444 nāḍī.
  * The ayana by the saṅkrānti (14.9 as worded) and the ayana in the sky (the Sun's declination turning, sāyana 270°/90° with the
- * SS ayanāṃśa of 3.9-3.12) are both given; they now differ by the ayanāṃśa, about 23 days.
+ * calendar's own ayanāṃśa — D23a udaya-bīja on the served door, SS 3.9-3.12 on the pāṭha sibling) are both given.
  *
  * NOT in any local text — every festival rule below, the five-fold day (prātaḥ, saṅgava, madhyāhna, aparāhṇa, sāyāhna),
  * pradoṣa, niśītha, aruṇodaya, the choice between two days, and the month naming by saṅkrānti. They are common practice
@@ -84,16 +87,84 @@
     for (const from of sunReaches(164, t1 - 20, t2)) { const to = sunReaches(180, from, from + 20)[0]; if (to > t1) out.push({ from, to, source: "SS 14.6" }); }
     return out;
   }
-  /** The ayanas and viṣuvas in the sky: the Sun's sāyana longitude at 270°, 90°, 0°, 180° (SS 3.9-3.12 ayanāṃśa). */
+  /** U3: SS 14.10 with 14.9's "tatah": six ritus of two rashis each, beginning at Makara (0 = Shishira). */
+  const RTUS = Object.freeze([
+    Object.freeze({ index: 0, id: "shishira", name: "Śiśira", sa: "शिशिर", rashis: Object.freeze([9, 10]), rashiNames: Object.freeze([P.RASHI[9], P.RASHI[10]]) }),
+    Object.freeze({ index: 1, id: "vasanta", name: "Vasanta", sa: "वसन्त", rashis: Object.freeze([11, 0]), rashiNames: Object.freeze([P.RASHI[11], P.RASHI[0]]) }),
+    Object.freeze({ index: 2, id: "grishma", name: "Grīṣma", sa: "ग्रीष्म", rashis: Object.freeze([1, 2]), rashiNames: Object.freeze([P.RASHI[1], P.RASHI[2]]) }),
+    Object.freeze({ index: 3, id: "varsha", name: "Varṣā", sa: "वर्षा", rashis: Object.freeze([3, 4]), rashiNames: Object.freeze([P.RASHI[3], P.RASHI[4]]) }),
+    Object.freeze({ index: 4, id: "sharad", name: "Śarad", sa: "शरद्", rashis: Object.freeze([5, 6]), rashiNames: Object.freeze([P.RASHI[5], P.RASHI[6]]) }),
+    Object.freeze({ index: 5, id: "hemanta", name: "Hemanta", sa: "हेमन्त", rashis: Object.freeze([7, 8]), rashiNames: Object.freeze([P.RASHI[7], P.RASHI[8]]) }),
+  ]);
+  const rtuOfRashi = (rashi) => RTUS[Math.floor(mod(rashi - 9, 12) / 2)];
+  function rtus(t1, t2) {
+    return sankrantis(t1, t2)
+      .filter((s) => s.index === rtuOfRashi(s.index).rashis[0])
+      .map((s) => {
+        const r = rtuOfRashi(s.index);
+        return {
+          ...r,
+          at: s.at,
+          sankranti: s,
+          sutra: "rtu = floor(((rashi - 9) mod 12) / 2), 0 = Shishira (Makara + Kumbha); begins at the true sankranti of its first rashi",
+          pramana: "पाठ",
+          source: "U3: SS 14.10 with 14.9 (ED:6283, 6295)",
+        };
+      });
+  }
+  /** U4: Saura nakshatras — the true sidereal Sun reaching k x 13 deg 20' (k x 800', k = 0..26). */
+  function saurNakshatras(t1, t2) {
+    const out = [];
+    for (let k = 0; k < 27; k++) {
+      const L = (k * 360) / 27;
+      for (const at of sunReaches(L, t1, t2)) {
+        out.push({
+          index: k,
+          number: k + 1,
+          name: P.NAKSHATRA[k],
+          longitude: L,
+          arcmin: k * 800,
+          at,
+          sutra: "true sidereal Sun = k x 13 deg 20' (k x 800', 0 = Ashvini)",
+          pramana: "पाठ (SS 2.64) + गणित",
+          source: "U4: SS 2.64 (800 kala a nakshatra); utsava.sunReaches",
+        });
+      }
+    }
+    return out.sort((a, b) => a.at - b.at);
+  }
+  /** The ayanas and viṣuvas in the sky: the Sun's sāyana longitude at 270°, 90°, 0°, 180° on the calendar's own ayanāṃśa (U5). */
   function cardinalInSky(t1, t2, opts = {}) {
-    const A = (t) => (typeof opts.ayanamsha === "number" ? opts.ayanamsha : S.ayanamshaSS(S.spandasOfDays(t)));
+    const A = (t) => P.ayanamshaAt(t, opts);
+    const isPlainSS = typeof opts.ayanamsha !== "number" && P.moonModel === "sūrya-siddhānta";
+    const src = isPlainSS ? "SS 3.9-3.12 (ayanāṃśa), dhruva frame" : "U5: sayana Sun on the calendar's own ayanamsha (D23a)";
+    const pramana = isPlainSS ? "पाठ (SS 3.9-3.12) + गणित" : "दृक् + स्वामी-परम्परा (Pardeep Sehrawat) (D23a)";
     const out = [];
     for (const [L, kind] of [[270, "uttarāyaṇa begins (the Sun turns north; north of the tropic the noon shadow is at its longest)"], [90, "dakṣiṇāyana begins (the Sun turns south; north of the tropic the noon shadow is at its shortest)"], [0, "vasanta viṣuva"], [180, "śarad viṣuva"]]) {
       const f = (t) => wrap180(P.placesAt(t).sun + A(t) - L);
       let a = t1, fa = f(a);
-      for (let b = t1 + 1; a < t2; b += 1) { const fb = f(b); if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (m <= lo || m >= hi) break; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push({ at: hi, sayana: L, kind, source: "SS 3.9-3.12 (ayanāṃśa), dhruva frame" }); } a = b; fa = fb; }
+      for (let b = t1 + 1; a < t2; b += 1) { const fb = f(b); if (fa < 0 && fb >= 0 && fb - fa < 90) { let lo = a, hi = b; while (hi - lo > 1e-9) { const m = (lo + hi) / 2; if (m <= lo || m >= hi) break; if (f(m) < 0) lo = m; else hi = m; } if (hi < t2) out.push({ at: hi, sayana: L, ayanamsha: A(hi), kind, sutra: `sayana Sun (true sidereal Sun + A) = ${L} deg`, pramana, source: src }); } a = b; fa = fb; }
     }
     return out.sort((a, b) => a.at - b.at);
+  }
+  /** U5: Both ayanas side by side — (a) SS 14.9 Makara and Karka sankrantis, and (b) the sky's sayana 270° and 90° (with vishuvas). */
+  function ayanas(t1, t2, opts = {}) {
+    const sankranti = sankrantis(t1, t2)
+      .filter((s) => s.index === 9 || s.index === 3)
+      .map((s) => ({
+        ...s,
+        ayana: s.index === 9 ? "uttarayana" : "dakshinayana",
+        sutra: `true sidereal Sun = ${s.index * 30} deg (${s.rashi} sankranti)`,
+        pramana: "पाठ + गणित",
+      }));
+    const sky = cardinalInSky(t1, t2, opts);
+    return {
+      sankranti,
+      sky,
+      sutra: "sankranti ayana (SS 14.9): Makara 270 deg and Karka 90 deg sidereal; sky ayana: sayana Sun (sidereal + A) at 270 deg and 90 deg",
+      pramana: "पाठ (SS 14.9) + दृक् + स्वामी-परम्परा (Pardeep Sehrawat) (D23a)",
+      source: "U5: SS 14.9 (ED:6283) and cardinalInSky",
+    };
   }
 
   // ── the day's kāla windows [unverified] ─────────────────────────────────────────────────────────
@@ -261,7 +332,39 @@
     { id: "mesha-sankranti", name: "Meṣa Saṅkrānti (solar new year)", solar: 0 },
     { id: "karka-sankranti", name: "Karka Saṅkrānti", solar: 3 },
     { id: "tula-sankranti", name: "Tulā Saṅkrānti", solar: 6 },
-  ].map(Object.freeze));
+  ].map((r) => {
+    const SV = "स्वामी-परम्परा (Pardeep Sehrawat)";
+    if (typeof r.solar === "number") {
+      return Object.freeze({
+        ...r,
+        sutra: `true sidereal Sun = ${r.solar * 30} deg (${P.RASHI[r.solar]} sankranti); punya = disc x 60 / bhukti nadi (SS 14.11); day with most daylight punya`,
+        pramana: "पाठ (SS 14.3-11, K3) + इतर (choice of civil day)",
+        ruleSource: "U1, U2, U6: SS 14.3-11, 4.1-3; utsava.js",
+      });
+    }
+    if (r.after) {
+      return Object.freeze({
+        ...r,
+        sutra: `${r.after} civil day N + ${r.days} (sunrise to sunrise, K3)`,
+        pramana: "इतर (unverified practice) + पाठ (K3)",
+        ruleSource: "U6: utsava.js RULES",
+      });
+    }
+    const parts = [
+      `amanta ${r.month}${r.purnimanta ? ` (purnimanta ${r.purnimanta})` : ""} ${r.paksha} tithi ${r.tithi}`,
+      `kala = ${r.kala}`,
+      `prefer = ${r.prefer}`,
+    ];
+    if (r.viddha) parts.push(`vedha-free at ${r.viddha}`);
+    if (r.avoid) parts.push(`avoid ${r.avoid.join(", ")}${r.bhadra ? ` (${r.bhadra})` : ""}`);
+    if (r.tradition) parts.push(`tradition = ${r.tradition} (D16)`);
+    return Object.freeze({
+      ...r,
+      sutra: parts.join("; ") + "; civil day sunrise to sunrise (K3)",
+      pramana: r.tradition ? `इतर (unverified practice) + ${SV} (D16) + पाठ (K3)` : "इतर (unverified practice) + पाठ (K3)",
+      ruleSource: "U6: utsava.js RULES",
+    });
+  }));
 
   /** The span of tithi `idx` (1…30) in the month that starts at the new moon `monthStart`. */
   function tithiSpan(monthStart, idx) {
@@ -343,7 +446,7 @@
         const d = dayOfRule(r, m.start, site, opts);
         if (d === null) { unplaced.push({ id: r.id, name: r.name, month: m.name, reason: `no civil day near the tithi has the ${r.kala} window at this place` }); continue; }
         const note = r.month === m.name ? r.note : [r.note, "kṣaya māsa: " + m.name + " also holds the rites of " + m.kshayaDropped + " [" + UNVERIFIED + "]"].filter(Boolean).join("; ");
-        if (d.N >= Math.floor(t1) && d.N < t2) out.push({ id: r.id, name: r.name, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name + (r.purnimanta ? " (pūrṇimānta " + r.purnimanta + ")" : ""), paksha: r.paksha, tithi: r.tithi, kala: r.kala, ...d, note, status: UNVERIFIED });
+        if (d.N >= Math.floor(t1) && d.N < t2) out.push({ id: r.id, name: r.name, tradition: r.tradition, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name + (r.purnimanta ? " (pūrṇimānta " + r.purnimanta + ")" : ""), paksha: r.paksha, tithi: r.tithi, kala: r.kala, ...d, sutra: r.sutra, pramana: r.pramana, source: r.ruleSource, note, status: UNVERIFIED });
       }
       t = m.end + 0.01;
     }
@@ -358,14 +461,14 @@
         const gap = s.at < W.rise ? W.rise - s.at : s.at > W.set ? s.at - W.set : 0;
         if (!best || sh > best.sh + 1e-12 || (best.sh === 0 && sh === 0 && gap < best.gap)) best = { N, sh, gap };
       }
-      if (best && best.N >= Math.floor(t1) && best.N < t2) out.push({ id: r.id, name: r.name, N: best.N, civil: K.civilFromKaliDay(best.N, "gregorian"), sankranti: s.at, punya: s.punya, kind: s.kind, source: s.source + "; puṇya SS 14.11", status: "the saṅkrānti and its puṇya time: SS; the choice of day: " + UNVERIFIED });
+      if (best && best.N >= Math.floor(t1) && best.N < t2) out.push({ id: r.id, name: r.name, N: best.N, civil: K.civilFromKaliDay(best.N, "gregorian"), sankranti: s.at, punya: s.punya, kind: s.kind, sutra: r.sutra, pramana: r.pramana, source: s.source + "; puṇya SS 14.11", status: "the saṅkrānti and its puṇya time: SS; the choice of day: " + UNVERIFIED });
     }
-    for (const r of rules) if (r.after) for (const f of out.filter((x) => x.id === r.after)) out.push({ id: r.id, name: r.name, N: f.N + r.days, civil: K.civilFromKaliDay(f.N + r.days, "gregorian"), status: UNVERIFIED });
+    for (const r of rules) if (r.after) for (const f of out.filter((x) => x.id === r.after)) out.push({ id: r.id, name: r.name, N: f.N + r.days, civil: K.civilFromKaliDay(f.N + r.days, "gregorian"), sutra: r.sutra, pramana: r.pramana, source: r.ruleSource, status: UNVERIFIED });
     // rules no day could hold (polar day or night, no moonrise) are listed, not thrown: one rule must not lose the year
     return Object.defineProperty(out.sort((a, b) => a.N - b.N), "unplaced", { value: unplaced, enumerable: false });
   }
 
-  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => utsavaOf(P.withSine(name), S.withSine(name), D, K, U && U.withSine(name)), DISC, MEAN_SUN, SHADASHITI, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, sunReaches,
+  return Object.freeze({ panchanga: P, withPanchanga: (p) => build(p), withSine: (name) => utsavaOf(P.withSine(name), S.withSine(name), D, K, U && U.withSine(name)), DISC, MEAN_SUN, SHADASHITI, RTUS, RULES, UNVERIFIED, sunDisc, moonDisc, punyakala, sankrantis, rtuOfRashi, rtus, saurNakshatras, ayanas, sunReaches,
     shadashitimukhas, pitrDays, cardinalInSky, kalaWindows, moonEvent, moonrise, moonset, tithiSpan, dayOfRule, festivals, candraDarshana });
   }
   return build(P);

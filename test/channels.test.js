@@ -9,7 +9,7 @@ test('W.CHANNELS covers every export of web.js exactly once', () => {
   for (const k of exported) assert.ok(named.includes(k), `${k} has no channel`);
   for (const k of named) assert.ok(exported.includes(k), `${k} is named but not served`);
   assert.equal(new Set(named).size, named.length, 'no name in two channels');
-  assert.deepEqual(Object.keys(W.CHANNELS), ['star', 'graha', 'calendar', 'kalpa', 'drk', 'aside']);
+  assert.deepEqual(Object.keys(W.CHANNELS), ['star', 'graha', 'calendar', 'kalpa', 'drk', 'aside', 'anka']);
 });
 
 test('the aside channel is where the Julian day is read: daysOfJd/jdOfDays invert, KALI_JD0 is meridian.js\'s', () => {
