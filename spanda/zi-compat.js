@@ -48,7 +48,7 @@ const DU = require('../yantra/drk-udaya.js');
 const NM = require('./zi-names.js');
 const horaOn = require('./zi-hora.js');
 
-// ── सोपान १ · the lattice (D1) ───────────────────────────────────────────────────────────────────────────────────────
+// ── सोपान 1 · the lattice (D1) ───────────────────────────────────────────────────────────────────────────────────────
 const N = K.SPANDAS_PER_DAY;                                  // 656,100,000,000 = 30⁸, one turn of the star-wheel
 const Y = 1582237828n /* R: turns in a mahāyuga, SS 1.34 */, SAVANA = 1577917828n /* sāvana days, SS 1.37 */, YV = 4320000n /* solar years, SS 1.15 */;
 const RASI = N / 12n, HORA = N / 24n, NAK = N / 27n, PADA = N / 108n, AMSA = N / 360n, KALA = N / 21600n, VIKALA = KALA / 60n;
@@ -252,7 +252,7 @@ function panchanga(T, G, D, dm, aharLoc, Tloc) {
   lazy(out, 'masa', () => {   // ZI's month: the new moons by elongation, the saṅkrāntis between them by the served Sun (both frame-free)
     const rMS = MEAN_GATI.chandra - MEAN_GATI.surya, amaPrev = prevCross(T, elong, 0n, rMS), amaNext = nextCross(T, elong, 0n, rMS), purNext = nextCross(T, elong, Q2, rMS);
     const rA = Number(grahaAt.lite(amaPrev).S / RASI), rB = Number(grahaAt.lite(amaNext).S / RASI), nSank = (rB - rA + 12) % 12;
-    const amanta = nSank === 0 ? rB : rB === 0 && rA === 11 ? 0 : rB, adhika = nSank === 0, purnimanta = ti >= 15 ? (amanta + 1) % 12 : amanta;
+    const amanta = nSank === 0 ? (rB + 1) % 12 : rB === 0 && rA === 11 ? 0 : rB, adhika = nSank === 0, purnimanta = ti >= 15 ? (amanta + 1) % 12 : amanta;
     return { amanta: NM.masa[amanta], purnimanta: NM.masa[purnimanta], adhika, kshaya: nSank === 2, saura: NM.sauraMasa[sauraR], sauraRasi: NM.rasi[sauraR], amaPrev, amaNext, purNext }; });
   return out;
 }

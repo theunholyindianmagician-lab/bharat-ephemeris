@@ -10,8 +10,8 @@ const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs')
 
 const R = path.resolve(__dirname, '..') + '/yantra/patha/', MER = require('../yantra/meridian.js');
 const HOME = require('os').homedir() + '/';
-const SPH = HOME + 'Projects/sphuta/';
-const WEB = HOME + 'Projects/bharat-ephemeris-web/';
+const SPH = [HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/sphuta/', HOME + 'Projects/sphuta/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/sphuta/');
+const WEB = [HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/', HOME + 'Projects/bharat-ephemeris-web/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/');
 const HARVEST = HOME + 'Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';
 const OUT = path.join(__dirname, 'parts');
 const YEARS = [2026, 2027, 2028, 2029, 2030];

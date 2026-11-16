@@ -14,7 +14,7 @@ function varga(sp, n) { const r = Number(sp / RASI), f = sp % RASI, odd = r % 2 
     case 16: return w([0, 4, 8][mov] + p); case 20: return w([0, 8, 4][mov] + p); case 24: return w((odd ? 4 : 3) + p); case 27: return w([0, 3, 6, 9][ele] + p);
     case 40: return w((odd ? 0 : 6) + p); case 45: return w([0, 4, 8][mov] + p); case 60: return w(r + p); } return r; }
 
-/* ── सोपान ८ · विंशोत्तरी (BPHS 46) — 5 levels, SS sidereal year = Y/YV days ─────────── */
+/* ── सोपान 8 · विंशोत्तरी (BPHS 46) — 5 levels, SS sidereal year = Y/YV days ─────────── */
 const DASHA = [['ketu', 7n], ['shukra', 20n], ['surya', 6n], ['chandra', 10n], ['mangala', 7n], ['rahu', 18n], ['guru', 16n], ['shani', 19n], ['budha', 17n]];
 const K4 = 120n ** 4n; // all five levels are integers in units of yr/120⁴
 function vimshottari(Tb, moonB, T) {
@@ -28,7 +28,7 @@ function vimshottari(Tb, moonB, T) {
     while (c + sp2 <= elapsed) { c += sp2; j = (j + 1) % 9; sp2 = sub * DASHA[j][1] / 120n; } L = { lord: DASHA[j][0], from: c, span: sp2, idx: j }; levels.push(L); }
   out.elapsed = elapsed; out.toT = k4 => Tb + k4 * Y * N / (YV * K4); return out; }
 
-/* ── सोपान ९ · अष्टकवर्ग (BPHS 66: 337 bindu) & गोचर-वेध (BPHS 69) ─────────────────── */
+/* ── सोपान 9 · अष्टकवर्ग (BPHS 66: 337 bindu) & गोचर-वेध (BPHS 69) ─────────────────── */
 const AV = { surya: [[1, 2, 4, 7, 8, 9, 10, 11], [3, 6, 10, 11], [1, 2, 4, 7, 8, 9, 10, 11], [3, 5, 6, 9, 10, 11, 12], [5, 6, 9, 11], [6, 7, 12], [1, 2, 4, 7, 8, 9, 10, 11], [3, 4, 6, 10, 11, 12]],
   chandra: [[3, 6, 7, 8, 10, 11], [1, 3, 6, 7, 10, 11], [2, 3, 5, 6, 9, 10, 11], [1, 3, 4, 5, 7, 8, 10, 11], [1, 4, 7, 8, 10, 11, 12], [3, 4, 5, 7, 9, 10, 11], [3, 5, 6, 11], [3, 6, 10, 11]],
   mangala: [[3, 5, 6, 10, 11], [3, 6, 11], [1, 2, 4, 7, 8, 10, 11], [3, 5, 6, 11], [6, 10, 11, 12], [6, 8, 11, 12], [1, 4, 7, 8, 9, 10, 11], [1, 3, 6, 10, 11]],
@@ -47,7 +47,7 @@ function gochara(natalMoonR, rasiOf) { const out = {}; for (const g of SEVEN) { 
     if (((rasiOf[o] - natalMoonR + 12) % 12) + 1 === v) { vedha = o; break; } } out[g] = { bhava: h, shubha: !!v, vedha }; }
   for (const g of ['rahu', 'ketu']) out[g] = { bhava: ((rasiOf[g] - natalMoonR + 12) % 12) + 1, shubha: null, vedha: null }; return out; }
 
-/* ── सोपान १० · ग्रहण-सम्भावना (SS 4.2–11 bimba from gati; lunar exact, solar without lambana) ── */
+/* ── सोपान 10 · ग्रहण-सम्भावना (SS 4.2–11 bimba from gati; lunar exact, solar without lambana) ── */
 function grahana(Tp, lunar) { const g = grahaGati(Tp), gS = g.surya.gati, gM = g.chandra.gati, mS = MEAN_GATI.surya, mM = MEAN_GATI.chandra;
   const moon = 480n * gM * KALA / (15n * mM), sun = 6500n * gS * KALA / (15n * mM), tamo = (1600n * gM - 4900n * mS) * KALA / (15n * mM); // yojana ÷ 15 → kalā at the Moon's orbit
   const sara = g.chandra.sara < 0n ? -g.chandra.sara : g.chandra.sara, chadaka = lunar ? tamo : sun, grasa = (chadaka + moon) / 2n - sara;

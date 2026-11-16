@@ -36,7 +36,7 @@ test('decoder: the place rule on single syllables and a known word', () => {
 
 test('Āryabhaṭa Gītikā 3: every revolution word in the edition decodes to the stated number', () => {
   const html = read('aryabhata-full-edition.html');
-  const iast = iastOf(verse(html, '१.१'));
+  const iast = iastOf(verse(html, '1.1'));
   const words = { khyughṛ: 4320000n, cayagiyiṅśuchlṛ: 57753336n, 'ṅiśibuṇḷṣkhṛ': 1582237500n, 'ḍhuṅvighva': 146564n, khricyubha: 364224n, bhadlijhnukhṛ: 2296824n };
   for (const [w, n] of Object.entries(words)) {
     assert.ok(iast.includes(w), `edition IAST carries ${w}`);
@@ -60,15 +60,15 @@ test('the dataset copy agrees with the decode (Saturn 146,564, rotations 1,582,2
 });
 
 test('witness readings that make the formulas follow are kept', () => {
-  assert.ok(iastOf(verse(read('aryabhata-full-edition.html'), '३.९')).includes('anulomagatirnausthaḥ'));
-  const m = iastOf(verse(read('madhava-full-edition.html'), '१.१'));
+  assert.ok(iastOf(verse(read('aryabhata-full-edition.html'), '3.9')).includes('anulomagatirnausthaḥ'));
+  const m = iastOf(verse(read('madhava-full-edition.html'), '1.1'));
   assert.ok(m.includes('vyāsasāgarābhihate') && m.includes('triśarādiviṣama'));       // 3, 5, … : śara = 5
-  const b = iastOf(verse(read('brahmagupta-full-edition.html'), '१२.२१'));
+  const b = iastOf(verse(read('brahmagupta-full-edition.html'), '12.21'));
   assert.ok(b.includes('bhujayogārdhacatuṣṭayabhujonaghātāt'));                       // (s−a)(s−b)(s−c)(s−d)
 });
 
 test('verses whose Sanskrit does not state the formula shown carry an "unverified" flag', () => {
-  const flags = [['madhava-full-edition.html', '१.२'], ['brahmagupta-full-edition.html', '१८.३०-३२'], ['brahmagupta-full-edition.html', '१८.६४-६५'], ['bhaskara-full-edition.html', '१.१'], ['bhaskara-full-edition.html', '२.१']];
+  const flags = [['madhava-full-edition.html', '1.2'], ['brahmagupta-full-edition.html', '18.30-32'], ['brahmagupta-full-edition.html', '18.64-65'], ['bhaskara-full-edition.html', '1.1'], ['bhaskara-full-edition.html', '2.1']];
   for (const [f, v] of flags) assert.match(verse(read(f), v), /अप्रमाणित: [^<]*Unverified/, `${f} ${v}`);
 });
 
@@ -219,7 +219,7 @@ test('[ṛṣi-pāṭha RP-07] the Sūrya-Siddhānta edition\'s Devanāgarī and
 test('[ṛṣi-pāṭha RP-01, RP-02, RP-06] corrected readings do not come back outside the dated correction notes', () => {
   const ed = read('surya-siddhanta-full-edition.html').replace(/<p><span class="lbl decode fix">[\s\S]*?<\/p>/g, '');
   const OLD = ['तांरपात्रं', 'tāṃrapātraṃ', 'छेच्केद्', '।। checked', 'अस्त्मयोदयौ', 'कृष्ततनु',                               // RP-01, RP-02, RP-07
-    'अर्ध-व्यास √(R² − क्रान्तिज्या²)', 'षष्ठ्या = ६० से', 'षष्ठि-भाजिताः', 'उसमें फल का गुणन करें', 'एकज्या-अर्ध-गतः छेदः',      // RP-06: 3.35, 4.13, 4.14, 4.26, 5.7
+    'अर्ध-व्यास √(R² − क्रान्तिज्या²)', 'षष्ठ्या = 60 से', 'षष्ठि-भाजिताः', 'उसमें फल का गुणन करें', 'एकज्या-अर्ध-गतः छेदः',      // RP-06: 3.35, 4.13, 4.14, 4.26, 5.7
     'छेद एकज्या का आधा है', 'half the <em>ekajyā</em>', 'cheda = ekajyā ⁄ 2', 'cheda = <em>R</em> ⁄ 2', 'cheda = <em>R</em>/2',
     'इन्दोः भानोः = चन्द्र और सूर्य के लिए', 'सूर्य-चन्द्र पर दिशा-विपर्यय करें', 'कृष्णता-अरुणम्', 'में कृष्णता प्रमुख कही गई',       // 6.9, 6.23
     'सूर्य से बारह अंश आगे बढ़ जाने पर', 'तो उन्हें जोड़ो, भिन्न दिशा में हों तो घटाओ', 'भू-कर्ण (पृथ्वी-त्रिज्या', 'करण (प्रेक्षण या सिद्ध करण)', // 10.1, 10.6, 12.84, 3.11

@@ -13,8 +13,8 @@ const fs = require('node:fs'), path = require('node:path');
 
 const DIR = path.join(__dirname, '..', 'yantra', 'patha', 'editions');
 const PINS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'pinned-lines.json'), 'utf8'));
-const DECLARED = ['bhaskara', 'brahmagupta', 'madhava', 'pingala', 'sulba'].map((n) => `${n}-full-edition.html`);
-const PENDING = ['aryabhata', 'maha-grantha', 'panini-rahasya', 'parashara-rahasya', 'surya-siddhanta'].map((n) => `${n}-full-edition.html`);
+const DECLARED = ['bhaskara', 'brahmagupta', 'madhava', 'pingala', 'sulba', 'aryabhata', 'maha-grantha', 'panini-rahasya', 'parashara-rahasya', 'surya-siddhanta'].map((n) => `${n}-full-edition.html`);
+const PENDING = [];
 const DARK = /prefers-color-scheme:\s*dark/, META = /<meta name="color-scheme" content="light dark"\/>/, ROOT = /:root\{color-scheme:light dark\}/;
 
 test('the five research digests declare light and dark to the browser, on their pinned line counts', () => {
@@ -22,7 +22,7 @@ test('the five research digests declare light and dark to the browser, on their 
     const src = fs.readFileSync(path.join(DIR, f), 'utf8'), lines = src.split('\n');
     assert.match(src, DARK, `${f} has a dark rule`);
     assert.match(lines.find((l) => l.includes('name="viewport"')) || '', META, `${f}: the declaration rides the viewport line`);
-    assert.match(lines.find((l) => l.startsWith('<style>')) || '', ROOT, `${f}: :root{color-scheme} opens the style`);
+    assert.match(lines.find((l) => l.includes('<style')) || '', ROOT, `${f}: :root{color-scheme} opens the style`);
     assert.strictEqual(lines.length, PINS[`yantra/patha/editions/${f}`], `${f} keeps its pinned line count`);
   }
 });

@@ -11,7 +11,12 @@
  */
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), os = require('node:os');
 const ROOT = path.resolve(__dirname, '..'); process.chdir(ROOT);
-const candidates = [path.join(ROOT, 'node_modules', '.bin', 'esbuild'), process.env.ESBUILD, path.join(os.homedir(), 'Projects', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild')].filter(Boolean);
+const candidates = [
+  path.join(ROOT, 'node_modules', '.bin', 'esbuild'),
+  process.env.ESBUILD,
+  path.join(os.homedir(), 'Projects', '03_BHARAT_EPHEMERIS_WEB_APP', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild'),
+  path.join(os.homedir(), 'Projects', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild'),
+].filter(Boolean);
 const esbuild = candidates.find((p) => fs.existsSync(p));
 if (!esbuild) { console.error('build: esbuild not found (npm i -D esbuild, or set ESBUILD)'); process.exit(2); }
 const sha = cp.execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(), dirty = cp.execSync('git status --porcelain -- yantra spanda', { encoding: 'utf8' }).trim() ? '-dirty' : '';

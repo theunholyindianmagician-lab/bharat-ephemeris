@@ -1,6 +1,6 @@
 {
  "epoch": "Kali start, Laṅkā midnight (ahargaṇa 0)",
- "step": "1 ghaṭī = N/60 spandas (N = 2⁷·3⁸·5⁹)",
+ "step": "1 civil ghaṭī = 1/60 civil day = N·R/(60·S) spandas of the turn (N = 30⁸, D1/D1c)",
  "unitsPerAU": "30^14",
  "GMsun_AU3_day2": 0.0002959083398746675,
  "masses": {

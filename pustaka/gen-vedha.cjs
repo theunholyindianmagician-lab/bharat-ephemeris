@@ -210,9 +210,10 @@ const loadedBy = (f) => { const base = path.basename(f); const pg = PAGES.filter
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // 39 and Appendix H — the other engines, and every source file
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const findP = (p) => [HOME + p, HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/' + p.replace(/^Projects\//, ''), HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/' + p.replace(/^Projects\//, '')].find((d) => fs.existsSync(d)) || (HOME + p);
 const CODEBASES = [
-  ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka (SSP)', HOME + 'Projects/surya-siddhanta-purnanka-engine/'], ['Vedic Ghaḍī', HOME + 'Projects/vedic-ghadi/'], ['sphuta', HOME + 'Projects/sphuta/'],
-  ['bharatephemeris.com (bharat-ephemeris-web)', HOME + 'Projects/bharat-ephemeris-web/'], ['mangalkaalyantra', HOME + 'Projects/mangalkaalyantra/'], ['jyotish-deep-report', HOME + 'Projects/jyotish-deep-report/'],
+  ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka (SSP)', findP('Projects/surya-siddhanta-purnanka-engine/')], ['Vedic Ghaḍī', findP('Projects/vedic-ghadi/')], ['sphuta', findP('Projects/sphuta/')],
+  ['bharatephemeris.com (bharat-ephemeris-web)', findP('Projects/bharat-ephemeris-web/')], ['mangalkaalyantra', findP('Projects/mangalkaalyantra/')], ['jyotish-deep-report', findP('Projects/jyotish-deep-report/')],
   ['Bhārat Sovereign Engine', HOME + 'Desktop/BHARAT-SOVEREIGN-ENGINE/']];
 const isSrc = (f) => /\.(js|cjs|mjs|ts|tsx|mts|py)$/.test(f) && !/node_modules|\/dist\/|\.min\.|__tests__|\.test\.|(^|\/)test_|(^|\/)tests?\/|\.d\.ts$|fixtures/.test(f);
 const INDEX = CODEBASES.map(([name, repo]) => { if (!fs.existsSync(repo)) return { name, repo, missing: true };

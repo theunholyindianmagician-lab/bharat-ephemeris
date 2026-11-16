@@ -29,8 +29,8 @@ const ZI_ASSET = '4f9e3804-aea2-4ed3-8aae-6c01678caf77.js';
 const NUMBERS = 'verification/v10-vs-v9-numbers.md';
 const MAX_BUFFER = 512 * 1024 * 1024;
 const DEFAULTS = {
-  spanda: '/Users/theunholyindianmagician/Projects/_worktrees/spanda-v10',
-  web: '/Users/theunholyindianmagician/Projects/_worktrees/web-yantra',
+  spanda: '/Users/theunholyindianmagician/Projects/01_KHAGOLA_CORE_ENGINES/spanda-observatory',
+  web: '/Users/theunholyindianmagician/Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web',
 };
 
 function parseArgs(argv) {

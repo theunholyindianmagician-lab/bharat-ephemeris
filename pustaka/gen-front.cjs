@@ -32,9 +32,10 @@ const Y3 = SA.lunarYear(P.sunrise(K.kaliDayFromCivil(DATE3), SITE), P);
 const LAT4 = MER.UJJAYINI_LAT_DEG.toFixed(4), LON4 = MER.MERIDIAN_DEG.toFixed(4), REC4 = MER.RECORD_MERIDIAN_DEG.toFixed(4);
 
 // ── the codebases edition 2 read (as in gen-vedha.cjs), with the KAAL repository gen-shastra.cjs read ──
-const CODEBASES = [['bharat-ephemeris', ENGR], ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka', HOME + 'Projects/surya-siddhanta-purnanka-engine/'], ['vedic-ghadi', HOME + 'Projects/vedic-ghadi/'],
-  ['sphuta', HOME + 'Projects/sphuta/'], ['bharatephemeris.com', HOME + 'Projects/bharat-ephemeris-web/'], ['mangalkaalyantra', HOME + 'Projects/mangalkaalyantra/'],
-  ['jyotish-deep-report', HOME + 'Projects/jyotish-deep-report/'], ['Bhārat Sovereign Engine', HOME + 'Desktop/BHARAT-SOVEREIGN-ENGINE/'], ['kaal-sacred-discovery', HOME + 'Desktop/KAAL-Sacred-Discovery/']];
+const findP = (p) => [HOME + p, HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/' + p.replace(/^Projects\//, ''), HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/' + p.replace(/^Projects\//, '')].find((d) => fs.existsSync(d)) || (HOME + p);
+const CODEBASES = [['bharat-ephemeris', ENGR], ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka', findP('Projects/surya-siddhanta-purnanka-engine/')], ['vedic-ghadi', findP('Projects/vedic-ghadi/')],
+  ['sphuta', findP('Projects/sphuta/')], ['bharatephemeris.com', findP('Projects/bharat-ephemeris-web/')], ['mangalkaalyantra', findP('Projects/mangalkaalyantra/')],
+  ['jyotish-deep-report', findP('Projects/jyotish-deep-report/')], ['Bhārat Sovereign Engine', HOME + 'Desktop/BHARAT-SOVEREIGN-ENGINE/'], ['kaal-sacred-discovery', HOME + 'Desktop/KAAL-Sacred-Discovery/']];
 const HEADS = CODEBASES.filter(([, r]) => fs.existsSync(r)).map(([n, r]) => `${n} ${git(r, 'log', '-1', '--format=%h').trim()}`);
 const GONE = CODEBASES.filter(([, r]) => !fs.existsSync(r)).map(([n]) => n);
 

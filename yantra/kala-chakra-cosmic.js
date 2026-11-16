@@ -4,7 +4,7 @@
  * kala-chakra-cosmic.js — Micro-Time to Macro-Time Cosmic Chronometry
  *
  * Implements the complete chronological architecture of Surya-Siddhanta Chapter 1:
- * - From the micro-spanda (0.26 µs) and human breath (prāṇa = 4s)
+ * - From the micro-spanda (0.13 µs) and human breath (prāṇa = 4s)
  * - Through civil days, synodic lunar months (pitṛ-ahorātra) and solar years (divya-ahorātra)
  * - To the Caturyuga 4:3:2:1 dharma harmonic, Manvantaras, Sandhyās
  * - To the Day of Brahmā (Kalpa = 4.32 billion years) and the 100-year Lifespan of Brahmā (311.04 trillion years)

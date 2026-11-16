@@ -28,7 +28,7 @@ test('at a midnight on the engine clock the sāvana face is exactly {ahargaṇa,
   }
 });
 
-test('both faces are ONE instant: the sāvana fraction × R/S lands on the nākṣatra residue (to 2 spandas = 0.13 µs), at 12 instants and 3 places', () => {
+test('both faces are ONE instant: the sāvana fraction × R/S lands on the nākṣatra residue (to 2 spandas = 0.26 µs), at 12 instants and 3 places', () => {
   for (const jd of [2451545.0, 2456000.25, 2461347.0, 2466000.75]) for (const lon of [W.MERIDIAN_DEG, 77.21, 18.4]) {
     const f = W.faces(jd, lon);
     const fromSavana = f.savana.ahargana * SD.num / SD.den + f.savana.spandas * R / S;   // civil day → turn-spandas, the day's fraction × R/S

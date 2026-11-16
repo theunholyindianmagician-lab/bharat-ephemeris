@@ -12,8 +12,8 @@ const path = require('path'), fs = require('fs'), crypto = require('crypto'), { 
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', MER = require('../yantra/meridian.js');   // the one engine; its text tier
-const P = require('os').homedir() + '/Projects/';
-const REPO = { beo: P + 'bharat-ephemeris-offline/', ssp: ENGR + 'yantra/', sphuta: P + 'sphuta/', ghadi: P + 'vedic-ghadi/', web: P + 'bharat-ephemeris-web/' };
+const findRepo = (rel) => [P + rel, P + '01_KHAGOLA_CORE_ENGINES/' + rel, P + '03_BHARAT_EPHEMERIS_WEB_APP/' + rel].find((d) => fs.existsSync(d)) || (P + rel);
+const REPO = { beo: findRepo('bharat-ephemeris-offline/'), ssp: ENGR + 'yantra/', sphuta: findRepo('sphuta/'), ghadi: findRepo('vedic-ghadi/'), web: findRepo('bharat-ephemeris-web/') };
 const OUT = path.join(__dirname, 'parts'), DATA = path.join(__dirname, 'data');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
