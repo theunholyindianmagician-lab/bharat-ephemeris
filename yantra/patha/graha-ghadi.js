@@ -1,11 +1,11 @@
 /* graha-ghadi.js — ग्रह-घड़ी, the graha clocks, the nine manas and the pitr face (Phase B, STEP 1b).
- * प्रमाण: पाठ (SS 1.13-14, 1.29-34, 1.45-47, 1.55, 2.64-66, 12.74, 14.1-2, 14.14, 14.21) · गणित · स्वामी-परम्परा (Pardeep Sehrawat):
+ * प्रमाण: पाठ (SS 1.13-14, 1.17, 1.29-34, 1.45-47, 1.55, 2.64-66, 12.74, 14.1-2, 14.14, 14.21) · गणित · स्वामी-परम्परा (Pardeep Sehrawat):
  * G2 (owner 2026-11-09T21:23Z "हर ग्रह की घड़ी", 21:18Z "एक ही") and M08 (the pitr day = krishna paksha, मुख्य tier, D-TIER 2026-11-03)
  *
  * t = civil days since midnight at Lanka at the Kali epoch on the D13 line, an exact rational (the door passes it). The text's counts
  * are read from sphuta.js (REV, RISINGS, YUGA_DAYS) and ss-graha.js (PLANETS, YEARS_GONE); none is typed here.
  *   G1 bhagana clock          R = t rev / Y, Y = the civil days of a yuga (SS 1.37); whole = floor(R), r = R - whole, exact. At t = 0
- *                             (SS 1.45-47: 452 3/4 yugas of motion gone) every graha stands at Mesha 0, the Moon's apogee at 90 deg
+ *                             (SS 1.45-47: 1,953,720,000 years to the end of the Krta; with the Treta and the Dvapara of SS 1.17, 452 3/4 yugas of motion gone) every graha stands at Mesha 0, the Moon's apogee at 90 deg
  *                             and Rahu at 180 deg, Rahu running backward: lambda = 360 frac(e + R), e = frac(rev YEARS_GONE / REV_sun)
  *                             (westward: 360 frac(-(e + R))). पाठ + गणित.
  *   G2 one formula            every clock's r is cut by kala-vibhaga.vibhaga (K2, K4, K5, K7-K9) plus rashi floor(12 r) and nakshatra
@@ -101,7 +101,7 @@
       revolutions: V(Object.freeze({ R: c.R, whole: c.whole, r: c.r }),
         `R = t rev / Y (Y = civil days a yuga); whole = floor(R), r = R - whole${b.label ? "; the count is the shighrocca's" : ""}`, PRAMANA.G1, `G1: SS 1.29-34; ${b.of}; Y = sphuta.YUGA_DAYS (SS 1.37)`),
       longitude: V(place, `${epoch}; e = frac(rev YEARS_GONE / REV_sun) = ${c.e.num}/${c.e.den} (the place at t = 0)`, PRAMANA.G1,
-        "G1: SS 1.45-47 (452 3/4 yugas gone at the Kali start: ss-graha.YEARS_GONE / sphuta.REV.sun), SS 1.29-34"),
+        "G1: SS 1.45-47 (1,953,720,000 years to the end of the Krta) and SS 1.17 (the Treta and the Dvapara, 3/10 and 2/10 of a yuga): 452 3/4 yugas at the Kali start (ss-graha.YEARS_GONE / sphuta.REV.sun); SS 1.29-34"),
       meanLongitude: b.label ? V(sunPlace, "mean place = the Sun's mean place (its own count is the shighrocca's)", PRAMANA.G3, "G3: SS 1.29-30; ss-graha.js meanPlaces (mean = the Sun's for the inner two)", { label: "shighrocca" })
         : V(place, "mean place = lambda (the clock's own place)", PRAMANA.G1, "G1: SS 1.29-34, 1.45-47"),
       cut: KV.vibhaga(c.r, { graha: true, place: c.p }),

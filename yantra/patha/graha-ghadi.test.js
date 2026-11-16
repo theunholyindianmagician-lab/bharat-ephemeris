@@ -137,3 +137,16 @@ test('[G2 as written] every clock: rashi floor(12 r), nakshatra floor(27 r); the
   assert.deepEqual(at('rahu'), [7, 17, 10, 22], 'Rahu (from 180 deg, backward): r 0.651888 cuts to 7 and 17; its place 305.3203 deg is rashi 10, nakshatra 22');
   assert.deepEqual(at('surya'), [6, 15, 6, 15], 'Surya stood at Mesha 0: r 0.568081, the two agree');
 });
+
+test('[G1 by meaning] the years gone at the Kali start: SS 1.45-47 give 1,953,720,000 to the end of the Krta (ED:835-837); the Treta and the Dvapara (SS 1.17, ED:437-439) make 452 3/4 yugas', () => {
+  const src = GG.grahaGhadi({ num: 0n, den: 1n }).bodies.rahu.longitude.source;
+  assert.match(src, /SS 1\.45-47 \(1,953,720,000 years to the end of the Krta/);
+  assert.match(src, /SS 1\.17 \(the Treta and the Dvapara, 3\/10 and 2\/10 of a yuga\)/);
+  assert.match(src, /452 3\/4 yugas at the Kali start/);
+  assert.doesNotMatch(src, /SS 1\.45-47 \(452 3\/4/, 'SS 1.45-47 do not state 452 3/4');
+  const ed = fs.readFileSync(path.join(__dirname, 'editions/surya-siddhanta-full-edition.html'), 'utf8').split('\n');
+  assert.match(ed[436], /id="v1-17"/); assert.match(ed[438], /युगस्य दशमो भागश्चतुस्त्रिद्व्येकसङ्गुणः/);
+  assert.match(ed[834], /id="v1-47"/); assert.match(ed[836], /कृतस्यान्ते गता अमी/);
+  const S = require('./sphuta.js'), G = require('./ss-graha.js');
+  assert.equal(G.YEARS_GONE, 1953720000n + (3n + 2n) * S.REV.sun / 10n, 'YEARS_GONE = the end of the Krta + 3/10 + 2/10 of a yuga');
+});
