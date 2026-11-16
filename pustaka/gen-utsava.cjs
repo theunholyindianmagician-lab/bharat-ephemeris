@@ -9,10 +9,10 @@ const path = require('path'), fs = require('fs'), { execFileSync } = require('ch
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const R = path.resolve(__dirname, '..') + '/yantra/patha/', MER = require('../yantra/meridian.js');
-const HOME = require('os').homedir() + '/';
-const SPH = [HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/sphuta/', HOME + 'Projects/sphuta/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/sphuta/');
-const WEB = [HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/', HOME + 'Projects/bharat-ephemeris-web/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/');
-const HARVEST = HOME + 'Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const SPH = SRC.source('sphuta');
+const WEB = SRC.source('bharat-ephemeris-web');
+const HARVEST = SRC.source('BE-doc-work/harvest') + 'INDEX.md', HARVEST_LABEL = '~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';   // read through the one root; the label names where the harvest is kept
 const OUT = path.join(__dirname, 'parts');
 const YEARS = [2026, 2027, 2028, 2029, 2030];
 
@@ -152,7 +152,7 @@ ${shastra(`Sūrya-Siddhānta 14.3 · yantra/patha/editions/surya-siddhanta-full-
 ${table(`The chapters of Khaṇḍa III. ${src('pustaka/gen-utsava.cjs, gen-muhurta.cjs')}`, ['Ch.', 'Title', 'Contents'], CH.map(([n, t, c]) => tr([n, t, c])))}
 <h2 id="k3-1">The engines and their places · <span class="sa">यन्त्र और स्थान</span></h2>
 <p>Three of the owner's engines carry a festival calendar. They are read here at their commits: bharat-ephemeris ${BEO.h} (${BEO.d}), sphuta ${SPHH.h} (${SPHH.d}) and bharat-ephemeris-web ${WEBH.h} (${WEBH.d}), the source of bharatephemeris.com. bharat-ephemeris computes at a place. Its two tiers here are the default, “${esc(TIERS.def.label.label)}”, and the plain text, “${esc(TIERS.txt.label.label)}”. Its dṛk tier has no festival binding in the code. sphuta computes at a place (its default is Kailāśa; it is given Ujjayinī here). bharat-ephemeris-web computes one calendar for India, at noon IST, with no place.</p>
-${table('Blocks of the session transcripts on these topics (the harvest\'s own counts; their semantic and privacy review is pending, so nothing from them is printed as a finding). source: ' + HARVEST.replace(HOME, '~/') + ' · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
+${table('Blocks of the session transcripts on these topics (the harvest\'s own counts; their semantic and privacy review is pending, so nothing from them is printed as a finding). source: ' + HARVEST_LABEL + ' · sha256 ' + sha12(HARVEST), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], rows)}
 </section>`;
 }
 

@@ -51,6 +51,17 @@ function ujjainAkshaGanita(palabhaAngula = UJJAIN_PALABHA_ANGULA) {
   };
 }
 
+// the seven vāras from Sunday (index 0), the lord of each: the vāra of Kali day N is (N + 5) mod 7, the Kali epoch a Friday (SS 1.51)
+const VARAS_SANSKRIT = Object.freeze([
+  { name: 'रविवासरः (भानुवासरः)', lord: 'सूर्यः' },
+  { name: 'सोमवासरः (इन्दुवासरः)', lord: 'चन्द्रः' },
+  { name: 'मङ्गलवासरः (भौमवासरः)', lord: 'मङ्गलः' },
+  { name: 'बुधवासरः (सौम्यवासरः)', lord: 'बुधः' },
+  { name: 'गुरुवासरः (बृहस्पतिवासरः)', lord: 'गुरुः' },
+  { name: 'शुक्रवासरः (भृगुवासरः)', lord: 'शुक्रः' },
+  { name: 'शनिवासरः (मन्दवासरः)', lord: 'शनिः' },
+]);
+
 // ── 2. विशुद्ध सिद्धान्त अहर्गण साधन (Sūrya-Siddhānta 1.48–53) ────────────────
 /**
  * वर्षाणि व्यतीतानि द्वादशघ्नानि संह्वयेत् ।
@@ -92,15 +103,6 @@ function computeParamparikAhargana(kaliYearsElapsed, monthsElapsedInYear, tithis
   // 7. वार साधन: (अहर्गण + 5) mod 7
   // कलियुग का आरम्भ शुक्रवार (5) के सूर्योदय से हुआ था
   const varaIndex = Number((ahargana + 5n) % 7n);
-  const VARAS_SANSKRIT = [
-    { name: 'रविवासरः (भानुवासरः)', lord: 'सूर्यः' },
-    { name: 'सोमवासरः (इन्दुवासरः)', lord: 'चन्द्रः' },
-    { name: 'मङ्गलवासरः (भौमवासरः)', lord: 'मङ्गलः' },
-    { name: 'बुधवासरः (सौम्यवासरः)', lord: 'बुधः' },
-    { name: 'गुरुवासरः (बृहस्पतिवासरः)', lord: 'गुरुः' },
-    { name: 'शुक्रवासरः (भृगुवासरः)', lord: 'शुक्रः' },
-    { name: 'शनिवासरः (मन्दवासरः)', lord: 'शनिः' },
-  ];
 
   return {
     kaliYearsElapsed: K.toString(),
@@ -110,7 +112,7 @@ function computeParamparikAhargana(kaliYearsElapsed, monthsElapsedInYear, tithis
     totalTithis: totalTithis.toString(),
     kshayatithis: kshayatithis.toString(),
     ahargana: ahargana.toString(),
-    vara: VARAS_SANSKRIT[varaIndex],
+    vara: { ...VARAS_SANSKRIT[varaIndex] },
     varaIndex,
   };
 }
@@ -150,18 +152,79 @@ function computeIshtakala(sunriseLocalMinutes, currentLocalMinutes) {
 }
 
 // ── 4. पारम्परिक वैदिक सङ्कल्प पाठ (Traditional Vedic Saṅkalpa) ────────────────
-function generateVedicSankalpa() {
+/**
+ * The saṅkalpa of civil day N, the count: civil days since the Kali epoch, midnight at Laṅkā (the ahargaṇa of SS 1.50, the one
+ * seed; computeParamparikAhargana gives it from the years, months and tithis gone). Every number and name in it is computed from
+ * N; none is typed:
+ *   कलिगताब्द      = floor(N × REV_sun ÷ YUGA_DAYS): the Sun's whole revolutions since the Kali epoch, the Meṣādi years gone
+ *                    (sphuta.js REV.sun, YUGA_DAYS: SS 1.29 ED:598-600, 1.37 ED:708-710) — गणित on पाठ
+ *   कलि का चरण     = floor(4 × कलिगताब्द ÷ YEARS_KALI) + 1, the quarter of the Kali yuga (ss-kalpa.js K.YEARS_KALI)
+ *   विक्रम संवत्    = कलिगताब्द − KALI_VIKRAMA;  शालिवाहन शक = कलिगताब्द − KALI_SHAKA (ss-ahargana.js, where the eras' offsets
+ *                    are written [standard])
+ *   the saṃvatsara = SS 1.55 (ED:933-935) from mean Guru since creation, exact (ss-graha.js samvatsara, reading A), named in
+ *                    Devanāgarī by vedic-siddhanta-engine.js SAMVATSARA_NAMES
+ *   the vāra       = (N + 5) mod 7 from Sunday: the Kali epoch a Friday (SS 1.51 ED:886-888), as computeParamparikAhargana
+ *   the day's limbs at the civil day's sunrise at Ujjayinī (meridian.js UJJAYINI_LAT_DEG, on the meridian): by default the text's
+ *                    own calendar (panchanga.js on the text's true Sun and Moon, पाठ): the tithi and its pakṣa (SS 2.66
+ *                    ED:1931-1933), the next tithi when it begins before the next sunrise (civil ghaṭī and pala after sunrise), the
+ *                    nakṣatra and its pāda (2.64 ED:1907-1909), the yoga (2.65 ED:1919-1921), the karaṇa (half a tithi, 2.69
+ *                    ED:1965-1967; the four fixed 2.67 ED:1943-1945, the seven movable from Bava 2.68 ED:1954-1956),
+ *                    the lunar month (panchanga.js lunarMonth); the ayana (SS 14.9 ED:6281-6283: from the Makara saṅkrānti six months
+ *                    uttarāyaṇa, from Karka dakṣiṇāyana) and the ṛtu (14.10 ED:6293-6295: floor(((rāśi − 9) mod 12) / 2), Śiśira
+ *                    first, as utsava.js rtus) from the true Sun's rāśi at that sunrise.
+ *   opts.panchanga: the pañcāṅga of the same civil day N from another calendar of the same shape (web.js panchanga: the bīja
+ *                    tier's), used in place of the text's; the place in the formula stays Ujjayinī.
+ * The names are vedic-siddhanta-engine.js's lists (one list each). Digits are ASCII. Outside the Kali yuga (N before its epoch,
+ * or past ss-kalpa.js K.YEARS_KALI years) the formula's words do not hold, and it throws.
+ */
+function generateVedicSankalpa(ahargana, opts = {}) {
+  const whole = typeof ahargana === 'bigint' || Number.isSafeInteger(ahargana) || (typeof ahargana === 'string' && /^-?\d+$/.test(ahargana));
+  if (!whole) throw new TypeError('paramparik-ganita: the saṅkalpa needs the count N, whole civil days since the Kali epoch (a BigInt, an integer or its digits)');
+  const N = BigInt(ahargana);
+  const S = require('./patha/sphuta.js'), SA = require('./patha/ss-ahargana.js'), SG = require('./patha/ss-graha.js'), SK = require('./patha/ss-kalpa.js');
+  const P = require('./patha/panchanga.js'), M = require('./meridian.js'), VS = require('./vedic-siddhanta-engine');
+  const floorDiv = (a, b) => { const q = a / b; return a % b !== 0n && (a < 0n) !== (b < 0n) ? q - 1n : q; };
+
+  // the years, from the count
+  const kaliGata = floorDiv(N * S.REV.sun, S.YUGA_DAYS);
+  const charana = N < 0n ? -1n : (4n * kaliGata) / SK.K.YEARS_KALI;
+  if (charana < 0n || charana > 3n) throw new RangeError(`paramparik-ganita: Kali day ${N} lies outside the Kali yuga; the saṅkalpa's words name the Kali yuga`);
+  const CHARANA = ['प्रथम', 'द्वितीय', 'तृतीय', 'चतुर्थ'];
+  const vikrama = kaliGata - BigInt(SA.KALI_VIKRAMA), shaka = kaliGata - BigInt(SA.KALI_SHAKA);
+  const samvatsara = VS.SAMVATSARA_NAMES[SG.samvatsara(N).prabhavaIndex];
+  const vara = VARAS_SANSKRIT[Number(((N + 5n) % 7n + 7n) % 7n)].name.replace(/ः/g, 'े');   // locative: …वासरे (…वासरे)
+
+  // the day's limbs at its sunrise at Ujjayinī
+  const day = opts.panchanga || P.panchanga(Number(N), { latitude: M.UJJAYINI_LAT_DEG, deshantara: 0 });
+  if (!day || day.N !== Number(N)) throw new RangeError('paramparik-ganita: opts.panchanga is not the pañcāṅga of civil day N');
+  if (day.polar) throw new RangeError('paramparik-ganita: the Sun does not rise or set at the place on that day; the day has no limbs at sunrise');
+  const t0 = day.tithi[0], t1 = day.tithi[1], tithiIdx = t0.index;
+  const paksha = tithiIdx <= 15 ? 'शुक्ल' : 'कृष्ण';
+  const tithi = VS.TITHI_NAMES_SA[tithiIdx - 1];
+  const civil = t1 && t0.endAfterSunrise ? t0.endAfterSunrise.civil : null;
+  const after = civil ? ` (${civil.ghati} घटी ${civil.vinadi} पल उपरान्त ${VS.TITHI_NAMES_SA[t1.index - 1]} तिथौ)` : '';
+  const nakshatra = VS.NAKSHATRA_DATA[day.nakshatra[0].index - 1].name.replace(/ \(.*\)$/, '');
+  const yoga = VS.YOGA_DATA[day.yoga[0].index - 1];
+  const kName = day.karana[0].name, mi = P.KARANA_MOVABLE.indexOf(kName), fi = P.KARANA_FIXED.indexOf(kName);
+  const ST = VS.KARANA_STHIRA_SA, STHIRA = [ST.shakuni, ST.naga, ST.catushpada, ST.kimstughna];          // SS 2.67's order, as panchanga.js KARANA_FIXED
+  const karana = mi >= 0 ? VS.KARANA_CARA_SA[mi] : fi >= 0 ? STHIRA[fi] : kName;
+  const mIdx = P.MONTH.indexOf(day.month.name);
+  const masa = (day.month.adhika ? 'अधिक ' : '') + (mIdx >= 0 ? VS.MASA_NAMES_SA[mIdx] : day.month.name);
+  const rashi = Math.floor((((day.sun % 360) + 360) % 360) / 30);
+  const ayana = rashi >= 3 && rashi <= 8 ? 'दक्षिणायने' : 'उत्तरायणे';                               // Karka … Dhanu: dakṣiṇāyana
+  const ritu = VS.RITU_NAMES_SA[Math.floor(((((rashi - 9) % 12) + 12) % 12) / 2)];
+
   return `
-ॐ विष्णुर्विष्णुर्विष्णुः श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य 
-अद्य ब्रह्मणो द्वितीये परार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे युगे 
-कलियुगे कलिप्रथमचरणे भूर्लोके जम्बूद्वीपे भारतवर्षे भरतखण्डे आर्यावर्तैकदेशान्तर्गते 
-पुण्यपवित्रे अवन्तिकापुर्यां (उज्जयिनी मध्यरेखायाम्) 
-श्रीविक्रमादित्यराज्ये विक्रम संवत्सरे २०८३ प्रमाथी नाम संवत्सरे 
-शालिवाहन शके १९४८, कलिगताब्दे ५१२७, 
-सूर्ये दक्षिणायने, शरद् ऋतौ, महामाङ्गल्यप्रदे आश्विन मासे, 
-शुक्ल पक्षे, षष्ठ्यां तिथौ (सायंकालोपरान्त सप्तम्याम्), 
-मन्दवासरे (शनिवासरे), मूल नक्षत्रे (तृतीये चरणे), 
-अतिगण्ड योगे, तैतिल करणे, 
+ॐ विष्णुर्विष्णुर्विष्णुः श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य
+अद्य ब्रह्मणो द्वितीये परार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे युगे
+कलियुगे कलि${CHARANA[Number(charana)]}चरणे भूर्लोके जम्बूद्वीपे भारतवर्षे भरतखण्डे आर्यावर्तैकदेशान्तर्गते
+पुण्यपवित्रे अवन्तिकापुर्यां (उज्जयिनी मध्यरेखायाम्)
+श्रीविक्रमादित्यराज्ये विक्रम संवत्सरे ${vikrama} ${samvatsara} नाम संवत्सरे
+शालिवाहन शके ${shaka}, कलिगताब्दे ${kaliGata},
+सूर्ये ${ayana}, ${ritu} ऋतौ, महामाङ्गल्यप्रदे ${masa} मासे,
+${paksha} पक्षे, ${tithi} तिथौ${after},
+${vara}, ${nakshatra} नक्षत्रे (${day.pada} चरणे),
+${yoga} योगे, ${karana} करणे,
 एवं पञ्चाङ्गगुणविशेषणविशिष्टायां शुभपुण्यतिथौ...
 `.trim();
 }

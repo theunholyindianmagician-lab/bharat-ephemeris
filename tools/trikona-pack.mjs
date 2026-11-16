@@ -14,18 +14,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 function resolveVakDir() {
+  // VAK_DIR names the folder outright; else be-opening-film/vak under the one root (tools/sources.cjs: BE_SOURCES, default inside the engine)
+  const SRC = createRequire(import.meta.url)('./sources.cjs');
   const candidates = [
     process.env.VAK_DIR,
-    path.resolve(ROOT, '..', '..', '02_VAK_14B_AI_AND_PANINI', 'be-opening-film', 'vak'),
-    path.resolve(ROOT, '..', 'be-opening-film', 'vak'),
+    SRC.source('be-opening-film/vak'),
   ].filter(Boolean);
   const hit = candidates.find((d) => fs.existsSync(path.join(d, 'trikona.mjs')));
-  if (!hit) throw new Error('trikona-pack: vak directory with trikona.mjs not found (set VAK_DIR)');
+  if (!hit) throw new Error(`trikona-pack: vak directory with trikona.mjs not found (put be-opening-film/vak under ${SRC.ROOT}, set ${SRC.VAR}, or set VAK_DIR)`);
   return hit;
 }
 

@@ -1,0 +1,33 @@
+# node tantra/gurutva/run-to-now.js text ; node tantra/gurutva/run-to-now.js locks
+# engine worktree base 4fee472, node v22.23.4, started 2026-11-16T19:02:13Z
+## text
+the text's masses: (m☉+m⊕)/(m⊕+m☾) = 13.368826, m☾/m⊕ = 0.026999999999999996, m☉/m⊕ = 12.7298
+text tuning round 1 mercury 2347531.1e-9, venus -999997177.3e-9, earth 171791.9e-9, mars -999955515.1e-9, jupiter -408248118.5e-9, saturn -561829751.6e-9, moon 9025313.5e-9
+text tuning round 2 mercury 15650.5e-9, venus -999999953.6e-9, earth 1492.2e-9, mars -1000000029.6e-9, jupiter 112315393.2e-9, saturn 333651359.5e-9, moon 186890.7e-9
+text tuning round 3 mercury 73.0e-9, venus -1000000021.3e-9, earth 31.4e-9, mars -1000000015.6e-9, jupiter -18133097.1e-9, saturn -78447638.6e-9, moon 3975.4e-9
+text tuning round 4 mercury -0.8e-9, venus -999999953.1e-9, earth 0.8e-9, mars -1000000078.1e-9, jupiter 3262665.3e-9, saturn 25216513.7e-9, moon 84.6e-9
+text tuning round 5 mercury 781.4e-9, venus -999999862.1e-9, earth -312.5e-9, mars -1000007541.4e-9, jupiter -6043185.8e-9, saturn -17499703.0e-9, moon 2.9e-9
+text tuning round 6 mercury -773.0e-9, venus -999999994.2e-9, earth 312.6e-9, mars -1000000135.3e-9, jupiter 6576447.0e-9, saturn 15684753.5e-9, moon 5.7e-9
+text: 112372529 steps in 162 s
+text sun      N-body 192.8482  − text 227.7′  − NASA 114.4′
+text mercury  N-body 199.5746  − text 14.9′  − NASA -472.3′
+text venus    N-body 337.1690  − text 10463.1′  − NASA 9073.4′
+text mars     N-body 71.4610  − text -2343.2′  − NASA -2509.8′
+text jupiter  N-body 249.8315  − text 7556.4′  − NASA 7741.3′
+text saturn   N-body 74.4054  − text 5859.0′  − NASA 5263.4′
+text moon     N-body 29.5539  − text 389.8′  − NASA 227.8′
+## locks
+locks tuning round 1 mercury 2523.7e-9, venus -193.1e-9, earth 2149.6e-9, mars 38538.0e-9, jupiter 311197.5e-9, saturn 4233718.2e-9
+locks tuning round 2 mercury -2.2e-9, venus -3.9e-9, earth -4.3e-9, mars -194.0e-9, jupiter 18310.7e-9, saturn -86255.1e-9
+locks tuning round 3 mercury 0.1e-9, venus -0.0e-9, earth -0.3e-9, mars 9.9e-9, jupiter -883.5e-9, saturn 3922.3e-9
+locks tuning round 4 mercury -0.0e-9, venus 0.0e-9, earth 0.0e-9, mars -0.4e-9, jupiter 40.0e-9, saturn -178.3e-9
+locks tuning round 5 mercury 0.0e-9, venus -0.0e-9, earth 0.0e-9, mars 0.0e-9, jupiter -1.8e-9, saturn 8.0e-9
+locks tuning round 6 mercury -0.0e-9, venus 0.0e-9, earth 0.0e-9, mars 0.0e-9, jupiter 0.0e-9, saturn -0.4e-9
+locks: 112372529 steps in 132 s
+locks sun      N-body 189.0014  − text -3.1′  − NASA -116.4′
+locks mercury  N-body 194.9374  − text -263.3′  − NASA -750.5′
+locks venus    N-body 158.8880  − text -233.8′  − NASA -1623.5′
+locks mars     N-body 113.0404  − text 151.6′  − NASA -15.1′
+locks jupiter  N-body 124.3664  − text 28.5′  − NASA 213.4′
+locks saturn   N-body 340.1964  − text 206.4′  − NASA -389.2′
+# finished 2026-11-16T19:13:01Z

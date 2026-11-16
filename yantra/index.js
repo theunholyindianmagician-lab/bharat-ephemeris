@@ -32,6 +32,7 @@ const bandhaTantra = require('./purnanka-bandha-tantra');
 const rahuKetuSandhi = require('./rahu-ketu-sandhi');
 const drkLambana = require('./drk-lambana.js');
 const drkUdaya = require('./drk-udaya.js');
+const drkGrahana = require('./drk-grahana.js');
 
 module.exports = {
   // 1. the spanda lattice: N = 30⁸ a turn; the pure turn clock (D1c); exact rationals
@@ -72,6 +73,8 @@ module.exports = {
   drkLambana,
   // the gnomon's shadow, apparent solar time, rising and setting seen from the place (SS 3, 2.46, 7.8–10)
   drkUdaya,
+  // the eclipses as the sky shows them, on the owner's Drk-Siddhanta series (DK-3), with what the place sees
+  drkGrahana,
   bijaSamskara,
   udayaBija,
   bandhaTantra,

@@ -196,15 +196,15 @@ def digest_fragment(cur):
     a = cur.index('<section class="chapter" id="ch1">'); b = cur.index('<footer class="colophon">')
     return cur[a:b].strip('\n')
 
-DEVA_DIG = str.maketrans('0123456789', '०१२३४५६७८९')
+# the status phrase keeps ASCII digits (the owner's rule: 0-9 in code and output; the edition prints 0-9 since 4fee472)
 
 def coverage(adhs):
     """-> (complete, Devanāgarī status phrase, English adhyāya list) from the pādas actually present in the corpus."""
     have = [(A, P) for A in ADHYAYAS if adhs.get(A) for P in (1, 2, 3, 4) if any(s['pada'] == P for s in adhs[A]['sections'])]
     adh = sorted({A for A, _ in have})
-    if len(have) == 32: return True, 'सम्पूर्ण भाष्य — अध्याय १–८, सभी ३२ पाद', '1–8'
+    if len(have) == 32: return True, 'सम्पूर्ण भाष्य — अध्याय 1–8, सभी 32 पाद', '1–8'
     missing = ['%d.%d' % (A, P) for A in ADHYAYAS for P in (1, 2, 3, 4) if (A, P) not in have]
-    return False, ('उपलब्ध पाद %d/32 (अनुपलब्ध: %s)' % (len(have), ', '.join(missing))).translate(DEVA_DIG), ', '.join(map(str, adh))
+    return False, ('उपलब्ध पाद %d/32 (अनुपलब्ध: %s)' % (len(have), ', '.join(missing))), ', '.join(map(str, adh))
 
 def index_page(cur, pas, ss, adhs, man):
     G = M = 0
@@ -253,7 +253,7 @@ def index_page(cur, pas, ss, adhs, man):
                 'Vyākaraṇa-mahābhāṣya; no third party\'s rights are asserted over the ancient text. Our record: corpus/mahabhashya/ '
                 '(manifest.json carries the SHA-256 of every source file, our locators and the chunk hashes). English: %s.</p>\n'
                 '  <p>Digest chapters: downloads/Mahabhashya_Full_Dataset.json · Engine: math-core.js</p>\n'
-                '  <p>Author &amp; Decoder — Pardeep Sehrawat · theunholyindianmagician</p>\n  <p>KAAL PUBLICATIONS · २०२६</p>\n</footer>') % GLOSS_LBL
+                '  <p>Author &amp; Decoder — Pardeep Sehrawat · theunholyindianmagician</p>\n  <p>KAAL PUBLICATIONS · 2026</p>\n</footer>') % GLOSS_LBL
     body = '\n'.join([cover, contents, DIG_B, digest_fragment(cur), DIG_E,
                       ahnika_chapter(pas, 'ch3', 3, 'पस्पशाह्निकम्', 'The complete Paspaśāhnika'),
                       ahnika_chapter(ss, 'ch4', 4, 'अक्षरसमाम्नायाह्निकम्', 'The Śiva-sūtra (akṣarasamāmnāya) āhnika'),

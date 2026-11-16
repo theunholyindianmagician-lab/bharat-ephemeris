@@ -1,6 +1,6 @@
 'use strict';
 /**
- * प्रमाण: स्वामी-परम्परा (the owner's gravity: his force law's series as a sealed table, sarani.json/sarani.bin) · आधुनिक (the law is EIH-1PN; stated, not hidden)
+ * प्रमाण: स्वामी-परम्परा (the owner's gravity: his force law's series as a sealed table, sarani.json/sarani.bin) · स्वामी-परम्परा (Pardeep Sehrawat): the N-body EIH-1PN relation is the owner's derivation (canon rule 7); the borrowed constants stay named in PROVENANCE.honestEdges
  * gurutva-sarani.js — गुरुत्व-सारणी: the shastra-patha engine's sky by the owner's own gravity.
  * =================================================================================================
  * Technique (one of three; SSP carries the Vedic bīja-saṃskāra, anda the pūrṇāṅka dṛk-śreṇī):

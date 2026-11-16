@@ -27,9 +27,13 @@
  *                             / 360), f = the fraction; pitr day while f < 1/2; pitr ghati = 60 f (SS 12.74, 14.14) — a port of
  *                             nava-kala nava_mana.py:240-250. मुख्य beside it, M08: krishna paksha = pitr day; ghati = 30 x the
  *                             paksha's elapsed fraction; ahoratra = the pitrya mana's whole units (nava_mana.py pitr_m08, 473b45a).
+ *                             The paksha's start and end are whole spandas of the turn, each found by an exact bracket search on
+ *                             integer spandas (nava_mana.py _pitr_paksha): the first spanda at which the unwrapped true elongation
+ *                             reaches 180 k and 180 (k + 1), k = floor(E / 180) at the instant's nearest whole spanda tau; the ghati
+ *                             is cut on those three whole spandas, exactly. No float bisection.
  *                             The served door passes the served elongation; by default (the पाठ sibling) the text's true Sun and Moon
- *                             (sphuta.sphutaAtDays) give it.
- * Every value is {value, sutra, pramana, source}; the sutras use ASCII digits. No trigonometry here.
+ *                             (sphuta.sphutaAtDays) give it, at the exact spanda (sphuta.sphuta takes the turn-spandas).
+ * Every value is {value, sutra, pramana, source}, t and each body's rev included; the sutras use ASCII digits. No trigonometry here.
  * Browser: window.GrahaGhadi (needs window.Sphuta, SSGraha, KalaDvara, KalaVibhaga, SSKalpa); node: module.exports.
  */
 (function (root, factory) {
@@ -51,7 +55,6 @@
   const floorQ = (a) => floorDiv(a.num, a.den);
   const fracQ = (a) => sub(a, Q(floorQ(a)));
   const toNum = (a) => Number(a.num) / Number(a.den);
-  const cmpQ = (a, b) => { const d = a.num * b.den - b.num * a.den; return d < 0n ? -1 : d > 0n ? 1 : 0; };
   const mod360 = (x) => ((x % 360) + 360) % 360;
   const wrap180 = (x) => { const d = mod360(x); return d > 180 ? d - 360 : d; };
   const V = (value, sutra, pramana, source, extra) => Object.freeze({ value, sutra, pramana, source, ...(extra || {}) });
@@ -97,7 +100,9 @@
     const c = bhagana(T, b.rev, b.westward), place = placeOf(c.p);
     const epoch = b.westward ? "lambda = 360 frac(-(e + R))" : "lambda = 360 frac(e + R)";
     return Object.freeze({
-      key: b.key, name: b.name, label: b.label, rev: b.rev,
+      key: b.key, name: b.name, label: b.label,
+      rev: V(b.rev, `rev = the count's revolutions in a yuga (its bhagana)${b.westward ? ", running westward" : ""}${b.label ? "; the count is the shighrocca's" : ""}`,
+        "पाठ", `G1: SS 1.29-34; ${b.of}`),
       revolutions: V(Object.freeze({ R: c.R, whole: c.whole, r: c.r }),
         `R = t rev / Y (Y = civil days a yuga); whole = floor(R), r = R - whole${b.label ? "; the count is the shighrocca's" : ""}`, PRAMANA.G1, `G1: SS 1.29-34; ${b.of}; Y = sphuta.YUGA_DAYS (SS 1.37)`),
       longitude: V(place, `${epoch}; e = frac(rev YEARS_GONE / REV_sun) = ${c.e.num}/${c.e.den} (the place at t = 0)`, PRAMANA.G1,
@@ -138,36 +143,63 @@
   }
 
   // ── G7: the pitr face (D-TIER: पाठ default, M08 मुख्य beside it) ────────────────────────────────────────────────────────
-  /** The pitr face of an unwrapped true elongation E (degrees: a BigInt, a number, or {num, den}). ctx (from grahaGhadi): t, the
-   *  paksha's start and end (civil days) for M08's ghati, and the pitrya mana's whole units for M08's ahoratra. */
+  /** The pitr face of an unwrapped true elongation E (degrees: a BigInt, a number, or {num, den}). ctx (from grahaGhadi): the
+   *  instant and the paksha's bounds as whole spandas of the turn (tau, startSpanda, endSpanda, BigInt) with k, the paksha's count
+   *  floor(E(tau) / 180); or, as before, t and the paksha's start and end in civil days. With them M08's ghati; with pitryaWhole (the
+   *  pitrya mana's whole units) M08's ahoratra. */
   function pitrFace(e, ctx) {
     const E = KV.q(e, "elongation"), phase = sub(E, Q(270n)), n = floorDiv(phase.num, phase.den * 360n);
     const f = Q(phase.num - n * 360n * phase.den, phase.den * 360n), day = f.num * 2n < f.den;
     const patha = V(Object.freeze({ ahoratra: n, dinaRatri: day ? "dina" : "ratri", ghati: mulInt(f, 60), f, elongation: E }),
       "phase = E - 270 (E = the true elongation, unwrapped, deg); ahoratra = floor(phase / 360); f = phase / 360 - ahoratra; pitr day while f < 1/2; ghati = 60 f",
-      PRAMANA.G7, "G7: SS 12.74 (pitarah sasigah paksham: the pitrs on the Moon; midday at amavasya), 14.14 (ED:6344-6346); nava-kala nava_mana.py:240-250 (pitr_face)", { tier: "पाठ", label: "पाठ" });
-    const krishna = floorDiv(E.num, E.den * 180n) % 2n !== 0n;              // E mod 360 >= 180: tithi 16-30
-    const c = ctx || {}, has = c.t !== undefined && c.pakshaStart !== undefined && c.pakshaEnd !== undefined;
-    const ghati = has ? mulInt(KV.fractionOf(c.t, c.pakshaStart, c.pakshaEnd), 30) : null;
+      PRAMANA.G7, "G7: SS 12.74 (ED:5663-5665; pitarah sasigah paksham: the pitrs on the Moon; midday at amavasya), 14.14 (ED:6344-6346); nava-kala nava_mana.py:240-250 (pitr_face)", { tier: "पाठ", label: "पाठ" });
+    const c = ctx || {}, onSpandas = c.tau !== undefined && c.startSpanda !== undefined && c.endSpanda !== undefined;
+    const has = onSpandas || (c.t !== undefined && c.pakshaStart !== undefined && c.pakshaEnd !== undefined);
+    const k = c.k !== undefined ? BigInt(c.k) : floorDiv(E.num, E.den * 180n), krishna = k % 2n !== 0n;   // k odd: E mod 360 >= 180, tithi 16-30
+    const ghati = !has ? null : mulInt(onSpandas ? KV.fractionOf(c.tau, c.startSpanda, c.endSpanda) : KV.fractionOf(c.t, c.pakshaStart, c.pakshaEnd), 30);
+    const bounds = !has ? { pakshaStart: null, pakshaEnd: null }
+      : onSpandas ? { pakshaStart: S.daysOfSpandas(c.startSpanda), pakshaEnd: S.daysOfSpandas(c.endSpanda), tauSpanda: BigInt(c.tau), pakshaStartSpanda: BigInt(c.startSpanda), pakshaEndSpanda: BigInt(c.endSpanda) }
+        : { pakshaStart: c.pakshaStart, pakshaEnd: c.pakshaEnd };
     const mukhya = V(Object.freeze({ paksha: krishna ? "krishna" : "shukla", dinaRatri: krishna ? "dina" : "ratri", ghati, ahoratra: c.pitryaWhole === undefined ? null : c.pitryaWhole,
-      pakshaStart: has ? c.pakshaStart : null, pakshaEnd: has ? c.pakshaEnd : null,
-      ...(has ? {} : { reason: "the ghati needs the paksha's true start and end instants; grahaGhadi finds them on the elongation it is given" }) }),
-    "M08: krishna paksha (tithi 16-30) = pitr day, shukla = pitr night; ghati = 30 (t - paksha start)/(paksha end - paksha start); ahoratra = the pitrya mana's whole units",
-    PRAMANA.M08, "G7: owner M08 (D-TIER 2026-11-03); nava-kala nava_mana.py pitr_m08, formulas of 473b45a", { tier: "मुख्य", label: "M08" });
+      ...bounds, ...(has ? {} : { reason: "the ghati needs the paksha's true start and end instants; grahaGhadi finds them on the elongation it is given, each to the whole spanda" }) }),
+    onSpandas
+      ? "M08: krishna paksha (tithi 16-30) = pitr day, shukla = pitr night; ghati = 30 (tau - paksha start)/(paksha end - paksha start), all three whole spandas of the turn: tau the instant's nearest; the paksha's start and end the first spanda at which the unwrapped true elongation reaches 180 k and 180 (k + 1), k = floor(E(tau) / 180), each by an exact bracket search on integer spandas; ahoratra = the pitrya mana's whole units"
+      : "M08: krishna paksha (tithi 16-30) = pitr day, shukla = pitr night; ghati = 30 (t - paksha start)/(paksha end - paksha start); ahoratra = the pitrya mana's whole units",
+    PRAMANA.M08, `G7: owner M08 (D-TIER 2026-11-03); nava-kala nava_mana.py pitr_m08, formulas of 473b45a${onSpandas ? "; the paksha's bounds as nava_mana.py _pitr_paksha finds them (exact bracket search on integer spandas)" : ""}`, { tier: "मुख्य", label: "M08" });
     return Object.freeze({ default: "patha", patha, mukhya });
   }
   /** the text's own true elongation (deg, 0..360) at civil day x: sphuta.js, the Sun's and the Moon's manda equations (SS 2) */
   const textElongation = (x) => { const p = S.sphutaAtDays(x); return mod360(p.moon - p.sun); };
+  /** the same at a whole spanda s of the turn since the Kali epoch, at the exact instant: sphuta.sphuta takes the turn-spandas (BigInt) */
+  const textElongationAtSpanda = (s) => { const p = S.sphuta(s); return mod360(p.moon - p.sun); };
+  // ── M08's paksha on the whole spanda (nava_mana.py _pitr_paksha: each bound an exact bracket search on integer spandas) ──────────
+  const SPT_R = S.SPT * RISINGS, LUN = S.REV.moon - SUN;         // the spandas of a yuga (RISINGS turns of SPT each, SS 1.34; D1); its lunations (SS 1.29)
+  /** the nearest whole spanda of the turn to an exact t (civil days): t RISINGS SPT / Y, rounded, as K1 puts every instant */
+  const spandaOfDays = (T) => { const x = Q(T.num * SPT_R, T.den * Y); return floorDiv(2n * x.num + x.den, 2n * x.den); };
+  /** The paksha that holds t on the whole spandas: tau = t's nearest spanda; k = floor(E(tau) / 180), E the unwrapped true elongation;
+   *  start = the first spanda with E >= 180 k, end = the first spanda with E >= 180 (k + 1), so start <= tau < end. E(s) - 180 j is
+   *  taken as the exact mean part 360 L(s) - 180 j (L(s) = s (REV_moon - REV_sun) / (RISINGS SPT), the lunations since the epoch)
+   *  plus the true-minus-mean difference wrap180(e(s) - 360 frac L(s)): its sign is right to about 1e-13 deg, and one spanda
+   *  moves the elongation by about 2e-11 deg. The elongation rises with time, so each bound is one crossing in its bracket. */
+  function pakshaOnSpandas(T, elongationAt) {
+    const at = elongationAt === textElongation ? textElongationAtSpanda : (s) => elongationAt(S.daysOfSpandas(s));
+    const L = (s) => Q(s * LUN, SPT_R);
+    const over = (s, j) => { const l = L(s); return toNum(sub(mulInt(l, 360), Q(180n * j))) + wrap180(at(s) - 360 * toNum(fracQ(l))); };
+    const tau = spandaOfDays(T);
+    let k = floorQ(mulInt(L(tau), 2));
+    while (over(tau, k) < 0) k -= 1n;
+    while (over(tau, k + 1n) >= 0) k += 1n;
+    const w = floorQ(Q(16n * SPT_R, Y)) + 1n;                                 // 16 civil days in spandas: a paksha is shorter
+    let lo = tau - w, hi = tau + w;
+    for (let i = 0; over(lo, k) >= 0; i++) { if (i >= 3) throw new Error("graha-ghadi: no paksha start within 64 civil days"); lo -= w; }
+    for (let i = 0; over(hi, k + 1n) < 0; i++) { if (i >= 3) throw new Error("graha-ghadi: no paksha end within 64 civil days"); hi += w; }
+    const first = (j, a, b) => { while (b - a > 1n) { const m = a + (b - a) / 2n; if (over(m, j) >= 0) b = m; else a = m; } return b; };
+    return { tau, k, start: first(k, lo, tau), end: first(k + 1n, tau, hi) };
+  }
   function pitrAt(T, L, elongationAt) {
-    const rate = 360 * Number(S.REV.moon - SUN) / Number(Y);                 // the mean elongation's degrees a civil day (float, for the search)
-    const Ef = (x) => { const m = rate * x; return m + wrap180(elongationAt(x) - mod360(m)); };
     const tN = toNum(T), Em = mulInt(L, 360), E = add(Em, KV.q(wrap180(elongationAt(tN) - mod360(toNum(Em)))));
-    const k = floorDiv(E.num, E.den * 180n), lo = Number(180n * k), hi = lo + 180;
-    const cross = (target, a, b) => { for (let i = 0; i < 64 && b - a > 1e-10; i++) { const m = (a + b) / 2; if (Ef(m) < target) a = m; else b = m; } return b; };
-    let x0 = cross(lo, tN - 16, tN), x1 = cross(hi, tN, tN + 16);            // a paksha is shorter than 16 civil days
-    if (cmpQ(KV.q(x0), T) > 0) x0 = tN;
-    if (cmpQ(KV.q(x1), T) <= 0) x1 = tN + 1e-9;
-    return pitrFace(E, { t: T, pakshaStart: x0, pakshaEnd: x1, pitryaWhole: floorQ(L) });
+    const p = pakshaOnSpandas(T, elongationAt);
+    return pitrFace(E, { tau: p.tau, startSpanda: p.start, endSpanda: p.end, k: p.k, pitryaWhole: floorQ(L) });
   }
 
   /** The graha clocks at t (civil days since Lanka midnight at the Kali epoch; exact). opts.elongation(x): the true elongation in
@@ -179,7 +211,9 @@
     const Rs = sun.revolutions.value.R, Rc = bodies.candra.revolutions.value.R, Rg = bodies.guru.revolutions.value.R, L = sub(Rc, Rs);
     const elongationAt = typeof o.elongation === "function" ? o.elongation : textElongation;
     return Object.freeze({
-      t: T, tier: o.tier || "पाठ: the text's true Sun and Moon (sphuta.js) give the pitr face's elongation",
+      t: V(T, "t = civil days since midnight at Lanka at the Kali epoch on the D13 line, exact (BigInt num/den); the door: t = jd - KALI_JD0 + MERIDIAN_DEG/360, each as written in decimals",
+        `पाठ (SS 1.45-47: the Kali epoch) + गणित + ${SVAMI} (D13: the meridian)`, "graha-ghadi.js: the instant the caller passes; web.js exactDaysOfJd (meridian.js KALI_JD0, MERIDIAN_DEG)"),
+      tier: o.tier || "पाठ: the text's true Sun and Moon (sphuta.js) give the pitr face's elongation",
       bodies: Object.freeze(bodies),
       tithi: difference(L, 30, "tithis", "tithi clock = R_Candra - R_Surya (lunations); tithis = 30 x lunations", "G5: SS 2.64-66, 1.35"),
       yoga: difference(add(Rc, Rs), 27, "yogas", "yoga clock = R_Candra + R_Surya; yogas = 27 x (R_Candra + R_Surya)", "G5: SS 2.64-66"),

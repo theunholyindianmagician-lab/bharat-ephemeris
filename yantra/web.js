@@ -10,6 +10,7 @@
 const { Q } = require('./spanda-lattice');
 const UB = require('./udaya-bija');
 const P = require('./patha/panchanga.js'), UT = require('./patha/utsava.js'), MU = require('./patha/muhurta.js'), DA = require('./patha/dasha.js'), K = require('./patha/kala-dvara.js');
+const SU = require('./patha/ss-udaya.js');   // the palabhā of a latitude and its inverse, on the 24 jyās (aside doors palabhaOf, latitudeOfPalabha)
 const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
 
 const { KALI_JD0, MERIDIAN_DEG } = require('./meridian.js'), LANKA_OFFSET = MERIDIAN_DEG / 360;   // D13: the Mahākāleśvara meridian, aside only (meridian.js)
@@ -112,14 +113,19 @@ function sunriseOf(opts, site) {
   if (R.machine === 'sphere') return { key, opts: { ...o, sunrise: 'sphere' }, site: R.dipArcmin ? { ...site, dip: R.dipArcmin } : site };
   return { key, opts: o, site, drk: true };
 }
-/** the civil day by a named sunrise rule: for 'drk' the rise/set instants come from drk-udaya on the text's day number N */
+/** the civil day by a named sunrise rule: for 'drk' the rise/set instants come from drk-udaya on the text's day number N. Where
+ *  drk-udaya gives no rise or set there, the day keeps the text's instants (the 'patha' rule's) and says so on the value:
+ *  drkFallback names the reason, so the ghadi door labels K1 by the text's rule, not दृक् */
+const DRK_FALLBACK = "drk-udaya gives no rise or set at this place on this day: the instants are the text's (the 'patha' rule: panchanga civilDayOf), not what is seen";
+const DRK_POLAR = "the text's calendar finds no sunrise or sunset at this place on this day (polar), and drk-udaya is not asked: the polar verdict is the text's (the 'patha' rule: panchanga civilDayOf)";
 function civilDayBy(t, site, opts) {
   const S = sunriseOf(opts, site), d = calendar.civilDayOf(t, S.site, S.opts);
-  if (!S.drk || d.polar) return { ...d, sunriseRule: S.key };
+  if (!S.drk) return { ...d, sunriseRule: S.key };
+  if (d.polar) return { ...d, sunriseRule: S.key, drkFallback: DRK_POLAR };
   const lat = site.latitude, lon = site.deshantara + MERIDIAN_DEG, at = (N, kind) => { const r = DU.riseSet(N, lat, lon, 'sun', kind); return r ? r.t : null; };
   let N = d.N, rise = at(N, 'rise'); if (rise !== null && t < rise) { N -= 1; rise = at(N, 'rise'); } else if (rise !== null) { const nr = at(N + 1, 'rise'); if (nr !== null && t >= nr) { N += 1; rise = nr; } }
   const set = at(N, 'set'), next = at(N + 1, 'rise');
-  if (rise === null || set === null || next === null) return { ...d, sunriseRule: S.key };
+  if (rise === null || set === null || next === null) return { ...d, sunriseRule: S.key, drkFallback: DRK_FALLBACK, rule: d.rule + '; ' + DRK_FALLBACK };
   return { ...d, N, sunrise: rise, sunset: set, nextSunrise: next, vara: require('./patha/kala-dvara.js').varaOfKaliDay(N), sunriseRule: S.key, rule: d.rule + "; the instants by drk-udaya (what is seen)" };
 }
 
@@ -168,7 +174,9 @@ const exactDaysOfJd = (jd) => { const j = decQ(jd), k = decQ(KALI_JD0), m = decQ
 const K1_PRAMANA = Object.freeze({ patha: 'पाठ (SS 14.18, 2.46, 2.60-63, 3.42) + स्वामी-परम्परा (Pardeep Sehrawat) (K3, K3-n)', sphere: 'गणित (the exact sphere on the text\'s meridian)',
   refracted: 'दृक् (the 34′ dip) + स्वामी-परम्परा (Pardeep Sehrawat) (the refracted convention)', drk: 'दृक् (drk-udaya: what is seen from the place)' });
 function ghadiOfDay(jd, lat, lonEast, day, named, label, withSolar) {
-  const t = daysOfJd(jd), key = day.sunriseRule, pr = K1_PRAMANA[key] || K1_PRAMANA.patha, src = `K1: the civil day by the sunrise rule '${key}' (web.SUNRISE_RULES); 2-rajata:44, :50, :95-101`;
+  const t = daysOfJd(jd), key = day.sunriseRule, fell = typeof day.drkFallback === 'string';   // 'drk' asked, the text's instants served
+  const pr = fell ? K1_PRAMANA.patha : (K1_PRAMANA[key] || K1_PRAMANA.patha);
+  const src = `K1: the civil day by the sunrise rule '${key}' (web.SUNRISE_RULES)${fell ? `; ${day.drkFallback}` : ''}; 2-rajata:44, :50, :95-101`;
   const daySutra = 'the civil day runs from sunrise to sunrise (SS 14.18, 1.36); vara of Kali day N (SS 1.51)';
   const rSutra = 'r = (tau - tau_sunrise)/(tau_next_sunrise - tau_sunrise); each instant at the nearest whole spanda of the turn';
   const faces = VV(facesOfDays(t, lonEast), 'nakshatra face = tau mod N (one count from Kali 0, the same at every place); savana face = the fraction since the place\'s mean midnight',
@@ -177,7 +185,7 @@ function ghadiOfDay(jd, lat, lonEast, day, named, label, withSolar) {
   const base = { ...(label || {}), jd, latitude: lat, lonEast, sunriseRule: key };
   if (day.polar) {
     const why = 'polar: the Sun does not rise or does not set at this place on this day, so there is no sunrise to cut the day from';
-    return Object.freeze({ ...base, civilDay: VV(Object.freeze({ N: day.N, vara: day.vara, polar: true }), daySutra, pr, src), r: VV(null, rSutra, pr, src, { reason: why }),
+    return Object.freeze({ ...base, civilDay: VV(Object.freeze({ N: day.N, vara: day.vara, polar: true }), daySutra, pr, src, fell ? { drkFallback: day.drkFallback } : undefined), r: VV(null, rSutra, pr, src, { reason: why }),
       yama: KV.yama(null, null, null, null), faces, ...solar, disclaimer: DISCLAIMER });
   }
   const tau = spandaOf(t), tr = spandaOf(day.sunrise), ts = spandaOf(day.sunset), tn = spandaOf(day.nextSunrise);
@@ -189,11 +197,12 @@ function ghadiOfDay(jd, lat, lonEast, day, named, label, withSolar) {
   const apart = gap === null ? {} : { note: `the named muhurtas stand on muhurta.js's own sunrise and sunset (the text's rule; K6 keeps muhurta.js unchanged), not on this day's by the sunrise rule '${key}': muhurta.js's sunrise is ${Math.abs(gap).toFixed(1)} min ${gap > 0 ? 'later' : 'earlier'}` };
   const minutes = (q) => { const d = K.daysOfTurnSpandas(q); return Number(d.num) / Number(d.den) * 1440; };
   return Object.freeze({ ...base,
-    civilDay: VV(Object.freeze({ N: day.N, vara: day.vara, sunriseJd: jdOfDays(day.sunrise), sunsetJd: jdOfDays(day.sunset), nextSunriseJd: jdOfDays(day.nextSunrise), polar: false }), daySutra, pr, src),
+    civilDay: VV(Object.freeze({ N: day.N, vara: day.vara, sunriseJd: jdOfDays(day.sunrise), sunsetJd: jdOfDays(day.sunset), nextSunriseJd: jdOfDays(day.nextSunrise), polar: false }), daySutra, pr, src,
+      fell ? { drkFallback: day.drkFallback } : undefined),
     r: VV(r, rSutra, pr, src), cut,
     hora: VV(Object.freeze({ index: cut.ghanta.value + 1, lord: SA.horaLord(dayLord, cut.ghanta.value), dayLord }),
       'hora = ghanta + 1; its lord: the day lord at the first hora, then one down the orbits each hora (Shani, Guru, Mangala, Surya, Shukra, Budha, Candra)', 'पाठ (SS 12.79, 1.51) + गणित',
-      'K4: SS 12.79 (होरेशाः सूर्यतनयादधोऽधः क्रमशः); ss-ahargana.horaLord, lordsOfKaliDay'),
+      'K4: SS 12.79 (होरेशाः सूर्यतनयादधोअधः क्रमशस्तथा; ED:5721-5723); ss-ahargana.horaLord, lordsOfKaliDay'),
     yama: VV(y.value, y.sutra, y.pramana, y.source, { tier: y.tier, part: y.part, words: y.words, dayYamaMinutes: minutes(y.dayYama), nightYamaMinutes: minutes(y.nightYama),
       list: Object.freeze(y.list.map((x) => Object.freeze({ index: x.index, part: x.part, startJd: jdOfSpanda(x.start), endJd: jdOfSpanda(x.end) }))) }),
     muhurtas: Object.freeze({
@@ -212,7 +221,9 @@ function ghadi(jd, lat, lonEast, opts) {
 Object.defineProperty(ghadi, 'ofDay', { value: ghadiOfDay });   // web-patha.js: the same clock on the text tier's civil day
 function grahaGhadiAt(jd, elongation, tier, label) {
   const g = GG.grahaGhadi(exactDaysOfJd(jd), { elongation: elongation || undefined, tier }), m = g.pitr.mukhya, v = m.value;
-  const mukhya = Object.freeze({ ...m, value: Object.freeze({ ...v, pakshaStartJd: v.pakshaStart === null ? null : jdOfDays(v.pakshaStart), pakshaEndJd: v.pakshaEnd === null ? null : jdOfDays(v.pakshaEnd) }) });
+  // M08's paksha bounds are whole spandas of the turn (graha-ghadi pakshaStartSpanda, pakshaEndSpanda): each JD from its spanda
+  const jdOf = (spanda, days) => (spanda !== undefined ? jdOfSpanda(spanda) : days === null ? null : jdOfDays(days));
+  const mukhya = Object.freeze({ ...m, value: Object.freeze({ ...v, pakshaStartJd: jdOf(v.pakshaStartSpanda, v.pakshaStart), pakshaEndJd: jdOf(v.pakshaEndSpanda, v.pakshaEnd) }) });
   return Object.freeze({ jd, ...g, ...(label || {}), pitr: Object.freeze({ ...g.pitr, mukhya }), disclaimer: DISCLAIMER });
 }
 const grahaGhadi = (jd) => grahaGhadiAt(jd, (x) => calendar.limbsAt(x).elongation, 'served: the bīja tier\'s true Sun and Moon give the pitr face\'s elongation (web.calendar.limbsAt)');
@@ -305,13 +316,16 @@ const CHANNELS = Object.freeze({
   graha:    { modules: 'bija-samskara.js (+ rahu-ketu-sandhi.js for the nodes: the lock channel inside grahas; parashara-hora-vargas.js cuts the vargas on the served places)', names: ['grahas', 'grahasAtDays', 'bijaPlaces', 'kula', 'kulaAtDays', 'vargas', 'vargasAtDays'] },
   calendar: { modules: 'patha/panchanga.js, utsava.js, muhurta.js, dasha.js on the bīja places', names: ['civilDay', 'panchanga', 'limbsAt', 'lunarMonth', 'festivals', 'utsavaRules', 'sankrantis', 'rtus', 'saurNakshatras', 'ayanas', 'calendar', 'utsava', 'muhurta', 'dasha', 'SUNRISE_RULES'] },
   kalpa:    { modules: 'patha/kala-dvara.js (the turn clock, N = 30⁸); patha/kala-vibhaga.js (the one cut of a cycle, the yāma) and patha/graha-ghadi.js (the graha clocks, the nine mānas, the pitṛ face)', names: ['faces', 'facesOfDays', 'facesOfTurnSpandas', 'K', 'ghadi', 'grahaGhadi'] },
-  drk:      { modules: 'drk-lambana.js, drk-udaya.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet'] },
-  aside:    { modules: 'meridian.js (JD ↔ civil day, the meridian, deśāntara); bhugola-aside.js + bhugola-tirtha.json (places on the 24 jyās); omni-cosmic-orchestrator.js (the disclaimer)', names: ['daysOfJd', 'jdOfDays', 'KALI_JD0', 'MERIDIAN_DEG', 'siteOf', 'sthana', 'tirthas', 'DISCLAIMER', 'CHANNELS'] },
+  drk:      { modules: 'drk-lambana.js, drk-udaya.js, drk-grahana.js (what is seen from the place)', names: ['topocentric', 'shadow', 'solarTime', 'riseSet', 'eclipses'] },
+  aside:    { modules: 'meridian.js (JD ↔ civil day, the meridian, deśāntara); bhugola-aside.js + bhugola-tirtha.json (places on the 24 jyās); patha/ss-udaya.js (a latitude\'s palabhā and a palabhā\'s latitude, on the 24 jyās); omni-cosmic-orchestrator.js (the disclaimer)', names: ['daysOfJd', 'jdOfDays', 'KALI_JD0', 'MERIDIAN_DEG', 'siteOf', 'palabhaOf', 'latitudeOfPalabha', 'sthana', 'tirthas', 'DISCLAIMER', 'CHANNELS'] },
   anka:     { modules: 'anka-sarani.js (verified गणित on the text counts; never feeds a śāstra number)', names: ['anka'] },
 });
 
 module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, facesOfDays, faces: (jd, lonEast) => facesOfDays(daysOfJd(jd), lonEast), ghadi, grahaGhadi,
   DISCLAIMER, MERIDIAN_DEG, KALI_JD0, daysOfJd, jdOfDays, siteOf, sthana, tirthas, anka,
+  /** the palabhā (equinoctial noon shadow of the 12-aṅgula śaṅku, aṅgula) of a latitude in degrees, and back: both by the text's
+   *  24 jyās (SS 2.31-2.32, 3.13-3.14 reversed; patha/ss-udaya.js palabhaOf, latitudeOfPalabha: its exact inverse, never an arctan) */
+  palabhaOf: SU.palabhaOf, latitudeOfPalabha: SU.latitudeOfPalabha,
   grahas: (jd) => Object.assign(grahasAtDays(daysOfJd(jd)), { jd, disclaimer: DISCLAIMER }),   // no spread: the places stay lazy
   grahasAtDays, bijaPlaces, kulaAtDays, kula: (jd) => Object.assign(kulaAtDays(daysOfJd(jd)), { jd }),
   vargasAtDays, vargas: (jd, lat, lonEast) => Object.assign(vargasAtDays(daysOfJd(jd), lat, lonEast), { jd }),
@@ -324,7 +338,8 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
   /** the pañcāṅga of the day holding jd — the day runs sunrise to sunrise (SS 14.18 udayād udayaṃ bhānoḥ; K3): before the day's
    *  sunrise the instant belongs to the previous civil day's vāra and tithi-at-sunrise (calendar.civilDayOf) */
   panchanga: (jd, lat, lonEast, opts) => { const site = siteOf(lat, lonEast), d = civilDayBy(daysOfJd(jd), site, opts), S = sunriseOf(opts, site), p = calendar.panchanga(d.N, S.site, S.opts);
-    return S.drk && !d.polar ? { ...p, sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise, sunriseRule: S.key } : { ...p, sunriseRule: S.key }; },
+    const fb = d.drkFallback ? { drkFallback: d.drkFallback } : {};   // 'drk' asked, the text's instants or polar verdict served
+    return S.drk && !d.polar ? { ...p, sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise, sunriseRule: S.key, ...fb } : { ...p, sunriseRule: S.key, ...fb }; },
   limbsAt: (jd) => calendar.limbsAt(daysOfJd(jd)),
   lunarMonth: (jd) => calendar.lunarMonth(daysOfJd(jd)),
   /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */
@@ -337,6 +352,8 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
   shadow: (jd, lat, lonEast, shanku) => DU.shadow(daysOfJd(jd), lat, lonEast, shanku),
   solarTime: (jd, lonEast) => DU.solarTime(daysOfJd(jd), lonEast),
   riseSet: (jd, lat, lonEast, body, kind, opts) => { const r = DU.riseSet(Math.floor(daysOfJd(jd) + (lonEast - MERIDIAN_DEG) / 360), lat, lonEast, body, kind, opts); return r && { ...r, jd: jdOfDays(r.t) }; },
+  // the eclipses as the sky shows them, on the owner's Drk-Siddhanta series (DK-3), with what the place sees
+  eclipses: (jd1, jd2, lat, lonEast, opts) => { const DG = require('./drk-grahana.js'); return DG.withJd(DG.eclipses(daysOfJd(jd1), daysOfJd(jd2), lat === undefined || lat === null ? lat : { latitude: lat, longitude: lonEast }, opts), jdOfDays); },
   /** lagna and madhya-lagna on the udaya-bīja frame */
   lagna: (jd, lat, lonEast) => UB.lagna(daysOfJd(jd), lat, lonEast),
   calendar, utsava, muhurta, dasha, K,

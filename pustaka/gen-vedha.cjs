@@ -11,11 +11,11 @@ const path = require('path'), fs = require('fs'), crypto = require('crypto'), ht
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const ENG = path.resolve(__dirname, '..') + '/', R = ENG + 'yantra/patha/';                       // the one engine; its text tier
-const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';                      // the design note, physics modules, app pages
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const BEOR = SRC.source('bharat-ephemeris-offline');                      // the design note, physics modules, app pages
 const MER = require('../yantra/meridian.js');
-const HOME = require('os').homedir() + '/';
 const OUT = path.join(__dirname, 'parts'), DATA = path.join(__dirname, 'data'), IMG = path.join(__dirname, 'img');
-const HARV = HOME + 'Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/', HARVL = HARV.replace(HOME, '~/');
+const HARV = SRC.source('BE-doc-work/harvest'), HARVL = '~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/';   // read through the one root; HARVL: where the harvest is kept, as the pages name it
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
 const atHead = (repo, file) => git(repo, 'show', `HEAD:./${file}`);
@@ -210,11 +210,11 @@ const loadedBy = (f) => { const base = path.basename(f); const pg = PAGES.filter
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // 39 and Appendix H — the other engines, and every source file
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-const findP = (p) => [HOME + p, HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/' + p.replace(/^Projects\//, ''), HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/' + p.replace(/^Projects\//, '')].find((d) => fs.existsSync(d)) || (HOME + p);
+const findP = (p) => SRC.source(p.replace(/^Projects\//, '').replace(/\/$/, ''));   // a codebase by its folder name, under the one root
 const CODEBASES = [
   ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka (SSP)', findP('Projects/surya-siddhanta-purnanka-engine/')], ['Vedic Ghaḍī', findP('Projects/vedic-ghadi/')], ['sphuta', findP('Projects/sphuta/')],
   ['bharatephemeris.com (bharat-ephemeris-web)', findP('Projects/bharat-ephemeris-web/')], ['mangalkaalyantra', findP('Projects/mangalkaalyantra/')], ['jyotish-deep-report', findP('Projects/jyotish-deep-report/')],
-  ['Bhārat Sovereign Engine', HOME + 'Desktop/BHARAT-SOVEREIGN-ENGINE/']];
+  ['Bhārat Sovereign Engine', SRC.source('BHARAT-SOVEREIGN-ENGINE')]];
 const isSrc = (f) => /\.(js|cjs|mjs|ts|tsx|mts|py)$/.test(f) && !/node_modules|\/dist\/|\.min\.|__tests__|\.test\.|(^|\/)test_|(^|\/)tests?\/|\.d\.ts$|fixtures/.test(f);
 const INDEX = CODEBASES.map(([name, repo]) => { if (!fs.existsSync(repo)) return { name, repo, missing: true };
   const hd = headOf(repo), files = git(repo, 'ls-tree', '-r', '--name-only', 'HEAD').trim().split('\n').filter(isSrc);
@@ -255,7 +255,7 @@ for t, s in c.execute('select topic, sha from topics'): tops.setdefault(s, []).a
 out = [{'sha': s, 'session': ses, 'role': r, 'stamp': st or None, 'topics': sorted(tops.get(s, []))} for s, ses, r, st in c.execute('select sha, session, role, stamp from records order by session, stamp, sha')]
 sys.stdout.write(json.dumps(out))`;
   const tmp = fs.mkdtempSync('/tmp/gen-vedha-'); fs.writeFileSync(path.join(tmp, 'q.py'), py);
-  const recs = JSON.parse(execFileSync(HOME + '.local/bin/python3.12', ['-I', path.join(tmp, 'q.py')], { cwd: tmp, encoding: 'utf8', maxBuffer: 1 << 30 })); fs.rmSync(tmp, { recursive: true });
+  const recs = JSON.parse(execFileSync('python3', ['-I', path.join(tmp, 'q.py')], { cwd: tmp, encoding: 'utf8', maxBuffer: 1 << 30 })); fs.rmSync(tmp, { recursive: true });
   const idx = fs.readFileSync(HARV + 'INDEX.md', 'utf8'), status = ((idx.match(/^Status: (.*)$/m) || [])[1] || '').split('. ')[0] + '.';
   const TOP = [...idx.matchAll(/<tr><td>([a-z_]+)<\/td><td>(\d+)<\/td><td>(\d+)<\/td><td>(\d+)<\/td><td>(\d+)<\/td><\/tr>/g)].map((m) => m.slice(1));
   const data = { name: 'session-index — every block of the Phase T transcript harvest: its record id, session, role, time stamp and topics', status: 'सत्र-अभिलेख (not re-run)', harvestStatus: status,
@@ -285,8 +285,8 @@ async function appendixI() {
   const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); }
     s.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(p).pipe(s); });
   await new Promise((ok) => srv.listen(8790, '127.0.0.1', ok));
-  // Playwright from bharat-ephemeris-offline's node_modules (the one engine carries none); its own Chromium when installed, else the installed Google Chrome
-  const { chromium } = require(path.resolve(__dirname, '../../bharat-ephemeris-offline/node_modules/playwright'));
+  // Playwright: the engine's own node_modules if it has one, else bharat-ephemeris-offline's (one root); its own Chromium when installed, else the installed Google Chrome
+  const { chromium } = require(SRC.nodePackage('playwright', 'bharat-ephemeris-offline'));
   const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' })); fs.mkdirSync(IMG, { recursive: true });
   let a = `<h2 id="sA-i">I. The app's pages</h2><p>Each page of the app at bharat-ephemeris-offline ${BEOH.h}, served from an export of the commit on 127.0.0.1:8790 and photographed in a 1280 × 860 window, the page's clock held at 2026-10-18 12:00 IST and run forward 3.3 seconds, and its random numbers drawn from a fixed seed, so that most runs give the same picture (three pages do not: shunyabheda.html prints the compute time it measures in the reader's browser, and the skies of panchang.html and museum.html move; their pictures differ from run to run, their text does not): its title, the modules it loads (its script tags), and the picture. The pages compute in the reader's browser; the pictures show the commit's code on the day this document was generated, not a stored result.</p>`;
   const SHOT_TIME = '2026-10-18T06:30:00Z';

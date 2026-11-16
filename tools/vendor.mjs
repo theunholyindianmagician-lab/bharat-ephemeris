@@ -22,15 +22,18 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE = 'v10 Spanda Observatory (Offline) (10) ekayantra.html';
 const ZI_ASSET = '4f9e3804-aea2-4ed3-8aae-6c01678caf77.js';
 const NUMBERS = 'verification/v10-vs-v9-numbers.md';
 const MAX_BUFFER = 512 * 1024 * 1024;
+// the two consumers, by folder name under the one root (tools/sources.cjs: BE_SOURCES, default inside the engine); --spanda / --web override
+const SRC = createRequire(import.meta.url)('./sources.cjs');
 const DEFAULTS = {
-  spanda: '/Users/theunholyindianmagician/Projects/01_KHAGOLA_CORE_ENGINES/spanda-observatory',
-  web: '/Users/theunholyindianmagician/Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web',
+  spanda: SRC.source('spanda-observatory').replace(/\/$/, ''),
+  web: SRC.source('bharat-ephemeris-web').replace(/\/$/, ''),
 };
 
 function parseArgs(argv) {

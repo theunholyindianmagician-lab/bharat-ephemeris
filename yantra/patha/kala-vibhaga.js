@@ -96,8 +96,8 @@
     K8: "K8: decision P1 (vipala = 1/60 pala, standard, no local text; time-units.json); kala-dvara.js",
     K9: "K9: owner 2026-11-09T20:36Z (the nava digits)",
     G2: "G2: owner 2026-11-09T21:23Z (हर ग्रह की घड़ी) and 21:18Z (एक ही)",
-    placeRashi: "SS 1.28 (तत्त्रिंशता भवेद्राशिः: 30 bhaga a rashi, 12 rashi a bhagana) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
-    placeNakshatra: "SS 2.64 (भभोगो अष्टशतीलिप्ताः: 800 kala a nakshatra; the graha's kala / 800 = the nakshatras gone) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
+    placeRashi: "SS 1.28 (तत्त्रिंशता भवेद्राशिर्भगणो द्वादशैव ते; ED:583-585: 30 bhaga a rashi, 12 rashi a bhagana) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
+    placeNakshatra: "SS 2.64 (भभोगो अष्टशतीलिप्ताः; ED:1907-1909: 800 kala a nakshatra; the graha's kala / 800 = the nakshatras gone) on the place p given (graha-ghadi.js: p = lambda/360 of G1, SS 1.45-47, 1.29-34)",
   });
   const PLACE_FLAG = "G2 writes rashi floor(12 r) and nakshatra floor(27 r). Here p != r (the cycle did not start at Mesha 0, or it runs backward: in graha-ghadi the Moon's apogee from 90 deg and Rahu from 180 deg backward), so floor(12 r) and floor(27 r) are the clock's own twelfth and twenty-seventh from its start, not the rashi and nakshatra the body stands in. Both are served, labelled; which the surfaces show is the owner's to rule (independent check of Phase B 1b, 2026-11-16).";
   const YAMA_WORDS = "प्रहरः षड्यामः सप्त वा नृणाम् (Bhāgavata 3.11.8: a yāma of men is six or seven nāḍikā): printed as the text's words; no number is taken from them";
@@ -108,7 +108,8 @@
     const r = fraction(x), c = (n) => Number(cut(r, n));
     const nava = navaDigits(r), g24 = c(24), from = 12 * nava[0] + 4 * nava[1] + nava[2];
     const out = {
-      r,
+      r: V(r, "r = the fraction of the cycle this cut is of: 0 <= r < 1, exact (BigInt num/den); every value below is cut from it", "गणित",
+        "kala-vibhaga.fraction: the r the caller passes (K1: the civil day from sunrise; G1: a graha's revolution, graha-ghadi.js; G5: a difference clock)"),
       prahara: V(c(8) + 1, "prahara = floor(8 r) + 1  (8 a cycle; 7.5 ghati each on the civil day)", PRAMANA.K2, SOURCE.K2, { tier: "मुख्य" }),
       ghanta: V(g24, "ghanta = floor(24 r)  (the hora; 24 a cycle, from sunrise on the civil day)", PRAMANA.K4, SOURCE.K4),
       minute: V(c(1440) % 60, "minute = floor(1440 r) mod 60", PRAMANA.K4, SOURCE.K4),

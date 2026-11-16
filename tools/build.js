@@ -6,7 +6,7 @@
  *   dist/yantra.browser.js    the same as an IIFE for a page: window.BharatEphemeris (BigInt: every current browser)
  *   dist/zi-compat.js         Spanda Observatory's door: ZI's and AM's surface on the one engine (spanda/zi-compat.js), IIFE, no corpus
  *   dist/zi-compat.js         the names Spanda Observatory's pages call (ZI.*), served from this engine (written in step 5)
- * esbuild is found in ./node_modules, then $ESBUILD, then the web repository's copy; nothing is downloaded here.
+ * esbuild is found in ./node_modules, then $ESBUILD, then the web repository's copy under the one root (tools/sources.cjs); nothing is downloaded here.
  * dist/ is never tracked (gate 8): a build is an artifact of a commit, named by it.
  */
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), os = require('node:os');
@@ -14,8 +14,7 @@ const ROOT = path.resolve(__dirname, '..'); process.chdir(ROOT);
 const candidates = [
   path.join(ROOT, 'node_modules', '.bin', 'esbuild'),
   process.env.ESBUILD,
-  path.join(os.homedir(), 'Projects', '03_BHARAT_EPHEMERIS_WEB_APP', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild'),
-  path.join(os.homedir(), 'Projects', 'bharat-ephemeris-web', 'node_modules', '.bin', 'esbuild'),
+  require('./sources.cjs').nodeBin('esbuild', 'bharat-ephemeris-web'),   // the web's copy, under the one root (BE_SOURCES, default inside the engine)
 ].filter(Boolean);
 const esbuild = candidates.find((p) => fs.existsSync(p));
 if (!esbuild) { console.error('build: esbuild not found (npm i -D esbuild, or set ESBUILD)'); process.exit(2); }

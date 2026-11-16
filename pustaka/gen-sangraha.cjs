@@ -5,10 +5,10 @@
 // git reports them unmodified; the app's doors are called in-process through its own router at one fixed instant.
 'use strict';
 const path = require('path'), fs = require('fs'), crypto = require('crypto'), os = require('os'), { execFileSync } = require('child_process');
-const HOME = '/Users/theunholyindianmagician/';
-const BE = [HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/bharat-ephemeris/', HOME + 'Projects/bharat-ephemeris/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/bharat-ephemeris/');
-const SG = [HOME + 'Projects/06_GRANTHAS_PATENTS_CINEMA/sangraha/', HOME + 'Projects/sangraha/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/06_GRANTHAS_PATENTS_CINEMA/sangraha/');
-const APP = [HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-sangraha/', HOME + 'Projects/bharat-ephemeris-sangraha/'].find((d) => fs.existsSync(d)) || (HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-sangraha/');
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const BE = path.resolve(__dirname, '..') + '/';                                   // the engine itself: this repository
+const SG = SRC.source('sangraha');                                              // the canon (audits/, decisions/)
+const APP = SRC.source('bharat-ephemeris-sangraha');                            // the app
 const AS = SG + 'audits/anka-sarani-2026-11-09/';
 const OUT = path.join(__dirname, 'parts');
 const NODE = process.execPath;

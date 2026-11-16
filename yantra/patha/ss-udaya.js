@@ -47,6 +47,26 @@
   const dyujya = (kj) => S.jyaOfArcmin(QUARTER - arcOf(kj));
   /** The palabhā (equinoctial noon shadow of the 12-aṅgula gnomon) of a latitude in degrees, by the table (3.13-3.14 reversed). */
   const palabhaOf = (lat) => 12 * S.jya(lat) / S.jya(90 - lat);
+  /** The latitude in degrees of a palabhā, by the same table: palabhaOf read backwards, its exact inverse (palabhaOf of the
+   *  result is the palabhā given), never the sphere's arctan. On the 24 jyās (2.31-2.32) both R-sines are linear inside one
+   *  225′ step of φ, and the steps of φ and of 90° − φ fall together (90° is 24 steps), so 12·jyā φ ÷ jyā(90° − φ) = p is
+   *  solved in closed form on the step i that holds p: u = 225′ (p·J[24 − i] − 12·J[i]) ÷ (12 (J[i+1] − J[i]) + p (J[24 − i]
+   *  − J[23 − i])), φ = (225′ i + u) ÷ 60 (गणित on the text's table). With Mādhava's sine (withSine("madhava")) the same
+   *  inverse is found by bisection on palabhaOf, which rises with φ. A negative palabhā (a southern place) gives −φ. */
+  function latitudeOfPalabha(p) {
+    if (typeof p !== "number" || !Number.isFinite(p)) throw new TypeError("ss-udaya: a palabhā is a finite number of aṅgulas");
+    if (p < 0) return -latitudeOfPalabha(-p);
+    if (S.sine === "madhava") {
+      let lo = 0, hi = 90;
+      for (let k = 0; k < 200 && hi - lo > 1e-13; k++) { const m = (lo + hi) / 2; if (palabhaOf(m) < p) lo = m; else hi = m; }
+      return (lo + hi) / 2;
+    }
+    const J = S.JYA, STEP = 225, LAST = J.length - 2;                            // 24 steps of 225′: J[0] … J[24]
+    let i = 0;
+    while (i < LAST && p * J[LAST - i] >= 12 * J[i + 1]) i++;                    // p at or past the step's upper end, palabhaOf(3.75° (i + 1))
+    const u = STEP * (p * J[LAST + 1 - i] - 12 * J[i]) / (12 * (J[i + 1] - J[i]) + p * (J[LAST + 1 - i] - J[LAST - i]));
+    return (STEP * i + u) / 60;
+  }
   /** 2.61-2.62: the cara in asus of a declination given by its signed R-sine. */
   function caraOfKrantiJya(kj, palabha) {
     const cj = (kj * palabha / 12) * R / dyujya(kj);
@@ -202,7 +222,7 @@
     return { kalamsa: k, visible: k >= DARSHANA_KALAMSA, moonsetAfterSunsetAsus: asus, moonsetAfterSunsetGhati: asus / GHATI, steps, drk: own ? "own" : "aksa" };
   }
 
-  return Object.freeze({ R, PARAMA, TURN, QUARTER, GHATI, KALAMSA, DARSHANA_KALAMSA, krantiJya, kranti, dyujya, palabhaOf, caraAsus, halfDay,
+  return Object.freeze({ R, PARAMA, TURN, QUARTER, GHATI, KALAMSA, DARSHANA_KALAMSA, krantiJya, kranti, dyujya, palabhaOf, latitudeOfPalabha, caraAsus, halfDay,
     lankaRisings, risings, ascension, longitudeOfAscension, intervalAsus, kalamsa, lagna, sinceSunrise, lagnaFromMeridian, madhyaLagna,
     drkkarma, moonAfterSunset, lagnaOwn, madhyaLagnaOwn, caraOfKrantiJya, rightAscension, horizonAsus, bodyHorizonAsus, starHorizonAsus, kalamsaOwn,
     sine: S.sine || "table", withSine: (name) => ssUdaya(S.withSine(name)) });

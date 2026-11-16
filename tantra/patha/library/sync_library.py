@@ -185,11 +185,11 @@ def corrections(C):
     # ── P1-3: Āryabhaṭa Gītikā words exactly as the edition prints them (ṇḷ, ḍhuṅvighva; granthas.test.js decodes them) ──
     ar = edition_verses(os.path.join(ROOT, 'editions', 'aryabhata-full-edition.html'))
     a1 = C['aryabhata']['chapters'][0]['slokas'][0]
-    a1['deva'] = ar['१.१']['deva']; a1['translit'] = ar['१.१']['translit']
+    a1['deva'] = ar['1.1']['deva']; a1['translit'] = ar['1.1']['translit']
     a1['anvaya'] = [{'sa': 'युग-रवि-भगणाः ख्युघृ', 'en': "Sun's revolutions in a Yuga = khyughṛ (4,320,000)"},
                     {'sa': 'कु ङिशिबुणॢष्खृ प्राक्', 'en': "Earth's eastward rotations = ṅiśibuṇḷṣkhṛ (1,582,237,500)"},
                     {'sa': 'शनि ढुङ्विघ्व', 'en': "Saturn's revolutions = ḍhuṅvighva (146,564)"}]
-    a1['translation'] = ar['१.१']['eng']
+    a1['translation'] = ar['1.1']['eng']
 
     # ── VAI-05 (f): the prāṇa is a unit of time; 21,600 is a count correspondence, not physiology ──
     g2 = C['grantha']['chapters'][1]
@@ -262,13 +262,13 @@ SOURCES = {
     ('panini', 5, 0): 'editions/panini-rahasya-full-edition.html#k1-4-14, #k3-1-91 and #k3-1-68 (sūtrapāṭha rows 1.4.14, 3.1.91, 3.1.68)',
     ('panini', 7, 0): NOT_HERE,
     ('panini', 8, 0): UNVERIFIED + 'the sūtra «अ अ» is row 8.4.68 of editions/panini-rahasya-full-edition.html (#k8-4-68); the colophon line «इति श्रीमद्भगवत्पाणिनिप्रणीते …» has no witness in this repository.',
-    ('aryabhata', 1, 0): 'editions/aryabhata-full-edition.html, verse १.१ (Devanāgarī, IAST and English as printed there)',
-    ('aryabhata', 2, 0): 'editions/aryabhata-full-edition.html, verse २.१०',
+    ('aryabhata', 1, 0): 'editions/aryabhata-full-edition.html, verse 1.1 (Devanāgarī, IAST and English as printed there)',
+    ('aryabhata', 2, 0): 'editions/aryabhata-full-edition.html, verse 2.10',
     ('brahmagupta', 1, 0): UNVERIFIED + 'this wording of the zero rules is not in editions/brahmagupta-full-edition.html (whose 18.30–32 is itself marked unverified) or any other text in this repository.',
-    ('brahmagupta', 2, 0): 'editions/brahmagupta-full-edition.html, verse १२.२१',
+    ('brahmagupta', 2, 0): 'editions/brahmagupta-full-edition.html, verse 12.21',
     ('bhaskara', 1, 0): NOT_HERE, ('bhaskara', 2, 0): NOT_HERE,
-    ('madhava', 1, 0): 'editions/madhava-full-edition.html, verse १.१',
-    ('pingala', 1, 0): UNVERIFIED + 'editions/pingala-full-edition.html (१.२) carries «द्विरर्धे । रूपे शून्यम् ।»; the sūtras «द्विः शून्ये» and «तावदर्धे तद्गुणितम्» and the numbering 8.28–31 have no witness in this repository.',
+    ('madhava', 1, 0): 'editions/madhava-full-edition.html, verse 1.1',
+    ('pingala', 1, 0): UNVERIFIED + 'editions/pingala-full-edition.html (1.2) carries «द्विरर्धे । रूपे शून्यम् ।»; the sūtras «द्विः शून्ये» and «तावदर्धे तद्गुणितम्» and the numbering 8.28–31 have no witness in this repository.',
     ('sulba', 1, 0): 'editions/sulba-full-edition.html', ('sulba', 1, 1): 'editions/sulba-full-edition.html',
 }
 

@@ -52,7 +52,7 @@ try { const O = require(path.join(ROOT, 'yantra', 'omni-cosmic-orchestrator.js')
 for (const f of tracked) if (/^dist\/|\.pdf$|^spanda\/bundles\/|\.ndjson\.gz$/.test(f)) say(8, `${f} is tracked`);
 // 9. ASCII digits in served strings (rule 17): a Devanagari digit may sit in a comment, never inside a string literal of code
 const SERVED = tracked.filter((f) => /^(yantra|spanda)\/.*\.js$/.test(f) && !f.endsWith('.test.js'));
-const DEVA_DIGIT = /[०-९]/, STRING_LIT = /(['"`])(?:\\.|(?!\1)[^\\])*\1/g;
+const DEVA_DIGIT = /[\u0966-\u096F]/, STRING_LIT = /(['"`])(?:\\.|(?!\1)[^\\])*\1/g;
 for (const f of SERVED) { const src = fs.readFileSync(f, 'utf8');
   for (const [n, l] of codeLines(src)) { const strs = l.match(STRING_LIT) || []; if (strs.some((s) => DEVA_DIGIT.test(s))) say(9, `${f}:${n} Devanagari digit inside a served string`); } }
 // 10. every test file asserts something

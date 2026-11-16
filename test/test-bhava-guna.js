@@ -1,10 +1,10 @@
 'use strict';
 /**
  * test-bhava-guna.js — Verification Suite for the Four Pillars of Cosmogony:
- * 1. २७ नक्षत्र (27 Nakṣatras) — 3 Paryāyas & Traiguṇya
- * 2. १२ भाव (12 Bhāvas) — SS Tripraśna Lagna, MC, Śrīpati Cusps, Sandhis & Chalita
- * 3. ९ ग्रह (9 Grahas) — Sūrya-Siddhānta 4-Step Spashta Positions
- * 4. ३ गुण (3 Guṇas) — Sattva, Rajas, Tamas Composite Equilibrium Matrix
+ * 1. 27 नक्षत्र (27 Nakṣatras) — 3 Paryāyas & Traiguṇya
+ * 2. 12 भाव (12 Bhāvas) — SS Tripraśna Lagna, MC, Śrīpati Cusps, Sandhis & Chalita
+ * 3. 9 ग्रह (9 Grahas) — Sūrya-Siddhānta 4-Step Spashta Positions
+ * 4. 3 गुण (3 Guṇas) — Sattva, Rajas, Tamas Composite Equilibrium Matrix
  */
 
 const assert = require('assert');

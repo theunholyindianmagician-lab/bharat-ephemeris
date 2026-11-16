@@ -7,8 +7,9 @@
 // The A-to-Z engine run of 2026-10-29 (chapter 46's table) was read from ~/Mahakaal/sarva-pariksha, which is no longer on disk: when
 // it is absent the table is carried unchanged from the committed part, and the page says so.
 const path = require('path'), fs = require('fs'), crypto = require('crypto'), { execFileSync } = require('child_process');
-const SSP = path.resolve(__dirname, '..') + '/', R = SSP + 'yantra/patha/', HOME = require('os').homedir() + '/';   // SSP: the one engine's root; R: its text tier
-const BEO = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';                                       // the dṛk tier only
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const SSP = path.resolve(__dirname, '..') + '/', R = SSP + 'yantra/patha/';   // SSP: the one engine's root; R: its text tier
+const BEO = SRC.source('bharat-ephemeris-offline');                                       // the dṛk tier only
 const MER = require('../yantra/meridian.js');
 const OUT = path.join(__dirname, 'parts');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
@@ -249,7 +250,7 @@ ${table(`Crossing by crossing, rms / mean / max. ${src('tulana/compare-rahuketu-
 
 // ═══════════════════════════════ 46. The engines ranked, and what is open ═══════════════════════════════
 {
-  const F1 = HOME + 'Mahakaal/sarva-pariksha/sarva-tulana-2026-10-29.json', F2 = HOME + 'Mahakaal/sarva-pariksha/ghadi-eval-2026-10-29.json';
+  const MK = SRC.source('Mahakaal'), F1 = MK + 'sarva-pariksha/sarva-tulana-2026-10-29.json', F2 = MK + 'sarva-pariksha/ghadi-eval-2026-10-29.json';
   let rankTable;
   if (fs.existsSync(F1) && fs.existsSync(F2)) {
     const A = JSON.parse(fs.readFileSync(F1, 'utf8')); A['vedic-ghadi'] = JSON.parse(fs.readFileSync(F2, 'utf8'));

@@ -71,7 +71,7 @@ test('every value has sutra, pramana and source, and every door object carries t
 test('W.grahaGhadi: graha-ghadi at the door\'s exact t; the pitr face on the served elongation, its पाठ sibling on the text\'s', () => {
   const gg = W.grahaGhadi(JD), k = qDec(M.KALI_JD0), m = qDec(M.MERIDIAN_DEG), j = qDec(JD);
   const t = KV.q({ num: (j.num * k.den - k.num * j.den) * m.den * 360n + m.num * j.den * k.den, den: j.den * k.den * m.den * 360n });
-  assert.deepEqual(gg.t, t, 't = jd - KALI_JD0 + MERIDIAN_DEG/360, exact');
+  assert.deepEqual(gg.t.value, t, 't = jd - KALI_JD0 + MERIDIAN_DEG/360, exact');
   const local = GG.grahaGhadi(t);
   for (const b of Object.keys(local.bodies)) assert.deepEqual(gg.bodies[b].revolutions.value, local.bodies[b].revolutions.value, b);
   assert.deepEqual(gg.manas.pitrya.value, local.manas.pitrya.value);

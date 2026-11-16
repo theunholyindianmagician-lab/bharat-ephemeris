@@ -3,7 +3,7 @@
 const path = require('path'), fs = require('fs');
 // the dṛk tier (math-core.js, siddhanta-tier.js) has no counterpart in the one engine: it is read from bharat-ephemeris-offline, where it
 // lives; the text tiers ('ss', 'ss+parameshvara') come from the one engine's yantra/patha/ss-tier.js (the D13 day); the site from yantra/meridian.js
-const BEO = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
+const BEO = require('../tools/sources.cjs').source('bharat-ephemeris-offline');   // through the one root (BE_SOURCES, default inside the engine)
 const M = require(BEO + 'math-core.js');
 const S = require(BEO + 'siddhanta-tier.js');
 const ST = require('../yantra/patha/ss-tier.js'), MER = require('../yantra/meridian.js');

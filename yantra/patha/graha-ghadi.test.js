@@ -49,7 +49,7 @@ test('[G4] own rising day (SS 1.34): Candra 24.84120 h, Mangala 23.96927 h, Guru
   for (const [k, h] of Object.entries(want)) {
     const d = g.bodies[k].ownDay;
     assert.ok(isV(d), k); assert.equal(d.value.hours.toFixed(5), h, k);
-    const U = K.udayaCount('surya', g.bodies[k].rev);
+    const U = K.udayaCount('surya', g.bodies[k].rev.value);
     assert.equal(d.value.civilDays.num * U, S.YUGA_DAYS * d.value.civilDays.den, `${k}: one own day = Y/U civil days`);
   }
 });

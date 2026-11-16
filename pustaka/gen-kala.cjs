@@ -10,9 +10,10 @@ const path = require('path'), fs = require('fs'), { execFileSync } = require('ch
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', SSP = ENGR + 'yantra/', MER = require('../yantra/meridian.js');
-const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
-const KAAL = require('os').homedir() + '/Desktop/KAAL-Sacred-Discovery/', KAAL_ON_DISK = fs.existsSync(KAAL);
-const HARVEST = '/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md';
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for everything that is not the engine
+const BEOR = SRC.source('bharat-ephemeris-offline');
+const KAAL = SRC.source('KAAL-Sacred-Discovery'), KAAL_ON_DISK = fs.existsSync(KAAL);
+const HARVEST = SRC.source('BE-doc-work/harvest') + 'INDEX.md';
 const OUT = path.join(__dirname, 'parts');
 
 // ── the repositories' state ─────────────────────────────────────────────────────────────────────────────

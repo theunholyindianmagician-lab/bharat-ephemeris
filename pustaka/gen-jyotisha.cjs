@@ -12,8 +12,9 @@ const path = require('path'), fs = require('fs'), crypto = require('crypto'), { 
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', MER = require('../yantra/meridian.js');   // the one engine; its text tier
-const findRepo = (rel) => [P + rel, P + '01_KHAGOLA_CORE_ENGINES/' + rel, P + '03_BHARAT_EPHEMERIS_WEB_APP/' + rel].find((d) => fs.existsSync(d)) || (P + rel);
-const REPO = { beo: findRepo('bharat-ephemeris-offline/'), ssp: ENGR + 'yantra/', sphuta: findRepo('sphuta/'), ghadi: findRepo('vedic-ghadi/'), web: findRepo('bharat-ephemeris-web/') };
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for every codebase set beside the engine
+const REPO = { beo: SRC.source('bharat-ephemeris-offline'), ssp: ENGR + 'yantra/', sphuta: SRC.source('sphuta'), ghadi: SRC.source('vedic-ghadi'), web: SRC.source('bharat-ephemeris-web') };
+const HARVEST_INDEX = SRC.source('BE-doc-work/harvest') + 'INDEX.md';   // the transcript harvest's index
 const OUT = path.join(__dirname, 'parts'), DATA = path.join(__dirname, 'data');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
@@ -127,12 +128,12 @@ ${bphsBox(1, [2], '“Lord, the highest, holiest and most secret limb of the Ved
     ['Graha', 'sphuta', 'Nakṣatra, pāda', '#ghadi − sphuta (″)', '#SSP − sphuta (″)', '#BEO dṛk − sphuta (″)', '#BEO ss+p. − sphuta (″)', '#web − sphuta (″)'], rows, 'small keep');
   h += `<p class="note">The dṛk tier's starting states come from DE440s; §1.2 gives its provenance as the repository states it.</p>`;
   // the session records
-  const idx = fs.readFileSync('/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md', 'utf8');
+  const idx = fs.readFileSync(HARVEST_INDEX, 'utf8');
   const status = (idx.match(/^Status: (.*)$/m) || [])[1] || '';
   const hrows = ['drishti', 'bhava', 'avastha', 'kala', 'bala', 'geometry_relations', 'chandra_science'].map((t) => { const m = idx.match(new RegExp(`<tr><td>${t}</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td>`)); return m && tr([t.replace('_', ' '), n_(Number(m[1]).toLocaleString('en-US')), n_(Number(m[2]).toLocaleString('en-US')), n_(Number(m[3]).toLocaleString('en-US'))]); }).filter(Boolean);
   h += `<h2 id="k4-2">The session records · <span class="sa">सत्र-अभिलेख</span></h2>
 <p>The owner's statement is that the dṛṣṭi, the bhāvas, the avasthās, the strengths and every kalā, with the geometry, resonance and relations among them and the whole science of the Moon, were measured day by day in conversation. The transcript harvest of Phase T found the blocks counted below. Its index gives its own status as: “${esc(status)}” Until that review is done nothing from the harvest is printed here as a finding; the daily dṛṣṭi of §23.5 is a new run, made for this document. Appendix J (Phase 5) will list each harvested item with its pointer and status.</p>
-${table('Blocks of the session transcripts on the topics of this Khaṇḍa (the harvest\'s own counts; not counts of validated measurements). source: ~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12('/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md'), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], hrows, 'small keep')}`;
+${table('Blocks of the session transcripts on the topics of this Khaṇḍa (the harvest\'s own counts; not counts of validated measurements). source: ~/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/INDEX.md · sha256 ' + sha12(HARVEST_INDEX), ['Topic', '#Unique blocks', '#Sessions', '#Numeric candidates'], hrows, 'small keep')}`;
   parts['10m-khanda-4.html'] = h + '\n</section>\n';
 }
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════

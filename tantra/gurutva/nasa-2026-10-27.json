@@ -1,0 +1,15 @@
+{
+ "moment": "2026-10-27 12:00 IST (JD 2461340.5 + 6.5/24, UT)",
+ "pramana": "आधुनिक — NASA reference places, used only to MEASURE the N-body run; never an input to any value",
+ "frame": "geocentric ecliptic longitude, nirayana (sidereal), degrees; that run did not record which ayanamsha it subtracted",
+ "source": "Mahakaal sarva-pariksha/jagat/tulana-out.json [0].nasa, as recorded in run-to-now-text.json and run-to-now-locks.json of commit e1d7a0c (2026-10-28); the outside file is no longer on disk, so the engine keeps its own copy",
+ "nasa": {
+  "sun": 190.94144498896367,
+  "mercury": 207.44658906309496,
+  "venus": 185.9457585003306,
+  "mars": 113.29176443308285,
+  "jupiter": 120.80999384052956,
+  "saturn": 346.6826001703966,
+  "moon": 25.756989099279224
+ }
+}

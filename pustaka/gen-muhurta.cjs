@@ -5,8 +5,9 @@
 // unmodified; bharat-ephemeris-web's muhūrta, choghaḍiyā and horā modules run in a child process (its own vite-node) at its commit.
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 
-const R = path.resolve(__dirname, '..') + '/yantra/patha/', BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/', MER = require('../yantra/meridian.js');
-const WEB = [require('os').homedir() + '/Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/', require('os').homedir() + '/Projects/bharat-ephemeris-web/'].find((d) => fs.existsSync(d)) || (require('os').homedir() + '/Projects/03_BHARAT_EPHEMERIS_WEB_APP/bharat-ephemeris-web/');
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const R = path.resolve(__dirname, '..') + '/yantra/patha/', BEOR = SRC.source('bharat-ephemeris-offline'), MER = require('../yantra/meridian.js');
+const WEB = SRC.source('bharat-ephemeris-web');
 const OUT = path.join(__dirname, 'parts');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };

@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-// Playwright from bharat-ephemeris-offline's node_modules (the one engine carries none)
-const { chromium } = require(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../bharat-ephemeris-offline/node_modules/playwright'));
+// Playwright: the engine's own node_modules if it has one, else bharat-ephemeris-offline's, through the one root (tools/sources.cjs, BE_SOURCES)
+const { chromium } = require(require('../tools/sources.cjs').nodePackage('playwright', 'bharat-ephemeris-offline'));
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');

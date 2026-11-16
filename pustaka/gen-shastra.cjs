@@ -10,9 +10,10 @@ const path = require('path'), fs = require('fs'), { execFileSync } = require('ch
 const sha12 = (f) => require('crypto').createHash('sha256').update(require('fs').readFileSync(f)).digest('hex').slice(0, 12);
 
 const ENGR = path.resolve(__dirname, '..') + '/', R = ENGR + 'yantra/patha/', MER = require('../yantra/meridian.js');
-const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/';
-const KAAL = require('os').homedir() + '/Desktop/KAAL-Sacred-Discovery/', KAAL_ON_DISK = fs.existsSync(KAAL);
-const HARV = '/Users/theunholyindianmagician/Documents/04_Research_Datasets_And_Evidence/BE_Documentary_Work/BE-doc-work/harvest/';
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for everything that is not the engine
+const BEOR = SRC.source('bharat-ephemeris-offline');
+const KAAL = SRC.source('KAAL-Sacred-Discovery'), KAAL_ON_DISK = fs.existsSync(KAAL);
+const HARV = SRC.source('BE-doc-work/harvest');
 const OUT = path.join(__dirname, 'parts');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
 const headOf = (repo) => { const [h, d] = git(repo, 'log', '-1', '--format=%h %cs').trim().split(' '); return { h, d }; };
@@ -36,7 +37,7 @@ const tr = (cells, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map(
 const n_ = (v) => ({ c: 'n', v });
 const shastra = (loc, v, t) => `<div class="shastra"><div class="loc">${loc}</div><div class="v">${v}</div><div class="t">${t}</div></div>`;
 const FIND = [], find = (s) => FIND.push(s), parts = {};
-const DEVNUM = (s) => String(s).replace(/[०-९]/g, (d) => '०१२३४५६७८९'.indexOf(d));
+const DEVNUM = (s) => String(s).replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966));   // an edition's Devanagari digit, read as its ASCII digit
 
 // ── the editions, at the commit ─────────────────────────────────────────────────────────────────────────────────────
 const EDFILES = git(R, 'ls-tree', '--name-only', 'HEAD', 'editions/').trim().split('\n').filter((f) => f.endsWith('.html'));
@@ -53,7 +54,7 @@ const edBox = (f, vnums, t) => { const vs = vnums.map((n) => edVerse(f, n)); ret
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 {
   let h = `<section class="khanda"><h1 id="k5">Khaṇḍa V · Śāstra-bhaṇḍāra and śāstra-gaṇita, the library and its mathematics · <span class="sa">शास्त्र-भण्डार और शास्त्र-गणित</span></h1>
-${edBox('editions/sulba-full-edition.html', ['१.१'], '“Now, therefore, we shall explain the use of the cord for measuring the altars and the rest of the sacrifice by their measures.”')}
+${edBox('editions/sulba-full-edition.html', ['1.1'], '“Now, therefore, we shall explain the use of the cord for measuring the altars and the rest of the sacrifice by their measures.”')}
 <p>Chapters 31 to 34 turn from the sky to the texts. Chapter 31 catalogues what the repository holds: twelve editions, the two-witness Bṛhat-Pārāśara canon, the Mahābhāṣya, and the records of the paramparā. Chapter 32 runs each ācārya's mathematics as the code implements it, beside its verse. Chapter 33 decodes the numbers the texts write in words, by the letter-cipher (kaṭapayādi) and by word-numerals (bhūta-saṅkhyā). Chapter 34 states what has been taken from the Veda, the Upaniṣads and the Purāṇas, and in what standing.</p>
 <p>Everything in this Khaṇḍa is read at the commit: the one engine bharat-ephemeris ${BEO.h} (${BEO.d}; its library in <span class="k">yantra/patha</span>, once bharat-ephemeris-offline's), and bharat-ephemeris-offline ${BEOH.h} (${BEOH.d}) for math-core.js; ${KH ? `the research book at kaal-sacred-discovery ${KH.h} (${KH.d})` : 'the research book (kaal-sacred-discovery) is no longer on disk, and §34.3, read from it for edition 2, is carried unchanged'}. No number is typed by hand; each is counted from the file or computed by the module named in its caption.</p>
 </section>\n`;
@@ -68,7 +69,7 @@ ${edBox('editions/sulba-full-edition.html', ['१.१'], '“Now, therefore, we 
   const dirtyE = new Set(git(R, 'status', '--porcelain', '--', 'editions', 'corpus').trim().split('\n').filter(Boolean).map((l) => l.slice(3)));
   const SW = jHead('corpus/research/library-sweep.json'), sweep = Object.fromEntries(SW.reads.map((r) => [r.file || r.edition, r]));
   let h = `<h1 id="s31">31. The library · <span class="sa">ग्रन्थागार</span></h1>
-${edBox('editions/aryabhata-full-edition.html', ['२.१०'], '“A hundred increased by four, multiplied by eight, and sixty-two thousand: the near circumference of a circle whose diameter is twenty thousand.”')}
+${edBox('editions/aryabhata-full-edition.html', ['2.10'], '“A hundred increased by four, multiplied by eight, and sixty-two thousand: the near circumference of a circle whose diameter is twenty thousand.”')}
 <p>The repository holds its texts in two forms. The editions (<span class="k">editions/</span>) are reading pages: verse, transliteration and treatment, each verse an <span class="k">article.verse</span>. The corpus (<span class="k">corpus/</span>) holds the same texts and the tradition's records as data the engines read. Counts below are taken from the files at ${BEO.h}.</p>
 <div class="extra"><p>Every edition and every corpus file, what each holds, counted from the file; the two-witness canon of the Bṛhat-Pārāśara-Horāśāstra; the Mahābhāṣya's manifest; and the scripts that build the library.</p></div>`;
   // 31.1 editions
@@ -125,12 +126,12 @@ ${edBox('editions/aryabhata-full-edition.html', ['२.१०'], '“A hundred in
   const call = (f, args) => { let r; try { r = M[f](...args); } catch (e) { r = `error: ${e.message}`; find(`math-core.js ${f}(${args.map((a) => J(a)).join(', ')}) throws: ${e.message}`); } return r; };
   const row = (f, args, pick, what) => { const r = call(f, args); return tr([`<span class="k">${f}(${esc(args.map((a) => J(a)).join(', '))})</span>`, pick ? pick(r) : show(r), what]); };
   let h = `<h1 id="s32">32. The gaṇita of the ācāryas, worked · <span class="sa">आचार्य-गणित</span></h1>
-${edBox('editions/brahmagupta-full-edition.html', ['१८.३०-३२'], 'Brahmagupta\'s rules for positive, negative and zero quantities (Brāhmasphuṭasiddhānta 18.30–32, as the edition prints them).')}
+${edBox('editions/brahmagupta-full-edition.html', ['18.30-32'], 'Brahmagupta\'s rules for positive, negative and zero quantities (Brāhmasphuṭasiddhānta 18.30–32, as the edition prints them).')}
 <p><span class="k">math-core.js</span> implements a function for each result of the ācāryas the library carries. Each is called below once, with the call and its output as computed, beside the verse of the matching edition. Edition 1 gave the gaṇita of the Sūrya-Siddhānta step by step (§2.6) and its fourteen adhikāras in code (§2.8); this chapter covers the others.</p>
 <div class="extra"><p>Āryabhaṭa, Brahmagupta, Bhāskara, Mādhava, Piṅgala and Baudhāyana: one worked call per function, with the verse.</p></div>`;
   const sec = (id, title, box, rows) => `<h2 id="${id}">${title}</h2>${box}${table(`${title.replace(/^[\d.]+\s*/, '')}: worked calls. ${src('math-core.js')}`, ['Call', 'Result', 'What it computes'], rows, 'small tight')}`;
   const sin = M.aryabhataSineTable();
-  h += sec('s32-1', '32.1. Āryabhaṭa', edBox('editions/aryabhata-full-edition.html', ['१.१'], 'The yuga revolutions of the Sun, the Moon and the Earth\'s turnings, in Āryabhaṭa\'s letter-numerals (Gītikā; decoded in §33.3).'), [
+  h += sec('s32-1', '32.1. Āryabhaṭa', edBox('editions/aryabhata-full-edition.html', ['1.1'], 'The yuga revolutions of the Sun, the Moon and the Earth\'s turnings, in Āryabhaṭa\'s letter-numerals (Gītikā; decoded in §33.3).'), [
     row('aryabhataPi', [], (r) => `${esc(r.fraction)} = ${r.value} (${esc(r.simplifiedFraction)})`, 'the circumference of verse 2.10 over its diameter'),
     tr(['<span class="k">aryabhataSineTable()</span>', `${sin.length} jyās; first ${sin.slice(0, 4).map((x) => `${x.angleArcmin}′→${x.jyaArcmin}′`).join(', ')}; last ${sin[sin.length - 1].angleArcmin}′→${sin[sin.length - 1].jyaArcmin}′`, 'the 24 jyās of the quadrant, R = 3438′']),
     row('aryabhataJya', [1800], null, 'jyā of 30° (1,800′), arcminutes'), row('aryabhataKotiJya', [1800], null, 'koṭi-jyā of 30°'),
@@ -139,24 +140,24 @@ ${edBox('editions/brahmagupta-full-edition.html', ['१८.३०-३२'], 'Bra
     row('aryabhataSighraCorrection', [60, 232], null, 'śīghra-phala, degrees, at kendra 60° for a paridhi of 232°'),
     row('compareKernels', [2461337.5], (r) => `largest difference ${esc(r.maxDeltaArcsec)}″ over ${r.comparison.length} grahas`, 'the float and the exact-rational Āryabhaṭa kernels at JD 2461337.5')]);
   const bh = call('brahmaguptaBhavana', [{ x: 2, y: 1, k: 1 }, { x: 2, y: 1, k: 1 }, 3]);
-  h += sec('s32-2', '32.2. Brahmagupta', edBox('editions/brahmagupta-full-edition.html', ['१८.६४-६५', '१२.२१'], 'The samāsa-bhāvanā (18.64–65) and the area of a cyclic quadrilateral (12.21), as the edition prints them.'), [
+  h += sec('s32-2', '32.2. Brahmagupta', edBox('editions/brahmagupta-full-edition.html', ['18.64-65', '12.21'], 'The samāsa-bhāvanā (18.64–65) and the area of a cyclic quadrilateral (12.21), as the edition prints them.'), [
     row('brahmaguptaZeroAlgebra', [], null, 'the rules of 18.30–32'),
     tr([`<span class="k">brahmaguptaBhavana({x:2,y:1,k:1}, {x:2,y:1,k:1}, 3)</span>`, show(bh), `composes x² − 3y² = 1 with itself: ${bh.x}² − 3·${bh.y}² = ${bh.x * bh.x - 3 * bh.y * bh.y}`]),
     row('brahmaguptaQuadrilateralArea', [3, 4, 5, 6], (r) => r.toFixed(6), 'the area of the cyclic quadrilateral with sides 3, 4, 5, 6')]);
-  h += sec('s32-3', '32.3. Bhāskara', edBox('editions/bhaskara-full-edition.html', ['२.१ (सिद्धान्तशिरोमणि — ग्रहगणित/गणिताध्याय, स्पष्टाधिकार)'], 'The tātkālikī gati (Siddhānta-śiromaṇi, the chapter on true places), as the edition prints it.'), [
+  h += sec('s32-3', '32.3. Bhāskara', edBox('editions/bhaskara-full-edition.html', ['2.1 (सिद्धान्तशिरोमणि — ग्रहगणित/गणिताध्याय, स्पष्टाधिकार)'], 'The tātkālikī gati (Siddhānta-śiromaṇi, the chapter on true places), as the edition prints it.'), [
     row('bhaskaraChakravala', [61], (r) => `x = ${grp(BigInt(r.xBig))}, y = ${grp(BigInt(r.yBig))}, ${r.iterations} steps, identity ${r.isIdentityVerified ? 'holds' : 'fails'}`, 'cakravāla: the least solution of x² − 61y² = 1'),
     row('bhaskaraDifferentialElement', [30], (r) => `${r.analyticDiff.toExponential(6)} against a finite difference of ${r.finiteDiff.toExponential(6)}`, 'the change of the sine at 30° over 0.01°')]);
   const mp = call('madhavaPiSeries', [15]);
-  h += sec('s32-4', '32.4. Mādhava', edBox('editions/madhava-full-edition.html', ['१.१ (युक्तिभाषा / तन्त्रसंग्रह)', '१.२ (माधव-ज्या श्रेणी)'], 'The series for the circumference and for the sine and cosine, as the edition prints them.'), [
+  h += sec('s32-4', '32.4. Mādhava', edBox('editions/madhava-full-edition.html', ['1.1 (युक्तिभाषा / तन्त्रसंग्रह)', '1.2 (माधव-ज्या श्रेणी)'], 'The series for the circumference and for the sine and cosine, as the edition prints them.'), [
     tr(['<span class="k">madhavaPiSeries(15)</span>', `${mp.standardSeriesPi.toFixed(9)} (4·Σ ±1/(2k+1), 15 terms); ${mp.rapidConvergencePi.toFixed(12)} (√12·Σ (−1/3)ᵏ/(2k+1), 15 terms)`, 'the two series for the circle']),
     row('madhavaSineSeries', [Math.PI / 6], (r) => `${r.madhavaSin.toFixed(15)} (${r.terms.length} terms)`, 'sin 30° by the series'),
     row('madhavaCosineSeries', [Math.PI / 6], (r) => `${r.madhavaCos.toFixed(15)} (${r.terms.length} terms)`, 'cos 30° by the series')]);
-  h += sec('s32-5', '32.5. Piṅgala', edBox('editions/pingala-full-edition.html', ['१.१ (छन्दःशास्त्र ८.३४)', '१.२ (छन्दःशास्त्र ८.२८-३१)'], 'The meru-prastāra (Chandaḥśāstra 8.34) and the mark-string of a count (8.28–31), as the edition prints them.'), [
+  h += sec('s32-5', '32.5. Piṅgala', edBox('editions/pingala-full-edition.html', ['1.1 (छन्दःशास्त्र 8.34)', '1.2 (छन्दःशास्त्र 8.28-31)'], 'The meru-prastāra (Chandaḥśāstra 8.34) and the mark-string of a count (8.28–31), as the edition prints them.'), [
     row('pingalaMeruPrastara', [7], (r) => r.map((x) => x.join(' ')).join(' / '), 'the first seven rows of the meru'),
     row('pingalaMatrameru', [12], (r) => r.join(', '), 'the mātrā-meru: the counts of metres of 1…12 mātrās'),
     row('pingalaPratyayaBinary', [3], (r) => r.permutations.map((p) => p.binary).join(' '), 'the prastāra of three syllables (0 laghu, 1 guru)'),
     row('pingalaNashtam', [5, 4], null, 'naṣṭa: the 5th pattern of four syllables'), row('pingalaUddhistam', ['GGLG'], null, 'uddiṣṭa: the place of the pattern GGLG')]);
-  h += sec('s32-6', '32.6. Baudhāyana', edBox('editions/sulba-full-edition.html', ['२.२ (BŚS 1.48)', '३.१ (BŚS 1.49)', '५.१ (BŚS 1.58)'], 'The diagonal of the square (1.48), the rectangles with integer diagonals (1.49), and the square turned into a circle (1.58), as the edition prints them.'), [
+  h += sec('s32-6', '32.6. Baudhāyana', edBox('editions/sulba-full-edition.html', ['2.2 (BŚS 1.48)', '3.1 (BŚS 1.49)', '5.1 (BŚS 1.58)'], 'The diagonal of the square (1.48), the rectangles with integer diagonals (1.49), and the square turned into a circle (1.58), as the edition prints them.'), [
     row('baudhayanaSquareRoot2', [], (r) => `${esc(r.fraction)} = ${r.rationalValue.toFixed(12)}`, 'the savíśeṣa value of the diagonal of the unit square'),
     row('baudhayanaPythagoreanTriple', [2, 1], (r) => r.triple.join(', '), 'the rectangle 3, 4 and its diagonal'),
     row('baudhayanaCircleSquareTransform', [10], (r) => `radius ${r.circleRadius.toFixed(6)}, area ${r.circleArea.toFixed(6)} against 100`, 'the circle of BŚS 1.58 drawn on a square of side 10')]);
@@ -197,7 +198,7 @@ ${shastra(`katapayadi.js header, the rule verse as the module quotes it · ${BEO
   let agree = 0; while (agree < dw.length && dw[agree] === PI[agree]) agree++;
   h += `<h3 id="s33-2-1">33.2.1. The π verse</h3><p><span class="dev">${esc(piV)}</span> is read in writing order, not from the right: its ${dw.length} digits are ${dw}; the first ${agree} agree with π (${PI.slice(0, dw.length)}). The verse's origin is unresolved in the repository (the module's test says so).</p>`;
   // 33.3 Āryabhaṭa's code
-  const ab = edVerse('editions/aryabhata-full-edition.html', '१.१'), words = ab.iast.replace(/<br\s*\/?>/g, ' ').replace(/[|।॥]/g, ',').split(',').map((s) => s.trim()).filter(Boolean);
+  const ab = edVerse('editions/aryabhata-full-edition.html', '1.1'), words = ab.iast.replace(/<br\s*\/?>/g, ' ').replace(/[|।॥]/g, ',').split(',').map((s) => s.trim()).filter(Boolean);
   const SSN = jHead('corpus/surya-siddhanta/numbers.json');
   const abRows = words.map((p) => { const ws = p.split(/\s+/); for (let i = ws.length - 1; i >= 0; i--) { try { const v = K.decodeAryabhata(ws[i]); return [ws.slice(0, i).join(' ') + (i < ws.length - 1 ? ` (… ${ws.slice(i + 1).join(' ')})` : ''), ws[i], v]; } catch { /* not a numeral */ } }
     return [p, '—', 'no letter-numeral in this phrase']; });

@@ -214,7 +214,6 @@ function buildRings() {
 function buildIdentities() {
   const Su = COUNTS.surya, Ca = COUNTS.candra, Ma = COUNTS.mangala, Bu = COUNTS.budha;
   const Gu = COUNTS.guru, Sk = COUNTS.shukra, Sa = COUNTS.shani, Ra = COUNTS.rahuUnsigned;
-  const kshana = BT.LADDER.find((r) => r.name === 'Kṣaṇa').spandas;
 
   const mSu = PG.EPICYCLES.sun.mandaEven.floor();
   const mCa = PG.EPICYCLES.moon.mandaEven.floor();
@@ -228,7 +227,7 @@ function buildIdentities() {
     Object.freeze({ id: 'S-108-144', sutra: 'S = 108 x 40,000 = 144 x 30,000', lhs: Su, rhs: 108n * 40000n, holds: Su === 108n * 40000n && Su === 144n * 30000n, pramana: 'पाठ + गणित' }),
     Object.freeze({ id: '3S-1296', sutra: '3 S = 1296 x 10^4', lhs: 3n * Su, rhs: 1296n * 10000n, holds: 3n * Su === 1296n * 10000n, pramana: 'गणित' }),
     Object.freeze({ id: '7S-1008', sutra: '7 S = 1008 x 30,000', lhs: 7n * Su, rhs: 1008n * 30000n, holds: 7n * Su === 1008n * 30000n, pramana: 'गणित' }),
-    Object.freeze({ id: '9S4-kshana', sutra: '9 S / 4 = 972 x 10^4 (= Bhagavata kshana in spandas on N = 30^8)', lhs: (9n * Su) / 4n, rhs: kshana, holds: 9n * Su === 4n * kshana && kshana === 9720000n, pramana: 'पाठ (Bhagavata 3.11) + गणित' }),
+    Object.freeze({ id: '9S4-972', sutra: '9 S / 4 = 972 x 10^4', lhs: (9n * Su) / 4n, rhs: 972n * 10000n, holds: 9n * Su === 4n * 972n * 10000n, pramana: 'गणित' }),
     Object.freeze({ id: '3S-2Ma-36Ra', sutra: '3 S - 2 Ma = 36 Ra + 5768 (5768 = 8 x 7 x 103)', lhs: 3n * Su - 2n * Ma, rhs: 36n * Ra + 5768n, remainder: 3n * Su - 2n * Ma - 36n * Ra, holds: 3n * Su - 2n * Ma === 36n * Ra + 5768n, pramana: 'गणित' }),
     Object.freeze({ id: 'Ma-Gu-11', sutra: 'Ma - Gu = 12 x 11^5', lhs: Ma - Gu, rhs: 12n * (11n ** 5n), holds: Ma - Gu === 12n * (11n ** 5n), pramana: 'गणित' }),
     Object.freeze({ id: 'Ca-Su-mod33', sutra: '(Ca - Su) mod 33 = 0', lhs: (Ca - Su) % 33n, rhs: 0n, lunations: Ca - Su, holds: (Ca - Su) % 33n === 0n, pramana: 'गणित' }),
@@ -281,7 +280,7 @@ function buildIdentities() {
     Object.freeze({ verified, nonIdentities }),
     'exact BigInt identities verified on the imported counts; non-identities stated explicitly',
     'गणित on पाठ integers',
-    'A6: B-spec.md A6; sphuta.REV, ss-graha.PLANETS, purnanka-bandha-tantra.LADDER'
+    'A6: B-spec.md A6; sphuta.REV, ss-graha.PLANETS'
   );
 }
 

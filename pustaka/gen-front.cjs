@@ -11,8 +11,8 @@
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 
 const R = path.resolve(__dirname, '..') + '/yantra/patha/', MER = require('../yantra/meridian.js');
-const BEOR = path.resolve(__dirname, '../../bharat-ephemeris-offline') + '/', ENGR = path.resolve(__dirname, '..') + '/';
-const HOME = require('os').homedir() + '/';
+const SRC = require('../tools/sources.cjs');   // the one root (BE_SOURCES, default inside the engine) for what is not the engine
+const BEOR = SRC.source('bharat-ephemeris-offline'), ENGR = path.resolve(__dirname, '..') + '/';
 const OUT = path.join(__dirname, 'parts');
 const git = (repo, ...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 });
 const ed1Text = (file) => git(BEOR, 'show', `HEAD:docs/bharat-ephemeris-doc/ed1-backup/${file}`);   // the edition-1 text, at bharat-ephemeris-offline's commit
@@ -32,10 +32,10 @@ const Y3 = SA.lunarYear(P.sunrise(K.kaliDayFromCivil(DATE3), SITE), P);
 const LAT4 = MER.UJJAYINI_LAT_DEG.toFixed(4), LON4 = MER.MERIDIAN_DEG.toFixed(4), REC4 = MER.RECORD_MERIDIAN_DEG.toFixed(4);
 
 // ── the codebases edition 2 read (as in gen-vedha.cjs), with the KAAL repository gen-shastra.cjs read ──
-const findP = (p) => [HOME + p, HOME + 'Projects/01_KHAGOLA_CORE_ENGINES/' + p.replace(/^Projects\//, ''), HOME + 'Projects/03_BHARAT_EPHEMERIS_WEB_APP/' + p.replace(/^Projects\//, '')].find((d) => fs.existsSync(d)) || (HOME + p);
+const findP = (p) => SRC.source(p.replace(/^Projects\//, '').replace(/\/$/, ''));   // a codebase by its folder name, under the one root
 const CODEBASES = [['bharat-ephemeris', ENGR], ['bharat-ephemeris-offline', BEOR], ['Sūrya-Siddhānta Pūrṇāṅka', findP('Projects/surya-siddhanta-purnanka-engine/')], ['vedic-ghadi', findP('Projects/vedic-ghadi/')],
   ['sphuta', findP('Projects/sphuta/')], ['bharatephemeris.com', findP('Projects/bharat-ephemeris-web/')], ['mangalkaalyantra', findP('Projects/mangalkaalyantra/')],
-  ['jyotish-deep-report', findP('Projects/jyotish-deep-report/')], ['Bhārat Sovereign Engine', HOME + 'Desktop/BHARAT-SOVEREIGN-ENGINE/'], ['kaal-sacred-discovery', HOME + 'Desktop/KAAL-Sacred-Discovery/']];
+  ['jyotish-deep-report', findP('Projects/jyotish-deep-report/')], ['Bhārat Sovereign Engine', SRC.source('BHARAT-SOVEREIGN-ENGINE')], ['kaal-sacred-discovery', SRC.source('KAAL-Sacred-Discovery')]];
 const HEADS = CODEBASES.filter(([, r]) => fs.existsSync(r)).map(([n, r]) => `${n} ${git(r, 'log', '-1', '--format=%h').trim()}`);
 const GONE = CODEBASES.filter(([, r]) => !fs.existsSync(r)).map(([n]) => n);
 

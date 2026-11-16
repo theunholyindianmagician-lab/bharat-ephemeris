@@ -5,11 +5,11 @@
  * ========================================================
  * Unifies the Four Fundamental Pillars of Vedic Cosmogony:
  * 
- * 1. २७ नक्षत्र (27 Nakṣatras) — 108 Pādas, Shaktis, Deities, Tattvas, Gaṇas, Nāḍīs
- * 2. १२ भाव (12 Bhāvas) — Sūrya-Siddhānta Tripraśna Lagna, Daśama (MC), Śrīpati Bhāva Sphuṭa,
+ * 1. 27 नक्षत्र (27 Nakṣatras) — 108 Pādas, Shaktis, Deities, Tattvas, Gaṇas, Nāḍīs
+ * 2. 12 भाव (12 Bhāvas) — Sūrya-Siddhānta Tripraśna Lagna, Daśama (MC), Śrīpati Bhāva Sphuṭa,
  *                          Bhāva Madhyas, Bhāva Sandhis & Bhāva Chalita
- * 3. ९ ग्रह (9 Grahas) — Sūrya-Siddhānta 4-Step Spashta Positions
- * 4. ३ गुण (3 Guṇas) — Sattva (सत्त्व), Rajas (रजस्), Tamas (तमस्) Composite Equilibrium Matrix
+ * 3. 9 ग्रह (9 Grahas) — Sūrya-Siddhānta 4-Step Spashta Positions
+ * 4. 3 गुण (3 Guṇas) — Sattva (सत्त्व), Rajas (रजस्), Tamas (तमस्) Composite Equilibrium Matrix
  *
  * Lagna and madhya-lagna are the text's (SS 3.42–3.50 with 3.10 and 2.60–2.63, through shastra-patha/ss-udaya.js: the
  * 24-sine table, 1397, the rising-times — no spherical trigonometry); the bhāva arithmetic below is in degrees.

@@ -24,7 +24,7 @@ const tNow = 2461340.5 + 6.5 / 24 - MER.KALI_JD0 + MER.RECORD_MERIDIAN_DEG / 360
 for (let k = 0; k < steps; k++) S.step();
 const p = S.places(), m360 = (x) => ((x % 360) + 360) % 360, w = (x) => ((x + 540) % 360 + 360) % 360 - 180, E = p.earth.vec;
 const geo = (b) => { const v = p[b].vec.map((x, i) => x - E[i]); return m360(Math.atan2(v[1], v[0]) * 180 / Math.PI); };
-const q = Q(BigInt(Math.round(S.days() * 1e9)), 10n ** 9n), NASA = require(require('../_roots.js').MAHAKAAL + 'sarva-pariksha/jagat/tulana-out.json')[0].nasa, out = {};
+const q = Q(BigInt(Math.round(S.days() * 1e9)), 10n ** 9n), NASA = require('./nasa-2026-10-27.json').nasa, out = {};   // आधुनिक: NASA's places at this moment, kept inside the engine, only to measure
 out.sun = m360(p.earth.lon + 180); for (const b of ['mercury', 'venus', 'mars', 'jupiter', 'saturn']) out[b] = geo(b); if (moon) out.moon = p.moonGeo.lon;
 const rows = Object.fromEntries(Object.entries(out).map(([b, v]) => { const text = GE.computeSpashtaGrahaSS(b, q).spashtaDeg; return [b, { nbody: v, text, nasa: NASA[b], minusText: w(v - text) * 60, minusNasa: w(v - NASA[b]) * 60 }]; }));
 fs.writeFileSync(`${__dirname}/run-to-now-${mode}.json`, JSON.stringify({ mode, masses: mu, civilDays: S.days(), steps, seconds: (Date.now() - t0) / 1000, places: rows }, null, 1));

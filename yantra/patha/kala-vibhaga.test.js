@@ -41,7 +41,7 @@ test('[K2 K4 K5 K7 K8 K9] at the canon page instant the day fraction cuts to the
   assert.equal(c.ghati.value, 8); assert.equal(c.vinadi.value, 28); assert.equal(c.prana.value, 5); assert.equal(c.vipala.value, 51);
   const f = W.facesOfDays(Number(days) + Number(r.num) / Number(r.den));      // the savana face: from midnight at the D13 meridian
   assert.deepEqual([f.savana.kapala.ghati, f.savana.kapala.vinadi, f.savana.kapala.prana], [c.ghati.value, c.vinadi.value, c.prana.value]);
-  assert.deepEqual(c.r, { num: r.num / 1n, den: r.den }, 'r is carried exactly (already in lowest terms)');
+  assert.deepEqual(c.r.value, { num: r.num / 1n, den: r.den }, 'r is carried exactly (already in lowest terms)');
 });
 
 test('[K9] the ghanta identity floor(24 r) = 12·d2 + 4·d3 + d4 holds for 200,000 random exact rationals (0 mismatches)', () => {
