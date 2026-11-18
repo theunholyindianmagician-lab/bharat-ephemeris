@@ -45,7 +45,10 @@ fs.writeFileSync(path.join(DIR, 'headings.json'), JSON.stringify(heads.map(({ id
 // Playwright's own Chromium when installed, else the installed Google Chrome (the same engine; nothing is downloaded)
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const page = await browser.newPage();
-const header = `<div style="font-family:Palatino,'Kohinoor Devanagari',serif;font-size:7.4pt;color:#7a6a50;width:100%;padding:0 17mm;display:flex;justify-content:space-between;"><span>Bharat Ephemeris · भारत पञ्चाङ्ग-गणित</span><span>bharat-ephemeris.doc · edition 3 · 14 November 2026</span></div>`;
+// the edition and its date: read from edition.json, the one place they are written (gen-front.cjs reads the same file)
+const ED = JSON.parse(fs.readFileSync(path.join(DIR, 'edition.json'), 'utf8'));
+const edDate = (() => { const [y, m, d] = ED.date.split('-').map(Number); return `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; })();
+const header = `<div style="font-family:Palatino,'Kohinoor Devanagari',serif;font-size:7.4pt;color:#7a6a50;width:100%;padding:0 17mm;display:flex;justify-content:space-between;"><span>Bharat Ephemeris · भारत पञ्चाङ्ग-गणित</span><span>bharat-ephemeris.doc · edition ${ED.edition} · ${edDate}</span></div>`;
 const footer = `<div style="font-family:Palatino,serif;font-size:8pt;color:#7a6a50;width:100%;text-align:center;">~ <span class="pageNumber"></span> ~</div>`;
 await page.setContent(doc(cover), { waitUntil: 'load' });
 await page.pdf({ path: path.join(DIR, 'cover.pdf'), format: 'A4', printBackground: true, margin: { top: '21mm', bottom: '19mm', left: '17mm', right: '17mm' } });

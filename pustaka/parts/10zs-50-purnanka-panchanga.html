@@ -1,5 +1,5 @@
 <section><h1 id="s50">50. The integer pañcāṅga of Ujjayinī · <span class="sa">पूर्णाङ्क पञ्चाङ्ग</span></h1>
-<div class="shastra"><div class="loc">Sūrya-Siddhānta 2.61, 2.62 · yantra/patha/editions/surya-siddhanta-full-edition.html:1875, 1887 · bharat-ephemeris a842ee2</div><div class="v">क्रान्तिज्या विषुवद्भाघ्नी क्षितिज्या द्वादशोद्धृता ।<br>त्रिज्यागुणाहोरात्रार्धकर्णाप्ता चरजासवः ।।<br>तत्कार्मुकं उदक्क्रान्तौ धनशनी पृथक्ष्थिते ।<br>स्वाहोरात्रचतुर्भागे दिनरात्रिदले स्मृते ।।</div><div class="t">The cara from the krānti and the palabhā (2.61–2.62): the sunrise of the place, and from it every limb of the day.</div></div>
+<div class="shastra"><div class="loc">Sūrya-Siddhānta 2.61, 2.62 · yantra/patha/editions/surya-siddhanta-full-edition.html:1875, 1887 · bharat-ephemeris 661efb9</div><div class="v">क्रान्तिज्या विषुवद्भाघ्नी क्षितिज्या द्वादशोद्धृता ।<br>त्रिज्यागुणाहोरात्रार्धकर्णाप्ता चरजासवः ।।<br>तत्कार्मुकं उदक्क्रान्तौ धनशनी पृथक्ष्थिते ।<br>स्वाहोरात्रचतुर्भागे दिनरात्रिदले स्मृते ।।</div><div class="t">The cara from the krānti and the palabhā (2.61–2.62): the sunrise of the place, and from it every limb of the day.</div></div>
 <p>On 10 November the owner asked for the Ujjayinī pañcāṅga worked "without confusion, line by line, in whole numbers". The script <span class="k">purnanka-panchanga.js</span> does that. It takes the clock instant in whole milliseconds and works through the following, in order:</p>
 <ul>
 <li>the ahargaṇa;</li>
@@ -7,7 +7,8 @@
 <li>the D23 ayanāṃśa;</li>
 <li>the sāyana Sun and the krānti from the text's 24 jyās (R 3438, paramā-krānti 1397);</li>
 <li>Ujjayinī's palabhā, cara and sunrise (SS 2.61–2.63);</li>
-<li>the five limbs, each from its śeṣa chain.</li>
+<li>the five limbs, each from its śeṣa chain;</li>
+<li>the lagna by the rising times of the signs.</li>
 </ul>
 <p>Every step is printed. Below is its output at 12 November 2026, 06:00 IST (00:30 UT), verbatim; the script's numerals are shown in ASCII digits.</p>
 <pre class="small">0 · इनपुट: घड़ी ms = 1794443400000 ; युग-दिन 1,577,917,828; भगण: Candra 57753336, Sūrya 4320000, Maṅgala 2296832, Budha 17937060, Guru 364220, Śukra 7022376, Śani 146568, Rāhu 232238, Candrocca 488203
@@ -33,6 +34,6 @@
    वार = (दिन − [सूर्योदय से पहले?1:0]) mod 7, दिन 0 = शुक्र → बुधवार;  अभी उज्जयिनी घटी 13·52·40 (मध्यरात्रि से), सूर्योदय से 57·32·49
    मास: मास-आरम्भ पर सूर्य = सूर्य − शेष×(सूर्य/(चन्द्र−सूर्य)) = 204.32° → वृश्चिक-संक्रान्ति इसी मास में → कार्तिक (अमान्त);  वर्ष: कलि 5127 बीते (सूर्य का पूर्णाङ्क) · शक 1948 · विक्रम 2083;  सौर मास/ऋतु: सूर्य तुला → शरद्, दक्षिणायन
 7 · लग्न: सूर्योदय से बीते असु = 20717.0; उज्जयिनी के उदय-असु = लङ्कोदय ∓ चर-खण्ड (306·250·102) = 1364 1545 1833 2037 2045 1976 1976 2045 2037 1833 1545 1364; सायन सूर्य से चलकर सायन लग्न 216.529° − A → निरयण लग्न तुला 13.616°</pre>
-<p><span class="src">source: purnanka-panchanga.js (sha256 308ea10d6dd6) run with the clock fixed at the instant · sangraha 591e325</span></p>
-<p>The script counts Ujjayinī as 18,184,368 ms after Laṅkā midnight, i.e. 75.7682° E: the D13 meridian through the Mahākāleśvara jyotirliṅga (chapter 52.2). The script's last section compares with an older served engine and is not printed here.</p>
+<p><span class="src">source: purnanka-panchanga.js (sha256 338c6d6663c2) run at the instant, given to it in milliseconds · sangraha 53663e1</span></p>
+<p>The script counts Ujjayinī as 18,184,368 ms after Laṅkā midnight, i.e. 75.7682° E: the D13 meridian through the Mahākāleśvara jyotirliṅga (chapter 52.2), which it reads, with the latitude, from the engine's <span class="k">yantra/meridian.js</span>. Its t equals the t of chapter 49 to the millisecond. The script's last section sets these mean places beside the served engine's true places; the served places are in chapter 51, and that section is not printed here.</p>
 </section>

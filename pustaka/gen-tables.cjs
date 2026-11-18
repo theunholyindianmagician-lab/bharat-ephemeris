@@ -33,12 +33,14 @@ const lonStr = (d) => `${RS3[Math.floor(mod(d, 360) / 30)]} ${dm(d)}`;
 const rows = (jd, tier = 'drik') => { if (tier === 'drik') return Object.fromEntries(M.tierGrahaRows(jd, tier).map((r) => [r.key, r]));
   const g = ST.grahas(jd, TIER[tier]); return Object.fromEntries(['surya', 'candra', 'mangala', 'budha', 'guru', 'shukra', 'shani', 'rahu'].map((k) => [k, { key: k, longitude: g[k] }])); };
 const masaOf = (jd, tier) => (tier === 'drik' ? M.panchangAtJd(jd, TZ, 'drik').masa : ST.lunarMonth(jd, TIER[tier]));
+const EDITION = require('./edition.json');   // the one place the edition and its date are written: the day these tables are computed for
+const COMPUTED_ON = (() => { const [y, m, d] = EDITION.date.split('-').map(Number); return `${d} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; })();
 const BEOH = require('child_process').execFileSync('git', ['-C', BEO, 'log', '-1', '--format=%h'], { encoding: 'utf8' }).trim();
 const ENGH = require('child_process').execFileSync('git', ['-C', path.resolve(__dirname, '..'), 'log', '-1', '--format=%h'], { encoding: 'utf8' }).trim();
 const bisect = (f, a, b, n = 40) => { let fa = f(a); for (let i = 0; i < n; i++) { const m = (a + b) / 2, fm = f(m); if ((fa < 0) === (fm < 0)) { a = m; fa = fm; } else b = m; } return (a + b) / 2; };
 
 let html = `<h1 id="s10">10. Ephemerides computed by Bharat Ephemeris · <span class="sa">पञ्चाङ्ग-सारणी</span></h1>
-<div class="extra"><p>These tables are not copied from any almanac. Every value was computed on 14 November 2026 by the engines described in this document (<span class="k">pustaka/gen-tables.cjs</span>): the dṛk tier (math-core.js, siddhanta-tier.js of bharat-ephemeris-offline ${BEOH}) unless a table says otherwise, the text tiers by the one engine's <span class="k">yantra/patha/ss-tier.js</span> (bharat-ephemeris ${ENGH}) on the civil day of the D13 meridian; Ujjayinī where a place is needed, the Mahākāleśvara jyotirliṅga (${LAT.toFixed(4)}° N, ${LON.toFixed(4)}° E: <span class="k">yantra/meridian.js</span> UJJAYINI_LAT_DEG, MERIDIAN_DEG), IST. Longitudes are sidereal (Citrā-pakṣa for the dṛk tier), sign and degrees; (v) marks a vakrī graha.</p></div>`;
+<div class="extra"><p>These tables are not copied from any almanac. Every value was computed on ${COMPUTED_ON} by the engines described in this document (<span class="k">pustaka/gen-tables.cjs</span>): the dṛk tier (math-core.js, siddhanta-tier.js of bharat-ephemeris-offline ${BEOH}) unless a table says otherwise, the text tiers by the one engine's <span class="k">yantra/patha/ss-tier.js</span> (bharat-ephemeris ${ENGH}) on the civil day of the D13 meridian; Ujjayinī where a place is needed, the Mahākāleśvara jyotirliṅga (${LAT.toFixed(4)}° N, ${LON.toFixed(4)}° E: <span class="k">yantra/meridian.js</span> UJJAYINI_LAT_DEG, MERIDIAN_DEG), IST. Longitudes are sidereal (Citrā-pakṣa for the dṛk tier), sign and degrees; (v) marks a vakrī graha.</p></div>`;
 
 // 10.1 daily places, Oct–Dec 2026, 05:30 IST
 function dailyTable(id, title, tier, y, mFrom, mTo, caption) {
@@ -167,7 +169,14 @@ html += require('./gen-eclipses.cjs').section();
 // 10.9 ayanāṃśa and ΔT every decade
 {
   const dms = (d) => { const s = d < 0 ? '−' : ''; d = Math.abs(d); const D = Math.floor(d), m = Math.floor((d - D) * 60), sec = ((d - D) * 60 - m) * 60; return `${s}${D}°${String(m).padStart(2, '0')}′${sec.toFixed(2).padStart(5, '0')}″`; };
-  html += `<h2 id="s10-9">10.9. Ayanāṃśa and ΔT, every ten years</h2><table class="small"><caption>1 January, 0h UT. dṛk: Citrā-pakṣa, true (mean + Δψ). Text: SS 3.9–3.10. ΔT: math-core observedDeltaTSeconds.</caption><thead><tr><th>Year</th><th class="n">dṛk true</th><th class="n">dṛk mean</th><th class="n">SS + Parameśvara</th><th class="n">Sūrya-Siddhānta</th><th class="n">ΔT (s)</th></tr></thead><tbody>`;
+  // the two text columns are headed and captioned in the engine's own words (ss-tier.js label, ayanamshaRule): the default text tier's
+  // ayanāṃśa is the sky's measured precession, not the text's libration; only the plain text's column is SS 3.9–3.10
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const stack = (label) => esc(label).split(' + ').join('<br>+ ');   // a tier's name on as many lines as it has parts: a numeric column's head does not wrap by itself
+  const P_LABEL = ST.label(TIER['ss+parameshvara']).label, S_LABEL = ST.label(TIER.ss).label;
+  const P_RULE = ST.ayanamshaRule(TIER['ss+parameshvara']).split('; the bare tier keeps')[0], S_RULE = ST.ayanamshaRule(TIER.ss);
+  if (!/^measured/.test(P_RULE)) throw new Error('gen-tables: the default text tier no longer serves a measured ayanāṃśa; table 10.9 must be headed again');
+  html += `<h2 id="s10-9">10.9. Ayanāṃśa and ΔT, every ten years</h2><table class="small"><caption>1 January, 0h UT. dṛk: Citrā-pakṣa, true (mean + Δψ). ${esc(P_LABEL)} (the default text tier): ${esc(P_RULE)}. ${esc(S_LABEL)}: ${esc(S_RULE)}. ΔT: math-core observedDeltaTSeconds.</caption><thead><tr><th>Year</th><th class="n">dṛk true</th><th class="n">dṛk mean</th><th class="n">${stack(P_LABEL)}:<br>measured precession</th><th class="n">${stack(S_LABEL)}:<br>SS 3.9–3.10</th><th class="n">ΔT (s)</th></tr></thead><tbody>`;
   for (let y = 1850; y <= 2150; y += 10) {
     const jd = greg(y, 1, 1, 0.01); let a = null; try { a = S.ayanamsha(jd); } catch (e) {}
     const p = ST.ayanamshaDeg(jd, TIER['ss+parameshvara']), s = ST.ayanamshaDeg(jd, TIER.ss), dt = M.observedDeltaTSeconds(jd - 2451545);
