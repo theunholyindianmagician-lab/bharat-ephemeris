@@ -247,5 +247,5 @@ runTest('Catvāraḥ Saṃskārāḥ (4-Step Epicyclic Correction SS 2.43–45)'
 });
 
 console.log('\n================================================================');
-console.log(`  ALL ${testsPassed}/11 TEST SUITES PASSED DETERMINISTICALLY!      `);
+console.log(`  ALL ${testsPassed}/9 TEST SUITES PASSED DETERMINISTICALLY!      `);
 console.log('================================================================\n');
