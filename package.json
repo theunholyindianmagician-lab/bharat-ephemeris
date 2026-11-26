@@ -1,10 +1,47 @@
 {
-  "name": "bharat-ephemeris",
+  "name": "@vakyantra/bharat-ephemeris",
   "version": "3.0.0",
-  "description": "एक-यन्त्र · the one engine: the Sūrya-Siddhānta pūrṇāṅka engine on the spanda lattice N = 30⁸, its text tier, the bīja tier, the closed system of the text's integers — pure integers and exact rationals, no foreign ephemeris",
-  "main": "yantra/index.js",
+  "description": "एक-यन्त्र · the one engine: the Sūrya-Siddhānta pūrṇāṅka engine on the spanda lattice N = 30^8, its text tier, the bīja tier, the closed system of the text's integers — pure integers and exact rationals, no foreign ephemeris",
+  "main": "./yantra/index.js",
+  "types": "./types/index.d.ts",
   "type": "commonjs",
-  "private": true,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./yantra/index.js"
+    },
+    "./web": {
+      "types": "./types/index.d.ts",
+      "default": "./yantra/web.js"
+    },
+    "./web-patha": {
+      "types": "./types/index.d.ts",
+      "default": "./yantra/web-patha.js"
+    },
+    "./dist/*": "./dist/*",
+    "./yantra/*": "./yantra/*",
+    "./spanda/*": "./spanda/*",
+    "./gurutva/*": "./gurutva/*",
+    "./tulana/*": "./tulana/*",
+    "./sbom": "./sbom.cyclonedx.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "yantra/",
+    "!yantra/**/*.test.js",
+    "!yantra/patha/test-fixtures/",
+    "spanda/",
+    "!spanda/bundles/",
+    "gurutva/",
+    "!gurutva/*.test.js",
+    "tulana/*.json",
+    "types/",
+    "PROVENANCE.md",
+    "README.md",
+    "SANKALP.md",
+    "sbom.cyclonedx.json"
+  ],
   "scripts": {
     "test": "node tools/test-all.js",
     "test:yantra": "for f in test/test-*.js; do node $f || exit 1; done",
@@ -15,6 +52,11 @@
     "build": "node tools/build.js",
     "manifests": "for t in ss ss+parameshvara kerala; do node tantra/patha/calendar-100k.cjs --tier $t --workers 8 --write-manifest || exit 1; done"
   },
-  "engines": { "node": ">=22" },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "license": "UNLICENSED"
 }

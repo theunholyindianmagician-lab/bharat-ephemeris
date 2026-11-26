@@ -1,0 +1,231 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3f940720-0100-4a13-9d21-b00000000300",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-26T09:06:20.769Z",
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vakyantra/bharat-ephemeris@3.0.0",
+      "group": "@vakyantra",
+      "name": "bharat-ephemeris",
+      "version": "3.0.0",
+      "purl": "pkg:npm/%40vakyantra/bharat-ephemeris@3.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:package.json",
+      "name": "package.json",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39141120bb7ab61759be010bcd98e49af76e08b4b257c095f7e2df92e1fc4242"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "1c30e7961b38628f46eb0d8180ad8ddf2309ab862453980611876441f88a51f5203d3bcbadf91842cd98467332ba466b12911b43067393dae09179650c6887ed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:types/index.d.ts",
+      "name": "types/index.d.ts",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a5795d6a2a88b361d46caa6d6c170004823d4cdfcda586189dc5a3b7970c1ba5"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "803e5621abbf8bcb8495ce880256e8a4687260fe76e16079f2e0e7df15cfcc34bd8aace89ce35fff1c0dd0c8049005175a9a942e52556cb7ce8dba2ea0dab190"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/index.js",
+      "name": "yantra/index.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb3ac48633daebeacceb14afc53bd87472d2404656017c4991850e1c59605e0f"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "eb51cb089b7c6e31a659a0115e6f4335e504c1e86c639a1c5303ea317317714499c525d227d3d8d20dfceeca96c5a26b8a0a6e435a63618f50d3608467525103"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/web.js",
+      "name": "yantra/web.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3c33ffea8a1e08e345d730921695f118cd924c596c10bb5ce5842ea5632acae8"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "aab1d782cb849f2fdaf6d59b992524f2d8d783e7e14f954cd736ec97b6f174e9f369a0a4b4a88e7dca8a087981dc093243b2c24e1e74f35083003e80f74426d1"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/web-patha.js",
+      "name": "yantra/web-patha.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c883981cac4173b152625ed8fc2b34dd61f12043b9295ca214ce72d172923850"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "81433f388589c3b0c2dd5e7e77f89e949bbe62edb8d46dc5dd91c1cc46dff0629696fdc84144d86485fe392dd4dbf8e6ed04e6adeab519d1c0cc17643732d60a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/meridian.js",
+      "name": "yantra/meridian.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57e729cda5ee9f5586b0818b3299ee5d5b7fce0f609ba2896191f22cb1c8873b"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "db789d4f22a61a0d6b1790c0219e4942c71cb08ba41ec4e12acfb64422a360b475ef8cb3316474652085ef40c8e5d65a46f4b9a78083c6a504a51d79684b7385"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/spanda-lattice.js",
+      "name": "yantra/spanda-lattice.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ddd5dac693e33c3503ec3f47dd1232f5d5bfc666a77afe057902b9ccfec8fe4a"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "a2d8fe5fd012bdeda92803fc1a2dc8343620197badedc5a97175ef89c06d2a451fbaa96e010ec8d77e8d1c6737337344cbb8cba2c8fdc84ef7fd1c4dcaa45489"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/bija-samskara.js",
+      "name": "yantra/bija-samskara.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35ac9fd10be76439d48f026938b414d75c62e43bfa4c390e3a630c712d615e2a"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "06f527743de7def6f4bed225df60ab1623788235b2b8afd55705c9fea2fb210172d115095fb078f08f5908eff2756120684d666c63d49e770ecbb6586f43ab82"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/bija-patra.json",
+      "name": "yantra/bija-patra.json",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6304731639a042cb7311f35ef29064812dbbbebfa7de756a8359d0cebdd5f813"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "aa71bc6f66980537c67fe35f1af69e55447c5ee11dc4b871d4262e4453174cbf19b359484ebf3a1db3256a8a4fbe1c37469ae2ce49c5aee38fe0157525f9ac09"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/bandha-patra.json",
+      "name": "yantra/bandha-patra.json",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1085d838b7db6a6a6cbc6ed816936fc51837fac6ff4f47d3f8392b6bd04cda2c"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "5f479c7af61ad7b5bb222815ecbfe487d0bb6169184e2d7699feff3631aeabf57080c7b9a78d249e2fbee3e7c60793dd7fc659408164054544da88233f2dadc9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:yantra/udaya-bija.json",
+      "name": "yantra/udaya-bija.json",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "12e20e4ddca1043c9982192041184da318c5eb01378ea0d3a76d70feb5a6aef8"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "fb501f352f82677bb489c90a8f5be5866bbc74427716d3e2de3cedf96835b644f417b7edfc7bceca2ec96bdc5299e2882b6c0b1826edea29c737b0e790264d44"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:spanda/zi-compat.js",
+      "name": "spanda/zi-compat.js",
+      "version": "3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cdd1b09c62a809bc9382e8100975a879be055cdd5702747ab757b30337efd78"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "23551ad97b66025bb097c780a0514f166a19446e332088f5b5f4233fda7055917180e90abaa5136ce80e3d1f69c2c9ce86b65e84d2d26c779bff88c73fe6309d"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/%40vakyantra/bharat-ephemeris@3.0.0",
+      "dependsOn": [
+        "file:package.json",
+        "file:types/index.d.ts",
+        "file:yantra/index.js",
+        "file:yantra/web.js",
+        "file:yantra/web-patha.js",
+        "file:yantra/meridian.js",
+        "file:yantra/spanda-lattice.js",
+        "file:yantra/bija-samskara.js",
+        "file:yantra/bija-patra.json",
+        "file:yantra/bandha-patra.json",
+        "file:yantra/udaya-bija.json",
+        "file:spanda/zi-compat.js"
+      ]
+    }
+  ]
+}
