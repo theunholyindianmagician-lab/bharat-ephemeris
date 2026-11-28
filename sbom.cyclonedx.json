@@ -40,11 +40,11 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a5795d6a2a88b361d46caa6d6c170004823d4cdfcda586189dc5a3b7970c1ba5"
+          "content": "3623d0fb952f676a18ca244af516f40c36f3833980fab02cb1ea689be24a246e"
         },
         {
           "alg": "SHA-512",
-          "content": "803e5621abbf8bcb8495ce880256e8a4687260fe76e16079f2e0e7df15cfcc34bd8aace89ce35fff1c0dd0c8049005175a9a942e52556cb7ce8dba2ea0dab190"
+          "content": "bbe823efaba394b9845505a45a43a3d8f6699a8bd72eb6a092495be0a172ff8c7a2d8918ed9e2ac510103ee970cef5771ed497f87b27c0e5ef1076a7d661a6a4"
         }
       ]
     },
