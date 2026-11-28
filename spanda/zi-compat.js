@@ -170,18 +170,23 @@ const onLattice = (lonDeg) => mod(fromDeg(lonDeg));
 
 // ── देश · palabhā, cara, udaya, deśāntara (SS 3.13-3.17, 3.42-3.45, 1.60-1.61) ────────────────────────────────────────
 const LU = [1670n, 1795n, 1935n, 1935n, 1795n, 1670n, 1670n, 1795n, 1935n, 1935n, 1795n, 1670n];   // laṅkodaya prāṇa (SS 3.42-45)
-const BHU_PARIDHI = 5059n;                                    // yojana (Āryabhaṭīya 1.7; SS 1.59 gives 5000)
+const BHU_PARIDHI_S = isqrt(25600000n * S * S);                 // SS 1.59 sphuṭa bhū-paridhi: sqrt(1600^2 * 10) * S = 5059644256269n
+const BHU_PARIDHI = Number(BHU_PARIDHI_S) / Number(S);          // 5059.644256269 yojana
+const roundS = (x) => (x >= 0n ? (x + S / 2n) / S : -((-x + S / 2n) / S));
 function desa(latSp, lonSp) {
-  const lat = toDeg(latSp), p = SSU.palabhaOf(lat), pS = BigInt(Math.round(p * Number(S)));   // palabhā = 12·tan φ (aṅgula ×S), SS 3.17, on the text's sine
-  const c = [pS * 10n / S, pS * 8n / S, pS * 10n / (3n * S)];                                   // carakhaṇḍa prāṇa, SS 3.42-44
+  const lat = toDeg(latSp), p = SSU.palabhaOf(lat), pS = BigInt(Math.round(p * Number(S)));   // palabhā on SS 3.13-3.14 24-jyā lattice (aṅgula ×S)
+  const caraPala = [roundS(pS * 10n), roundS(pS * 8n), roundS(pS * 10n / 3n)];                // carakhaṇḍa vināḍī (pala), SS 3.42-44
+  const c = [roundS(pS * 60n), roundS(pS * 48n), roundS(pS * 20n)];                           // carakhaṇḍa prāṇa (= 6 × vināḍī), SS 3.42-44
   const ud = [LU[0] - c[0], LU[1] - c[1], LU[2] - c[2], LU[2] + c[2], LU[1] + c[1], LU[0] + c[0], LU[0] + c[0], LU[1] + c[1], LU[2] + c[2], LU[2] - c[2], LU[1] - c[1], LU[0] - c[0]];
   const karnaS = isqrt(pS * pS + 144n * S * S), aksajya = R * pS / karnaS, lambajya = R * 12n * S / karnaS;   // SS 3.13-14
-  const off = lonSp - UJJ, dPala = off / PALA, paridhi_ = BHU_PARIDHI * 12n * S / karnaS, dYoj = off * paridhi_ / N;   // SS 1.60-61
+  const off = lonSp - UJJ, dPala = off / PALA, paridhiS = BHU_PARIDHI_S * 12n * S / karnaS;   // SS 1.60-61 (scaled by S)
+  const paridhi_ = Number(paridhiS) / Number(S);
+  const dYoj = Number(off * paridhiS) / (Number(N) * Number(S));
   const pA = pS < 0n ? -pS : pS;
-  return { latSp, lonSp, lat, lon: toDeg(lonSp), pS, cara: c, ud, off,
+  return { latSp, lonSp, lat, lon: toDeg(lonSp), pS, cara: c, caraPala, caraPrana: c, ud, off,
     palabha: { angula: Number(pA / S), vyangula: Number((pA % S) * 60n / S), dakshina: pS < 0n, text: `${pA / S} अङ्गुल ${(pA % S) * 60n / S} व्यङ्गुल${pS < 0n ? ' दक्षिण' : ' उत्तर'}` },
     aksakarna: Number(karnaS) / Number(S), aksajya: Number(aksajya), lambajya: Number(lambajya),
-    desantara: { pala: Number(dPala), ghati: Number(dPala) / 60, yojana: Number(dYoj), paridhi: Number(paridhi_), disha: off > 0n ? 'पूर्व' : off < 0n ? 'पश्चिम' : 'मध्यरेखा' } };
+    desantara: { pala: Number(dPala), ghati: Number(dPala) / 60, yojana: dYoj, paridhi: paridhi_, disha: off > 0n ? 'पूर्व' : off < 0n ? 'पश्चिम' : 'मध्यरेखा' } };
 }
 const siteOf = (D) => ({ latitude: D.lat, deshantara: D.lon - MERIDIAN });
 /** sunrise, noon, sunset of the local civil day aharLoc at D, as spanda of that day (N ≡ the civil day) — the engine's
@@ -233,8 +238,10 @@ function panchanga(T, G, D, dm, aharLoc, Tloc) {
   const kaliYr = kaliYears(T), sauraR = Number(S0 / RASI), ls = mod(S0 + dm.ay), sayR = Number(ls / RASI);
   const rise = dm.rise === null ? 0n : dm.rise, dina = dm.dina > 0n ? dm.dina : N, ratri = dm.ratri > 0n ? dm.ratri : N;
   const dinaSince = mod(dinaLoc - rise, N), inDay = dinaSince < dina, part = inDay ? dinaSince * 30n / dina : (dinaSince - dina) * 30n / ratri;
-  const mu = inDay ? Number(part / 2n) : 15 + Number(part / 2n), horaIdx = inDay ? Number(dinaSince * 12n / dina) : 12 + Number((dinaSince - dina) * 12n / ratri);
-  const HSEQ = ['surya', 'shukra', 'budha', 'chandra', 'shani', 'guru', 'mangala'], hStart = HSEQ.indexOf(NM.varaLord[vi]), hora = HSEQ[(hStart + horaIdx) % 7];
+  const mu = inDay ? Number(part / 2n) : 15 + Number(part / 2n);
+  const horaIdx = Number(dinaSince * 24n / N);                                  // equal 1/24 sunrise-to-sunrise hora (aligned with K4 / web.js:203)
+  const seasonalHoraIdx = inDay ? Number(dinaSince * 12n / dina) : 12 + Number((dinaSince - dina) * 12n / ratri);
+  const HSEQ = ['surya', 'shukra', 'budha', 'chandra', 'shani', 'guru', 'mangala'], hStart = HSEQ.indexOf(NM.varaLord[vi]), hora = HSEQ[(hStart + horaIdx) % 7], seasonalHora = HSEQ[(hStart + seasonalHoraIdx) % 7];
   const seg8 = dina / 8n, RK = [8, 2, 7, 5, 6, 4, 3][vi], YG = [5, 4, 3, 2, 1, 7, 6][vi], GK = [7, 6, 5, 4, 3, 2, 1][vi], span = (k) => [rise + BigInt(k - 1) * seg8, rise + BigInt(k) * seg8];
   const out = {
     tithi: { kr: ti + 1, nama: ti === 14 ? NM.tithi[14] : ti === 29 ? NM.tithi[15] : NM.tithi[ti % 15], paksha: ti < 15 ? 'शुक्लः' : 'कृष्णः', gata: el % TITHI },
@@ -244,7 +251,7 @@ function panchanga(T, G, D, dm, aharLoc, Tloc) {
     karana: { kr: ki + 1, nama: kNama },
     varsha: { kali: kaliYr, vikrama: kaliYr - 3044n, shaka: kaliYr - 3179n, samvatsara: NM.samvatsara[Number((T * 364220n * 12n / (Y * N) + 26n) % 60n)] },   // SS 1.55: mean Jupiter's rāśi
     ayana: sayR < 3 || sayR >= 9 ? 'उत्तरायणम्' : 'दक्षिणायनम्', rtu: NM.rtu[Math.floor(((sayR + 1) % 12) / 2)], ayanamsa: dm.ay,
-    muhurta: { kr: mu + 1, nama: NM.muhurta[mu], ratri: !inDay }, hora: { kr: horaIdx + 1, svami: hora },
+    muhurta: { kr: mu + 1, nama: NM.muhurta[mu], ratri: !inDay }, hora: { kr: horaIdx + 1, svami: hora, seasonalKr: seasonalHoraIdx + 1, seasonalSvami: seasonalHora },
     kala: { rahu: span(RK), yama: span(YG), gulika: span(GK), abhijit: [dm.noon - dina / 30n, dm.noon + dina / 30n] } };
   lazy(out.tithi, 'anta', () => endT('tithi')); lazy(out.karana, 'anta', () => endT('karana'));   // elongation: frame-free, the engine's bisection
   lazy(out.nakshatra, 'anta', () => kshana(T, (x) => toTarget(grahaAt.lite(x).M, (BigInt(ni) + 1n) * NAK), MEAN_GATI.chandra));   // ZI's kṣaṇa on the served Moon
@@ -279,11 +286,14 @@ function ganana(p = {}) {
   const G = grahaGati(T), ay = ayanamsa(T), pan = panchanga(T, G, D, dm, aharLoc, Tloc);
   const frame = FRAME; let LD = null; const ld = () => LD || (LD = lagnaOf(T, D, frame));   // the lagna in this gaṇanā's frame, whenever it is read
   const rise = dm.rise === null ? 0n : dm.rise, dina = dm.dina > 0n ? dm.dina : N, ratri = dm.ratri > 0n ? dm.ratri : N;
-  const ishta = mod(Tloc - rise, N), inDay = ishta < dina, horaK = inDay ? Number(ishta * 12n / dina) + 1 : 13 + Number((ishta - dina) * 12n / ratri), horaLen = inDay ? dina / 12n : ratri / 12n;
-  const hStart = inDay ? rise + BigInt(horaK - 1) * horaLen : rise + dina + BigInt(horaK - 13) * horaLen, sukshma = Number((Tloc - hStart) * 7n / horaLen) + 1;
+  const ishta = mod(Tloc - rise, N), inDay = ishta < dina;
+  const horaLen = HORA, horaK = Number(ishta * 24n / N) + 1;                   // equal 1/24 horā (N / 24n = HORA = 900n prāṇas)
+  const inHora = ishta - BigInt(horaK - 1) * horaLen;
+  const sukshma = Math.min(7, Number(inHora * 7n / horaLen) + 1);
+  const seasonalKr = inDay ? Number(ishta * 12n / dina) + 1 : 13 + Number((ishta - dina) * 12n / ratri);
   const rasiOf = {}; for (const k in G) rasiOf[k] = Number(G[k].sp / RASI);
   const res = { T, ahargana: cU.ahargana, dina: cU.dina, ujjainKala: kalaRupa(cU.dina), desa: D, get ramc() { return ld().ramc; },
-    ishta: { spanda: ishta, kala: kalaRupa(ishta), hora: horaK, horaSvami: pan.hora.svami, sukshmaHora: sukshma, muhurta: pan.muhurta.kr, nadi: Number(ishta / GHATI) + 1, ratri: !inDay },
+    ishta: { spanda: ishta, kala: kalaRupa(ishta), hora: horaK, horaSvami: pan.hora.svami, seasonalHora: seasonalKr, seasonalSvami: pan.hora.seasonalSvami, sukshmaHora: sukshma, muhurta: pan.muhurta.kr, nadi: Number(ishta / GHATI) + 1, ratri: !inDay },
     get faces() { return this._faces || (this._faces = W.facesOfTurnSpandas(T, D.lon)); },   // D1a: the instant on both the nākṣatra and the sāvana face
     local: { ahargana: aharLoc, dina: Tloc, kala: kalaRupa(Tloc), polar: dm.polar, sunrise: dm.rise, noon: dm.noon, sunset: dm.set, dinamana: dm.dina, ratrimana: dm.ratri, cara: dm.cara, kranti: dm.delta, palabha: D.pS, carakhanda: D.cara, udaya: D.ud },
     ayanamsa: ay, frame: { id: FRAME, ...FRAMES[FRAME], A: undefined }, graha: G, panchanga: pan, rasiOf,
@@ -302,12 +312,12 @@ ganana.natal = (n) => { const T = n.T !== undefined ? BigInt(n.T) : fromMs(n.ms)
 
 const ZI = {
   // the lattice and its names
-  N, Y, YV, SAVANA, RASI, HORA, NAK, PADA, AMSA, KALA, VIKALA, GHATI, PALA, VIPALA, PRANA, TITHI, KARANA, Q1, Q2, R, S, JT, GR, NM, UJJ, D0, UNIX_KALI_MS, UCCA_B, PATA_B, BIJA, BHU_PARIDHI,
+  N, Y, YV, SAVANA, RASI, HORA, NAK, PADA, AMSA, KALA, VIKALA, GHATI, PALA, VIPALA, PRANA, TITHI, KARANA, Q1, Q2, R, S, JT, GR, NM, UJJ, D0, UNIX_KALI_MS, UCCA_B, PATA_B, BIJA, BHU_PARIDHI, BHU_PARIDHI_S,
   mod, sdiff, idiv, isqrt, fromMs, toMs, fromDeg, toDeg, daysOfT, tOfDays, civilOf, ahargana, dina: dinaOf, kaliYears,
   // the text's formulas (display) and the served places
   jya, koti, capa, paridhi, mandaPhala, sighraPhala, madh, kalpaB, ayanamsa, grahaAt, grahaGati, MEAN_GATI,
   get sunMean() { return sunMeanHook || sunMean; }, set sunMean(f) { sunMeanHook = typeof f === 'function' ? f : null; },
-  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, lambana,
+  desa, dinamana, lagnaSpec, lagnaDrk, lagnaAt, bhava, lambana, palabhaOf: SSU.palabhaOf, latitudeOfPalabha: SSU.latitudeOfPalabha,
   /** pratyakṣa: the gnomon's shadow, the sundial's hour, rising/setting from the place (drk-udaya.js); T in, the engine's civil days inside */
   chaya: (T, D, shanku) => DU.shadow(daysOfT(T), D.lat, D.lon, shanku), solarTime: (T, D) => DU.solarTime(daysOfT(T), D.lon),
   riseSet: (T, D, body, kind, opts) => { const r = DU.riseSet(Number(civilOf(T, D.lon).ahargana), D.lat, D.lon, body, kind, opts); return r && { ...r, T: tOfDays(r.t) }; }, panchanga, kshana, nextCross, prevCross, elong,
@@ -331,10 +341,148 @@ function lunarEclipse(vs, vm, betaK) {
   const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5, Dsh = (80 * (vm / 790.58) - (Ds - 32.5)), M0 = (Dsh + Dm) / 2, M1 = (Dsh - Dm) / 2, b = Math.abs(betaK), g = M0 - b, ang = 12 * g / Dm, dv = vm - vs;
   const st = b < M0 ? 60 / dv * Math.sqrt(M0 * M0 - b * b) : 0, mr = M1 > b ? 60 / dv * Math.sqrt(M1 * M1 - b * b) : 0;
   return { isEclipse: b < M0, type: ang >= 12 ? 'खग्रास' : 'खण्डग्रास', magnitude: Math.max(0, g / Dm), grasaAngula: Math.max(0, ang), sthiti: st, marda: mr, Ds, Dm, Dsh, M0, M1 }; }
-function solarEclipse(vs, vm, betaK) {
-  const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5, M0 = (Ds + Dm) / 2, M1 = Math.abs(Ds - Dm) / 2, b = Math.abs(betaK), g = M0 - b, ang = 12 * g / Ds, dv = vm - vs;
-  const st = b < M0 ? 60 / dv * Math.sqrt(M0 * M0 - b * b) : 0, mr = M1 > b ? 60 / dv * Math.sqrt(M1 * M1 - b * b) : 0;
-  return { isEclipse: b < M0, type: ang >= 12 ? 'खग्रास' : 'खण्डग्रास', magnitude: Math.max(0, g / Ds), grasaAngula: Math.max(0, ang), sthiti: st, marda: mr, Ds, Dm, M0, M1 }; }
+// Signature 1 (3 args, SS 4 geocentric): solarEclipse(vs, vm, betaK)
+// Signature 2 (7/8 args, Surya Siddhanta Ch. 5 topocentric):
+//   (a) solarEclipse(sun, moon, lagnaNirayanaDeg, moonLatDeg, palabha, vs, vm, opts)  [KL.ecl / v8-v10]
+//   (b) solarEclipse(sun, moon, lagnaNirayanaDeg, latDeg, pObj, vs, vm, opts)         [structured state object]
+function solarEclipse(a, b, c, d, e, vsIn, vmIn, opts = {}) {
+  if (arguments.length <= 3) {
+    const vs = a, vm = b, betaK = c;
+    const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5, M0 = (Ds + Dm) / 2, M1 = Math.abs(Ds - Dm) / 2, bk = Math.abs(betaK), g = M0 - bk, ang = 12 * g / Ds, dv = vm - vs;
+    const st = bk < M0 ? 60 / dv * Math.sqrt(M0 * M0 - bk * bk) : 0, mr = M1 > bk ? 60 / dv * Math.sqrt(M1 * M1 - bk * bk) : 0;
+    return { isEclipse: bk < M0, isGlobalEclipse: bk < M0, visibleLocally: undefined, type: ang >= 12 ? 'खग्रास' : 'खण्डग्रास', magnitude: Math.max(0, g / Ds), grasaAngula: Math.max(0, ang), sthiti: st, marda: mr, Ds, Dm, M0, M1 };
+  }
+
+  const md = (x) => ((x % 360) + 360) % 360;
+  const sdiffDeg = (x, y) => { const df = md(x - y); return df > 180 ? df - 360 : df; };
+  const d2r = Math.PI / 180;
+  const epsDeg = 23.4392911;
+
+  const sunObj = typeof a === 'object' && a !== null ? a : {};
+  const moonObj = typeof b === 'object' && b !== null ? b : {};
+  const hasPalabhaArg = typeof e === 'number' && Number.isFinite(e);
+  const pObj = !hasPalabhaArg && e && typeof e === 'object' ? e : {};
+  const optObj = opts && typeof opts === 'object' ? opts : {};
+
+  const ms0 = optObj.ms ?? pObj.ms;
+  const lonDeg = optObj.lonDeg ?? pObj.lonDeg ?? pObj.lon;
+  const phiDeg = hasPalabhaArg
+    ? (typeof optObj.latDeg === 'number' ? optObj.latDeg : SSU.latitudeOfPalabha(e))
+    : (typeof d === 'number' && Number.isFinite(d) ? d : (optObj.latDeg ?? SITE.lat));
+
+  const ayanFallback = typeof ms0 === 'number' && Number.isFinite(ms0) ? frameA(daysOfT(fromMs(ms0))) : frameA(daysOfT(fromMs(Date.now())));
+  const ayan = optObj.ayanamsha ?? pObj.ayanamsha ?? sunObj.ayanamsha ?? moonObj.ayanamsha ??
+    (typeof sunObj.tropical === 'number' && typeof sunObj.sidereal === 'number' ? md(sunObj.tropical - sunObj.sidereal) : ayanFallback);
+
+  const sunNir0 = typeof a === 'number' ? a : (sunObj.sidereal ?? (typeof sunObj.sp === 'bigint' ? toDeg(sunObj.sp) : md((sunObj.tropical ?? 0) - ayan)));
+  const moonNir0 = typeof b === 'number' ? b : (moonObj.sidereal ?? (typeof moonObj.sp === 'bigint' ? toDeg(moonObj.sp) : md((moonObj.tropical ?? 0) - ayan)));
+  const sunSay0 = typeof sunObj.tropical === 'number' ? sunObj.tropical : md(sunNir0 + ayan);
+  const moonSay0 = typeof moonObj.tropical === 'number' ? moonObj.tropical : md(moonNir0 + ayan);
+  const moonLat0 = hasPalabhaArg
+    ? (typeof d === 'number' && Number.isFinite(d) ? d : 0)
+    : (typeof moonObj.latitude === 'number' ? moonObj.latitude
+      : (typeof moonObj.sara === 'bigint' ? toDeg(moonObj.sara)
+        : (typeof pObj.chandraBeta === 'number' ? pObj.chandraBeta : (typeof optObj.moonLat === 'number' ? optObj.moonLat : 0))));
+
+  const vs = typeof vsIn === 'number' && Number.isFinite(vsIn) ? vsIn : (typeof sunObj.speedDeg === 'number' ? Math.abs(sunObj.speedDeg) * 60 : 59.136);
+  const vm = typeof vmIn === 'number' && Number.isFinite(vmIn) ? vmIn : (typeof moonObj.speedDeg === 'number' ? Math.abs(moonObj.speedDeg) * 60 : 790.58);
+
+  const lagnaNir0 = typeof c === 'number' ? c : (typeof pObj.lagna === 'bigint' ? toDeg(pObj.lagna) : (pObj.lagna ?? 0));
+  const lagnaSay0 = optObj.sayanaLagna ?? md(lagnaNir0 + ayan);
+
+  // Horizon guard at initial instant (DU.altAz(t, lat, lon, nirayanaLam, beta) when ms + lon provided, else ecliptic ascendant identity dL in (0, 180))
+  let sunAltDeg = null;
+  let sunAboveHorizon;
+  if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg) && DU && typeof DU.altAz === 'function') {
+    const t0 = daysOfT(fromMs(ms0));
+    const hz = DU.altAz(t0, phiDeg, lonDeg, md(sunSay0 - ayan), 0);
+    sunAltDeg = hz.altitude;
+    sunAboveHorizon = hz.altitude > 0;
+  } else {
+    const dL0 = md(lagnaSay0 - sunSay0);
+    sunAboveHorizon = dL0 > 0 && dL0 < 180;
+  }
+
+  // Geocentric baseline
+  const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5;
+  const M0 = (Ds + Dm) / 2, M1 = Math.abs(Ds - Dm) / 2, dv = Math.max(1e-6, vm - vs);
+  const bGeoK = Math.abs(moonLat0) * 60;
+  const isGlobalEclipse = bGeoK < M0;
+
+  // 2x asakrt Surya Siddhanta Ch. 5 lambana/nati iteration
+  let dtDays = 0;
+  let curSunSay = sunSay0, curMoonSay = moonSay0, curMoonLat = moonLat0, curLagnaSay = lagnaSay0, curAyan = ayan;
+  let vit = md(curLagnaSay - 90), drkSigned = 0, drg = 0, lamG = 0, natiK = 0;
+  for (let iter = 0; iter < 2; iter++) {
+    if (iter > 0) {
+      if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg)) {
+        const tCur = daysOfT(fromMs(ms0 + dtDays * 86400000));
+        const gCur = W.grahasAtDays(tCur);
+        const lCur = UB.lagna(tCur, phiDeg, lonDeg);
+        curAyan = optObj.ayanamsha ?? frameA(tCur);
+        curSunSay = md(gCur.sun.lon + curAyan);
+        curMoonSay = md(gCur.moon.lon + curAyan);
+        curMoonLat = gCur.moon.lat || 0;
+        curLagnaSay = lCur.sayanaLagna;
+      } else {
+        curSunSay = md(sunSay0 + (vs / 60) * dtDays);
+        curMoonSay = md(moonSay0 + (vm / 60) * dtDays);
+        curMoonLat = moonLat0;
+        curLagnaSay = md(lagnaSay0 + 360.9856 * dtDays);
+      }
+    }
+    vit = md(curLagnaSay - 90);
+    const decV = Math.asin(Math.sin(vit * d2r) * Math.sin(epsDeg * d2r)) / d2r;
+    drkSigned = phiDeg - decV;                                  // signed! preserves North/South nati direction
+    drg = sdiffDeg(curSunSay, vit);                             // horizontal parallax arc along ecliptic
+    lamG = 4 * Math.sin(drg * d2r) * Math.cos(drkSigned * d2r); // ghatis of lambana (SS 5.7)
+    natiK = 49 * Math.sin(drkSigned * d2r);                     // arcmin of latitudinal parallax (SS 5.10-11)
+    dtDays += -lamG / 60;
+  }
+
+  // Check horizon at madhya-grahana (mid-eclipse) as well if dtDays shifted
+  if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg) && DU && typeof DU.altAz === 'function') {
+    const tMid = daysOfT(fromMs(ms0 + dtDays * 86400000));
+    const hz = DU.altAz(tMid, phiDeg, lonDeg, md(curSunSay - curAyan), 0);
+    sunAltDeg = hz.altitude;
+    sunAboveHorizon = sunAboveHorizon || hz.altitude > 0;
+  } else {
+    const dL = md(curLagnaSay - curSunSay);
+    sunAboveHorizon = sunAboveHorizon || (dL > 0 && dL < 180);
+  }
+
+  const amBdeg = curMoonLat - natiK / 60;
+  const amBK = Math.abs(amBdeg) * 60;
+  const sepLonK = Math.abs(sdiffDeg(curMoonSay, curSunSay)) * 60;
+  const g = M0 - amBK;
+  const ang = 12 * g / Ds;
+  const overlapLocally = amBK < M0 && sepLonK < 60;
+  const visibleLocally = Boolean(sunAboveHorizon && overlapLocally);
+  const st = visibleLocally ? 60 / dv * Math.sqrt(M0 * M0 - amBK * amBK) : 0;
+  const mr = visibleLocally && M1 > amBK ? 60 / dv * Math.sqrt(M1 * M1 - amBK * amBK) : 0;
+
+  return {
+    isEclipse: visibleLocally,
+    visibleLocally,
+    isGlobalEclipse,
+    sunAboveHorizon,
+    sunAltDeg,
+    type: visibleLocally ? (ang >= 12 ? 'खग्रास' : 'खण्डग्रास') : 'न दृश्यते',
+    magnitude: visibleLocally ? Math.max(0, g / Ds) : 0,
+    grasaAngula: visibleLocally ? Math.max(0, ang) : 0,
+    sthiti: st,
+    marda: mr,
+    lambanaGhati: lamG,
+    natiArcmin: natiK,
+    natiKala: natiK,
+    amBdeg,
+    apparentLat: amBdeg,
+    apparentMoon: md(curMoonSay - curAyan),
+    vit,
+    drkSigned,
+    Ds, Dm, M0, M1,
+  };
+}
 const AM = {
   at: amAt, sunPair, drikShape, lunarEclipse, solarEclipse,
   get bija() { return ENGINE; },   // the machine's bīja numbers are the engine's record now (bija-samskara.patra)

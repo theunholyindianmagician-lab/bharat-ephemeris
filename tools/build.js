@@ -28,7 +28,8 @@ run([...common.map((a) => a === 'yantra/index.js' ? 'yantra/web.js' : a), '--for
 run([...common.map((a) => a === 'yantra/index.js' ? 'yantra/web-patha.js' : a), '--format=cjs', '--outfile=dist/yantra.web-patha.cjs']);   // web.js + the text beside every door (heavier: the text tier; server-side only)
 run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=BharatEphemeris', '--outfile=dist/yantra.browser.js']);
 run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')).map((a) => a === 'yantra/index.js' ? 'spanda/zi-compat.js' : a), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=ZICompat', '--outfile=dist/zi-compat.js']);   // Spanda's door: ZI and AM on the one engine (window.ZI, window.AM), no corpus
-for (const f of ['dist/yantra.node.cjs', 'dist/yantra.web.cjs', 'dist/yantra.web-patha.cjs', 'dist/yantra.browser.js', 'dist/zi-compat.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
+run([...common.filter((a) => !a.startsWith('--platform') && !a.startsWith('--target')).map((a) => a === 'yantra/index.js' ? 'spanda/yantra-spanda.js' : a), '--platform=browser', '--target=es2022', '--format=iife', '--global-name=BharatEphemeris', '--outfile=dist/yantra-spanda.browser.js']);   // unified BharatEphemeris + ZI + AM browser bundle
+for (const f of ['dist/yantra.node.cjs', 'dist/yantra.web.cjs', 'dist/yantra.web-patha.cjs', 'dist/yantra.browser.js', 'dist/zi-compat.js', 'dist/yantra-spanda.browser.js']) console.log(`${f}  ${(fs.statSync(f).size / 1024).toFixed(0)} KB`);
 // the build must serve the same numbers as the source
 const built = require(path.join(ROOT, 'dist', 'yantra.node.cjs')), src = require(path.join(ROOT, 'yantra'));
 const a = built.evaluateOmniCosmicSystem({ ahargana: 1872865 }), b = src.evaluateOmniCosmicSystem({ ahargana: 1872865 });

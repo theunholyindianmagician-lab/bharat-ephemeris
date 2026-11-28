@@ -174,3 +174,155 @@ test('ganana memo: the same second at the same place is one gaṇanā', () => {
   assert.equal(a, b);
   assert.notEqual(a, ZI.ganana({ ...UJJAIN, ms: UJJAIN.ms + 2000 }));
 });
+
+test('BUG-07 & BUG-15: cara in prāṇas (ud[0] === 1362n), BHU_PARIDHI_S = sqrt(25600000)*S, and palabhaOf/latitudeOfPalabha', () => {
+  const M = require('../yantra/meridian.js');
+  const d = ZI.desa(ZI.fromDeg(M.UJJAYINI_LAT_DEG), ZI.fromDeg(M.MERIDIAN_DEG));
+  assert.deepEqual(d.caraPala, [51n, 41n, 17n]);
+  assert.deepEqual(d.cara, [308n, 246n, 103n]);
+  assert.deepEqual(d.caraPrana, [308n, 246n, 103n]);
+  assert.equal(d.ud[0], 1362n);
+  assert.ok(Math.abs(ZI.BHU_PARIDHI - Math.sqrt(25600000)) < 1e-9);
+  assert.equal(ZI.BHU_PARIDHI_S, ZI.isqrt(25600000n * ZI.S * ZI.S));
+  assert.ok(d.desantara.paridhi > 4651.5 && d.desantara.paridhi < 4651.7);
+  const latSp = ZI.fromDeg(M.UJJAYINI_LAT_DEG);
+  const p24 = 12 * Number(ZI.jya(latSp)) / Number(ZI.koti(latSp));
+  const pUjj = ZI.palabhaOf(M.UJJAYINI_LAT_DEG);
+  assert.ok(Math.abs(pUjj - p24) < 1e-9);
+  assert.ok(Math.abs(ZI.latitudeOfPalabha(pUjj) - M.UJJAYINI_LAT_DEG) < 1e-9);
+});
+
+test('BUG-12: AM.solarEclipse preserves 3-arg SS 4 and handles 7/8-arg topocentric + horizon guard', () => {
+  const M = require('../yantra/meridian.js');
+  // 3-arg SS 4 geocentric compatibility
+  const g3 = AM.solarEclipse(59.136, 790.58, 0);
+  assert.equal(g3.isEclipse, true);
+  assert.equal(g3.type, 'खण्डग्रास');
+
+  // 7-arg below horizon: lagnaSayana = sunSayana + 270 -> Sun below horizon
+  const below = AM.solarEclipse(
+    { sidereal: 100, ayanamsha: 24 },
+    { sidereal: 100, latitude: 0, ayanamsha: 24 },
+    10,
+    M.UJJAYINI_LAT_DEG,
+    { ayanamsha: 24 },
+    59.136,
+    790.58
+  );
+  assert.equal(below.isGlobalEclipse, true);
+  assert.equal(below.sunAboveHorizon, false);
+  assert.equal(below.visibleLocally, false);
+  assert.equal(below.isEclipse, false);
+  assert.equal(below.type, 'न दृश्यते');
+
+  // 7-arg above horizon + North vs South drkSigned / natiArcmin sign symmetry
+  const north = AM.solarEclipse(
+    { sidereal: 100, ayanamsha: 24 },
+    { sidereal: 100, latitude: 0, ayanamsha: 24 },
+    190,
+    M.UJJAYINI_LAT_DEG,
+    { ayanamsha: 24 },
+    59.136,
+    790.58
+  );
+  const south = AM.solarEclipse(
+    { sidereal: 100, ayanamsha: 24 },
+    { sidereal: 100, latitude: 0, ayanamsha: 24 },
+    190,
+    -M.UJJAYINI_LAT_DEG,
+    { ayanamsha: 24 },
+    59.136,
+    790.58
+  );
+  assert.equal(north.sunAboveHorizon, true);
+  assert.equal(north.isGlobalEclipse, true);
+  assert.ok(Number.isFinite(north.lambanaGhati) && Number.isFinite(north.natiArcmin));
+  assert.ok(north.natiArcmin !== 0 && south.natiArcmin !== 0);
+  assert.ok(north.drkSigned > 0 && south.drkSigned < 0);
+  assert.equal(Math.sign(north.natiArcmin), -Math.sign(south.natiArcmin));
+
+  // KL.ecl signature (numeric moonLat + numeric palabha) and DU.altAz ms+lonDeg path
+  const pUjj = ZI.palabhaOf(M.UJJAYINI_LAT_DEG);
+  const klAbove = AM.solarEclipse(100, 100, 190, 0, pUjj, 59.136, 790.58, { ayanamsha: 24 });
+  assert.equal(klAbove.sunAboveHorizon, true);
+  assert.ok(Number.isFinite(klAbove.natiArcmin) && Math.abs(klAbove.natiArcmin - north.natiArcmin) < 1e-9);
+  const klNoOpts = AM.solarEclipse(100, 100, 190, 0, pUjj, 59.136, 790.58);
+  assert.equal(klNoOpts.sunAboveHorizon, true);
+  assert.ok(Number.isFinite(klNoOpts.natiArcmin));
+
+  const noonUjj = Date.UTC(2026, 9, 30, 6, 30);
+  const gNoon = ZI.ganana({ ms: noonUjj, lat: M.UJJAYINI_LAT_DEG, lon: M.MERIDIAN_DEG });
+  const altCheck = AM.solarEclipse(
+    ZI.toDeg(gNoon.graha.surya.sp),
+    ZI.toDeg(gNoon.graha.surya.sp),
+    ZI.toDeg(gNoon.lagna),
+    0,
+    pUjj,
+    59.136,
+    790.58,
+    { ms: noonUjj, lonDeg: M.MERIDIAN_DEG, latDeg: M.UJJAYINI_LAT_DEG }
+  );
+  assert.equal(altCheck.sunAboveHorizon, true);
+  assert.ok(typeof altCheck.sunAltDeg === 'number' && altCheck.sunAltDeg > 10);
+});
+
+test('hora alignment (equal 1/24) and sukshma midnight wrap across 24 hours', () => {
+  const M = require('../yantra/meridian.js');
+  const IAST_TO_KEY = { 'Sūrya': 'surya', 'Candra': 'chandra', 'Maṅgala': 'mangala', 'Budha': 'budha', 'Guru': 'guru', 'Śukra': 'shukra', 'Śani': 'shani' };
+  const baseMs = Date.UTC(2026, 9, 30, 0, 30); // midnight IST at Ujjayini (before sunrise)
+  for (let h = 0; h < 24; h++) {
+    const ms = baseMs + h * 3600000;
+    const g = ZI.ganana({ ms, lat: M.UJJAYINI_LAT_DEG, lon: M.MERIDIAN_DEG });
+    assert.equal(g.panchanga.hora.kr, g.ishta.hora, `hour ${h}: panchanga.hora.kr matches ishta.hora`);
+    assert.ok(g.ishta.hora >= 1 && g.ishta.hora <= 24);
+    assert.ok(g.ishta.sukshmaHora >= 1 && g.ishta.sukshmaHora <= 7, `hour ${h}: sukshmaHora=${g.ishta.sukshmaHora} in 1..7`);
+    assert.ok(g.panchanga.hora.seasonalKr >= 1 && g.panchanga.hora.seasonalKr <= 24);
+    assert.ok(g.ishta.seasonalHora >= 1 && g.ishta.seasonalHora <= 24);
+    // Compare equal 1/24 hora against web.js ghadi (using sphere sunrise convention which matches zi-compat)
+    const gh = W.ghadi(jdOf(ms), M.UJJAYINI_LAT_DEG, M.MERIDIAN_DEG, { sunrise: 'sphere' });
+    assert.equal(g.panchanga.hora.kr, gh.hora.value.index, `hour ${h}: equal 1/24 hora index matches web.ghadi`);
+    assert.equal(g.panchanga.hora.svami, IAST_TO_KEY[gh.hora.value.lord], `hour ${h}: equal 1/24 hora lord matches web.ghadi`);
+  }
+});
+
+test('yantra/index.js exports, indiaHistoricalTz, katapayadi, utsava, parasharaShadbalaBphs27, and yantra-spanda', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const BE = require('../yantra/index.js');
+  const YS = require('../spanda/yantra-spanda.js');
+
+  assert.equal(BE.daysOfJd(BE.jdOfDays(1800000)), 1800000);
+  assert.equal(BE.indiaHistoricalTz(1943, 6, 15), 6.5);
+  assert.equal(BE.indiaHistoricalTz(1945, 10, 14), 6.5);
+  assert.equal(BE.indiaHistoricalTz(1945, 10, 15, 1), 6.5);
+  assert.equal(BE.indiaHistoricalTz(1945, 10, 15, 2), 5.5);
+  assert.equal(BE.indiaHistoricalTz(1950, 1, 1), 5.5);
+  assert.equal(BE.indiaHistoricalTz(1900, 1, 1, 12, 75), 5);
+  assert.equal(BE.indiaHistoricalTzInfo(1943, 6, 15).label, 'IWT');
+
+  assert.ok(BE.katapayadi && BE.shastraPatha.katapayadi && BE.shastraPatha.utsava);
+  assert.equal(BE.katapayadi.decodeWord('क्ष').value, 6n);
+  assert.equal(BE.katapayadi.decodeWord('ज्ञ').value, 0n);
+  assert.equal(BE.katapayadi.decodeWord('अ').value, 0n);
+
+  // BPHS 27.11 Moon Paksha Bala across New Moon, First Quarter, Full Moon, Last Quarter
+  const mkGrahas = (moonLon) => ({
+    surya: { lon: 0 }, chandra: { lon: moonLon }, mangala: { lon: 30 },
+    budha: { lon: 60 }, guru: { lon: 90 }, shukra: { lon: 120 }, shani: { lon: 150 },
+  });
+  for (const [elong, expectedPaksha] of [[0, 0], [90, 60], [180, 120], [270, 60]]) {
+    const sb = BE.parasharaShadbalaBphs27.computeShadbalaBPHS27({ grahas: mkGrahas(elong), lagnaDeg: 0, ahargana: 1872865 });
+    assert.ok(Math.abs(sb.chandra.kala.paksha - expectedPaksha) < 1e-6, `elong=${elong}: got ${sb.chandra.kala.paksha}`);
+  }
+
+  // Unified spanda/yantra-spanda.js wrapper and built dist/yantra-spanda.browser.js (if built)
+  assert.ok(YS.ZI && YS.AM && YS.spanda && YS.daysOfJd && YS.indiaHistoricalTz && YS.parasharaShadbalaBphs27);
+  assert.equal(YS.ZI.N, ZI.N);
+  const bundlePath = path.resolve(__dirname, '..', 'dist', 'yantra-spanda.browser.js');
+  if (fs.existsSync(bundlePath)) {
+    const code = fs.readFileSync(bundlePath, 'utf8');
+    assert.ok(code.includes('var BharatEphemeris'), 'IIFE global name BharatEphemeris');
+    assert.ok(code.includes('indiaHistoricalTz') && code.includes('solarEclipse'));
+  }
+});
+

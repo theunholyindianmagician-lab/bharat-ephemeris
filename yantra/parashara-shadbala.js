@@ -168,7 +168,7 @@ function computeShadbalaBPHS27(input) {
     const dig = dd / 3;
     // ── 27.8–27.17 kāla ──
     const natonnata = k === 'budha' ? 60 : (['chandra', 'mangala', 'shani'].includes(k) ? (nearNoon ? 2 * nata : 2 * (30 - nata)) : (nearNoon ? 2 * (30 - nata) : 2 * nata));
-    let paksha = benefic[k] ? pakshaArc / 3 : 60 - pakshaArc / 3; if (k === 'chandra') paksha *= 2;
+    let paksha = (k === 'chandra' || benefic[k]) ? pakshaArc / 3 : 60 - pakshaArc / 3; if (k === 'chandra') paksha *= 2;
     const third = Math.floor((isDay ? ghati : ghati - dinamana) / ((isDay ? dinamana : 60 - dinamana) / 3));
     const tribhaga = k === 'guru' ? 60 : (isDay ? ['budha', 'surya', 'shani'][Math.min(2, Math.max(0, third))] === k : ['chandra', 'shukra', 'mangala'][Math.min(2, Math.max(0, third))] === k) ? 60 : 0;
     const abdadi = (varshaLord === k ? 15 : 0) + (masaLord === k ? 30 : 0) + (varaLord === k ? 45 : 0) + (horaLord === k ? 60 : 0);

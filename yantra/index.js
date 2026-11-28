@@ -33,6 +33,8 @@ const rahuKetuSandhi = require('./rahu-ketu-sandhi');
 const drkLambana = require('./drk-lambana.js');
 const drkUdaya = require('./drk-udaya.js');
 const drkGrahana = require('./drk-grahana.js');
+const meridian = require('./meridian');
+const parasharaShadbalaBphs27 = require('./parashara-shadbala');
 
 module.exports = {
   // 1. the spanda lattice: N = 30⁸ a turn; the pure turn clock (D1c); exact rationals
@@ -78,4 +80,11 @@ module.exports = {
   bijaSamskara,
   udayaBija,
   bandhaTantra,
+  meridian,
+  daysOfJd: meridian.daysOfJd,
+  jdOfDays: meridian.jdOfDays,
+  indiaHistoricalTz: meridian.indiaHistoricalTz,
+  indiaHistoricalTzInfo: meridian.indiaHistoricalTzInfo,
+  katapayadi: shastraPatha.katapayadi,
+  parasharaShadbalaBphs27,
 };

@@ -320,9 +320,11 @@ export interface ShastraPathaNamespace {
   readonly Dhruva: Record<string, unknown>;
   readonly Panchanga: Record<string, unknown>;
   readonly Utsava: ShastraPathaUtsava;
+  readonly utsava: ShastraPathaUtsava;
   readonly SpandaGanita: Record<string, unknown>;
   readonly KalaDvara: Record<string, unknown>;
   readonly Katapayadi: Record<string, unknown>;
+  readonly katapayadi: Record<string, unknown>;
   readonly ParahitaMadhyama: Record<string, unknown>;
   readonly Candravakya: Record<string, unknown>;
   readonly Gurutva: ShastraPathaGurutvaSarani;
@@ -497,6 +499,11 @@ export declare const rahuKetuSandhi: Record<string, unknown>;
 export declare const drkLambana: Record<string, unknown>;
 export declare const drkUdaya: Record<string, unknown>;
 export declare const drkGrahana: Record<string, unknown>;
+export declare const meridian: Record<string, unknown>;
+export declare function indiaHistoricalTz(year: number, month: number, day: number, hour?: number, lonEast?: number): number;
+export declare function indiaHistoricalTzInfo(year: number, month: number, day: number, hour?: number, lonEast?: number): { readonly offsetHours: number; readonly label: string; readonly isWarTime: boolean };
+export declare const katapayadi: Record<string, unknown>;
+export declare const parasharaShadbalaBphs27: ParasharaShadbalaModule;
 export declare const patha: Record<string, (...args: unknown[]) => unknown>;
 
 // Spread Parashara Vargas, Dasha, Bhrigu, Gochara & Bhava-Guna exports from yantra/index.js

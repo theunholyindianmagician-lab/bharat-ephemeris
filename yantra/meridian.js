@@ -52,7 +52,24 @@ const engineDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec - (re
 /** a record's own day count → Julian day (UT): the record's chronology, jd = t_rec + KALI_JD0 − record/360 (gurutva-sāraṇī) */
 const jdOfRecordDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec + KALI_JD0 - recordMeridianDeg / 360;
 
-const API = Object.freeze({ MERIDIAN_DEG, UJJAYINI_LAT_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays });
+/** India historical timezone offset (hours east of UTC): pre-1906 LMT, Indian War Time (1942-09-01..1945-10-15 < 02:00 = +6.5), IST (+5.5) */
+function indiaHistoricalTzInfo(year, month, day, hour = 12, lonEast = MERIDIAN_DEG) {
+  const y = Math.trunc(Number(year)), m = Math.trunc(Number(month)), d = Math.trunc(Number(day)), h = Number(hour);
+  if (y < 1906) {
+    const offsetHours = typeof lonEast === 'number' && Number.isFinite(lonEast) ? lonEast / 15 : 5.5;
+    return { offsetHours, label: 'LMT', isWarTime: false };
+  }
+  const ymd = y * 10000 + m * 100 + d;
+  if (ymd >= 19420901 && (ymd <= 19451014 || (ymd === 19451015 && h < 2))) {
+    return { offsetHours: 6.5, label: 'IWT', isWarTime: true };
+  }
+  return { offsetHours: 5.5, label: 'IST', isWarTime: false };
+}
+function indiaHistoricalTz(year, month, day, hour = 12, lonEast = MERIDIAN_DEG) {
+  return indiaHistoricalTzInfo(year, month, day, hour, lonEast).offsetHours;
+}
+
+const API = Object.freeze({ MERIDIAN_DEG, UJJAYINI_LAT_DEG, RECORD_MERIDIAN_DEG, KALI_JD0, WITHDRAWN, RECORD_OFFSET_Q, daysOfJd, jdOfDays, deshantaraDays, recordDays, engineDays, jdOfRecordDays, indiaHistoricalTz, indiaHistoricalTzInfo });
 // node and bundlers: module.exports; a page that loads the patha modules as scripts loads this file first (window.Meridian), and
 // ss-tier.js / kala-mana.js read it there — no module carries a typed copy of these numbers
 if (typeof module === 'object' && module.exports) module.exports = API;
