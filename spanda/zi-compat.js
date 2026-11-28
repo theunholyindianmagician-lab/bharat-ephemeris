@@ -370,9 +370,13 @@ function solarEclipse(a, b, c, d, e, vsIn, vmIn, opts = {}) {
     ? (typeof optObj.latDeg === 'number' ? optObj.latDeg : SSU.latitudeOfPalabha(e))
     : (typeof d === 'number' && Number.isFinite(d) ? d : (optObj.latDeg ?? SITE.lat));
 
-  const ayanFallback = typeof ms0 === 'number' && Number.isFinite(ms0) ? frameA(daysOfT(fromMs(ms0))) : frameA(daysOfT(fromMs(Date.now())));
+  const tRef = optObj.T ?? pObj.T;
   const ayan = optObj.ayanamsha ?? pObj.ayanamsha ?? sunObj.ayanamsha ?? moonObj.ayanamsha ??
-    (typeof sunObj.tropical === 'number' && typeof sunObj.sidereal === 'number' ? md(sunObj.tropical - sunObj.sidereal) : ayanFallback);
+    (typeof sunObj.tropical === 'number' && typeof sunObj.sidereal === 'number' ? md(sunObj.tropical - sunObj.sidereal)
+      : (typeof moonObj.tropical === 'number' && typeof moonObj.sidereal === 'number' ? md(moonObj.tropical - moonObj.sidereal)
+        : (typeof tRef === 'bigint' || typeof tRef === 'number' ? frameA(daysOfT(tRef))
+          : (typeof ms0 === 'number' && Number.isFinite(ms0) ? frameA(daysOfT(fromMs(ms0)))
+            : frameA(W.daysOfJd(2451545.0))))));
 
   const sunNir0 = typeof a === 'number' ? a : (sunObj.sidereal ?? (typeof sunObj.sp === 'bigint' ? toDeg(sunObj.sp) : md((sunObj.tropical ?? 0) - ayan)));
   const moonNir0 = typeof b === 'number' ? b : (moonObj.sidereal ?? (typeof moonObj.sp === 'bigint' ? toDeg(moonObj.sp) : md((moonObj.tropical ?? 0) - ayan)));
@@ -390,30 +394,17 @@ function solarEclipse(a, b, c, d, e, vsIn, vmIn, opts = {}) {
   const lagnaNir0 = typeof c === 'number' ? c : (typeof pObj.lagna === 'bigint' ? toDeg(pObj.lagna) : (pObj.lagna ?? 0));
   const lagnaSay0 = optObj.sayanaLagna ?? md(lagnaNir0 + ayan);
 
-  // Horizon guard at initial instant (DU.altAz(t, lat, lon, nirayanaLam, beta) when ms + lon provided, else ecliptic ascendant identity dL in (0, 180))
-  let sunAltDeg = null;
-  let sunAboveHorizon;
-  if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg) && DU && typeof DU.altAz === 'function') {
-    const t0 = daysOfT(fromMs(ms0));
-    const hz = DU.altAz(t0, phiDeg, lonDeg, md(sunSay0 - ayan), 0);
-    sunAltDeg = hz.altitude;
-    sunAboveHorizon = hz.altitude > 0;
-  } else {
-    const dL0 = md(lagnaSay0 - sunSay0);
-    sunAboveHorizon = dL0 > 0 && dL0 < 180;
-  }
-
   // Geocentric baseline
   const Ds = vs / 59.136 * 32.5, Dm = vm / 790.58 * 31.5;
   const M0 = (Ds + Dm) / 2, M1 = Math.abs(Ds - Dm) / 2, dv = Math.max(1e-6, vm - vs);
   const bGeoK = Math.abs(moonLat0) * 60;
   const isGlobalEclipse = bGeoK < M0;
 
-  // 2x asakrt Surya Siddhanta Ch. 5 lambana/nati iteration
+  // 2x asakrt Surya Siddhanta Ch. 5 lambana/nati iteration + final evaluation at converged tMid
   let dtDays = 0;
   let curSunSay = sunSay0, curMoonSay = moonSay0, curMoonLat = moonLat0, curLagnaSay = lagnaSay0, curAyan = ayan;
   let vit = md(curLagnaSay - 90), drkSigned = 0, drg = 0, lamG = 0, natiK = 0;
-  for (let iter = 0; iter < 2; iter++) {
+  for (let iter = 0; iter < 3; iter++) {
     if (iter > 0) {
       if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg)) {
         const tCur = daysOfT(fromMs(ms0 + dtDays * 86400000));
@@ -437,23 +428,26 @@ function solarEclipse(a, b, c, d, e, vsIn, vmIn, opts = {}) {
     drg = sdiffDeg(curSunSay, vit);                             // horizontal parallax arc along ecliptic
     lamG = 4 * Math.sin(drg * d2r) * Math.cos(drkSigned * d2r); // ghatis of lambana (SS 5.7)
     natiK = 49 * Math.sin(drkSigned * d2r);                     // arcmin of latitudinal parallax (SS 5.10-11)
-    dtDays += -lamG / 60;
+    if (iter < 2) dtDays = -lamG / 60;
   }
 
-  // Check horizon at madhya-grahana (mid-eclipse) as well if dtDays shifted
+  // Horizon guard at apparent madhya-grahana (tMid)
+  let sunAltDeg = null;
+  let sunAboveHorizon;
   if (typeof ms0 === 'number' && Number.isFinite(ms0) && typeof lonDeg === 'number' && Number.isFinite(lonDeg) && DU && typeof DU.altAz === 'function') {
     const tMid = daysOfT(fromMs(ms0 + dtDays * 86400000));
     const hz = DU.altAz(tMid, phiDeg, lonDeg, md(curSunSay - curAyan), 0);
     sunAltDeg = hz.altitude;
-    sunAboveHorizon = sunAboveHorizon || hz.altitude > 0;
+    sunAboveHorizon = hz.altitude > 0;
   } else {
     const dL = md(curLagnaSay - curSunSay);
-    sunAboveHorizon = sunAboveHorizon || (dL > 0 && dL < 180);
+    sunAboveHorizon = dL > 0 && dL < 180;
   }
 
   const amBdeg = curMoonLat - natiK / 60;
   const amBK = Math.abs(amBdeg) * 60;
-  const sepLonK = Math.abs(sdiffDeg(curMoonSay, curSunSay)) * 60;
+  const appMoonSay = md(curMoonSay + (lamG / 60) * (dv / 60));
+  const sepLonK = Math.abs(sdiffDeg(appMoonSay, curSunSay)) * 60;
   const g = M0 - amBK;
   const ang = 12 * g / Ds;
   const overlapLocally = amBK < M0 && sepLonK < 60;
@@ -477,7 +471,7 @@ function solarEclipse(a, b, c, d, e, vsIn, vmIn, opts = {}) {
     natiKala: natiK,
     amBdeg,
     apparentLat: amBdeg,
-    apparentMoon: md(curMoonSay - curAyan),
+    apparentMoon: md(appMoonSay - curAyan),
     vit,
     drkSigned,
     Ds, Dm, M0, M1,

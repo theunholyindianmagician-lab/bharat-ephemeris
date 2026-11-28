@@ -264,6 +264,84 @@ test('BUG-12: AM.solarEclipse preserves 3-arg SS 4 and handles 7/8-arg topocentr
   );
   assert.equal(altCheck.sunAboveHorizon, true);
   assert.ok(typeof altCheck.sunAltDeg === 'number' && altCheck.sunAltDeg > 10);
+
+  // Regression guards (M1 Iter 2): 1x lambana sign/convergence, tMid-only horizon guard, apparent sepLonK, determinism
+  const DG = require('../yantra/drk-grahana.js');
+  const W = require('../yantra/web.js');
+  const UB = require('../yantra/udaya-bija.js');
+  const mdDeg = (x) => ((x % 360) + 360) % 360;
+  const runRealEclipse = (msStart, msEnd, latDeg, lonDeg) => {
+    const t1 = W.daysOfJd(msStart / 86400000 + 2440587.5);
+    const t2 = W.daysOfJd(msEnd / 86400000 + 2440587.5);
+    const sol = DG.eclipses(t1, t2, { latitude: latDeg, longitude: lonDeg }, { kinds: ['solar'] })[0];
+    const t0 = sol.max;
+    const ms0 = (W.jdOfDays(t0) - 2440587.5) * 86400000;
+    const g0 = W.grahasAtDays(t0);
+    const lag0 = UB.lagna(t0, latDeg, lonDeg);
+    const ay0 = lag0.ayanamsha;
+    return AM.solarEclipse(
+      { tropical: mdDeg(g0.sun.lon + ay0), ayanamsha: ay0, speedDeg: g0.sun.speed },
+      { tropical: mdDeg(g0.moon.lon + ay0), lat: g0.moon.lat || 0, speedDeg: g0.moon.speed },
+      lag0.lagna,
+      latDeg,
+      { ms: ms0, lonDeg, ayanamsha: ay0 }
+    );
+  };
+
+  // 2027-08-02 Ujjayini, Imphal, and sunset-miss coordinates (25, 115) & (25, 120)
+  const ujj27 = runRealEclipse(Date.UTC(2027, 6, 1), Date.UTC(2027, 8, 1), M.UJJAYINI_LAT_DEG, M.MERIDIAN_DEG);
+  assert.equal(ujj27.visibleLocally, true);
+  assert.equal(ujj27.sunAboveHorizon, true);
+  assert.ok(ujj27.sunAltDeg > 28 && ujj27.sunAltDeg < 36, `Ujjayini 2027 alt=${ujj27.sunAltDeg}`);
+
+  const imp27 = runRealEclipse(Date.UTC(2027, 6, 1), Date.UTC(2027, 8, 1), 24.8170, 93.9368);
+  assert.equal(imp27.visibleLocally, true);
+  assert.equal(imp27.sunAboveHorizon, true);
+  assert.ok(imp27.sunAltDeg > 10 && imp27.sunAltDeg < 18, `Imphal 2027 alt=${imp27.sunAltDeg}`);
+
+  for (const [lat, lon] of [[25, 115], [25, 120]]) {
+    const miss = runRealEclipse(Date.UTC(2027, 6, 1), Date.UTC(2027, 8, 1), lat, lon);
+    assert.ok(miss.sunAltDeg < 0, `(${lat},${lon}) expected sunAltDeg < 0, got ${miss.sunAltDeg}`);
+    assert.equal(miss.sunAboveHorizon, false);
+    assert.equal(miss.visibleLocally, false);
+    assert.equal(miss.isEclipse, false);
+  }
+
+  // 2034-03-20 Ujjayini (catches 2x divergence pushing sunAltDeg near 0 deg)
+  const ujj34 = runRealEclipse(Date.UTC(2034, 2, 1), Date.UTC(2034, 3, 1), M.UJJAYINI_LAT_DEG, M.MERIDIAN_DEG);
+  assert.equal(ujj34.visibleLocally, true);
+  assert.ok(ujj34.sunAltDeg > 14 && ujj34.sunAltDeg < 21, `Ujjayini 2034 alt=${ujj34.sunAltDeg}`);
+
+  // High-lambana off-conjunction test: apparent sepLonK < 60' succeeds even when geocentric sepLonK > 60'
+  const highLam = AM.solarEclipse(
+    { sidereal: 100, ayanamsha: 24 },
+    { sidereal: 100 + 20 / 60, latitude: 0, ayanamsha: 24 },
+    245,
+    M.UJJAYINI_LAT_DEG,
+    { ayanamsha: 24 },
+    57,
+    890
+  );
+  assert.equal(highLam.visibleLocally, true);
+  assert.equal(highLam.isEclipse, true);
+
+  // Far-from-conjunction rejects cleanly
+  const nonConj = AM.solarEclipse(
+    { sidereal: 100, ayanamsha: 24 },
+    { sidereal: 160, latitude: 0, ayanamsha: 24 },
+    190,
+    M.UJJAYINI_LAT_DEG,
+    { ayanamsha: 24 },
+    59.136,
+    790.58
+  );
+  assert.equal(nonConj.visibleLocally, false);
+  assert.equal(nonConj.isEclipse, false);
+
+  // Determinism without ms0/opts (no Date.now drift)
+  const klDet = AM.solarEclipse(100, 100, 190, 0, pUjj, 59.136, 790.58);
+  assert.equal(klNoOpts.lambanaGhati, klDet.lambanaGhati);
+  assert.equal(klNoOpts.vit, klDet.vit);
 });
 
 test('hora alignment (equal 1/24) and sukshma midnight wrap across 24 hours', () => {
@@ -298,6 +376,9 @@ test('yantra/index.js exports, indiaHistoricalTz, katapayadi, utsava, parasharaS
   assert.equal(BE.indiaHistoricalTz(1945, 10, 15, 2), 5.5);
   assert.equal(BE.indiaHistoricalTz(1950, 1, 1), 5.5);
   assert.equal(BE.indiaHistoricalTz(1900, 1, 1, 12, 75), 5);
+  const M = require('../yantra/meridian.js');
+  assert.ok(Math.abs(BE.indiaHistoricalTz(1900, 1, 1, 12, null) - M.MERIDIAN_DEG / 15) < 1e-12);
+  assert.ok(Math.abs(BE.indiaHistoricalTzInfo(1900, 1, 1, 12, null).offsetHours - M.MERIDIAN_DEG / 15) < 1e-12);
   assert.equal(BE.indiaHistoricalTzInfo(1943, 6, 15).label, 'IWT');
 
   assert.ok(BE.katapayadi && BE.shastraPatha.katapayadi && BE.shastraPatha.utsava);

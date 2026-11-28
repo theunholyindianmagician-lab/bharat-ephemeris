@@ -15,7 +15,7 @@ D = os.path.join(REPO_ROOT, 'yantra', 'patha', 'corpus', 'bphs')
 wa = json.load(open(os.path.join(D, 'witness-a.json'), encoding='utf-8'))
 wb = json.load(open(os.path.join(D, 'witness-b.json'), encoding='utf-8'))
 rep = json.load(open(os.path.join(D, 'witness-report.json'), encoding='utf-8'))
-DEVA_DIG_MAP = str.maketrans('०१२३४५६७८९', '0123456789')
+DEVA_DIG_MAP = str.maketrans('\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f', '0123456789')
 canon = {}; total = 0; from_b = []
 for c in range(1, 98):
     r = rep[str(c)]

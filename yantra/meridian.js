@@ -56,7 +56,7 @@ const jdOfRecordDays = (tRec, recordMeridianDeg = RECORD_MERIDIAN_DEG) => tRec +
 function indiaHistoricalTzInfo(year, month, day, hour = 12, lonEast = MERIDIAN_DEG) {
   const y = Math.trunc(Number(year)), m = Math.trunc(Number(month)), d = Math.trunc(Number(day)), h = Number(hour);
   if (y < 1906) {
-    const offsetHours = typeof lonEast === 'number' && Number.isFinite(lonEast) ? lonEast / 15 : 5.5;
+    const offsetHours = (typeof lonEast === 'number' && Number.isFinite(lonEast) ? lonEast : MERIDIAN_DEG) / 15;
     return { offsetHours, label: 'LMT', isWarTime: false };
   }
   const ymd = y * 10000 + m * 100 + d;
