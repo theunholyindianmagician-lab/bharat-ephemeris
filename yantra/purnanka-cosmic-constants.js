@@ -5,7 +5,7 @@
  *
  * Sūrya-Siddhānta Pūrṇāṅka Cosmic Engine
  *
- * In universal sacred geometry, celestial orbital resonance, and quantum cosmogony,
+ * In universal sacred geometry and celestial orbital resonance,
  * all dimensional manifestation is governed by the Cosmic Triad (त्रिमूर्ति स्थिरांक):
  *
  * 1. π (Pi / चक्र स्थिरांक ≈ 3.141592653589793...)

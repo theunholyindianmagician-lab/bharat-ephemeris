@@ -271,7 +271,7 @@ const nextCross = (T, get, target, rate) => kshana(T + mod(target - get(T)) * N 
 const prevCross = (T, get, target, rate) => kshana(T - mod(get(T) - target) * N / rate, (t) => toTarget(get(t), target), rate);
 
 // ── गणना · one instant → everything a page shows (ZI's shape) ──────────────────────────────────────────────────────
-const ENGINE = Object.freeze({ name: 'bharat-ephemeris', door: 'spanda/zi-compat.js', lattice: 'N = 30⁸ per nākṣatra turn (D1)', meridian: MERIDIAN, disclaimer: W.DISCLAIMER });
+const ENGINE = Object.freeze({ name: 'bharat-ephemeris', door: 'spanda/zi-compat.js', lattice: 'N = 30⁸ per nākṣatra turn (D1)', meridian: MERIDIAN, site: SITE, disclaimer: W.DISCLAIMER });
 const MEMO = new Map(), SPANDAS_PER_SECOND = N / 86164n;
 function setFrame(name) { if (!FRAMES[name]) throw new RangeError(`ZI.frame: ${Object.keys(FRAMES).join(' | ')}`); FRAME = name; MEMO.clear(); return FRAME; }   // one second of the turn
 function ganana(p = {}) {
@@ -322,7 +322,7 @@ const ZI = {
   chaya: (T, D, shanku) => DU.shadow(daysOfT(T), D.lat, D.lon, shanku), solarTime: (T, D) => DU.solarTime(daysOfT(T), D.lon),
   riseSet: (T, D, body, kind, opts) => { const r = DU.riseSet(Number(civilOf(T, D.lon).ahargana), D.lat, D.lon, body, kind, opts); return r && { ...r, T: tOfDays(r.t) }; }, panchanga, kshana, nextCross, prevCross, elong,
   varga, VARGA_N, vimshottari, DASHA, K4, ashtakavarga, gochara, grahana, bhoga, kalaRupa, arcText, ganana, SEVEN,
-  ENGINE, DISCLAIMER: W.DISCLAIMER,
+  ENGINE, engine: ENGINE, DISCLAIMER: W.DISCLAIMER,
   FRAMES, get frame() { return FRAME; }, set frame(name) { setFrame(name); }, setFrame,
 };
 

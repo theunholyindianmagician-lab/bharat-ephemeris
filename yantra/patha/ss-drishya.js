@@ -296,6 +296,31 @@
     return { half: "krishna", elongation: E, suklaTwelfths: 12 - asita, asitaTwelfths: asita, fraction: (12 - asita) / 12, asitaAngula: typeof b === "number" ? asita * b / 12 : null, source: "SS 10.15 with 10.9" };
   }
 
+  /** SS 10.9 (ED:4396-4397): illuminated width in angulas under both the text formula and the Swami-parampara form. */
+  const SHUKLA_PATHA_PRAMANA = "पाठ SS 10.9 (ED:4396-4397) + गणित: (Moon − Sun)′ ÷ 900 × bimba-aṅgula ÷ 12";
+  const SHUKLA_SVAMI_PRAMANA = "स्वामी-परम्परा (Pardeep Sehrawat): 12 × (1 − cos D) ÷ 2 = 6 × utkrama-jyā(D) ÷ R on the SS 2.15-22 jyā table";
+  function foldElongDeg(d) { const e = mod(d, 360); return e <= 180 ? e : 360 - e; }
+  function sitamshaAngulaOf(sun, moon) {
+    const e = foldElongDeg(moon - sun) * SIXTY;
+    return Math.min(12, Math.max(0, e / NAVASHATA));
+  }
+  function shuklaAngulaPatha(elongDeg, bimbaAngula = 12) {
+    return (foldElongDeg(elongDeg) * SIXTY / NAVASHATA) * (bimbaAngula / 12);
+  }
+  function shuklaAngulaSvami(elongDeg) {
+    const utkrama = R - S.jya(90 - foldElongDeg(elongDeg));
+    return (utkrama * 6) / R;
+  }
+  function shuklaAngulaBoth(elongDeg, bimbaAngula = 12) {
+    const fold = foldElongDeg(elongDeg);
+    return {
+      elongationDeg: fold,
+      elongationLipta: fold * SIXTY,
+      patha: { angula: shuklaAngulaPatha(fold, bimbaAngula), bimbaAngula, pramana: SHUKLA_PATHA_PRAMANA },
+      svami: { angula: shuklaAngulaSvami(fold), scaleAngula: 12, pramana: SHUKLA_SVAMI_PRAMANA },
+    };
+  }
+
   function build(P, Ut) {
   const placesOf = (t) => P.placesAt(t);
   const ayanOf = (t, opts) => P.ayanamshaAt(t, opts);
@@ -510,12 +535,42 @@
       illumination: illumination(st.sun, st.moon, { ...opts, moonLatArcmin: st.moonLatArcmin }), illuminationText: illumination(st.sun, st.moon, { ...opts, method: "text" }) };
   }
 
+  /** SS 10.1 (12 kalamsas, 9.4-5 + 7.8-10): instantaneous Moon heliacal visibility check at instant t. */
+  function moonHeliacal(t, site = { latitude: 0, deshantara: 0 }, opts = {}) {
+    const pb = typeof site === "number" ? site : palabhaOfSite(site);
+    const rs = U.risings(pb, opts), st = luni(t, opts);
+    const elong = mod(st.moon - st.sun, 360);
+    const horizon = elong <= 180 ? "west" : "east";
+    const k = bodyKalamsa(st.moon, opts.withLatitude === false ? 0 : st.moonLatArcmin, st.sun, pb, rs, horizon, opts);
+    return {
+      body: "candra",
+      t,
+      elongationDeg: elong,
+      kalamsaDeg: k,
+      limitDeg: MOON_KALAMSA,
+      visible: k >= MOON_KALAMSA,
+      horizon,
+      side: horizon === "west" ? "west (evening)" : "east (morning)",
+      retrograde: false,
+      label: "patha SS 10.1 (12 bhaga/kalamsha)",
+      pramana: "पाठ SS 10.1 (12 kālāṃśa), 9.4-5, 7.8-10",
+    };
+  }
+  /** SS 10.9: Moon's bright portion in 0..12 angulas. Accepts either (sun, moon) deg or (t, opts) in days. */
+  function sitamshaAngula(tOrSun, moonOrOpts, opts = {}) {
+    if (typeof moonOrOpts === "number") return sitamshaAngulaOf(tOrSun, moonOrOpts);
+    const st = luni(tOrSun, moonOrOpts || opts);
+    return sitamshaAngulaOf(st.sun, st.moon);
+  }
+
   return Object.freeze({ panchanga: P, withPanchanga: (p, ut) => build(p, ut || Ut0.withPanchanga(p)),
     sine: S.sine || "table", withSine: (name) => ssDrishyaOf(S.withSine(name), U.withSine(name), P0.withSine(name), Ut0.withSine(name), K),
     R, SIXTY, SIGN_ARC, NAVASHATA, GNOMON, MOON_KALAMSA, PLANET_KALAMSA, NAKSHATRA_28, STAR_GROUPS, STAR_KALAMSA, NEVER_LOST, PHENOMENON,
+    SHUKLA_PATHA_PRAMANA, SHUKLA_SVAMI_PRAMANA,
     planetLimit, dhruvakaOf, starsOf, signOf, kalamsa, bodyKalamsa, starKalamsa, kalagati, daysToLimit, kshetramsa, starDrk, pending, aksha, shanku, madhyahnaKarna,
     shringonnati, hornsSphere, illumination, equatorialOf, sunEvent, solarDay, solarDays, planetPhenomena, starPhenomena, starsPhenomena, luni, moonriseAfterSunset,
-    moonAtSunset, lastMorningCrescent, lunarVisibility, hornsOn });
+    moonAtSunset, lastMorningCrescent, lunarVisibility, hornsOn,
+    moonHeliacal, sitamshaAngula, shuklaAngulaPatha, shuklaAngulaSvami, shuklaAngulaBoth });
   }
   return build(P0, Ut0);
 });

@@ -12,3 +12,10 @@ tantra/bija-tantra/*.bin
 pustaka/bharat-ephemeris.html
 pustaka/data/session-index.json
 tulana/archive/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.sqlite*
+graphify-out/

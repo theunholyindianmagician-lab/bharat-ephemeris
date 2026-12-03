@@ -66,7 +66,7 @@ function pancadha(a, b, lon) {                // BPHS 3.63–64: the compound re
   if (n === 'mitra' && t === 'mitra') return 'adhimitra';
   if (n === 'shatru' && t === 'shatru') return 'adhishatru';
   if (n === 'sama') return t;
-  return n === 'mitra' ? 'sama' : 'sama';      // mitra+śatru or śatru+mitra → sama
+  return 'sama';                               // mitra+śatru or śatru+mitra → sama
 }
 const SAPTAVARGAJA_VIRUPA = { mulatrikona: 45, sva: 30, adhimitra: 22.5, mitra: 15, sama: 7.5, shatru: 3.75, adhishatru: 1.875 };
 

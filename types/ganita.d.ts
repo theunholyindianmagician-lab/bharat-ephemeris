@@ -1,0 +1,11 @@
+export declare const PROVENANCE: string;
+export declare const ganitaCore: Record<string, unknown>;
+export declare const navagrahaCodec: Record<string, unknown>;
+export declare const amshaFormat: Record<string, unknown>;
+export declare const sambandha108: Record<string, unknown>;
+export declare const saraniLattice: Record<string, unknown>;
+export declare const mahasutra: Record<string, unknown>;
+export declare const numerology: Record<string, unknown>;
+export declare function bhaskaraChakravala(D: number | bigint): { readonly x: bigint; readonly y: bigint; readonly isIdentityVerified: boolean; readonly iterations: number };
+export declare function aryabhataKuttaka(a: number | bigint, b: number | bigint, c: number | bigint): Record<string, unknown>;
+export declare function computeNumerology(name: string, ymd: { readonly year: number; readonly month: number; readonly day: number }): Record<string, unknown>;

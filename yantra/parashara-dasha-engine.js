@@ -220,6 +220,9 @@ function computeParasharaSpecialLagnas(sunSunriseArcminQ, ishtakalaHoursQ) {
   const baseOffsetArcmin = Q(BigInt(baseOffsetDeg) * 60n, 1n);
 
   const pranapadaArcmin = sun.add(baseOffsetArcmin).add(vighatiQ.mul(120n)).mod(21600n);
+  // Dual reading (BPHS 3.72 / 5.31-37): patha advances 1 rāśi per 15 palas/vighaṭīs (120′/vighaṭī);
+  // mukhya advances prāṇas / 360 rāśis (6 prāṇas = 1 vighaṭī → 30′/vighaṭī, 1/4 of patha rate).
+  const pranapadaMukhyaArcmin = sun.add(baseOffsetArcmin).add(vighatiQ.mul(30n)).mod(21600n);
 
   function formatLagna(arcmin) {
     let a = arcmin;
@@ -248,6 +251,16 @@ function computeParasharaSpecialLagnas(sunSunriseArcminQ, ishtakalaHoursQ) {
     pranapadaLagna: {
       ...formatLagna(pranapadaArcmin),
       shastraRule: 'BPHS 5.31–37 (Respiration Sync: 1 sign per 15 vighatīs = 360 seconds)',
+    },
+    pranapada: {
+      patha: {
+        ...formatLagna(pranapadaArcmin),
+        pramana: 'पाठ (BPHS 3.72 / 5.31-37: palas / 15 = rāśi, 120′ per vighaṭī)',
+      },
+      mukhya: {
+        ...formatLagna(pranapadaMukhyaArcmin),
+        pramana: 'स्वामी-परम्परा (prāṇas / 360 = rāśi, 30′ per vighaṭī = 1/4 of pāṭha rate)',
+      },
     },
   };
 }

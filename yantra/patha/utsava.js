@@ -332,6 +332,9 @@
     { id: "mesha-sankranti", name: "Meṣa Saṅkrānti (solar new year)", solar: 0 },
     { id: "karka-sankranti", name: "Karka Saṅkrānti", solar: 3 },
     { id: "tula-sankranti", name: "Tulā Saṅkrānti", solar: 6 },
+    { id: "onam", name: "Tiruvōṇam (Ōṇam)", nakshatra: 22, sunRashi: 4, fallbackKala: "madhyahna", note: "Moon in Śravaṇa nakṣatra while Sun stands in Siṃha; sunrise first, madhyāhna fallback if no sunrise qualifies" },
+    { id: "skanda-shashthi", name: "Skanda Ṣaṣṭhī (Sūrasamhāram)", after: "dipavali", days: 6, note: "Kārttika śukla 6 (Dīpāvalī + 6)" },
+    { id: "vaikuntha-ekadashi", name: "Vaikuṇṭha Ekādaśī (Dhanu-guarded)", guardRashi: 8, note: "Śukla ekādaśī whose sunrise Sun stands in Dhanu (Mārgaśīrṣa / Pauṣa); emits every occurrence in [t1, t2)" },
   ].map((r) => {
     const SV = "स्वामी-परम्परा (Pardeep Sehrawat)";
     if (typeof r.solar === "number") {
@@ -340,6 +343,22 @@
         sutra: `true sidereal Sun = ${r.solar * 30} deg (${P.RASHI[r.solar]} sankranti); punya = disc x 60 / bhukti nadi (SS 14.11); day with most daylight punya`,
         pramana: "पाठ (SS 14.3-11, K3) + इतर (choice of civil day)",
         ruleSource: "U1, U2, U6: SS 14.3-11, 4.1-3; utsava.js",
+      });
+    }
+    if (typeof r.guardRashi === "number") {
+      return Object.freeze({
+        ...r,
+        sutra: `amanta suklapaksha ekadashi at sunrise with sidereal Sun in ${P.RASHI[r.guardRashi]} (rashi ${r.guardRashi}); multi-occurrence emitted across [t1, t2)`,
+        pramana: "इतर (unverified practice) + पाठ (SS 14.3, K3)",
+        ruleSource: "U6: utsava.js RULES (solar-guarded ekadashi)",
+      });
+    }
+    if (typeof r.nakshatra === "number" && typeof r.sunRashi === "number") {
+      return Object.freeze({
+        ...r,
+        sutra: `Moon in ${P.NAKSHATRA[r.nakshatra - 1]} (nakshatra ${r.nakshatra}) while Sun in ${P.RASHI[r.sunRashi]} at sunrise, with madhyahna fallback`,
+        pramana: "इतर (unverified practice) + पाठ (K3)",
+        ruleSource: "U6: utsava.js RULES (nakshatra-solar)",
       });
     }
     if (r.after) {
@@ -448,7 +467,38 @@
         const note = r.month === m.name ? r.note : [r.note, "kṣaya māsa: " + m.name + " also holds the rites of " + m.kshayaDropped + " [" + UNVERIFIED + "]"].filter(Boolean).join("; ");
         if (d.N >= Math.floor(t1) && d.N < t2) out.push({ id: r.id, name: r.name, tradition: r.tradition, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name + (r.purnimanta ? " (pūrṇimānta " + r.purnimanta + ")" : ""), paksha: r.paksha, tithi: r.tithi, kala: r.kala, ...d, sutra: r.sutra, pramana: r.pramana, source: r.ruleSource, note, status: UNVERIFIED });
       }
+      if (!m.adhika) for (const r of rules) if (typeof r.guardRashi === "number") {
+        const d = dayOfRule({ paksha: S_, tithi: 11, kala: "sunrise", prefer: "first" }, m.start, site, opts);
+        if (d && d.N >= Math.floor(t1) && d.N < t2) {
+          const sunR = Math.floor((((P.placesAt(d.window[0]).sun % 360) + 360) % 360) / 30);
+          if (sunR === r.guardRashi) out.push({ id: r.id, name: r.name, N: d.N, civil: K.civilFromKaliDay(d.N, "gregorian"), month: m.name, paksha: S_, tithi: 11, kala: "sunrise", ...d, sutra: r.sutra, pramana: r.pramana, source: r.ruleSource, note: r.note, status: UNVERIFIED });
+        }
+      }
       t = m.end + 0.01;
+    }
+    for (const r of rules) if (typeof r.nakshatra === "number" && typeof r.sunRashi === "number") {
+      for (const s of sankrantis(t1 - 35, t2 + 2)) if (s.index === r.sunRashi) {
+        let hit = null;
+        for (let N = Math.floor(s.at) - 1; N <= Math.floor(s.at) + 34 && !hit; N++) {
+          const W = kalaWindows(N, site, opts); if (!W) continue;
+          const l = P.limbsAt(W.rise);
+          if (Math.floor((((l.sun % 360) + 360) % 360) / 30) === r.sunRashi && l.nakshatra === r.nakshatra) {
+            hit = { N, window: W.sunrise, kala: "sunrise", fallback: false, note: r.note };
+          }
+        }
+        if (!hit && r.fallbackKala === "madhyahna") {
+          for (let N = Math.floor(s.at) - 1; N <= Math.floor(s.at) + 34 && !hit; N++) {
+            const W = kalaWindows(N, site, opts); if (!W || !W.madhyahna) continue;
+            const tm = (W.madhyahna[0] + W.madhyahna[1]) / 2, l = P.limbsAt(tm);
+            if (Math.floor((((l.sun % 360) + 360) % 360) / 30) === r.sunRashi && l.nakshatra === r.nakshatra) {
+              hit = { N, window: W.madhyahna, kala: "madhyahna", fallback: true, note: `${r.note} (madhyāhna fallback)` };
+            }
+          }
+        }
+        if (hit && hit.N >= Math.floor(t1) && hit.N < t2) {
+          out.push({ id: r.id, name: r.name, N: hit.N, civil: K.civilFromKaliDay(hit.N, "gregorian"), nakshatra: P.NAKSHATRA[r.nakshatra - 1], sunRashi: P.RASHI[r.sunRashi], kala: hit.kala, window: hit.window, fallback: hit.fallback, sutra: r.sutra, pramana: r.pramana, source: r.ruleSource, note: hit.note, status: UNVERIFIED });
+        }
+      }
     }
     for (const r of rules) if (typeof r.solar === "number") for (const s of sankrantis(t1 - 2, t2 + 2)) if (s.index === r.solar) {
       // the civil day whose daylight holds the most of the 14.11 puṇya time; when the whole puṇya time falls in the night,

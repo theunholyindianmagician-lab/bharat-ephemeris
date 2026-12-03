@@ -18,10 +18,43 @@
       "types": "./types/index.d.ts",
       "default": "./yantra/web-patha.js"
     },
+    "./spanda": {
+      "types": "./types/spanda.d.ts",
+      "default": "./spanda/yantra-spanda.js"
+    },
+    "./gurutva": {
+      "types": "./types/gurutva.d.ts",
+      "default": "./gurutva/index.js"
+    },
+    "./frames": {
+      "types": "./types/frames.d.ts",
+      "default": "./frames/index.js"
+    },
+    "./aside": {
+      "types": "./types/aside.d.ts",
+      "default": "./aside/index.js"
+    },
+    "./ganita": {
+      "types": "./types/ganita.d.ts",
+      "default": "./ganita/index.js"
+    },
+    "./jyotisha": {
+      "types": "./types/jyotisha.d.ts",
+      "default": "./jyotisha/index.js"
+    },
+    "./trikona": {
+      "types": "./types/trikona.d.ts",
+      "default": "./dist/trikona-pack.json"
+    },
+    "./trikona-codec": "./tools/trikona-pack.mjs",
     "./dist/*": "./dist/*",
     "./yantra/*": "./yantra/*",
     "./spanda/*": "./spanda/*",
     "./gurutva/*": "./gurutva/*",
+    "./frames/*": "./frames/*",
+    "./aside/*": "./aside/*",
+    "./ganita/*": "./ganita/*",
+    "./jyotisha/*": "./jyotisha/*",
     "./tulana/*": "./tulana/*",
     "./sbom": "./sbom.cyclonedx.json",
     "./package.json": "./package.json"
@@ -35,6 +68,14 @@
     "!spanda/bundles/",
     "gurutva/",
     "!gurutva/*.test.js",
+    "frames/",
+    "!frames/*.test.js",
+    "aside/",
+    "!aside/*.test.js",
+    "ganita/",
+    "!ganita/*.test.js",
+    "jyotisha/",
+    "!jyotisha/*.test.js",
     "tulana/*.json",
     "types/",
     "PROVENANCE.md",

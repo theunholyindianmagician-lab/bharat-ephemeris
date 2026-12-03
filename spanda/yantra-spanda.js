@@ -5,7 +5,7 @@
  */
 const BE = require('../yantra/index.js');
 const SC = require('./zi-compat.js');
-const combined = { ...BE, spanda: SC, ZI: SC.ZI, AM: SC.AM };
+const combined = { ...BE, spanda: SC, ZI: SC.ZI, AM: SC.AM, ENGINE: SC.ENGINE, engine: SC.ENGINE };
 if (typeof window !== 'undefined') {
   window.ZI = SC.ZI;
   window.AM = SC.AM;

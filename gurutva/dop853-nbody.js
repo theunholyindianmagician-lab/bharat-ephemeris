@@ -162,7 +162,7 @@ let EO_ = null;
 function setEarthOrientation(m) { EO_ = m; DAY_FRAME.clear(); }
 const eo = () => {
   if (EO_) return EO_;
-  try { return (EO_ = require('../frames/earth-orientation.cjs')); } catch (e) {
+  try { return (EO_ = require('../frames/earth-orientation.js')); } catch (_e) { try { return (EO_ = require('../frames/earth-orientation.cjs')); } catch (e) {
     throw new Error('dop853-nbody: options.jd0 needs the IAU 2006/2000B Earth-orientation functions — call setEarthOrientation(EO) first');
   }
 };

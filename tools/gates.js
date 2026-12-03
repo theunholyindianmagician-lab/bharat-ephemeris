@@ -51,7 +51,7 @@ try { const O = require(path.join(ROOT, 'yantra', 'omni-cosmic-orchestrator.js')
 // 8. nothing generated tracked
 for (const f of tracked) if (/^dist\/|\.pdf$|^spanda\/bundles\/|\.ndjson\.gz$/.test(f)) say(8, `${f} is tracked`);
 // 9. ASCII digits in served strings (rule 17): a Devanagari digit may sit in a comment, never inside a string literal of code
-const SERVED = tracked.filter((f) => /^(yantra|spanda)\/.*\.js$/.test(f) && !f.endsWith('.test.js'));
+const SERVED = tracked.filter((f) => /^(yantra|spanda|frames|aside|ganita|jyotisha)\/.*\.js$/.test(f) && !f.endsWith('.test.js'));
 const DEVA_DIGIT = /[\u0966-\u096F]/, STRING_LIT = /(['"`])(?:\\.|(?!\1)[^\\])*\1/g;
 for (const f of SERVED) { const src = fs.readFileSync(f, 'utf8');
   for (const [n, l] of codeLines(src)) { const strs = l.match(STRING_LIT) || []; if (strs.some((s) => DEVA_DIGIT.test(s))) say(9, `${f}:${n} Devanagari digit inside a served string`); } }
@@ -62,7 +62,7 @@ for (const f of TESTS) { const src = fs.readFileSync(f, 'utf8'); if (!['assert',
 // every other served module takes the JD ↔ civil-day relation from there (comments may say the number)
 const ASIDE = new Set(['yantra/meridian.js', 'yantra/patha/kala-dvara.js']);
 const JD_LIT = /\b588465\.5\b|\b588466\b/;
-for (const f of tracked.filter((x) => /^(yantra|spanda|gurutva)\/.*\.js$/.test(x) && !x.endsWith('.test.js') && !ASIDE.has(x))) {
+for (const f of tracked.filter((x) => /^(yantra|spanda|gurutva|frames|aside|ganita|jyotisha)\/.*\.js$/.test(x) && !x.endsWith('.test.js') && !ASIDE.has(x))) {
   const src = fs.readFileSync(f, 'utf8');
   for (const [n, l] of codeLines(src)) if (JD_LIT.test(l)) say(11, `${f}:${n} the Julian-day epoch literal belongs to meridian.js / kala-dvara.js (the aside boundary)`);
 }
