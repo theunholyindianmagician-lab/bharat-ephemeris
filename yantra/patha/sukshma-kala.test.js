@@ -65,7 +65,7 @@ test('the 108-lattice: pāda ↔ navāṃśa for every cell and 3,000 random lon
     assert.equal(c.lordIndex, (c.nakshatra - 1) % 9);
     assert.equal(c.lord, DA.LORDS[DA.lordOfNakshatra(c.nakshatra)], `the lord of nakṣatra ${c.nakshatra} as dasha.js (BPHS 46.12-46.13)`);
   }
-  for (let i = 0; i < 3000; i++) { const lon = rnd() * 360, c = SK.cell(lon); assert.equal(c.navamsha, SK.margin(lon, 'D9').part); assert.equal(c.navamshaSign, M.computeVarga(lon, 'D9')); }
+  for (let i = 0; i < 3000; i++) { const lon = rnd() * 360, c = SK.cell(lon); assert.equal(c.navamsha, SK.margin(lon, 'D9').part); if (M) assert.equal(c.navamshaSign, M.computeVarga(lon, 'D9')); }
   assert.deepEqual(SK.LORDS, ['Ketu', 'Śukra', 'Sūrya', 'Candra', 'Maṅgala', 'Rāhu', 'Guru', 'Śani', 'Budha']);
   // one minute of arc of the Moon at birth is years × the year ÷ 800 days of daśā (46.16): Śukra 9.13 d, Sūrya 2.74 d with the text's year
   assert.ok(Math.abs(SK.dashaDaysPerArcmin('Śukra') - 20 * (1577917828 / 4320000) / 800) < 1e-12);

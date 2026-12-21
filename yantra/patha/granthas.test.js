@@ -107,7 +107,7 @@ const libraryCorpus = () => JSON.parse(root('library.html').match(/const grantha
 const ssVerses = () => [...read('surya-siddhanta-full-edition.html').matchAll(/<article class="verse" id="(v\d+-\d+)">([\s\S]*?)<\/article>/g)].map((m) => ({
   id: m[1], vnum: m[2].match(/<div class="vnum">([^<]*)<\/div>/)[1], sa: m[2].match(/<div class="sa">([\s\S]*?)<\/div>/)[1].replace(/<br>/g, ' '),
   iast: m[2].match(/<div class="iast">([\s\S]*?)<\/div>/)[1].replace(/<br>/g, ' '), eng: plain((m[2].match(/<span class="lbl eng">[^<]*<\/span>([\s\S]*?)<\/p>/) || [, ''])[1]) }));
-const BUNDLES = ['Tri', 'Quad', 'Deca', 'Dodeca'].map((n) => [`downloads/Complete_${n}_Grantha_Collector_Bundle.json`, JSON.parse(root(`downloads/Complete_${n}_Grantha_Collector_Bundle.json`)).corpora]);
+const BUNDLES = fs.existsSync(require('../../tantra/_roots.js').BEO + 'library.html') ? ['Tri', 'Quad', 'Deca', 'Dodeca'].map((n) => [`downloads/Complete_${n}_Grantha_Collector_Bundle.json`, JSON.parse(root(`downloads/Complete_${n}_Grantha_Collector_Bundle.json`)).corpora]) : [];
 
 test('[satya P0-1] every Sūrya-Siddhānta śloka of the reader, the dataset and the bundles is a verse of the repository\'s own edition', { skip: !require('node:fs').existsSync(require('../../tantra/_roots.js').BEO + 'library.html') && 'the archived library (BEO_ARCHIVE) is not present' }, () => {
   const byId = new Map(ssVerses().map((v) => [v.id, v]));

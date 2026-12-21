@@ -23,7 +23,7 @@ test('the record: five candidates fitted on 1862-2138 with provenance per form; 
   assert.throws(() => ST.measuredFromRecord(REC, 'nope'), /no candidate/);
 });
 
-test('the wiring: the Kerala tier with the measured forms reproduces the measurement script\'s candidate to the micro-arcsecond, and the plain tiers are untouched', () => {
+test('the wiring: the Kerala tier with the measured forms reproduces the measurement script\'s candidate to the micro-arcsecond, and the plain tiers are untouched', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
   const A = require('../../tantra/patha/parampara-apply.cjs');
   const all = ST.measuredFromRecord(REC, 'kerala+all');
   const d = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
@@ -47,7 +47,7 @@ test('the wiring: the Kerala tier with the measured forms reproduces the measure
   for (const v of nums) assert.ok(!src.includes(Math.abs(v).toFixed(3).replace(/^0/, '')), `typed ${v}`);
 });
 
-test('the planets\' bīja on the means (the paramparā\'s form through the text\'s four steps): the tier reproduces the measurement script\'s formula to 1e-6°, Venus and Jupiter gain more than tenfold, the plain tier is untouched', () => {
+test('the planets\' bīja on the means (the paramparā\'s form through the text\'s four steps): the tier reproduces the measurement script\'s formula to 1e-6°, Venus and Jupiter gain more than tenfold, the plain tier is untouched', { skip: !HAS_ARCHIVE && 'the archived dṛk series (BEO_ARCHIVE) is not present' }, () => {
   const A = require('../../tantra/patha/parampara-apply.cjs'), G = require('./ss-graha.js').withSine('madhava');
   const all = ST.measuredFromRecord(REC, 'kerala+all'); assert.ok(all.planets && Object.keys(all.planets).length === 5);
   for (const g of Object.keys(all.planets)) for (const k of ['mandaScale', 'sighraScale', 'manda2']) assert.equal(typeof all.planets[g][k], 'number');
