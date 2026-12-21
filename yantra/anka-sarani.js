@@ -17,7 +17,7 @@ const SSK = require('./patha/ss-kalpa.js');
 const KV = require('./patha/kala-vibhaga.js');
 const PG = require('./purnanka-graha-engine.js');
 const BT = require('./purnanka-bandha-tantra.js');
-const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
+const { DISCLAIMER } = require('./disclaimer');
 
 const SVAMI = 'स्वामी-परम्परा (Pardeep Sehrawat)';
 const V = (value, sutra, pramana, source, extra) => Object.freeze({ value, sutra, pramana, source, ...(extra || {}) });

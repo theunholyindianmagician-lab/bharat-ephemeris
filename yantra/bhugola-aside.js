@@ -12,7 +12,7 @@ const M = require('./meridian.js');
 const B = require('./patha/bhugola.js');
 const U = require('./patha/ss-udaya.js');
 const TIRTHA_ROWS = require('./bhugola-tirtha.json');
-const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
+const { DISCLAIMER } = require('./disclaimer');
 
 const V = (value, sutra, pramana, source, extra) => Object.freeze({ value, sutra, pramana, source, ...(extra || {}) });
 const SVAMI = 'स्वामी-परम्परा (Pardeep Sehrawat)';

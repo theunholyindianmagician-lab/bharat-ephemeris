@@ -11,7 +11,7 @@ const { Q } = require('./spanda-lattice');
 const UB = require('./udaya-bija');
 const P = require('./patha/panchanga.js'), UT = require('./patha/utsava.js'), MU = require('./patha/muhurta.js'), DA = require('./patha/dasha.js'), K = require('./patha/kala-dvara.js');
 const SU = require('./patha/ss-udaya.js');   // the palabhā of a latitude and its inverse, on the 24 jyās (aside doors palabhaOf, latitudeOfPalabha)
-const { DISCLAIMER } = require('./omni-cosmic-orchestrator');
+const { DISCLAIMER } = require('./disclaimer');
 
 const { KALI_JD0, MERIDIAN_DEG } = require('./meridian.js'), LANKA_OFFSET = MERIDIAN_DEG / 360;   // D13: the Mahākāleśvara meridian, aside only (meridian.js)
 const mod = (a, m = 360) => ((a % m) + m) % m;

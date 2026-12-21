@@ -67,7 +67,7 @@ const {
 
 
 /** D11 (owner, 2026-10-29): every served report says what it is. No āyurdāya, māraka or death statement is made or implied by this engine. */
-const DISCLAIMER = Object.freeze({ hi: 'यह गणना है, भविष्यवाणी नहीं। ग्रहों के स्थान सूर्यसिद्धान्त के गणित से हैं; आयु, मारक या मृत्यु का कोई कथन इस यन्त्र का नहीं है।', en: 'This is computation, not prediction. The places are the Sūrya-Siddhānta\'s arithmetic; no statement of lifespan, māraka or death is made here.', decision: 'D11, 2026-10-29' });
+const { DISCLAIMER } = require('./disclaimer');
 
 /** tier 'bija' (default): the text carried to the sky by the measured bīja (bija-patra.json); 'patha': the text alone. */
 function computeTrueGrahas(aharganaQ, tier = 'bija', opts = {}) {

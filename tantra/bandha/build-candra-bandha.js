@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const ROOT = path.join(__dirname, '..', '..');
+const ROOT = require('../_roots.js').YANTRA;
 
 const decimal = (q, digits) => {                       // an exact ratio [n, d] (n ≥ 0) to `digits` decimals, cut, not rounded
   let [n, d] = q, s = String(n / d) + '.'; n %= d;
