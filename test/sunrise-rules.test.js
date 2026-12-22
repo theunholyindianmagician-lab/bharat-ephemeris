@@ -53,3 +53,15 @@ test("by every rule the limbs are counted from the sunrise that is shown: the fi
     assert.equal(W.panchanga(jd, ...UJJ, { sunrise: 'drk' }).tithi[0].index, drkTithi, `${year}-${month}-${day}`);
   }
 });
+
+test('festivals honours opts.sunrise: 2032 Caitra Navaratri (ugadi) is 2032-04-11 on drk sunrise matching panchanga, 2032-04-10 on default patha', () => {
+  const jd1 = Date.UTC(2032, 3, 1, 0) / 864e5 + 2440587.5;
+  const jd2 = Date.UTC(2032, 3, 20, 0) / 864e5 + 2440587.5;
+  const ugadiRule = W.utsavaRules.filter((r) => r.id === 'ugadi');
+  const fPatha = W.festivals(jd1, jd2, ...UJJ, { rules: ugadiRule });
+  const fDrk = W.festivals(jd1, jd2, ...UJJ, { rules: ugadiRule, sunrise: 'drk' });
+  assert.equal(fPatha.length, 1);
+  assert.equal(fDrk.length, 1);
+  assert.deepEqual([fPatha[0].civil.year, fPatha[0].civil.month, fPatha[0].civil.day], [2032, 4, 10]);
+  assert.deepEqual([fDrk[0].civil.year, fDrk[0].civil.month, fDrk[0].civil.day], [2032, 4, 11]);
+});

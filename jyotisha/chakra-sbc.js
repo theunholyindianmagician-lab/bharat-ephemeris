@@ -168,12 +168,23 @@ function sbcVedhaLines(nakIdx28) {
     sourceNakIdx28: idx,
     sourceName: NAK28[idx],
     sourceCoord: [r0, c0],
-    sammukha, // Front / Orthogonal
-    vama,     // Left / Retrograde ray
-    dakshina, // Right / Direct ray
+    sammukha, // Front / Orthogonal (madhya / mean motion)
+    vama,     // Left / Fast (shighra) diagonal ray
+    dakshina, // Right / Retrograde (vakra) diagonal ray
     allTargets: [sammukha, vama, dakshina].filter(Boolean),
   };
 }
+
+// Sūrya-Siddhānta Mahāyuga mean daily speeds (deg/day = 360 * rev / 1577917828; SS 1.29-37).
+// Mercury and Venus share the Sun's mean geocentric motion.
+const SBC_MEAN_DAILY_SPEED_DEG = Object.freeze({
+  Mars: (360 * 2296832) / 1577917828,
+  Mercury: (360 * 4320000) / 1577917828,
+  Jupiter: (360 * 364220) / 1577917828,
+  Venus: (360 * 4320000) / 1577917828,
+  Saturn: (360 * 146568) / 1577917828,
+});
+const SBC_ALL_THREE_GRAHAS = new Set(['Sun', 'Moon', 'Rahu', 'Ketu']);
 
 function sbcVedha(sourceNak28, targetNak28) {
   const lines = sbcVedhaLines(sourceNak28);
@@ -208,22 +219,36 @@ function sbcGrahaVedha({ janmaNak28, natalMoonLon = null, transitLons, transitSp
   for (const [g, lon] of Object.entries(transitLons || {})) {
     const src28 = nak28Of(lon);
     const sp = transitSpeeds[g];
-    const isRetro = g === 'Rahu' || g === 'Ketu' || (typeof sp === 'number' && sp < 0);
     const lines = sbcVedhaLines(src28);
-    // This engine's rule: direct -> sammukha + dakshina; retrograde -> sammukha + vama.
-    // Patha-bheda (recorded, not applied): handbooks quote Narapati-jayacarya as
-    // "vakrage dakshina drishtir vama-drishtis ca shighrage": retrograde -> dakshina,
-    // fast -> vama, mean motion -> sammukha; Surya, Candra, Rahu, Ketu all three.
-    // No edition is held here, so the choice waits for the owner's decision.
-    const activeRays = isRetro
-      ? [lines.sammukha, lines.vama].filter(Boolean)
-      : [lines.sammukha, lines.dakshina].filter(Boolean);
+    // Narapati-jayacarya Svarodaya rule (same as bharat-ephemeris-web /sarvatobhadra):
+    //   "vakrage dakshina drishtir vama-drishtis ca shighrage,
+    //    madhyacare tatha madhya jneya bhaumadi-pancake"
+    //   - Surya, Candra, Rahu, Ketu: all three rays (sammukha, dakshina, vama)
+    //   - Five taragrahas (Mars..Saturn):
+    //       retrograde (sp < 0) -> dakshina
+    //       fast (sp > SS mean daily speed) -> vama
+    //       mean / direct (otherwise) -> sammukha
+    let motion;
+    let activeRays;
+    if (SBC_ALL_THREE_GRAHAS.has(g)) {
+      motion = g === 'Rahu' || g === 'Ketu' ? 'retrograde' : 'direct';
+      activeRays = [lines.sammukha, lines.dakshina, lines.vama].filter(Boolean);
+    } else if (typeof sp === 'number' && sp < 0) {
+      motion = 'retrograde';
+      activeRays = [lines.dakshina].filter(Boolean);
+    } else if (typeof sp === 'number' && typeof SBC_MEAN_DAILY_SPEED_DEG[g] === 'number' && sp > SBC_MEAN_DAILY_SPEED_DEG[g]) {
+      motion = 'fast';
+      activeRays = [lines.vama].filter(Boolean);
+    } else {
+      motion = 'mean';
+      activeRays = [lines.sammukha].filter(Boolean);
+    }
     const hitsJanma = activeRays.some((t) => t.nakIdx28 === j) || src28 === j;
     const entry = {
       graha: g,
       sourceNak28: src28,
       sourceName: NAK28[src28],
-      motion: isRetro ? 'retrograde' : 'direct',
+      motion,
       activeRays,
       hitsJanma,
     };
@@ -302,6 +327,7 @@ function computeKakshyaPrastara({ lagnaLon, grahaLons }) {
 
 module.exports = {
   RIM_COORDS,
+  SBC_MEAN_DAILY_SPEED_DEG,
   KAKSHYA_ORDER,
   KAKSHYA_SPAN_DEG,
   computeSarvatobhadraRing,

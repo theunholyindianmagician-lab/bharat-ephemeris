@@ -342,8 +342,13 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
     return { ...p, sunriseRule: S.key, ...fb }; },
   limbsAt: (jd) => calendar.limbsAt(daysOfJd(jd)),
   lunarMonth: (jd) => calendar.lunarMonth(daysOfJd(jd)),
-  /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */
-  festivals: (jd1, jd2, lat, lonEast, opts) => utsava.festivals(daysOfJd(jd1), daysOfJd(jd2), siteOf(lat, lonEast), opts),
+  /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side); honours opts.sunrise (default 'patha') */
+  festivals: (jd1, jd2, lat, lonEast, opts) => {
+    const site = siteOf(lat, lonEast), S = sunriseOf(opts, site), t1 = daysOfJd(jd1), t2 = daysOfJd(jd2);
+    if (!S.drk) return utsava.festivals(t1, t2, S.site, S.opts);
+    const cache = new Map(), ev = (N, k) => { const id = `${N}:${k}`; if (cache.has(id)) return cache.get(id); const r = DU.riseSet(N, lat, lonEast, 'sun', k), v = r ? r.t : null; cache.set(id, v); return v; };
+    return UT.withPanchanga({ ...calendar, sunrise: (N) => ev(N, 'rise'), sunset: (N) => ev(N, 'set') }).festivals(t1, t2, S.site, S.opts);
+  },
   utsavaRules: utsava.RULES,
   sankrantis, rtus, saurNakshatras, ayanas,
   /** the Moon (or a graha) as seen from the place: SS 5 lambana/nati on the exact sphere (drk-lambana.js) — the jātaka stands on the surface */
