@@ -11,8 +11,8 @@ a5fd1e3c73ff7d5fdc19bd898a10979a bphs/pending-verses.md
 37b1fdd18e518bbf26264217415ccb6b bphs/witness-b.json
 db6ccf1b36f21fac57ed442c2e9f06a8 bphs/witness-report.json
 2d19cb8622b2b8b6ad0a1e71cd7c10f1 calendar/README.md
-67833cd4ed298cd0c0c53c92dfd5891c calendar/manifest-100k-kerala.json
-c1404b687ced78382be1f0c34edd3cf1 calendar/manifest-100k-ss-parameshvara.json
+5ed9d47bb368187977fe087f8a627dcc calendar/manifest-100k-kerala.json
+77446c5acd42d1e58d5660102ef014f2 calendar/manifest-100k-ss-parameshvara.json
 dda9471a051d094c5db4ed6eb7fbf323 calendar/manifest-100k.json
 cd721d5e2e7a74fb12d94b2aaf6849eb gurutva/candra.json
 7438de84da41ae667bb0404165a8f584 gurutva/purna.json
@@ -42,7 +42,7 @@ fdca590c50ce4e94cc031119308690ab research/README.md
 4053e3906f4249c315df13d2923325d6 research/derivations.json
 07aad45623e2b0c6b8fe699247d70dad research/generator-2-search.json
 a3052dbbfa5c10c1de862ec13826ad4d research/library-sweep.json
-d0f47a11cc4fa5efeb17d994817ddc01 research/parampara-apply.json
+40c14ca4dc955d93d6a4f4ba127d28f2 research/parampara-apply.json
 cc9a0e0c5740c9d3d833dafd182d26a6 research/ssea-audit.json
 6b9774eee8a6842c7f818315e6f5fc91 research/validate-oos.json
 6d3ff0eda5b2ab633613791cebf02624 sources/bhagavata-3-11.json

@@ -24,13 +24,9 @@ const {
   degInSignOf,
 } = require('./ethics');
 
-// 28 outer-rim coordinates on a 9×9 grid (rows 0..8, cols 0..8), excluding the 4 corner vowels:
-// Top row (r=0, c=1..7): 7 nakshatras (Krittika..Ashlesha in traditional orientation: Ashwini at c=6/N-E?
-// Classical Phaladīpikā / Jyotisha Ratnamala layout: Ashwini at (r=1, c=8) or top-left (r=0,c=2) clockwise.
-// Using clean standard 28-cell rim matching bharat-ephemeris-web & 06g-v3-prastara:
-// Top (r=0, c=1..7), Right (c=8, r=1..7), Bottom (r=8, c=7..1), Left (c=0, r=7..1).
-// Index 0 = Krittika is traditionally N-E corner; here we map all 28 rim slots strictly clockwise from top (r=0,c=2 = Krittika -> Ashwini at (r=1,c=0) etc., OR start 0..27 from top-left (r=0,c=1) clockwise):
-// Notice: the 3-way ray geometry (straight across + ±45° diagonals intersecting the rim!) holds identically on the 28-rim 9x9 geometry regardless of circular rotation! Let's place Krittika (idx=2) at (r=0,c=1) so the cardinal North-East/South-East cardinal symmetry holds classically (Ashwini at (r=6,c=0) -> wait: let's check rotation offset: top edge = indices 2..8 [Krittika..Ashlesha], right edge = 9..15 [Magha..Vishakha], bottom edge = 16..22 [Anuradha..Shravana], left edge = 23..27 + 0..1 [Dhanishta..Revati, Ashwini, Bharani]!).
+// The 28 rim cells of the 9×9 grid. East is at the top, south right, west
+// bottom, north left; clockwise from Krittika: top 2..8, right 9..15,
+// bottom 16..22 (Abhijit 21), left 23..27, 0, 1. Index 0 is Ashwini.
 const RIM_COORDS = Object.freeze([
   // idx 0..1 at top of left edge going up into top-left:
   [2, 0], [1, 0], // 0: Ashwini, 1: Bharani
@@ -48,11 +44,34 @@ function rimIndexAt(r, c) {
   return RIM_COORDS.findIndex(([rr, cc]) => rr === r && cc === c);
 }
 
-// Compute canonical SBC grid with vowels, signs, consonants, and 28 nakshatras
-const VOWELS_CORNER_INNER = Object.freeze([
-  'a/aa', 'i/ii', 'u/uu', 'ri/rri',
-  'lri/llri', 'e/ai', 'o/au', 'am/ah',
+// Inner content, each ring clockwise from its top-left corner. The tradition
+// names the Narapati-jayacarya; no edition of it is held here. The cells are
+// those of the later handbooks, pinned by the Khemraj edition's worked example
+// (graha in Krittika). Same grid as bharat-ephemeris-web lib/chakra-sarvatobhadra.ts.
+const SVARAS = Object.freeze([
+  'a', 'ā', 'i', 'ī', 'u', 'ū', 'ṛ', 'ṝ', 'ḷ', 'ḹ', 'e', 'ai', 'o', 'au', 'aṃ', 'aḥ',
 ]);
+const VYANJANAS = Object.freeze([
+  'a', 'va', 'ka', 'ha', 'ḍa', 'ma', 'ṭa', 'pa', 'ra', 'ta',
+  'na', 'ya', 'bha', 'ja', 'kha', 'ga', 'sa', 'da', 'ca', 'la',
+]);
+const TITHI_GROUPS = Object.freeze([
+  { label: 'Nandā', tithis: [1, 6, 11], varas: ['Sun', 'Mars'] },
+  { label: 'Bhadrā', tithis: [2, 7, 12], varas: ['Moon', 'Mercury'] },
+  { label: 'Jayā', tithis: [3, 8, 13], varas: ['Jupiter'] },
+  { label: 'Riktā', tithis: [4, 9, 14], varas: ['Venus'] },
+  { label: 'Pūrṇā', tithis: [5, 10, 15, 30], varas: ['Saturn'] },
+]);
+
+/** Cells of one square ring, clockwise from its top-left corner. */
+function ringCoords(ring) {
+  const lo = ring, hi = 8 - ring, out = [];
+  for (let k = lo; k < hi; k++) out.push([lo, k]);
+  for (let k = lo; k < hi; k++) out.push([k, hi]);
+  for (let k = hi; k > lo; k--) out.push([hi, k]);
+  for (let k = hi; k > lo; k--) out.push([k, lo]);
+  return out;
+}
 
 function computeSarvatobhadraRing() {
   return withD11(
@@ -71,24 +90,21 @@ function computeSarvatobhadraRing() {
 
 function buildSBCGrid() {
   const grid = Array.from({ length: 9 }, () => Array(9).fill(null));
-  const corners = [
-    [0, 0, 'A / Aa'], [0, 8, 'I / Ii'], [8, 8, 'U / Uu'], [8, 0, 'E / Ai'],
-  ];
-  for (const [r, c, label] of corners) {
-    grid[r][c] = { type: 'svara', label, row: r, col: c };
+  const put = ([row, col], cell) => { grid[row][col] = { ...cell, row, col }; };
+  RIM_COORDS.forEach((rc, i) => put(rc, { type: 'nakshatra', nakIdx28: i, label: NAK28[i] }));
+  for (let ring = 0; ring < 4; ring++) {
+    const side = 8 - 2 * ring;
+    let i = 0;
+    ringCoords(ring).forEach((rc, k) => {
+      if (k % side === 0) put(rc, { type: 'svara', label: SVARAS[ring * 4 + k / side] });
+      else if (ring === 1) put(rc, { type: 'vyanjana', label: VYANJANAS[i++] });
+      else if (ring === 2) {
+        const rashiIdx = (++i) % 12; // Vrishabha first
+        put(rc, { type: 'rashi', rashiIdx, label: RASHI_NAMES[rashiIdx] });
+      } else if (ring === 3) put(rc, { type: 'tithi', ...TITHI_GROUPS[i++] });
+    });
   }
-  for (let i = 0; i < 28; i++) {
-    const [r, c] = RIM_COORDS[i];
-    grid[r][c] = { type: 'nakshatra', nakIdx28: i, label: NAK28[i], row: r, col: c };
-  }
-  // Inner Rashi ring around (2,2)..(6,6)
-  const rashiRingCoords = [
-    [2, 3], [2, 4], [2, 5], [3, 6], [4, 6], [5, 6],
-    [6, 5], [6, 4], [6, 3], [5, 2], [4, 2], [3, 2],
-  ];
-  rashiRingCoords.forEach(([r, c], idx) => {
-    grid[r][c] = { type: 'rashi', rashiIdx: idx, label: RASHI_NAMES[idx], row: r, col: c };
-  });
+  put([4, 4], { type: 'tithi', ...TITHI_GROUPS[4] });
   return withD11(
     {
       size: 9,
@@ -194,7 +210,11 @@ function sbcGrahaVedha({ janmaNak28, natalMoonLon = null, transitLons, transitSp
     const sp = transitSpeeds[g];
     const isRetro = g === 'Rahu' || g === 'Ketu' || (typeof sp === 'number' && sp < 0);
     const lines = sbcVedhaLines(src28);
-    // Classical SBC: Direct hits Sammukha + Dakshina; Retrograde hits Sammukha + Vama
+    // This engine's rule: direct -> sammukha + dakshina; retrograde -> sammukha + vama.
+    // Patha-bheda (recorded, not applied): handbooks quote Narapati-jayacarya as
+    // "vakrage dakshina drishtir vama-drishtis ca shighrage": retrograde -> dakshina,
+    // fast -> vama, mean motion -> sammukha; Surya, Candra, Rahu, Ketu all three.
+    // No edition is held here, so the choice waits for the owner's decision.
     const activeRays = isRetro
       ? [lines.sammukha, lines.vama].filter(Boolean)
       : [lines.sammukha, lines.dakshina].filter(Boolean);
