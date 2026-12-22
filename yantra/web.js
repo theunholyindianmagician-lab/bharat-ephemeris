@@ -337,9 +337,9 @@ module.exports = Object.freeze({ SUNRISE_RULES, CHANNELS, facesOfTurnSpandas, fa
   /** the five limbs of the civil day N (Kali day) at a site */
   /** the pañcāṅga of the day holding jd — the day runs sunrise to sunrise (SS 14.18 udayād udayaṃ bhānoḥ; K3): before the day's
    *  sunrise the instant belongs to the previous civil day's vāra and tithi-at-sunrise (calendar.civilDayOf) */
-  panchanga: (jd, lat, lonEast, opts) => { const site = siteOf(lat, lonEast), d = civilDayBy(daysOfJd(jd), site, opts), S = sunriseOf(opts, site), p = calendar.panchanga(d.N, S.site, S.opts);
+  panchanga: (jd, lat, lonEast, opts) => { const site = siteOf(lat, lonEast), d = civilDayBy(daysOfJd(jd), site, opts), S = sunriseOf(opts, site), p = calendar.panchanga(d.N, S.site, S.drk && !d.polar ? { ...S.opts, instants: { rise: d.sunrise, set: d.sunset, nextRise: d.nextSunrise } } : S.opts);   // 'drk': the limbs are counted from the rise that is shown
     const fb = d.drkFallback ? { drkFallback: d.drkFallback } : {};   // 'drk' asked, the text's instants or polar verdict served
-    return S.drk && !d.polar ? { ...p, sunrise: d.sunrise, sunset: d.sunset, nextSunrise: d.nextSunrise, sunriseRule: S.key, ...fb } : { ...p, sunriseRule: S.key, ...fb }; },
+    return { ...p, sunriseRule: S.key, ...fb }; },
   limbsAt: (jd) => calendar.limbsAt(daysOfJd(jd)),
   lunarMonth: (jd) => calendar.lunarMonth(daysOfJd(jd)),
   /** festivals between two day numbers at a site (D16: Smārta and Vaiṣṇava side by side) */

@@ -314,7 +314,7 @@
 
   /** The full pañcāṅga of civil day N (sunrise to the next sunrise) at the site. */
   function panchanga(N, site, opts) {
-    const rise = sunrise(N, site, opts), set = sunset(N, site, opts), nextRise = sunrise(N + 1, site, opts);
+    const { rise, set, nextRise } = opts && opts.instants || { rise: sunrise(N, site, opts), set: sunset(N, site, opts), nextRise: sunrise(N + 1, site, opts) };   // opts.instants: the day's rise, set and next rise found by a named rule (web.js 'drk'); the limbs, ghaṭīs and month are then counted from that rise
     if (rise === null || set === null || nextRise === null) return { N, polar: true };
     const at = limbsAt(rise);
     // Ghaṭī after sunrise in nāḍīs of the star-wheel's turn (SS 1.11-1.12: sixty nāḍīs make the nākṣatra ahorātra); the

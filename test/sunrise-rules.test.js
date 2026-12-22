@@ -41,3 +41,15 @@ test('the rules differ by what they name: sphere ≈ patha (< 60 s), refracted e
 test('the vāra and the tithi at sunrise do not depend on the rule at these instants (the rules move the rise by minutes, not a day)', () => {
   for (const jd of JD) { const t = Object.keys(W.SUNRISE_RULES).map((k) => { const p = W.panchanga(jd, ...UJJ, { sunrise: k }); return `${p.vara && p.vara.name}|${p.tithi[0].index}`; }); assert.ok(t.every((x) => x === t[0]), t.join(' ')); }
 });
+
+test("by every rule the limbs are counted from the sunrise that is shown: the first limb holds at that rise and ends after it (days when a tithi ends between the text's rise and the visible one)", () => {
+  for (const [year, month, day, drkTithi] of [[2032, 4, 11, 1], [2032, 2, 5, 23], [2031, 5, 31, 9], [2029, 6, 29, 18]]) {
+    const jd = Date.UTC(year, month - 1, day, 6) / 864e5 + 2440587.5;
+    for (const rule of Object.keys(W.SUNRISE_RULES)) {
+      const p = W.panchanga(jd, ...UJJ, { sunrise: rule }), c = W.civilDay(jd, ...UJJ, { sunrise: rule }), at = W.limbsAt(c.sunriseJd);
+      assert.equal(p.sunrise, c.sunrise); assert.equal(p.sunset, c.sunset); assert.equal(p.nextSunrise, c.nextSunrise);
+      for (const k of ['tithi', 'nakshatra', 'yoga', 'karana']) { assert.equal(p[k][0].index, at[k], `${rule} ${year}-${month}-${day} ${k}`); assert.ok(p[k][0].end > p.sunrise, `${k} ends after the rise`); }
+    }
+    assert.equal(W.panchanga(jd, ...UJJ, { sunrise: 'drk' }).tithi[0].index, drkTithi, `${year}-${month}-${day}`);
+  }
+});
