@@ -57,7 +57,7 @@ const GANA_BY_NAK = Object.freeze([
 // Nadi: Adi=0, Madhya=1, Antya=2
 const NADI_BY_NAK = Object.freeze([
   0, 1, 2, 2, 1, 0, 0, 1, 2,
-  0, 1, 2, 2, 1, 0, 0, 1, 2,
+  2, 1, 0, 0, 1, 2, 2, 1, 0, // the count turns back at Magha: Magha Antya ... Jyeshtha Adi
   0, 1, 2, 2, 1, 0, 0, 1, 2,
 ]);
 
@@ -192,7 +192,7 @@ const RAJJU_GROUP = Object.freeze([
   'Pada', 'Kati', 'Nabhi', 'Kantha', 'Shiro', 'Kantha', 'Nabhi', 'Kati', 'Pada',
 ]);
 
-// Vedhai mutually sensitive Nakshatra index pairs
+// Vedhai mutually sensitive Nakshatra index pairs. Lists differ on Mrigashira-Chitra-Dhanishtha (4, 13, 22): not held here.
 const VEDHAI_PAIRS = Object.freeze([
   [0, 17], [1, 16], [2, 15], [3, 14], [5, 21], [6, 20],
   [7, 19], [8, 18], [9, 26], [10, 25], [11, 24], [12, 23],
